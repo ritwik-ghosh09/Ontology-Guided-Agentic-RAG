@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTA Corpus RAG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-100 h-screen flex flex-col overflow-hidden">
+    <!-- Header -->
+    <header class="bg-gray-800 border-b border-gray-700 px-6 py-3 flex items-center justify-between shrink-0">
+        <h1 class="text-lg font-semibold text-blue-400">DTA Corpus RAG</h1>
+        <button id="config-btn" class="text-gray-400 hover:text-white text-sm border border-gray-600 px-3 py-1 rounded">
+            ⚙ Config
+        </button>
+    </header>
+
+    <!-- Main content -->
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Todo Panel (left 25%) -->
+        <aside id="todo-panel" class="w-1/4 border-r border-gray-700 bg-gray-850 overflow-y-auto p-4 flex flex-col">
+            <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Pipeline Tasks</h2>
+            <div id="todo-list" class="space-y-2 flex-1">
+                <p class="text-gray-500 text-sm italic">Submit a query to see tasks...</p>
+            </div>
+            <div id="reflection-section" class="mt-4 border-t border-gray-700 pt-3 hidden">
+                <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Reflections</h3>
+                <div id="reflection-list" class="space-y-1"></div>
+            </div>
+        </aside>
+
+        <!-- Chat Panel (right 75%) -->
+        <main class="flex-1 flex flex-col">
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <div class="text-gray-500 text-center mt-20">
+                    <p class="text-lg">Willkommen zum DTA Corpus RAG System</p>
+                    <p class="text-sm mt-2">Stellen Sie eine Frage über das Deutsche Textarchiv.</p>
+                </div>
+            </div>
+
+            <!-- Input area -->
+            <div class="border-t border-gray-700 p-4 bg-gray-800">
+                <form id="chat-form" class="flex gap-3">
+                    <input
+                        id="chat-input"
+                        type="text"
+                        placeholder="Ihre Frage eingeben..."
+                        class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 placeholder-gray-400 focus:outline-none focus:border-blue-500"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                        Senden
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Config Modal -->
+    <div id="config-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-gray-800 rounded-lg p-6 w-96 border border-gray-700">
+            <h2 class="text-lg font-semibold mb-4">Konfiguration</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-sm text-gray-400">LLM Model</label>
+                    <input id="cfg-model" type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-1.5 text-sm mt-1">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-400">Ollama Host</label>
+                    <input id="cfg-host" type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-1.5 text-sm mt-1">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-400">Temperature</label>
+                    <input id="cfg-temp" type="number" step="0.1" min="0" max="2" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-1.5 text-sm mt-1">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button id="cfg-cancel" class="px-4 py-1.5 text-sm text-gray-400 hover:text-white">Abbrechen</button>
+                <button id="cfg-save" class="px-4 py-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

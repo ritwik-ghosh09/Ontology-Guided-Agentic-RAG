@@ -1,0 +1,197 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1200px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+<div id="controls" style="
+    position: fixed; top: 18px; right: 18px; z-index: 999;
+    background: #f8f9fa; border: 1.5px solid #ced4da;
+    border-radius: 10px; padding: 16px 20px;
+    font-family: Arial, sans-serif; font-size: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.13); min-width: 220px;">
+  <strong style="font-size:15px;">Graph Controls</strong>
+  <hr style="margin:10px 0; border:none; border-top:1px solid #dee2e6;">
+  <label style="display:block; margin-bottom:6px;">
+    Edge Length: <span id="edge-len-val">250</span>px
+  </label>
+  <input id="edge-len" type="range" min="50" max="800" value="250" step="10"
+    style="width:100%; accent-color:#2471a3;"
+    oninput="
+      document.getElementById('edge-len-val').textContent = this.value;
+      window._dtaNetwork && window._dtaNetwork.setOptions({physics:{barnesHut:{springLength: +this.value}}});
+    ">
+  <label style="display:block; margin-top:12px; margin-bottom:6px;">
+    Gravity (child pull): <span id="grav-val">0.05</span>
+  </label>
+  <input id="grav" type="range" min="1" max="100" value="5" step="1"
+    style="width:100%; accent-color:#c0392b;"
+    oninput="
+      var v = (+this.value / 100).toFixed(2);
+      document.getElementById('grav-val').textContent = v;
+      window._dtaNetwork && window._dtaNetwork.setOptions({physics:{barnesHut:{springConstant: +v}}});
+    ">
+  <button onclick="window._dtaNetwork && window._dtaNetwork.fit();"
+    style="margin-top:14px; width:100%; padding:6px; border:1px solid #adb5bd;
+           border-radius:6px; background:#fff; cursor:pointer; font-size:13px;">
+    &#x27F3; Fit to Screen
+  </button>
+</div>
+
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#38033f", "font": {"color": "#1a1a1a"}, "id": "DTA Corpus", "label": "DTA Corpus", "shape": "diamond", "size": 60}, {"color": "#ec7411", "font": {"color": "#1a1a1a"}, "id": "cat:Belletristik", "label": "Belletristik\n(973 docs)", "shape": "ellipse", "size": 405}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/buch", "label": "buch\n(152)", "shape": "box", "size": 305}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/geschichte", "label": "geschichte\n(72)", "shape": "box", "size": 305}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/lustspiel", "label": "lustspiel\n(23)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/lyrik", "label": "lyrik\n(173)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/m\u00e4rchen", "label": "m\u00e4rchen\n(18)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/roman", "label": "roman\n(160)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/satire", "label": "satire\n(6)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/schauspiel", "label": "schauspiel\n(14)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/tagebuch", "label": "tagebuch\n(59)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/text", "label": "text\n(195)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/tragedie", "label": "tragedie\n(42)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#ec7411", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Belletristik/trauerspiel", "label": "trauerspiel\n(59)", "shape": "box", "size": 45}, {"color": "#2471a3", "font": {"color": "#1a1a1a"}, "id": "cat:Gebrauchsliteratur", "label": "Gebrauchsliteratur\n(266 docs)", "shape": "ellipse", "size": 65}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/anmerkungen", "label": "anmerkungen\n(4)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/geschichtsschrift", "label": "geschichtsschrift\n(94)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/lebenslauf", "label": "lebenslauf\n(17)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/lehrebuch", "label": "lehrebuch\n(29)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/poesie", "label": "poesie\n(23)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/reiseberichte", "label": "reiseberichte\n(16)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/rezeptbuch", "label": "rezeptbuch\n(9)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/spielleitungen", "label": "spielleitungen\n(2)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/verordnungen", "label": "verordnungen\n(53)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/vorlesungen", "label": "vorlesungen\n(18)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#2471a3", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Gebrauchsliteratur/warnungen", "label": "warnungen\n(1)", "shape": "box", "size": 45}, {"color": "#1e8449", "font": {"color": "#1a1a1a"}, "id": "cat:Wissenschaft", "label": "Wissenschaft\n(1300 docs)", "shape": "ellipse", "size": 65}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/agronomische", "label": "agronomische\n(10)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/gesellschaft_und_sozialwesen", "label": "gesellschaft_und_sozialwesen\n(225)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/handwerk_und_techne", "label": "handwerk_und_techne\n(67)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/literatur_kunst", "label": "literatur_kunst\n(631)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/nat\u00fcrliche_wissenschaften", "label": "nat\u00fcrliche_wissenschaften\n(160)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/physikalisch", "label": "physikalisch\n(3)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/sonstige", "label": "sonstige\n(6)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/soziales_und_kulturelles_leben", "label": "soziales_und_kulturelles_leben\n(26)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/weltanschauliches_wissen", "label": "weltanschauliches_wissen\n(146)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/wirtschafts_wissenschaften", "label": "wirtschafts_wissenschaften\n(8)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#1e8449", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Wissenschaft/wissenschaftliche", "label": "wissenschaftliche\n(18)", "shape": "box", "size": 45}, {"color": "#d4ac0d", "font": {"color": "#1a1a1a"}, "id": "cat:Zeitung", "label": "Zeitung\n(1874 docs)", "shape": "ellipse", "size": 65}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/austrag", "label": "austrag\n(827)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/industrie", "label": "industrie\n(5)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/innenpolitik", "label": "innenpolitik\n(135)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/literatur", "label": "literatur\n(12)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/nachrichten", "label": "nachrichten\n(536)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/neujahrstag", "label": "neujahrstag\n(143)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/spanien", "label": "spanien\n(193)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/theater", "label": "theater\n(16)", "shape": "box", "size": 45}, {"borderWidth": 1, "color": {"background": "#d4ac0d", "border": "#2c3e50"}, "font": {"color": "#1a1a1a"}, "id": "sub:Zeitung/veranstaltungen", "label": "veranstaltungen\n(7)", "shape": "box", "size": 45}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#7f8c8d", "from": "DTA Corpus", "to": "cat:Belletristik", "width": 2.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/buch", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/geschichte", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/lustspiel", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/lyrik", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/m\u00e4rchen", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/roman", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/satire", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/schauspiel", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/tagebuch", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/text", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/tragedie", "width": 1.5}, {"arrows": "to", "color": "#ec7411", "from": "cat:Belletristik", "to": "sub:Belletristik/trauerspiel", "width": 1.5}, {"arrows": "to", "color": "#7f8c8d", "from": "DTA Corpus", "to": "cat:Gebrauchsliteratur", "width": 2.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/anmerkungen", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/geschichtsschrift", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/lebenslauf", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/lehrebuch", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/poesie", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/reiseberichte", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/rezeptbuch", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/spielleitungen", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/verordnungen", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/vorlesungen", "width": 1.5}, {"arrows": "to", "color": "#2471a3", "from": "cat:Gebrauchsliteratur", "to": "sub:Gebrauchsliteratur/warnungen", "width": 1.5}, {"arrows": "to", "color": "#7f8c8d", "from": "DTA Corpus", "to": "cat:Wissenschaft", "width": 2.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/agronomische", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/gesellschaft_und_sozialwesen", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/handwerk_und_techne", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/literatur_kunst", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/nat\u00fcrliche_wissenschaften", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/physikalisch", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/sonstige", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/soziales_und_kulturelles_leben", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/weltanschauliches_wissen", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/wirtschafts_wissenschaften", "width": 1.5}, {"arrows": "to", "color": "#1e8449", "from": "cat:Wissenschaft", "to": "sub:Wissenschaft/wissenschaftliche", "width": 1.5}, {"arrows": "to", "color": "#7f8c8d", "from": "DTA Corpus", "to": "cat:Zeitung", "width": 2.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/austrag", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/industrie", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/innenpolitik", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/literatur", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/nachrichten", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/neujahrstag", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/spanien", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/theater", "width": 1.5}, {"arrows": "to", "color": "#d4ac0d", "from": "cat:Zeitung", "to": "sub:Zeitung/veranstaltungen", "width": 1.5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -8000,
+            "springConstant": 0.001,
+            "springLength": 100
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

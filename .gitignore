@@ -1,0 +1,47 @@
+.env
+# MCP Memory LevelDB (volatile runtime data)
+# Ignore binary database files, but track JSON exports
+.data/knowledge-graph/
+.data/knowledge.db
+.data/knowledge.db-shm
+.data/knowledge.db-wal
+.data/backups/
+
+# Track knowledge exports (git-reviewable JSON)
+!.data/
+!.data/knowledge-export/
+!.data/knowledge-config.json
+
+# Coding infrastructure runtime files (auto-added by coding startup)
+.constraint-monitor.yaml
+.claude/settings.local.json
+.health/
+.logs/
+logs/
+!.specstory/history/logs/
+*.log
+.specstory/validation-report.json
+.specstory/change-log.json
+Neo4j-*.txt
+
+# Python virtual environment (environment-specific, large)
+.venv/
+venv/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Qdrant local runtime storage (managed by the local container, not source)
+qdrant_storage/
+
+# Tooling history
+.specstory/
+
+# DTA corpus data (~1.9 GB; kept local, not in the code repo)
+dta_corpus/
+
+# Local ingestion/runtime artifacts
+ingestion/ingestion_checkpoint.json
+fusion_defaults.json

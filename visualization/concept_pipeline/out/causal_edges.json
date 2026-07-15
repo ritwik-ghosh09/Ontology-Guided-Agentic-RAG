@@ -1,0 +1,564 @@
+{
+  "edges": [
+    {
+      "source": "historical-newspaper",
+      "target": "historical-newspaper-content",
+      "relation": "ENABLES",
+      "confidence": 0.95,
+      "rationale": "The existence of a historical newspaper as a periodical publication enables the creation and dissemination of its diverse content, making the content possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-newspaper",
+      "target": "zeitungsthema",
+      "relation": "ENABLES",
+      "confidence": 0.95,
+      "rationale": "The historical newspaper as a periodical publication enables the existence of the thematic spectrum (Zeitungsthema) by providing the medium through which political, economic, cultural, and local events are reported and covered.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-newspaper",
+      "target": "regional-newspaper-content",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The historical newspaper as a periodical publication enables the existence and production of regional newspaper content by providing the medium and framework for reporting local events and issues.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-newspaper",
+      "target": "early-modern-newspaper-content",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The historical newspaper as a periodical publication enables the existence and dissemination of early modern newspaper content by providing the medium through which such varied subject matter is reported and preserved.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "revolutionary-political-discourse",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The revolutionary newspaper serves as a concrete platform that enables the production and dissemination of revolutionary political discourse by providing a medium for journalistic writings covering political, military, and social upheavals.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "revolutionary-journalism",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The existence of a revolutionary newspaper as a concrete periodical enables the practice of revolutionary journalism by providing the medium through which such journalism is produced and disseminated.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "regional-newspaper-content",
+      "target": "zeitungsthema",
+      "relation": "INFLUENCES",
+      "confidence": 0.9,
+      "rationale": "The specific content of a regional newspaper shapes the thematic spectrum (Zeitungsthema) covered in a historical newspaper edition, as the local focus influences which political, economic, cultural, and local events are included.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-newspaper-content",
+      "target": "zeitungsausgabe",
+      "relation": "PRECONDITION_OF",
+      "confidence": 0.9,
+      "rationale": "The diverse content of a historical newspaper (politics, military, culture, etc.) must exist before it can be compiled into a specific newspaper edition (Zeitungsausgabe), making the content a precondition for the edition.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsthema",
+      "target": "zeitungsausgabe",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "Das thematische Spektrum (Zeitungsthema) ermöglicht die Zusammenstellung einer konkreten Zeitungsausgabe, indem es die inhaltliche Grundlage für die Auswahl und Anordnung der aktuellen Ereignisse und Debatten liefert.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-german-periodical",
+      "target": "zeitungsthema",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The historical German periodical, as a serial publication covering a broad range of topics, provides the medium and structure that makes the existence of a thematic spectrum (Zeitungsthema) possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsausgabe",
+      "target": "early-modern-newspaper-content",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The regular publication format of a Zeitungsausgabe provides the necessary medium and structure that makes the comprehensive and varied content of early modern newspapers possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsausgabe",
+      "target": "revolutionary-political-discourse",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The regular publication format of Zeitungsausgabe provides the necessary medium and platform for the dissemination of revolutionary political discourse, making its widespread circulation possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "military-campaigns",
+      "target": "early-modern-news-compendium",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "Military campaigns provide the raw events and reports that are systematically collected and summarized in early modern news compendia, making the compendia possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-political-discourse",
+      "target": "revolutionary-journalism",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "The comprehensive coverage of political, military, and social upheavals in the Mainzer Journal provides the substantive content and context that enables the practice of revolutionary journalism to document and advocate for change.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "military-political-chronicle",
+      "target": "military-campaigns",
+      "relation": "ENABLES",
+      "confidence": 0.9,
+      "rationale": "A military-political chronicle systematically records and interweaves military operations and political events, thereby providing the structured documentation that makes the historical analysis and understanding of military campaigns possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "revolutionary-political-chronicle",
+      "relation": "ENABLES",
+      "confidence": 0.85,
+      "rationale": "The regular publication of a revolutionary newspaper provides the raw material and ongoing reporting that can later be compiled into a comprehensive chronicle of the revolution, making the chronicle possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "christian-moral-theology",
+      "target": "moral-conflict",
+      "relation": "INFLUENCES",
+      "confidence": 0.85,
+      "rationale": "Christian moral theology provides the ethical framework and concepts (sin, grace, repentance) that shape and give rise to the internal and external struggles characteristic of moral conflict.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsthema",
+      "target": "early-modern-newspaper-content",
+      "relation": "INFLUENCES",
+      "confidence": 0.85,
+      "rationale": "The thematic spectrum of a historical newspaper (Zeitungsthema) shapes and informs the broader category of early modern newspaper content, as the specific selection and coverage of events in a given issue influences the overall understanding of what early modern newspapers contained.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsausgabe",
+      "target": "revolutionary-journalism",
+      "relation": "ENABLES",
+      "confidence": 0.85,
+      "rationale": "The regular publication format of a Zeitungsausgabe provides the necessary medium and distribution mechanism that makes the practice of revolutionary journalism possible, as it allows for the timely dissemination of political advocacy and news during revolutionary periods.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsausgabe",
+      "target": "revolutionary-political-chronicle",
+      "relation": "ENABLES",
+      "confidence": 0.85,
+      "rationale": "The regular publication of newspapers (Zeitungsausgabe) provides the medium and infrastructure for compiling and disseminating the reports and debates that constitute a Revolutionary Political Chronicle, making such a chronicle possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-german-periodical",
+      "target": "revolutionary-political-discourse",
+      "relation": "ENABLES",
+      "confidence": 0.85,
+      "rationale": "The historical German periodical as a serial publication format and journalistic practice provided the medium and platform that made the production and dissemination of revolutionary political discourse in 1848 possible.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-journalism",
+      "target": "revolutionary-political-chronicle",
+      "relation": "ENABLES",
+      "confidence": 0.85,
+      "rationale": "Revolutionary journalism, by actively producing and disseminating newspapers, provides the necessary medium and practice through which a revolutionary political chronicle can be compiled and documented.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "early-modern-news-compendium",
+      "target": "current-affairs-compendium",
+      "relation": "INFLUENCES",
+      "confidence": 0.8,
+      "rationale": "The early modern news compendium established the genre and format of systematically collecting contemporary reports, which influenced the development of the modern current affairs compendium.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-political-discourse",
+      "target": "revolutionary-political-chronicle",
+      "relation": "INFLUENCES",
+      "confidence": 0.8,
+      "rationale": "The journalistic writings of the Mainzer Journal (revolutionary-political-discourse) provide the raw material and perspective that shape the content and framing of the compiled reports and debates in the revolutionary-political-chronicle, without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "early-modern-european-military-diplomatic-intelligence",
+      "target": "military-political-chronicle",
+      "relation": "INFLUENCES",
+      "confidence": 0.8,
+      "rationale": "The systematic aggregation of military-diplomatic intelligence in early modern Europe provided the raw material and methodological precedent for the later narrative compilations that became military-political chronicles, shaping their content and structure without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "newspaper-supplement",
+      "target": "revolutionary-political-discourse",
+      "relation": "ENABLES",
+      "confidence": 0.75,
+      "rationale": "The newspaper supplement format, by providing a dedicated space for compiling diverse news and announcements, made it possible for the Mainzer Journal to produce a comprehensive collection of revolutionary political discourse in 1848.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "economic-and-industrial-history",
+      "target": "emigration-information",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Economic and industrial conditions in 19th-century Germany shaped the content and demand for emigration information, as poor economic prospects and industrial changes motivated emigration and thus the production of advisory materials.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "german-confederation-crisis",
+      "target": "emigration-information",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The political instability and conflicts of the German Confederation Crisis likely increased the demand for emigration information, as people sought to leave troubled regions, thereby shaping the content and urgency of such advisory materials.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-newspaper",
+      "target": "historical-german-periodical",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The broader concept of historical newspaper as a periodical reporting on contemporary events shapes the specific characteristics of historical German periodicals, which are a subset that also covers similar topics but with a focus on German contexts and 19th-century journalistic practices.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "historical-newspaper-content",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "A revolutionary newspaper, as a specific type of historical newspaper, shapes the content of historical newspaper editions by prioritizing political, military, and social developments, thereby influencing the broader range of topics covered.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "zeitungsausgabe",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "A revolutionary newspaper is a specific type of Zeitungsausgabe that shapes the broader concept by emphasizing its role as a democratic and revolutionary organ during the 1848/1849 revolutions, but does not strictly cause or enable it.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "historical-german-periodical",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The revolutionary newspaper, as a specific type of periodical during the 1848/1849 revolutions, likely influenced the broader category of historical German periodicals by introducing more politically engaged and democratic journalistic practices, though the influence is not strictly causal or necessary.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "regional-newspaper-content",
+      "target": "zeitungsausgabe",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The specific content of a regional newspaper shapes the character and focus of a Zeitungsausgabe, but does not strictly cause or enable its existence, as a Zeitungsausgabe can exist with different content.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-german-periodical",
+      "target": "regional-newspaper-content",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The journalistic practices and content categories of 19th-century German periodicals shaped the development and structure of regional newspaper content, though regional papers adapted these influences to local contexts.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-newspaper-content",
+      "target": "historical-german-periodical",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The specific content of a historical newspaper edition shapes the broader characteristics and coverage of a historical German periodical, as the periodical's content is an aggregate of such editions, but the relationship is not strictly causal or enabling.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "anti-romani-legislation",
+      "target": "historical-legal-systems",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Anti-Romani legislation is a specific instance within historical legal systems, and its enactment and enforcement shape the broader understanding and evolution of those legal systems, but it does not strictly cause or enable them.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "aesthetic-theory",
+      "target": "poetic-synthesis",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Aesthetic theory provides the philosophical principles and criteria that shape how diverse literary elements are integrated into a cohesive poetic work, thereby influencing poetic synthesis without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-legal-systems",
+      "target": "economic-and-industrial-history",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Historical legal systems, such as German and Roman law, shaped the regulatory framework for property rights, contracts, and corporate governance, which in turn influenced the development of economic and industrial history in 19th-century Germany.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "economic-and-industrial-history",
+      "target": "revolutionary-political-discourse",
+      "relation": "ENABLES",
+      "confidence": 0.7,
+      "rationale": "The economic and industrial developments of 19th-century Germany created the social and material conditions (e.g., industrialization, labor unrest) that made the revolutionary political discourse of 1848 possible, though the relationship is enabling rather than strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "economic-and-industrial-history",
+      "target": "revolutionary-political-chronicle",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Economic and industrial developments, such as industrialization and labor unrest, shaped the social conditions and grievances that fueled the 1848 revolutions, thereby influencing the content and context of the revolutionary political chronicle.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "moral-conflict",
+      "target": "poetic-synthesis",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Moral conflict often provides the thematic tension and ethical depth that poets synthesize into cohesive works, shaping the moral and emotional dimensions of poetic synthesis.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "military-political-chronicle",
+      "target": "moral-conflict",
+      "relation": "ENABLES",
+      "confidence": 0.7,
+      "rationale": "The detailed recording of military and political events in a chronicle provides the concrete historical context and pressures that make the emergence of moral conflicts—such as those between duty and personal ethics—possible for individuals caught in those events.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "comparative-organismal-biology",
+      "target": "scientific-treatise",
+      "relation": "ENABLES",
+      "confidence": 0.7,
+      "rationale": "The systematic findings and classifications produced by comparative organismal biology provide the foundational content that makes possible the writing of a comprehensive scientific treatise on the subject.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "philosophical-logic",
+      "target": "scientific-treatise",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Philosophical logic provides foundational principles of reasoning and argumentation that shape the systematic presentation and explanatory structure of scientific treatises, without being a strict cause or precondition.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "christian-moral-theology",
+      "target": "poetic-synthesis",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Christian moral theology provides a framework of moral themes and values that poets often integrate into their works, shaping the moral and reflective dimensions of poetic synthesis without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "newspaper-supplement",
+      "target": "revolutionary-political-chronicle",
+      "relation": "ENABLES",
+      "confidence": 0.7,
+      "rationale": "The newspaper supplement, as a format for compiling diverse news, provided a structural and logistical platform that made possible the creation of a dedicated chronicle focused on the 1848 revolutions.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "military-campaigns",
+      "target": "newspaper-supplement",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Military campaigns generate news content that newspaper supplements compile and report, shaping the supplement's coverage of political and military affairs.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "current-affairs-compendium",
+      "target": "zeitungsausgabe",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "A current affairs compendium, as a curated collection of reports, can influence the content and structure of a Zeitungsausgabe by providing a model for summarizing diverse events, though the compendium is not a strict cause or precondition for the newspaper issue.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "current-affairs-compendium",
+      "target": "historical-german-periodical",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The concept of a current affairs compendium, as a collection of contemporary reports, likely influenced the format and content of 19th-century German periodicals, which similarly aimed to cover a broad range of international and domestic events, though the relationship is one of shaping rather than strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "current-affairs-compendium",
+      "target": "early-modern-newspaper-content",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The compendium format of current affairs reports likely shaped the selection and presentation of content in early modern newspapers, but the relationship is one of influence rather than strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "current-affairs-compendium",
+      "target": "revolutionary-political-chronicle",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The general practice of compiling current affairs into compendia provides a methodological and conceptual template that shapes the specific chronicling of revolutionary events, though the latter is a distinct genre focused on upheaval.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-german-periodical",
+      "target": "early-modern-newspaper-content",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The comprehensive coverage of international politics, diplomacy, and other topics in 19th-century German periodicals likely shaped the scope and variety of content found in earlier early modern newspapers, though the influence is not strictly causal or enabling.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-political-discourse",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The revolutionary political discourse of 1848, with its debates on democracy, national unity, and constitutional reforms, shaped the political landscape and intensified the conflicts within the German Confederation around 1850, particularly the rivalry between Austria and Prussia and the push for national unity.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-journalism",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "Revolutionary journalism helped shape public opinion and nationalist demands that intensified the political tensions and rivalries within the German Confederation, thereby influencing the crisis without being a direct cause.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-political-chronicle",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The Revolutionary Political Chronicle documents the 1848 revolutions, which shaped the political landscape and intensified the rivalries and nationalistic pressures that led to the German Confederation Crisis around 1850.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "early-modern-european-military-diplomatic-intelligence",
+      "target": "military-campaigns",
+      "relation": "INFLUENCES",
+      "confidence": 0.7,
+      "rationale": "The systematic aggregation and dissemination of intelligence about military operations shapes the planning and execution of military campaigns, but does not strictly cause or enable them.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "revolutionary-newspaper",
+      "target": "regional-newspaper-content",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Revolutionary newspapers during 1848/1849 likely shaped the content and editorial priorities of regional newspapers by introducing political and revolutionary themes, but the influence is not strictly causal or enabling.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "aesthetic-theory",
+      "target": "moral-conflict",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Aesthetic theory can shape how moral conflicts are represented and perceived in art, but the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "historical-legal-systems",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Historical legal systems, especially the competing traditions of Roman and German law, shaped the constitutional and political frameworks that underlay the rivalries and unification debates within the German Confederation, thereby influencing the crisis without directly causing it.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "agricultural-and-domestic-manual",
+      "target": "economic-and-industrial-history",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Agricultural and domestic manuals provided practical knowledge and techniques that shaped labor practices and productivity in rural economies, thereby influencing the broader economic and industrial development documented in historical studies.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "economic-and-industrial-history",
+      "target": "scientific-treatise",
+      "relation": "ENABLES",
+      "confidence": 0.6,
+      "rationale": "The economic and industrial development of 19th-century Germany, including technological innovation and labor relations, created a demand for systematic scientific and engineering knowledge, which enabled the production of comprehensive scientific treatises aimed at educating and advancing industrial practice.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "economic-and-industrial-history",
+      "target": "current-affairs-compendium",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Economic and industrial developments shape the content of current affairs compendia by providing key topics for reporting, but the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "economic-and-industrial-history",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Economic and industrial developments, such as the Zollverein and industrialization, shaped the power dynamics and interests that influenced the political conflicts of the German Confederation crisis, though they were not a direct cause.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "comparative-organismal-biology",
+      "target": "agricultural-and-domestic-manual",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Comparative organismal biology provides systematic knowledge of organism structure and function that can shape the practical instructions in agricultural and domestic manuals, but the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "agricultural-and-domestic-manual",
+      "target": "scientific-treatise",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "The practical, empirical knowledge compiled in agricultural and domestic manuals provided foundational observations and methods that later shaped the systematic, theoretical approach of scientific treatises, though the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "philosophical-logic",
+      "target": "poetic-synthesis",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Philosophical logic provides principles of reasoning and structure that can shape the coherent integration of themes in poetic synthesis, but the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "philosophical-logic",
+      "target": "christian-moral-theology",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Philosophical logic provides the foundational principles of reasoning that shape the systematic reflection and argumentation within Christian moral theology, but the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "early-modern-news-compendium",
+      "target": "poetic-synthesis",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "The systematic collection of diverse reports in early modern news compendia could provide poets with a broader range of contemporary themes and cultural influences, thereby shaping the integrative approach of poetic synthesis, though the influence is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "current-affairs-compendium",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "A current affairs compendium reporting on the events of the German Confederation Crisis could shape public perception and political discourse, thereby influencing the course of the crisis, though it is not a direct cause or precondition.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "source": "zeitungsausgabe",
+      "target": "german-confederation-crisis",
+      "relation": "INFLUENCES",
+      "confidence": 0.6,
+      "rationale": "Zeitungsausgaben shape public opinion and disseminate information about political events, thereby influencing the dynamics and perception of the German Confederation Crisis, though they do not directly cause or enable the crisis itself.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash"
+    }
+  ]
+}
