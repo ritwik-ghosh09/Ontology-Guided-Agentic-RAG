@@ -515,8 +515,11 @@ import os as _os
 if not _os.environ.get("LLM_PROVIDERS"):
     _os.environ["LLM_PROVIDERS"] = "cerebras,fau,nvidia,openrouter,orcarouter"
 
-# persisted user model selection (UI "saved by default for later use")
-_MODEL_SELECTION_FILE = REPO_ROOT / ".pipeline_model.json"
+# persisted user model selection (UI "saved by default for later use");
+# CHAT_STATE_DIR relocates it (agents/state_dir.py)
+from agents.state_dir import state_path as _state_path  # noqa: E402
+
+_MODEL_SELECTION_FILE = _state_path(REPO_ROOT / ".pipeline_model.json")
 _SEL_FILE_LOCK = threading.Lock()
 
 

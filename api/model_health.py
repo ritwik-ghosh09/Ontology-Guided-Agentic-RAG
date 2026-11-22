@@ -46,8 +46,10 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from agents.state_dir import state_path
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-HEALTH_FILE = REPO_ROOT / ".model_health.json"
+HEALTH_FILE = state_path(REPO_ROOT / ".model_health.json")
 FIXTURE = Path(__file__).resolve().parent / "probe_evidence.json"
 STALE_S = 7 * 24 * 3600.0          # a passing probe is trusted for a week
 QUICK_WALL_S = 90.0                # the pipeline's structured-call timeout

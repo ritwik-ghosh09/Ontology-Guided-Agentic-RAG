@@ -72,14 +72,11 @@ api/api.pid
 *.pid
 :memory:*
 
-# LaTeX intermediates (compile.sh regenerates them; PDFs are kept)
-thesis-templates-master/build/*.aux
-thesis-templates-master/build/*.bbl
-thesis-templates-master/build/*.bcf
-thesis-templates-master/build/*.blg
-thesis-templates-master/build/*.out
-thesis-templates-master/build/*.run.xml
-thesis-templates-master/build/*.toc
-thesis-templates-master/build/*.lof
-thesis-templates-master/build/*.lot
-thesis-templates-master/build/biber.out
+# Thesis LaTeX sources and their editor task stay local (user, 2026-11-22);
+# .vscode/tasks.json only runs thesis-templates-master/compile.sh --watch
+thesis-templates-master/
+.vscode/
+
+# Docker chat runtime state (bind-mounted at /state; the folder itself is kept)
+.chat-state/*
+!.chat-state/.gitkeep

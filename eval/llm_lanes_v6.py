@@ -51,7 +51,10 @@ import httpx
 logger = logging.getLogger("llm_lanes_v6")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-USAGE_FILE = Path(__file__).resolve().parent / "_llm_usage_v6.json"
+# CHAT_STATE_DIR (agents/state_dir.py) moves the ledger next to the chat's
+# other runtime state, e.g. onto the Docker volume
+USAGE_FILE = (Path(os.environ["CHAT_STATE_DIR"]) if os.getenv("CHAT_STATE_DIR", "").strip()
+              else Path(__file__).resolve().parent) / "_llm_usage_v6.json"
 
 GROQ_MODEL = "qwen/qwen3.8-27b"
 QWENCLOUD_MODEL = "qwen3.8-flash"

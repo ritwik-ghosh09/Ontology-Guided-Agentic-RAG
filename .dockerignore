@@ -1,0 +1,26 @@
+# Build context = only what the chat image copies (allowlist). Keeps the
+# corpus, the Qdrant storages, .env, the venv and the eval results out of the
+# context and the image.
+*
+!requirements-chat.txt
+!docker/prefetch_models.py
+!fau-llm-api.py
+!agents/
+!api/
+!retrieval/
+!frontend/
+!config/
+!ingestion/run_ingestion.py
+!eval/llm_lanes_v6.py
+!visualization/concept_pipeline/out/v4_nodes.json
+!visualization/concept_pipeline/out/causal_edges.json
+!visualization/concept_pipeline/out/v4_3/aura_export.json
+
+**/__pycache__
+**/*.pyc
+api/api.pid
+# never in the image (also outside the allowlist): thesis sources, data, secrets
+thesis-templates-master/
+dta_corpus/
+qdrant_l2_storage/
+.env

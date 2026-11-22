@@ -38,6 +38,8 @@ if str(REPO_ROOT / "eval") not in sys.path:
 
 import llm_lanes_v6 as L  # noqa: E402
 
+from agents.state_dir import state_path  # noqa: E402
+
 # Groq: logical id = Groq id (live catalog 2026-10-20). Input limit = what
 # one key's 8k TPM window admits next to the output cap (a larger prompt is
 # "too large" for every key) — the Tier-2 Reflector sizes its batches by it.
@@ -51,7 +53,7 @@ GROQ_CONTEXT = int(L.GROQ_TPM * L.TPM_SAFETY) - L.GROQ_MAX_OUT
 # no context windows, so only known ones are given (others: the client's
 # 32k fallback)
 ACADEMIC_CONTEXT = {"glm-5.3-flash": 1_000_000}
-AC_CATALOG_FILE = REPO_ROOT / ".academiccloud_models.json"
+AC_CATALOG_FILE = state_path(REPO_ROOT / ".academiccloud_models.json")
 AC_CATALOG_TTL = 24 * 3600.0
 MAX_TOKENS = {"groq": L.GROQ_MAX_OUT, "academiccloud": 3000}
 TIMEOUT = {"groq": 180.0, "academiccloud": L.ACADEMIC_TIMEOUT}

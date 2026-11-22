@@ -141,6 +141,17 @@ LINK_LOSS_MODE = os.getenv("LINK_LOSS_MODE", "dissipate").lower()
 ONTOLOGY_GRAPH = os.getenv("ONTOLOGY_GRAPH", "v4").lower()
 V2_SNAPSHOT_DIR = (Path(__file__).resolve().parent.parent
                    / "visualization/concept_pipeline/out/v2")
+# v4 without a reachable Aura instance (the Ontology_v4 instance no longer
+# resolves, 2026-11-22): out/v4_3/aura_export.json is the GraphStore
+# snapshot every v7_ext run recorded from Aura
+# (eval/test/results/*-eval_v7_ext.graph.json, 2026-11-10/11, identical in
+# all eight runs) — the same node and edge rows, in Neo4j's order.
+# ONTOLOGY_SOURCE: auto (default) = Neo4j, the export when NEO4J_URI2 is
+# unset or Neo4j cannot be reached; neo4j = never the export; local =
+# always the export
+ONTOLOGY_SOURCE = os.getenv("ONTOLOGY_SOURCE", "auto").lower()
+V4_EXPORT = (Path(__file__).resolve().parent.parent
+             / "visualization/concept_pipeline/out/v4_3/aura_export.json")
 _CAUSAL_WALK: dict[str, tuple[str, frozenset | None]] = {
     "none": ("forward", None),
     "effects": ("forward", None),
@@ -473,7 +484,9 @@ _EDGE_PROPS = (
 
 class GraphStore:
     """Loads the :MetaTheme union graph once, in memory — from Neo4j Aura,
-    or for ONTOLOGY_GRAPH=v2 from the local snapshot ``out/v2``."""
+    for ONTOLOGY_GRAPH=v2 from the local snapshot ``out/v2``, and for v4
+    from the Aura export ``out/v4_3/aura_export.json`` when Neo4j is unset
+    or unreachable (``ONTOLOGY_SOURCE``)."""
 
     def __init__(self, driver=None, database: str | None = None):
         self._snapshot: GraphSnapshot | None = None
@@ -503,7 +516,8 @@ class GraphStore:
             user, password = os.getenv("NEO4J_USER"), os.getenv("NEO4J_PASSWORD")
             default_db = os.getenv("NEO4J_DATABASE", "neo4j")
         self.database = database or default_db
-        if driver is None:
+        # v4 without NEO4J_URI2 reads the local export (ONTOLOGY_SOURCE)
+        if driver is None and not (ONTOLOGY_GRAPH == "v4" and not uri):
             driver = GraphDatabase.driver(uri, auth=(user, password))
         self.driver = driver
 
@@ -533,22 +547,55 @@ class GraphStore:
                  for e in links]
         return rows, edges
 
+    @staticmethod
+    def _rows_from_export(path: Path) -> tuple[list[dict], list[dict]]:
+        """Node and edge rows of a GraphStore export ({"nodes": {id: row}
+        | [row], "edges": [row]}), exactly as the Neo4j queries return
+        them."""
+        import json
+
+        data = json.loads(path.read_text(encoding="utf-8"))
+        nodes = data["nodes"]
+        rows = [dict(n) for n in (nodes.values() if isinstance(nodes, dict)
+                                  else nodes)]
+        return rows, [dict(e) for e in data["edges"]]
+
+    def _rows_from_neo4j(self) -> tuple[list[dict], list[dict]]:
+        q_nodes = "MATCH (m:MetaTheme) RETURN " + ", ".join(
+            f"m.{p} AS {p}" for p in _NODE_PROPS)
+        q_edges = (
+            "MATCH (a:MetaTheme)-[r]->(b:MetaTheme) "
+            "RETURN a.concept_id AS source, b.concept_id AS target, "
+            "type(r) AS rel, " + ", ".join(
+                f"r.{p} AS {p}" for p in _EDGE_PROPS))
+        with self.driver.session(database=self.database) as s:
+            rows = [dict(rec) for rec in s.run(q_nodes)]
+            edges = [dict(r) for r in s.run(q_edges)]
+        return rows, edges
+
     def _load(self) -> GraphSnapshot:
+        export = f"local export out/v4_3/{V4_EXPORT.name}"
         if ONTOLOGY_GRAPH == "v2":
             rows, edges = self._rows_from_snapshot(V2_SNAPSHOT_DIR)
             source = f"local snapshot out/{V2_SNAPSHOT_DIR.name}"
+        elif ONTOLOGY_GRAPH == "v4" and (
+                ONTOLOGY_SOURCE == "local"
+                or (ONTOLOGY_SOURCE == "auto" and self.driver is None)):
+            rows, edges = self._rows_from_export(V4_EXPORT)
+            source = export
         else:
-            q_nodes = "MATCH (m:MetaTheme) RETURN " + ", ".join(
-                f"m.{p} AS {p}" for p in _NODE_PROPS)
-            q_edges = (
-                "MATCH (a:MetaTheme)-[r]->(b:MetaTheme) "
-                "RETURN a.concept_id AS source, b.concept_id AS target, "
-                "type(r) AS rel, " + ", ".join(
-                    f"r.{p} AS {p}" for p in _EDGE_PROPS))
-            with self.driver.session(database=self.database) as s:
-                rows = [dict(rec) for rec in s.run(q_nodes)]
-                edges = [dict(r) for r in s.run(q_edges)]
-            source = f"Neo4j {self.database}"
+            from neo4j.exceptions import DriverError, Neo4jError
+
+            try:
+                rows, edges = self._rows_from_neo4j()
+                source = f"Neo4j {self.database}"
+            except (DriverError, Neo4jError, OSError) as exc:
+                if not (ONTOLOGY_GRAPH == "v4" and ONTOLOGY_SOURCE == "auto"):
+                    raise
+                logger.warning("Neo4j unreachable (%s: %s) — Ontology v4.3 "
+                               "from the %s", type(exc).__name__, exc, export)
+                rows, edges = self._rows_from_export(V4_EXPORT)
+                source = export
         nodes: dict[str, dict] = {}
         parents, children = [], []
         children_of: dict[str, list[str]] = {}

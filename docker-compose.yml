@@ -1,38 +1,40 @@
+# Chat UI + Layer-2 index. Start with ./run_chat.sh, which also checks .env,
+# reuses a Layer-2 Qdrant that already runs on this machine and waits until
+# the pipeline is ready. Plain `docker compose up -d` works on a fresh machine.
+#
+# External services (Neo4j AuraDB, Qdrant Cloud, the LLM gateways) are reached
+# with the credentials in .env; see README.md "Required access".
+name: ontology-guided-rag
+
 services:
-  qdrant:
-    image: qdrant/qdrant:latest
+  chat:
+    build: .
+    image: ontology-guided-rag-chat:latest
+    env_file: .env
+    environment:
+      # the Layer-2 Qdrant: the qdrant-l2 service below unless run_chat.sh
+      # found one already running (then it points this elsewhere)
+      L2_QDRANT_URL: ${L2_QDRANT_URL_DOCKER:-http://qdrant-l2:6333}
     ports:
-      - "6333:6333"
-      - "6334:6334"
+      - "${CHAT_BIND:-127.0.0.1}:${CHAT_PORT:-8070}:8070"
     volumes:
-      - ./qdrant_storage:/qdrant/storage
+      # model selection, probe results, catalog cache, LLM usage ledger
+      - ./.chat-state:/state
+      # the DTA corpus as Markdown (read-only): the Graph Retriever's
+      # document cards and the chunk summaries of Layer 2 come from it
+      - ${DTA_CORPUS_DIR:-./dta_corpus}:/app/dta_corpus:ro
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     restart: unless-stopped
 
-  # Layer-2 raw-chunk index (2026-10-18): `chunks_raw`, built by
-  # ingestion/ingest_raw_chunks.py; the pipeline reads it via L2_QDRANT_URL
-  # (default http://127.0.0.1:6343). Layer 1 / ontology stay on Qdrant Cloud.
+  # Layer-2 raw-chunk index (collections chunks_raw + chunks_ctx, ~9.6 GB),
+  # built by ingestion/ingest_raw_chunks.py and ingest_context_chunks.py.
+  # Port 6343 (L2_PORT) is published on localhost so the host-side scripts (ingestion,
+  # eval) reach the same index; it also keeps a second Qdrant from opening
+  # the same storage.
   qdrant-l2:
     image: qdrant/qdrant:v1.19.0
     ports:
-      - "127.0.0.1:6343:6333"
-      - "127.0.0.1:6344:6334"
+      - "127.0.0.1:${L2_PORT:-6343}:6333"
     volumes:
-      - ./qdrant_l2_storage:/qdrant/storage
-    restart: unless-stopped
-
-  app:
-    build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./ontology:/app/ontology
-      - ./dta_corpus:/app/dta_corpus
-    environment:
-      - QDRANT_URL=http://qdrant:6333
-      - OLLAMA_HOST=http://host.docker.internal:11434
-      - LLM_MODEL=qwen2.5:7b
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    depends_on:
-      - qdrant
+      - ${L2_STORAGE_DIR:-./qdrant_l2_storage}:/qdrant/storage
     restart: unless-stopped

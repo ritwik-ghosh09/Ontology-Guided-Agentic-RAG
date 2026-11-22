@@ -1,42 +1,24 @@
-rdflib>=7.0
-qdrant-client>=1.12
-python-dotenv>=1.0
-fastembed>=0.4
-requests>=2.31
-httpx>=0.27
-openai>=1.40
-ollama>=0.2
-numpy>=1.26
-scikit-learn>=1.4
-spacy>=3.7
-pyvis>=0.3
-langgraph>=0.2
-langchain-core>=0.3
-langchain-ollama>=0.2
-fastapi>=0.111
-uvicorn[standard]>=0.30
-websockets>=12.0
-pydantic>=2.7
+# Everything: the chat UI plus the offline pipelines (ingestion, ontology
+# construction, evaluation, figures). The chat alone needs only
+# requirements-chat.txt.
+-r requirements-chat.txt
 
-# Description/Topics clustering visualization (visualization/)
-# jina-embeddings-v3 needs trust_remote_code + einops; ST>=3.1 supports truncate_dim.
-# Pin transformers/ST/tokenizers: jina-v3's remote model code is incompatible with
-# transformers 5.x (AttributeError all_tied_weights_keys), so keep the 4.44/3.1 line.
-sentence-transformers==3.1.1
-transformers==4.44.2
-tokenizers==0.19.1
-einops>=0.8
+# ingestion (ingestion/, data-processing/)
+ollama>=0.2
+spacy>=3.7
+
+# ontology construction (visualization/concept_pipeline/) -> Neo4j AuraDB
+scikit-learn>=1.4
 umap-learn>=0.5
 hdbscan>=0.8.33
+leidenalg>=0.10
+python-igraph>=0.11
+statsmodels>=0.14
+
+# visualization + evaluation (visualization/, eval/)
 dash>=2.17
 plotly>=5.22
 pandas>=2.2
 pyarrow>=16.0
-
-# Cross-domain concept ontology pipeline (visualization/concept_pipeline/) -> Neo4j AuraDB.
-neo4j>=5.20
-
-# v2 ontology pipeline: graph clustering + causal time-series
-leidenalg>=0.10
-python-igraph>=0.11
-statsmodels>=0.14
+matplotlib>=3.8
+pyvis>=0.3

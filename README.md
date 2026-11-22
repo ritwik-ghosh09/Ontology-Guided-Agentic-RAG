@@ -67,8 +67,8 @@ cited answer and the route each sub-question took through the ontology.
 | Ingestion | `data-processing/`, `ingestion/` |
 
 Also included: `eval/` (dataset generation, evaluation runs and results),
-`visualization/` (figure scripts), `thesis-templates-master/` (thesis LaTeX
-sources).
+`visualization/` (figure scripts), and the container setup (`Dockerfile`,
+`docker-compose.yml`, `run_chat.sh`, `docker/`).
 
 ## Required access
 
@@ -78,9 +78,10 @@ The chat UI needs these services. Put the credentials in `.env`; see
 | Service | Used for | Variables | Needed |
 |---|---|---|---|
 | **FAU LLM gateway** (`hub.nhr.fau.de/api/llmgw/v1`) | all agent LLM calls (default `deepseek-ai/DeepSeek-V4-Flash-0731`, also `gpt-oss-120b` and others); query embeddings `Qwen/Qwen3-Embedding-4B` for Layer 2 | `OPENAI_API_KEY` | yes |
-| **Neo4j AuraDB** | Ontology v4.3 graph (themes, sub-themes, links, documents) | `NEO4J_URI2`, `NEO4J_USER2`, `NEO4J_PASSWORD2` | yes |
+| Neo4j AuraDB | Ontology v4.3 graph (themes, sub-themes, links, documents). Unset or unreachable: the bundled export `visualization/concept_pipeline/out/v4_3/aura_export.json`, the same graph as Aura served it during the evaluation runs | `NEO4J_URI2`, `NEO4J_USER2`, `NEO4J_PASSWORD2`, `ONTOLOGY_SOURCE` (`auto` / `neo4j` / `local`) | no |
 | **Qdrant Cloud** | Layer-1 summary vectors (`descriptions`) and theme vectors (`metatheme_concepts`) | `QDRANT_URL`, `QDRANT_API_KEY` | yes |
 | **Local Qdrant** (Layer 2) | raw-chunk index `chunks_raw` + `chunks_ctx`, 471,594 points each (~9.6 GB) | `L2_QDRANT_URL` (default `http://127.0.0.1:6343`) | yes |
+| **DTA corpus** as Markdown in `dta_corpus/` (~1.9 GB) | document cards (title, author, year, description) the Reflector selects from; chunk summaries of Layer 2 | `DTA_CORPUS_DIR` (Docker only, default `./dta_corpus`) | yes |
 | NVIDIA NIM | LLM failover, more models in the menu | `NVIDIA_API_KEY` | no |
 | Groq | more models in the menu | `GROQ_API_KEY1` … `GROQ_API_KEY4` | no |
 | AcademicCloud (GWDG) | more models in the menu | `ACADEMICCLOUD_API_KEY`, `ACADEMICCLOUD_BASE_URL` | no |
@@ -91,26 +92,78 @@ and the ontology), `jinaai/jina-reranker-v2-base-multilingual` (ONNX
 cross-encoder), `Qdrant/bm42-all-minilm-l6-v2-attentions` and `Qdrant/bm25`
 (sparse vectors).
 
-The databases are not part of this repository. The Neo4j graph and the Qdrant
+The vector stores and the corpus are not part of this repository. The Qdrant
 Cloud collections must be provided by their owner; ask the author for access.
-The Layer-2 index can be rebuilt from the DTA corpus (see
+The ontology graph ships with the repository (see the Neo4j row above). The
+Markdown corpus is produced from the DTA texts by
+`data-processing/`, and the Layer-2 index can be rebuilt from it (see
 [Rebuilding the indexes](#rebuilding-the-indexes)).
 
-## Installation
+## Quick start (Docker)
+
+The only thing the host needs is Docker with the compose plugin. If Docker is
+missing on Linux, the script offers to install it.
+
+```bash
+git clone https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG.git
+cd Ontology-Guided-Agentic-RAG
+cp .env.example .env          # fill in the keys of "Required access"
+./run_chat.sh                 # build, start, wait until ready, open the UI
+```
+
+The UI opens at <http://127.0.0.1:8070>. If that port is taken, the script
+uses the next free one and prints it. On the first run the image builds in
+about 10 minutes and takes about 6 GB. After that, only changed layers
+rebuild. `./run_chat.sh stop | restart | status | logs` manages the
+containers.
+
+The image has four layers:
+
+| Layer | Contents |
+|---|---|
+| OS | `python:3.12-slim`, `libgomp1`, `curl`, `tini` |
+| Python | the pinned packages of `requirements-chat.txt` (CPU-only `torch`) |
+| models | jina-embeddings-v3, BM42, BM25 and jina-reranker-v2, downloaded at build time; at run time the container works offline (`HF_HUB_OFFLINE=1`) |
+| app | `agents/`, `retrieval/`, `api/`, `frontend/`, `config/`, `fau-llm-api.py`, the Ontology v4.3 node and link files |
+
+`docker-compose.yml` runs two services. `chat` reads `.env` at run time, so
+no credential is baked into the image. `qdrant-l2` serves the Layer-2 index
+from `./qdrant_l2_storage`, published on `127.0.0.1:6343`. If a Qdrant with
+`chunks_raw` already listens on port 6343, the script reuses it instead of
+opening the same storage a second time. The chat's runtime state (model
+selection, model probes, LLM usage ledger) lives in `./.chat-state/`. Plain
+`docker compose up -d` also works, but skips these checks.
+
+### Docker build: buildx
+
+BuildKit, which comes with the `buildx` plugin, is the recommended builder.
+It builds faster and caches better, and Docker has deprecated the legacy
+builder. Docker Desktop (macOS, Windows) already includes it. On Linux,
+install it once:
+
+```bash
+sudo apt-get install docker-buildx          # Ubuntu / Debian (docker.io package)
+sudo apt-get install docker-buildx-plugin   # Docker CE from download.docker.com
+docker buildx version                       # check
+```
+
+Without buildx, `run_chat.sh` builds with the legacy builder by itself and
+prints a short notice. The image is the same either way. Plain
+`docker compose build` also works without buildx: Compose falls back to its
+built-in builder and warns that buildx is missing.
+
+## Local install (Python)
 
 Requirements: Python 3.12, about 8 GB RAM (the jina-v3 model and the
 cross-encoder run on CPU), and the access listed above.
 
 ```bash
-git clone https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG.git
-cd Ontology-Guided-Agentic-RAG
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env          # then fill in the keys
+pip install -r requirements-chat.txt   # chat only; requirements.txt = everything
+cp .env.example .env                   # then fill in the keys
 
 # Layer-2 index: a local Qdrant on port 6343 with the chunks_raw collection
-docker run -d --name thesis-qdrant-l2 -p 127.0.0.1:6343:6333 \
-  -v "$PWD/qdrant_l2_storage:/qdrant/storage" qdrant/qdrant:v1.19.0
+docker compose up -d qdrant-l2
 
 uvicorn api.main:app --port 8070
 ```
@@ -118,6 +171,8 @@ uvicorn api.main:app --port 8070
 Open <http://127.0.0.1:8070>. The first start loads the graph snapshot and the
 local models (a few minutes when they are downloaded for the first time);
 `/api/health` reports `"pipeline": "ready"` when the pipeline is built.
+`requirements.txt` adds the packages of the offline pipelines (ingestion,
+ontology construction, evaluation, figures).
 
 ## Rebuilding the indexes
 

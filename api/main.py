@@ -115,9 +115,14 @@ for _k, _v in _IGNORED_SWITCHES.items():
     logger.warning("%s=%s ignored: the chat serves the pipeline's defaults "
                    "(CHAT_KEEP_SWITCH_ENV=1 keeps it)", _k, _v)
 
-PIDFILE = REPO_ROOT / "api" / "api.pid"
-DEFAULT_HOST = "127.0.0.1"
-DEFAULT_PORT = 8070
+from agents.state_dir import state_path  # noqa: E402
+
+# runtime state: CHAT_STATE_DIR relocates the pidfile (agents/state_dir.py);
+# CHAT_HOST / CHAT_PORT set the address of `python -m api.main` (the Docker
+# image serves on 0.0.0.0)
+PIDFILE = state_path(REPO_ROOT / "api" / "api.pid")
+DEFAULT_HOST = os.getenv("CHAT_HOST", "127.0.0.1")
+DEFAULT_PORT = int(os.getenv("CHAT_PORT", "8070"))
 
 app = FastAPI(title="Ontology-Guided Agentic RAG")
 app.add_middleware(
