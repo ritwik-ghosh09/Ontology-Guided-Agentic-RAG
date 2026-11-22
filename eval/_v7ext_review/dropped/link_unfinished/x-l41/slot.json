@@ -1,0 +1,52 @@
+{
+ "slot_id": "x-l41",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "moral-and-religious-instruction__1_moral-theology"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Die Salbung Christi durch eine Frau im Hause Simons und die Frage, ob die Salbende Maria Magdalena war",
+ "anchor_terms": [
+  [
+   "Magdalen"
+  ],
+  [
+   "Simon"
+  ],
+  [
+   "Salb",
+   "unct",
+   "unxit"
+  ],
+  [
+   "Christus",
+   "Christo",
+   "Jesus"
+  ]
+ ],
+ "linking_entity": "Salbung Christi im Hause Simons",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md"
+  ],
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas01_1686.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#686"
+  ],
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas01_1686.md#727"
+  ]
+ }
+}

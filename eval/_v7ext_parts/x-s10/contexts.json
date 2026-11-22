@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_bayerische279_1850.md#3",
+  "file": "dta_corpus/Zeitung/politik/nn_bayerische279_1850.md",
+  "title": "Die Bayerische Presse – Chronik der Revolution von 1850, militärischer Auseinandersetzungen und religiöser Kontroversen",
+  "author": null,
+  "year": 1850,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "diplomatic-military-chronicles__0_political-and-cultural-affairs",
+  "chunk_summary": "Zusammenarbeit von Taxis‑Korps und österreichischem Korps; preußische Besetzung der Eisenbahn in Kurhessen",
+  "text": "Sie stehen aber schon geraume Zeit mit dem Korps des Fürsten von Taxis in Verbindung und sind nur wenige Stunden von hier entfernt. Fulda, 18. Nov. Ich habe, wie gestern, nichts oder wenig Neues zu schreiben. Die Truppen liegen ruhig in ihren Kantonnement, welche ich vorgestern andeutete. Das österreichische Korps ist zwar nicht, wie bestimmt war, dem Taxischen auf der Schlüchtern = Fuldaer Straße nachgerückt, weil namentlich die Gegend von Neuhof seither schon durch starke Truppenanhaufungen besetzt war; allein es steht doch mit demselben in Linie und in engster Verbindung. Weihers, Brückenau ec. sind stark besetzt. Beide Korps sind schlagfertig und zu jeder Operation bereit. Aus Kassel erhalten wir Nachrichten, welche noch immer auf feindliche Gesinnungen der Preußen deuten. Sie haben sich der Eisenbahn gewaltsam und wider Willen der Regierung bemächtigt, verfahren also fortwährend usurpatorisch im Lande. Die Eisenbahndirektion widersetzte sich, und berief sich auf das Ministerium. Der preußische Kommandant aber erklärte kurz, er sei jetzt Herr hier und werde die Bahn sprengen, sobald man den Truppen des Bundes Lebensmittel auf der Bahn zukommen lasse, oder gar sie selbst darauf befördere."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_bayerische270_1850.md#6",
+  "file": "dta_corpus/Zeitung/politik/nn_bayerische270_1850.md",
+  "title": "Die Bayerische Presse – Analyse der preußischen Besetzung Kurhessens und der Bundesreaktionen",
+  "author": null,
+  "year": 1850,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle",
+  "chunk_summary": "Militärische Operationen in Kurhessen: Diversion bei Fulda und Truppenankünfte",
+  "text": "-- Generalleutnant und Staatsrat im ordentlichen Dienste v. Lesuire, auch bekanntlich Kommandant der zweiten Armeedivision der Meinarmee, hat aus Gesundheitsrücksichten um Pensionierung eingegeben. Die Ereignisse in Kurhessen. Schlüchtern, 8. Nov. 7 Uhr Abends. Heute hat der kommandierende General der Bundestruppen, Fürst von Turm und Taxis, eine Diversion gegen Fulda gemacht. Die erste Division ist auf der Straße von Neuhof, die zweite Division gleichzeitig auf der Straße von Brückenau vorgerückt. Das Resultat dieser Bewegung ist uns noch nicht bekannt; doch muß etwas vorgefallen sein, weil der sonst Morgens hier eintreffende Eilwagen von Fulda noch nicht da ist. Wir sehen mit großer Spannung diese Nacht oder morgen Nachrichten von dort entgegen. Indessen ist heute der General Haller v. Hallerstein mit einem Korps Truppen aller Waffen ( 3 Schwadronen vom 1. Cheveauxlegersregiment aus Zweibrücken, 1 Bataillon und 8 Geschützen ) von Gelnhausen her hier angelangt, so daß nun unser seit einigen Tagen ganz geräumtes Städtchen wieder besetzt ist."
+ }
+]

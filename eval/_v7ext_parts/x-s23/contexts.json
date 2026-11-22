@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/mathematik/gauss_theoria_1831.md#8",
+  "file": "dta_corpus/Wissenschaft/mathematik/gauss_theoria_1831.md",
+  "title": "Theoria residuorum biquadraticorum",
+  "author": null,
+  "year": 1831,
+  "category": "Wissenschaft/mathematik",
+  "role": "evidence",
+  "node": "systematic-treatises__0_algebraic-logic-expositions",
+  "chunk_summary": "Charakterisierung biquadratischer Reste und Reziprozitätsgesetz für komplexe Primzahlen",
+  "text": "Offenbar bezieht sich der Charakter 0 auf die biquadratischen Reste, die übrigen auf die biquadratischen Nichtreste, und zwar so, daß dem Charakter 2 zugleich quadratische Reste, den Charaktern 1 und 3 hingegen quadratische Nichtreste entsprechen. Man erkennt leicht, daß es hauptsächlich darauf ankommt, diesen Charakter bloß für solche Werte von k bestimmen zu können, die selbst komplexe Primzahlen sind, und hier führt sogleich die Induktion zu höchst einfachen Resultaten. Wird zuerst k = 1 + i gesetzt, so zeigt sich, daß der Charakter dieser Zahl allemal √ _1/8_ (-- aa + 2ab -- 3bb + 1) (mod. 4) wird, und ähnliche Ausdrücke finden sich für die Fälle k = 1 -- i, k = -- 1 + i, k = -- 1 -- i. Ist hingegen k = α + ϐ i eine solche Primzahl, wo α ungerade und ϐ gerade ist, so ergibt sich durch die Induktion sehr leicht ein dem Fundamentaltheorem für die quadratischen Reste ganz analoges Reziprozitätsgesetz, welches am einfachsten auf folgende Art ausgedrückt werden kann: Wenn sowohl α + ϐ -- 1 als a + b -- 1 durch 4 teilbar sind (auf welchen Fall alle übrigen leicht zurückgeführt werden können), und der Charakter der Zahl α + ϐ i in Beziehung auf den Modulus a + b i durch l, hingegen der Charakter von a + b i in Beziehung auf den Modulus α + ϐ i durch i bezeichnet wird: so ist λ = ι, wenn zugleich eine der Zahlen ϐ, b (oder beide) durch 4 teilbar ist, hingegen l = i +/- 2, wenn keine der Zahlen ϐ, b durch 4 teilbar ist."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/mathematik/hilbert_mathematische_1900.md#27",
+  "file": "dta_corpus/Wissenschaft/mathematik/hilbert_mathematische_1900.md",
+  "title": "Nachrichten der mathematisch‑physikalischen Klasse der Königlichen Gesellschaft der Wissenschaften zu Göttingen (1900)",
+  "author": null,
+  "year": 1900,
+  "category": "Wissenschaft/mathematik",
+  "role": "evidence",
+  "node": "systematic-treatises__1_systematic-mathematics-texts",
+  "chunk_summary": "Verallgemeinerung der Primzahlverteilung auf Ideale in Zahlkörpern und Reziprozitätsgesetze",
+  "text": "Vgl. P. Stäckel: Über Goldbach's empirisches Theorem. Nachrichten der K. Ges. d. Wiss. zu Göttingen 1896 und Landau, ebenda 1900. Aber von nicht geringerem Interesse und vielleicht von noch größerer Tragweite erscheint mir die Aufgabe, die für die Verteilung der rationalen Primzahlen gewonnenen Resultate auf die Theorie der Verteilung der Primideale in einem gegebenen Zahlkörper k zu übertragen -- eine Aufgabe, die auf das Studium der dem Zahlkörper zugehörigen Funktion [Formel] hinausläuft, wo die Summe über alle Ideale j des gegebenen Zahlkörpers k zu erstrecken ist und n(j) die Norm des Ideals j bedeutet. Ich nenne noch drei speziellere Probleme aus der Zahlentheorie, nämlich eines über die Reziprozitätsgesetze, eines über diophantische Gleichungen und ein drittes aus dem Gebiete der quadratischen Formen. 9. Beweis des allgemeinsten Reziprozitätsgesetzes im beliebigen Zahlkörper. Für einen beliebigen Zahlkörper soll das Reziprozitätsgesetz der l ten Potenzreste bewiesen werden, wenn l eine ungerade Primzahl bedeutet und ferner, wenn l eine Potenz von 2 oder eine Potenz einer ungeraden Primzahl ist. Die Aufstellung des Gesetzes, so- wie die wesentlichen Hilfsmittel zum Beweise desselben werden sich, wie ich glaube, ergeben, wenn man die von mir entwickelte Theorie des Körpers der l ten Einheitswurzeln und meine Theorie des relativ - quadratischen Körpers in gehöriger Weise verallgemeinert. Bericht der Deutschen Mathematiker - Vereinigung über die Theorie der algebraischen Zahlkörper, Bd. IV,"
+ }
+]

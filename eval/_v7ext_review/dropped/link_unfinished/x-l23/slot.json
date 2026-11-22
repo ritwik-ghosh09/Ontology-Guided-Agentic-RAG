@@ -1,0 +1,54 @@
+{
+ "slot_id": "x-l23",
+ "mode": "link",
+ "parents": [
+  "state-affairs-compilation",
+  "bavarian-political-chronicle"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "General Willisen: als Oberkommandeur der schleswig-holsteinischen Armee 1850 (Armeebericht über die Tage von Idstedt) und als militärischer Schriftsteller 1831 (Aufsätze zum polnisch-russischen Krieg)",
+ "anchor_terms": [
+  [
+   "Willisen"
+  ],
+  [
+   "General",
+   "Major",
+   "Oberkommandeur"
+  ],
+  [
+   "Krieg",
+   "Schlacht"
+  ],
+  [
+   "Truppen",
+   "Armee",
+   "Heer"
+  ]
+ ],
+ "linking_entity": "General Willisen",
+ "linking_entity_kind": "person",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#2"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#35",
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#36"
+  ]
+ }
+}

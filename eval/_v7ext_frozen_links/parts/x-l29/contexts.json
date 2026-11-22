@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md#87",
+  "file": "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md",
+  "title": "Kosmos: Historische Entwicklung der Astronomie und Naturphilosophie von der Antike bis zum 19. Jahrhundert",
+  "author": "Alexander von Humboldt",
+  "year": 1850,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+  "chunk_summary": "Versuche zur Unterscheidung von Emissions‑ und Wellentheorie mittels Lichtgeschwindigkeit in Wasser",
+  "text": "Über die im Texte erwähnte Hypothese, nach welcher das Sonnenlicht unserem Polarlicht analog ist, s. Sir John Herschel, Results of Astron. Observ. at the Cape of Good Hope 1847 p. 351. Der scharfsinnigen Anwendung eines durch Breguet vervollkommneten Wheatstonischen Drehungs-Apparats, um zwischen der Emissions- und Undulations-Theorie zu entscheiden, da nach der ersteren das Licht schneller, nach der zweiten langsamer durch Wasser als durch Luft geht, hat Arago schon in den Comtes rendus T. VII. 1838 p. 956 erwähnt. (Vergl. Comtes rendus pour 1850 T. XXX. p. 489-495 und 556.) (S. 96.) Steinheil in Schumacher's Astr. Nachr. No. 679 (1849) S. 97-100; Walker in den Proceedings of the American Philosophical Society Vol. V. p. 128. (Vergl. ältere Vorschläge von Pouillet in den Comtes rendus T. XIX. p. 1386.) Noch neuere sinnreiche Versuche von Mitchel, Direktor der Sternwarte von Cincinnati (Gould's Astron. Journal Dec. 1849 p. 3: ohne the velocity of the electr. Waffe), und von Fizeau und Gounelle zu Paris (April 1850) entfernen sich zugleich von Wheatstone's und Walker's Resultaten. Auffallende Unterschiede von Leitung durch Eisen und Kupfer zeigen die Versuche in den Comtes rendus T. XXX. p. 439. (S. 96.) S. Poggendorff in seinen Annalen Bd. LXXIII. 1848 S. 337 und Pouillet, Comtes rendus T. XXX. p. 501. (S. 96.) Riß in Poggend."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#374",
+  "file": "dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md",
+  "title": "Gesammelte Abhandlungen und Vorträge über Elektrizität, Thermodynamik und Telegraphie",
+  "author": "Werner Siemens",
+  "year": 1881,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "physical-sciences__0_electrical-phenomena-and-technology",
+  "chunk_summary": "Vergleich mit Kirchhoff, Wheatstone, Fizeau; Schlussfolgerung konstanter Geschwindigkeit in Leitern",
+  "text": "Kirchhof hat unter Zugrundelegung des Webärschen Fundamentalgesetzes für die Bewegung der Elektrizität die Zahl 41000 Meilen für die Geschwindigkeit der Elektrizität in Leitern durch Rechnung gefunden und ist dabei zu dem Resultat gekommen, dass diese Geschwindigkeit gleich groß in allen Leitern sein müsse. Unsere Messungen schließen sich dem Kirchhoffschen Werte wenigstens weit näher an, wie dem von Wheatstone aus dem Zurückbleiben des mittleren Funkens geschätzten von 61900 geogr. Meilen. Fizeau und Gounelle haben mit Hilfe ihrer Differentialmessmethode für galvanische Ströme in Telegraphenleitungen für Kupfer 177792 Km. , für Eisen 101710 Km. gefunden, für Eisen also nur eine etwa halb so große Geschwindigheit wie unsere Messungen ergeben haben. Noch weit geringere Geschwindigkeitswerte haben Walker, Mitchell und Gould auf amerikanischen Telegraphenlinien mit elektromagnetischen Registrierapparaten gefunden, letzterer sogar nur 12851 englische Meilen. Auf diese Messungen ist kein großes Gewicht zu legen, da die Trägheit der elektromagnetischen Instrumente zu groß und ungleich für die Messung so kleiner Zeitteile ist. Von weit größerem Gewichte erscheinen die Messungen von Fizeau und Gounelle. Dieselben haben den verzögernden Einfluss der Ladung, auf den ich erst nach Anstellung ihrer Versuche aufmerksam machte, keine Rücksicht nehmen können und es fehlen in der Beschreibung ihrer Versuche auch die nötigen Daten, um die Ladungs-Verzögerung nachträglich berechnen zu können. Wenn aber auch die Ladungsverzögerung der verhältnismäßig großen Länge ihrer Leitung wegen (ca. 300 Km.) über 1000 Mal größer wie bei meinen Versuchen sein müsste, so reicht sie doch zur Erklärung der Differenz noch nicht aus. Ich glaube daher, dass auch die von Fizeau gefundene Verschiedenheit der Geschwindigkeit der Elektrizität in Eisen und Kupfer noch nicht als konstatiert anzusehen ist. Über die Abhängigkeit der elektrischen Leitungsfähigkeit des Selens von Wärme und Licht. (Mon.ber."
+ }
+]

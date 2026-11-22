@@ -1,0 +1,75 @@
+{
+ "diag-3e46e1a8e4": {
+  "question": "Stellt Tetens in den Philosophischen Versuchen (1777) die Seelenentwicklung als bloße Zusammenfügung konstanter Qualitäten dar, wie es Wundt im Grundriss (1896) tut?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": "",
+   "schritt_1": "",
+   "schritt_2": ""
+  },
+  "judgments": {
+   "topic_coherent": null,
+   "multi_step": null,
+   "reasonable": null
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-eb74505752": {
+  "question": "Wie verknüpfen Heine (1772) und Vischer (1847) den Tod Alexanders mit dem Ende der griechischen Kunstblüte, und worin liegt der Unterschied ihrer Begründung?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K2": "",
+   "nur_K1": "",
+   "schritt_1": "",
+   "schritt_2": ""
+  },
+  "judgments": {
+   "topic_coherent": null,
+   "multi_step": null,
+   "reasonable": null
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-06c695850a": {
+  "question": "Wie wird Alexander von Humboldt in der Gartenlaube von 1854 als Freund und Geistesgröße beschrieben, und wie ordnet Ratzel in seinem Handbuch von 1890 seine spezifische methodische Herangehensweise als 'physikalischer Geograph' im Vergleich zu anderen Pionieren ein?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": "",
+   "schritt_1": "",
+   "schritt_2": ""
+  },
+  "judgments": {
+   "topic_coherent": null,
+   "multi_step": null,
+   "reasonable": null
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

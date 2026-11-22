@@ -1,0 +1,63 @@
+{
+ "slot_id": "x-l01",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "church-state-relations"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "church-state-relations__0_religious-history"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Marburger Religionsgespräch 1529: Streit um die Einsetzungsworte „das ist mein Leib“ zwischen Luther und Zwingli/Oecolampad",
+ "anchor_terms": [
+  [
+   "Zwingl",
+   "Zvvingl",
+   "Zwingel"
+  ],
+  [
+   "Oecolampad",
+   "Ecolampad",
+   "Ecolampard",
+   "Ökolampad"
+  ],
+  [
+   "das ist mein Leib"
+  ],
+  [
+   "Kapitel Johannis",
+   "Cap. Johannis"
+  ],
+  [
+   "Marburg",
+   "Marp"
+  ],
+  [
+   "Luther",
+   "Lnther"
+  ]
+ ],
+ "linking_entity": "Marburger Religionsgespräch",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md"
+  ]
+ },
+ "max_chunks": 8,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#258"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#207",
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#210"
+  ]
+ }
+}

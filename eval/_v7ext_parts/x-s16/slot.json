@@ -1,0 +1,59 @@
+{
+ "slot_id": "x-s16",
+ "mode": "single-hop",
+ "parents": [
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "moral-and-religious-instruction__1_moral-theology",
+  "moral-and-religious-instruction__3_christian-theology"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Judith tötet Holofernes im Feldlager vor Bethulia; mit seinem Tod wird die Belagerung der Stadt aufgehoben",
+ "anchor_terms": [
+  [
+   "Judith"
+  ],
+  [
+   "Holofern",
+   "Haloferne",
+   "Holofernes",
+   "Holofernis"
+  ],
+  [
+   "Bethul",
+   "Bethulia",
+   "Bethuliam"
+  ],
+  [
+   "Belagerung",
+   "belagert",
+   "Belagerer"
+  ],
+  [
+   "Kopf",
+   "Haupt"
+  ]
+ ],
+ "linking_entity": "Judith und Holofernes",
+ "linking_entity_kind": "event",
+ "docs": {
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas03_1692.md"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/reinkingk_policey_1653.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas03_1692.md#105",
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas03_1692.md#106"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/reinkingk_policey_1653.md#432"
+  ]
+ }
+}

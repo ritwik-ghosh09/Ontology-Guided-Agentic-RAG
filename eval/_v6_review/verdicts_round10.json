@@ -1,0 +1,504 @@
+{
+ "diag-d0578c9fec": {
+  "question": "Wie viele Stimmen erhielt der Kandidat, den das Mainzer Journal von 1848 als Protest gegen die am 24. Februar aufgedrungene Regierungsform beschreibt, laut dem Bericht über die Präsidentschaftswahl in derselben Zeitung?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Louis Napoleon Bonaparte (Mainzer Journal: die meisten Wähler stimmten für den Prinzen Bonaparte und protestierten damit gegen die am 24. Februar aufgedrungene Regierungsform); laut Wahlbericht 5.434.226 Stimmen, Cavaignac 1.448.107.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-d39a1e953a": {
+  "question": "Welche Eigenschaften weist jener Alkahest auf, den das mediznische Lexikon von 1737 auf den Begründer der Jatrochemie zurückführt, den die Schrift von 1893 als dessen Propheten bezeichnet?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Alkahest bei Woyts 1737: allgemeines Solvens, löst jeden Körper ohne Schaden der Samenkräfte, 'wie Paracelsus und Helmond wollen'; Zweifel, weil kein Gefäß ihn halten könne.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: die Eigenschaften des Alkahest stehen vollständig in K2 und hängen nicht davon ab, wer der 'Begründer der Jatrochemie' ist — Schritt 1 ist überflüssig."
+ },
+ "diag-f919fde9a9": {
+  "question": "Welche Maßnahme zur Wiederbelebung der Landeskultur beschreibt Stein in seiner Schrift von 1868 als Reaktion auf die Zerstörungen jenes Konflikts, den Moser in seinem Werk von 1796 als Beginn einer Ära des öffentlichen Tadels gegen Regenten bezeichnet?",
+  "names": [
+   "Stein",
+   "Moser"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Siebenjähriger Krieg (Moser 1796: seit dem siebenjährigen Krieg, seit 40 Jahren, eine an Tadel schlechter Regierungen fruchtbare Zeit). Stein 1868: Kommission 1770, Patent 1775 — Gemeinheitsteilung als Teil des großen Versuchs, öde Landstrecken unter Kultur zu setzen, niedergelegte Bauernhöfe wieder anzubauen und die durch den Siebenjährigen Krieg zerstörte Landeskultur wiederzubeleben (dagegen nach dem Dreißigjährigen Krieg nur der fehlende landwirtschaftliche Kredit).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-aea8b8f49e": {
+  "question": "Verursachte der Siebenjährige Krieg sowohl das Bombardement der Moritzstraße in Dresden im Jahr 1760 als auch das Einsetzen von Not und Elend im Hannoverischen, wie in den Berichten von 1795 und 1804 geschildert?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Beides trifft zu: 1795 die Moritzstraße stieg zuletzt aus den Trümmern des Bombardements im Siebenjährigen Krieg (1760); 1804 die blinde Frau: 'Da kam der siebenjährige Krieg, mit ihm Not und Elend.'",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Polarität falsch begründet: beide Aussagen der Frage stimmen, die Gold-Antwort sagt trotzdem 'Nein' mit einer erfundenen 'Widerlegung'. Für ein 'Nein' muss die Frage etwas behaupten, das ein Text verneint, z. B.: Legte das Bombardement von 1760 nach dem Livländer von 1795 die Moritzstraße in Trümmer, und hinterließ der Krieg nach Kotzebues Erinnerungen von 1804 in der Neckargegend Wohlstand und gegenseitige Hilfe? (Text: große Armut, Bettelei, 'keiner helfe dem anderen'). Gold und Schlussschritt mit derselben Polarität."
+ },
+ "diag-c689cce486": {
+  "question": "Berechnete Newton in der Schrift von 1755 die extreme Hitze des Kometen von 1680, so wie es in der Schrift von 1746 beschrieben wird?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "1746 (Krüger): Newton berechnete, der Komet von 1680 sei mindestens 2000mal heißer als glühendes Eisen geworden (Abstand 6 zu 1000). 1755: Newton gab die Hoffnung auf, die Schwungkräfte der Planeten mechanisch zu erklären, und berief sich auf Gottes Willen.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Frage ist schief ('Berechnete Newton in der Schrift von 1755 …' — Newton ist nicht der Autor) und ihr 'Nein' beruht nur auf dem Fehlen einer Stelle. Prüfbare Frage mit 'Nein' aus dem Text, etwa: Berichtet Krügers Schrift von 1746, Newton habe den Kometen von 1680 auf mindestens 2000mal heißer als glühendes Eisen berechnet, und hielt Newton laut der Naturgeschichte des Himmels von 1755 die Schwungkräfte der Planeten für mechanisch erklärbar? (Nein: er gab diese Hoffnung auf und verwies auf den Willen Gottes.)"
+ },
+ "diag-ac47f3bd6a": {
+  "question": "Wie lässt sich aus der Entlassung des 'Emporkömmlings der Februarrevolution' Subervie im Dezember 1848 und der späteren Darstellung des Anti-Barrikadensystems in der 'Neuen Rheinischen Zeitung' ableiten, wie die Republik ihre Sicherheitspolitik anpasste?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Dezember 1848: Subervie verliert die Großkanzlerstelle der Ehrenlegion an Molitor, Jérôme Bonaparte wird Gouverneur der Invaliden — 'die Republik hat ihre geschmeidigen Höflinge'. Juli 1848: Débats und Constitutionnel entwerfen ein Anti-Barrikadensystem.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "teilweise"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Kein gemeinsames Thema und falsche Zeitfolge: die Ämterbesetzung vom Dezember ist keine Sicherheitspolitik, der Anti-Barrikaden-Artikel stammt vom Juli (nicht 'später'); die gefragte Folgerung trägt kein Text."
+ },
+ "diag-ff30f17a7a": {
+  "question": "Wie verknüpft Hofmannswaldau in seinen Sammelbänden von 1703 und 1708 die Pflege der Geliebten mit der Natur, und was folgt daraus für die Darstellung seiner Rolle?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1703: der Sprecher bittet Flavia, ihr Gärtner sein zu dürfen (Küsse statt Tau und Regen, Blumen brechen und pflanzen). 1708: Himmel und Natur pflanzen der Geliebten Rosen, Nelken, Narzissen ein; Flora selbst nennt sie tausendmal schön; Clelias Brust als Brunnen der Natur.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Der Schluss auf eine 'Entwicklung' der Rolle vom Gärtner zum Beobachter ist nicht gedeckt: die beiden Bände sind Sammlungen ('Hoffmannswaldau und anderer'), nichts sagt, dass die Gedichte nacheinander entstanden. Vergleiche ohne Entwicklungsbehauptung: 1703 macht sich der Sprecher selbst zum Gärtner der Geliebten, 1708 ist es die Natur (Flora), die die Geliebte bepflanzt und schmückt, der Sprecher preist. Frage neutral, etwa: Wer pflegt und schmückt in den Gedichten von 1703 und 1708 die Schönheit der Geliebten, und welche Rolle nimmt dabei der Sprecher ein?"
+ },
+ "diag-0f3f863e9f": {
+  "question": "Wie definiert Wolfen (1710) die lebendige Kraft nach Leibniz und wie ordnet Tyndall (1883) diese Größe historisch im Streit um die Erhaltung von mv² ein?",
+  "names": [
+   "Wolfen",
+   "Tyndall"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Wolff 1710: lebendige Kraft, wenn die Bewegung wirklich geschieht, tote Kraft, wenn die Last nur erhalten wird — mit Berufung auf Leibniz' Specimen dynamicum 1695. 1883: Leibniz nannte mv² lebendige Kraft, gegen Descartes' mv; Newton zeigte Σmv unveränderlich für freie Systeme, Huygens Σmv² unveränderlich, solange keine Arbeit verrichtet wird; der Streit beruhte auf Missverständnissen und währte 57 Jahre bis D'Alembert 1743.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Ein Faktenfehler in der Gold-Antwort: 'dass die Summe Σmv² bei freien Systemen unveränderlich bleibt' — laut Text gilt das für Σmv (Newton) bei freien Systemen; Σmv² bleibt nach Huygens unveränderlich, 'wenn nicht von Kräften verrichtete Arbeiten dieselbe ändern'. Ergänze, dass der Streit 'mehrfach auf Mißverständnissen' beruhte. Sonst unverändert."
+ },
+ "diag-716746663d": {
+  "question": "Wie wurde die österreichische Reformpolitik nach 1848 in den bayerischen Zeitungen von 1850 im Kontext der Metternich-Ära dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Bayerische Presse 1850: die preußenfreundliche Presse stellt Österreich als Götzen der Reaktion hin und stützt sich auf die Metternich-Zeit; aber vor und nach 1848 sei nicht dasselbe — Grundentlastung, Robot aufgehoben, Zolleinigungsvorschläge, Plan einer konstitutionellen Bundeszentralgewalt; der 'Metternich'sche Staat' habe die Winke von 1848 verstanden und befolgt, nirgends so durchgreifende Reformen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-ff38c1defc": {
+  "question": "Wie wird Mozarts musikalische Wirkung in der Schrift von 1853 im Vergleich zur ländlichen Idylle von 1790 hinsichtlich ihrer kulturellen Einbettung dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1853: Mozarts Königin der Nacht und 'In diesen heil'gen Hallen' als Vergleich für die Marktschreier Londons; 1790 (Menschenhass und Reue): Landleben gegen Stadtleben — Mozart kommt nicht vor.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "falsch"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Kein gemeinsames Thema: das Stück von 1790 erwähnt Mozart nicht."
+ },
+ "main-069282f470": {
+  "question": "Welche konkrete Maßnahme ergiff derjenige Reformator, den die unparteiische Kirchen- und Ketzergeschichte von 1700 als Urheber der Verdeutschung der Bibel rühmt, laut der Schrift 'Reformation oder Revolution?' von 1897 nach dem gescheiterten Putsch von 1523, um sein bedrohtes Werk zu retten?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Luther (bei Arnold 1700 freut sich Gutmann über die von Luther verdeutschte Bibel); 1897: nach dem gescheiterten Putsch Huttens und Sickingens 1523 übertrug Luther den Landesfürsten die bischöfliche Jurisdiktion, um sein bedrohtes Werk zu retten.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: die Schrift von 1897 nennt Luther selbst als einzigen Reformator — K2 beantwortet die Frage allein; zudem rühmt nicht Arnold, sondern der von ihm referierte Gutmann die Bibelübersetzung."
+ },
+ "main-cc8465ac4b": {
+  "question": "Welche politische Reaktion auf die tumultuarischen Eingriffe in die staatliche Ordnung beschreibt der Autor der Erinnerungen von 1898 bezüglich des Ereignisses, für das die Zeitung von 1832 aus Mannheim am 22. Mai berichtet, dass alles eilen werde?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Hambacher Fest; Bismarck: die Hambacher Feier und der Frankfurter Putsch stießen ihn ab, tumultuarische Eingriffe widerstrebten seiner preußischen Schulung — er kehrte weniger liberal nach Berlin zurück.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Bismarck nennt das Fest selbst, und seine Reaktion gilt beiden Ereignissen gleichermaßen — die Mannheimer Meldung trägt nichts bei."
+ },
+ "main-81f3029292": {
+  "question": "Bewertete Ioh. Schuppii in seiner Schrift von 1663 die astronomischen Beobachtungen mit dem Perspektiv des Galilei als weniger nützlich für das Vaterland als die praktische Wasserwirtschaft, während Alexander von Humboldt in seinem Werk von 1847 Galileis Entdeckung der Jupitermonde als eine der großen Entdeckungen des 17. Jahrhunderts hervorhob?",
+  "names": [
+   "Ioh. Schuppii",
+   "Alexander von Humboldt"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: Schupp 1663 hält einen Philosophen, der Flüsse schiffbar macht oder mit Wasserwerk hilft, für dem Vaterland nützlicher als einen, der mit Galileis Perspektiv Sonnen- und Mondflecken zählt; Humboldt 1847 nennt die Entdeckung der vier Jupitertrabanten (Galilei, 7. Januar 1610, Nuntius Sidereus) unter den großen Entdeckungen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-c4e8b7f329": {
+  "question": "Erschien in dem Gedichtband von 1832, dessen Autor derjenige Dichter ist, den das Lexikon der deutschen Schriftsteller, Dichter und Kulturpersonen vom 19. Jahrhundert bis zur Gegenwart von 1913 als den Mann beschreibt, der Ende 1833 durch Max Löwental in dessen Haus geführt wurde, das Gedicht 'Der nächtliche Gang'?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Lenau; das Inhaltsverzeichnis der 'Gedichte von Nikolaus Lenau' (1832) verzeichnet 'Der nächtliche Gang 231'.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung und triviale Nachschlagefrage: der Band von 1832 ist durch Jahr und Gattung eindeutig, sein Inhaltsverzeichnis beantwortet die Frage allein."
+ },
+ "main-fa51f3bd42": {
+  "question": "Berichteten August Wilhelm Schlegel und Friedrich Schlegel in ihrem Athenaeum von 1799 und Houston Stewart Chamberlain in seinem Werk von 1899 übereinstimmend über die Bewertung von Fichtes Philosophie?",
+  "names": [
+   "August Wilhelm Schlegel",
+   "Friedrich Schlegel",
+   "Houston Stewart Chamberlain"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein: das Athenaeum 1799 lobt Fichtes neue Darstellung der Wissenschaftslehre (Popularität und Klarheit als Annäherung der Philosophie an die Humanität, Stil Luthers); Chamberlain 1899 zitiert Kants Erklärung von 1799, Fichtes Lehre sei ein 'gänzlich unhaltbares System', ohne Verwandtschaft mit der kritischen Philosophie.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-1c729205f5": {
+  "question": "Inwiefern spiegeln die Darstellungen von Calvins Rolle in Ranks Schrift von 1843 und Niviandts Appell von 1708 den Kontrast zwischen historischer und konfessioneller Beurteilung wider?",
+  "names": [
+   "Ranke",
+   "Niviandts"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Ranke 1843: Calvins Brief an den nachgiebigen Freund im Interim (voll Hingebung, Anerkennung, Milde, 'aber er mußte ihm das Herz zerschneiden'); Calvins Seufzer, es wäre ehrenvoller gewesen, Roms geistliche Herrschaft zu dulden als die Berns; Genf als Ort zur Ausbreitung der Lehre. Niviandts 1708: Calvin ein Lügner, Schlange, Teufel, der Christi Abendmahlsworte verkehrt.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "falsch",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Schritt 1 und Gold lesen Ranke falsch: 'Er mußte erleben, daß seine besten Freunde an ihm irre wurden' betrifft den nachgiebigen Empfänger von Calvins Brief, nicht Calvin; und 'die Unmöglichkeit der kirchlichen Einheit' ist Rankes allgemeines Urteil, keine Haltung Calvins. Rankes Calvin: mahnt den nachgebenden Freund mit einem milden, aber schneidenden Brief, seufzt, Roms geistliche Herrschaft wäre ehrenvoller gewesen als die Berns, und hält an Genf als Ausgangspunkt der Lehre fest. Dagegen Niviandts' Polemik. Ausführlich, nur aus den Texten."
+ },
+ "main-49c3ef04ec": {
+  "question": "Wie lässt sich aus Brümmer's Lexikon von 1913 und den Berichten von 1848 die Lage der Herwegh-Freischar im April 1848 ableiten?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Brümmer 1913: nur Herweghs Jugend (Geburt 1817, Tübinger Stift, Konskription); 1848: Basel 26. April — nichts Entscheidendes über die Herwegh'sche Freischar, nach einigen Berichten aufgelöst, nach anderen auf dem Bürgler Schloss von hessischen und badischen Truppen eingeschlossen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Das Lexikon trägt zur Lage der Freischar im April 1848 nichts bei; die Frage ist aus K2 allein beantwortet."
+ },
+ "main-f3d32ec5b4": {
+  "question": "Wie lässt sich der Zusammenhang zwischen der in der Augsburger Allgemeinen Zeitung von 1840 beschriebenen literarischen Bekanntheit Chamissos und den in Fontanes 'Wanderungen durch die Mark Brandenburg' von 1863 detailliert geschilderten botanischen Forschungsarbeiten im Oderbruch erklären?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1840: Rosa Maria Assing erinnert sich an Chamisso — sein 'naives Doppelleben als Deutscher und Franzose', Briefe und Besuche. 1863 (Fontane): 1813 legte Chamisso in Kunersdorf ein Herbarium der Oderbruch-Flora an und schrieb in den Mußestunden den 'Peter Schlemihl'; trotz der Bande nach Frankreich fühlte er sich ganz als Deutscher (Heimkehr 1818).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Gold-Antwort erfindet einen Kausalzusammenhang ('die Bekanntheit ist das direkte Ergebnis der botanischen Isolation'). Tragfähig ist ein Vergleich, den beide Texte stützen: 1840 erscheint Chamisso mit seinem 'naiven Doppelleben als Deutscher und Franzose', 1863 betont Fontane, dass er sich trotz der Bande nach Frankreich ganz als Deutscher fühlte, und dass er 1813 neben dem Herbarium den 'Peter Schlemihl' schrieb. Frage etwa: Wie verhält sich das Bild von Chamissos deutsch-französischem Doppelleben 1840 zu Fontanes Darstellung von 1863?"
+ },
+ "main-465c9e80ef": {
+  "question": "Welche preußischen Gegenmaßnahmen beschreibt Treitschke (1882) als Folge der Gentz-Artikel über das Fest, an das sich Herbart (1842) in seiner philosophischen Jugend erinnert?",
+  "names": [
+   "Treitschke",
+   "Herbart",
+   "Gentz"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar: Treitschke beschreibt Gentz' Artikel im Österreichischen Beobachter über das Wartburgfest, Metternichs Aufforderung an Preußen und die Sorge des Königs, aber keine preußischen Gegenmaßnahmen als Folge dieser Artikel."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert",
+   "schritt_1": "korrekt",
+   "schritt_2": "verweigert"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-7a50ed9541": {
+  "question": "In welcher Schrift, die Karl Marx vor der Februarrevolution verfasste und in der er Proudhons ökonomischen Plan als obsolet bezeichnete, kritisierte er auch die in Rodbertus' 'Zur Erkenntnis unserer staatswirtschaftlichen Zustände' enthaltene Theorie der Mehrwertentstehung als Plagiat?",
+  "names": [
+   "Karl Marx",
+   "Proudhon",
+   "Rodbertus"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar: Marx rief Proudhon in 'Misère de la philosophie' vor der Februarrevolution zu, sein Plan setze den Sturz der Gesellschaft voraus; der Plagiatsvorwurf ging umgekehrt von Rodbertus gegen Marx aus (ab 1879), wovon Marx nie erfuhr."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert",
+   "schritt_1": "korrekt",
+   "schritt_2": "verweigert"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

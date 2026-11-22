@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "love-as-a-literary-theme__0_evolution-of-love",
+   "side": "source",
+   "seeds": [
+    "love-as-a-literary-theme"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 3,
+   "file_rank": 2,
+   "n_files": 8,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "german-poetry-collections__2_poetic-anthologies",
+   "side": "target",
+   "seeds": [
+    "love-as-a-literary-theme"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 2,
+   "n_sib": 3,
+   "pool_rank": 4,
+   "file_rank": 1,
+   "n_files": 8,
+   "parent_mass": 0.0279,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "f8e62ed9a34ec5add90d313285c96d73"
+}

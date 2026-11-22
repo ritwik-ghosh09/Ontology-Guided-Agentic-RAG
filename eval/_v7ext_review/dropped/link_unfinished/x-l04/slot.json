@@ -1,0 +1,59 @@
+{
+ "slot_id": "x-l04",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "church-state-relations"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "church-state-relations__0_religious-history"
+ ],
+ "question_type": "Faktentreue",
+ "event": "Forderung des Laienkelchs durch Kaiser Ferdinand I. auf dem Konzil von Trient und beim Papst Pius IV.",
+ "anchor_terms": [
+  [
+   "Ferdinand"
+  ],
+  [
+   "Kelch",
+   "Laienkelch",
+   "calic"
+  ],
+  [
+   "Konsilium",
+   "Konzil",
+   "Concilium",
+   "Konsil"
+  ],
+  [
+   "Papst",
+   "Pium",
+   "Pius"
+  ],
+  [
+   "Trident",
+   "Trient"
+  ]
+ ],
+ "linking_entity": "Laienkelch",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#541"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md#410",
+   "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md#412"
+  ]
+ }
+}

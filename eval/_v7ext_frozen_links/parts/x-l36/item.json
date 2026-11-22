@@ -1,0 +1,110 @@
+{
+ "slot_id": "x-l36",
+ "reasoning_type": "comparison",
+ "question": "Gesteht die spätere psychologische Kritik an Kants Antinomien-Lehre, die mit der Hyperbel argumentiert, die erst im Unendlichen mit ihrer Asymptote zusammenfalle, der Antithesis dasselbe Recht zu wie der Thesis, so wie Kants Antithetik der reinen Vernunft keiner Seite einen vorzüglichen Anspruch auf Beifall beilegt?",
+ "steps": [
+  {
+   "question": "Wie bestimmt Kants Antithetik der reinen Vernunft den Widerstreit von Thesis und Antithesis, und welcher Seite legt sie einen vorzüglichen Anspruch auf Beifall bei?",
+   "answer": "Unter Antithetik versteht Kant nicht dogmatische Behauptungen des Gegenteils, sondern den Widerstreit dem Scheine nach dogmatischer Erkenntnisse (Thesen cum antithesi), ohne dass einer vor der anderen ein vorzüglicher Anspruch auf Beifall beigelegt wird; sie betrachtet die Erkenntnisse der Vernunft nur nach ihrem Widerstreit und dessen Ursachen.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "so verstehe ich unter Antithetik nicht dogmatische Behauptungen des Gegenteils, sondern den Widerstreit der dem Scheine nach dogmatischen Erkenntnisse, (Thesen cum antithesi) ohne daß man einer vor der anderen einen vorzüglichen Anspruch auf Beifall beilegt"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Antithetik beschäftigt sich also gar nicht mit einseitigen Behauptungen"
+    }
+   ],
+   "constraints": [
+    [
+     "Antithetik"
+    ],
+    [
+     "Beifall"
+    ]
+   ]
+  },
+  {
+   "question": "Welches Recht spricht die spätere psychologische Kritik an Kants Antinomien-Lehre, die mit der Hyperbel argumentiert, die erst im Unendlichen mit ihrer Asymptote zusammenfalle, der Thesis und der Antithesis zu?",
+   "answer": "Was im Unendlichen geschieht, geschieht niemals, wie die Hyperbel nie oder erst im Unendlichen mit ihrer Asymptote zusammenfällt; darum hat die Thesis entschiedenes Recht und die Antithesis entschiedenes Unrecht, sobald beide gehörig gefasst werden. Bei Kant treten beide mit gleichen Ansprüchen auf, doch fühlte Kant selbst, dass die Antithese nur als Einspruch gegen das noch nicht nachgewiesene Recht der Thesis gelten könne.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "die Hyperbel falle nie, oder sie falle im Unendlichen mit ihrer Asymptote zusammen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "denn die Thesis hat entschiedenes Recht, und die Antithesis entschiedenes Unrecht, sobald beide gehörig gefaßt werden"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Bei Kant treten beide mit gleichen Ansprüchen auf"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "dass die Antithese nur als Einspruch gegen das noch nicht klar genug nachgewiesene Recht der Thesis, und als Aufforderung, dies Recht darzutun, angesehen werden könne"
+    }
+   ],
+   "constraints": [
+    [
+     "Hyperbel"
+    ],
+    [
+     "Asymptote"
+    ],
+    [
+     "Antithesis",
+     "Antithese"
+    ]
+   ]
+  },
+  {
+   "question": "Gesteht die spätere psychologische Kritik Thesis und Antithesis gleiche Ansprüche zu, wie es Kants Antithetik tut?",
+   "answer": "Nein: Kants Antithetik legt keiner Seite einen vorzüglichen Anspruch auf Beifall bei, die spätere Kritik dagegen spricht der Thesis entschiedenes Recht und der Antithesis entschiedenes Unrecht zu und lässt die Antithese nur als Einspruch gegen das Recht der Thesis gelten.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Kants Kritik der reinen Vernunft versteht unter der Antithetik der reinen Vernunft nicht dogmatische Behauptungen des Gegenteils, sondern den Widerstreit dem Scheine nach dogmatischer Erkenntnisse (Thesen cum antithesi), ohne dass einer vor der anderen ein vorzüglicher Anspruch auf Beifall beigelegt wird; sie betrachtet die Erkenntnisse der Vernunft nur nach ihrem Widerstreit und dessen Ursachen [1]. Die «Psychologie als Wissenschaft» von 1825 hält dagegen fest, dass, was im Unendlichen geschieht, niemals geschieht, so wie die Hyperbel nie oder erst im Unendlichen mit ihrer Asymptote zusammenfällt [2]. Daraus folgt für sie, dass die Thesis entschiedenes Recht und die Antithesis entschiedenes Unrecht hat, sobald beide gehörig gefasst werden, so dass von einer Dialektik der reinen Vernunft keine Rede mehr wäre [2]. Sie räumt ein, dass bei Kant beide mit gleichen Ansprüchen auftreten, wendet aber ein, dass man ihre Stellung dann ebenso gut umkehren könnte [3]. Kant selbst habe gefühlt, dass die Antithese nur als Einspruch gegen das noch nicht klar genug nachgewiesene Recht der Thesis und als Aufforderung gelten könne, dieses Recht darzutun [3]. Während Kants Antithetik also keiner Seite den Vorzug gibt, spricht die spätere Kritik das Recht allein der Thesis zu [1][2][3].",
+ "key_points": [
+  {
+   "point": "Nein: Die spätere Kritik gesteht Thesis und Antithesis nicht dasselbe Recht zu.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Kants Antithetik: Widerstreit der Thesen cum antithesi, ohne einer Seite einen vorzüglichen Anspruch auf Beifall beizulegen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Kritik: Was im Unendlichen geschieht, geschieht nie – wie die Hyperbel, die erst im Unendlichen mit ihrer Asymptote zusammenfällt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Thesis hat entschiedenes Recht, die Antithesis entschiedenes Unrecht, sobald beide gehörig gefasst werden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Bei Kant treten beide mit gleichen Ansprüchen auf; die Antithese gilt aber nur als Einspruch gegen das Recht der Thesis.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Der Widerstreit von Thesis und Antithesis in Kants Antinomien der reinen Vernunft und seine spätere Bewertung",
+ "person_names": [
+  "Kant"
+ ],
+ "rationale": "The strong RELATES_TO link from systematic philosophy to the theoretical psychology of mind and soul is crossed by one concept-event: Kant's antinomy doctrine, whose Antithetik grants neither thesis nor antithesis a preferred claim; the later psychology takes the antinomies up and gives the thesis decisive right. The target side is reached through the antinomies, thesis/antithesis and the hyperbola argument, never by its title or author."
+}

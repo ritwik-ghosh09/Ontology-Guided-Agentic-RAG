@@ -1,0 +1,105 @@
+{
+ "slot_id": "x-l05",
+ "reasoning_type": "compositional",
+ "question": "Was warf man dem Urheber, auf den die Catechismus-Milch über das Abendmahl den Sakramentsstreit mit Luther zurückführt, vor, als er nach dem Wittenberger Bildersturm, in den auch die Zwickauer eingriffen, zum Schweigen verurteilt wurde, und wann trat er danach mit seiner Abendmahlslehre hervor?",
+ "steps": [
+  {
+   "question": "Auf wen führt die Catechismus-Milch als Katechismus-Erklärung der christlichen Lehre vom Sakrament des Abendmahls mit Christologie den Sakramentsstreit mit Luther zurück, der die Bilder stürmte?",
+   "answer": "Carlstadt: Aus seinem 1521 ausgebrüteten Schwarm, als er die Bilder stürmte und dem wiedertäuferischen Geist aufhalf, Luther ihm aber widersprach, habe er aus hitzigem, vergälltem Gemüt die Lehre vom Abendmahl angegriffen, woraus der bis heute währende Sakramentsstreit erwachsen sei.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Aus Carlstads Schwarm/ den er Anno 1521. ausgebrütet/ dann als er die Bilder gestürmt/ und dem wiedertäuferischen Geist auf die Bein geholfen/ Luther ihm aber widersprochen und das obstat gehalten/ hat er hernach aus hitzigem/ vergälltem Gemüt die Lehre vom H. Abendmahl arrodirt und angegriffen/ und Luther widersprochen/ aus welchem hernach der Sakraments-Streit erwachsen/ so auf den heutigen Tag noch währet."
+    }
+   ],
+   "constraints": [
+    [
+     "Bilder"
+    ],
+    [
+     "Luther"
+    ],
+    [
+     "Sakramentsstreit",
+     "Sakraments-Streit"
+    ]
+   ]
+  },
+  {
+   "question": "Was warf man #1 vor, als er in den Wittenberger Unruhen, in denen auch die Zwickauer auftraten und die Reichsregiment, Kurfürst und weltliche Obrigkeit beschäftigten, zum Schweigen verurteilt wurde, und wann trat er mit seiner Abendmahlslehre hervor?",
+   "answer": "Carlstadt hatte geraten, die Bilder als Ölgötzen zu stürmen; man riss sie von den Altären, zerhieb und verbrannte sie. Nach Luthers Rückkehr wurde er zum Schweigen verurteilt, vor allem weil er sich unberufen in das Pfarramt eingedrängt habe, und durfte die Kanzel nicht mehr besteigen. Erst nachdem er aus Sachsen entfernt worden war und an den Oberrhein ging, trat er mit seiner Abendmahlslehre unumwunden hervor, die eine unermessliche Wirkung hatte.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "man riß die Bilder von den Altären, zerhieb und verbrannte sie."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Carlstadt befand sich im Widerspruch nicht allein mit den geistlichen, sondern auch mit den weltlichen Gewalten."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Carlstadt, der so weit nicht zu bringen war, wurde zum Schweigen verurteilt; es wurde ihm hauptsächlich zum Vorwurf gemacht, daß er sich unberufen in das Pfarramt eingedrängt habe, und er durfte die Kanzel nicht mehr besteigen."
+    },
+    {
+     "ctx": "K2c",
+     "quote": "Erst jetzt trat Carlstadt mit seiner Lehre vom Abendmahl unumwunden hervor:"
+    },
+    {
+     "ctx": "K2c",
+     "quote": "so mächtig und von unermeßlicher Wirksamkeit war doch die Anregung die er damit gab."
+    }
+   ],
+   "constraints": [
+    [
+     "Carlstad"
+    ],
+    [
+     "Schweigen"
+    ],
+    [
+     "Bilder"
+    ],
+    [
+     "Zwickauer"
+    ]
+   ]
+  }
+ ],
+ "common_topic": "Carlstadts Wittenberger Bildersturm und der Ursprung des Abendmahlsstreits",
+ "person_names": [
+  "Carlstadt",
+  "Luther"
+ ],
+ "rationale": "The Lutheran catechism explanation (source side) traces the sacramental controversy to Carlstadt's image-storming and his break with Luther; the later Reformation history (target side) narrates the Wittenberg iconoclasm, Carlstadt's silencing and his subsequent Eucharistic teaching, so the doctrinal account leads to the church-state conflict along the INFLUENCES link; the target work is reached only through the event.",
+ "answer": "Die Catechismus-Milch über das Abendmahl führt den Sakramentsstreit auf Carlstadt zurück: Er habe 1521 die Bilder gestürmt und dem wiedertäuferischen Geist aufgeholfen, und als Luther ihm widersprach, habe er aus hitzigem, vergälltem Gemüt die Lehre vom Abendmahl angegriffen, woraus der bis heute währende Sakramentsstreit erwachsen sei [1]. In Wittenberg riet Carlstadt, die Bilder als abgöttische Klötze zu stürmen; man riss sie von den Altären, zerhieb und verbrannte sie, und Carlstadt geriet in Widerspruch mit den geistlichen wie den weltlichen Gewalten [2]. Nachdem Luther die Ruhe wiederhergestellt hatte, wurde Carlstadt zum Schweigen verurteilt [3]. Man warf ihm vor allem vor, dass er sich unberufen in das Pfarramt eingedrängt habe, und er durfte die Kanzel nicht mehr besteigen [3]. Erst als er später aus Sachsen entfernt worden war und an den Oberrhein zog, trat er mit seiner Lehre vom Abendmahl unumwunden hervor [4]. So unhaltbar seine Auslegung war, so unermesslich war die Wirkung der Anregung, die er damit gab [4].",
+ "key_points": [
+  {
+   "point": "Catechismus-Milch: Aus Carlstadts Bildersturm und seinem Bruch mit Luther erwuchs der Sakramentsstreit.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "In Wittenberg wurden die Bilder auf Carlstadts Rat von den Altären gerissen, zerhauen und verbrannt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Carlstadt wurde zum Schweigen verurteilt, weil er sich unberufen in das Pfarramt eingedrängt habe; die Kanzel blieb ihm verboten.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Erst nach seiner Entfernung aus Sachsen trat er unumwunden mit seiner Abendmahlslehre hervor, mit unermesslicher Wirkung.",
+   "cites": [
+    4
+   ]
+  }
+ ],
+ "bridge": "Carlstadt"
+}

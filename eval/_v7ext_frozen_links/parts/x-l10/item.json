@@ -1,0 +1,97 @@
+{
+ "reasoning_type": "compositional",
+ "bridge": "Heckradantrieb",
+ "bridge_description": "die Antriebsweise, welche die Aktiengesellschaft des Forth-und-Clyde-Kanals nach dem Vorbild amerikanischer Flussdampfer an ihrem eisernen Schiff Cyclope einführte",
+ "question": "Welche beiden großen Männer der jungen amerikanischen Republik wohnten den ersten gelungenen Probefahrten jenes Pioniers bei, dessen zweites Dampfboot schon die Antriebsweise besaß, welche die Aktiengesellschaft des Forth-und-Clyde-Kanals nach dem Vorbild amerikanischer Flussdampfer an ihrem eisernen Schiff Cyclope einführte?",
+ "common_topic": "Die Anfänge der Dampfschiffahrt in Amerika und auf dem Forth-und-Clyde-Kanal",
+ "rationale": "The hydraulics handbook (technical-handbook side) reports how the Forth and Clyde canal company resumed steam navigation after the American example and mounted the wheels at the stern of its iron ship Cyclope; the later engineering survey (construction side) tells the American beginnings of steam navigation, where Fitch's second boat carried its paddles at the stern. The stern drive is the hidden bridge; the question names neither the later work nor Fitch.",
+ "steps": [
+  {
+   "question": "Welche Antriebsweise amerikanischer Flussdampfer übernahm laut einem Handbuch der Mechanik für Maschinen und Fluidmechanik die Aktiengesellschaft des Forth-und-Clyde-Kanals an ihrem eisernen Schiff Cyclope?",
+   "answer": "Weil auf den schmalen Flüssen Amerikas die Räder der Dampfschiffe nicht zur Seite, sondern hinten angebracht waren, ließ sie an dem seit 1825 auf dem Kanal gebrauchten, ganz aus Eisen gebauten Schiff Cyclope eine Dampfmaschine von 15 Pferdekräften aufstellen und die Räder hinter dem Schiff anbringen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Cyclope"
+    ],
+    [
+     "Clyde"
+    ],
+    [
+     "Amerika",
+     "Nordamerika",
+     "amerikanisch"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Da man erfahren hatte, dass auf den schmalen Flüssen in Amerika die Räder der Dampfschiffe nicht zur Seite, sondern hinten angebracht seien, so ließ ein Mitglied des Komitee eine genaue Zeichnung dieser Schiffe kommen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Sofort wurde an einem bereits seit dem Jahre 1825 auf dem Kanale gebrauchten, ganz aus Eisen verfertigten Schiffe, Cyclope genannt, eine Dampfmaschine von 15 Pferdekräften aufgestellt, und die Räder zur Bewegung des Schiffes hinter demselben angebracht."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "wurden in Gegenwart des Herrn Watt aus Birmingham vielfältige Versuche hiermit angestellt"
+    }
+   ]
+  },
+  {
+   "question": "Welcher amerikanische Pionier besaß ein zweites Dampfboot mit #1, und wer wohnte seinen ersten gelungenen Probefahrten bei?",
+   "answer": "Fitch: Sein erstes Schiff wurde wie die Kanus der Indianer mit Schaufeln an der Seite bewegt, beim zweiten befanden sich die Schaufeln am Hinterteil. Seine ersten gelungenen Probefahrten stellte er 1785 auf dem Delaware in Anwesenheit Franklins und Washingtons, der beiden größten Männer der jungen Republik, an.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Probefahrt"
+    ],
+    [
+     "Dampfboot"
+    ],
+    [
+     "Republik"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Ihm folgte Fitch, der in Anwesenheit der beiden größten Männer der jungen Republik -- Franklin und Washington -- die ersten gelungenen Probefahrten auf dem Delawarestrome anstellte (1785)."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das erste Schiff wurde in derselben Weise, wie die Canoes der Indianer, mit an der Seite befindlichen Schaufeln bewegt; beim zweiten (Fig. 291) wurden die Schaufeln auf ähnliche Art betrieben, nur daß sie sich hier am Hinterteile des Schiffes befanden."
+    }
+   ]
+  }
+ ],
+ "slot_id": "x-l10",
+ "person_names": [],
+ "answer": "Nach dem Handbuch der Mechanik wurden auf dem Forth-und-Clyde-Kanal in Gegenwart von Herrn Watt aus Birmingham Versuche mit der Dampfschiffahrt angestellt [1]. Da man erfahren hatte, dass auf den schmalen Flüssen Amerikas die Räder der Dampfschiffe nicht zur Seite, sondern hinten angebracht waren, ließ ein Mitglied des Komitees eine genaue Zeichnung dieser Schiffe kommen [1]. Daraufhin erhielt das seit 1825 gebrauchte, ganz aus Eisen gebaute Schiff Cyclope eine Dampfmaschine von 15 Pferdekräften, und die Räder wurden hinter dem Schiff angebracht [1]. Die spätere Geschichte der Dampfschiffahrt in «Im Reich der Eisen‑ und Stahltechnik» schildert den Amerikaner Fitch, dessen erstes Schiff wie die Kanus der Indianer mit seitlichen Schaufeln fuhr [2]. Bei seinem zweiten Dampfboot befanden sich die Schaufeln dagegen am Hinterteil des Schiffes [2]. Seine ersten gelungenen Probefahrten stellte Fitch 1785 auf dem Delaware in Anwesenheit der beiden größten Männer der jungen Republik an, Benjamin Franklin und George Washington [2].",
+ "key_points": [
+  {
+   "point": "Forth-und-Clyde-Kanal: Räder des eisernen Schiffs Cyclope nach amerikanischem Vorbild hinten statt seitlich angebracht.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Anlass: die auf den schmalen Flüssen Amerikas hinten angebrachten Räder der Dampfschiffe.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Fitchs zweites Dampfboot trug die Schaufeln am Hinterteil, das erste seitlich.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Fitchs erste gelungene Probefahrten 1785 auf dem Delaware vor Franklin und Washington.",
+   "cites": [
+    2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "slot_id": "x-s14",
+ "reasoning_type": "compositional",
+ "question": "Welche Grenzen zieht Bluntschlis Lehre vom internationalen Recht für die Siegergewalt über Kirche und Privatfreiheit nach der Unterwerfung jener Stadt, deren Deditionsformel Niebuhr neben Porsenas Verbot von Eisen außer im Ackerbau zitiert?",
+ "steps": [
+  {
+   "question": "Welche unterworfene Stadt nennt die Deditionsformel Deditisne und aquam in Niebuhrs Geschichte der politischen Institutionen, Eroberungen und Kultur des antiken Rom?",
+   "answer": "Collatia",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Porsena"
+    ],
+    [
+     "ferro",
+     "Eisen"
+    ],
+    [
+     "agricultura",
+     "Ackerbau"
+    ],
+    [
+     "Collatia",
+     "Collatin"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Deditionsformel findet sich bei Livius I."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Deditisne Vos, populumque Collatinum, urbem, agros, aquam, terminos, delubra, utensilia, divina humanaque omnia in meam populique Romani ditionem?"
+    }
+   ]
+  },
+  {
+   "question": "Welche Grenzen der Siegergewalt über Kirche und Privatfreiheit erläutert Bluntschlis modernes Völkerrecht bei der Unterwerfung von #1 und der Beendigung eines Krieges im historischen Wandel des Staatsbegriffs?",
+   "answer": "Die spätere Lehre vom internationalen Recht zitiert dieselbe Formel als Ausdruck eines allumfassenden, absoluten antiken Staatsbegriffs. Für den modernen Staat soll der Sieger dagegen nur die rechtlich begrenzte Staatsgewalt übernehmen, nicht eine unbeschränkte Verfügung über Menschen und Eigentum.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Kirche"
+    ],
+    [
+     "Privatfreiheit"
+    ],
+    [
+     "Collatia",
+     "Collatin"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Privatpersonen und ihre Familien haben eine Existenz für sich, über welche der Staat nicht willkürlich verfügen darf."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Der antike Staatsbegriff ist allumfassend und absolut."
+    }
+   ]
+  }
+ ],
+ "answer": "Die gesuchte Stadt ist Collatia: Die Römische Geschichte gibt die Unterwerfungsformel der Collatiner wieder [1]. In ihr werden neben der Stadt auch Äcker, Wasser, Heiligtümer sowie göttliche und menschliche Angelegenheiten der römischen Gewalt übergeben [1]. Die spätere Lehre vom internationalen Recht zitiert dieselbe Formel als Ausdruck eines allumfassenden, absoluten antiken Staatsbegriffs [2]. Für den modernen Staat soll der Sieger dagegen nur die rechtlich begrenzte Staatsgewalt übernehmen, nicht eine unbeschränkte Verfügung über Menschen und Eigentum [2]. Privatpersonen und Familien besitzen eine eigene Existenz, während die Kirche keine Staatssache ist; öffentliche Gewalt muss deshalb Privatrecht und Privatfreiheit achten [2].",
+ "key_points": [
+  {
+   "point": "Die Deditionsformel betrifft Collatia.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die antike Formel umfasst Stadt, Land, Heiligtümer und göttliche wie menschliche Angelegenheiten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Sieger erwirbt nur rechtlich begrenzte Staatsgewalt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Kirche, Privatpersonen und Familien bleiben vor willkürlicher Verfügung geschützt.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Deditionsformel der Collatiner (Livius I. 37/38)",
+ "person_names": [
+  "Bluntschli",
+  "Niebuhr",
+  "Porsena"
+ ],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question.",
+ "bridge": "Collatia"
+}

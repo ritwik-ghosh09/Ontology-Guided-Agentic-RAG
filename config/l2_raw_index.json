@@ -1,0 +1,21 @@
+{
+  "collection": "chunks_raw",
+  "dense_model": "Qwen/Qwen3-Embedding-4B",
+  "dense_dim": 1024,
+  "dense_vector": "dense",
+  "dense_multivector": "max_sim",
+  "window_chars": 4000,
+  "window_overlap": 400,
+  "max_windows": 24,
+  "sparse_model": "Qdrant/bm25",
+  "sparse_language": "german",
+  "sparse_vector": "bm25",
+  "bm25_avg_len": 158.08,
+  "bm25_k": 1.2,
+  "bm25_b": 0.75,
+  "bm25_max_chars": 400000,
+  "n_points": 471594,
+  "built_at": "2026-10-18T03:42:47+00:00",
+  "maxsim_sigma": 0.067,
+  "maxsim_sigma_method": "median within-chunk std of query-window cosines, multi-window chunks in the dense top 150 of 74 recorded v7/v7_ext TODOs (2026-11-09)"
+}

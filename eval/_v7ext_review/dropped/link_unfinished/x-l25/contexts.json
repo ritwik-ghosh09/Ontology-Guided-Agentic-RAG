@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz180_1848.md#13",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz180_1848.md",
+  "title": "Neue Rheinische Zeitung – Organ der europäischen Demokratie (1848/49)",
+  "author": null,
+  "year": 1848,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-newspaper__1_democratic-political-newspaper",
+  "chunk_summary": "Erläuterung der preußischen Loyalität, Frankfurter Reichstag und Bild von Robert Blum",
+  "text": "Jetzt werden sie bald verspielt haben. In Deutschland istes jetzt auch wieder besser; seit die Republikaner gesehen haben, daß Preußen und Österreich Ernst machen, sind sie überall mäuschenstille geworden. In Frankfurt, wo der deutsche Reichstag ist, sehen sie endlich ein, daß es ohne den König von Preußen nicht geht, daß ihre ganze Sache Nichts ist ohne Preußen. Wenn wo Spektakel ist, gleich schreien sie nach preußischen Soldaten; wenn kein Geld mehr da ist, gleich rennen sie nach Berlin und holen sich eine Tasche voll preußischer Taler, und nun wollen sie unseren König zum deutschen Kaiser machen. Immerhin, ich kannes ihnen nicht verdenken, wir aber bleiben gute Preußen und behalten unseren König, wenn er auch nebenbei deutscher Kaiser oder König ist. (Es lebe der König!) In Sachsen ist eine Stadt, heißt Leipzig, dort haben die Feinde des Königs das Bild eines gewissen Robert Blum, der auch Demokrat war und in Wien als Anführer der Empörer erschossen wurde, in eine Kirche getragen, haben es an die Kanzel gehängt und der Pastor hat müssen eine Predigt halten. Dann haben sie das schöne Lied vom Doktor Luther: Eine feste Burg ist unser Gott etc. gesungen."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz147i_1848.md#33",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz147i_1848.md",
+  "title": "Neue Rheinische Zeitung – Organ der Demokratie: Politische Appelle, Revolutionsberichte und Wirtschaftsdaten 1848/49",
+  "author": null,
+  "year": 1848,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "1848-49-revolutionary-reportage__1_insurrectionary-news-collection",
+  "chunk_summary": "Hinrichtung von Robert Blum und Verletzung des Reichsgesetzes",
+  "text": "ist Robert Blum, Buchhändler aus Leipzig, überwiesen durch sein eigenes Geständnis, wegen aufrührerischen Reden und bewaffnetem Widerstande gegen die kaiserlichen Truppen in Folge der von Sr. Durchlaucht dem k. k. Herrn F. M. Fürsten zu Windischgrätz unterm 20. und 23. Oktober erlassenen Proklamationen zum Tode verurteilt, und das Urteil am 9. November 1848 Morgens um halb acht Uhr in der Brigittenau mit Pulver und Blei vollzogen worden. \" 2) Es kann nicht bezweifelt werden, daß die Stellung des Buchhändlers Robert Blum aus Leipzig als eines Mitgliedes der verfassunggebenden Reichsversammlung bei seiner Verhaftname in Wien bekannt war, da abgesehen von der Notorietät dieser seiner Eigenschaft, Wiener Blätter ihn als Abgeordneten der deutschen Reichsversammlung bezeichnen, und von der Aufregung sprechen, welche das gegen ihn stattgehabte Verfahren hervorrufe, übrigens auch nicht bezweifelt werden kann, daß Robert Blum sich auf diese seine Eigenschaft selbst berufen habe. Wie dem aber auch sei, so liegt tatsächlich vor, daß er Abgeordneter der verfassunggebenden Reichsversammlung war, und daß ohne Kenntnisgabe an die Reichsversammlung, noch weniger aber mit deren Zustimmung dessen Verhaftung, Untersuchung und Tötung geschah. 3)"
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "slot_id": "x-s12",
+ "mode": "single-hop",
+ "parents": [
+  "knowledge-systems"
+ ],
+ "children": [
+  "knowledge-systems__1_structural-organization",
+  "knowledge-systems__2_hierarchies-of-cognition"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Ordnung menschlicher Verschiedenheit: Ablehnung eines Mustervolks und hierarchische naturkundliche Klassifikation",
+ "anchor_terms": [
+  [
+   "Buschmänner"
+  ],
+  [
+   "Hottentotte",
+   "Hottentotten"
+  ],
+  [
+   "Tahiti"
+  ]
+ ],
+ "linking_entity": "Ordnung menschlicher Verschiedenheit",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "knowledge-systems__1_structural-organization": [
+   "dta_corpus/Gebrauchsliteratur/kulturgeschichte/jahn_volksthum_1810.md"
+  ],
+  "knowledge-systems__2_hierarchies-of-cognition": [
+   "dta_corpus/Gebrauchsliteratur/naturkunde/haeckel_schoepfungsgeschichte_1868.md"
+  ]
+ },
+ "chunks": {
+  "knowledge-systems__1_structural-organization": [
+   "dta_corpus/Gebrauchsliteratur/kulturgeschichte/jahn_volksthum_1810.md#36"
+  ],
+  "knowledge-systems__2_hierarchies-of-cognition": [
+   "dta_corpus/Gebrauchsliteratur/naturkunde/haeckel_schoepfungsgeschichte_1868.md#222"
+  ]
+ },
+ "max_chunks": 4
+}

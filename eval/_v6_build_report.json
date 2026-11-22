@@ -1,0 +1,82 @@
+{
+ "ontology": "v3.4",
+ "sets": {
+  "main": {
+   "n": 37,
+   "types": {
+    "Faktentreue": 2,
+    "Boolesche Logik": 8,
+    "Komplexes Schließen": 9,
+    "Kontextuelle Zusammenfassung": 6,
+    "Zeitlicher Vergleich": 9,
+    "Unbeantwortbar": 3
+   },
+   "difficulty": {
+    "Medium": 31,
+    "Hard": 6
+   },
+   "path_kind": {
+    "cross-family": 30,
+    "causal-link": 7
+   },
+   "entity_kind": {
+    "person": 25,
+    "work": 3,
+    "event": 9
+   },
+   "reasoning": {
+    "compositional": 2,
+    "comparison": 17,
+    "inference": 9,
+    "fan-in": 6,
+    "contrastive": 3
+   },
+   "hops": {
+    "2": 5,
+    "3": 26,
+    "4": 6
+   },
+   "chunks_per_item": {
+    "4": 3,
+    "2": 23,
+    "3": 10,
+    "5": 1
+   }
+  },
+  "diagnostic": {
+   "n": 23,
+   "types": {
+    "Faktentreue": 2,
+    "Boolesche Logik": 4,
+    "Komplexes Schließen": 9,
+    "Kontextuelle Zusammenfassung": 8
+   },
+   "difficulty": {
+    "Hard": 3,
+    "Medium": 16,
+    "Easy": 4
+   },
+   "path_kind": {
+    "causal-link": 7,
+    "same-family": 16
+   },
+   "entity_kind": {
+    "ontology-path": 23
+   },
+   "reasoning": {
+    "compositional": 4,
+    "comparison": 3,
+    "inference": 8,
+    "fan-in": 8
+   },
+   "hops": {
+    "2": 4,
+    "3": 19
+   },
+   "chunks_per_item": {
+    "2": 21,
+    "3": 2
+   }
+  }
+ }
+}

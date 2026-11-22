@@ -1,0 +1,96 @@
+{
+ "slot_id": "x-l47",
+ "reasoning_type": "compositional",
+ "bridge": "Pygmalion",
+ "bridge_description": "jener Künstler, dessen Werk sich in einem Text über die Liebe als Einheit von Sterblichem und Unsterblichem bewegt und der im Bewusstsein eigener Unsterblichkeit von einem Schauer ergriffen wird",
+ "question": "Was fehlt der Erde am Eispol, die der Olymp nicht so umarmt wie jener Künstler seine Geliebte, dessen bewegtes Werk ihn im Bewusstsein eigener Unsterblichkeit erschauern lässt, bevor ihn die göttliche Hoffnung wie der Adler den Ganymedes zum Olymp reißt?",
+ "steps": [
+  {
+   "question": "In einem Text über die Liebe als Entwicklungs- und Bildungskraft, die Sterbliches und Unsterbliches zur Einheit verbindet: Welcher Künstler, dessen Werk sich bewegt, wird von einem freudigen Schauer im Bewusstsein eigener Unsterblichkeit ergriffen, bevor ihn die göttliche Hoffnung wie der Adler den Ganymedes zum Olymp reißt?",
+   "answer": "Pygmalion: Sein Werk bewegt sich, und den überraschten Künstler ergreift ein freudiger Schauer im Bewusstsein eigener Unsterblichkeit; wie der Adler den Ganymedes reißt ihn die göttliche Hoffnung mit mächtigem Fittich zum Olymp.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Das Werk des Pygmalion bewegt sich, und den überraschten Künstler ergreift ein freudiger Schauer im Bewußtsein eigener Unsterblichkeit"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "wie der Adler den Ganymedes reißt ihn die göttliche Hoffnung mit mächtigem Fittich zum Olymp"
+    }
+   ],
+   "constraints": [
+    [
+     "Pygmalion"
+    ],
+    [
+     "Ganymed"
+    ],
+    [
+     "Unsterblichkeit"
+    ]
+   ]
+  },
+  {
+   "question": "In einer Gedichtsammlung nach antiken mythologischen Motiven mit Natur- und Sehnsuchtsliedern: Was fehlt der Erde am Eispol, die der Olymp nicht so umarmt wie #1 seine Geliebte, und als was beklagt der Sprecher sie?",
+   "answer": "Der Olymp schlingt nicht den wärmenden Arm um sie, bewegt ihr nicht mit dem Sonnenblick den Busen und spricht nicht in Regen und Tau freundlich zu ihr; der Sprecher nennt sie deshalb eine Witwe, dürftig und kinderlos.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Auch den Eispol habe ich besucht; wie ein starrendes Chaos Türmte das Meer sich da schrecklich zum Himmel empor."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Ach! nicht schlang um die Erde den wärmenden Arm der Olymp hier, Wie Pygmalion Arm um die Geliebte sich schlang."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Hier bewegt er ihr nicht mit dem Sonnenblicke den Busen, Und in Regen und Tau sprach er nicht freundlich zu ihr."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Mutter Erde! rief ich, du bist zur Witwe geworden, Dürftig und kinderlos lebst du in langsamer Zeit."
+    }
+   ],
+   "constraints": [
+    [
+     "Eispol"
+    ],
+    [
+     "Olymp"
+    ]
+   ]
+  }
+ ],
+ "answer": "Der Erde am Eispol fehlt der wärmende Arm des Olymp, wie ihn Pygmalion um die Geliebte schlang [2]. Pygmalion ist der Künstler, dessen Werk sich bewegt und den im Bewusstsein eigener Unsterblichkeit ein freudiger Schauer ergreift, bevor ihn die göttliche Hoffnung wie der Adler den Ganymedes zum Olymp reißt [1]. Am Eispol dagegen türmte sich das Meer wie ein starrendes Chaos zum Himmel, und das gefesselte Leben schlief in der Hülle von Schnee [2]. Hier umschlingt der Olymp die Erde nicht, bewegt ihr nicht mit dem Sonnenblick den Busen und spricht in Regen und Tau nicht freundlich zu ihr [2]. Der Sprecher nennt sie deshalb eine Witwe, dürftig und kinderlos, denn nichts zu erzeugen und nichts zu pflegen sei der Tod [2]. In Roman und Elegie ist Pygmalions belebtes Werk mit dem Olymp verbunden: im einen reißt die göttliche Hoffnung den Künstler dorthin, im anderen bleibt der Olymp der Erde die Umarmung schuldig [1][2].",
+ "key_points": [
+  {
+   "point": "Gesucht ist, was der Erde am Eispol fehlt: die wärmende Umarmung des Olymp, wie Pygmalion sie der Geliebten gab.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Pygmalion ist der Künstler, dessen Werk sich bewegt und der im Bewusstsein eigener Unsterblichkeit erschauert; die göttliche Hoffnung reißt ihn wie Ganymed zum Olymp.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Olymp bewegt der Erde nicht mit dem Sonnenblick den Busen und spricht nicht in Regen und Tau zu ihr.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Der Sprecher nennt die Erde eine Witwe, dürftig und kinderlos; nichts zu erzeugen und zu pflegen sei der Tod.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Pygmalion und der Olymp: das belebte Werk als Bild der Liebe und die vom Olymp nicht umarmte Erde",
+ "person_names": [],
+ "rationale": "The love essay-novel (source: evolution of love) closes a passage on the unity of mortal and immortal in love with Pygmalion's animated work and the hope that lifts the artist to Olympus; the later poem (target: poetic anthology) uses Pygmalion's embrace of his beloved as the standard of the warming embrace that Olympus denies the frozen earth at the ice pole. The target is reached only through the mythological figure, never by title or author."
+}

@@ -1,0 +1,45 @@
+{
+ "slot_id": "x-s02",
+ "mode": "single-hop",
+ "parents": [
+  "periodical-survey-of-events"
+ ],
+ "children": [
+  "periodical-survey-of-events__1_annual-news-compendium",
+  "periodical-survey-of-events__5_spanish-affairs-news-digest"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Vorbereitung der Belagerung Morellas: Infrastruktur in Monroyo, Geschütztransport und Typhus in der Armee",
+ "anchor_terms": [
+  [
+   "Monroyo"
+  ],
+  [
+   "Ayerbe"
+  ],
+  [
+   "Alcanniz",
+   "Alcaniz"
+  ]
+ ],
+ "linking_entity": "Vorbereitungen auf die Belagerung Morellas",
+ "linking_entity_kind": "event",
+ "docs": {
+  "periodical-survey-of-events__1_annual-news-compendium": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_143_18400522.md"
+  ],
+  "periodical-survey-of-events__5_spanish-affairs-news-digest": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_145_18400524.md"
+  ]
+ },
+ "chunks": {
+  "periodical-survey-of-events__1_annual-news-compendium": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_143_18400522.md#0"
+  ],
+  "periodical-survey-of-events__5_spanish-affairs-news-digest": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_145_18400524.md#1"
+  ]
+ },
+ "max_chunks": 4
+}

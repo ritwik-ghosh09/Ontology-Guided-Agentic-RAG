@@ -1,0 +1,130 @@
+{
+ "slot_id": "x-l26",
+ "reasoning_type": "inference",
+ "question": "Wie passt der Ausspruch Raspails bei der Urteilsverkündung im Staatsprozess um den 15. Mai 1848, in dem Barbès und Albert zur Deportation, Blanqui, Sobrier und Raspail zu Gefängnis und Flotte zu fünf Jahren verurteilt wurden, es sei besser verurteilt zu werden als zu verurteilen, zu der Haltung, mit der Blanqui und seine Mitangeklagten auf den engen Bänken die Verhandlungen vor der Haute-Cour eröffneten?",
+ "steps": [
+  {
+   "question": "Welche Urteile fällte der Gerichtshof laut einer Chronik, die Berichte über Verhaftungen, Proteste, parlamentarische Debatten und die Ministerien Frankreichs enthält, im Staatsprozess um den 15. Mai 1848 über Barbès, Albert, Blanqui, Sobrier, Raspail und Flotte, und wie nahmen die Angeklagten das Urteil auf?",
+   "answer": "Barbès und Albert wurden zu lebenslänglicher Deportation, Blanqui zu zehn, Sobrier zu sieben, Raspail zu sechs Jahren Gefängnis verurteilt, Courtais, Degre, Borme und Villain freigesprochen; keiner verzog eine Miene, Raspail sagte, es sei besser, verurteilt zu werden, als zu verurteilen, und Barbès und Sobrier riefen die demokratisch-soziale Republik aus.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Barbes und Albert sind zu lebenslänglicher Deportation (!!!), Blanqui zu zehnjährigem Gefängnis (!!!)"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "General Courtais, Degre (genannt le pompier), Borme und Villain sind freigesprochen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Keiner der Angeklagten verzog auch nur eine Miene bei Anhörung des Urteils."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Es ist in dieser Sache besser, verurteilt zu werden, als zu verurteilen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Es lebe die demokratisch-soziale Republik!"
+    }
+   ],
+   "constraints": [
+    [
+     "Raspail"
+    ],
+    [
+     "Deportation"
+    ],
+    [
+     "Barbes",
+     "Barbès"
+    ],
+    [
+     "Sobrier"
+    ],
+    [
+     "Flotte"
+    ]
+   ]
+  },
+  {
+   "question": "Wie eröffneten Blanqui und seine Mitangeklagten auf den engen Bänken laut einem Bericht über Gerichtsverfahren gegen Revolutionäre von 1848 und staatliche Reaktionen die Verhandlungen vor der Haute-Cour, und wer sollte ihre Erklärungen abgeben?",
+   "answer": "Blanqui erklärte vor Beginn der Verhandlungen, er wolle gegen die ganze Jurisdiktion der Haute-Cour protestieren, wie mehrere Mitangeklagte; Raspail sollte die formellen Erklärungen abgeben; Blanqui protestierte aus einzig politischen Gründen gegen die Vorführung vor ein exzeptionelles Tribunal.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Ich muß vor Beginn der Verhandlungen erklären, daß ich die Absicht habe, gegen die ganze Jurisdiktion der Haute-Cour zu protestieren; dasselbe ist bei mehreren meiner Mitangeklagten der Fall."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Der Bürger Raspail wird es übernehmen, in dieser Beziehung formelle Erklärungen zu geben."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "ich protestiere mit aller Kraft gegen die Vorführung vor ein exzeptionelles Tribunal, wie das gegenwärtige."
+    }
+   ],
+   "constraints": [
+    [
+     "Blanqui"
+    ],
+    [
+     "Raspail"
+    ],
+    [
+     "Haute-Cour",
+     "Haute Cour"
+    ],
+    [
+     "Bänke",
+     "Bank"
+    ]
+   ]
+  },
+  {
+   "question": "Wie hängt Raspails Ausspruch bei der Urteilsverkündung mit der Haltung der Angeklagten zu Beginn der Verhandlungen zusammen?",
+   "answer": "Die Angeklagten hatten die Zuständigkeit der Haute-Cour als exzeptionelles Tribunal von Anfang an aus politischen Gründen bestritten; Raspails Wort und die ungerührte Haltung bei der Urteilsverkündung setzen diesen Protest fort, denn sie erkannten das Gericht nicht als legitimen Richter an.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Im Staatsprozess um den 15. Mai 1848 wurden Barbès und Albert zu lebenslänglicher Deportation, Blanqui zu zehn, Sobrier zu sieben und Raspail zu sechs Jahren Gefängnis verurteilt, während General Courtais, Degre, Borme und Villain freigesprochen wurden [1]. Keiner der Angeklagten verzog bei der Verkündung eine Miene; Raspail sagte, es sei in dieser Sache besser, verurteilt zu werden, als zu verurteilen, und Barbès und Sobrier riefen „Es lebe die demokratisch-soziale Republik!“ [1]. Schon vor Beginn der Verhandlungen hatte Blanqui erklärt, er wolle gegen die ganze Jurisdiktion der Haute-Cour protestieren, und dasselbe galt für mehrere seiner Mitangeklagten [2]. Raspail übernahm es, dazu die formellen Erklärungen abzugeben, und Blanqui protestierte aus einzig politischen Gründen gegen die Vorführung vor ein exzeptionelles Tribunal [2]. Raspails Ausspruch setzt diesen anfänglichen Protest fort: Wer ein Ausnahmegericht nicht anerkennt, sieht im Urteil keine Schuld des Verurteilten, sondern eine politische Tat der Richter [1][2]. Die ungerührte Haltung bei der Urteilsverkündung entspricht damit der Weigerung, die Haute-Cour als zuständigen Richter anzuerkennen, mit der die Angeklagten die Verhandlungen eröffnet hatten [1][2].",
+ "key_points": [
+  {
+   "point": "Urteile: Barbès und Albert lebenslängliche Deportation, Blanqui, Sobrier und Raspail Gefängnis; Courtais, Degre, Borme und Villain freigesprochen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Raspail bei der Verkündung: besser verurteilt zu werden als zu verurteilen; Ruf nach der demokratisch-sozialen Republik.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Zu Beginn protestierte Blanqui mit mehreren Mitangeklagten gegen die Jurisdiktion der Haute-Cour als exzeptionelles Tribunal.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Raspail sollte die formellen Erklärungen zu diesem Protest abgeben.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Raspails Wort setzt die Nichtanerkennung des Gerichts fort, mit der die Angeklagten den Prozess begonnen hatten.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Der Staatsprozess von Bourges gegen die Angeklagten des 15. Mai 1848",
+ "person_names": [],
+ "rationale": "The source-side issue (April 1849) reports the verdicts of the state trial in Bourges and Raspail's remark at the sentencing; the target-side issue (March 1849) reports the opening of the same trial, where Blanqui and his co-defendants protested against the jurisdiction of the Haute-Cour; the question links both through the trial and asks for the inference that the remark continues the protest."
+}

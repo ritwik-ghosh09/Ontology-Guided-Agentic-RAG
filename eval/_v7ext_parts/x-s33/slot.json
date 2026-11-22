@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s33",
+ "mode": "single-hop",
+ "parents": [
+  "criminality-and-legal-systems"
+ ],
+ "children": [
+  "criminality-and-legal-systems__1_criminal-law-principles",
+  "criminality-and-legal-systems__2_historical-criminology-of-secret-languages"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Nachschlüssel und Dietriche zwischen gewerblichem Strafrecht und historischen Geheimbezeichnungen des Gaunertums",
+ "anchor_terms": [
+  [
+   "Pfandleiher"
+  ],
+  [
+   "Nachschlüssel"
+  ],
+  [
+   "Dietriche"
+  ]
+ ],
+ "linking_entity": "Nachschlüssel und Dietriche in Strafrecht und Gaunersprache",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "criminality-and-legal-systems__1_criminal-law-principles": [
+   "dta_corpus/Wissenschaft/jurisprudenz/beseler_kommentar_1851.md"
+  ],
+  "criminality-and-legal-systems__2_historical-criminology-of-secret-languages": [
+   "dta_corpus/Wissenschaft/philologie/avelallemant_gaunerthum04_1862.md"
+  ]
+ },
+ "chunks": {
+  "criminality-and-legal-systems__1_criminal-law-principles": [
+   "dta_corpus/Wissenschaft/jurisprudenz/beseler_kommentar_1851.md#582"
+  ],
+  "criminality-and-legal-systems__2_historical-criminology-of-secret-languages": [
+   "dta_corpus/Wissenschaft/philologie/avelallemant_gaunerthum04_1862.md#477"
+  ]
+ },
+ "max_chunks": 4
+}

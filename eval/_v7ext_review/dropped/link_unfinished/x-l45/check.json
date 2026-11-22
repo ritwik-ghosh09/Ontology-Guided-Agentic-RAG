@@ -1,0 +1,60 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "christian-theology__3_religious-controversy",
+   "side": "source",
+   "seeds": [
+    "christian-theology"
+   ],
+   "direction": "none",
+   "def_rank": 18,
+   "sib_rank": 3,
+   "n_sib": 5,
+   "pool_rank": 4,
+   "file_rank": 1,
+   "n_files": 5,
+   "parent_mass": 0.15,
+   "vec_rank": 7
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "moral-and-religious-instruction__3_christian-theology",
+   "side": "target",
+   "seeds": [
+    "christian-theology"
+   ],
+   "direction": "effects",
+   "def_rank": 3,
+   "sib_rank": 2,
+   "n_sib": 4,
+   "pool_rank": 9,
+   "file_rank": 6,
+   "n_files": 8,
+   "parent_mass": 0.0293,
+   "vec_rank": 4
+  }
+ ],
+ "competitors": {
+  "1": [
+   "dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken02_1701.md#42"
+  ],
+  "2": [
+   "dta_corpus/Gebrauchsliteratur/theologie/bauller_lasterspiegel_1681.md#45",
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md#37",
+   "dta_corpus/Gebrauchsliteratur/theologie/lange_licht01_1729.md#5",
+   "dta_corpus/Gebrauchsliteratur/theologie/lange_licht01_1729.md#9",
+   "dta_corpus/Gebrauchsliteratur/theologie/lange_licht02_1729.md#4"
+  ]
+ },
+ "problems": [
+  "step 1 (source): sub-theme rank 3/5 among its siblings",
+  "step 2 (target): walk from ['christian-theology'] puts the sub-theme at 9 (pool 8)",
+  "step 2 (target): document rank 6/8 in its sub-theme (shortlist 5)",
+  "step 1: 1 other chunks carry all its constraints: ['dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken02_1701.md#42']",
+  "step 2: 5 other chunks carry all its constraints: ['dta_corpus/Gebrauchsliteratur/theologie/bauller_lasterspiegel_1681.md#45', 'dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md#37', 'dta_corpus/Gebrauchsliteratur/theologie/lange_licht01_1729.md#5', 'dta_corpus/Gebrauchsliteratur/theologie/lange_licht01_1729.md#9', 'dta_corpus/Gebrauchsliteratur/theologie/lange_licht02_1729.md#4']"
+ ],
+ "fingerprint": "952bd615a57df3af4126f037438009c5"
+}

@@ -1,0 +1,340 @@
+{
+ "diag-aea8b8f49e": {
+  "question": "Legte das Bombardement von 1760 die Moritzstraße in Trümmer (Bericht 1795), und hinterließ der Krieg in der Neckargegend Wohlstand und gegenseitige Hilfe (Schrift 1804)?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Nein: das Bombardement 1760 legte die Moritzstraße in Trümmer (1795), aber 1804 berichtet Kotzebue von großer Armut, Bettelei und 'keiner helfe dem anderen'.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-c689cce486": {
+  "question": "Berichtet Krügers Schrift von 1746, Newton habe den Kometen von 1680 auf mindestens 2000mal heißer als glühendes Eisen berechnet, und hielt Newton laut der Naturgeschichte des Himmels von 1755 die Schwungkräfte der Planeten für mechanisch erklärbar?",
+  "names": [
+   "Krüger",
+   "Newton"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein: Krüger 1746 berichtet die Berechnung (2000mal heißer als glühendes Eisen, Abstand 6 zu 1000); 1755: Newton gab die Hoffnung auf, die Schwungkräfte mechanisch zu erklären, und verwies auf Gottes Willen.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-beaab2fb1f": {
+  "question": "Inwiefern spiegeln die Darstellung des Leutnants in der Erzählung von 1800 und die Anekdoten über die schwäbischen Truppen in der Schrift von 1792 trotz unterschiedlicher Tonalität denselben Aspekt des Soldatenverhaltens im Siebenjährigen Krieg wider?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Beide zeigen Übergriffe auf die Landbevölkerung: 1800 ironisch (Schlupflochs 'Gefangene' sind Gänse), 1792 offen als Unrecht (Galgen anzünden, Vieh fortschleppen, Pflüge verbrennen; der Herzog tadelte es öffentlich).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-ff30f17a7a": {
+  "question": "Inwiefern verschiebt sich die poetische Zuschreibung der Pflege der Geliebten in den Sammelbänden von 1703 und 1708 vom Sprecher zur Natur?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1703: der Sprecher bittet, Flavias Gärtner zu sein (Küsse statt Tau und Regen); 1708: die Natur pflanzt der Geliebten Rosen, Nelken, Narzissen ein, Flora selbst preist sie, der Sprecher bewundert.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-0f3f863e9f": {
+  "question": "Wie definiert Wolfen (1710) die lebendige Kraft nach Leibniz und wie ordnet Tyndall (1883) diese Größe historisch im Streit um die Erhaltung von mv² ein?",
+  "names": [
+   "Wolfen",
+   "Tyndall"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Wolff 1710: lebendige Kraft bei wirklicher Bewegung, tote bei bloßem Erhalten der Last (Leibniz, Specimen dynamicum 1695); 1883: Leibniz nannte mv² lebendige Kraft; Σmv² bleibt unverändert, solange keine Arbeit verrichtet wird; der Streit beruhte auf Missverständnissen und währte 57 Jahre bis D'Alembert 1743.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-c2c2b4e27a": {
+  "question": "Wie stellen Beselers Strafrechtskommentar von 1851 und Ave-Lallemants Gaunertum von 1858 die Gesetzgebung Karls V. dar — das Schicksal der Strafen seiner Halsgerichtsordnung und seine Maßnahmen gegen die Zigeuner?",
+  "names": [
+   "Beseler",
+   "Ave-Lallemant"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1851: die Strafen der Halsgerichtsordnung Karls V. haben sich nicht allgemein in Geltung erhalten; 1858: del Rio lobt Karl V., der die Zigeuner 1548 (Reform guter Polizei, Tit. 26) aus Deutschland auswies.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-cd1b838cd1": {
+  "question": "Bewertet die historische Schrift von 1879 das 'Lied von der Glocke' als die schönste Schilderung der Verkettung des Menschenlebens mit den Mächten des Staates, während die Zeitungsausgabe von 1906 denselben Vers für den Frieden nach 1866 zitiert?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Treitschke 1879: schöner als im Lied von der Glocke sei die Verkettung des Menschenlebens mit den Mächten des Staates nie geschildert worden; 1906: 'Friede sei ihr erst Geläute' für die Annäherung Österreichs und Preußens nach 1866. Treitschke zitiert aber keinen Vers.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Kleine falsche Prämisse: 'denselben Vers' — Treitschke zitiert keinen Vers, er urteilt über das Gedicht. Formuliere: '… während die Zeitungsausgabe von 1906 einen Vers aus demselben Gedicht für den Frieden nach 1866 zitiert?' Gold sonst unverändert ('Ja')."
+ },
+ "main-f5e3473793": {
+  "question": "Lobt Sulzer 1774 Ramler als Vorbild der Sprachpflege, und verleiht Fonlane 1882 dem Friedrichsfelder Umgang mit ihm den spezifischen Charakter?",
+  "names": [
+   "Sulzer",
+   "Fonlane"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein: Sulzer 1774 lobt Ramler als Vorbild; nach den Wanderungen 1882 ging der Verkehr mit Ramler und anderen nur nebenher, der Friedrichsfelder Aufenthalt empfing davon nicht seinen Charakter.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-1c729205f5": {
+  "question": "Inwiefern spiegeln die Darstellungen von Calvins Rolle in Ranks Schrift von 1843 und Niviandts Appell von 1708 den Kontrast zwischen historischer und konfessioneller Beurteilung wider?",
+  "names": [
+   "Ranke",
+   "Niviandts"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Ranke 1843: Calvins milder, aber schneidender Mahnbrief an den nachgebenden Freund, sein Seufzer über Rom und Bern, Genf als Ausgangspunkt der Lehre; Niviandts 1708: Calvin Lügner, Schlange, Teufel.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-39c4bc4dfe": {
+  "question": "Inwiefern verdeutlicht die von W. Bölsche im Jahr 1900 beschriebene Darwinsche Begründung der Paradiesvogel-Pracht die methodische Spannung zur rein mechanisch-kausalen Morphologie, die Ernst Haeckel in seiner Schrift von 1866 fordert?",
+  "names": [
+   "W. Bölsche",
+   "Ernst Haeckel"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Haeckel 1866: mechanisch-kausale Morphologie statt Zweckerklärung; Bölsche 1900: Darwins Paradiesvogel-Erklärung (Wahl des Weibchens) ist natürlich, spielt aber ins seelische Gebiet ('Schönfinden') hinüber — Spannung zur rein mechanischen Methode.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-509a7e0281": {
+  "question": "Wie lässt sich aus Theodor Fontanes Darstellung von 1862 und der Rezension der Augsburger Allgemeinen Zeitung von 1840 ableiten, auf welche Weise Ernst Moritz Arndts historische Arbeiten sowohl durch persönliche Begegnungen mit Zeitzeugen als auch durch eine kritische, moralisch gefärbte Quellenkritik geprägt waren?",
+  "names": [
+   "Theodor Fontane",
+   "Ernst Moritz Arndt"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Fontane 1862: Arndt erzählt die Geschichte der vier Hallenser Studenten nach Mitteilungen, die er dem Kriegsrat Schaffner zu verdanken scheint. AAZ 1840: Arndts schwedische Geschichte geistreich und belehrend, aber mit grellen Farben, unangenehm für Viele, die Wahrheit der Tatsachen jedoch anerkannt; nur kleinere Fehlgriffe (Namen verwechselt, Graf/Freiherr).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Frage unterstellt eine 'kritische, moralisch gefärbte Quellenkritik' Arndts und die Gold-Antwort eine bewusst 'inszenierte moralische Anklage' und 'polemische Geschichtsschreibung' — das sagt kein Text. Belegt ist: Arndt stützt sich auf Mitteilungen eines Zeitzeugen (Schaffner), und die Rezension findet seine Schilderungen grell und unangenehm, aber in den Tatsachen zuverlässig, bis auf kleine Namensverwechslungen. Frage etwa: Worauf stützt Arndt laut Fontane 1862 seine Erzählung, und wie beurteilt die Augsburger Allgemeine Zeitung 1840 Zuverlässigkeit und Darstellungsweise seiner schwedischen Geschichte?"
+ },
+ "main-f3d32ec5b4": {
+  "question": "Wie verhält sich das in der Augsburger Allgemeinen Zeitung von 1840 gezeichnete Bild von Chamissos 'naivem Doppelleben als Deutscher und Franzose' zu der Darstellung in Fontanes 'Wanderungen durch die Mark Brandenburg' von 1863, die Chamissos Gefühl der Zugehörigkeit zur deutschen Heimat und seine kreative Produktivität im Oderbruch beschreibt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1840: Chamissos 'naives Doppelleben als Deutscher und Franzose' in Rosa Maria Assings Erinnerung; 1863: er fühlte sich trotz der Bande nach Frankreich ganz als Deutscher (Gedicht bei der Heimkehr 1818) und schrieb 1813 neben dem Herbarium den Peter Schlemihl.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-ab561ebd75": {
+  "question": "Wie unterschied sich die kunsthistorische Würdigung der Erfindungskraft und der dramatischen Wirkung Michelangelos in der Schrift von 1855 von der ästhetischen Kritik an seiner Farb- und Formensprache in der Erzählung von 1787?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1855 Würdigung der Erfindung und Wirkung in fremd ausgeführten Bildern; 1787 Tadel von Form, Farbe, Gestalt neben Lob von Nackt-Richtigkeit und Erhabenheit.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

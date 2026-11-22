@@ -1,0 +1,50 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "state-affairs-compilation__0_state-proceedings-compilation",
+   "side": "source",
+   "seeds": [
+    "state-affairs-compilation"
+   ],
+   "direction": "none",
+   "def_rank": 72,
+   "sib_rank": 3,
+   "n_sib": 3,
+   "pool_rank": 2,
+   "file_rank": 2,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 17
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "bavarian-political-chronicle__0_political-journalism-in-bavaria",
+   "side": "target",
+   "seeds": [
+    "state-affairs-compilation"
+   ],
+   "direction": "none",
+   "def_rank": 24,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 4,
+   "file_rank": 1,
+   "n_files": 20,
+   "parent_mass": 0.0371,
+   "vec_rank": 9
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "step 1 (source): sub-theme definition rank 72/191 (> 25)",
+  "step 1 (source): sub-theme rank 3/3 among its siblings",
+  "step 1 (source): parent vector rank 17 (> 10)"
+ ],
+ "fingerprint": "d0309f2bc1553456737c7be751fd1f91"
+}

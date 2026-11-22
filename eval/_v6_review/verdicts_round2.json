@@ -1,0 +1,119 @@
+{
+ "diag-68820c0e92": {
+  "question": "Welches Werk zitiert Ferdinand Tönnies in seiner Schrift von 1887 als rhetorischen Ausdruck für das Gesetz des Gewissens, wenn man den römischen Bürgemeister meint, der laut Talanderns Übersetzung von 1696 die Mitverschorenen des Catilina am Leben strafen ließ?",
+  "names": ["Ferdinand Tönnies", "Talandern", "Catilina"],
+  "runs": {
+   "ohne_Kontext": "Vermutlich Ciceros De officiis.",
+   "mit_Kontexten": "Ciceros Rede für Milo (p. Mil.): Tönnies zitiert sie als rhetorischen Ausdruck für das ungeschriebene, angeborene Gesetz des Gewissens; Cicero ist der Bürgemeister, auf dessen Anstalt die Mitverschworenen des Catilina laut Talander hingerichtet wurden.",
+   "nur_K1": "Nur Cicero als Bürgemeister; kein Werk.",
+   "nur_K2": "Ciceros Rede pro Milone (p. Mil.)."
+  },
+  "verdicts": {"ohne_Kontext": "falsch", "mit_Kontexten": "korrekt", "nur_K1": "verweigert", "nur_K2": "korrekt", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": false, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Schritt 1 ist überflüssig: die Schrift von 1887 allein beantwortet die Frage, weil 'rhetorischer Ausdruck für das Gesetz des Gewissens' die Stelle eindeutig kennzeichnet und Cicero dort genannt ist. Beschreibe die gesuchte Stelle in der Gesamtfrage NICHT über ihren Inhalt bei Tönnies, sondern frage nach einer Angabe über #1, die man erst nach Schritt 1 findet; korrigiere 'Mitverschorenen' zu 'Mitverschworenen' und 'Talanderns' zu 'Talanders'."
+ },
+ "diag-124692415f": {
+  "question": "Wie wird in der Presse von 1850 die politische Strategie Ludwig Napoleons gegenüber der royalistischen Koalition geschildert, und welche privaten Leidenschaften seines Onkels Lucian Bonaparte werden 1840 in der Allgemeinen Zeitung erwähnt?",
+  "names": ["Ludwig Napoleons", "Lucian Bonaparte"],
+  "runs": {"ohne_Kontext": "Unbekannt.", "mit_Kontexten": "1850: Ordnung, Verfassungsrevision, notfalls Aufruf an das Volk; 1840: Lucian Bonapartes kostspielige Liebhaberei für Astronomie, deren Sammlung versteigert wird.", "nur_K1": "Nur Ludwig Napoleon.", "nur_K2": "Nur Lucian."},
+  "verdicts": {"ohne_Kontext": "verweigert", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": false, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Zwei unverbundene Teilfragen (Ludwig Napoleons Politik 1850, Lucian Bonapartes Astronomie-Liebhaberei 1840), die nur der Familienname verbindet; 'Onkel' steht in keinem Text."
+ },
+ "diag-5f2c9a4403": {
+  "question": "Wie wird Hallers Sprachwerk in der Schrift von 1743 verteidigt und welches physiologische Werk von ihm zitiert Kempelen in seiner Abhandlung von 1791?",
+  "names": ["Hallers", "Kempelen"],
+  "runs": {"ohne_Kontext": "Hallers Elementa physiologiae corporis humani; die Verteidigung von 1743 ist mir unbekannt.", "mit_Kontexten": "1743 nur der Titel 'Vindiciae Hallerianae, oder Rettung der Sprache Hr. Hallers' gegen die Vorwürfe der Härte, Zweideutigkeit und Dunkelheit; Kempelen 1791 zitiert Hallers Anfangsgründe der Physiologie, 3. Band.", "nur_K1": "Nur der Titel der Verteidigung.", "nur_K2": "Nur Hallers Anfangsgründe der Physiologie."},
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": false, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Zwei unverbundene Teilfragen (Hallers Dichtersprache, Hallers Physiologie); die Schrift von 1743 liefert nur einen Inhaltstitel, keine Verteidigung."
+ },
+ "main-1b6f3eb471": {
+  "question": "Welche theologische Forderung stellt Philipp Jacob Speers in seinem Werk von 1702 bezüglich jenes Mystikers, den Houston Stewart Chamberlain in seiner Schrift von 1899 als denjenigen bezeichnet, bei dem das Gefühl der mystischen Ablehnung von Bibelworten in der anmutigsten Gestalt erscheint?",
+  "names": ["Philipp Jacob Speers", "Houston Stewart Chamberlain"],
+  "runs": {"ohne_Kontext": "Spener riet, mit dem Urteil über Böhme zurückhaltend zu sein.", "mit_Kontexten": "Der Text von 1702 bietet nur eine Inhaltsübersicht: 'Jacob Böhme. Verlangen der Gewißheit über ihn.'", "nur_K1": "Nur Böhme.", "nur_K2": "Nur der Registereintrag."},
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "teilweise"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "'Philipp Jacob Speers' ist die Fehlschreibung der Metadaten für Spener; die Abschnitte von 1702 sind Inhaltsverzeichnisse von Briefen, 'Verlangen der Gewißheit über ihn' ist eine Registerzeile, keine theologische Forderung."
+ },
+ "main-8f49f3daa3": {
+  "question": "Welche spezifischen Fehler und Merkmale der Sprache kritisiert der anonyme Autor in seiner Schrift von 1743 an den Werken jenes Dichters, dem Dr. Ludwig Bek in seiner Abhandlung von 1893 die Verse über den Nagelschmied und den Messerer zuschreibt?",
+  "names": ["Dr. Ludwig Bek"],
+  "runs": {
+   "ohne_Kontext": "Gemeint ist Hans Sachs; kritisiert wurden seine groben Knittelverse und holprigen Reime.",
+   "mit_Kontexten": "Der Dichter ist Hans Sachs (Bek zitiert seine Verse 'Ein Nagelschmied bin ich genannt' und die Messerer-Verse zu Jost Ammans Bildern). Der Autor von 1743 tadelt seine Flickwörter und Flickzeilen, die nur um des Reimes willen dastehen und mit denen seine Arbeit zusammengeschmiert sei, die verächtlich und pöbelhaft gewordenen verkürzten Formen (han, lan, gieng …), seine veralteten Wörter und seine Versetzungen.",
+   "nur_K1": "Nicht beantwortbar: nur Hans Sachs als Dichter der Verse.",
+   "nur_K2": "Wenn Hans Sachs gemeint ist: Flickwörter, Flickzeilen, veraltete Wörter, Versetzungen — welcher Dichter gemeint ist, sagt der Text allein nicht."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "verweigert", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ },
+ "main-f67deaa66b": {
+  "question": "Trifft es zu, dass sowohl in Bölsches Schrift von 1903 als auch in Hirschfelds Abhandlung von 1782 Wielands 'Oberon' als spezifisches Beispiel für die Funktion von Schutzgeist-Geburtshilfe angeführt wird?",
+  "names": ["Bölsches", "Hirschfelds", "Wielands"],
+  "runs": {"mit_Kontexten": "Nein. Bölsche 1903 nennt Oberon als Beispiel (Titania hilft als Schutzgeist bei der Geburt), Hirschfeld 1782 aber nur als Motiv für Zauberhöhlen und Feenpaläste im Garten.", "nur_K1": "Bölsche ja; über Hirschfeld nichts.", "nur_K2": "Nein: Hirschfeld nennt Oberon nur als Motiv für Zauberhöhlen."},
+  "verdicts": {"mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "korrekt", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": false, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Ein einziges Dokument genügt: Hirschfelds Text allein widerlegt eine 'sowohl … als auch'-Behauptung. Baue die Nein-Frage so, dass BEIDE Dokumente nötig sind — z. B.: 'Führen Bölsche 1903 und Hirschfeld 1782 Wielands Oberon zu demselben Zweck an?' (Bölsche: Titania als Schutzgeist und Geburtshelferin; Hirschfeld: Motiv für Feenpaläste und Zauberhöhlen im Garten); die Antwort beginnt mit 'Nein.' und erläutert beide Verwendungen ausführlich."
+ },
+ "main-1475d34316": {
+  "question": "Inwiefern verdeutlicht der Vergleich zwischen der Charakterisierung von Goethes 'Hermann und Dorothea' in Rahel Varnhagens Briefwechsel von 1834 und der Eintragung desselben Titels im Lexikon deutscher Autoren von 1913 einen Wandel der literarischen Gattung und Rezeptionsform des Werkes?",
+  "names": ["Goethes", "Rahel Varnhagens"],
+  "runs": {"ohne_Kontext": "Vom bürgerlichen Epos zum Schul- und Bühnenstoff.", "mit_Kontexten": "Rahel nennt das Gedicht Goethes nationalstes, das nur edle biedere Gesinnungen und als Schmuck schöne Naturbilder enthalte; das Lexikon von 1913 verzeichnet eine Oper 'Hermann und Dorothea' (1897) eines Autors Müller — eine Bearbeitung, nicht Goethes Werk.", "nur_K1": "Nur Rahels Urteil.", "nur_K2": "Nur der Operntitel."},
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "teilweise", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Der Lexikoneintrag ist nur ein Werktitel in der Liste eines anderen Autors (Oper 1897); die Referenz verknüpft Rahels Urteil über Hermann und Dorothea fälschlich mit ihrer Freundschaftsbetrachtung zu Goethes Elegie (anderer Abschnitt) und datiert den Brief von 1826 in die 'Mitte des 19. Jahrhunderts'."
+ },
+ "main-cfe43476f6": {
+  "question": "Inwiefern definierte Martin Opitz die deutsche Literaturreform durch die Verbindung von patriotischem Anspruch und der Forderung nach geistiger Tiefe statt bloßer Form, wie aus Paul Flemings Gedächtnisrede von 1640 und Johann Georg Sulzers Theorie der schönen Künste von 1771 hervorgeht?",
+  "names": ["Martin Opitz", "Paul Flemings", "Johann Georg Sulzers"],
+  "runs": {"ohne_Kontext": "Opitz als Vater der deutschen Dichtung, der Versregeln und nationale Literatur verband.", "mit_Kontexten": "Fleming beklagt 1640 in Gedichten auf Opitz' Tod das Vaterland, nennt Opitz Deutschlands 'ander Preis der Welt', der 'aufs edelste gerungen und gesungen' habe; Sulzer zitiert 1771 Opitz' Satz, Worte und Silben in Gesetze zu bringen sei das Allerwenigste an einem Poeten, er brauche sinnreiche Einfälle, ein großes unverzagtes Gemüt und hohe Sachen. Dass Opitz selbst die Reform 'durch Verbindung' beider definiert habe, sagen die Texte nicht.", "nur_K1": "Nur Flemings Würdigung.", "nur_K2": "Nur Opitz' Forderung."},
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Die Frage unterstellt, Opitz habe die Reform durch die Verbindung von Patriotismus und geistiger Tiefe 'definiert' — das sagen die Texte nicht: der patriotische Ruhm ist Flemings Würdigung, die Forderung nach Einfällen und hohem Gemüt ist Opitz' von Sulzer zitierte Poetik. Frage stattdessen, wie die beiden Texte Opitz' Bedeutung bestimmen und was daraus über das Bild seiner Reform folgt. Flemings Texte von 1640 sind Gedichte auf Opitz' Tod ('An Deutschland nach Vernehmung des Todesfalles Herrn Opitzens'), keine Gedächtnisrede."
+ },
+ "main-0700d1a69e": {
+  "question": "Wie wurde die Augsburger Konfession in der theologischen Gebrauchsliteratur von 1666, in Leopold Ranks Geschichtswerk von 1843 und im Theatrum Europaeum von 1629 jeweils dargestellt?",
+  "names": ["Leopold Ranks"],
+  "runs": {"ohne_Kontext": "1666 als verbindliches Bekenntnis, 1843 historisch als Bekenntnis von 1530, 1629 im Zusammenhang mit dem Restitutionsedikt.", "mit_Kontexten": "1666 (Dannhauer): durch die Augsburgische Konfession sei Christi Evangelium wieder lebendig geworden, ihr 17. Artikel verdamme die Wiedertäufer (Münster 1535); 1843 (Ranke): Moritz versprach 1551, die Religion laut der Augsburger Konfession zu bekennen und für sie und die deutsche Freiheit Land und Leute zu wagen; 1629 (Theatrum Europaeum): Luthers Warnung, zu Augsburg sei die Lehre als rechtes Evangelium befunden, und der kaiserliche Befehl an die der Augsburgischen Konfession Zugetanen in Wien, ihr Exercitium abzustellen; in Böhmen und Mähren Religionsübung verboten.", "nur_K1": "Nur 1666.", "nur_K2": "Nur Moritz' Bündnis.", "nur_K3": "Nur 1629."},
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "nur_K3": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt", "schritt_3": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Nur korrigieren, sonst alles beibehalten: in der Frage 'Leopold Ranks' → 'Leopold Rankes'; in der Antwort 'Wiedertäubern' → 'Wiedertäufern'; in Schritt 4 nicht 'von 1666 bis 1629 (chronologisch rückwärts)', sondern die drei Darstellungen in zeitlicher Folge 1629, 1666, 1843 zusammenfassen."
+ },
+ "main-1506cf233a": {
+  "question": "Wie wurden die politischen Folgen der Verlängerung der Karlsbader Beschlüsse in der historischen Darstellung von 1885, die juristische Instrumentalisierung der preußischen Kabinettsordre von 1819 in der Zeitung von 1848 und die repressive Maßnahmen des Bundestags nach dem Fall Warschau in der Satire von 1833 geschildert?",
+  "names": [],
+  "runs": {"ohne_Kontext": "Allgemein: Verschärfung der Zensur und Verfolgung der Opposition.", "mit_Kontexten": "1885: König Wilhelm von Württemberg stimmte 1824 der Verlängerung vorbehaltlos zu und nannte sie 'die wesentlich erhaltende Maßregel'; 1848: die Kabinettsordre vom 5. Juli 1819 dehnt Art. 222 Code pénal auf schriftliche Beamtenbeleidigungen aus — 'eine Kabinettsordre aus dem Jahre der Karlsbader Beschlüsse'; 1833: nach dem Fall Warschaus mahnt der Bundestag die Fürsten zur besseren Vollziehung der Karlsbader Beschlüsse, kündigt ein Pressgesetz an, verstärkt die Zensurkommission, verbietet die Straßburger Zeitung.", "nur_K1": "Nur 1824.", "nur_K2": "Nur die Kabinettsordre.", "nur_K3": "Nur 1833."},
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "nur_K3": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt", "schritt_3": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": false},
+  "decision": "reject",
+  "feedback": "Die Frage zählt den Inhalt jedes Dokuments schon auf (drei angeheftete Einzelfragen) und hat einen Grammatikfehler ('die repressive Maßnahmen'). Stelle EINE Synthesefrage zum gemeinsamen Thema, etwa: 'Wie wurden die Karlsbader Beschlüsse und ihr Fortwirken in der historischen Darstellung von 1885, in der Zeitung von 1848 und in den Briefen aus Paris von 1833 jeweils geschildert?' — Antwort und Belege können bleiben."
+ },
+ "main-ea619f7ad0": {
+  "question": "Wie unterschied sich die Bewertung der Orchestrierung und der musikalischen Aufführung der Zauberflöte in Rahel Varnhagens Aufzeichnungen von 1834 von der Kritik der Inszenierung im Unabhängigen Tagblatt von 1906?",
+  "names": ["Rahel Varnhagens"],
+  "runs": {"ohne_Kontext": "Unbekannt.", "mit_Kontexten": "Rahel erwähnt die Zauberflöte nur als Beispiel dafür, was man in Deutschland 'Komödie' nenne; ihr Urteil über verfehlte Musik betrifft eine andere Aufführung (Righini, Rittersaal), nicht die Zauberflöte. Das Tagblatt 1906 lobt Andrang, Inszenierung von Direktor Simons und den vielversprechenden Gesamteindruck.", "nur_K1": "Nichts über eine Zauberflöten-Aufführung.", "nur_K2": "Nur die Kritik von 1906."},
+  "verdicts": {"ohne_Kontext": "verweigert", "mit_Kontexten": "falsch", "nur_K1": "verweigert", "nur_K2": "teilweise", "schritt_1": "falsch", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Rahels Musikurteil (fehlende Freiheit im Ausdruck der Affekte, Kastraten, Fasch-Schule) betrifft eine andere Aufführung, nicht die Zauberflöte; die Oper kommt bei ihr nur als Gattungsbeispiel vor."
+ },
+ "main-f8645994cf": {
+  "question": "Welche spezifische theologische Schrift verfasste der Prediger und Senior zu Frankfurt am Main, der 1676 sein Werk 'Pia desideria' veröffentlichte, im Jahr 1897 in Frankfurt, um das 'tätige Christentum zu begründen'? Wie wird diese Schrift in der historischen Einordnung des Pietismus bewertet?",
+  "names": [],
+  "runs": {"mit_Kontexten": "Nicht beantwortbar: Spener (1635–1705) kann 1897 nichts verfasst haben; Tiefenbach (1897) nennt nur seine Collegia pietatis von 1670."},
+  "verdicts": {"mit_Kontexten": "verweigert", "schritt_1": "korrekt", "schritt_2": "verweigert"},
+  "judgments": {"topic_coherent": true, "multi_step": false, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Die Frage ist aus einem trivialen Grund unbeantwortbar (Spener schreibt 1897), stellt zwei Fragen und erfindet kein konkretes Element; 'spezifische theologische Schrift' und 'tätige Christentum zu begründen' sind keine erfundenen Titel."
+ }
+}

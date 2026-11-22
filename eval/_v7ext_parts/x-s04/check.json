@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "comparative-biology__1_systematic-description",
+   "side": "sibling",
+   "seeds": [
+    "comparative-biology"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 5,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "comparative-biology__4_cellular-heredity",
+   "side": "sibling",
+   "seeds": [
+    "comparative-biology"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 5,
+   "pool_rank": 2,
+   "file_rank": 4,
+   "n_files": 7,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "f3fc84d8a5d4d795006db076bd662ca6"
+}

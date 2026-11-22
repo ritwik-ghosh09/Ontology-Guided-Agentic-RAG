@@ -1,0 +1,2645 @@
+{
+ "nodes": "/home/ubuntu/Thesis/Ontology-Guided-Agentic-RAG/visualization/concept_pipeline/out/v3_nodes.json",
+ "summary": {
+  "all": {
+   "items": 60,
+   "time_scoped": 59,
+   "decade_gate_seeds_pass": 59,
+   "decade_gate_children_pass": 59,
+   "gold_years_inside_filter": 59,
+   "person_named": 37,
+   "author_gate_seeds_pass": 37,
+   "author_gate_children_pass": 37,
+   "both_gates_seeds_pass": 60,
+   "both_gates_children_pass": 60
+  },
+  "main": {
+   "items": 37,
+   "time_scoped": 36,
+   "decade_gate_seeds_pass": 36,
+   "decade_gate_children_pass": 36,
+   "gold_years_inside_filter": 36,
+   "person_named": 23,
+   "author_gate_seeds_pass": 23,
+   "author_gate_children_pass": 23,
+   "both_gates_seeds_pass": 37,
+   "both_gates_children_pass": 37
+  },
+  "diagnostic": {
+   "items": 23,
+   "time_scoped": 23,
+   "decade_gate_seeds_pass": 23,
+   "decade_gate_children_pass": 23,
+   "gold_years_inside_filter": 23,
+   "person_named": 14,
+   "author_gate_seeds_pass": 14,
+   "author_gate_children_pass": 14,
+   "both_gates_seeds_pass": 23,
+   "both_gates_children_pass": 23
+  }
+ },
+ "items": [
+  {
+   "id": "main-F-3b1609ac",
+   "set": "main",
+   "question_type": "Faktentreue",
+   "question": "Welche spezifischen Fehler und Merkmale der Sprache kritisiert der anonyme Autor in seiner Schrift von 1743 an den Werken jenes Dichters, dem Dr. Ludwig Bek in seiner Abhandlung von 1893 die Verse über den Nagelschmied und den Messerer zuschreibt?",
+   "decades": [
+    1740,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1743 | 1893",
+   "names": [
+    "Dr. Ludwig Bek"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1893,
+    1743
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "metallurgy-and-technical-processes": true,
+    "discourse-on-german-language-and-poetics": true
+   },
+   "child_decade_ok": {
+    "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": true
+   },
+   "seed_author_ok": {
+    "metallurgy-and-technical-processes": true,
+    "discourse-on-german-language-and-poetics": true
+   },
+   "child_author_ok": {
+    "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": true
+   },
+   "catalog_parents": 42,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-F-e39f6467",
+   "set": "main",
+   "question_type": "Faktentreue",
+   "question": "Welche Rolle spielte derjenige, dessen Ankunft in Paris im Januar 1849 von der Zeitung 'Neue Rheinische Zeitung' als Konzentration der europäischen Reaktion beschrieben wurde, bei der Versöhnung des badischen Hofs mit den Landständen im Jahr 1820 laut dem Geschichtswerk 'Deutsche Geschichte im neunzehnten Jahrhundert. Dritter Teil' von 1885?",
+   "decades": [
+    1800,
+    1810,
+    1820,
+    1830,
+    1840,
+    1850,
+    1860,
+    1870,
+    1880,
+    1890
+   ],
+   "decade_source": "century+explicit_years",
+   "decade_raw": "neunzehnten jahrhundert | 1849 | 1820 | 1885",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1849,
+    1885
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "political-news-compilations": true,
+    "state-affairs-compilation": true
+   },
+   "child_decade_ok": {
+    "state-affairs-compilation__2_confederation-political-struggles": true
+   },
+   "seed_author_ok": {
+    "political-news-compilations": true,
+    "state-affairs-compilation": true
+   },
+   "child_author_ok": {
+    "state-affairs-compilation__2_confederation-political-struggles": true
+   },
+   "catalog_parents": 64,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-3d4fd445",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Berichteten August Wilhelm Schlegel und Friedrich Schlegel in ihrem Athenaeum von 1799 und Houston Stewart Chamberlain in seinem Werk von 1899 übereinstimmend über die Bewertung von Fichtes Philosophie?",
+   "decades": [
+    1790,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1799 | 1899",
+   "names": [
+    "August Wilhelm Schlegel",
+    "Friedrich Schlegel",
+    "Houston Stewart Chamberlain"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1799,
+    1899
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "women-in-society": true,
+    "church-state-relations": true
+   },
+   "child_decade_ok": {
+    "women-in-society__0_women-s-social-role": true
+   },
+   "seed_author_ok": {
+    "women-in-society": true,
+    "church-state-relations": true
+   },
+   "child_author_ok": {
+    "women-in-society__0_women-s-social-role": true
+   },
+   "catalog_parents": 44,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-5610cfcf",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Lobt Sulzer 1774 Ramler als Vorbild der Sprachpflege, und verleiht Fonlane 1882 dem Friedrichsfelder Umgang mit ihm den spezifischen Charakter?",
+   "decades": [
+    1770,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1774 | 1882",
+   "names": [
+    "Sulzer",
+    "Fonlane"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1774,
+    1882
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "theory-of-the-beautiful-in-art": true,
+    "regional-historical-accounts": true
+   },
+   "child_decade_ok": {
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "seed_author_ok": {
+    "theory-of-the-beautiful-in-art": true,
+    "regional-historical-accounts": true
+   },
+   "child_author_ok": {
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "catalog_parents": 13,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-5fc59833",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Wollen die Schlegel-Brüder in ihrem Beitrag von 1799 die Schriften Kants durch eine bessere Ordnung verständlich machen, und sieht Chamberlain in seiner Schrift von 1899 den Mittelpunkt von Kants Wirken in der Frage nach dem sittlichen Kern der Individualität?",
+   "decades": [
+    1790,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1799 | 1899",
+   "names": [
+    "Schlegel",
+    "Chamberlain"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1799,
+    1899
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "women-in-society": true,
+    "church-state-relations": true
+   },
+   "child_decade_ok": {
+    "women-in-society__0_women-s-social-role": true
+   },
+   "seed_author_ok": {
+    "women-in-society": true,
+    "church-state-relations": true
+   },
+   "child_author_ok": {
+    "women-in-society__0_women-s-social-role": true
+   },
+   "catalog_parents": 44,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-9c680558",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Bewertete Ioh. Schuppii in seiner Schrift von 1663 die astronomischen Beobachtungen mit dem Perspektiv des Galilei als weniger nützlich für das Vaterland als die praktische Wasserwirtschaft, während Alexander von Humboldt in seinem Werk von 1847 Galileis Entdeckung der Jupitermonde als eine der großen Entdeckungen des 17. Jahrhunderts hervorhob?",
+   "decades": [
+    1600,
+    1610,
+    1620,
+    1630,
+    1640,
+    1650,
+    1660,
+    1670,
+    1680,
+    1690,
+    1840
+   ],
+   "decade_source": "century+explicit_years",
+   "decade_raw": "17. jahrhunderts | 1663 | 1847",
+   "names": [
+    "Ioh. Schuppii",
+    "Alexander von Humboldt"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1663,
+    1847
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "moral-and-religious-instruction": true,
+    "divine-revelation-in-nature": true
+   },
+   "child_decade_ok": {},
+   "seed_author_ok": {
+    "moral-and-religious-instruction": true,
+    "divine-revelation-in-nature": true
+   },
+   "child_author_ok": {},
+   "catalog_parents": 54,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-c6de70cf",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Führen Bölsche 1903 und Hirschfeld 1782 Wielands 'Oberon' zu demselben Zweck an?",
+   "decades": [
+    1780,
+    1900
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1903 | 1782",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1903,
+    1782
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "love-as-a-literary-theme": true,
+    "horticulture-and-agriculture": true
+   },
+   "child_decade_ok": {
+    "love-as-a-literary-theme__0_evolution-of-love": true,
+    "horticulture-and-agriculture__1_garden-literature": true
+   },
+   "seed_author_ok": {
+    "love-as-a-literary-theme": true,
+    "horticulture-and-agriculture": true
+   },
+   "child_author_ok": {
+    "love-as-a-literary-theme__0_evolution-of-love": true,
+    "horticulture-and-agriculture__1_garden-literature": true
+   },
+   "catalog_parents": 47,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-ccfb4675",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Behauptete Christian Wolfen in seiner Schrift von 1723, dass Swedenborg die in Schweden gefundenen Befunde als Ergebnis mehrerer älterer Überschwemmungen deutete, während Dr. Ludwig Bek in seiner Abhandlung von 1897 angab, dass Swedenborg in 'De Ferro' die schwedischen Hüttenprozesse mit ausländischen verglich?",
+   "decades": [
+    1720,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1723 | 1897",
+   "names": [
+    "Christian Wolfen",
+    "Dr. Ludwig Bek"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1723,
+    1897
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "earth-and-cosmos": true,
+    "metallurgy-and-technical-processes": true
+   },
+   "child_decade_ok": {
+    "earth-and-cosmos__1_earth-sciences": true,
+    "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": true
+   },
+   "seed_author_ok": {
+    "earth-and-cosmos": true,
+    "metallurgy-and-technical-processes": true
+   },
+   "child_author_ok": {
+    "earth-and-cosmos__1_earth-sciences": true,
+    "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": true
+   },
+   "catalog_parents": 39,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-ce0de7e6",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Bewertet die historische Schrift von 1879 das 'Lied von der Glocke' als die schönste Schilderung der Verkettung des Menschenlebens mit den Mächten des Staates, während die Zeitungsausgabe von 1906 einen Vers aus demselben Gedicht für den Frieden nach 1866 zitiert?",
+   "decades": [
+    1860,
+    1870,
+    1900
+   ],
+   "decade_source": "open_range+explicit_years",
+   "decade_raw": "nach 1866 | 1879 | 1906",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1879,
+    1906
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "comparative-biology": true,
+    "regional-historical-accounts": true
+   },
+   "child_decade_ok": {
+    "comparative-biology__1_systematic-description": true,
+    "regional-historical-accounts__0_regional-newspaper-edition": true
+   },
+   "seed_author_ok": {
+    "comparative-biology": true,
+    "regional-historical-accounts": true
+   },
+   "child_author_ok": {
+    "comparative-biology__1_systematic-description": true,
+    "regional-historical-accounts__0_regional-newspaper-edition": true
+   },
+   "catalog_parents": 44,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-B-d0870efc",
+   "set": "main",
+   "question_type": "Boolesche Logik",
+   "question": "Berichtet die Nachricht von 1755 von der Zerstörung der reichsten Stadt Europas durch das Erdbeben am Tage Allerheiligen, und gibt Humboldts Kosmos von 1858 eine Fortpflanzungsgeschwindigkeit für dasselbe Beben an?",
+   "decades": [
+    1750,
+    1850
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1755 | 1858",
+   "names": [
+    "Humboldts"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1755,
+    1858
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "periodical-survey-of-events": true,
+    "earth-and-cosmos": true
+   },
+   "child_decade_ok": {
+    "periodical-survey-of-events__5_spanish-affairs-news-digest": true,
+    "earth-and-cosmos__0_celestial-mechanics-and-observation": true
+   },
+   "seed_author_ok": {
+    "periodical-survey-of-events": true,
+    "earth-and-cosmos": true
+   },
+   "child_author_ok": {
+    "periodical-survey-of-events__5_spanish-affairs-news-digest": true,
+    "earth-and-cosmos__0_celestial-mechanics-and-observation": true
+   },
+   "catalog_parents": 42,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-05f8700d",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern lässt sich aus der Darstellung von Gottscheds Rolle als Förderer junger Talente in der Gartenlaube von 1855 und der Kritik an seiner Dichtkunst von 1742 auf die Spannung zwischen seiner praktischen Fürsorge und seiner theoretischen Autorität im literarischen Leben des 18. Jahrhunderts schließen?",
+   "decades": [
+    1700,
+    1710,
+    1720,
+    1730,
+    1740,
+    1750,
+    1760,
+    1770,
+    1780,
+    1790,
+    1850
+   ],
+   "decade_source": "century+explicit_years",
+   "decade_raw": "18. jahrhunderts | 1855 | 1742",
+   "names": [
+    "Gottscheds"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1855,
+    1742
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "horticulture-and-agriculture": true,
+    "discourse-on-german-language-and-poetics": true
+   },
+   "child_decade_ok": {
+    "horticulture-and-agriculture__1_garden-literature": true,
+    "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": true
+   },
+   "seed_author_ok": {
+    "horticulture-and-agriculture": true,
+    "discourse-on-german-language-and-poetics": true
+   },
+   "child_author_ok": {
+    "horticulture-and-agriculture__1_garden-literature": true,
+    "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": true
+   },
+   "catalog_parents": 36,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-1aae81d2",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie verhält sich Grotius' juristische Definition der Freiheit in der Schrift von 1868 zu seiner Flucht aus Löwenstein in der Chronik von 1629?",
+   "decades": [
+    1620,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1868 | 1629",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1629,
+    1868
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "political-and-military-chronicle": true,
+    "economic-history": true
+   },
+   "child_decade_ok": {
+    "economic-history__3_foundations-of-economic-theory": true
+   },
+   "seed_author_ok": {
+    "political-and-military-chronicle": true,
+    "economic-history": true
+   },
+   "child_author_ok": {
+    "economic-history__3_foundations-of-economic-theory": true
+   },
+   "catalog_parents": 30,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-342989b0",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern spiegeln die Darstellungen von Calvins Rolle in Ranks Schrift von 1843 und Niviandts Appell von 1708 den Kontrast zwischen historischer und konfessioneller Beurteilung wider?",
+   "decades": [
+    1700,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1843 | 1708",
+   "names": [
+    "Ranke",
+    "Niviandts"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1843,
+    1708
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "church-state-relations": true,
+    "christian-theology": true
+   },
+   "child_decade_ok": {
+    "church-state-relations__1_imperial-governance": true
+   },
+   "seed_author_ok": {
+    "church-state-relations": true,
+    "christian-theology": true
+   },
+   "child_author_ok": {
+    "church-state-relations__1_imperial-governance": true
+   },
+   "catalog_parents": 23,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-6a96d86d",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern lässt sich aus Theodor Fontanes Bericht von 1862 über die Quellenbasis von Arndts Erzählung zu den Hallenser Studenten und der Rezension der Augsburger Allgemeinen Zeitung von 1840 an Arndts schwedischer Geschichte ein spezifisches Spannungsfeld in der Methodik und Wirkung seiner historischen Schriften ableiten?",
+   "decades": [
+    1840,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1862 | 1840",
+   "names": [
+    "Theodor Fontane",
+    "Ernst Moritz Arndt"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1862,
+    1840
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "regional-historical-accounts": true,
+    "periodical-survey-of-events": true
+   },
+   "child_decade_ok": {
+    "regional-historical-accounts__1_regional-history": true,
+    "periodical-survey-of-events__1_annual-news-compendium": true
+   },
+   "seed_author_ok": {
+    "regional-historical-accounts": true,
+    "periodical-survey-of-events": true
+   },
+   "child_author_ok": {
+    "regional-historical-accounts__1_regional-history": true,
+    "periodical-survey-of-events__1_annual-news-compendium": true
+   },
+   "catalog_parents": 30,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-812eff28",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern verdeutlicht der Vergleich zwischen der kollektiven Verteidigungstaktik der Wiener Belagerung 1683 und den individuellen Spionage- und Schwimmakten derselben Zeit, wie unterschiedlich militärische Innovationen in der Schrift von 1890 und der Schrift von 1742 bewertet wurden?",
+   "decades": [
+    1680,
+    1740,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1683 | 1890 | 1742",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1890,
+    1742
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "technical-handbooks": true,
+    "construction-and-technology": true
+   },
+   "child_decade_ok": {
+    "technical-handbooks__2_fortification-and-artillery-manuals": true
+   },
+   "seed_author_ok": {
+    "technical-handbooks": true,
+    "construction-and-technology": true
+   },
+   "child_author_ok": {
+    "technical-handbooks__2_fortification-and-artillery-manuals": true
+   },
+   "catalog_parents": 56,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-9bfe33c3",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie verhält sich das in der Augsburger Allgemeinen Zeitung von 1840 gezeichnete Bild von Chamissos 'naivem Doppelleben als Deutscher und Franzose' zu der Darstellung in Fontanes 'Wanderungen durch die Mark Brandenburg' von 1863, die Chamissos Gefühl der Zugehörigkeit zur deutschen Heimat und seine kreative Produktivität im Oderbruch beschreibt?",
+   "decades": [
+    1840,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1840 | 1863",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1840,
+    1863
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "periodical-survey-of-events": true,
+    "regional-historical-accounts": true
+   },
+   "child_decade_ok": {
+    "periodical-survey-of-events__2_comprehensive-news-periodical": true,
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "seed_author_ok": {
+    "periodical-survey-of-events": true,
+    "regional-historical-accounts": true
+   },
+   "child_author_ok": {
+    "periodical-survey-of-events__2_comprehensive-news-periodical": true,
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "catalog_parents": 57,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-9c2e8af2",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie erklärt sich der Unterschied zwischen der theologischen Kritik an Homers Götterbildern in der Schrift von 1730 und der archäologischen Bestätigung seiner technischen Angaben in der Arbeit von 1884?",
+   "decades": [
+    1730,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1730 | 1884",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1730,
+    1884
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "discourse-on-german-language-and-poetics": true,
+    "metallurgy-and-technical-processes": true
+   },
+   "child_decade_ok": {
+    "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": true,
+    "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": true
+   },
+   "seed_author_ok": {
+    "discourse-on-german-language-and-poetics": true,
+    "metallurgy-and-technical-processes": true
+   },
+   "child_author_ok": {
+    "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": true,
+    "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": true
+   },
+   "catalog_parents": 48,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-a40bf84a",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie bestimmen Paul Flemings Gedichte von 1640 und Johann Georg Sulzers Theorie der schönen Künste von 1771 die Bedeutung Martin Opitz' für die deutsche Literatur, und was folgt daraus für das Bild seiner Reform?",
+   "decades": [
+    1640,
+    1770
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1640 | 1771",
+   "names": [
+    "Paul Flemings",
+    "Johann Georg Sulzers",
+    "Martin Opitz'"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1640,
+    1771
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "german-poetry-collections": true,
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_decade_ok": {
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true
+   },
+   "seed_author_ok": {
+    "german-poetry-collections": true,
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_author_ok": {
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true
+   },
+   "catalog_parents": 25,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-K-c9c71f48",
+   "set": "main",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern verdeutlicht die von W. Bölsche im Jahr 1900 beschriebene Darwinsche Begründung der Paradiesvogel-Pracht die methodische Spannung zur rein mechanisch-kausalen Morphologie, die Ernst Haeckel in seiner Schrift von 1866 fordert?",
+   "decades": [
+    1860,
+    1900
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1900 | 1866",
+   "names": [
+    "W. Bölsche",
+    "Ernst Haeckel"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1866,
+    1900
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "comparative-biology": true,
+    "love-as-a-literary-theme": true
+   },
+   "child_decade_ok": {
+    "comparative-biology__4_cellular-heredity": true,
+    "love-as-a-literary-theme__0_evolution-of-love": true
+   },
+   "seed_author_ok": {
+    "comparative-biology": true,
+    "love-as-a-literary-theme": true
+   },
+   "child_author_ok": {
+    "comparative-biology__4_cellular-heredity": true,
+    "love-as-a-literary-theme__0_evolution-of-love": true
+   },
+   "catalog_parents": 20,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-Z-42e54f86",
+   "set": "main",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurden die Karlsbader Beschlüsse und ihr Fortwirken in der historischen Darstellung von 1885, in der Zeitung von 1848 und in den Briefen aus Paris von 1833 jeweils geschildert?",
+   "decades": [
+    1830,
+    1840,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1885 | 1848 | 1833",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1885,
+    1833,
+    1848
+   ],
+   "file_decade_in_filter": [
+    true,
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "state-affairs-compilation": true,
+    "life-narrative": true,
+    "local-news-and-advertising-digest": true
+   },
+   "child_decade_ok": {
+    "state-affairs-compilation__2_confederation-political-struggles": true,
+    "life-narrative__1_experiential-autobiography": true,
+    "local-news-and-advertising-digest__4_revolutionary-era-news-compilations": true
+   },
+   "seed_author_ok": {
+    "state-affairs-compilation": true,
+    "life-narrative": true,
+    "local-news-and-advertising-digest": true
+   },
+   "child_author_ok": {
+    "state-affairs-compilation__2_confederation-political-struggles": true,
+    "life-narrative__1_experiential-autobiography": true,
+    "local-news-and-advertising-digest__4_revolutionary-era-news-compilations": true
+   },
+   "catalog_parents": 61,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-Z-7471d6b1",
+   "set": "main",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde das kopernikanische System in der physikalischen Schrift von 1676, in den naturkundlichen Vorträgen von 1868 und in der lyrischen Sammlung von 1709 jeweils dargestellt?",
+   "decades": [
+    1670,
+    1700,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1676 | 1868 | 1709",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1676,
+    1868,
+    1709
+   ],
+   "file_decade_in_filter": [
+    true,
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "earth-and-cosmos": true,
+    "knowledge-systems": true,
+    "love-as-a-literary-theme": true
+   },
+   "child_decade_ok": {
+    "earth-and-cosmos__0_celestial-mechanics-and-observation": true,
+    "knowledge-systems__2_hierarchies-of-cognition": true,
+    "love-as-a-literary-theme__1_anthological-love-poetry": true
+   },
+   "seed_author_ok": {
+    "earth-and-cosmos": true,
+    "knowledge-systems": true,
+    "love-as-a-literary-theme": true
+   },
+   "child_author_ok": {
+    "earth-and-cosmos__0_celestial-mechanics-and-observation": true,
+    "knowledge-systems__2_hierarchies-of-cognition": true,
+    "love-as-a-literary-theme__1_anthological-love-poetry": true
+   },
+   "catalog_parents": 49,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-Z-8049635d",
+   "set": "main",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde Gustav Adolfs militärische und diplomatische Vorgehensweise im Dreißigjährigen Krieg in der pommerschen Chronik von 1639, im Geschichtshandbuch von 1809 und in der brandenburgischen Wanderungsschrift von 1882 dargestellt?",
+   "decades": [
+    1630,
+    1800,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1639 | 1809 | 1882",
+   "names": [
+    "Gustav Adolfs"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1639,
+    1809,
+    1882
+   ],
+   "file_decade_in_filter": [
+    true,
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "regional-historical-accounts": true,
+    "periodical-survey-of-events": true
+   },
+   "child_decade_ok": {
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "seed_author_ok": {
+    "regional-historical-accounts": true,
+    "periodical-survey-of-events": true
+   },
+   "child_author_ok": {
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "catalog_parents": 33,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-Z-ac510de8",
+   "set": "main",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde die Augsburger Konfession in dem Katechismus von 1666, in dem Geschichtswerk von 1843 und im Theatrum Europaeum von 1629 jeweils dargestellt?",
+   "decades": [
+    1620,
+    1660,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1666 | 1843 | 1629",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1666,
+    1843,
+    1629
+   ],
+   "file_decade_in_filter": [
+    true,
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "christian-theology": true,
+    "church-state-relations": true,
+    "political-and-military-chronicle": true
+   },
+   "child_decade_ok": {
+    "christian-theology__1_lutheran-theology": true,
+    "church-state-relations__1_imperial-governance": true
+   },
+   "seed_author_ok": {
+    "christian-theology": true,
+    "church-state-relations": true,
+    "political-and-military-chronicle": true
+   },
+   "child_author_ok": {
+    "christian-theology__1_lutheran-theology": true,
+    "church-state-relations__1_imperial-governance": true
+   },
+   "catalog_parents": 58,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-Z-c9d986f9",
+   "set": "main",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde Linnés Systema Naturae von 1735 in der zeitgenössischen Verteidigung von 1741, in der zoologischen Kulturgeschichte von 1872 und in der naturphilosophischen Studie von 1899 dargestellt?",
+   "decades": [
+    1730,
+    1740,
+    1870,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1735 | 1741 | 1872 | 1899",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1741,
+    1872,
+    1899
+   ],
+   "file_decade_in_filter": [
+    true,
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "horticulture-and-agriculture": true,
+    "knowledge-systems": true,
+    "economic-history": true
+   },
+   "child_decade_ok": {
+    "knowledge-systems__2_hierarchies-of-cognition": true,
+    "economic-history__0_human-development": true
+   },
+   "seed_author_ok": {
+    "horticulture-and-agriculture": true,
+    "knowledge-systems": true,
+    "economic-history": true
+   },
+   "child_author_ok": {
+    "knowledge-systems__2_hierarchies-of-cognition": true,
+    "economic-history__0_human-development": true
+   },
+   "catalog_parents": 61,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-Z-f843d78c",
+   "set": "main",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde die Bedeutung von Paracelsus in der medizinischen Rezeptur des 18. Jahrhunderts, in der naturphilosophischen Theorie des 19. Jahrhunderts und im kulturellen Andenken der späten Aufklärung dargestellt?",
+   "decades": [
+    1690,
+    1700,
+    1710,
+    1720,
+    1730,
+    1740,
+    1750,
+    1760,
+    1770,
+    1780,
+    1790,
+    1800,
+    1810,
+    1820,
+    1830,
+    1840,
+    1850,
+    1860,
+    1870,
+    1880,
+    1890
+   ],
+   "decade_source": "century+period_word",
+   "decade_raw": "18. jahrhunderts | 19. jahrhunderts | aufklärung",
+   "names": [
+    "Paracelsus"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1735,
+    1890,
+    1795
+   ],
+   "file_decade_in_filter": [
+    true,
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "domestic-economy": true,
+    "physical-sciences": true,
+    "travel-narrative": true
+   },
+   "child_decade_ok": {
+    "travel-narrative__1_municipal-affairs": true
+   },
+   "seed_author_ok": {
+    "domestic-economy": true,
+    "physical-sciences": true,
+    "travel-narrative": true
+   },
+   "child_author_ok": {
+    "travel-narrative__1_municipal-affairs": true
+   },
+   "catalog_parents": 47,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-0c84678c",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterschied sich die juristische Einordnung der britischen Handelsflotte im Kontext des Großen Nordischen Krieges in der Schrift von 1844 von der diplomatischen Berichterstattung in der Zeitung von 1712?",
+   "decades": [
+    1710,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1844 | 1712",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1844,
+    1712
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "history-of-law": true,
+    "periodical-event-documentation": true
+   },
+   "child_decade_ok": {
+    "history-of-law__2_law-of-nations": true,
+    "periodical-event-documentation__0_revolutionary-period-reporting": true
+   },
+   "seed_author_ok": {
+    "history-of-law": true,
+    "periodical-event-documentation": true
+   },
+   "child_author_ok": {
+    "history-of-law__2_law-of-nations": true,
+    "periodical-event-documentation__0_revolutionary-period-reporting": true
+   },
+   "catalog_parents": 54,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-287bc945",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterschied sich die Darstellung der Wirkung von Haydns Musik in der Marburger Zeitung von 1909, die sich auf das Oratorium 'Die Schöpfung' bezieht, von der Beschreibung des Haydn-Spiels in Jean Pauls 'Titan' von 1802?",
+   "decades": [
+    1800,
+    1900
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1909 | 1802",
+   "names": [
+    "Haydns",
+    "Jean Pauls"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1909,
+    1802
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "municipal-journalism-record": true,
+    "state-and-warfare-coverage": true
+   },
+   "child_decade_ok": {
+    "municipal-journalism-record__0_municipal-newspaper-contents": true,
+    "state-and-warfare-coverage__1_intrigue-and-moral-reckoning": true
+   },
+   "seed_author_ok": {
+    "municipal-journalism-record": true,
+    "state-and-warfare-coverage": true
+   },
+   "child_author_ok": {
+    "municipal-journalism-record__0_municipal-newspaper-contents": true,
+    "state-and-warfare-coverage__1_intrigue-and-moral-reckoning": true
+   },
+   "catalog_parents": 32,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-3d29e53c",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterschied sich die Begründung des Kulturkampfes in der Marburger Zeitung von 1908 von der ideologischen Einordnung in der Schrift von 1874?",
+   "decades": [
+    1870,
+    1900
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1908 | 1874",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1908,
+    1874
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "municipal-journalism-record": true,
+    "patriotic-physical-training": true
+   },
+   "child_decade_ok": {
+    "municipal-journalism-record__0_municipal-newspaper-contents": true
+   },
+   "seed_author_ok": {
+    "municipal-journalism-record": true,
+    "patriotic-physical-training": true
+   },
+   "child_author_ok": {
+    "municipal-journalism-record__0_municipal-newspaper-contents": true
+   },
+   "catalog_parents": 39,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-41da60d4",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterscheidet sich die Darstellung von Voltaires literarischem Wirken und seiner Beziehung zum preußischen Hof in den 'Berlinischen Nachrichten' von 1741 im Vergleich zu Theodor Fontanes 'Wanderungen durch die Mark Brandenburg' von 1863?",
+   "decades": [
+    1740,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1741 | 1863",
+   "names": [
+    "Voltaire",
+    "Theodor Fontane"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1741,
+    1863
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "news-digest": true,
+    "regional-historical-accounts": true
+   },
+   "child_decade_ok": {
+    "news-digest__2_governmental-affairs-and-princely-guidance": true,
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "seed_author_ok": {
+    "news-digest": true,
+    "regional-historical-accounts": true
+   },
+   "child_author_ok": {
+    "news-digest__2_governmental-affairs-and-princely-guidance": true,
+    "regional-historical-accounts__1_regional-history": true
+   },
+   "catalog_parents": 44,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-5a281fb0",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterscheidet sich, was die naturkundliche Schrift von 1723 und die Mechanik von 1883 über Newtons Beitrag zur gegenseitigen Anziehung bzw. Wechselwirkung von Körpern sagen?",
+   "decades": [
+    1720,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1723 | 1883",
+   "names": [
+    "Newtons"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1723,
+    1883
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "earth-and-cosmos": true,
+    "technical-handbooks": true
+   },
+   "child_decade_ok": {
+    "earth-and-cosmos__1_earth-sciences": true,
+    "technical-handbooks__0_applied-mechanics": true
+   },
+   "seed_author_ok": {
+    "earth-and-cosmos": true,
+    "technical-handbooks": true
+   },
+   "child_author_ok": {
+    "earth-and-cosmos__1_earth-sciences": true,
+    "technical-handbooks__0_applied-mechanics": true
+   },
+   "catalog_parents": 34,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-5ec66e6c",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterschied sich die kunsthistorische Würdigung der Erfindungskraft und der dramatischen Wirkung Michelangelos in der Schrift von 1855 von der ästhetischen Kritik an seiner Farb- und Formensprache in der Erzählung von 1787?",
+   "decades": [
+    1780,
+    1850
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1855 | 1787",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1855,
+    1787
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "state-and-warfare-coverage": true,
+    "asian-area-studies": true
+   },
+   "child_decade_ok": {
+    "asian-area-studies__1_comprehensive-country-monographs": true
+   },
+   "seed_author_ok": {
+    "state-and-warfare-coverage": true,
+    "asian-area-studies": true
+   },
+   "child_author_ok": {
+    "asian-area-studies__1_comprehensive-country-monographs": true
+   },
+   "catalog_parents": 56,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-6e4dc809",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterschied sich die Bewertung des Bauernaufstands in der historischen Schrift von H. Peter Haarern aus dem Jahr 1625 von der politischen Analyse in der Beilage der Neuen Rheinischen Zeitung aus dem Jahr 1848, insbesondere hinsichtlich der Schuldzuweisung an die Beteiligten und der prognostizierten Folgen für die gesellschaftliche Ordnung?",
+   "decades": [
+    1620,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1625 | 1848",
+   "names": [
+    "H. Peter Haarern"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1625,
+    1848
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "political-and-military-chronicle": true,
+    "news-digest": true
+   },
+   "child_decade_ok": {
+    "news-digest__1_news-compilation": true
+   },
+   "seed_author_ok": {
+    "political-and-military-chronicle": true,
+    "news-digest": true
+   },
+   "child_author_ok": {
+    "news-digest__1_news-compilation": true
+   },
+   "catalog_parents": 17,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-b355288a",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Wie unterschied sich die juristische Charakterisierung des Rheinbundes in der Schrift von Johann Ludwig Klüber aus dem Jahr 1817 von der politischen Bewertung desselben Bündnisses in den Erinnerungen von Otto Fürst von Bismarck aus dem Jahr 1898?",
+   "decades": [
+    1810,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1817 | 1898",
+   "names": [
+    "Johann Ludwig Klüber",
+    "Otto Fürst von Bismarck"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1817,
+    1898
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "history-of-law": true,
+    "municipal-journalism-record": true
+   },
+   "child_decade_ok": {
+    "history-of-law__4_history-of-german-law": true,
+    "municipal-journalism-record__0_municipal-newspaper-contents": true
+   },
+   "seed_author_ok": {
+    "history-of-law": true,
+    "municipal-journalism-record": true
+   },
+   "child_author_ok": {
+    "history-of-law__4_history-of-german-law": true,
+    "municipal-journalism-record__0_municipal-newspaper-contents": true
+   },
+   "catalog_parents": 33,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-T-d19e3417",
+   "set": "main",
+   "question_type": "Zeitlicher Vergleich",
+   "question": "Inwiefern unterschied sich die satirische Herabwürdigung der Paulskirche in der Neuen Rheinischen Zeitung von 1848 von der politischen Analyse ihrer Ohnmacht gegenüber den Dynastien in Bismarcks Gedanken und Erinnerungen von 1898?",
+   "decades": [
+    1840,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1848 | 1898",
+   "names": [
+    "Bismarcks"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1848,
+    1898
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "political-newspaper": true,
+    "municipal-journalism-record": true
+   },
+   "child_decade_ok": {
+    "political-newspaper__1_democratic-political-newspaper": true,
+    "municipal-journalism-record__0_municipal-newspaper-contents": true
+   },
+   "seed_author_ok": {
+    "political-newspaper": true,
+    "municipal-journalism-record": true
+   },
+   "child_author_ok": {
+    "political-newspaper__1_democratic-political-newspaper": true,
+    "municipal-journalism-record__0_municipal-newspaper-contents": true
+   },
+   "catalog_parents": 39,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-U-21320e18",
+   "set": "main",
+   "question_type": "Unbeantwortbar",
+   "question": "Welche preußischen Gegenmaßnahmen beschreibt Treitschke (1882) als Folge der Gentz-Artikel über das Fest, an das sich Herbart (1842) in seiner philosophischen Jugend erinnert?",
+   "decades": [
+    1840,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1882 | 1842",
+   "names": [
+    "Treitschke",
+    "Herbart",
+    "Gentz"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1842,
+    1882
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "construction-and-technology": true,
+    "current-affairs-compilation": true
+   },
+   "child_decade_ok": {
+    "current-affairs-compilation__0_municipal-news-chronicle": true
+   },
+   "seed_author_ok": {
+    "construction-and-technology": true,
+    "current-affairs-compilation": true
+   },
+   "child_author_ok": {
+    "current-affairs-compilation__0_municipal-news-chronicle": true
+   },
+   "catalog_parents": 21,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-U-8229079b",
+   "set": "main",
+   "question_type": "Unbeantwortbar",
+   "question": "In welchem Jahr setzte die Kirche laut Houston Stewart Chamberlain in seiner Schrift von 1899 die politische Schrift 'De monarchia universalis' jenes Dichters auf den Index, dessen Hölle-Beschreibung in dem Drama 'Papinian, ein Trauerspiel' von A. Gryphii aus dem Jahr 1659 zitiert wird?",
+   "decades": [
+    1650,
+    1890
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1899 | 1659",
+   "names": [
+    "Houston Stewart Chamberlain",
+    "A. Gryphii"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1659,
+    1899
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "theater-and-society": true,
+    "church-state-relations": true
+   },
+   "child_decade_ok": {
+    "theater-and-society__1_tragic-drama": true
+   },
+   "seed_author_ok": {
+    "theater-and-society": true,
+    "church-state-relations": true
+   },
+   "child_author_ok": {
+    "theater-and-society__1_tragic-drama": true
+   },
+   "catalog_parents": 13,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "main-U-dc865851",
+   "set": "main",
+   "question_type": "Unbeantwortbar",
+   "question": "In welcher Schrift, die Karl Marx vor der Februarrevolution verfasste und in der er Proudhons ökonomischen Plan als obsolet bezeichnete, kritisierte er auch die in Rodbertus' 'Zur Erkenntnis unserer staatswirtschaftlichen Zustände' enthaltene Theorie der Mehrwertentstehung als Plagiat?",
+   "decades": [],
+   "decade_source": null,
+   "decade_raw": null,
+   "names": [
+    "Karl Marx",
+    "Proudhon",
+    "Rodbertus"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1849,
+    1885
+   ],
+   "file_decade_in_filter": [
+    null,
+    null
+   ],
+   "seed_decade_ok": {
+    "local-news-and-advertising-digest": true,
+    "economic-history": true
+   },
+   "child_decade_ok": {
+    "local-news-and-advertising-digest__2_news-compilations": true,
+    "economic-history__2_marxist-analysis-of-capital-and-finance": true
+   },
+   "seed_author_ok": {
+    "local-news-and-advertising-digest": true,
+    "economic-history": true
+   },
+   "child_author_ok": {
+    "local-news-and-advertising-digest__2_news-compilations": true,
+    "economic-history__2_marxist-analysis-of-capital-and-finance": true
+   },
+   "catalog_parents": 26,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-F-dc5a66d3",
+   "set": "diagnostic",
+   "question_type": "Faktentreue",
+   "question": "Welche Maßnahme zur Wiederbelebung der Landeskultur beschreibt Stein in seiner Schrift von 1868 als Reaktion auf die Zerstörungen jenes Konflikts, den Moser in seinem Werk von 1796 als Beginn einer Ära des öffentlichen Tadels gegen Regenten bezeichnet?",
+   "decades": [
+    1790,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1868 | 1796",
+   "names": [
+    "Stein",
+    "Moser"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1796,
+    1868
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "news-digest": true,
+    "economic-history": true
+   },
+   "child_decade_ok": {
+    "news-digest__2_governmental-affairs-and-princely-guidance": true,
+    "economic-history__3_foundations-of-economic-theory": true
+   },
+   "seed_author_ok": {
+    "news-digest": true,
+    "economic-history": true
+   },
+   "child_author_ok": {
+    "news-digest__2_governmental-affairs-and-princely-guidance": true,
+    "economic-history__3_foundations-of-economic-theory": true
+   },
+   "catalog_parents": 14,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-F-38e58d5f",
+   "set": "diagnostic",
+   "question_type": "Faktentreue",
+   "question": "Wie viele Stimmen erhielt der Kandidat, den das Mainzer Journal von 1848 als Protest gegen die am 24. Februar aufgedrungene Regierungsform beschreibt, laut dem Bericht über die Präsidentschaftswahl in derselben Zeitung?",
+   "decades": [
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1848",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1848,
+    1848
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "mainzer-journal-reportage": true
+   },
+   "child_decade_ok": {
+    "mainzer-journal-reportage__1_political-reporting": true,
+    "mainzer-journal-reportage__0_local-political-journalism": true
+   },
+   "seed_author_ok": {
+    "mainzer-journal-reportage": true
+   },
+   "child_author_ok": {
+    "mainzer-journal-reportage__1_political-reporting": true,
+    "mainzer-journal-reportage__0_local-political-journalism": true
+   },
+   "catalog_parents": 49,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-B-0a2da41b",
+   "set": "diagnostic",
+   "question_type": "Boolesche Logik",
+   "question": "Befreiten laut Scheuchzer (1706) und Rößig (1781) die Reformation sowohl die Naturbeobachtung von der Schulweisheit als auch die Ökonomie von der Verachtung?",
+   "decades": [
+    1700,
+    1780
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1706 | 1781",
+   "names": [
+    "Scheuchzer",
+    "Rößig"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1706,
+    1781
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "newspaper-issue-compilation": true,
+    "economic-history": true
+   },
+   "child_decade_ok": {},
+   "seed_author_ok": {
+    "newspaper-issue-compilation": true,
+    "economic-history": true
+   },
+   "child_author_ok": {},
+   "catalog_parents": 20,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-B-2565d79d",
+   "set": "diagnostic",
+   "question_type": "Boolesche Logik",
+   "question": "Bestätigte der Verfasser jener Lebensbeschreibung Karls XII., die 1741 in den Berlinischen Nachrichten besprochen wurde, die Charakterisierung des Prinzen von Preußen, die Fontane in seinen Wanderungen von 1862 zitiert?",
+   "decades": [
+    1740,
+    1860
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1741 | 1862",
+   "names": [
+    "Karls XII.",
+    "Fontane"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1741,
+    1862
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "news-digest": true,
+    "regional-historical-accounts": true
+   },
+   "child_decade_ok": {},
+   "seed_author_ok": {
+    "news-digest": true,
+    "regional-historical-accounts": true
+   },
+   "child_author_ok": {},
+   "catalog_parents": 43,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-B-4e436c73",
+   "set": "diagnostic",
+   "question_type": "Boolesche Logik",
+   "question": "Berichtet Krügers Schrift von 1746, Newton habe den Kometen von 1680 auf mindestens 2000mal heißer als glühendes Eisen berechnet, und hielt Newton laut der Naturgeschichte des Himmels von 1755 die Schwungkräfte der Planeten für mechanisch erklärbar?",
+   "decades": [
+    1680,
+    1740,
+    1750
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1746 | 1680 | 1755",
+   "names": [
+    "Krüger",
+    "Newton"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1746,
+    1755
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "earth-and-cosmos": true
+   },
+   "child_decade_ok": {
+    "earth-and-cosmos__0_celestial-mechanics-and-observation": true,
+    "earth-and-cosmos__1_earth-sciences": true
+   },
+   "seed_author_ok": {
+    "earth-and-cosmos": true
+   },
+   "child_author_ok": {
+    "earth-and-cosmos__0_celestial-mechanics-and-observation": true,
+    "earth-and-cosmos__1_earth-sciences": true
+   },
+   "catalog_parents": 36,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-B-9f4269a5",
+   "set": "diagnostic",
+   "question_type": "Boolesche Logik",
+   "question": "Legte das Bombardement von 1760 die Moritzstraße in Trümmer (Bericht 1795), und hinterließ der Krieg in der Neckargegend Wohlstand und gegenseitige Hilfe (Schrift 1804)?",
+   "decades": [
+    1760,
+    1790,
+    1800
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1760 | 1795 | 1804",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1795,
+    1804
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "travel-narrative": true
+   },
+   "child_decade_ok": {
+    "travel-narrative__2_reflective-travelogue": true,
+    "travel-narrative__1_municipal-affairs": true
+   },
+   "seed_author_ok": {
+    "travel-narrative": true
+   },
+   "child_author_ok": {
+    "travel-narrative__2_reflective-travelogue": true,
+    "travel-narrative__1_municipal-affairs": true
+   },
+   "catalog_parents": 44,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-83203573",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie begründet der Erzähler der Nordhäuser Chronik von 1802 seine Ablehnung bestimmter Cicero-Kommentare im Vergleich zur stilistischen Nutzung der Cicero-Briefe durch Sempronius in der Chronik eines deutschen Höflings von 1665?",
+   "decades": [
+    1660,
+    1800
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1802 | 1665",
+   "names": [
+    "Cicero"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1665,
+    1802
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "family-and-class-conflicts": true,
+    "life-narrative": true
+   },
+   "child_decade_ok": {},
+   "seed_author_ok": {
+    "family-and-class-conflicts": true,
+    "life-narrative": true
+   },
+   "child_author_ok": {},
+   "catalog_parents": 41,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-9ce3b84b",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern spiegeln die Darstellung des Leutnants in der Erzählung von 1800 und die Anekdoten über die schwäbischen Truppen in der Schrift von 1792 trotz unterschiedlicher Tonalität denselben Aspekt des Soldatenverhaltens im Siebenjährigen Krieg wider?",
+   "decades": [
+    1790,
+    1800
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1800 | 1792",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1800,
+    1792
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "family-and-class-conflicts": true,
+    "life-narrative": true
+   },
+   "child_decade_ok": {},
+   "seed_author_ok": {
+    "family-and-class-conflicts": true,
+    "life-narrative": true
+   },
+   "child_author_ok": {},
+   "catalog_parents": 43,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-fa3ebc02",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern deuten die Musterung der französischen Armee bei Arras in der Postzeitung von 1668 und die erwartete neue Kampagne im Frühjahr 1669 auf die Instabilität der diplomatischen Lage an der Grenze zu Spanien hin?",
+   "decades": [
+    1660
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1668 | 1669",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1668,
+    1669
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "diplomatic-military-chronicles": true,
+    "regional-historical-accounts": true
+   },
+   "child_decade_ok": {
+    "diplomatic-military-chronicles__1_european-diplomacy-and-warfare": true,
+    "regional-historical-accounts__2_european-political-and-military-affairs": true
+   },
+   "seed_author_ok": {
+    "diplomatic-military-chronicles": true,
+    "regional-historical-accounts": true
+   },
+   "child_author_ok": {
+    "diplomatic-military-chronicles__1_european-diplomacy-and-warfare": true,
+    "regional-historical-accounts__2_european-political-and-military-affairs": true
+   },
+   "catalog_parents": 29,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-fd65f879",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern spiegeln Herbarts Vorwurf an Kants Substanzbegriff in der Schrift von 1825 und Vischers Urteil über Kants Subjektivismus in der Schrift von 1846 eine gemeinsame Unausgearbeitetheit in Kants Theorie?",
+   "decades": [
+    1820,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1825 | 1846",
+   "names": [
+    "Herbart",
+    "Vischer"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1825,
+    1846
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "theoretical-psychology-of-mind-and-soul": true,
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_decade_ok": {
+    "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": true,
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true
+   },
+   "seed_author_ok": {
+    "theoretical-psychology-of-mind-and-soul": true,
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_author_ok": {
+    "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": true,
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true
+   },
+   "catalog_parents": 34,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-087bac45",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie unterscheidet sich die Funktion Homers in Mörikes Text von 1838 von der Bedingung, die Körner in seiner Schrift von 1814 für Homers Gesang nennt?",
+   "decades": [
+    1810,
+    1830
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1838 | 1814",
+   "names": [
+    "Mörike",
+    "Körner"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1838,
+    1814
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "german-poetry-collections": true
+   },
+   "child_decade_ok": {
+    "german-poetry-collections__0_literary-motifs": true,
+    "german-poetry-collections__1_patriotic-poetry": true
+   },
+   "seed_author_ok": {
+    "german-poetry-collections": true
+   },
+   "child_author_ok": {
+    "german-poetry-collections__0_literary-motifs": true,
+    "german-poetry-collections__1_patriotic-poetry": true
+   },
+   "catalog_parents": 21,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-2789111f",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie verknüpfen Heine (1772) und Vischer (1847) den Tod Alexanders mit dem Ende der griechischen Kunstblüte, und worin liegt der Unterschied ihrer Begründung?",
+   "decades": [
+    1770,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1772 | 1847",
+   "names": [
+    "Heine",
+    "Vischer"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1772,
+    1847
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_decade_ok": {
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true,
+    "theory-of-the-beautiful-in-art__0_art-historical-studies": true
+   },
+   "seed_author_ok": {
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_author_ok": {
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true,
+    "theory-of-the-beautiful-in-art__0_art-historical-studies": true
+   },
+   "catalog_parents": 36,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-2a010b9e",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern verschiebt sich die poetische Zuschreibung der Pflege der Geliebten in den Sammelbänden von 1703 und 1708 vom Sprecher zur Natur?",
+   "decades": [
+    1700
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1703 | 1708",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1703,
+    1708
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "love-as-a-literary-theme": true
+   },
+   "child_decade_ok": {
+    "love-as-a-literary-theme__1_anthological-love-poetry": true,
+    "love-as-a-literary-theme__2_mytho-moral-love-poetry": true
+   },
+   "seed_author_ok": {
+    "love-as-a-literary-theme": true
+   },
+   "child_author_ok": {
+    "love-as-a-literary-theme__1_anthological-love-poetry": true,
+    "love-as-a-literary-theme__2_mytho-moral-love-poetry": true
+   },
+   "catalog_parents": 20,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-49bece1a",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Inwiefern spiegeln Eichendorffs Gedicht 'An die Meisten' (1837) und Prutz' Epigramm 'Sanssouci' (1843) unterschiedliche Haltungen zur Figur des Don Quijoten als Symbol für veralteten Idealismus wider?",
+   "decades": [
+    1830,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1837 | 1843",
+   "names": [
+    "Eichendorff",
+    "Prutz"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1837,
+    1843
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "german-poetry-collections": true
+   },
+   "child_decade_ok": {
+    "german-poetry-collections__0_literary-motifs": true,
+    "german-poetry-collections__1_patriotic-poetry": true
+   },
+   "seed_author_ok": {
+    "german-poetry-collections": true
+   },
+   "child_author_ok": {
+    "german-poetry-collections__0_literary-motifs": true,
+    "german-poetry-collections__1_patriotic-poetry": true
+   },
+   "catalog_parents": 22,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-K-df789f9d",
+   "set": "diagnostic",
+   "question_type": "Komplexes Schließen",
+   "question": "Wie würdigt Julius Sachs in seiner botanischen Chronik von 1875 die systematische Stellung jenes Forschers, dessen Nomenklatur C. C. L. Hirschfeld in seinem Gartenwerk von 1780 als Grundlage für die Benennung der Pflanzen in Bücks Hamburger Verzeichnis angibt?",
+   "decades": [
+    1780,
+    1870
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1875 | 1780",
+   "names": [
+    "Sachs",
+    "Hirschfeld"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1780,
+    1875
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "horticulture-and-agriculture": true
+   },
+   "child_decade_ok": {
+    "horticulture-and-agriculture__1_garden-literature": true,
+    "horticulture-and-agriculture__0_plant-science": true
+   },
+   "seed_author_ok": {
+    "horticulture-and-agriculture": true
+   },
+   "child_author_ok": {
+    "horticulture-and-agriculture__1_garden-literature": true,
+    "horticulture-and-agriculture__0_plant-science": true
+   },
+   "catalog_parents": 40,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-0ec16c26",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie stellen Beselers Strafrechtskommentar von 1851 und Ave-Lallemants Gaunertum von 1858 die Gesetzgebung Karls V. dar — das Schicksal der Strafen seiner Halsgerichtsordnung und seine Maßnahmen gegen die Zigeuner?",
+   "decades": [
+    1850
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1851 | 1858",
+   "names": [
+    "Beseler",
+    "Ave-Lallemant"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1851,
+    1858
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "criminality-and-legal-systems": true
+   },
+   "child_decade_ok": {
+    "criminality-and-legal-systems__1_criminal-law-principles": true,
+    "criminality-and-legal-systems__2_historical-criminology-of-secret-languages": true
+   },
+   "seed_author_ok": {
+    "criminality-and-legal-systems": true
+   },
+   "child_author_ok": {
+    "criminality-and-legal-systems__1_criminal-law-principles": true,
+    "criminality-and-legal-systems__2_historical-criminology-of-secret-languages": true
+   },
+   "catalog_parents": 16,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-56077fc6",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde die österreichische Reformpolitik nach 1848 in den bayerischen Zeitungen von 1850 im Kontext der Metternich-Ära dargestellt?",
+   "decades": [
+    1840,
+    1850
+   ],
+   "decade_source": "open_range+explicit_years",
+   "decade_raw": "nach 1848 | 1850",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1850,
+    1850
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "bavarian-political-chronicle": true
+   },
+   "child_decade_ok": {
+    "bavarian-political-chronicle__0_political-journalism-in-bavaria": true,
+    "bavarian-political-chronicle__1_bavarian-governmental-and-legislative-reports": true
+   },
+   "seed_author_ok": {
+    "bavarian-political-chronicle": true
+   },
+   "child_author_ok": {
+    "bavarian-political-chronicle__0_political-journalism-in-bavaria": true,
+    "bavarian-political-chronicle__1_bavarian-governmental-and-legislative-reports": true
+   },
+   "catalog_parents": 55,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-76644fcc",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie verband Brockes in seinen Schriften von 1730 und 1736 die konkrete Beobachtung der Natur mit der Erfassung göttlicher Unendlichkeit und der Einbettung in den wöchentlichen Rhythmus?",
+   "decades": [
+    1730
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1730 | 1736",
+   "names": [
+    "Brockes"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1730,
+    1736
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "divine-revelation-in-nature": true
+   },
+   "child_decade_ok": {
+    "divine-revelation-in-nature__1_nature-as-god-s-handiwork": true,
+    "divine-revelation-in-nature__0_nature-and-transcendence": true
+   },
+   "seed_author_ok": {
+    "divine-revelation-in-nature": true
+   },
+   "child_author_ok": {
+    "divine-revelation-in-nature__1_nature-as-god-s-handiwork": true,
+    "divine-revelation-in-nature__0_nature-and-transcendence": true
+   },
+   "catalog_parents": 15,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-8111cc05",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wird Winckelmanns Werk in Sulzers Schrift von 1771 bewertet, und wie reagiert Brunn 1853 auf die damit verbundene Verehrung des Heraklestorso?",
+   "decades": [
+    1770,
+    1850
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1771 | 1853",
+   "names": [
+    "Sulzer",
+    "Brunn"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1771,
+    1853
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_decade_ok": {
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true,
+    "theory-of-the-beautiful-in-art__0_art-historical-studies": true
+   },
+   "seed_author_ok": {
+    "theory-of-the-beautiful-in-art": true
+   },
+   "child_author_ok": {
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": true,
+    "theory-of-the-beautiful-in-art__0_art-historical-studies": true
+   },
+   "catalog_parents": 32,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-8df90ded",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie entschied die Frankfurter Nationalversammlung 1848 und 1849 über die Wahl ihres Sitzungslokals, und aus welchem Anlaß jeweils?",
+   "decades": [
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1848 | 1849",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1848,
+    1849
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "local-news-and-advertising-digest": true
+   },
+   "child_decade_ok": {
+    "local-news-and-advertising-digest__2_news-compilations": true,
+    "local-news-and-advertising-digest__0_local-political-newspaper": true
+   },
+   "seed_author_ok": {
+    "local-news-and-advertising-digest": true
+   },
+   "child_author_ok": {
+    "local-news-and-advertising-digest__2_news-compilations": true,
+    "local-news-and-advertising-digest__0_local-political-newspaper": true
+   },
+   "catalog_parents": 49,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-9fade4ca",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie definiert Wolfen (1710) die lebendige Kraft nach Leibniz und wie ordnet Tyndall (1883) diese Größe historisch im Streit um die Erhaltung von mv² ein?",
+   "decades": [
+    1710,
+    1880
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1710 | 1883",
+   "names": [
+    "Wolfen",
+    "Tyndall"
+   ],
+   "author_gate_active": true,
+   "context_years": [
+    1710,
+    1883
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "technical-handbooks": true
+   },
+   "child_decade_ok": {
+    "technical-handbooks__2_fortification-and-artillery-manuals": true,
+    "technical-handbooks__0_applied-mechanics": true
+   },
+   "seed_author_ok": {
+    "technical-handbooks": true
+   },
+   "child_author_ok": {
+    "technical-handbooks__2_fortification-and-artillery-manuals": true,
+    "technical-handbooks__0_applied-mechanics": true
+   },
+   "catalog_parents": 13,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-c2749644",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde Linnés Einfluss auf die schwedische Gartenkultur und die botanische Systematik in den Werken von 1785 und 1848 dargestellt?",
+   "decades": [
+    1780,
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1785 | 1848",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1785,
+    1848
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "horticulture-and-agriculture": true
+   },
+   "child_decade_ok": {
+    "horticulture-and-agriculture__1_garden-literature": true,
+    "horticulture-and-agriculture__0_plant-science": true
+   },
+   "seed_author_ok": {
+    "horticulture-and-agriculture": true
+   },
+   "child_author_ok": {
+    "horticulture-and-agriculture__1_garden-literature": true,
+    "horticulture-and-agriculture__0_plant-science": true
+   },
+   "catalog_parents": 57,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  },
+  {
+   "id": "diagnostic-Z-c7a9fee6",
+   "set": "diagnostic",
+   "question_type": "Kontextuelle Zusammenfassung",
+   "question": "Wie wurde Louis-Napoleons politische Rolle in der demokratischen Presse von 1848 und 1849 im Kontext seiner Präsidentschaft und der Wahlkämpfe dargestellt?",
+   "decades": [
+    1840
+   ],
+   "decade_source": "explicit_years",
+   "decade_raw": "1848 | 1849",
+   "names": [],
+   "author_gate_active": false,
+   "context_years": [
+    1848,
+    1849
+   ],
+   "file_decade_in_filter": [
+    true,
+    true
+   ],
+   "seed_decade_ok": {
+    "political-newspaper": true
+   },
+   "child_decade_ok": {
+    "political-newspaper__1_democratic-political-newspaper": true,
+    "political-newspaper__0_historical-newspaper-compilation": true
+   },
+   "seed_author_ok": {
+    "political-newspaper": true
+   },
+   "child_author_ok": {
+    "political-newspaper__1_democratic-political-newspaper": true,
+    "political-newspaper__0_historical-newspaper-compilation": true
+   },
+   "catalog_parents": 49,
+   "catalog_fallback": false,
+   "gold_seeds_pass": true,
+   "gold_children_pass": true
+  }
+ ]
+}

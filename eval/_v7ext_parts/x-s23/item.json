@@ -1,0 +1,104 @@
+{
+ "slot_id": "x-s23",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich das Reziprozitätsgesetz für die Charaktere komplexer Primzahlen und biquadratische Reste in den 1830er Jahren von der Aufgabe, die Mathematischen Probleme in den 1900er Jahren für die Potenzreste in einem beliebigen Zahlkörper stellen?",
+ "steps": [
+  {
+   "question": "Wie formuliert Gauss in seiner algebraischen Untersuchung der biquadratischen Reste das Reziprozitätsgesetz für komplexe Primzahlen und ihre Charaktere?",
+   "answer": "Die Abhandlung der 1830er Jahre ordnet den biquadratischen Resten und Nichtresten bestimmte Charaktere zu und untersucht insbesondere komplexe Primzahlen. Sie formuliert dafür ein dem quadratischen Fundamentaltheorem analoges Reziprozitätsgesetz und unterscheidet Fälle nach der Teilbarkeit bestimmter Komponenten durch vier.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Charakter"
+    ],
+    [
+     "komplex"
+    ],
+    [
+     "Primzahl"
+    ],
+    [
+     "biquadratisch"
+    ],
+    [
+     "Reziprozitätsgesetz"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Man erkennt leicht, daß es hauptsächlich darauf ankommt, diesen Charakter bloß für solche Werte von k bestimmen zu können, die selbst komplexe Primzahlen sind, und hier führt sogleich die Induktion zu höchst einfachen Resultaten."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so ergibt sich durch die Induktion sehr leicht ein dem Fundamentaltheorem für die quadratischen Reste ganz analoges Reziprozitätsgesetz, welches am einfachsten auf folgende Art ausgedrückt werden kann: Wenn sowohl α + ϐ -- 1 als a + b -- 1 durch 4 teilbar sind (auf welchen Fall alle übrigen leicht zurückgeführt werden können), und der Charakter der Zahl α + ϐ i in Beziehung auf den Modulus a + b i durch l, hingegen der Charakter von a + b i in Beziehung auf den Modulus α + ϐ i durch i bezeichnet wird: so ist λ = ι, wenn zugleich eine der Zahlen ϐ, b (oder beide) durch 4 teilbar ist, hingegen l = i +/- 2, wenn keine der Zahlen ϐ, b durch 4 teilbar ist."
+    }
+   ]
+  },
+  {
+   "question": "Welche systematische mathematische Abhandlung über Grundlagen, Beweise und Methoden der Zahlentheorie formuliert Hilbert zum allgemeinsten Reziprozitätsgesetz im beliebigen Zahlkörper?",
+   "answer": "Die Mathematischen Probleme der 1900er Jahre verlangen dagegen den Beweis des allgemeinsten Reziprozitätsgesetzes in einem beliebigen Zahlkörper. Erfasst werden sollen Potenzreste für ungerade Primzahlen sowie Potenzen von zwei oder einer ungeraden Primzahl.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Reziprozitätsgesetz"
+    ],
+    [
+     "Zahlkörper"
+    ],
+    [
+     "Potenzreste"
+    ],
+    [
+     "Primzahl"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Für einen beliebigen Zahlkörper soll das Reziprozitätsgesetz der l ten Potenzreste bewiesen werden, wenn l eine ungerade Primzahl bedeutet und ferner, wenn l eine Potenz von 2 oder eine Potenz einer ungeraden Primzahl ist."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Aufstellung des Gesetzes, so- wie die wesentlichen Hilfsmittel zum Beweise desselben werden sich, wie ich glaube, ergeben, wenn man die von mir entwickelte Theorie des Körpers der l ten Einheitswurzeln und meine Theorie des relativ - quadratischen Körpers in gehöriger Weise verallgemeinert."
+    }
+   ]
+  },
+  {
+   "question": "Wie unterscheidet sich das Reziprozitätsgesetz für die Charaktere komplexer Primzahlen und biquadratische Reste in den 1830er Jahren von der Aufgabe, die Mathematischen Probleme in den 1900er Jahren für die Potenzreste in einem beliebigen Zahlkörper stellen?",
+   "answer": "Der Vergleich führt damit von einem konkret formulierten Gesetz für biquadratische Reste komplexer Zahlen zu einem umfassenderen Beweisproblem für allgemeine Zahlkörper und Potenzreste.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Abhandlung der 1830er Jahre ordnet den biquadratischen Resten und Nichtresten bestimmte Charaktere zu und untersucht insbesondere komplexe Primzahlen [1]. Sie formuliert dafür ein dem quadratischen Fundamentaltheorem analoges Reziprozitätsgesetz und unterscheidet Fälle nach der Teilbarkeit bestimmter Komponenten durch vier [1]. Die Mathematischen Probleme der 1900er Jahre verlangen dagegen den Beweis des allgemeinsten Reziprozitätsgesetzes in einem beliebigen Zahlkörper [2]. Erfasst werden sollen Potenzreste für ungerade Primzahlen sowie Potenzen von zwei oder einer ungeraden Primzahl [2]. Der Vergleich führt damit von einem konkret formulierten Gesetz für biquadratische Reste komplexer Zahlen zu einem umfassenderen Beweisproblem für allgemeine Zahlkörper und Potenzreste [1][2].",
+ "key_points": [
+  {
+   "point": "Die frühere Abhandlung untersucht Charaktere biquadratischer Reste bei komplexen Primzahlen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Sie formuliert ein Analogon des quadratischen Reziprozitätsgesetzes.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Das spätere Problem verlangt einen allgemeinen Beweis in beliebigen Zahlkörpern.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Das Beweisproblem umfasst verschiedene Primzahlpotenzen und Potenzreste.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Das Reziprozitätsgesetz",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

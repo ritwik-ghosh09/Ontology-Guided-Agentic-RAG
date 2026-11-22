@@ -1,0 +1,760 @@
+{
+  "generated_at": "2026-10-04T22:39:30+00:00",
+  "pipeline_version": "3.2",
+  "params": {
+    "order": "descending agreement_score",
+    "gate": 0.6,
+    "timeline": "shared_decades / decade_overlap / peak decades from the endpoint themes' decade histograms",
+    "edge_strength_rule": {
+      "strong": "agreement=1.0 AND direction=1.0 AND n_samples>=3, OR granger corroborated (p<0.05)",
+      "standard": "direction_stability=1.0 AND n_samples>=3 AND no arbitration dispute flag",
+      "weak": "everything else (single-sample Stage 11b recoveries forced here; direction-unstable edges)"
+    }
+  },
+  "n_input": 14,
+  "n_dropped_cyclic": 0,
+  "relation_histogram": {
+    "INFLUENCES": 4,
+    "ENABLES": 8,
+    "PRECONDITION_OF": 2
+  },
+  "edge_strength_histogram": {
+    "strong": 8,
+    "standard": 3,
+    "weak": 3
+  },
+  "dropped_cyclic": [],
+  "edges": [
+    {
+      "pair_id": "15x34",
+      "source": "royal-and-state-activities",
+      "target": "political-newspaper",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.715,
+      "rationale": "Reports of royal and state activities furnished the core political content that political newspapers disseminated and commented upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.821054,
+      "corroborated": false,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1730,
+        1790,
+        1840
+      ],
+      "decade_overlap": 0.1793,
+      "co_peak_decades": [
+        1730,
+        1790,
+        1840
+      ],
+      "source_peak_decade": 1690,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 150
+    },
+    {
+      "pair_id": "16x42",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "confidence": 0.675,
+      "rationale": "The chronicles supply diplomatic and military reports that regional histories draw upon as source material.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.351086,
+      "corroborated": false,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1640,
+        1660,
+        1670,
+        1680,
+        1690,
+        1720,
+        1770,
+        1780,
+        1790,
+        1840,
+        1850,
+        1860,
+        1870,
+        1890,
+        1900,
+        1910
+      ],
+      "decade_overlap": 0.475,
+      "co_peak_decades": [
+        1660,
+        1690,
+        1840
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 170
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.688,
+      "rationale": "Contemporary news digests supply the reports and data that historians later compile into regional historical accounts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.104107,
+      "corroborated": false,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1660,
+        1670,
+        1690,
+        1770,
+        1780,
+        1790,
+        1830,
+        1840,
+        1850,
+        1860,
+        1870,
+        1880,
+        1910
+      ],
+      "decade_overlap": 0.4625,
+      "co_peak_decades": [
+        1670,
+        1830,
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0
+    },
+    {
+      "pair_id": "22x62",
+      "source": "news-digest",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.662,
+      "rationale": "Contemporary news digests provide the primary source material (market, trade, policy reports) that later economic historians analyze.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.017197,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1770,
+        1780,
+        1790,
+        1810,
+        1840,
+        1850,
+        1860,
+        1870,
+        1880
+      ],
+      "decade_overlap": 0.3294,
+      "co_peak_decades": [
+        1740,
+        1840,
+        1870
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 50
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.745,
+      "rationale": "Prussian state diplomatic and military expeditions to Ostasien produced travel accounts that formed the empirical basis for Asian area studies.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.149001,
+      "corroborated": false,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1780,
+        1830,
+        1840,
+        1890
+      ],
+      "decade_overlap": 0.3562,
+      "co_peak_decades": [
+        1690,
+        1740,
+        1840
+      ],
+      "source_peak_decade": 1690,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 150
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": false,
+      "confidence": 0.744,
+      "rationale": "The Judas moral tracts explicitly use theological discussions, biblical wonders and divine justice, showing Christian theological content shaping the moral instruction works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.000503,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1610,
+        1650,
+        1660,
+        1670,
+        1680,
+        1700,
+        1720,
+        1730,
+        1750
+      ],
+      "decade_overlap": 0.4212,
+      "co_peak_decades": [
+        1670,
+        1680,
+        1730
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1680,
+      "peak_lag_years": -20
+    },
+    {
+      "pair_id": "48x62",
+      "source": "newspaper-issue-compilation",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.725,
+      "rationale": "The compilation of newspaper issues supplies contemporary economic data and reporting that historians of economics draw upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.10036,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1840,
+        1850,
+        1870,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.4812,
+      "co_peak_decades": [
+        1840,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1890,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 0
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 0.9167,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.73,
+      "rationale": "Lutheran theological reforms reshaped the political arrangement between religious authorities and secular powers, as seen in Reformation-era conflicts documented in the church-state sources.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.207002,
+      "corroborated": false,
+      "edge_strength": "weak",
+      "shared_decades": [
+        1650,
+        1670,
+        1700,
+        1850,
+        1890
+      ],
+      "decade_overlap": 0.269,
+      "co_peak_decades": [
+        1650,
+        1670,
+        1700
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1830,
+      "peak_lag_years": 130
+    },
+    {
+      "pair_id": "29x62",
+      "source": "municipal-journalism-record",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.66,
+      "rationale": "Municipal journalism records supply financial, industrial, and administrative reports that provide the empirical data enabling regional economic history research.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.003778,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1730,
+        1740,
+        1840,
+        1850,
+        1860,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.3804,
+      "co_peak_decades": [
+        1880,
+        1890,
+        1900
+      ],
+      "source_peak_decade": 1900,
+      "target_peak_decade": 1890,
+      "peak_lag_years": -10
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.712,
+      "rationale": "Periodic surveys of events supply the contemporaneous reporting that later regional historical accounts draw upon for their analysis.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.081447,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1640,
+        1660,
+        1670,
+        1680,
+        1690,
+        1720,
+        1770,
+        1780,
+        1790,
+        1830,
+        1840,
+        1850,
+        1870,
+        1880,
+        1890,
+        1900,
+        1910
+      ],
+      "decade_overlap": 0.4139,
+      "co_peak_decades": [
+        1660,
+        1670,
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0
+    },
+    {
+      "pair_id": "54x67",
+      "source": "christian-theology",
+      "target": "doctrinal-critique",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "confidence": 0.762,
+      "rationale": "Doctrinal critique presupposes an existing body of Christian doctrine, catechisms and sacramental teaching to attack or defend.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.625873,
+      "corroborated": false,
+      "edge_strength": "weak",
+      "shared_decades": [
+        1650,
+        1890
+      ],
+      "decade_overlap": 0.1379,
+      "co_peak_decades": [
+        1650,
+        1890
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1740,
+      "peak_lag_years": 40
+    },
+    {
+      "pair_id": "9x10",
+      "source": "village-social-dynamics",
+      "target": "human-longing-and-adversity",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.65,
+      "rationale": "Village social dynamics depict interpersonal relationships and moral conflicts that shape narratives of personal longing and adversity.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.834865,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1790,
+        1830,
+        1850,
+        1890
+      ],
+      "decade_overlap": 0.5865,
+      "co_peak_decades": [
+        1790,
+        1850,
+        1890
+      ],
+      "source_peak_decade": 1790,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 60
+    },
+    {
+      "pair_id": "52x65",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8889,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 4,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.688,
+      "rationale": "Metallurgical processing supplied the metals essential for building structures, enabling advances in construction technology.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.153872,
+      "corroborated": false,
+      "edge_strength": "weak",
+      "shared_decades": [
+        1650,
+        1670,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.3667,
+      "co_peak_decades": [
+        1650,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1640,
+      "target_peak_decade": 1670,
+      "peak_lag_years": 30
+    },
+    {
+      "pair_id": "9x47",
+      "source": "horticulture-and-agriculture",
+      "target": "village-social-dynamics",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 4,
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        0.6667
+      ],
+      "judge_relations": [
+        "PRECONDITION_OF",
+        "ENABLES"
+      ],
+      "relation_agreed": false,
+      "confidence": 0.707,
+      "rationale": "Agricultural practices and land use underpin the economic base of village life, shaping social relationships, conflicts, and moral debates documented in village social dynamics works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.001968,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1780,
+        1790,
+        1800,
+        1850,
+        1880,
+        1890
+      ],
+      "decade_overlap": 0.3362,
+      "co_peak_decades": [
+        1780,
+        1790,
+        1850
+      ],
+      "source_peak_decade": 1780,
+      "target_peak_decade": 1790,
+      "peak_lag_years": 10
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s32",
+ "mode": "single-hop",
+ "parents": [
+  "travel-narrative"
+ ],
+ "children": [
+  "travel-narrative__0_systematic-voyage-documentation",
+  "travel-narrative__2_reflective-travelogue"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Reisebeobachtung und reflektiertes Ideal menschlicher Kultur am Beispiel des südafrikanischen Krals",
+ "anchor_terms": [
+  [
+   "Kral"
+  ],
+  [
+   "Hottentotten"
+  ],
+  [
+   "Jahrszeiten"
+  ]
+ ],
+ "linking_entity": "Kral, Kulturideal und Reisebeobachtung",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "travel-narrative__0_systematic-voyage-documentation": [
+   "dta_corpus/Wissenschaft/physica/forster_reise01_1778.md"
+  ],
+  "travel-narrative__2_reflective-travelogue": [
+   "dta_corpus/Belletristik/erzaehlung/huber_reisejournal_1811.md"
+  ]
+ },
+ "chunks": {
+  "travel-narrative__0_systematic-voyage-documentation": [
+   "dta_corpus/Wissenschaft/physica/forster_reise01_1778.md#113"
+  ],
+  "travel-narrative__2_reflective-travelogue": [
+   "dta_corpus/Belletristik/erzaehlung/huber_reisejournal_1811.md#134"
+  ]
+ },
+ "max_chunks": 4
+}

@@ -1,0 +1,55 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "political-newspaper__0_historical-newspaper-compilation",
+   "side": "source",
+   "seeds": [
+    "political-newspaper"
+   ],
+   "direction": "none",
+   "def_rank": 52,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 2,
+   "file_rank": 8,
+   "n_files": 35,
+   "parent_mass": 0.15,
+   "vec_rank": 28
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "1848-49-revolutionary-reportage__1_insurrectionary-news-collection",
+   "side": "target",
+   "seeds": [
+    "political-newspaper"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 3,
+   "file_rank": 6,
+   "n_files": 16,
+   "parent_mass": 0.0479,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": [
+   "dta_corpus/Zeitung/politik/nn_nrhz200_1849.md#55"
+  ]
+ },
+ "problems": [
+  "Die Frage ist zu lang (max. ~330 Zeichen).",
+  "step 1 (source): sub-theme definition rank 52/191 (> 25)",
+  "step 1 (source): document rank 8/35 in its sub-theme (shortlist 5)",
+  "step 1 (source): parent vector rank 28 (> 10)",
+  "step 2 (target): document rank 6/16 in its sub-theme (shortlist 5)",
+  "step 2: 1 other chunks carry all its constraints: ['dta_corpus/Zeitung/politik/nn_nrhz200_1849.md#55']"
+ ],
+ "fingerprint": "4581cd61feeb447d9926e9751081f146"
+}

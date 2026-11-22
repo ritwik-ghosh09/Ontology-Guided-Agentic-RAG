@@ -1,0 +1,49 @@
+{
+ "slot_id": "x-l19",
+ "mode": "link",
+ "parents": [
+  "state-affairs-compilation",
+  "bavarian-political-chronicle"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Explosion des Shrapnell-Laboratoriums in Rendsburg am 7. August 1850: erste Meldung und spätere Berichte über die Ursache",
+ "anchor_terms": [
+  [
+   "Explosion"
+  ],
+  [
+   "Laborator"
+  ],
+  [
+   "Shrapnell",
+   "Schrappnell"
+  ],
+  [
+   "Rendsburg"
+  ]
+ ],
+ "linking_entity": "Explosion des Laboratoriums in Rendsburg",
+ "linking_entity_kind": "event",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#23"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#15"
+  ]
+ }
+}

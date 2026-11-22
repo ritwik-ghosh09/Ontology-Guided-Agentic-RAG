@@ -1,0 +1,211 @@
+{
+ "main-3ff3ee63c7": {
+  "names": [
+   "Ave-Lallemant"
+  ],
+  "runs": {
+   "ohne_Kontext": "Der Dreißigjährige Krieg; vermutlich Verrohung und Vermischung der Jägersprache mit Soldaten- und Gaunersprache.",
+   "mit_Kontexten": "Ereignis = Dreißigjähriger Krieg (1734: Friedrich V. bei Prag auf dem Weißen Berge geschlagen, der Krieg nahm seinen grausamen Anfang). Ave-Lallemant 1862: schon im Dreißigjährigen Krieg war die edle Jägersprache zur Plattheit herabgekommen und ist seitdem immer weiter herabgesunken; sie gab dem Jägertum eine Mischung aus Männlichkeit und Aberglauben.",
+   "nur_K1": "Ereignis = Dreißigjähriger Krieg; zur Jagdsprache nichts.",
+   "nur_K2": "Ave-Lallemant spricht von 'so kolossalem politischem Ereignis wie der Dreißigjährige Krieg'; im Dreißigjährigen Krieg sank die Jägersprache zur Plattheit herab und sank seitdem weiter — vollständig ohne K1."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Ave-Lallemant nennt den Dreißigjährigen Krieg selbst (sogar mit der Wendung 'kolossales politisches Ereignis'), K2 allein beantwortet die Frage vollständig; jede Frage zu Ave-Lallemant und diesem Krieg bleibt einschrittig."
+ },
+ "main-26dc8be07f": {
+  "names": [
+   "Humboldts"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja für Lissabon: die reichste Stadt Europas ist ein Steinhaufen, über 100000 Menschen begraben. Humboldt: Fortpflanzungsgeschwindigkeit in Pariser Fuß pro Sekunde, Ungenauigkeit älterer Beobachtungen — ob sich das im Auszug ausdrücklich auf 1755 bezieht, zeigt der sichtbare Text nicht.",
+   "nur_K1": "Nur die Zerstörung Lissabons.",
+   "nur_K2": "Nur Geschwindigkeitsangaben ohne sichtbaren Bezug zu Lissabon."
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "teilweise"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Faktenfehler: Das Beben geschah 'am Tage Allerheiligen' (1. November 1755); der 1. Dezember ist nur das Datum der Nachricht — korrigiere Gold und Schritt 1. Schritt 2 muss eine wörtliche Stelle aus Humboldts Kosmos zitieren, die die Geschwindigkeitsmessung ausdrücklich dem Lissaboner Beben von 1755 zuordnet (z. B. Michells Angaben); 'Pariser Fuß in der Sekunde' allein belegt das nicht. Formuliere die Frage schlicht und ohne Deutung ('trug ... in sich', 'Grundlage geophysikalischer Untersuchungen'), etwa: Berichtet die Nachricht von 1755 von der Zerstörung der reichsten Stadt Europas, und gibt Humboldts Kosmos von 1858 eine Fortpflanzungsgeschwindigkeit desselben Bebens an? Antworte ausführlich, nur mit dem, was die Texte sagen."
+ },
+ "main-504aa54181": {
+  "names": [
+   "Grotius'"
+  ],
+  "runs": {
+   "ohne_Kontext": "Grotius floh 1621 in einer Bücherkiste aus Loevestein; De iure belli ac pacis 1625; ein direkter Kausalzusammenhang ist nicht belegbar.",
+   "mit_Kontexten": "1629: Grotius, gewesener Pensionär zu Rotterdam, saß über zwei Jahre auf Schloss Löwenstein und entkam mit Hilfe seiner Hausfrau (Ehefrau) in einer Kiste, als wären es Bücher, nach Gorcum, dann über Walwyck nach Antorff. Stein 1868: bei Grotius erscheint die persönliche Freiheit als absolute Grenze der höchsten Staatsgewalt. Dass die Lehre eine Antwort auf seine Haft war, sagt keiner der Texte.",
+   "nur_K1": "Nur die Flucht.",
+   "nur_K2": "Nur die Freiheitslehre."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Frage unterstellt einen Kausalzusammenhang ('Antwort auf politische Repression'), den kein Text belegt; die Gold-Antwort erfindet ihn ('erklärt sich zwingend'). 'Hausfrauen' heißt hier seine Ehefrau (Singular, 'welche bei ihm gewohnet'). Die Theorie stammt nicht von 1868 — 1868 ist Steins Darstellung. Neue Frage ohne Kausalbehauptung, etwa: Welche Grenze der Staatsgewalt schreibt Steins Verwaltungslehre von 1868 jenem früheren Rotterdamer Pensionär zu, der laut Theatrum Europaeum von 1629 nach über zwei Jahren Haft auf Schloss Löwenstein in einer Bücherkiste entkam, und in welchem Gegensatz steht diese Lehre zu seinem eigenen Schicksal? Gold: Fakten aus beiden Texten (Flucht mit Details; persönliche Freiheit als absolute Grenze, Unterscheidung personalis/civilis, gegen das jus feudale) und als Schluss nur den Gegensatz, ausdrücklich ohne Kausalbehauptung."
+ },
+ "main-50923cecc8": {
+  "names": [
+   "Gottscheds"
+  ],
+  "runs": {
+   "ohne_Kontext": "Gottsched als Literaturpapst, Förderer und Regelpoetiker, angegriffen von Bodmer und Breitinger.",
+   "mit_Kontexten": "1855: Gottsched als vielvermögender Protektor junger literarischer Talente — Stoppe bittet ihn, seine Sonntagskantaten unterzubringen (ein Taler je Bogen), Pietsch ähnlich. 1742: die Kritische Dichtkunst fragt, ob man Gottscheds Dichtkunst hätte entbehren können, und bestreitet, dass sein Schweigen über die lebenden elenden Poeten den Geschmack junger Dichter nicht verderbe; spottet über seinen 'reinen Geschmack' und die 'kritische Höflichkeit' der Leipziger. Spannung: praktischer Förderer junger Dichter, aber als Kritiker vorgeworfen, durch Schonung der Lebenden die Erziehung des jungen Geschmacks zu gefährden.",
+   "nur_K1": "Nur der Förderer.",
+   "nur_K2": "Nur die Kritik."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-8a697c73fc": {
+  "names": [
+   "Adolph von Knigges"
+  ],
+  "runs": {
+   "ohne_Kontext": "Knigge trat 1780 bei, verließ den Orden 1784; der Roman erschien 1789 — also nicht in der aktiven Phase.",
+   "mit_Kontexten": "Nein. Fontane 1873: Knigge trat 1780 bei und entfaltete alsbald eine energische Tätigkeit, entzweite sich dann mit Weishaupt und trat zurück; danach zerfiel der Orden, wurde in Bayern verboten, Weishaupt 1785 abgesetzt. Die Hamburger Zeitung 1789 bespricht den 1789 in Hannover erschienenen ersten Teil des Mildenburg. Das Buch erschien also erst nach Knigges Rückzug und nach dem Ende des Ordens.",
+   "nur_K1": "Nur Beitritt und Rückzug.",
+   "nur_K2": "Nur das Erscheinungsjahr."
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Aus Allgemeinwissen beantwortbar (Knigge trat 1780 bei, brach 1784 mit Weishaupt; Mildenburg 1789). Zudem war die Gold-Antwort widersprüchlich (Knigge-Austritt 1785 ist erfunden; Fontane 1873, nicht 1773)."
+ },
+ "main-4f1bf7d508": {
+  "names": [
+   "Paracelsus"
+  ],
+  "runs": {
+   "ohne_Kontext": "Rezepte und Arcana; Begründer der Iatrochemie; Grab in Salzburg St. Sebastian.",
+   "mit_Kontexten": "1735: Wund-Balsam, den Paracelsus so gemacht: Baumöl, Terpentin, Johanniskraut- und Wollkrautblüten, Wein, Monate an der Sonne. 1890 (Lasswitz): Basilius Valentinus stimmt mit Paracelsus überein, ist klarer, das Verdienst der bahnbrechenden Arbeit gebührt allein Paracelsus; Archeus-Lehre: Lebensgeister in den Elementen, Stoff und Kraft vereint, kein Element des Feuers. 1795: Denkmal in der Kirche — stumpfe Pyramide aus weißem Marmor auf drei Kugeln, Brustbild in Mönchstracht, lateinische Inschriften: hier Bildnis und Gebeine des durch sein chemisches Gold berühmten Paracelsus.",
+   "nur_K1": "Nur das Rezept.",
+   "nur_K2": "Nur Lasswitz.",
+   "nur_K3": "Nur das Denkmal."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt",
+   "schritt_3": "teilweise"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Das Denkmal steht nicht nachweislich in St. Andreas: der Auszug sagt nur 'diese Kirche' mit Ausgang zum Kirchhof — nenne keinen Kirchennamen (Paracelsus' Grab liegt bei St. Sebastian, der Text belegt es hier aber nicht). Beschreibe das Denkmal mit den Textdetails (stumpfe Pyramide aus weißem Marmor auf drei Kugeln, Brustbild in Mönchstracht, Inschriften über Bildnis und Gebeine, Ruhm durch chemisches Gold, 'Merkwürdigkeit aus der Geschichte der Philosophie, Scheidekunst und Arzneigelehrtheit'). Streiche 'Reformator der pharmakologischen Anwendung' für 1735 — dort steht nur sein Wundbalsam-Rezept. Ergänze bei 1890 die Archeus-Lehre (Lebensgeister als wirkende Naturkräfte, Stoff und Kraft vereint). Ausführlich, nur aus den Texten."
+ },
+ "main-0bbad9a0bc": {
+  "names": [
+   "Newtons"
+  ],
+  "runs": {
+   "ohne_Kontext": "1723 (Wolff) referiert Newtons Gravitation, Mond und Gezeiten; 1883 (Mach) betont das dritte Gesetz als allgemeines Prinzip — die Frage verrät die Antwort.",
+   "mit_Kontexten": "1723: Newton übernimmt Keplers (auf Gilbert gestützte) Meinung, hält die Anziehung des Mondes für einerlei mit der irdischen Schwere; Halley trug es leichter vor; Mond und Erde, Sonne und Erde haben gegenseitige Schwere (Hooke und Newton), Mond fällt 15½ Schuh je Minute. 1883: wichtigste Prinzipienleistung Newtons = deutliche allgemeine Formulierung der Gleichheit von Wirkung und Gegenwirkung; ein Körper, der einen anderen drückt oder zieht, wird ebenso viel gedrückt oder gezogen; gleiche entgegengesetzte Bewegungsgrößen. Zu Gezeiten zeigt der sichtbare Text von 1723 nichts.",
+   "nur_K1": "Nur 1723.",
+   "nur_K2": "Nur 1883."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Frage nimmt die Antwort vorweg ('konkrete Anwendung auf die Gezeiten einerseits, allgemeine Formulierung andererseits') — sie darf den Unterschied nicht nennen. Gezeiten belegt der zitierte Text nicht; behaupte sie nur mit wörtlichem Beleg. Nenne für 1883 keinen Autor (die Metadaten sind unzuverlässig). Neue Frage, etwa: Wie unterscheidet sich, was die naturkundliche Schrift von 1723 und die Mechanik von 1883 über Newtons Beitrag zur gegenseitigen Anziehung bzw. Wechselwirkung von Körpern sagen? Gold: 1723 — Newton übernimmt Keplers (Gilbert) Meinung, Anziehung = Schwere, Halleys leichtere Darstellung, gegenseitige Schwere Mond/Erde und Sonne/Erde mit Hooke, Mondfall 15½ Schuh je Minute; 1883 — Newton als Urheber der allgemeinen Formulierung von Wirkung und Gegenwirkung, Beispiel Drücken/Ziehen, gleiche entgegengesetzte Bewegungsgrößen. Schluss: 1723 konkrete Himmelsmechanik mit geteiltem Verdienst, 1883 allgemeines Prinzip als Newtons eigene Leistung."
+ },
+ "main-779a43abfa": {
+  "names": [
+   "H. Peter Haarern"
+  ],
+  "runs": {
+   "ohne_Kontext": "1625 obrigkeitsfreundliche Verurteilung; 1848 Engels/Marx sehen den Bauernkrieg als revolutionäres Vorbild.",
+   "mit_Kontexten": "1625: Tyrannei der Obrigkeit und Widersetzlichkeit der Untertanen als die zwei schlimmsten Plagen, 'ehrlose' Bauern, Plünderung von Otterburg und Fischbach, Zabergäuer Haufen unter Hans Wunderer. 1848: ein zitiertes französisches Departementsblatt droht, wenn Jacques Bonhomme sich wieder erhebe, gebe es ein blaueres Wunder als 1790 und 'vor 500 Jahren in dem großen Bauernkriege' — gemeint ist der französische Bauernaufstand, nicht der deutsche von 1525.",
+   "nur_K1": "Nur 1625.",
+   "nur_K2": "Nur 1848."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "falsch"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Falsche Prämisse: Die Beilage von 1848 zieht keine Parallele zum deutschen Bauernkrieg von 1525 — sie zitiert ein französisches Departementsblatt über Jacques Bonhomme (den französischen Bauern) und erinnert an 1790 und den 'großen Bauernkrieg vor 500 Jahren'. Frage stattdessen, wie die beiden Texte einen Bauernaufstand bewerten: 1625 (Tyrannei und Widersetzlichkeit als die zwei schlimmsten Plagen, beide Seiten schuldig, Gott straft einen bösen Buben durch den anderen; 'ehrlose', plündernde Bauern, Otterburg und Fischbach, Hans Wunderer) gegenüber 1848 (eine neue Erhebung des französischen Bauern als Drohung gegen Kapital, Rente, Hypotheken und Pacht, im Bund mit dem Städtearbeiter). Kein Bezug auf 1525 für den Text von 1848. Ausführlich, nur aus den Texten."
+ }
+}

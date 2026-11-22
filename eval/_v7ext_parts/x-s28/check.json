@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "political-and-military-chronicle__1_european-military-and-diplomatic-chronicle",
+   "side": "sibling",
+   "seeds": [
+    "political-and-military-chronicle"
+   ],
+   "direction": "none",
+   "def_rank": 6,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "political-and-military-chronicle__2_campaign-narratives",
+   "side": "sibling",
+   "seeds": [
+    "political-and-military-chronicle"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 21,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "cd92327876f7a0567342a211e44832f9"
+}

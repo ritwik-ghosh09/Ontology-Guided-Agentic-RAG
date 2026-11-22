@@ -1,0 +1,654 @@
+{
+ "Easy|Boolesche Logik|christian-theology,church-state-relations||dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum01_1610.md,dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken04_1702.md,dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md|neg|": {
+  "question": "Stammten Philipp Jacob Speers’ briefliche Antworten auf geistliche Fragen aus dem Jahr 1702?",
+  "answer": "Nein. Das Werk wird auf das Jahr 1715 datiert.",
+  "evidence": [
+   "Philipp Jacob Speers’ „Theologische Bedenken und andere briefliche Antworten auf geistliche Fragen“ stammt aus dem Jahr 1715."
+  ],
+  "rationale": "The item requires decade and author filtering, precise nomination of the relevant work, graph traversal and child reflection across doctrinal and institutional themes, and hybrid evidence fusion to reject the misleading filename date.",
+  "source_label": "Religion_und_Politik"
+ },
+ "Easy|Boolesche Logik|christian-theology,doctrinal-critique||dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum01_1610.md,dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken04_1702.md,dta_corpus/Wissenschaft/philosophie/nietzsche_zarathustra02_1883.md|pos|": {
+  "question": "Lieferten Arndts Ausführungen zu Glauben und innerer Buße sowie Speers Erörterungen geistlicher Fragen Maßstäbe für die Auseinandersetzung mit heuchlerischer Frömmigkeit und kirchlichen Missständen?",
+  "answer": "Ja. Arndt kritisiert heuchlerisches Christentum und betont lebendige, innere Buße, während Speers Texte kirchliche Macht und Praxis erörtern und Anleitungen zu persönlicher Frömmigkeit und Reform geben.",
+  "evidence": [
+   "Arndts Werk legt Glauben, Gebet und die Kritik am heuchlerischen Christentum dar und betont die Notwendigkeit einer lebendigen, inneren Buße.",
+   "Speers Sammlung behandelt Kritik an kirchlicher Macht und gibt Anleitungen zur persönlichen Frömmigkeit und zur Reform kirchlicher Praxis."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination of relevant theological texts, graph traversal across the influence relation, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Religion_und_Kritik"
+ },
+ "Easy|Komplexes Schließen|christian-theology,moral-and-religious-instruction||dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum02_1610.md,dta_corpus/Gebrauchsliteratur/landwirtschaft/jungelius_maulwurff_1616.md|pos|Johannes Arndt;Caspar Jugel": {
+  "question": "Wie unterscheiden sich die Werke von Johannes Arndt und Caspar Jugel hinsichtlich ihrer konkreten Lehren und praktischen Empfehlungen?",
+  "answer": "Johannes Arndt behandelt Buße, geistliche Umwandlung sowie Christus als Quelle von Gnade, Erlösung und Gerechtigkeit und hebt Gebet, Demut und Gemeinschaft hervor. Caspar Jugel gibt dagegen praktische Empfehlungen zur Bekämpfung von Maulwürfen, darunter Fallen, Köder und Fangmethoden, und berücksichtigt dabei auch christliche Empfehlungen und abergläubische Rituale.",
+  "evidence": [
+   "Arndts Werk fasst die Notwendigkeit von Buße und die geistliche Umwandlung vom fleischlichen zum geistlichen Menschen zusammen und betont Christus als Quelle von Gnade, Erlösung und Gerechtigkeit sowie Gebet, Demut und christliche Gemeinschaft.",
+   "Jugels Werk gibt eine umfassende Anleitung zur Bekämpfung von Maulwürfen in Gärten und Feldern und behandelt dabei antike und christliche Empfehlungen sowie abergläubische Rituale.",
+   "Es beschreibt mechanische Fallen, Fleisch- und Pflanzenköder sowie manuelle Fangmethoden."
+  ],
+  "rationale": "This author-centered comparison requires decade and author filtering, nomination of both works, relation-aware traversal, child-level reflection, evidence fusion, and hybrid retrieval across theology and agriculture.",
+  "source_label": "Glaube_und_Praxis"
+ },
+ "Easy|Komplexes Schließen|diplomatic-military-chronicles,urban-gazette-compilation||dta_corpus/Zeitung/politik/nn_bayerische232_1850.md,dta_corpus/Zeitung/ausland/augsburgerallgemeine_049_18400218.md,dta_corpus/Zeitung/vermischtes/hc_261402_1801.md|pos|": {
+  "question": "Wie prägten Berichte über auswärtige Politik und Krieg den thematischen Umfang von Zeitungen, die zugleich amtliche und lokale Inhalte veröffentlichten?",
+  "answer": "Die Zeitungen übernahmen Meldungen zu internationalen Konflikten, diplomatischen Ereignissen und Militärfragen und verbanden sie mit Regierungs-, Verwaltungs- und Finanzmitteilungen. Hinzu kamen kulturelle Beiträge, medizinische Hinweise, Privatanzeigen und lokale Immobilien- oder Erbangelegenheiten, wodurch ein breites Bild des politischen, wirtschaftlichen und sozialen Lebens entstand.",
+  "evidence": [
+   "Die Augsburger Allgemeine Zeitung behandelt diplomatische und politische Ereignisse sowie internationale Konflikte und Kolonialangelegenheiten, darunter die britische Seestrategie gegen China und französische und osmanische Interessen im Orient.",
+   "Die Bayerische Presse enthält zahlreiche Regierungsmitteilungen zu Justiz, Kunst, Wirtschaft und Kriegsmaßnahmen sowie internationale Unterstützungs- und Militärfragen.",
+   "Die Hamburger Zeitung vereint Reglements, Militär- und Finanzanordnungen und Verwaltungsankündigungen mit kulturellen Beiträgen, medizinischen Hinweisen, Privatanzeigen sowie Immobilien- und Erbangelegenheiten."
+  ],
+  "rationale": "The probe requires decade filtering and nomination across multiple newspapers, followed by graph traversal, kind reflection, evidence fusion, and hybrid retrieval to connect international diplomatic-military reporting with locally anchored administrative and civic content.",
+  "source_label": "Zeitung_und_Politik"
+ },
+ "Easy|Komplexes Schließen|diplomatic-military-chronicles,newspaper-issue-compilation||dta_corpus/Zeitung/politik/nn_bayerische232_1850.md,dta_corpus/Zeitung/ausland/augsburgerallgemeine_049_18400218.md,dta_corpus/Wissenschaft/physica/scheuchzer_naturgeschichten02_1706.md|pos|": {
+  "question": "Wie zeigt sich in Zeitungen der Jahre 1840 und 1850 die Entwicklung einer breit angelegten periodischen Berichterstattung über politische und kriegerische Vorgänge?",
+  "answer": "Die Ausgabe von 1840 verbindet gesellschaftliche und diplomatische Ereignisse mit internationalen Konflikten, Kolonialangelegenheiten, wirtschaftlichen Analysen und Parlamentsdebatten. 1850 umfasst die Berichterstattung eine politische Krise, Forderungen nach einer Zentralgewalt, Regierungsmitteilungen, Kriegsmaßnahmen und internationale Militärfragen, wodurch sich die thematische Breite solcher Nachrichtensammlungen zeigt.",
+  "evidence": [
+   "Die Augsburger Allgemeine Zeitung sammelt aktuelle Berichte über gesellschaftliche, diplomatische und politische Ereignisse und behandelt internationale Konflikte, Kolonialangelegenheiten, wirtschaftliche Analysen sowie die ungarische Reichstagsdebatte.",
+   "Die Bayerische Presse berichtet über die Kurhessische Krise, Forderungen nach einer deutschen Zentralgewalt, Regierungsmitteilungen und Kriegsmaßnahmen sowie internationale Unterstützungs- und Militärfragen."
+  ],
+  "rationale": "The sample requires decade filtering, nomination of two newspaper records, relation-guided traversal, child-level genre reflection, evidence fusion, and hybrid retrieval while excluding the unrelated scientific work.",
+  "source_label": "Zeitung_und_Politik"
+ },
+ "Easy|Komplexes Schließen|diplomatic-military-chronicles,mainzer-journal-reportage||dta_corpus/Zeitung/politik/nn_bayerische232_1850.md,dta_corpus/Zeitung/ausland/augsburgerallgemeine_049_18400218.md,dta_corpus/Zeitung/politik/nn_mainzerjournal134_1848.md|pos|": {
+  "question": "Auf welche Weise knüpft die Zeitungsausgabe von 1848 an die thematische Breite früherer Nachrichtenblätter an und entwickelt sie zugleich unter den Bedingungen der revolutionären Umbrüche weiter?",
+  "answer": "Wie das Blatt von 1840 verbindet die Ausgabe von 1848 politische und militärische Vorgänge mit wirtschaftlichen Fragen. Sie richtet diesen breiten Zugriff jedoch auf die revolutionäre Lage im deutschen und österreichischen Raum aus, indem sie unter anderem die Besetzung Wiens, städtische Unruhen, die Nationalversammlung sowie die Gesetzgebung zu Heer und Marine behandelt.",
+  "evidence": [
+   "Die Augsburger Allgemeine Zeitung sammelt aktuelle Berichte über gesellschaftliche, diplomatische und politische Ereignisse und behandelt internationale Konflikte, Kolonialangelegenheiten sowie wirtschaftliche Analysen.",
+   "Das Mainzer Journal (Nr. 134) liefert eine umfassende Schilderung der politischen und militärischen Vorgänge im deutschen und österreichischen Raum während des Jahres 1848/49.",
+   "Es behandelt Kriegsdebatten, die Besetzung Wiens, wirtschaftliche Krisen, Unruhen in verschiedenen Städten, die Arbeit der Nationalversammlung sowie die Gesetzgebung zum Heer und zur Marine."
+  ],
+  "rationale": "The probe requires decade filtering, nomination of thematically related newspapers, graph traversal across the influence relation, reflection on genre descendants, and fusion of political, military, and economic evidence.",
+  "source_label": "Zeitung_und_Revolution"
+ },
+ "Easy|Komplexes Schließen|diplomatic-military-chronicles,asian-area-studies||dta_corpus/Zeitung/ausland/nn_wochentliche0017_1671.md,dta_corpus/Wissenschaft/theologie/munzinger_japaner_1898.md|pos|Cavalier Giacomo Querini;Carl Munzinger": {
+  "question": "Wie bilden Cavalier Giacomo Querinis Berichte über auswärtige Missionen, Truppenbewegungen und politische Vorgänge eine inhaltliche Grundlage für Carl Munzingers konkrete Darstellung Japans?",
+  "answer": "Querinis Werk bündelt systematische Nachrichten über diplomatische Berichte, militärische Operationen und politische Vorgänge in Europa und im östlichen Mittelmeer. Munzinger erweitert eine solche Beschäftigung mit fremden Regionen zu einer detaillierten Darstellung von Japans Geisteskultur, Natur, Geografie, Agrarwirtschaft, Klima, Gesellschaft, Sprache und religiösen Traditionen.",
+  "evidence": [
+   "Querinis Werk sammelt aktuelle Mitteilungen über diplomatische Berichte, militärische Operationen und politische Vorgänge in Europa und dem östlichen Mittelmeer.",
+   "Munzingers Werk verbindet die Erfassung der japanischen Geisteskultur mit detaillierten Darstellungen von Japans Natur, Geografie, Agrarwirtschaft, Klima und gesellschaftlichen Strukturen.",
+   "Es analysiert die japanische Sprache und behandelt die religiösen Traditionen Shinto und Buddhismus sowie das Bildungssystem."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two genre-distinct works, graph traversal across their influence relation, reflection over regional and descriptive subthemes, and hybrid fusion of newspaper and scholarly evidence.",
+  "source_label": "Auslandsberichte_Japan"
+ },
+ "Easy|Komplexes Schließen|earth-and-cosmos,physical-sciences||dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md,dta_corpus/Wissenschaft/physica/winkler_gedanken_1744.md|pos|Alexander von Humboldt;Johann Heinrich Winkler": {
+  "question": "Wie führen Alexander von Humboldts „Kosmos“ und Johann Heinrich Winklers „Gedanken über die Eigenschaften, Wirkungen und Ursachen der Elektrizität“ von historischen Naturvorstellungen zu systematischen Modellen und experimentellen Anwendungen?",
+  "answer": "Humboldt zeichnet den Wandel von antiken kosmologischen und astronomischen Vorstellungen zu neueren Modellen und Messverfahren nach, wobei er Beobachtungen mit philosophischer und methodischer Kritik verbindet. Winkler ergänzt diesen Weg durch Experimente, neue elektrische Maschinen und theoretische Erklärungen zu elektrischer Materie, Funken, Licht und Ladungsübertragung.",
+  "evidence": [
+   "Humboldts Werk gibt einen historischen Überblick von frühgriechischen Elementtheorien und aristotelischen Weltordnungen bis zu Kepler, Newton und Messungen des 19. Jahrhunderts zu Lichtgeschwindigkeit, Photometrie und Sternbewegungen.",
+   "Es verknüpft philosophische Grundlagen, methodische Kritiken und Beobachtungen und zeigt den Wandel des Verständnisses von Äther, Licht, Gravitation und kosmischer Struktur.",
+   "Winklers Abhandlung behandelt historische Hintergründe und physikalische Grundlagen der Elektrizität sowie Experimente, Demonstrationen und die Konstruktion neuer elektrischer Maschinen.",
+   "Sie entwickelt Modelle der elektrischen Atmosphäre und Materie sowie Analysen von Funken, Licht und Ladungsübertragung."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two works, traversal of an indirect conceptual influence, reflection across child topics, and fusion of historical, theoretical, observational, and experimental evidence through hybrid retrieval.",
+  "source_label": "Naturlehre_und_Elektrizitaet"
+ },
+ "Easy|Komplexes Schließen|family-and-class-conflicts,letter-based-forced-marriage-tale||dta_corpus/Belletristik/satire/gotter_erbschleicher_1789.md,dta_corpus/Belletristik/erzaehlung/richardson_clarissa02_1748.md|pos|Friedrich Wilhelm Gotter;Samuel Richardson": {
+  "question": "Wie bereiten die Erb- und Heiratsintrigen in Friedrich Wilhelm Gotters „Die Erbschleicher“ thematisch jene familiären Zwänge vor, denen die junge Frau in Samuel Richardsons „Clarissa“ ausgesetzt ist?",
+  "answer": "Gotters Werk verbindet den Kampf um Besitz, Macht und soziale Stellung mit manipulierten Testamenten, familiärer Loyalität und Heiratsintrigen. Bei Richardson verdichten sich solche Machtmechanismen zum familiären Druck auf eine junge Frau, Herrn Solmes zu heiraten, wobei ihr Streben nach Freiheit und eigenem Willen familiären Intrigen, Drohungen und Pflichten gegenübersteht.",
+  "evidence": [
+   "„Die Erbschleicher“ schildert ein komplexes Netz von Erb- und Heiratsintrigen rund um das Rittergut, in dem Figuren um Besitz, Macht und soziale Stellung kämpfen.",
+   "Dabei werden Klassenunterschiede, moralische Schuld, familiäre Loyalität und die Manipulation von Testamenten deutlich.",
+   "„Clarissa“ schildert in einer Reihe von Briefen und Dialogen den Konflikt einer jungen Frau, die von ihrer Familie zu einer erzwungenen Heirat mit Herrn Solmes gedrängt wird.",
+   "Freiheit, Gehorsam, familiäre Pflichten, familiäre Intrigen, Drohungen und die Suche nach eigenem Willen stehen im Zentrum."
+  ],
+  "rationale": "The sample requires decade and author filtering, nomination of both works, graph traversal across the causal thematic edge, reflection over child concepts, evidence fusion, and hybrid retrieval.",
+  "source_label": "Erbe_und_Heirat"
+ },
+ "Easy|Komplexes Schließen|knowledge-systems,theoretical-psychology-of-mind-and-soul||dta_corpus/Gebrauchsliteratur/wirtschaft/justi_abhandlung01_1758.md,dta_corpus/Gebrauchsliteratur/wirtschaft/moeser_phantasien01_1775.md,dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md|pos|": {
+  "question": "Wie unterscheidet sich die Ordnung und Vermittlung von Erkenntnissen in den wirtschaftspolitischen Schriften Johann Heinrich Gottlob von Justis und Justus Mösers von Wilhelm Wundts späterer systematischer Darstellung seelischer Vorgänge?",
+  "answer": "Justi ordnet wirtschaftliche Zusammenhänge und staatliche Maßnahmen nach allgemeinen Grundsätzen, während Möser gesellschaftliche und ökonomische Missstände kritisch analysiert und konkrete Reformen vorschlägt. Wundt entwickelt dagegen einen systematischen Lehrentwurf, der Empfindungen, Gefühle, Bewusstsein und Willen untersucht und hierfür experimentelle sowie beobachtende Verfahren mit naturwissenschaftlicher Einordnung verbindet.",
+  "evidence": [
+   "Justis Abhandlung legt allgemeine Grundsätze für Manufakturen und Fabriken dar und behandelt Export, Handel, staatliche Förderung, Steuer- und Zollpolitik sowie organisatorische Voraussetzungen.",
+   "Möser analysiert wirtschaftliches Leben, Handel, Handwerk und soziale Fürsorge kritisch und unterbreitet reformorientierte Vorschläge.",
+   "Wundts Werk bietet einen systematischen Grundriss, behandelt Sinnesempfindungen, Gefühle, psychische Gebilde, Willen und Bewusstsein und diskutiert experimentelle sowie beobachtende Verfahren und die Integration in die Naturwissenschaften."
+  ],
+  "rationale": "The query requires decade and author filtering, cross-domain nomination and graph traversal, reflection across conceptual descendants, and fusion of economic reform texts with Wundt's later systematic account.",
+  "source_label": "Oekonomie_und_Psychologie"
+ },
+ "Easy|Komplexes Schließen|knowledge-systems,moral-instruction-works||dta_corpus/Gebrauchsliteratur/wirtschaft/justi_abhandlung01_1758.md,dta_corpus/Gebrauchsliteratur/erziehung/hartwig_erziehung_1847.md|pos|Johann Heinrich Gottlob von Justi;G. L. Hartwig": {
+  "question": "Wie behandeln Johann Heinrich Gottlob von Justi und G. L. Hartwig in ihren Werken jeweils die Förderung wirtschaftlicher beziehungsweise kindlicher Entwicklung?",
+  "answer": "Justi erläutert die Grundsätze von Manufakturen und Fabriken und verbindet deren Beitrag zum deutschen Wohlstand mit Handel, staatlicher Förderung sowie Steuer- und Zollpolitik. Hartwig gibt Eltern praktische Hinweise zu Gesundheit, Bewegung und Hygiene und fordert dabei eine ausgewogene Entwicklung von Körper und Seele.",
+  "evidence": [
+   "Justis Abhandlung legt allgemeine Grundsätze für Manufakturen und Fabriken dar und untersucht deren Bedeutung für den deutschen Wohlstand sowie Export, Handel, staatliche Förderung, Steuer- und Zollpolitik.",
+   "Hartwigs Werk bietet Eltern einen umfassenden Leitfaden zur körperlichen Erziehung von Kindern und fordert eine ausgewogene Entwicklung von Körper und Seele."
+  ],
+  "rationale": "The query requires decade and author filtering, cross-domain nomination and graph traversal, child-level thematic reflection, and fused hybrid retrieval across two works from 1758 and 1847.",
+  "source_label": "Wirtschaft_und_Bildung"
+ },
+ "Easy|Komplexes Schließen|legislative-debate-documentation,state-and-warfare-coverage||dta_corpus/Zeitung/politik/augsburgerallgemeine_107_18400416.md,dta_corpus/Zeitung/ausland/augsburgerallgemeine_134_18400513.md,dta_corpus/Belletristik/drama/leisewitz_julius_1776.md|pos|": {
+  "question": "Wie prägt die Wiedergabe politischer Beratungen in den Zeitungsausgaben von 1840 das Bild internationaler Regierungs- und Militärangelegenheiten?",
+  "answer": "Die politischen Beratungen bilden eine Grundlage für die Darstellung internationaler Konflikte, indem sie Handels-, Finanz-, Außen- und Kolonialpolitik mit konkreten diplomatischen Krisen und militärischen Aktionen verbinden. So stehen Erörterungen etwa zu China oder zur Kolonialpolitik neben Berichten über das britische Ultimatum an Portugal und französische Einsätze in Algerien.",
+  "evidence": [
+   "Das Werk fasst parlamentarische Debatten und politische Diskussionen zu internationalen Themen zusammen, darunter die britische Handelspolitik mit China sowie die französische Finanz- und Außenpolitik.",
+   "Die Ausgabe sammelt Berichte über das britische Ultimatum an Portugal, französische Militäraktionen in Algerien und Handelskonflikte zwischen Russland und China.",
+   "Sie enthält Debatten im Parlament zu Themen wie Zuckersteuer, Kirchenwahlgesetze und Kolonialpolitik."
+  ],
+  "rationale": "The query requires decade filtering, nomination and graph traversal between political deliberations and international military reporting, followed by child-level reflection and fusion of evidence from two 1840 newspaper files.",
+  "source_label": "Zeitung_und_Aussenpolitik"
+ },
+ "Easy|Komplexes Schließen|moral-and-religious-instruction,criminality-and-legal-systems||dta_corpus/Gebrauchsliteratur/theologie/santa_judas03_1692.md,dta_corpus/Gebrauchsliteratur/ethik/santa_judas02_1689.md,dta_corpus/Wissenschaft/jurisprudenz/liszt_reichsstrafrecht_1881.md|pos|": {
+  "question": "Wie prägen die Judas-Darstellungen Abraham à S. Claras beziehungsweise Pr. Abrahamas die Deutung von Verfehlungen, und wie unterscheidet sich diese Perspektive von Liszts Behandlung strafbarer Handlungen?",
+  "answer": "Die Judas-Traktate deuten Verfehlungen durch biblische Allegorien, dogmatische Appelle sowie Vorstellungen göttlicher Belohnung, Strafe und Verdammnis und beziehen diese auf Gier, Hochmut, Korruption und gesellschaftliche Missstände. Liszt ordnet strafbare Handlungen dagegen systematisch nach Deliktsarten und erläutert dafür gesetzliche Strafmittel, Strafrahmen und Strafzumessung.",
+  "evidence": [
+   "Das Werk von 1689 nutzt Judas Iscariot als Ausgangspunkt, um göttliche Belohnungen und Strafen sowie Kritik an Geldgier, Hochmut und kirchlicher Korruption zu erörtern.",
+   "Der Traktat verbindet biblische Allegorien und dogmatische Appelle mit Beispielen zum Verhältnis von Wohltätigkeit, Reichtum und moralischer Verdammnis.",
+   "Liszts Kurzlehrbuch systematisiert die Grundbegriffe und die Vielzahl von Delikten und erläutert die zugehörigen Strafmittel, Strafrahmen und Strafzumessung."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of thematically linked works, graph traversal and child-level reflection across theology, ethics, and jurisprudence, followed by fusion and hybrid retrieval.",
+  "source_label": "Ethik_und_Strafrecht"
+ },
+ "Easy|Faktentreue|news-digest,regional-historical-accounts||dta_corpus/Zeitung/politik/nn_augsburg79_1871.md,dta_corpus/Zeitung/politik/nn_augsburg61_1871.md,dta_corpus/Gebrauchsliteratur/chronik/micraelius_pommernland03_1639.md|pos|": {
+  "question": "Welche Inhalte aus den von Dr. J. v. Gosen herausgegebenen Ausgaben von 1871 und der Chronik Johannis Micraelijs dokumentieren politische und militärische Entwicklungen?",
+  "answer": "Die Zeitungsausgaben behandeln unter anderem Friedensverhandlungen, die Rückgabe Belforts, die Rückeroberung von Metz und Straßburg sowie Bismarcks Kriegsposition. Micraelijs Chronik schildert politische Teilungen, Fehden, Bündnisse, Kriege und wechselnde Herrschaften in Pommern.",
+  "evidence": [
+   "Die Ausgabe vom 20. März 1871 liefert eine umfassende Übersicht über die politischen und militärischen Entwicklungen nach dem Deutsch-Französischen Krieg, insbesondere die Rückeroberung von Metz und Straßburg, Bismarcks Kriegsposition und die preußische Innen- und Außen-Debatte.",
+   "Die Ausgabe vom 2. März 1871 behandelt Friedensverhandlungen, die umstrittene Rückgabe Belforts, militärische Gutachten und Berichte über französische Kriegsverbrechen.",
+   "Micraelijs Chronik schildert die wechselnden Herrschaften, Bündnisse und Kriege der pommerschen Herzöge sowie politische Teilungen, Fehden, Lehen und Stadtgründungen."
+  ],
+  "rationale": "The question requires decade and author filtering, nomination of relevant newspaper and chronicle texts, graph traversal across the influence relation, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Zeitung_und_Chronik"
+ },
+ "Easy|Faktentreue|news-digest,historical-events-and-observations||dta_corpus/Zeitung/politik/nn_augsburg79_1871.md,dta_corpus/Zeitung/politik/nn_augsburg61_1871.md,dta_corpus/Zeitung/politik/nn_postzeitung0037_1668.md|pos|": {
+  "question": "Welche Folgen des Deutsch-Französischen Krieges behandelt Dr. J. v. Gosen in der Ausgabe der Allgemeinen Zeitung vom 2. März 1871?",
+  "answer": "Die Ausgabe behandelt Friedensverhandlungen, die umstrittene Rückgabe Belforts, militärische Gutachten und Berichte über französische Kriegsverbrechen.",
+  "evidence": [
+   "Die Ausgabe der Allgemeinen Zeitung vom 2. März 1871 behandelt die Folgen des Deutsch-Französischen Krieges: Friedensverhandlungen, die umstrittene Rückgabe Belforts, militärische Gutachten und Berichte über französische Kriegsverbrechen."
+  ],
+  "rationale": "The sample requires decade and author filtering, relevant document nomination, graph-based traversal and child reflection across related political and military reports, followed by fusion and hybrid retrieval for precise fact extraction.",
+  "source_label": "Zeitung_und_Krieg"
+ },
+ "Easy|Faktentreue|periodical-news-reporting,state-and-warfare-coverage||dta_corpus/Zeitung/politik/nn_nrhz106_1848.md,dta_corpus/Zeitung/politik/nn_bayerische198_1850.md,dta_corpus/Belletristik/drama/leisewitz_julius_1776.md|pos|": {
+  "question": "Welche politischen und militärischen Vorgänge behandelten die beiden Presseausgaben von 1848 und 1850?",
+  "answer": "Die Ausgabe von 1848 behandelte die Debatten über den Waffenstillstand, Kritik an Preußen sowie Unruhen und militärische Maßnahmen. Die Ausgabe von 1850 berichtete über politische Auseinandersetzungen und den Schleswig-Dänischen Krieg, darunter österreichische Initiativen und die Besatzungsfrage von Rastatt.",
+  "evidence": [
+   "Die Ausgabe fasst die intensiven Diskussionen der Nationalversammlung über den Waffenstillstand, die Kritik an Preußen und die Stellungnahmen verschiedener Politiker und Vertreter Schleswig-Holsteins zusammen.",
+   "Zusätzlich berichtet sie über Unruhen und militärische Maßnahmen.",
+   "Das Werk gibt einen Überblick über die politischen Auseinandersetzungen zwischen Konservativen, Liberalen und Revolutionären und die militärischen Vorgänge im Schleswig-Dänischen Krieg, einschließlich der Diskussionen um den Deutschen Bund, österreichische Initiativen und die Besatzungsfrage von Rastatt."
+  ],
+  "rationale": "The sample requires decade filtering, nomination and fusion of two newspaper records, while hybrid retrieval must distinguish them from the unrelated dramatic work.",
+  "source_label": "Presse_und_Konflikte"
+ },
+ "Easy|Faktentreue|periodical-news-reporting,urban-gazette-compilation||dta_corpus/Zeitung/politik/nn_nrhz106_1848.md,dta_corpus/Zeitung/politik/nn_bayerische198_1850.md,dta_corpus/Zeitung/vermischtes/hc_261402_1801.md|pos|": {
+  "question": "Welche Inhalte verband Gustav Adolphs Hamburger Zeitung von 1801, um neben amtlichen und politischen Meldungen auch das städtische Leben abzubilden?",
+  "answer": "Sie verband offizielle Mitteilungen, Militär- und Finanzanordnungen sowie Verwaltungsankündigungen mit kulturellen Beiträgen, medizinischen Hinweisen und zahlreichen privaten Anzeigen. Dazu kamen Nachrufe sowie Immobilien- und Erbangelegenheiten.",
+  "evidence": [
+   "Die Zeitung vereint offizielle Mitteilungen wie Reglements, Militär- und Finanzanordnungen, Münzvorstellungen und Verwaltungsankündigungen mit kulturellen Beiträgen zu Konzerten, literarischen Veröffentlichungen und philosophischen Abhandlungen.",
+   "Zusätzlich enthält sie medizinische Hinweise zur Kuhpocken-Impfung, zahlreiche Privatanzeigen, Nachrufe und Anzeigen zu Immobilien- und Erbangelegenheiten."
+  ],
+  "rationale": "The query requires decade and author filtering, followed by nomination and graph-based retrieval of a periodical whose mixed official, cultural, medical, and civic contents support the target relationship.",
+  "source_label": "Hamburger_Zeitungsinhalte"
+ },
+ "Easy|Kontextuelle Zusammenfassung|periodical-survey-of-events,state-and-warfare-coverage||dta_corpus/Zeitung/politik/augsburgerallgemeine_050_18400219.md,dta_corpus/Zeitung/politik/augsburgerallgemeine_115_18400424.md,dta_corpus/Belletristik/drama/leisewitz_julius_1776.md|pos|": {
+  "question": "Wie prägte die breite Zusammenstellung zeitgenössischer Meldungen die Darstellung politischer und militärischer Vorgänge im In- und Ausland?",
+  "answer": "Die Zeitungen bündelten aktuelle politische, militärische und diplomatische Vorgänge, darunter internationale Konflikte, Grenzstationierungen, Verfassungsdebatten, Gesetzesentwürfe und staatliche Reformen. Kulturelle, biografische, maritime und koloniale Themen erweiterten diese Darstellung.",
+  "evidence": [
+   "Der Sammelband dokumentiert aktuelle politische, militärische und diplomatische Vorgänge im In- und Ausland des 19. Jahrhunderts, darunter Grenzstationierungen, parlamentarische Petitionen, Gesetzesentwürfe, osmanische Steuerreformen und russische Festungsaktionen.",
+   "Die Augsburger Allgemeine Zeitung behandelt außerdem internationale Konflikte, innere Verfassungsdebatten und oppositionelle Strömungen sowie kulturelle Vorgänge, biografische Skizzen und koloniale Unternehmungen."
+  ],
+  "rationale": "The probe requires decade filtering, nomination of relevant newspaper records, graph traversal between broad reporting and political-military themes, child-level reflection, evidence fusion, and hybrid retrieval while excluding the unrelated 1776 drama.",
+  "source_label": "Zeitung_und_Politik"
+ },
+ "Easy|Kontextuelle Zusammenfassung|systematic-treatises,technical-handbooks||dta_corpus/Wissenschaft/mathematik/schroeder_logik0202_1905.md,dta_corpus/Wissenschaft/philosophie/schroeder_logik01_1890.md,dta_corpus/Wissenschaft/mathematik/wolff_anfangsgruende02_1710.md|pos|": {
+  "question": "Wie wurden theoretische Ordnungs- und Rechenverfahren bei Ernst Schröder entfaltet und bei Christian Wolfen für militärische, bauliche und mechanische Aufgaben nutzbar gemacht?",
+  "answer": "Schröder entwickelte für die deduktive Logik eine eigene Fachsprache, formale Grundlagen, Operationen und Gesetze und leitete daraus Theoreme sowie Anwendungen auf Klassen, Funktionen und Gleichungen ab. Wolfen verband geometrische Grundlagen und umfangreiche Berechnungen mit Anleitungen für Artillerie, Festungsbau, Maschinen und Wasserwerke.",
+  "evidence": [
+   "Schröders Vorlesungen stellen eine eigens entwickelte Fachsprache und formale Grundlagen der deduktiven Logik vor, behandeln Operationen und deren Gesetze und leiten Theoreme sowie Anwendungen auf Klassen, Funktionen und Gleichungen ab.",
+   "Wolfens Werk enthält umfangreiche Berechnungen zu Geschossen, Pulver, Läufen und Mörsern sowie geometrische Grundlagen und Konstruktionsprinzipien verschiedener Festungsformen.",
+   "Darüber hinaus werden mechanische und hydraulische Prinzipien für Maschinen und Wasserwerke dargelegt."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination and graph traversal across theoretical and applied works, child-level concept reflection, and fusion of evidence through hybrid retrieval.",
+  "source_label": "Logik_und_Technik"
+ },
+ "Easy|Kontextuelle Zusammenfassung|travel-narrative,historical-events-and-observations||dta_corpus/Gebrauchsliteratur/geographie/sulzer_reise_1780.md,dta_corpus/Zeitung/amtliches/nn_nrhz139b2_1848.md,dta_corpus/Zeitung/politik/nn_postzeitung0037_1668.md|pos|": {
+  "question": "Wie ergänzen Johann George Sulzers Aufzeichnungen von 1775/76 die in den beiden Zeitungen festgehaltenen politischen, militärischen und sozialen Vorgänge?",
+  "answer": "Sulzers Aufzeichnungen liefern detaillierte Eindrücke von Landschaften, Verkehrswegen, Landwirtschaft, Architektur, sozialen Gepflogenheiten und wirtschaftlichen Verhältnissen. Die Zeitungen dokumentieren ergänzend diplomatische und militärische Entwicklungen sowie kommunale Entscheidungen zu Schifffahrt, Winterbeschäftigung, Bau- und Forstarbeiten und Löhnen.",
+  "evidence": [
+   "Sulzers Werk dokumentiert die Reise von Berlin durch deutsche Regionen, die Schweiz, Italien und die französische Riviera und beschreibt Landschaften, Straßenverhältnisse, landwirtschaftliche Praktiken, städtische Architektur, soziale Gepflogenheiten und wirtschaftliche Verhältnisse.",
+   "Die Beilage fasst Diskussionen und Beschlüsse des Stadtrates zur Rhein-Petition, zur Winterbeschäftigung von Arbeitern sowie zu Tagelohnhöhen und Lohnprinzipien zusammen.",
+   "Die Postzeitung berichtet über diplomatische Verhandlungen, militärische Vorbereitungen und Feldzüge sowie politische Entwicklungen in Europa und am Mittelmeer."
+  ],
+  "rationale": "This sample requires decade and author filtering, nomination across genres, graph traversal along the influence relation, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Reisen_und_Zeitungen"
+ },
+ "Easy|Kontextuelle Zusammenfassung|women-in-society,love-as-a-literary-theme||dta_corpus/Wissenschaft/medizin/carus_gynaekologie02_1820.md,dta_corpus/Zeitung/politik/nn_postzeitung0041_1668.md,dta_corpus/Gebrauchsliteratur/philosophie/boelsche_liebesleben02_1900.md|pos|": {
+  "question": "Wie verarbeiteten Carl Gustav Carus und W. Bölsche körperliche Fortpflanzung, weibliche Lebensphasen und partnerschaftliche Bindung in ihren jeweiligen Darstellungen?",
+  "answer": "Carus beschreibt Schwangerschaft, Geburt und Wochenbett sowie gesunde und krankhafte Zustände von Mutter und Kind einschließlich Diagnose, Behandlung und Nachsorge. Bölsche zeichnet das Liebesleben von tierischen Instinkten über anatomische und philosophische Betrachtungen bis zur bewussten kosmischen Selbstverwirklichung des Menschen nach.",
+  "evidence": [
+   "Carus’ Lehrbuch reicht von der physiologischen und diätetischen Beschreibung von Schwangerschaft, Geburt und Wochenbett über embryologische und fetale Entwicklungsstadien bis zu pathologischen Zuständen von Mutter und Kind.",
+   "Es behandelt diagnostische Methoden, therapeutische Maßnahmen, operative Techniken und Instrumente sowie die Nachsorge von Wöchnerinnen und Neugeborenen.",
+   "Bölsches Werk untersucht das Liebesleben als Naturphänomen und zeichnet dessen Entwicklung von tierischen Instinkten über anatomische und philosophische Betrachtungen bis hin zur bewussten, kosmischen Selbstverwirklichung des Menschen nach."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two domain-distinct works, graph traversal between social and affective themes, child-level reflection, fusion of medical and philosophical evidence, and hybrid retrieval.",
+  "source_label": "Fortpflanzung_und_Bindung"
+ },
+ "Hard|Boolesche Logik|christian-theology,church-state-relations|christian-theology__1_lutheran-theology,church-state-relations__0_religious-history|dta_corpus/Gebrauchsliteratur/chronik/diefenbach_reformation_1897.md,dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md,dta_corpus/Wissenschaft/geschichte/ranke_reformation04_1843.md,dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md|neg|": {
+  "question": "Stützte sich Johann Tiefenbachs Untersuchung von 1897 ausschließlich auf zeitgenössische Quellen, um den reformatorischen Umbruch und seine politischen Folgen zu bewerten?",
+  "answer": "Nein. Das Werk stellt Gegenargumente und Befürwortungen aus zeitgenössischen und späteren Quellen gegenüber und berücksichtigt auch die spätere historiographische Einstufung als Revolution.",
+  "evidence": [
+   "Tiefenbach stellt Gegenargumente sowie Befürwortungen aus zeitgenössischen und späteren Quellen gegenüber.",
+   "Er analysiert die spätere historiographische Einstufung der Reformation als Revolution."
+  ],
+  "rationale": "The sample requires decade and author filtering, precise source nomination, multi-hop traversal across doctrinal and political themes, child-topic reflection, evidence fusion, and hybrid retrieval to reject the plausible but false source-type restriction.",
+  "source_label": "Reformation_und_Politik"
+ },
+ "Hard|Boolesche Logik|christian-theology,doctrinal-critique|christian-theology__1_lutheran-theology,doctrinal-critique__0_religious-textual-criticism|dta_corpus/Gebrauchsliteratur/chronik/diefenbach_reformation_1897.md,dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md,dta_corpus/Wissenschaft/theologie/strauss_jesus01_1835.md,dta_corpus/Wissenschaft/theologie/schleiermacher_hermeneutik_1838.md|neg|": {
+  "question": "Stützte sich David Friedrich Strauss bei seiner Prüfung der Evangelien ausschließlich auf eine naturalistische Deutung?",
+  "answer": "Nein. Er stellte allegorische, naturalistische, kantische und mythologische Erklärungsansätze einander gegenüber und forderte einen mythologischen Standpunkt zur Geschichte Jesu.",
+  "evidence": [
+   "Strauss unternimmt eine ganzheitliche, kritische Prüfung der Evangelien auf mythische Elemente.",
+   "Das Werk stellt allegorische, naturalistische, kantische und mythologische Erklärungsansätze gegenüber."
+  ],
+  "rationale": "This hard negative-detail query requires decade and author filtering, concept nomination, graph traversal across theological and critical subthemes, child-level reflection, evidence fusion, and hybrid retrieval to reject a plausible but overly exclusive method claim.",
+  "source_label": "Evangelien_Deutung"
+ },
+ "Hard|Boolesche Logik|christian-theology,moral-and-religious-instruction|christian-theology__1_lutheran-theology,moral-and-religious-instruction__3_christian-theology|dta_corpus/Gebrauchsliteratur/chronik/diefenbach_reformation_1897.md,dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md,dta_corpus/Gebrauchsliteratur/theologie/bauller_lasterspiegel_1681.md,dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen01_1741.md|pos|": {
+  "question": "Prägten biblisch begründete Lehren über Sakramente, Sünde und Gnade auch praktische Mahnungen zu Tugend, Buße und glaubensgeleitetem Handeln?",
+  "answer": "Ja. Dannhawern behandelt Sakramente und die Autorität der Schrift, während Baullern biblische Textstellen mit Lehren über Laster, Tugend und Buße sowie Aufrufen zu Abendmahl und vertrauensvollem Handeln im Glauben verbindet.",
+  "evidence": [
+   "Dannhawerns Werk betont Taufe, die Sakramente Wasser, Blut und Geist sowie deren geistliche Symbolik und behandelt die Autorität der Schrift.",
+   "Baullerns Predigtbuch führt zu Laster, Tugend und Buße biblische Textstellen und historische Beispiele zusammen; es enthält moralische Lehren und Warnungen sowie Aufrufe zum häufigen Empfang des Abendmahls und zum vertrauensvollen Handeln im Glauben."
+  ],
+  "rationale": "The sample requires decade and author filtering, child-topic nomination and reflection, a PPR walk across the influence edge, and fused hybrid retrieval of complementary seventeenth-century evidence.",
+  "source_label": "Lehre_und_Predigt"
+ },
+ "Hard|Boolesche Logik|diplomatic-military-chronicles,asian-area-studies|diplomatic-military-chronicles__1_european-diplomacy-and-warfare,asian-area-studies__1_comprehensive-country-monographs|dta_corpus/Zeitung/vermischtes/nn_postzeitungen0052_1698.md,dta_corpus/Zeitung/ausland/nn_altonaischer0027_1698.md,dta_corpus/Wissenschaft/geschichte/berg_ostasien02_1866.md,dta_corpus/Wissenschaft/theologie/munzinger_japaner_1898.md|pos|": {
+  "question": "Lieferten die Zeitungsberichte von 1698 Mitteilungen über Gesandtschaften, Verhandlungen und militärische Vorgänge in Europa und im Osmanischen Reich, während spätere Werke Ostasien anhand von Reisen, Politik, Handel, Religion und Gesellschaft systematisch beschrieben?",
+  "answer": "Ja. Die Zeitungen sammelten Berichte über diplomatische und militärische Vorgänge in Europa und im Osmanischen Reich; die späteren Werke dokumentierten Ostasien beziehungsweise Japan anhand von Reiseetappen sowie politischen, wirtschaftlichen, religiösen und gesellschaftlichen Beobachtungen.",
+  "evidence": [
+   "Die „Dienstags Ordinari Post-Zeitungen“ sammeln Berichte über militärische Auseinandersetzungen, diplomatische Verhandlungen und Grenzkonferenzen in Europa und dem Osmanischen Reich.",
+   "Der „Altonaische Mercurius“ berichtet von Friedensverhandlungen, Allianzen, Gesandten, Reisen, Truppenbewegungen und administrativen Maßnahmen.",
+   "Der Bericht zur preußischen Ostasien-Expedition dokumentiert Reiseetappen und enthält detaillierte Beobachtungen zu politischen Verhältnissen, Handelsbedingungen, religiösen Bräuchen und gesellschaftlichen Praktiken sowie zu diplomatischen Verhandlungen und Verträgen.",
+   "Carl Munzingers Werk verbindet Darstellungen von Japans Natur, Geografie, Agrarwirtschaft, Klima und gesellschaftlichen Strukturen mit Analysen von Sprache, Religion, Bildungssystem und Politik."
+  ],
+  "rationale": "The sample requires decade and author filtering, nomination of heterogeneous newspaper and scholarly sources, graph traversal across their linked subtopics, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Zeitung_und_Ostasien"
+ },
+ "Hard|Boolesche Logik|diplomatic-military-chronicles,mainzer-journal-reportage|diplomatic-military-chronicles__1_european-diplomacy-and-warfare,mainzer-journal-reportage__1_political-reporting|dta_corpus/Zeitung/vermischtes/nn_postzeitungen0052_1698.md,dta_corpus/Zeitung/ausland/nn_altonaischer0027_1698.md,dta_corpus/Zeitung/politik/nn_mainzerjournal134_1848.md,dta_corpus/Zeitung/politik/nn_mainzerjournal058_1848.md|pos|": {
+  "question": "Lieferten die Zeitungen von 1698 mit ihren Meldungen zu Verhandlungen, Bündnissen und militärischen Operationen bereits einen thematischen Rahmen, der 1848/49 in Berichten über diplomatische Gespräche, Truppenverlegungen und politische Debatten wiederkehrt?",
+  "answer": "Ja. Die Blätter von 1698 sammelten Mitteilungen über Friedensverhandlungen, Allianzen und militärische Operationen, während die Ausgaben von 1848 über diplomatische Verhandlungen, Truppenverlegungen, Kriegsdebatten und die Arbeit der Nationalversammlung berichteten.",
+  "evidence": [
+   "Der Altonaische Mercurius von 1698 sammelt aktuelle Mitteilungen über Friedensverhandlungen, diplomatische Allianzen und militärische Operationen in Europa und dem Osmanischen Reich.",
+   "Das Mainzer Journal von 1848 enthält Darstellungen von politischen und militärischen Entwicklungen, darunter diplomatische Verhandlungen und Truppenverlegungen.",
+   "Nr. 134 behandelt Kriegsdebatten, die Besetzung Wiens, die Arbeit der Nationalversammlung sowie die Gesetzgebung zum Heer und zur Marine."
+  ],
+  "rationale": "The sample requires decade filtering across 1698 and 1848, nomination of thematically related newspapers, graph traversal from older diplomatic and military coverage to its later journalistic recurrence, child-topic reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Zeitung_und_Krieg"
+ },
+ "Hard|Komplexes Schließen|diplomatic-military-chronicles,newspaper-issue-compilation|diplomatic-military-chronicles__1_european-diplomacy-and-warfare,newspaper-issue-compilation__1_regional-newspaper-content|dta_corpus/Zeitung/vermischtes/nn_postzeitungen0052_1698.md,dta_corpus/Zeitung/ausland/nn_altonaischer0027_1698.md,dta_corpus/Zeitung/politik/nn_stgaller53_1890.md,dta_corpus/Zeitung/politik/nn_stgaller35_1891.md|pos|": {
+  "question": "Inwiefern lässt sich zwischen den periodischen Berichten von 1698 und den Ausgaben des St. Galler Volksblatts von 1890/91 eine Entwicklung von grenzüberschreitenden Staats- und Kriegsmeldungen zu einem breiter gefächerten Nachrichtenangebot erkennen?",
+  "answer": "Die Berichte von 1698 konzentrieren sich auf Friedensverhandlungen, Gesandtschaften, Allianzen, Truppenbewegungen und administrative Maßnahmen in Europa und dem Osmanischen Reich, ergänzen dies aber bereits um wirtschaftliche und kulturelle Ereignisse. Die Ausgaben von 1890/91 erweitern dieses Spektrum um Eisenbahnfinanzierung, Vorschriften, parlamentarische Beschlüsse, Gemeindewahlen, Preise, kirchliche Ernennungen sowie lokale Vorfälle und bilden damit eine vielfältige regionale Öffentlichkeit ab.",
+  "evidence": [
+   "Die Werke von 1698 sammeln aktuelle Mitteilungen über militärische Auseinandersetzungen und Operationen, diplomatische Verhandlungen und Allianzen, Gesandte, Reisen, Truppenbewegungen sowie administrative Maßnahmen in Europa und dem Osmanischen Reich.",
+   "Zusätzlich werden maritime Unglücke, Theaterpremieren und finanzielle Auseinandersetzungen behandelt.",
+   "Die Ausgaben von 1890/91 berichten über Eisenbahnfinanzierung, politische Kontroversen, Vorschriften, parlamentarische Beschlüsse, Regierungsentscheidungen, Gemeindewahlen und kirchliche Ernennungen.",
+   "Wirtschaftliche Analysen, Hochwasser, Brände, Unfälle, kulturelle Ankündigungen, Werbeanzeigen und internationale Neuigkeiten ergänzen das Bild der regionalen Öffentlichkeit."
+  ],
+  "rationale": "This hard temporal-genre comparison requires decade filtering, nomination of dispersed political and civic themes, graph traversal between parent and child concepts, and hybrid fusion across four newspaper files.",
+  "source_label": "Zeitungsentwicklung"
+ },
+ "Hard|Faktentreue|diplomatic-military-chronicles,urban-gazette-compilation|diplomatic-military-chronicles__1_european-diplomacy-and-warfare,urban-gazette-compilation__1_russian-affairs-reporting|dta_corpus/Zeitung/vermischtes/nn_postzeitungen0052_1698.md,dta_corpus/Zeitung/ausland/nn_altonaischer0027_1698.md,dta_corpus/Zeitung/politik/hc_1022706_1789.md,dta_corpus/Zeitung/politik/hc_1671710_1812.md|pos|": {
+  "question": "Welche inhaltliche Erweiterung lässt sich zwischen den Zeitungen von 1698 und den Hamburger Blättern von 1789 und 1812 feststellen?",
+  "answer": "Die internationalen Meldungen über Verhandlungen, Allianzen und militärische Operationen werden in den späteren Hamburger Blättern durch lokale Rechts-, Handels- und Polizeimitteilungen sowie Anzeigen ergänzt. Zugleich behandeln sie ausführlich russische Ereignisse wie Siege, Flottenfragen, den Brand und Wiederaufbau Moskaus sowie Konskriptionsaufrufe.",
+  "evidence": [
+   "Die Zeitungen von 1698 sammeln Berichte über militärische Auseinandersetzungen, Friedensverhandlungen, diplomatische Allianzen und administrative Maßnahmen in Europa und dem Osmanischen Reich.",
+   "Die Zeitung von 1789 enthält neben internationalen militärischen und politischen Meldungen Rechts- und Handelsanzeigen, Analysen der russischen Ostseeflotte sowie Buch-, Gesellschafts-, Werbe- und Verkaufsanzeigen.",
+   "Das Heft von 1812 behandelt Schuldzuweisungen für den Brand Moskaus, den Wiederaufbau der Stadt und napoleonische Feldzüge; hinzu kommen Polizeiverordnungen, Konskriptionsaufrufe, persönliche Bekanntmachungen und Auktionsanzeigen."
+  ],
+  "rationale": "The probe requires decade filtering and nomination of the 1698 and later Hamburg sources, followed by child-theme traversal and hybrid fusion of international diplomatic-military content with Russian and local civic reporting.",
+  "source_label": "Zeitungswandel_Russland"
+ },
+ "Hard|Faktentreue|earth-and-cosmos,physical-sciences|earth-and-cosmos__1_earth-sciences,physical-sciences__0_electrical-phenomena-and-technology|dta_corpus/Wissenschaft/physica/treviranus_biologie03_1805.md,dta_corpus/Wissenschaft/physica/krueger_weltweisheit_1746.md,dta_corpus/Gebrauchsliteratur/naturkunde/brandes_naturlehre03_1832.md,dta_corpus/Wissenschaft/physica/bose_electricitaet_1744.md|pos|": {
+  "question": "Welche Themen führen bei Krüger von älteren Vorstellungen über die Geschichte des Planeten zu Modellen von Cartes, Newton und Whiston, und welche experimentellen Gegenstände behandelt Böse im Zusammenhang mit einer später systematisierten Naturlehre?",
+  "answer": "Krüger behandelt kosmologische und geologische Theorien, Fossilien, Kometen, den leeren Raum sowie Flut- und Erdbebenereignisse. Böse berichtet über frühe Experimente zu elektrostatischen Aufladungen, Funken, Farben, Materialien und deren Leitfähigkeit.",
+  "evidence": [
+   "Krügers Werk stellt antike, mittelalterliche und neuzeitliche kosmologische und geologische Theorien von biblischer Schöpfung über phönizische und chaldäische Mythen bis zu den Modellen von Cartes, Newton und Whiston dar und analysiert sie kritisch.",
+   "Es untersucht die Interpretation von Fossilien, die Rolle von Kometen, die Diskussion um den leeren Raum sowie Erklärungsversuche für Flut- und Erdbebenereignisse.",
+   "Böse enthält Berichte über frühe Experimente von Otto von Guericke, Hauksbee, Du Fay, Grey und anderen, die elektrostatische Aufladungen, Funken, Farben, Materialien und deren Leitfähigkeit untersuchen."
+  ],
+  "rationale": "The sample requires decade and author filtering, cross-child nomination and graph traversal, kind reflection, and fused hybrid retrieval across Krüger’s planetary history and Böse’s experimental investigations.",
+  "source_label": "Naturgeschichte_und_Elektrizitaet"
+ },
+ "Hard|Faktentreue|family-and-class-conflicts,letter-based-forced-marriage-tale|family-and-class-conflicts__0_noble-court-intrigues,letter-based-forced-marriage-tale__0_epistolary-literature|dta_corpus/Belletristik/drama/grillparzer_diener_1830.md,dta_corpus/Belletristik/erzaehlung/spielhagen_problematische04_1861.md,dta_corpus/Belletristik/erzaehlung/richardson_clarissa03_1749.md,dta_corpus/Belletristik/erzaehlung/miller_siegwart02_1776.md|pos|": {
+  "question": "Welche Motive verbinden Spielhagens Machtkämpfe im Adelshaus Grenwitz mit Clarissas Widerstand gegen Lovelace und ihre Angehörigen?",
+  "answer": "Beide Werke verbinden Heiratsfragen mit familiärem Druck, gesellschaftlichen Intrigen und Konflikten. Bei Clarissa treten zudem erpresserische Forderungen, Fluchtversuche, geheime Korrespondenz und die Gefahr einer erzwungenen Ehe hinzu.",
+  "evidence": [
+   "In Spielhagens Werk stehen Machtkämpfe im Adelshaus von Schloss Grenwitz sowie Heiratspläne, gesellschaftliche Intrigen und familiäre Konflikte im Zentrum.",
+   "Clarissa schildert in Briefen ihren Widerstand gegen Lovelaces erpresserische Forderungen und den familiären Druck, unternimmt Fluchtversuche und führt geheime Korrespondenz.",
+   "Dabei werden Intrigen, moralische und religiöse Konflikte sowie die Gefahr von erzwungenen Ehen thematisiert."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination of thematically linked works, traversal from aristocratic marriage conflicts to Clarissa’s correspondence, child-theme reflection, and hybrid fusion of shared motifs across distinct genres.",
+  "source_label": "Adel_und_Ehe"
+ },
+ "Hard|Faktentreue|knowledge-systems,moral-instruction-works|knowledge-systems__0_political-economy,moral-instruction-works__0_social-conduct-manuals|dta_corpus/Gebrauchsliteratur/wirtschaft/justi_abhandlung01_1758.md,dta_corpus/Gebrauchsliteratur/wirtschaft/moeser_phantasien01_1775.md,dta_corpus/Gebrauchsliteratur/ethik/knigge_umgang02_1788.md,dta_corpus/Gebrauchsliteratur/ethik/martzi_klugen_1692.md|pos|": {
+  "question": "Welche staatlichen Maßnahmen zur Förderung von Gewerbe und sozialer Fürsorge erörtern Johann Heinrich Gottlob von Justi und Justus Möser, und welche Verhaltensgrundsätze stellen Georg Martzi und Knigge für öffentliches und gesellschaftliches Handeln heraus?",
+  "answer": "Justi behandelt staatliche Förderung sowie Steuer- und Zollpolitik, während Möser unter anderem Handelskompanien, Handwerksreformen, öffentliche Spinnhäuser und gesetzliche Regeln für Wohltätigkeit und Arbeitsorganisation vorschlägt. Martzi betont Selbstkritik, Diskretion, Gerechtigkeit, Tugend sowie weises und maßvolles Herrschen; Knigge hebt Abstand, Vorsicht, Aufrichtigkeit, Selbstbeherrschung und die Vermeidung von Schmeichelei, Intrigen und übertriebener Höflichkeit hervor.",
+  "evidence": [
+   "Justis Abhandlung behandelt Export, Handel, staatliche Förderung, Steuer- und Zollpolitik sowie die organisatorischen Voraussetzungen für Gründung und Erhalt von Manufakturen.",
+   "Möser schlägt konkrete Maßnahmen wie Handelskompanien, Handwerksreformen, öffentliche Spinnhäuser und gesetzliche Regelungen für Wohltätigkeit und Arbeitsorganisation vor.",
+   "Martzi vermittelt Grundsätze für höfisches und staatliches Handeln und behandelt Selbstkritik, Diskretion, Gerechtigkeit, Tugend sowie weises und maßvolles Herrschen.",
+   "Knigge betont Abstand, Vorsicht, Aufrichtigkeit und die Vermeidung von Schmeichelei, Intrigen und übertriebener Höflichkeit sowie praktische Ratschläge zur Selbstbeherrschung."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination across economic and ethical works, graph traversal between their child themes, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Wirtschaft_und_Ethik"
+ },
+ "Hard|Faktentreue|knowledge-systems,theoretical-psychology-of-mind-and-soul|knowledge-systems__0_political-economy,theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology|dta_corpus/Gebrauchsliteratur/wirtschaft/justi_abhandlung01_1758.md,dta_corpus/Gebrauchsliteratur/wirtschaft/moeser_phantasien01_1775.md,dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md,dta_corpus/Wissenschaft/philosophie/becher_psychosophia_1683.md|pos|": {
+  "question": "Welche methodischen Verfahren und wissenschaftlichen Grundaufgaben erörtert Wilhelm Wundt in seinem Grundriss von 1896?",
+  "answer": "Wundt erörtert experimentelle und beobachtende Verfahren sowie die Einordnung der Psychologie in die Naturwissenschaften. Als ihre drei Grundaufgaben nennt er Analyse, Synthese und Gesetzgebung.",
+  "evidence": [
+   "Der Grundriss diskutiert methodische Fragen, experimentelle und beobachtende Verfahren sowie die Integration der Psychologie in die Naturwissenschaften.",
+   "Als drei Grundaufgaben der Psychologie werden Analyse, Synthese und Gesetzgebung behandelt."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination of the relevant methodological subtheme, graph traversal and child reflection across adjacent domains, and hybrid fusion to isolate Wundt's specific procedures and three tasks.",
+  "source_label": "Psychologie_Methoden"
+ },
+ "Hard|Faktentreue|legislative-debate-documentation,state-and-warfare-coverage|legislative-debate-documentation__3_political-news-compilations,state-and-warfare-coverage__0_political-and-military-affairs|dta_corpus/Zeitung/politik/nn_augsburg62_1871.md,dta_corpus/Zeitung/politik/nn_bayerische133_1850.md,dta_corpus/Zeitung/vermischtes/nn_nrhz159b_1848.md,dta_corpus/Zeitung/politik/nn_wochentliche0012_1672.md|pos|": {
+  "question": "Welche Themen verbinden die Berichte über parlamentarische Kontroversen von 1850 mit den Meldungen über Wahlen, Friedensverhandlungen und Heeresoperationen von 1871?",
+  "answer": "Die Berichte von 1850 behandeln Steuerreformen, die Münchener Übereinkunft und Verfassungsfragen. Die Ausgabe von 1871 verbindet politische Debatten über Reichstagskandidaturen und Wahlen mit Friedensverhandlungen sowie militärischen Operationen bei der Belagerung von Paris.",
+  "evidence": [
+   "Das Heft von 1850 enthält umfassende Berichte über parlamentarische Auseinandersetzungen zu Steuerreformen, der Münchener Übereinkunft, Verfassungsfragen und weiteren politischen Kontroversen.",
+   "Die Ausgabe von 1871 liefert detaillierte Meldungen zu den Friedensverhandlungen und den militärischen Operationen des II. bayerischen Armeecorps bei der Belagerung von Paris.",
+   "Weiterhin behandelt sie politische Debatten über die Zulassung von Prinzen als Reichstagskandidaten sowie Wahlkampf- und Kandidatenlisten."
+  ],
+  "rationale": "The query requires decade and implicit author filtering, nomination of complementary newspaper records, graph traversal across linked political themes, child-topic reflection, and fused hybrid retrieval of parliamentary, electoral, diplomatic, and military evidence.",
+  "source_label": "Zeitung_und_Politik"
+ },
+ "Hard|Faktentreue|moral-and-religious-instruction,criminality-and-legal-systems|moral-and-religious-instruction__3_christian-theology,criminality-and-legal-systems__0_artisan-guild-statutes|dta_corpus/Gebrauchsliteratur/theologie/bauller_lasterspiegel_1681.md,dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen01_1741.md,dta_corpus/Wissenschaft/jurisprudenz/marperger_hutmacher_1719.md,dta_corpus/Wissenschaft/jurisprudenz/stock_gesellenwesen_1844.md|pos|": {
+  "question": "Welche religiösen Vorschriften und Sanktionen begegnen in Baullerns Predigtbuch und Marpergers Darstellung des Hutmacherhandwerks?",
+  "answer": "Baullerns Predigtbuch versammelt kirchliche Verbote, Warnungen und Lehren zu Sünden, Tugend und Buße. Marperger behandelt religiöse Vorschriften sowie finanzielle und strafrechtliche Bestimmungen der Hutmacherzünfte.",
+  "evidence": [
+   "Das Predigtbuch führt in 110 Predigten zu Laster, Tugend und Buße biblische Textstellen, historische Beispiele und Register kirchlicher Verbote zusammen.",
+   "Marpergers Werk behandelt religiöse Vorschriften und Zeremonien sowie detaillierte Statuten, Regelungen und Praktiken der Hutmacherzünfte bis hin zu finanziellen und strafrechtlichen Bestimmungen."
+  ],
+  "rationale": "The query requires decade and author filtering, cross-domain nomination and PPR traversal between theological preaching and guild regulation, child-theme reflection, and fused hybrid retrieval from two gold files.",
+  "source_label": "Predigt_und_Zunftrecht"
+ },
+ "Hard|Kontextuelle Zusammenfassung|news-digest,regional-historical-accounts|news-digest__1_news-compilation,regional-historical-accounts__0_regional-newspaper-edition|dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_172_18400620.md,dta_corpus/Zeitung/lokalnachrichten/nn_maerkische069_1852.md,dta_corpus/Zeitung/vermischtes/nn_czernowitzer1082_1907.md,dta_corpus/Zeitung/politik/nn_czernowitzer572_1905.md|pos|": {
+  "question": "Wie vermitteln die Zeitungsausgaben von 1840 bis 1907 durch die Verbindung internationaler Ereignisse mit lokalen, wirtschaftlichen, sozialen und kulturellen Mitteilungen ein zeitgebundenes Bild des öffentlichen Lebens?",
+  "answer": "Die Ausgaben verbinden Meldungen über Kriege, diplomatische Spannungen und politische Debatten mit regionalen Rechtsfällen, Unfällen, sozialen Einrichtungen, Kulturereignissen, wirtschaftlichen Informationen und Anzeigen. Dadurch zeichnen sie ein umfassendes Bild politischer, wirtschaftlicher und gesellschaftlicher Konflikte sowie des öffentlichen Lebens in den jeweiligen Regionen.",
+  "evidence": [
+   "Die Augsburger Allgemeine Zeitung sammelt aktuelle Meldungen zu militärischen Auseinandersetzungen, politischen Debatten und diplomatischen Ereignissen im In- und Ausland und behandelt außerdem Infrastrukturprojekte, kulturelle Veranstaltungen und Anzeigen.",
+   "Die Märkischen Blätter stellen politische Vorgänge, Unfälle, Brände, juristische Auseinandersetzungen, soziale Einrichtungen und Annoncen dar, wodurch ein umfassendes Bild regionaler Nachrichten des 19. Jahrhunderts entsteht.",
+   "Die Czernowitzer Ausgabe von 1907 kombiniert internationale politische Meldungen mit lokalen Nachrichten, Wirtschaftsinformationen, kulturellen Veranstaltungen und Hinweisen zu sozialen Einrichtungen.",
+   "Die Ausgabe von 1905 spiegelt politische, wirtschaftliche und gesellschaftliche Konflikte sowie das lebhafte öffentliche Leben in Czernowitz wider."
+  ],
+  "rationale": "The query requires decade filtering across 1840–1907, nomination of several newspaper issues, graph traversal between broad current-affairs coverage and place-specific accounts, child-topic reflection, and fused hybrid retrieval of international and local evidence.",
+  "source_label": "Zeitung_und_Region"
+ },
+ "Hard|Kontextuelle Zusammenfassung|systematic-treatises,technical-handbooks|systematic-treatises__1_systematic-mathematics-texts,technical-handbooks__2_fortification-and-artillery-manuals|dta_corpus/Wissenschaft/mathematik/grassmann_ausdehnungslehre_1844.md,dta_corpus/Wissenschaft/mathematik/hilbert_mathematische_1900.md,dta_corpus/Wissenschaft/mathematik/wolff_anfangsgruende02_1710.md,dta_corpus/Wissenschaft/physica/pascha_kriegsbaukunst_1662.md|pos|": {
+  "question": "Wie wurden mathematische Grundlagen und Methoden bei Hermann Grassmann und in den Werken von Christian Wolfen und Christoph Milij entfaltet und für Mechanik, Artillerie sowie Befestigungsbau nutzbar gemacht?",
+  "answer": "Grassmann entwickelt aus gerichteten Strecken sowie verallgemeinerten Summen- und Produktregeln eine Algebra und wendet sie unter anderem auf Kräfte, Momente und statische Gleichgewichte an. Wolfen und Milij verbinden geometrische Konstruktionen und proportionale Berechnungen mit konkreten Aufgaben der Artillerie, des Festungsbaus sowie des Feld- und Belagerungswesens.",
+  "evidence": [
+   "Grassmann entwickelt die lineare Ausdehnungslehre aus gerichteten Strecken und verallgemeinerten Summen- und Produktregeln bis zur Behandlung von Kräften, Momenten und statischen Gleichgewichten.",
+   "Wolfen bietet Berechnungen zu Kalibern, Kugeln, Pulvermischungen, Geschützmaßen und Festungsformen sowie mechanische und hydraulische Prinzipien.",
+   "Milij verknüpft geometrische Grundlagen, Befestigungslehre und Logarithmen und liefert Konstruktionen, Messinstrumente, proportionale Berechnungen und praktische Anweisungen zum Feld- und Belagerungswesen."
+  ],
+  "rationale": "The sample requires decade and author filtering, nomination across mathematical and military works, a PPR walk over the precondition relation, child-topic reflection, and fusion of theoretical and applied evidence through hybrid retrieval.",
+  "source_label": "Mathematik_und_Festungsbau"
+ },
+ "Hard|Kontextuelle Zusammenfassung|travel-narrative,historical-events-and-observations|travel-narrative__2_reflective-travelogue,historical-events-and-observations__1_peace-treaty-summaries|dta_corpus/Gebrauchsliteratur/geographie/sulzer_reise_1780.md,dta_corpus/Belletristik/satire/heine_reisebilder03_1830.md,dta_corpus/Zeitung/ausland/nn_postzeitung0004_1668.md,dta_corpus/Gebrauchsliteratur/recht/nn_friedensschluss_1648.md|pos|": {
+  "question": "Wie verarbeiteten Johann George Sulzer und Heinrich Heine ihre unterwegs gewonnenen Eindrücke, und welche politischen, militärischen und rechtlichen Aspekte prägten die Darstellungen europäischer Friedensschlüsse von 1648 und 1668?",
+  "answer": "Sulzer dokumentierte Landschaften, Verkehrswege, Landwirtschaft, Architektur, soziale Gepflogenheiten, wirtschaftliche Verhältnisse und Wetter, während Heine Reiseeindrücke mit politischer Reflexion, Kunstkritik, Satire und persönlichen Sehnsüchten verband. Die Texte von 1648 und 1668 behandeln diplomatische Verhandlungen und Vereinbarungen, territoriale Restitutionen, Druckrechte, Schulden, militärische Vorgänge, Machtverhältnisse und Allianzen.",
+  "evidence": [
+   "Sulzers gesundheitsmotiviertes Reisetagebuch enthält detaillierte Beschreibungen von Landschaften, Straßenverhältnissen, landwirtschaftlichen Praktiken, städtischer Architektur, sozialen Gepflogenheiten und wirtschaftlichen Verhältnissen sowie Entfernungs- und Wetterbeobachtungen.",
+   "Heine verbindet durch Dialoge, Parodien und allegorische Szenen politische Reflexionen, Kunstkritik und persönliche Sehnsüchte mit Reisen und Beobachtungen in europäischen Regionen.",
+   "Die Postzeitung überblickt diplomatische Aktivitäten zwischen Frankreich und Spanien, militärische Ereignisse, europäische Machtverhältnisse und geheime Allianzen.",
+   "Der Text zum Frieden von 1648 dokumentiert Druckrechte und Strafbestimmungen, territoriale Restitutionen, die Aufhebung von Schulden und Verträgen sowie Vollmachten und diplomatische Vereinbarungen."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination across travel and diplomatic texts, graph traversal between parent themes, child-level reflection, evidence fusion, and hybrid retrieval over four documents.",
+  "source_label": "Reisen_und_Diplomatie"
+ },
+ "Hard|Kontextuelle Zusammenfassung|women-in-society,love-as-a-literary-theme|women-in-society__1_journalistic-coverage,love-as-a-literary-theme__2_mytho-moral-love-poetry|dta_corpus/Zeitung/politik/nn_postzeitung0041_1668.md,dta_corpus/Zeitung/politik/hc_822305_1736.md,dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte04_1708.md,dta_corpus/Belletristik/lyrik/schirmer_rosengepuesche_1653.md|pos|": {
+  "question": "Wie verarbeiteten deutschsprachige Zeitungen und Gedichtsammlungen des 17. und frühen 18. Jahrhunderts politische, militärische und kulturelle Zeitumstände sowie Vorstellungen von Geschlechtertugend, Schönheit und Zuneigung?",
+  "answer": "Die Zeitungen bündelten diplomatische Verhandlungen, militärische Bewegungen, religiöse Kontroversen sowie wissenschaftliche und kulturelle Veröffentlichungen. Die Gedichtsammlungen verbanden Schönheit und Zuneigung mit Vergänglichkeit, Pflicht, Tugend, Freiheit und Tod, griffen mythologische, religiöse, pastorale und naturbezogene Bilder auf und kritisierten dabei auch falsche Männlichkeit.",
+  "evidence": [
+   "Die Zeitungen fassen aktuelle diplomatische und militärische Vorgänge, Truppenbewegungen, Kriegsangelegenheiten, religiöse Kontroversen sowie wissenschaftliche und kulturelle Veröffentlichungen zusammen.",
+   "Hoffmannswaldaus Sammlung wechselt zwischen dem Lob von Liebe und Schönheit und Reflexionen über Vergänglichkeit, Schicksal und göttliche Hoffnung; sie kritisiert falsche Männlichkeit und verbindet mythologische, religiöse und pastorale Motive.",
+   "Schirmers Werk umfasst zahlreiche Liebesgedichte mit mythologischen, naturbezogenen und symbolischen Motiven und reflektiert Pflicht, Tugend, Freiheit und Tod."
+  ],
+  "rationale": "The query requires decade and cross-genre nomination, traversal from periodical social context to poetic treatments, child-theme reflection, and fusion of political reporting with mythological and moral verse evidence.",
+  "source_label": "Zeitung_und_Lyrik"
+ },
+ "Medium|Boolesche Logik|asian-area-studies|asian-area-studies__1_comprehensive-country-monographs,asian-area-studies__2_colonial-affairs-digest|dta_corpus/Wissenschaft/geschichte/berg_ostasien02_1866.md,dta_corpus/Wissenschaft/theologie/munzinger_japaner_1898.md,dta_corpus/Zeitung/ausland/augsburgerallgemeine_004_18400104.md|neg|": {
+  "question": "Stammte Carl Munzingers Darstellung Japans aus dem Jahr 1866 und beruhte sie auf einer preußischen Expedition?",
+  "answer": "Nein. Carl Munzingers Werk erschien 1898 und schildert das geistige, soziale und religiöse Leben Japans aus missionarischer Sicht; der Expeditionsbericht von 1866 ist ein anderes Werk.",
+  "evidence": [
+   "Carl Munzingers „Die Japaner. Geistiges, soziales und religiöses Leben aus missionarischer Sicht“ erschien 1898.",
+   "Der umfassende Reisebericht der preußischen Ostasien-Expedition stammt aus dem Jahr 1866 und dokumentiert Reiseetappen, Beobachtungen sowie diplomatische Verhandlungen."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination across two related Japan works, graph traversal and child-topic reflection, followed by fusion and hybrid retrieval to reject a plausible conflation of date, authorship, and source type.",
+  "source_label": "Japan_Expedition_Mission"
+ },
+ "Medium|Boolesche Logik|church-state-relations|church-state-relations__0_religious-history,church-state-relations__1_imperial-governance|dta_corpus/Wissenschaft/geschichte/ranke_reformation04_1843.md,dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md,dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md|pos|": {
+  "question": "Verbanden Leopold Ranke und der Geheime Justizrat Pütter konfessionelle Auseinandersetzungen mit politischen, militärischen oder verfassungsrechtlichen Entwicklungen in Europa und im Heiligen Römischen Reich?",
+  "answer": "Ja. Ranke stellte reformatorische und gegenreformatorische Konflikte in Zusammenhang mit europäischen Machtkämpfen und Allianzen, während Pütter ihren Übergang zum Dreißigjährigen Krieg, zu den Westfälischen Friedensverhandlungen und zur weiteren Verfassungsentwicklung des Reiches nachzeichnete.",
+  "evidence": [
+   "Rankes Werke analysieren die religiösen und politischen Umwälzungen der Reformation sowie die Verflechtung der Gegenreformation mit den politischen und militärischen Entwicklungen Europas.",
+   "Pütter behandelt die Verfassungsgeschichte des Heiligen Römischen Reiches von 1558 bis 1740 und zeichnet den Übergang von den konfessionellen Konflikten und dem Dreißigjährigen Krieg zu den Westfälischen Friedensverhandlungen und deren langfristigen Auswirkungen nach."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of several historical works, a graph walk across religious and constitutional subthemes, child-level reflection, evidence fusion, and hybrid matching of paraphrased concepts.",
+  "source_label": "Konfession_und_Verfassung"
+ },
+ "Medium|Komplexes Schließen|classical-heritage|classical-heritage__0_greek-myth-dramatizations,classical-heritage__1_greek-history-and-culture|dta_corpus/Belletristik/drama/levezow_iphigenia_1805.md,dta_corpus/Belletristik/drama/goethe_iphigenie_1787.md,dta_corpus/Wissenschaft/geschichte/wilamowitz_aristoteles02_1893.md|pos|": {
+  "question": "Wie verbinden die Werke von Konrad Levezow und Johann Wolfgang von Goethe Konflikte um Opfer, Pflicht und Schuld mit den von Ulrich von Wilamowitz-Moellendorff untersuchten politischen und historiographischen Entwicklungen Athens?",
+  "answer": "Levezow und Goethe gestalten persönliche Konflikte um göttliche Verpflichtung, Opferrituale, Schuld und moralische Verantwortung, während Wilamowitz-Moellendorff mythologische Einflüsse mit der Quellenkunde der Geschichtsschreibung und der Entwicklung athenischer Verfassungsinstitutionen untersucht. So treffen religiös-familiäre Entscheidungskrisen auf eine Analyse politischer, administrativer und historiographischer Wandlungsprozesse.",
+  "evidence": [
+   "Levezows Werk schildert göttliche Hindernisse, das Orakel von Kalchas, die Forderung nach Iphigenias Opfer und Agamemnons Zerrissenheit zwischen Pflicht, Schuld und persönlichem Schmerz.",
+   "Goethes Drama behandelt Iphigenies Konflikt zwischen göttlicher Verpflichtung und königlichen Befehlen, ihren Widerstand gegen blutige Opferrituale sowie Schicksal und moralische Verantwortung.",
+   "Wilamowitz-Moellendorff behandelt die Quellenkunde und Methodik der griechischen Geschichtsschreibung und analysiert die Entwicklung der athenischen Verfassungsinstitutionen.",
+   "Zusätzlich untersucht er mythologische Einflüsse sowie die administrative Gliederung der attischen Phylen und Trittyes."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across drama and historiography, graph traversal between sibling subthemes, child-level reflection, and fused hybrid retrieval of all three gold documents.",
+  "source_label": "Mythos_und_Athen"
+ },
+ "Medium|Komplexes Schließen|comparative-biology|comparative-biology__1_systematic-description,comparative-biology__4_cellular-heredity|dta_corpus/Wissenschaft/physica/vogt_briefe01_1851.md,dta_corpus/Wissenschaft/physica/brehm_thierleben02_1865.md,dta_corpus/Wissenschaft/physica/haeckel_morphologie01_1866.md|pos|": {
+  "question": "Wie verbinden Carl Vogt, A. E. Brehm und Ernst Haeckel die geordnete Erfassung tierischer Formen mit Erklärungen ihrer Fortpflanzung, Entwicklung und Weitergabe von Merkmalen?",
+  "answer": "Vogt und Brehm ordnen Tiergruppen nach Merkmalen wie Morphologie, Anatomie und Fortpflanzung, wobei Vogt zusätzlich fossile und embryologische Befunde miteinander verknüpft. Haeckel ergänzt diese strukturierende Betrachtung durch eine mechanisch-kausale Formenlehre im Licht der Evolutionstheorie, die von einfachen Plasttiden bis zu komplexen Metameren reicht und auch Vererbung sowie Individualität einbezieht.",
+  "evidence": [
+   "Vogts Werk behandelt die historische Entwicklung der zoologischen Systematik, taxonomische Rangstufen und die Ordnung von Protozoen über Wirbeltiere bis zu den Stachelhäutern; Morphologie, Fortpflanzung und Entwicklungsstadien werden detailliert beschrieben.",
+   "Brehms Handbuch stellt Systematik, Morphologie, Fortpflanzung und Lebensweise verschiedener Säugetiergruppen dar.",
+   "Haeckel entwickelt eine systematische Gliederung der morphologischen Formenlehre von einfachen Plasttiden bis zu komplexen Metameren und behandelt die Konzepte von Vererbung und Individualität."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of complementary zoological works, graph traversal across structured classification and inheritance-related subtopics, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Zoologie_und_Formenlehre"
+ },
+ "Medium|Komplexes Schließen|criminality-and-legal-systems|criminality-and-legal-systems__0_artisan-guild-statutes,criminality-and-legal-systems__1_criminal-law-principles|dta_corpus/Wissenschaft/jurisprudenz/marperger_hutmacher_1719.md,dta_corpus/Wissenschaft/jurisprudenz/stock_gesellenwesen_1844.md,dta_corpus/Wissenschaft/jurisprudenz/liszt_reichsstrafrecht_1881.md|pos|": {
+  "question": "Wie wandelte sich die normative Ordnung handwerklicher Gemeinschaften von Marpergers Darstellung des Hutmachergewerbes über Stocks Untersuchung des Gesellenstandes bis zu von Liszts systematischer Lehre vom Reichsstrafrecht?",
+  "answer": "Bei Marperger und Stock erscheint Ordnung als berufsständisches Gefüge aus Regeln, Rechten, Pflichten, Ämtern, Schlichtung und Sanktionen, das Ausbildung, Handel und Gesellenalltag erfasst. Von Liszt stellt dem eine reichsweit systematisierte Lehre gegenüber, die Deliktsarten, Strafmittel, Strafrahmen, Strafzumessung sowie Gesetzesauslegung und das Verhältnis von Reichs- zu Landesrecht ordnet.",
+  "evidence": [
+   "Marpergers Werk enthält detaillierte Statuten, Regelungen und Praktiken der Hutmacherzünfte, von der Lehrlingsausbildung über Marktordnungen bis zu finanziellen und strafrechtlichen Bestimmungen.",
+   "Stock beschreibt vertragliche Beziehungen, Pflichten, Rechte und institutionelle Strukturen von Gesellenbruderschaften, darunter Ämter, Finanzverwaltung und Schlichtungsfunktionen, sowie Rituale, Auflagen und Strafen.",
+   "Von Liszt systematisiert Grundbegriffe, Struktur und Delikte des Reichsstrafrechts und erläutert Strafmittel, Strafrahmen und Strafzumessung.",
+   "Das Werk behandelt außerdem Gesetzesauslegung, das Verhältnis von Reichs- zu Landesrecht und die Anwendung im internationalen Kontext."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across three jurisprudential texts, a graph walk from guild governance to formal penal doctrine, child-theme reflection, and fused hybrid retrieval of institutional and doctrinal evidence.",
+  "source_label": "Handwerk_und_Strafrecht"
+ },
+ "Medium|Komplexes Schließen|discourse-on-german-language-and-poetics|discourse-on-german-language-and-poetics__3_linguistics,discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres|dta_corpus/Wissenschaft/philologie/curtius_sprachforschung_1885.md,dta_corpus/Wissenschaft/philologie/leskien_declination_1876.md,dta_corpus/Belletristik/lyrik/hofmannswaldau_uebersetzungen_1679.md|pos|": {
+  "question": "Wie lassen sich im Zeitraum von 1679 bis 1885 Veränderungen im Umgang mit sprachlichen und dichterischen Traditionen erkennen?",
+  "answer": "Der Überblick von 1679 verfolgt die Entwicklung der deutschen Dichtung von biblischen und antiken Vorbildern über mittelalterliche Dichter bis zu ausländischen Einflüssen und verbindet dies mit Reimkunst, Übersetzungskritik und poetischen Texten. Die Untersuchungen von 1876 und 1885 richten den Blick dagegen systematisch und kritisch auf Lautentwicklungen, Kasusformen, morphologische Neuerungen, Lautgesetze und Analogie sowie auf die methodischen Auseinandersetzungen verschiedener Forschungsrichtungen.",
+  "evidence": [
+   "Das Werk von 1679 ist ein reflexiver Überblick über die Entstehung und Entwicklung der deutschen Dichtung, beginnend bei biblischen und antiken Vorbildern, über mittelalterliche Dichter bis hin zu späteren Einflüssen aus dem Französischen, Italienischen und Hebräisch-Arabischen.",
+   "Leskien analysiert sprachhistorische Beziehungen anhand von Lautentwicklungen, Kasusformen und morphologischen Innovationen, kritisiert frühere genealogische Modelle und diskutiert die Methodik der Deklinationsanalyse.",
+   "Curtius behandelt die Kontinuität und die kritischen Auseinandersetzungen der indogermanischen Forschung und analysiert Diskussionen um Lautgesetze, Analogie und deren methodische Grundlagen."
+  ],
+  "rationale": "The probe requires decade filtering across 1679, 1876, and 1885, nomination and graph traversal between poetic and language-historical materials, child-theme reflection, and fused hybrid retrieval of complementary evidence.",
+  "source_label": "Sprache_und_Dichtung"
+ },
+ "Medium|Komplexes Schließen|divine-revelation-in-nature|divine-revelation-in-nature__0_nature-and-transcendence,divine-revelation-in-nature__1_nature-as-god-s-handiwork|dta_corpus/Belletristik/lyrik/brockes_vergnuegen08_1746.md,dta_corpus/Belletristik/lyrik/brockes_vergnuegen05_1736.md,dta_corpus/Belletristik/sammlung/ebeling_betrachtungen01_1747.md|pos|": {
+  "question": "Wie gewinnen B. H. Brockes und Johann Just Ebeling aus der Betrachtung von Jahreszeiten, Pflanzen und Himmelsphänomenen religiöse Erkenntnis und leiten daraus Pflichten für das menschliche Handeln ab?",
+  "answer": "Brockes deutet sinnlich und vernünftig beobachtete Naturerscheinungen als sichtbaren Ausdruck der Schöpfung und verbindet sie mit Dank, Demut sowie der Pflicht, Gott zu ehren. Ebeling erkennt in Jahreszeiten, Lebewesen und Universum göttliche Allmacht und Weisheit, warnt jedoch davor, das Geschaffene ohne den Schöpfer zu achten, und bindet das Handeln zusätzlich an christliche Pflichten und Gottes Wort.",
+  "evidence": [
+   "Brockes stellt die Natur von Garten, Blumen, Vögeln und Jahreszeiten bis zu Himmel, Licht und den vier Elementen als sichtbare Manifestation göttlicher Schöpfung dar und verbindet sie mit der Pflicht, Gott durch Vernunft und Sinneserfahrung zu ehren.",
+   "In seinen Meditationen werden Dank, Demut und die Suche nach göttlicher Erkenntnis in den wechselnden Jahreszeiten und im Alltag betont.",
+   "Ebeling deutet die Schöpfung von den Jahreszeiten über Blumen und Tiere bis zum Universum als Ausdruck göttlicher Allmacht und Weisheit, verbindet sinnliche Naturwahrnehmung mit christlichen Pflichten und warnt davor, die Schöpfung ohne den Schöpfer zu achten.",
+   "Gottes Wort wird als Leitfaden für das menschliche Handeln hervorgehoben."
+  ],
+  "rationale": "The sample requires decade and author filtering, nomination of complementary works, a PPR walk across linked motifs, child-theme reflection, and fused hybrid retrieval to connect sensory observation, divine attributes, and moral duties.",
+  "source_label": "Natur_und_Glaube"
+ },
+ "Medium|Faktentreue|economic-history|economic-history__0_human-development,economic-history__1_moral-economic-thought|dta_corpus/Wissenschaft/philosophie/herder_philosophie_1774.md,dta_corpus/Wissenschaft/physica/schleiden_menschengeschlecht_1863.md,dta_corpus/Wissenschaft/geschichte/roessig_oekonomie02_1782.md|pos|": {
+  "question": "Welche Faktoren und Entwicklungen prägten laut den Werken von 1774, 1782 und M. J. Schleiden sowohl den gesellschaftlichen Fortschritt als auch die staatlich gelenkte Nutzung natürlicher Ressourcen?",
+  "answer": "Politische Strukturen, kulturelle Einflüsse, moralische Ideale, Bildung und gesellschaftliche Tugend prägten den gesellschaftlichen Fortschritt. Bei der Nutzung natürlicher Ressourcen waren ökonomische Politik, Rechtsnormen und fachliches Wissen eng miteinander verwoben; zudem wurden archäologische, geologische und evolutionstheoretische Befunde zur frühen Geschichte des Menschen erörtert.",
+  "evidence": [
+   "Das Werk von 1774 verknüpft politische Strukturen, kulturelle Einflüsse und moralische Ideale und betont die Bedeutung von Bildung, mechanischer Praxis und gesellschaftlicher Tugend.",
+   "Schleiden behandelt archäologische und geologische Befunde, die frühe Menschheitsgeschichte und die Entwicklung von Arten im Kontext von Darwins und Lyells Theorien.",
+   "Rößig zeigt anhand von Agrar- und Ressourcenkulturen, wie ökonomische Politik, Rechtsnormen und fachliches Wissen im 16.–18. Jahrhundert miteinander verwoben waren."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across three documents, graph traversal between societal progress and administrative resource use, child-topic reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Gesellschaft_und_Oekonomie"
+ },
+ "Medium|Faktentreue|education-and-governance|education-and-governance__0_university-governance-and-pedagogy,education-and-governance__1_moral-pedagogy|dta_corpus/Wissenschaft/jurisprudenz/stein_handbuch_1870.md,dta_corpus/Wissenschaft/geschichte/westphalus_gedancken_1734.md,dta_corpus/Wissenschaft/jurisprudenz/pufendorf_einleitung_1691.md|pos|": {
+  "question": "Welche Lehrinhalte wurden 1734 für die geplante Göttinger Akademie vorgeschlagen, und woran sollte sich nach Samuel von Pufendorf die Erziehung künftiger Fürsten orientieren?",
+  "answer": "Für die geplante Göttinger Akademie wurden neue Fachprofessuren besonders in Naturphilosophie, Mathematik und moralischen Wissenschaften vorgeschlagen; zudem wurde die Bedeutung von Religionslehrern hervorgehoben. Pufendorf zufolge sollte die Erziehung künftiger Fürsten christlichen Maßstäben folgen und Naturrecht, Sitten- und Staatslehre vermitteln.",
+  "evidence": [
+   "Westphalo legt Vorschläge für neue Fachprofessuren, insbesondere in Naturphilosophie, Mathematik und moralischen Wissenschaften, sowie einen Appell für Religionslehrer dar.",
+   "Pufendorfs Lehrtext behandelt die Erziehung zukünftiger Fürsten nach christlichen Maßstäben und die Vermittlung von Naturrecht, Sitten- und Staatslehre für die Jugend."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two historically separated works, traversal across linked educational themes, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Akademie_und_Fuerstenerziehung"
+ },
+ "Medium|Faktentreue|emigration-information-resources|emigration-information-resources__0_california-gold-rush-reporting,emigration-information-resources__2_emigration-information|dta_corpus/Zeitung/politik/nn_nrhz224_1849.md,dta_corpus/Zeitung/vermischtes/nn_nrhz201b2_1849.md,dta_corpus/Zeitung/wirtschaft/nn_auswanderer08_1848.md|pos|": {
+  "question": "Welche praktischen Angaben boten Zeitungen von 1848 und 1849 Menschen, die eine Übersiedlung nach Nordamerika erwogen, und womit ergänzten die Kalifornien-Beiträge diese Orientierung?",
+  "answer": "Die Zeitungen boten Schiffslisten, Preis- und Passagiervorschriften sowie statistische Angaben zu Kosten, Personenzahlen und Reiselogistik. Die Kalifornien-Beiträge ergänzten dies durch Schilderungen von Alltag, Arbeitsbedingungen und kultureller Vielfalt in den Goldlagern sowie durch Hinweise auf die damit verbundene Wanderungsbewegung.",
+  "evidence": [
+   "G. Froebels Werk enthält umfangreiche Schiffslisten, Preis- und Passagiervorschriften sowie statistische Angaben zu Auswandererzahlen, Kosten und Logistik von Europa nach Nordamerika und anderen Zielorten.",
+   "Die Neue Rheinische Zeitung schildert ausführlich den Alltag, die Arbeitsbedingungen und die kulturelle Vielfalt im kalifornischen Goldrauschlager.",
+   "Die Beilage berichtet über den kalifornischen Goldrausch und die damit verbundene Auswanderungsbewegung."
+  ],
+  "rationale": "This probe requires decade filtering, nomination across newspaper genres, graph traversal between practical guidance and California reports, child-topic reflection, and fused hybrid retrieval from three gold files.",
+  "source_label": "Migration_und_Presse"
+ },
+ "Medium|Faktentreue|history-of-law|history-of-law__1_roman-legal-doctrine,history-of-law__2_law-of-nations|dta_corpus/Wissenschaft/jurisprudenz/glueck_pandecten01verbesserungen_1798.md,dta_corpus/Wissenschaft/jurisprudenz/hugo_rechtsgeschichte_1790.md,dta_corpus/Wissenschaft/jurisprudenz/guenther_voelkerrecht01_1787.md|pos|": {
+  "question": "Welche Quellen und Rechtsformen behandeln Johann Jacob Palm und Karl Gottlob Günther in ihren Werken von 1798 beziehungsweise 1787?",
+  "answer": "Palm untersucht natürliche, zivile und förmliche Rechtsformen sowie Naturrecht, positives Recht und Gewohnheitsrecht. Günther erläutert Verträge und Gewohnheitsrecht samt ihrer Bindungswirkung und unterscheidet notwendiges beziehungsweise natürliches von freiwilligem Recht zwischen Staaten.",
+  "evidence": [
+   "Palms Werk analysiert natürliche, zivile und förmliche Rechtsformen, Naturrecht versus positives Recht sowie Privilegien und Gewohnheitsrecht.",
+   "Günther unterscheidet notwendiges (natürliches) von freiwilligem Völkerrecht und erläutert Quellen wie Verträge, Gewohnheitsrecht und deren Bindungswirkung."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two complementary works, traversal across related legal subtopics, child-level reflection, and fusion of doctrinal categories with interstate legal sources through hybrid retrieval.",
+  "source_label": "Historische_Rechtslehre"
+ },
+ "Medium|Faktentreue|legal-and-administrative-regulations|legal-and-administrative-regulations__0_political-conflict-and-reform,legal-and-administrative-regulations__1_gypsy-exclusion-ordinances|dta_corpus/Zeitung/vermischtes/nn_nrhz247b_1849.md,dta_corpus/Zeitung/politik/nn_nrhz051_1848.md,dta_corpus/Gebrauchsliteratur/recht/august_ziegeuner_1697.md|pos|": {
+  "question": "Was sah das Edikt des Kurfürsten Ernst August von 1697 vor, und welche innenpolitischen sowie militärischen Themen behandelten die Zeitungsbände von 1848 und 1849?",
+  "answer": "Das Edikt verbot Zigeuner und legte Strafen für Personen fest, die ihnen Schutz gewährten. Die Zeitungsbände behandelten unter anderem Monarchie, Republik, Verfassungsentwürfe, Arbeitsrechte, die Abschaffung der Todesstrafe sowie Bürgerwehrkonflikte, Truppenaufmärsche und militärisches Fehlverhalten.",
+  "evidence": [
+   "Das Edikt von 1697 des Kurfürsten Ernst August sah ein Verbot von Zigeunern und Strafen für Personen vor, die deren Schutz übernahmen.",
+   "Der Band von 1848 sammelt Berichte über Verfassungsentwürfe, Arbeitsrechte und die Abschaffung der Todesstrafe sowie über Bürgerwehrkonflikte und Truppenaufmarsch.",
+   "Das Heft von 1849 bündelt Diskussionen über Monarchie und Republik und enthält Beschwerden über militärisches Fehlverhalten."
+  ],
+  "rationale": "The probe requires decade filtering across 1697 and 1848–1849, nomination of heterogeneous legal and newspaper sources, child-topic reflection, graph traversal, and hybrid fusion of edict, civic, and military evidence.",
+  "source_label": "Edikt_und_Zeitung"
+ },
+ "Medium|Faktentreue|life-narrative|life-narrative__0_developmental-biography,life-narrative__1_experiential-autobiography|dta_corpus/Belletristik/erzaehlung/bernd_lebensbeschreibung_1738.md,dta_corpus/Belletristik/erzaehlung/goethe_leben02_1812.md|pos|M. Adam Bernds;Johann Wolfgang von Goethe": {
+  "question": "Welche persönlichen Erfahrungen und inneren Auseinandersetzungen schildern M. Adam Bernds und Johann Wolfgang von Goethe in ihren jeweiligen Werken?",
+  "answer": "M. Adam Bernds berichtet von Kindheit, theologischer Ausbildung und Predigttätigkeit sowie von körperlichen und psychischen Leiden, Ängsten und moralischer Selbstprüfung. Johann Wolfgang von Goethe schildert Konflikte zwischen familiären Bindungen, Studienwahl und künstlerischer Selbstfindung sowie Reisen, Begegnungen und persönliche Beziehungen.",
+  "evidence": [
+   "Bernds’ Werk berichtet von seiner Geburt 1676 über die Kindheit in Kriegs- und Pestzeiten bis zu seiner theologischen Ausbildung und Predigttätigkeit und verbindet dies mit körperlichen und psychischen Leiden, melancholischen Zuständen, Ängsten und moralischer Selbstprüfung.",
+   "Goethes Werk schildert den inneren Konflikt zwischen familiären Bindungen, Studienwahl und künstlerischer Selbstfindung und verfolgt Reisen und Begegnungen an Universitäten, in literarischen Salons und deutschen Städten."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two works, traversal across related autobiographical subthemes, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Autobiografische_Erfahrungen"
+ },
+ "Medium|Faktentreue|love-as-a-literary-theme|love-as-a-literary-theme__0_evolution-of-love,love-as-a-literary-theme__2_mytho-moral-love-poetry|dta_corpus/Gebrauchsliteratur/philosophie/boelsche_liebesleben02_1900.md,dta_corpus/Gebrauchsliteratur/erziehung/boelsche_liebesleben03_1903.md,dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte04_1708.md|pos|": {
+  "question": "Welche Entwicklungslinie zeichnet W. Bölsche vom tierischen Dasein bis zu menschlichen Einrichtungen und bewusster Selbstverwirklichung nach, und welches überdauernde Prinzip stellt Christian Heinrich von Hoffmannswaldau dem Schicksal und der Vergänglichkeit gegenüber?",
+  "answer": "Bölsche verfolgt den Weg von tierischen Instinkten und Fortpflanzungsformen über Nacktheit und Scham bis zu Ehe sowie bewusster kosmischer Selbstverwirklichung des Menschen. Hoffmannswaldau präsentiert die Zuneigung als heilendes, heroisches und überdauerndes Prinzip.",
+  "evidence": [
+   "Bölsches Werke zeichnen die Entwicklung von tierischen Instinkten und Fortpflanzungsformen über die Entstehung von Nacktheit und Scham bis zu den Ritualen und Institutionen der Ehe sowie zur bewussten, kosmischen Selbstverwirklichung des Menschen nach.",
+   "Hoffmannswaldau verbindet mythologische, religiöse und pastorale Motive, um Liebe als heilendes, heroisches und überdauerndes Prinzip zu präsentieren."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across philosophical and poetic texts, graph traversal between two thematic children, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Liebesvorstellungen_Literatur"
+ },
+ "Medium|Faktentreue|moral-instruction-works|moral-instruction-works__0_social-conduct-manuals,moral-instruction-works__1_child-education-handbooks|dta_corpus/Gebrauchsliteratur/ethik/knigge_umgang02_1788.md,dta_corpus/Gebrauchsliteratur/ethik/martzi_klugen_1692.md,dta_corpus/Gebrauchsliteratur/erziehung/schreber_kallipaedie_1858.md|pos|": {
+  "question": "Welche gemeinsamen und unterschiedlichen praktischen Ratschläge geben A. Freiherr von Knigge und Daniel Gottlob Moritz Schreber für das Verhalten in der Gesellschaft beziehungsweise für die Entwicklung junger Menschen?",
+  "answer": "Knigge empfiehlt unter anderem Abstand, Vorsicht, Aufrichtigkeit und Selbstbeherrschung sowie die Vermeidung von Schmeichelei, Intrigen und übertriebener Höflichkeit. Schreber verbindet körperliche Gesundheit, moralische und religiöse Bildung mit sozialen Kompetenzen und betont Bewegung, Haltung, Ernährung, Spiel, Willensbildung sowie die Mitwirkung beider Elternteile.",
+  "evidence": [
+   "Knigges Werk gibt Anweisungen zum richtigen Verhalten gegenüber verschiedenen Personengruppen und betont Abstand, Vorsicht, Aufrichtigkeit sowie die Vermeidung von Schmeichelei, Intrigen und übertriebener Höflichkeit.",
+   "Es enthält außerdem praktische Ratschläge für Selbstbeherrschung, den Umgang mit Geheimnissen, Spielen, Reisen und gesellschaftlichen Konventionen.",
+   "Schrebers Modell verbindet körperliche Gesundheit, moralische und religiöse Bildung sowie soziale Kompetenzen und hebt die Mitwirkung beider Elternteile, Bewegung, Haltung, Ernährung, Spiel und Willensbildung hervor."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across two genre branches, graph traversal to child themes, and fusion of evidence from Knigge’s 1788 and Schreber’s 1858 works.",
+  "source_label": "Ethik_und_Erziehung"
+ },
+ "Medium|Faktentreue|municipal-journalism-record|municipal-journalism-record__0_municipal-newspaper-contents,municipal-journalism-record__2_municipal-journalism-record-sub-theme-3|dta_corpus/Zeitung/lokalnachrichten/nn_marburger156_1909.md,dta_corpus/Zeitung/vermischtes/nn_marburger85_1908.md,dta_corpus/Zeitung/vermischtes/nn_maehrisches230_1884.md|pos|": {
+  "question": "Welche politischen, kulturellen, wirtschaftlichen und lokalen Themen behandelten die Marburger Zeitung von 1908/1909 und das Mährische Tagblatt vom Oktober 1884?",
+  "answer": "Die Marburger Zeitung behandelte politische und rechtliche Fragen, Kriminalfälle, Unwetter, landwirtschaftliche Notlagen, Eisenbahn- und Industrieangelegenheiten sowie kulturelle und gesellschaftliche Veranstaltungen. Das Mährische Tagblatt enthielt politische Aufrufe und Kritik, Theater- und Konzertbeiträge, wirtschaftliche Meldungen, Fahrpläne sowie Berichte über Unfälle und die Leichenfeier von Hans Makart.",
+  "evidence": [
+   "Die Marburger Zeitung bündelt administrative Ankündigungen, finanzielle und rechtliche Hinweise, politische Debatten sowie Berichte über Eisenbahn- und Industrieangelegenheiten; außerdem präsentiert sie ein umfangreiches Kulturprogramm.",
+   "Weitere Beiträge behandeln kriminalistische Untersuchungen, Unwetter, landwirtschaftliche Notlagen und lokale Veranstaltungen.",
+   "Das Mährische Tagblatt vereint politische Aufrufe des deutschen Bürgertums in Olmütz, Kritik an der tschechischen Politik, Theater- und Konzertbeiträge, Eisenbahnfahrpläne, wirtschaftliche Meldungen sowie Berichte über Unfälle und die Leichenfeier von Hans Makart."
+  ],
+  "rationale": "The query requires decade filtering across 1884 and 1908–1909, nomination of multiple newspaper records, graph traversal between regional-content subthemes, child reflection, and fused hybrid retrieval of complementary facts.",
+  "source_label": "Regionale_Zeitungen"
+ },
+ "Medium|Faktentreue|periodical-news-reporting|periodical-news-reporting__2_schleswig-holstein-crisis-coverage,periodical-news-reporting__3_interstate-rivalries-and-unification|dta_corpus/Zeitung/vermischtes/nn_maerkische021_1850.md,dta_corpus/Gebrauchsliteratur/gesellschaftslehre/pfizer_einheit_1849.md|pos|Emil de Girardin;Gustav Pfizer": {
+  "question": "Welche konkreten politischen und militärischen Gegenstände behandeln die Werke von Emil de Girardin und Gustav Pfizer?",
+  "answer": "Emil de Girardins Werk berichtet unter anderem über militärische Spannungen in Schleswig-Holstein im Jahr 1850. Gustav Pfizer erörtert die deutsche Einheitsfrage, die österreichisch beziehungsweise preußisch geführten Lösungsmodelle sowie die politischen, militärischen und wirtschaftlichen Argumente beider Seiten.",
+  "evidence": [
+   "Das Werk von Emil de Girardin sammelt Berichte über politische Skandale und Gerichtsverfahren sowie über militärische Spannungen in Schleswig-Holstein 1850.",
+   "Gustav Pfizers Werk behandelt die Kontroverse um die deutsche Einheitsfrage und diskutiert eine großdeutsche Lösung unter österreichischer sowie eine kleindeutsche Lösung unter preußischer Führung.",
+   "Es analysiert die politischen, militärischen und wirtschaftlichen Argumente beider Seiten."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination of two distinct works, traversal across related political and military subthemes, child-level reflection, and fusion of newspaper and political-treatise evidence through hybrid retrieval.",
+  "source_label": "Politik_und_Militaer"
+ },
+ "Medium|Kontextuelle Zusammenfassung|state-affairs-compilation|state-affairs-compilation__0_state-proceedings-compilation,state-affairs-compilation__2_confederation-political-struggles|dta_corpus/Zeitung/vermischtes/nn_maerkische022_1850.md,dta_corpus/Wissenschaft/geschichte/treitschke_geschichte05_1894.md|pos|Emil de Girardin;Heinrich von Treitschke": {
+  "question": "Wie verarbeiteten Emil de Girardin und Heinrich von Treitschke in ihren Werken politische, diplomatische, militärische, rechtliche, kirchliche und gesellschaftliche Entwicklungen der 1840er Jahre und des Frühjahrs 1850?",
+  "answer": "Girardin sammelte aktuelle Meldungen des Frühjahrs 1850 zu Gerichtsverfahren, Revoltegefahr, Versammlungen, Truppenbewegungen und regionalen Maßnahmen sowie lokale Bekanntmachungen. Treitschke schilderte für die Jahre 1840 bis 1848 Machtkämpfe, Reformdebatten, diplomatische und religiöse Auseinandersetzungen sowie deren Wechselwirkungen mit internationalen Beziehungen und gesellschaftlichen Umbrüchen.",
+  "evidence": [
+   "Girardins Werk sammelt aktuelle Meldungen aus dem Frühjahr 1850, darunter seinen Prozess und Angriff auf die provisorische Regierung, die Gefahr einer Revolte gegen das zaristische Russland, die Einberufung der Reichsversammlung in Erfurt sowie Entwicklungen in Schleswig, russische Truppenbewegungen und dänische Maßnahmen auf Alsen.",
+   "Zusätzlich werden lokale deutsche Ankündigungen wie Gerichtsbegebenheiten, Grundbesitz-Bekanntmachungen, Auktionen, Wahltermine, Marktpreise, Theaterprogramme und gesellschaftliche Mitteilungen präsentiert.",
+   "Treitschkes Werk schildert die politischen, rechtlichen und kirchlichen Konflikte insbesondere in Preußen während der Regierungszeit Friedrich Wilhelms IV. und behandelt Militärreformen, Reformdebatten, diplomatische sowie religiöse Auseinandersetzungen.",
+   "Dabei werden die Wechselwirkungen von innenpolitischen Machtkämpfen, internationalen Beziehungen und gesellschaftlichen Umbrüchen im Kontext der 1840er-Jahre dargestellt."
+  ],
+  "rationale": "The probe requires decade and author filtering, nomination of two distinct works, traversal from the parent theme to complementary event-reporting and conflict-history children, child-level reflection, and fused hybrid retrieval across newspaper and historical scholarship.",
+  "source_label": "Zeitung_und_Geschichte"
+ },
+ "Medium|Kontextuelle Zusammenfassung|systematic-treatises|systematic-treatises__0_algebraic-logic-expositions,systematic-treatises__1_systematic-mathematics-texts|dta_corpus/Wissenschaft/mathematik/schroeder_logik0202_1905.md,dta_corpus/Wissenschaft/philosophie/schroeder_logik01_1890.md,dta_corpus/Wissenschaft/mathematik/grassmann_ausdehnungslehre_1844.md|pos|": {
+  "question": "Wie entfalteten Ernst Schröder und Hermann Grassmann ihre formalen Lehrgebäude von den jeweiligen Grundlagen bis zu weiterführenden Anwendungen?",
+  "answer": "Schröder entwickelt aus einer eigenen Fachsprache und den Prinzipien der Subsumtion, Identität und Transitivität ein formales Gefüge von Operationen, Gesetzen und Anwendungen auf Klassen, Funktionen und Gleichungen. Grassmann führt von gerichteten Strecken sowie verallgemeinerten Summen- und Produktregeln zu abstrakter Analyse, geometrischen Funktionen und Anwendungen unter anderem auf Statik, Kristallgeometrie und projektive Strukturen.",
+  "evidence": [
+   "Schröders Vorlesungen stellen eine eigens entwickelte Fachsprache und formale Grundlagen der deduktiven Logik vor und behandeln Subsumtion, Identität, Transitivität sowie Operationen und deren Gesetze.",
+   "Daraus werden zahlreiche Theoreme, Definitionen und Anwendungen auf Klassen, Funktionen und Gleichungen abgeleitet.",
+   "Grassmann entwickelt aus gerichteten Strecken und einer verallgemeinerten Summen- und Produktregel eine Algebra und erweitert sie zu einer abstrakten Analyse.",
+   "Diese umfasst innere und äußere Produkte, geometrische Exponential- und Trigonometriefunktionen sowie Anwendungen auf Statik, harmonische Gleichungen, Kristallgeometrie und projektive Strukturen."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across logic and mathematics, graph traversal from a parent theme to two child topics, child-level reflection, evidence fusion, and hybrid retrieval across three gold files.",
+  "source_label": "Formale_Lehrgebaeude"
+ },
+ "Medium|Kontextuelle Zusammenfassung|theater-and-society|theater-and-society__0_artistic-identity,theater-and-society__1_tragic-drama|dta_corpus/Belletristik/erzaehlung/bauer_buehnenleben_1871.md,dta_corpus/Belletristik/erzaehlung/goethe_lehrjahre03_1795.md,dta_corpus/Belletristik/drama/gryphius_rechtsgelehrter_1659.md|pos|": {
+  "question": "Wie verarbeiteten Karoline Bauer, Johann Wolfgang von Goethe und A. Gryphii persönliche Entwicklung, Bühnenpraxis und moralisch-politische Konflikte in ihren Werken?",
+  "answer": "Bauer verbindet ihre Kindheit, ersten Auftritte und künstlerische Entwicklung mit Reflexionen über Schauspielstile, Aufführungen und das kulturelle Milieu verschiedener Spielstätten. Goethe verknüpft Wilhelms persönliche Krisen und seinen Entschluss, Schauspieler zu werden, mit der Einstudierung des „Hamlet“ sowie sozialen und ökonomischen Spannungen, während Gryphii politische und familiäre Machtkämpfe, Intrigen und den Widerstreit zwischen irdischer Macht und göttlicher Gerechtigkeit gestaltet.",
+  "evidence": [
+   "Karoline Bauer schildert ihre Kindheit, die ersten Auftritte und ihre künstlerische Entwicklung sowie Schauspielstile, Aufführungen und Tätigkeiten an verschiedenen Theatern.",
+   "Goethe beschreibt Wilhelms persönliche Krisen und seine Entscheidung, Schauspieler zu werden, parallel zur Vorbereitung, Interpretation und Aufführung von Shakespeares „Hamlet“ in einem sozial und ökonomisch angespannten Umfeld.",
+   "„Papinian“ behandelt politische und familiäre Machtkämpfe, Intrigen und moralische Konflikte und betont das Spannungsfeld zwischen irdischer Macht und göttlicher Gerechtigkeit."
+  ],
+  "rationale": "The query requires decade and author filtering, nomination across memoir, novel, and drama, graph traversal between parent and child themes, child-level reflection, evidence fusion, and hybrid retrieval across three historically dispersed works.",
+  "source_label": "Buehne_und_Macht"
+ },
+ "Medium|Kontextuelle Zusammenfassung|travel-narrative|travel-narrative__0_systematic-voyage-documentation,travel-narrative__2_reflective-travelogue|dta_corpus/Gebrauchsliteratur/handbuch/walter_beschreibung_1609.md,dta_corpus/Belletristik/erzaehlung/kotzebue_erinnerungen01_1804.md|pos|Bernhard Walter von Walterßweyl;August von Kotzebue": {
+  "question": "Wie verarbeiteten Bernhard Walter von Walterßweyl und August von Kotzebue in ihren Werken Wege, Orte und unterwegs gewonnene Beobachtungen?",
+  "answer": "Walter von Walterßweyl beschreibt die Strecke von Deutschland über Venedig nach Palästina, Jerusalem und zum Sinai bis zur Rückkehr und ergänzt sie um praktische, religiöse und lexikalische Hilfsmittel. Kotzebue verbindet persönliche Eindrücke und konkrete Orts- und Kulturbeobachtungen mit philosophischen Gegenüberstellungen, kritischen Kommentaren sowie Darstellungen von Armut und sozialer Not.",
+  "evidence": [
+   "Das Werk Walter von Walterßweyls beschreibt die gesamte Reise von Deutschland über Venedig nach Palästina, Jerusalem und den Berg Sinai bis zur Rückkehr und enthält praktische Anweisungen, liturgische Texte, Kalenderangaben und Wortverzeichnisse.",
+   "Kotzebues Werk fasst persönliche Eindrücke und kritische Beobachtungen zu Städten, militärischen Manövern, Festen, Infrastruktur, Kunstsammlungen und gesellschaftlichen Zuständen zusammen.",
+   "Es verknüpft philosophische Gegenüberstellungen von Leben und Reise mit konkreten Beschreibungen und illustriert durch individuelle Schicksale Nachkriegsarmut und soziale Not."
+  ],
+  "rationale": "The sample requires decade and author filtering, nomination across handbook and literary genres, graph traversal to complementary thematic children, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Reisen_und_Beobachtungen"
+ },
+ "Medium|Kontextuelle Zusammenfassung|women-in-society|women-in-society__0_women-s-social-role,women-in-society__4_women-s-social-and-personal-chronicles|dta_corpus/Belletristik/erzaehlung/zachariae_schriften05_1764.md,dta_corpus/Belletristik/erzaehlung/spiess_biographien02_1796.md|pos|Friedrich Wilhelm Zachariä;Christian Heinrich Spieß": {
+  "question": "Wie stellen Friedrich Wilhelm Zachariä und Christian Heinrich Spieß in den genannten Werken weibliche Lebensalter, persönliche Schicksale und den Umgang mit moralischen oder sozialen Vorgaben dar?",
+  "answer": "Zachariä verbindet die vier weiblichen Lebensalter mit einer moralisch-theologischen Darstellung von Tugend, Selbsterkenntnis, göttlicher Gnade und dem Streben nach ewigem Leben. Spieß schildert dagegen über mehrere Generationen junge Frauen, deren Liebesbeziehungen und persönliche Schicksale durch elterliche Autorität, religiöse Vorgaben und gesellschaftliche Zwänge geprägt sind und vielfach in Flucht, Tragödie oder geistigem Zusammenbruch enden.",
+  "evidence": [
+   "Zachariäs Werk verbindet eine moralische Darstellung der „Vier Stufen des weiblichen Alters“ mit theologischen Themen sowie mit spiritueller Entwicklung, Selbsterkenntnis, Tugend, göttlicher Gnade und dem Streben nach dem ewigen Leben.",
+   "Spieß verknüpft mehrere Generationen von Liebesgeschichten, in denen junge Frauen wie Esther, Karoline, Wilhelmine und Marie gegen elterliche Autorität, religiöse Vorgaben und gesellschaftliche Zwänge kämpfen.",
+   "Die geschilderten Wege reichen von verhängnisvollen oder verbotenen Beziehungen und der Flucht aus Klöstern bis zu Tragödien und Maries geistigem Zusammenbruch im Irrenhaus."
+  ],
+  "rationale": "This sample requires decade and author filtering, nomination of both works, graph traversal across related parent and child themes, child-level reflection, evidence fusion, and hybrid retrieval.",
+  "source_label": "Weibliche_Schicksale"
+ }
+}

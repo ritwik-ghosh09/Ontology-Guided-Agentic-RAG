@@ -1,0 +1,61 @@
+{
+ "slot_id": "x-s13",
+ "mode": "single-hop",
+ "parents": [
+  "history-of-law"
+ ],
+ "children": [
+  "history-of-law__2_law-of-nations",
+  "history-of-law__3_science-of-state-and-constitution"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Naturalisierung und konkurrierende Staatsangehörigkeit: allgemeiner Vorrang des neuen Staatsverbandes und vertragliche gegenseitige Anerkennung",
+ "anchor_terms": [
+  [
+   "Naturalisation",
+   "Naturalisationen",
+   "Naturalisierung"
+  ],
+  [
+   "Staatsangehörigkeit",
+   "Stadtsangehörigkeit",
+   "Staatsgenossen",
+   "Staatsgenossenschaft"
+  ],
+  [
+   "Bancroft"
+  ],
+  [
+   "Vereinigten Staaten",
+   "Union",
+   "Nordamerika"
+  ],
+  [
+   "Norddeutsch"
+  ],
+  [
+   "Konflikt",
+   "Konflikte"
+  ]
+ ],
+ "linking_entity": "Naturalisation und Staatsangehörigkeit",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "history-of-law__2_law-of-nations": [
+   "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_voelkerrecht_1868.md"
+  ],
+  "history-of-law__3_science-of-state-and-constitution": [
+   "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_staatslehre_1875.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "history-of-law__2_law-of-nations": [
+   "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_voelkerrecht_1868.md#155"
+  ],
+  "history-of-law__3_science-of-state-and-constitution": [
+   "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_staatslehre_1875.md#157"
+  ]
+ }
+}

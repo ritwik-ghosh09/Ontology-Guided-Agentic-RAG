@@ -1,0 +1,112 @@
+{
+ "packet": "packet_10.md",
+ "judged_by": "claude-opus-5-5",
+ "date": "2026-10-18",
+ "judgments": [
+  {
+   "id": "H136",
+   "a": "legislative-debate-documentation",
+   "b": "royal-and-state-activities",
+   "verdict": "NONE",
+   "rationale": "Generic overlap of newspaper issues (Hamburgischer Correspondent 1789/90, Augsburger Allgemeine 1840) plus two misfiled works (a novel, a song collection) on the legislative side; no specific shared subject."
+  },
+  {
+   "id": "H137",
+   "a": "news-digest",
+   "b": "state-affairs-compilation",
+   "verdict": "NONE",
+   "rationale": "One Bayerische Presse issue (1850) filed under the generic news digest; the Bavarian state records are linked through bavarian-political-chronicle instead."
+  },
+  {
+   "id": "H138",
+   "a": "comparative-biology",
+   "b": "technical-handbooks",
+   "verdict": "NONE",
+   "rationale": "Misfiled Vischer volumes and horse handbooks (breeding vs trotter training) on both sides; biology and technical instruction are not strongly related by definition."
+  },
+  {
+   "id": "H139",
+   "a": "emigration-information-resources",
+   "b": "physical-sciences",
+   "verdict": "NONE",
+   "rationale": "An emigrants' paper on the US postal system co-clusters with histories of the post filed under physical sciences; no shared subject of the definitions."
+  },
+  {
+   "id": "H140",
+   "a": "construction-and-technology",
+   "b": "legislative-debate-documentation",
+   "verdict": "NONE",
+   "rationale": "Loosely filed files on both sides (trade unions 1897 vs merchants' manuals 1706/1717); unrelated concepts."
+  },
+  {
+   "id": "H141",
+   "a": "legislative-debate-documentation",
+   "b": "metallurgy-and-technical-processes",
+   "verdict": "NONE",
+   "rationale": "Merchants' manuals and a merchants' lexicon misfiled on both sides; unrelated concepts."
+  },
+  {
+   "id": "H142",
+   "a": "discourse-on-german-language-and-poetics",
+   "b": "technical-handbooks",
+   "verdict": "NONE",
+   "rationale": "Two Vischer 'Ästhetik' volumes filed under both parents and scattered further files; poetics and technical instruction are not strongly related."
+  },
+  {
+   "id": "H143",
+   "a": "diplomatic-military-chronicles",
+   "b": "state-affairs-compilation",
+   "verdict": "NONE",
+   "rationale": "One Bayerische Presse issue (1850) filed under the diplomatic-military chronicles; one file is too little for a parent link."
+  },
+  {
+   "id": "H144",
+   "a": "classical-heritage",
+   "b": "periodical-news-reporting",
+   "verdict": "NONE",
+   "rationale": "One Hamburgischer Correspondent issue (1771) filed under classical heritage; a shared newspaper, not a shared subject."
+  },
+  {
+   "id": "H145",
+   "a": "local-news-and-advertising-digest",
+   "b": "women-in-society",
+   "verdict": "NONE",
+   "rationale": "Court-news issues filed under both parents (Post-Zeitung 1698, Hamburgischer Correspondent 1731/1751); unrelated concepts."
+  },
+  {
+   "id": "H146",
+   "a": "earth-and-cosmos",
+   "b": "municipal-journalism-record",
+   "verdict": "NONE",
+   "rationale": "Two Brockes volumes misfiled under the local newspaper record co-cluster with natural-wonder works; unrelated concepts."
+  },
+  {
+   "id": "H147",
+   "a": "current-affairs-compilation",
+   "b": "diplomatic-military-chronicles",
+   "verdict": "NONE",
+   "rationale": "One Czernowitzer Allgemeine Zeitung issue on the current-affairs side meets three on the diplomatic-military side; too little for a parent link."
+  },
+  {
+   "id": "H148",
+   "a": "history-of-law",
+   "b": "periodical-survey-of-events",
+   "verdict": "NONE",
+   "rationale": "Adam Müller's 'Elemente der Staatskunst' (1809) misfiled under the periodical survey co-clusters with the state-science works; one file, no shared subject."
+  },
+  {
+   "id": "H149",
+   "a": "diplomatic-military-chronicles",
+   "b": "periodical-survey-of-events",
+   "verdict": "NONE",
+   "rationale": "Generic shared reporting topics with scattered bridge files (Czernowitzer 1907-1913, Bayerische Presse 1850, 1668/1673 reports) and a very small overlap (co_frac 0.014)."
+  },
+  {
+   "id": "H150",
+   "a": "education-and-governance",
+   "b": "periodical-survey-of-events",
+   "verdict": "NONE",
+   "rationale": "One misfiled state-science work on the survey side ('Die Elemente der Staatskunst') next to the administrative-law handbooks; no shared subject."
+  }
+ ]
+}

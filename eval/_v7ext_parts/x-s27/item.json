@@ -1,0 +1,93 @@
+{
+ "slot_id": "x-s27",
+ "reasoning_type": "inference",
+ "question": "Wie erklären die württembergischen Verordnungen das Scheitern früherer Maßnahmen gegen Bettler und umherziehende Gruppen, und welche Verschärfung folgt bei der behaupteten Bedrohung durch Brandt-Brief und die in einer Designation genannten Complices?",
+ "steps": [
+  {
+   "question": "Welche Ausweisungs- und Festnahmemaßnahmen befiehlt die württembergische Verordnung gegen umherziehende Romani und als herrenlos bezeichnete Gruppen?",
+   "answer": "Die spätere Verordnung behauptet Übergriffe und verweist auf angebliche Komplizen. Erneute Publikation, Untersuchung, gegebenenfalls Festnahme und Bericht werden verlangt.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "durch Steckung Brandt- Brief und allerhand gefährliche Diffidationen die Einwohner in nicht geringe Beysorg daraus entstehenden Schadens und Feuers-Gefahr setze/ deren etliche auch bereits hierüber anderwärts ertappt/ und von der Justiz zur gebührlichen Strafe gezogen/ vorher aber von denen Justifizierten, die in beiliegender Designation ernannte Complices, und zu ihrer Rott gehörige angegeben worden."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "nicht nur allein fortweisen/ sondern auch befindenden Dingen nach handfest machen/ und alles förderlichst zur Fürstl."
+    }
+   ],
+   "constraints": [
+    [
+     "Brandt- Brief",
+     "Brandt-Brief"
+    ],
+    [
+     "Designation"
+    ],
+    [
+     "Complices"
+    ]
+   ]
+  },
+  {
+   "question": "Wie kritisiert die württembergische Verwaltungsverordnung die Durchsetzung früherer Maßnahmen gegen Landstreicher, Bettler und wandernde Gruppen und welche Pflichten erhalten die Amtsträger?",
+   "answer": "Die ältere Verordnung beklagt mangelnde Beachtung früherer Maßnahmen. Unterschiedliche wandernde Gruppen werden obrigkeitlich unter Verdacht gestellt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "daß gedachte wohl-gemeinte Verordnungen und Anstalten eine zeither an den meisten Orten gar schlecht beobachtet worden; daher/ weil dergleichen verderb-und schädliches Ziegeiner-Beutelschneider-frembd Bettler-und Herrenloses auch ander Diebsgesinde sich aller Orten Unseres Vormundschaftlichen Herzogtums und Landen/ zu der armen Untertanen nicht geringen Schaden/"
+    }
+   ],
+   "constraints": [
+    [
+     "Bettler"
+    ],
+    [
+     "Verordnungen"
+    ],
+    [
+     "schlecht beobachtet",
+     "Scheitern"
+    ]
+   ]
+  },
+  {
+   "question": "Wie erklären die württembergischen Verordnungen das Scheitern früherer Maßnahmen gegen Bettler und umherziehende Gruppen, und welche Verschärfung folgt bei der behaupteten Bedrohung durch Brandt-Brief und die in einer Designation genannten Complices?",
+   "answer": "Die Verschärfung verbindet somit die behauptete mangelnde Durchsetzung mit einer Ausweitung von Kontrolle und Festnahme; die Anschuldigungen geben die Sicht der verfolgenden Obrigkeit wieder.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die ältere Verordnung führt das Fortbestehen umherziehender Gruppen darauf zurück, dass bereits erlassene Maßnahmen an vielen Orten schlecht beachtet worden seien [2]. Sie zählt dabei unterschiedliche Gruppen unter obrigkeitlichen Verdachtsbezeichnungen zusammen, darunter fremde Bettler und wandernde Personen [2]. Die spätere Verordnung behauptet gewaltsame Übergriffe und Drohungen durch Brandbriefe und verweist auf eine beigefügte Liste angeblicher Komplizen [1]. Sie verlangt die erneute Publikation der Vorschriften und befiehlt, verdächtigte Personen zu untersuchen, nicht nur fortzuweisen, sondern gegebenenfalls festzunehmen und der Kanzlei zu berichten [1]. Die Verschärfung verbindet somit die behauptete mangelnde Durchsetzung mit einer Ausweitung von Kontrolle und Festnahme; die Anschuldigungen geben die Sicht der verfolgenden Obrigkeit wieder [1][2].",
+ "key_points": [
+  {
+   "point": "Die ältere Verordnung beklagt mangelnde Beachtung früherer Maßnahmen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Unterschiedliche wandernde Gruppen werden obrigkeitlich unter Verdacht gestellt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die spätere Verordnung behauptet Übergriffe und verweist auf angebliche Komplizen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Erneute Publikation, Untersuchung, gegebenenfalls Festnahme und Bericht werden verlangt.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Württembergische Ausweisungs- und Verfolgungspolitik gegen umherziehende Gruppen unter Friderich Carl",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

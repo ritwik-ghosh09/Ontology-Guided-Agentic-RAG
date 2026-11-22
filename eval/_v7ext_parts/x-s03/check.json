@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "historical-events-and-observations__2_current-events",
+   "side": "sibling",
+   "seeds": [
+    "historical-events-and-observations"
+   ],
+   "direction": "none",
+   "def_rank": 12,
+   "sib_rank": 2,
+   "n_sib": 6,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 4,
+   "parent_mass": 0.15,
+   "vec_rank": 10
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+   "side": "sibling",
+   "seeds": [
+    "historical-events-and-observations"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 6,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 8,
+   "parent_mass": 0.15,
+   "vec_rank": 9
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "4648966e5940451ba502ad18c869a1fd"
+}

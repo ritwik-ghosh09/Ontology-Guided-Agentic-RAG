@@ -1,0 +1,109 @@
+{
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Beschreibung der Pulvermühlen in den 1710er Jahren, die auf die Pulversätze des Simienowicz verweist und deren Stampfen durch fließendes Wasser bewegt werden, von der Darstellung der 1770er Jahre, die neben den Stampfwerken eine Mühle mit Marmorläufern zu Essonne beschreibt?",
+ "common_topic": "Pulvermühlen als wassergetriebene Stampfwerke und die Mühle mit Marmorläufern",
+ "rationale": "The artillery part of the mathematical handbook (technical-handbook side) records why powder mills were built and cites Simienowicz and Surirey de Saint Remy; the later technology of crafts (construction side) describes the same stamping mills, cites the same authorities and adds the crushing mill of Essonne. The concept of the powder mill links the passages along the ENABLES link.",
+ "steps": [
+  {
+   "question": "Wie beschreibt ein Artillerie- und Befestigungshandbuch der 1710er Jahre mit mathematischen Methoden und Herstellungsanweisungen die Pulversätze des Simienowicz und die Pulvermühlen, in denen Stampfen durch fließendes Wasser bewegt werden?",
+   "answer": "Simienowicz empfiehlt je nach Geschütz verschiedene Sätze aus Salpeter, Schwefel und Kohlen; um der beschwerlichen Mühe des Stampfens überhoben zu sein, hat man Pulvermühlen gebaut, in denen die Stampfen durch die Kraft des fließenden Wassers bewegt werden. Beschrieben werden sie von Daniel Ellrich und Surirey de Saint Remy.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Simienowicz"
+    ],
+    [
+     "fließend"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Damit man der beschwerlichen Mühe des Stampfens überhoben würde/ hat man Pulver-Mühlen aufgebaut/ da die Stampfen durch die Kraft des fließenden Wassers beweget werden."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Es beschreiben dieselben Daniel Ellrich in dem anderen Teile/ den er der Artillerie des Simienowicz angehängel/ c. 15. f. 46. seqq. und Surirey de Saint Remy in seinen Mémoires d' Artillerie"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Simienowicz (part. 1. c. 14. f. 61. rekommandieret zu großem Geschütze auf 100. Pf. Salpeter/ 20 Pf. Schwefel/ und 24 Pf. Kohlen"
+    }
+   ]
+  },
+  {
+   "question": "Wie beschreibt eine Darstellung der 1770er Jahre die gemeinen Pulvermühlen und die Mühle mit Marmorläufern zu Essonne?",
+   "answer": "Die gemeinen Pulvermühlen sind Stampfwerke wie die Ölmühlen: Die Welle eines Getriebes hebt mit Daumen die Stampfen, die die Masse viele Stunden stampfen, um die Materialien genau zu vereinigen; Simienowicz und Surirey de Saint Remy werden für die Sätze angeführt. Mit weniger Gefahr und besserem Pulver arbeiten Mühlen, in denen ein Wasserrad Marmorläufer über einen liegenden Marmor führt und die Materialien zerdrückt statt stampft; eine solche Mühle wurde 1754 nach Pater Fairy zu Essonne gebaut.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Essonne"
+    ],
+    [
+     "Marmor"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die gemeinen Pulvermühlen sind Stampfwerke, die den Oehlmühlen gleichen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das Stampfen geschieht nicht so wohl deswegen, um die Materialien zu kleinen, sondern vielmehr um sie auf das genaueste zu vereinigen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Nach Surrey de Saint Remy, nahm man auf den meisten Mühlen in Frankreich"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Mit weniger Gefahr, aber mit einigem Zeitverluste, erhält man ein Pulver vom mehrerer Güte, auf den Mühlen, wo die Materialien durch Zerdrücken, nicht durch Stampfen, mit einander vereinigt werden."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Durch ein Wasserrad werden zwei senkrechte Wellen umgetrieben, deren jede mit ihren beiden Armen zweien mühlsteinförmige Marmor, auf ihren Rande, über einen horizontal liegenden runden Marmor"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "So viel ich weiß, ist eine solche Mühle zuerst vom Pater Fairy angegeben, und im Jahre 1754 zu Essonne in Frankreich gebaut worden"
+    }
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die Beschreibungen der Pulvermühlen aus den 1710er und den 1770er Jahren?",
+   "answer": "In den 1710er Jahren ist die Pulvermühle das wassergetriebene Stampfwerk, das das Stampfen von Hand erspart; in den 1770er Jahren bleiben die Stampfwerke die gemeinen Mühlen, daneben aber gilt die Zerdrückmühle mit Marmorläufern zu Essonne als gefahrloser und liefert besseres Pulver.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "slot_id": "x-l12",
+ "person_names": [],
+ "answer": "In den «Anfangsgründen aller mathematischen Wissenschaften» von 1710 werden die Pulversätze nach Simienowicz je nach Geschütz unterschieden [1]. Um der beschwerlichen Mühe des Stampfens überhoben zu sein, habe man Pulvermühlen gebaut, in denen die Stampfen durch die Kraft des fließenden Wassers bewegt werden; beschrieben hätten sie Daniel Ellrich und Surirey de Saint Remy [1]. Die Handwerks- und Technologielehre von 1777 führt dieselben Sätze nach Simienowicz und Surirey de Saint Remy an und beschreibt die gemeinen Pulvermühlen als Stampfwerke, die den Ölmühlen gleichen [2]. Das Stampfen diene dort weniger dem Zerkleinern als der genauesten Vereinigung der Materialien [2]. Mit weniger Gefahr, aber einigem Zeitverlust erhalte man jedoch besseres Pulver auf Mühlen, in denen ein Wasserrad marmorne Läufer über einen liegenden Marmor führt und die Materialien zerdrückt statt stampft [3]. Eine solche Mühle sei nach Pater Fairy 1754 zu Essonne gebaut worden und liefere dort das beste Pulver [3]. In den 1710er Jahren ist die Pulvermühle also das wassergetriebene Stampfwerk, in den 1770er Jahren tritt neben das Stampfwerk die Zerdrückmühle mit Marmorläufern [1][3].",
+ "key_points": [
+  {
+   "point": "1710er Jahre: Pulvermühlen mit Stampfen, die das fließende Wasser bewegt, statt des Stampfens von Hand.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Quellen der 1710er Jahre: Pulversätze nach Simienowicz, Mühlen beschrieben von Ellrich und Surirey de Saint Remy.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1770er Jahre: gemeine Pulvermühlen sind Stampfwerke wie Ölmühlen; Stampfen vereinigt die Materialien.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "1770er Jahre: Zerdrückmühle mit Marmorläufern, 1754 zu Essonne gebaut, liefert besseres Pulver mit weniger Gefahr.",
+   "cites": [
+    3
+   ]
+  }
+ ]
+}

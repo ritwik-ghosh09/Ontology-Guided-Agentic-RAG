@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-l40",
+ "mode": "link",
+ "parents": [
+  "systematic-philosophy",
+  "theoretical-psychology-of-mind-and-soul"
+ ],
+ "children": [
+  "systematic-philosophy__0_logic-and-ontology",
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Kants Konstruktion der Materie aus Attraktiv- und Repulsivkraft: Beurteilung in Hegels Logik (1810er) und Umdeutung in Herbarts Psychologie (1820er)",
+ "anchor_terms": [
+  [
+   "Attraktion",
+   "Attraktivkraft",
+   "Attraktiv"
+  ],
+  [
+   "Repulsion",
+   "Repulsivkraft",
+   "Repulsiv"
+  ],
+  [
+   "Materie"
+  ],
+  [
+   "Undurchdringlich",
+   "undurchdringlich"
+  ]
+ ],
+ "linking_entity": "Kants Konstruktion der Materie aus Attraktion und Repulsion",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "systematic-philosophy__0_logic-and-ontology": [
+   "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "systematic-philosophy__0_logic-and-ontology": [
+   "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md#203"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md#629"
+  ]
+ }
+}

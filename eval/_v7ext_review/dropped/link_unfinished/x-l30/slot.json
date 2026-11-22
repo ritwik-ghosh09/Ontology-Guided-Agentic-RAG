@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l30",
+ "mode": "link",
+ "parents": ["earth-and-cosmos", "physical-sciences"],
+ "children": ["earth-and-cosmos__0_celestial-mechanics-and-observation", "physical-sciences__1_infrastructure-and-networks"],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Faraday's induction currents and the work of Gauss and Weber (magnetic observatory at Goettingen) in the Kosmos, versus the Gauss-Weber telegraph between the Goettingen observatory and the Sternwarte (1833-1844), powered by steel magnets rather than a battery",
+ "anchor_terms": [["Gauß", "Gauss"], ["Weber"], ["Faraday"], ["Observatorium", "Sternwarte"], ["Induktion", "induziert", "Induktionsströme"]],
+ "linking_entity": "Gauß und Weber",
+ "linking_entity_kind": "person",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos04_1858.md"],
+  "physical-sciences__1_infrastructure-and-networks": ["dta_corpus/Wissenschaft/physica/siemens_telegraphie_1866.md"]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos04_1858.md#21"],
+  "physical-sciences__1_infrastructure-and-networks": ["dta_corpus/Wissenschaft/physica/siemens_telegraphie_1866.md#0"]
+ }
+}

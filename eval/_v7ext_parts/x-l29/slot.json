@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l29",
+ "mode": "link",
+ "parents": ["earth-and-cosmos", "physical-sciences"],
+ "children": ["earth-and-cosmos__0_celestial-mechanics-and-observation", "physical-sciences__0_electrical-phenomena-and-technology"],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Die Versuche von Fizeau und Gounelle in Paris (April 1850) zur Fortpflanzungsgeschwindigkeit der Elektrizität in Telegraphendrähten und der von ihnen gefundene Unterschied zwischen Eisen und Kupfer",
+ "anchor_terms": [["Fizeau"], ["Gounelle"], ["Wheatstone"], ["Walker"], ["Gould"], ["Eisen"], ["Kupfer"]],
+ "linking_entity": "Versuche von Fizeau und Gounelle",
+ "linking_entity_kind": "event",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md"]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md#87"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#374"]
+ }
+}

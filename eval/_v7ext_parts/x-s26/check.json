@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "current-affairs-compilation__0_municipal-news-chronicle",
+   "side": "sibling",
+   "seeds": [
+    "current-affairs-compilation"
+   ],
+   "direction": "none",
+   "def_rank": 22,
+   "sib_rank": 2,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 20,
+   "parent_mass": 0.15,
+   "vec_rank": 6
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "current-affairs-compilation__1_public-life-in-austria-hungary",
+   "side": "sibling",
+   "seeds": [
+    "current-affairs-compilation"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 12,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "cffe7060800a0743f2bb20c8049b0f39"
+}

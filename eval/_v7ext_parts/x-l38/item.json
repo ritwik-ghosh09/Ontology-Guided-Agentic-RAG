@@ -1,0 +1,111 @@
+{
+ "slot_id": "x-l38",
+ "reasoning_type": "inference",
+ "question": "Inwiefern kommt Hegels Wissenschaft der Logik bei Kants Widerlegung des Mendelssohnschen Beweises von der Beharrlichkeit der Seele durch die intensive Größe zu einem ähnlichen Urteil wie eine Abhandlung, die Kants Elauguescenz der Substanz gegen Mendelssohn kritisiert?",
+ "steps": [
+  {
+   "question": "Wie beurteilt Hegels Wissenschaft der Logik Kants Widerlegung des Mendelssohnschen Beweises von der Beharrlichkeit der Seele, dem Kant die intensive Größe des Bewusstseins entgegenhält?",
+   "answer": "Der Beweis gründet sich auf die Einfachheit der Seele, die der Veränderung nicht fähig sei; Kant setzt dem entgegen, dass die Seele wie jedes Existierende eine intensive Größe habe und daher allmählich in Nichts verschwinden könne. Hegel hält diese Widerlegung für nichts anderes als die Anwendung einer Kategorie des Seins, der intensiven Größe, auf den Geist, einer Bestimmung ohne Wahrheit an sich.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Jener Beweis gründet sich auf die Einfachheit der Seele, vermöge der sie der Veränderung, des Übergehens in ein anderes in der Zeit nicht fähig sei."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so habe das Bewußtsein doch einen Grad, und die Seele wie jedes Existierende eine intensive Größe; dadurch sei aber die Möglichkeit des Übergehens in Nichts durch das allmähliche Verschwinden gesetzt"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Was ist nun diese Widerlegung anders, als die Anwendung einer Kategorie des Seins, der intensiven Größe, auf den Geist?"
+    }
+   ],
+   "constraints": [
+    [
+     "Mendelssohn"
+    ],
+    [
+     "Beharrlichkeit der Seele"
+    ],
+    [
+     "intensive Größe",
+     "intensiven Größe"
+    ]
+   ]
+  },
+  {
+   "question": "In einer Abhandlung, die die Psychologie als eigenständige Wissenschaft begründet und sich kritisch mit der Metaphysik auseinandersetzt: Was hält sie der Elauguescenz der Substanz vor, mit der Kant gegen Mendelssohn auftritt?",
+   "answer": "Die Elauguescenz der Substanz, womit Kant gegen Mendelssohn auftritt, sei nur ein weiterer Beweis dafür, wie gänzlich der berühmte Kritiker seinen metaphysischen Scharfsinn in die Frage nach dem Ursprunge der Form unserer Erkenntnis versenkt und wie wenig er die Bedeutung mancher Hauptbegriffe, besonders des Begriffs vom Sein, erwogen habe.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Elauguescenz der Substanz, womit Kant (Krit. d. r. V. pag. 414.) gegen Mendelssohn auftritt, ist nichts als ein Beweis mehr"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "wie wenig er dagegen die eigentümliche Bedeutung mancher Hauptbegriffe, und besonders des Begriffs vom Sein, erwogen hatte"
+    }
+   ],
+   "constraints": [
+    [
+     "Mendelssohn"
+    ],
+    [
+     "Elauguescenz"
+    ],
+    [
+     "Substanz"
+    ]
+   ]
+  },
+  {
+   "question": "Inwiefern ähneln sich beide Urteile über Kants Widerlegung des Mendelssohnschen Beweises?",
+   "answer": "Beide werfen Kant vor, die Grundbegriffe nicht ausreichend bedacht zu haben: Hegel sieht in der intensiven Größe eine auf den Geist angewandte Kategorie des Seins, die Abhandlung vermisst bei Kant die Erwägung des Begriffs vom Sein. In beiden Fällen scheitert die Widerlegung des Mendelssohnschen Beweises daran, dass Kant das Sein der Seele nicht angemessen fasst.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Hegels «Wissenschaft der Logik» von 1816 berichtet, dass sich der Mendelssohnsche Beweis von der Beharrlichkeit der Seele auf deren Einfachheit gründet, nach der sie der Veränderung in der Zeit nicht fähig sei [1]. Kant setze dem die intensive Größe entgegen: Das Bewusstsein habe einen Grad, und das allmähliche Verschwinden mache das Übergehen der Seele in Nichts möglich [1]. Hegel nennt diese Widerlegung die Anwendung einer Kategorie des Seins, der intensiven Größe, auf den Geist [1]. Die «Psychologie als Wissenschaft» von 1824 nennt die Elauguescenz der Substanz, womit Kant gegen Mendelssohn auftritt, nur einen weiteren Beweis dafür, dass der berühmte Kritiker seinen metaphysischen Scharfsinn ganz in die Frage nach dem Ursprunge der Form der Erkenntnis versenkt habe [2]. Er habe dagegen die eigentümliche Bedeutung mancher Hauptbegriffe, besonders des Begriffs vom Sein, wenig erwogen [2]. Beide Urteile stimmen darin überein, dass Kants Widerlegung die Grundbegriffe, vor allem das Sein, nicht angemessen bedenkt [1][2].",
+ "key_points": [
+  {
+   "point": "Der Mendelssohnsche Beweis gründet sich auf die Einfachheit der Seele, die der Veränderung nicht fähig sei.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kant setzt dem die intensive Größe entgegen: Das Bewusstsein hat einen Grad und die Seele kann allmählich in Nichts verschwinden.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Hegel: Die Widerlegung wendet nur eine Kategorie des Seins, die intensive Größe, auf den Geist an.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Psychologie von 1824: Kants Elauguescenz der Substanz gegen Mendelssohn zeigt, wie wenig er Hauptbegriffe, besonders den des Seins, erwogen hat.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Übereinstimmung: Beide werfen Kants Widerlegung vor, die Grundbegriffe, vor allem das Sein, nicht angemessen zu bedenken.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Kants Widerlegung des Mendelssohnschen Beweises von der Beharrlichkeit der Seele und ihre Beurteilung",
+ "person_names": [
+  "Kant",
+  "Mendelssohn",
+  "Hegel"
+ ],
+ "rationale": "The strong RELATES_TO link from systematic philosophy to the theoretical psychology of mind and soul is crossed by one conceptual event: Kant's refutation of Mendelssohn's proof of the soul's persistence (simplicity vs. intensive magnitude), which Hegel's logic of 1816 and the later psychology of 1824 both judge as neglecting the concept of being; the target side is reached through Mendelssohn, the Elauguescenz of substance and the proof, never by its title or author."
+}

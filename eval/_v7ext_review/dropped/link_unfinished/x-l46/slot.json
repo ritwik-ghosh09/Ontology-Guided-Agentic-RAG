@@ -1,0 +1,51 @@
+{
+ "slot_id": "x-l46",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "moral-and-religious-instruction__1_moral-theology"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Die Wallfahrten nach Loreto, Compostela und Jerusalem: lutherische Verwerfung und katholische Verteidigung",
+ "anchor_terms": [
+  [
+   "Loreto",
+   "Lauretan"
+  ],
+  [
+   "Komposttell",
+   "Compostel"
+  ],
+  [
+   "Wallfahrt",
+   "Wahlfahrt"
+  ],
+  [
+   "Jerusalem"
+  ]
+ ],
+ "linking_entity": "Wallfahrten nach Loreto und Compostela",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus04_1653.md"
+  ],
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas04_1695.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus04_1653.md#141"
+  ],
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas04_1695.md#224"
+  ]
+ }
+}

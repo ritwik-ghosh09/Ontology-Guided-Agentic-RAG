@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s26",
+ "mode": "single-hop",
+ "parents": [
+  "current-affairs-compilation"
+ ],
+ "children": [
+  "current-affairs-compilation__0_municipal-news-chronicle",
+  "current-affairs-compilation__1_public-life-in-austria-hungary"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Laibacher Nationalitätenkonflikt: kommunale Zuständigkeit, Straßensprache und Verantwortung für Gewaltexzesse",
+ "anchor_terms": [
+  [
+   "Hribar"
+  ],
+  [
+   "Laibach"
+  ],
+  [
+   "Krain"
+  ]
+ ],
+ "linking_entity": "Laibacher Nationalitätenkonflikt",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "current-affairs-compilation__0_municipal-news-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_badener087_1908.md"
+  ],
+  "current-affairs-compilation__1_public-life-in-austria-hungary": [
+   "dta_corpus/Zeitung/vermischtes/nn_reichspost143_1900.md"
+  ]
+ },
+ "chunks": {
+  "current-affairs-compilation__0_municipal-news-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_badener087_1908.md#7"
+  ],
+  "current-affairs-compilation__1_public-life-in-austria-hungary": [
+   "dta_corpus/Zeitung/vermischtes/nn_reichspost143_1900.md#41"
+  ]
+ },
+ "max_chunks": 4
+}

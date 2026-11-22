@@ -1,0 +1,47 @@
+{
+ "slot_id": "x-s27",
+ "mode": "single-hop",
+ "parents": [
+  "legal-and-administrative-regulations"
+ ],
+ "children": [
+  "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances",
+  "legal-and-administrative-regulations__2_anti-vagrancy-ordinances"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Württembergische Ausweisungs- und Verfolgungspolitik gegen umherziehende Gruppen unter Friderich Carl",
+ "anchor_terms": [
+  [
+   "Friderich Carl"
+  ],
+  [
+   "Würtemberg",
+   "Württemberg"
+  ],
+  [
+   "Zigeuner",
+   "Zügeiner",
+   "Ziegeiner"
+  ]
+ ],
+ "linking_entity": "Württembergische Verfolgungs- und Ausweisungspolitik",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances": [
+   "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_zigeuner_1685.md"
+  ],
+  "legal-and-administrative-regulations__2_anti-vagrancy-ordinances": [
+   "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_verordnung_1683.md"
+  ]
+ },
+ "chunks": {
+  "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances": [
+   "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_zigeuner_1685.md#0"
+  ],
+  "legal-and-administrative-regulations__2_anti-vagrancy-ordinances": [
+   "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_verordnung_1683.md#0"
+  ]
+ },
+ "max_chunks": 4
+}

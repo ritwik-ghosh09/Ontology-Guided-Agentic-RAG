@@ -1,0 +1,103 @@
+{
+ "slot_id": "x-s17",
+ "reasoning_type": "inference",
+ "question": "Wie verbinden Rankes Papstgeschichte und Pütters Reichsverfassung die Rückforderung seit dem Passauer Vertrag eingezogener Bistümer und Klöster durch das Restitutionsedikt mit Tillys Zwangsmitteln der Gegenreformation gegenüber evangelischen Untertanen?",
+ "steps": [
+  {
+   "question": "Wie schildert Rankes Geschichte der Päpste die religiöse Geschichte des Restitutionsedikts und die Rückgabe eingezogener Bistümer unter Ferdinand II.?",
+   "answer": "Die Papstgeschichte deutet das Restitutionsedikt als Endurteil eines über ein Jahrhundert geführten Prozesses, in dem die evangelische Seite verurteilt und der katholischen Recht gegeben wird. Der Kaiser begründet damit die Entsendung von Kommissaren, welche die seit dem Passauer Vertrag eingezogenen Erzbistümer, Bistümer, Prälaturen und Klöster zurückfordern sollen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Restitutionsedikt"
+    ],
+    [
+     "Bistümer",
+     "Bistüme"
+    ],
+    [
+     "Klöster"
+    ],
+    [
+     "Passauer Vertrag"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Es ist als das Endurteil in einem nunmehr über ein Jahrhundert geführten großen Prozeß zu betrachten."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "um alle seit dem Passauer Vertrag eingezogenen Erzbistüme, Bistümer, Prälaturen, Klöster und andere geistliche Güter von ihren unbefugten Inhabern zurückzufordern."
+    }
+   ]
+  },
+  {
+   "question": "Wie behandelt Pütters Geschichte der deutschen Reichsverfassung den Konflikt zwischen kirchlicher und staatlicher Gewalt bei Tillys Gegenreformation und dem Restitutionsedikt?",
+   "answer": "Die Darstellung der Reichsverfassung ergänzt die militärische Durchsetzung: Tilly soll die katholische Gegenreformation nötigenfalls mit Zwangsmitteln gegen evangelische Untertanen unterstützen. Bereits evangelisch besetzte geistliche Stellen sowie eingezogene Stifter und Klöster sollen wieder in katholische Hände gelangen.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Tilly"
+    ],
+    [
+     "Zwangsmitteln"
+    ],
+    [
+     "Gegenreformation"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "die katholische Gegenreformation mit Zwangsmitteln, wo man sie nötig fand, gegen evangelische Untertanen katholischer Landesherren zu unterstützen, und sowohl Bistümer und Erzbistüme oder Abteien und Domherrenstellen, die schon in evangelischen Händen waren, als andere von evangelischen Landesherren oder Reichsstädten eingezogene oder mit evangelischen Personen besetzte Stifter und Klöster wieder in katholische Hände zurückzubringen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Bistümer und Erzbistüme oder Abteien und Domherrenstellen, die schon in evangelischen Händen waren, als andere von evangelischen Landesherren oder Reichsstädten eingezogene oder mit evangelischen Personen besetzte Stifter und Klöster wieder in katholische Hände zurückzubringen."
+    }
+   ]
+  },
+  {
+   "question": "Wie verbinden Rankes Papstgeschichte und Pütters Reichsverfassung die Rückforderung seit dem Passauer Vertrag eingezogener Bistümer und Klöster durch das Restitutionsedikt mit Tillys Zwangsmitteln der Gegenreformation gegenüber evangelischen Untertanen?",
+   "answer": "Beide Darstellungen verbinden deshalb einen kirchlichen Restitutionsanspruch mit weltlicher Durchsetzungsgewalt; das Edikt schafft den beanspruchten Rechtsgrund, während das Heer die Wiederherstellung unterstützen soll.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Papstgeschichte deutet das Restitutionsedikt als Endurteil eines über ein Jahrhundert geführten Prozesses, in dem die evangelische Seite verurteilt und der katholischen Recht gegeben wird [1]. Der Kaiser begründet damit die Entsendung von Kommissaren, welche die seit dem Passauer Vertrag eingezogenen Erzbistümer, Bistümer, Prälaturen und Klöster zurückfordern sollen [1]. Die Darstellung der Reichsverfassung ergänzt die militärische Durchsetzung: Tilly soll die katholische Gegenreformation nötigenfalls mit Zwangsmitteln gegen evangelische Untertanen unterstützen [2]. Bereits evangelisch besetzte geistliche Stellen sowie eingezogene Stifter und Klöster sollen wieder in katholische Hände gelangen [2]. Beide Darstellungen verbinden deshalb einen kirchlichen Restitutionsanspruch mit weltlicher Durchsetzungsgewalt; das Edikt schafft den beanspruchten Rechtsgrund, während das Heer die Wiederherstellung unterstützen soll [1][2].",
+ "key_points": [
+  {
+   "point": "Das Restitutionsedikt erscheint als Entscheidung zugunsten der katholischen Seite.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kommissare sollen eingezogene geistliche Güter zurückfordern.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Tilly unterstützt die Gegenreformation nötigenfalls mit Zwangsmitteln.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Geistliche Stellen und Klöster sollen wieder katholisch besetzt werden.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Das Restitutionsedikt Kaiser Ferdinands II. von 1629",
+ "person_names": [
+  "Ranke",
+  "Pütter",
+  "Tilly"
+ ],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

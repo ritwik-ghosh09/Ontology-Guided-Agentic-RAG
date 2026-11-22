@@ -1,0 +1,107 @@
+{
+ "slot_id": "x-l18",
+ "reasoning_type": "comparison",
+ "question": "Setzten sich im Wechselausschuss der bayerischen Abgeordnetenkammer beide Anträge des Augsburger Abgeordneten Paur durch, nämlich der auf Beibehaltung der 14tägigen Akzeptationsfrist für Augsburg und der spätere, sämtliche Advokaten zur Aufnahme von Wechselprotesten zu berechtigen?",
+ "steps": [
+  {
+   "question": "Welche Berichte und Zusammenfassungen über politische und finanzielle Vorgänge des bayerischen Staates dokumentieren die Beratung des Wechselausschusses der Kammer der Abgeordneten über den Antrag des Abgeordneten Paur zur 14tägigen Akzeptationsfrist für Augsburg, und wie ging die Abstimmung aus?",
+   "answer": "Zu Art. 18 der Wechselordnung beantragte Paur von Augsburg, die in Augsburg statutarrechtlich begründete 14tägige Akzeptationsfrist für Augsburg in Kraft zu lassen; die Abstimmung ergab die Verwerfung seiner Modifikation mit 5 gegen 3 Stimmen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Paur"
+    ],
+    [
+     "Akzeptationsfrist"
+    ],
+    [
+     "Augsburg"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "brachte der Abgeordnete Paur von Augsburg eine Modifikation ein, nach welcher die in Augsburg statutarechtlich begründete 14tägige Akzeptationsfrist für Augsburg in Kraft verbleiben soll"
+    },
+    {
+     "ctx": "K1b",
+     "quote": "Die Abstimmung ergab hierauf die Verwerfung der Paur' - schen Modifikation mit 5 gegen 3 Stimmen."
+    }
+   ]
+  },
+  {
+   "question": "Wie berichtet die Zeitung in ihren Diskussionen über das Wechselgesetz und parlamentarischen Verhandlungen über den Satz, den Paur bei den Schlussartikeln der Wechselordnung für das Einführungsgesetz zu den Wechselprotesten der Advokaten beantragte, und wie wurde über den Antrag entschieden?",
+   "answer": "Paur beantragte zu Art. 87, in das Einführungsgesetz aufzunehmen, dass in den Landesteilen diesseits des Rheins sämtliche Advokaten zur Aufnahme von Wechselprotesten berechtigt und verpflichtet sind; der auch von Neuffer und Arnheim unterstützte Antrag wurde auf die Bemerkung des Justizministers, die Notariatsordnung sei zur Übergabe an die Kammer reif, abgelehnt.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Paur"
+    ],
+    [
+     "Advokaten"
+    ],
+    [
+     "Wechselprotest"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Zu Art. 87 beantragte Paur einen Satz in das Einführungsgesetz aufzunehmen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "In den Landesteilen diesseits des Rheins sind sämtliche Advokaten zur Aufnahme von Wechselprotesten berechtigt und verpflichtet."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "wurde jedoch auf die Bemerkung des Justizministers, daß die Notariatsordnung bereits zur Übergabe an die Kammer reif sei und daß dort dieses Bedürfnis seine Befriedigung finde, abgelehnt"
+    }
+   ]
+  },
+  {
+   "question": "Setzte sich Paur mit beiden Anträgen durch?",
+   "answer": "Nein: Beide Anträge Paurs wurden im Wechselausschuss abgelehnt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Zu Art. 18 der Wechselordnung beantragte der Augsburger Abgeordnete Paur im Wechselausschuss, die in Augsburg statutarrechtlich begründete 14tägige Akzeptationsfrist für Augsburg in Kraft zu lassen [1]. Die Abstimmung ergab jedoch die Verwerfung dieser Modifikation mit 5 gegen 3 Stimmen [2]. Bei den Schlussartikeln beantragte Paur zu Art. 87, im Einführungsgesetz alle Advokaten der Landesteile diesseits des Rheins zur Aufnahme von Wechselprotesten zu berechtigen und zu verpflichten [3]. Dieser auch von Neuffer und Arnheim unterstützte Antrag wurde auf die Bemerkung des Justizministers, die Notariatsordnung sei bereits zur Übergabe an die Kammer reif, abgelehnt [3]. Keiner der beiden Anträge Paurs setzte sich im Ausschuss also durch [1][2][3].",
+ "key_points": [
+  {
+   "point": "Nein: Weder Paurs Antrag zur Augsburger Akzeptationsfrist noch sein Advokaten-Antrag setzte sich im Wechselausschuss durch.",
+   "cites": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Paur wollte die in Augsburg statutarrechtlich begründete 14tägige Akzeptationsfrist für Augsburg beibehalten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Seine Modifikation wurde mit 5 gegen 3 Stimmen verworfen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Paur beantragte zu Art. 87, alle Advokaten diesseits des Rheins zur Aufnahme von Wechselprotesten zu berechtigen und zu verpflichten.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Der Antrag wurde wegen der bereits reifen Notariatsordnung abgelehnt.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Die Anträge des Augsburger Abgeordneten Paur im Wechselausschuss der bayerischen Abgeordnetenkammer zur allgemeinen deutschen Wechselordnung (April 1850)",
+ "person_names": [],
+ "rationale": "A state-proceedings report (5 April 1850) gives the committee vote that rejected Paur's Augsburg acceptance-period motion; a later issue's report on the closing articles shows his second motion (advocates and bill protests) also rejected, so the Boolean verdict is negative and rests on committee outcomes, not counts."
+}

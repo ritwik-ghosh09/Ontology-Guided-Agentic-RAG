@@ -1,0 +1,57 @@
+{
+ "slot_id": "x-l15",
+ "mode": "link",
+ "parents": [
+  "metallurgy-and-technical-processes",
+  "construction-and-technology"
+ ],
+ "children": [
+  "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Treppenrost und Planrost: Rostfeuerung für Brennmaterialabfälle, Feuerbrücke, Roststäbe",
+ "anchor_terms": [
+  [
+   "Treppenrost",
+   "Treppenroste"
+  ],
+  [
+   "Planrost",
+   "Planroste"
+  ],
+  [
+   "Roststäbe",
+   "Roststab"
+  ],
+  [
+   "Feuerbrücke"
+  ],
+  [
+   "Brennmaterial"
+  ],
+  [
+   "Rostfeuerung"
+  ]
+ ],
+ "linking_entity": "Treppenrost",
+ "linking_entity_kind": "object",
+ "docs": {
+  "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": [
+   "dta_corpus/Wissenschaft/geschichte/beck_eisen04_1899.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": [
+   "dta_corpus/Wissenschaft/geschichte/beck_eisen04_1899.md#64"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#24"
+  ]
+ }
+}

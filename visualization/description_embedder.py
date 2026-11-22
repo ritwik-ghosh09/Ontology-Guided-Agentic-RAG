@@ -1,10 +1,12 @@
 """
-Parse ``## Description:`` and ``## Topics:`` blocks from every Markdown file under
-``dta_corpus``, embed each text source with jina-embeddings-v3
-(``jinaai/jina-embeddings-v3``) using native Matryoshka Representation Learning
-(MRL) to produce ``OUTPUT_DIM``-dimensional vectors, upsert the vectors into local
-Qdrant, and cache embeddings + metadata to disk so the Dash app can re-cluster
-without re-embedding.
+Stage 1 of the ontology pipeline (Enhanced-Ontology.md): the ``description_v2``
+embedding cache. Parses the six structured headers of every Markdown file under
+``dta_corpus``, derives ``series_id``, strips templated opener phrases, and
+embeds the fused text ``"<stripped description> | Themen: <topics>"`` with
+jina-embeddings-v3 (``jinaai/jina-embeddings-v3``, native Matryoshka
+Representation Learning, ``OUTPUT_DIM`` dimensions) into
+``cache/description_v2_{embeddings.npy,meta.json}``. The ontology pipeline and
+the Dash app (``cluster_app.py``) read this cache, so neither re-embeds.
 
 Scope: reads ONLY from ``dta_corpus``. Artifact/bookkeeping files are skipped.
 
@@ -37,19 +39,16 @@ CORPUS_ROOT = REPO_ROOT / "dta_corpus"
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 
 PARENTS = ["Belletristik", "Gebrauchsliteratur", "Wissenschaft", "Zeitung"]
-SOURCES = ["description", "topics"]
 
 EMBED_MODEL = "jinaai/jina-embeddings-v3"
 # jina-v3 is Matryoshka-trained: any prefix of the native 1024-dim vector remains
 # meaningful once re-normalized. OUTPUT_DIM selects the retained prefix length
-# (valid values 32..1024). The Qdrant collections are sized to this dimension.
+# (valid values 32..1024).
 OUTPUT_DIM = 1024
 VECTOR_DIM = OUTPUT_DIM
 # jina-v3 task LoRA adapter. "separation" is optimized for clustering / reranking,
 # which matches the downstream UMAP + HDBSCAN visualization use case.
 EMBED_TASK = "separation"
-QDRANT_URL = "http://localhost:6333"
-COLLECTION = {"description": "dta_descriptions", "topics": "dta_topics"}
 
 # Non-corpus bookkeeping files that must never be treated as documents.
 ARTIFACT_BASENAMES = {
@@ -65,6 +64,41 @@ ARTIFACT_BASENAMES = {
 # never start like this, so it reliably terminates a metadata block.
 _HEADING_RE = re.compile(r"^#{1,6}\s")
 
+# --------------------------------------------------------------------------- #
+# Fused-text recipe (Enhanced-Ontology.md Stage 1)
+# --------------------------------------------------------------------------- #
+V2_SOURCE = "description_v2"
+
+# Templated modern-German LLM opener families observed at description start
+# (case-insensitive, anchored at text start). Only the opener phrase itself is
+# stripped; the remainder of the sentence stays.
+_TEMPLATE_OPENERS = (
+    "Dieser Band",
+    "Diese Ausgabe",
+    "Das Werk",
+    "Die Ausgabe",
+    "Die Beilage",
+    "Die Zeitung",
+    "Der Band",
+    "Das Heft",
+    "Der Text",
+    "Der Roman",
+)
+# Longest-first so "Dieser Band"/"Diese Ausgabe" win over "Der Band"/"Die Ausgabe".
+_OPENER_RE = re.compile(
+    r"^\s*(?:" + "|".join(re.escape(o) for o in sorted(_TEMPLATE_OPENERS, key=len, reverse=True)) + r")\b",
+    re.IGNORECASE,
+)
+
+# ``## Year:`` values are 4-digit years in 3121/3337 files; anything else
+# (empty, ranges like ``1893-1895``) falls back to the filename year.
+_YEAR_HEADER_RE = re.compile(r"^(\d{4})$")
+_YEAR_FILENAME_RE = re.compile(r"_(\d{4})\.md$")
+# Trailing date/volume/issue tokens stripped for series identity:
+# ``augsburgerallgemeine_094_18400403`` -> ``augsburgerallgemeine``,
+# ``alexis_ruhe04_1852`` -> ``alexis_ruhe``, ``nn_nrhz171ii_1848`` -> ``nn_nrhz``.
+_SERIES_TAIL_RE = re.compile(r"_?\d+[a-z]*$", re.IGNORECASE)
+
 
 # --------------------------------------------------------------------------- #
 # Data model
@@ -77,6 +111,10 @@ class Record:
     filepath: str  # relative to repo root
     description: str
     topics: str
+    title: str = ""
+    author: str = ""
+    year: int | None = None
+    series_id: str = ""
 
 
 # --------------------------------------------------------------------------- #
@@ -111,19 +149,85 @@ def _extract_block(lines: list[str], start_idx: int) -> str:
     return _unwrap(block)
 
 
-def parse_file(path: Path) -> tuple[str, str]:
-    """Return ``(description, topics)`` extracted from a markdown file."""
+# Header keys are matched case-insensitively against the stripped line start.
+_HEADERS = {
+    "# title:": "title",
+    "## author_name:": "author",
+    "## year:": "year_raw",
+    "## category:": "category_header",
+    "## topics:": "topics",
+    "## description:": "description",
+}
+
+
+def parse_headers(path: Path) -> dict[str, str]:
+    """Extract all six structured headers from a markdown file.
+
+    Returns a dict with keys ``title, author, year_raw, category_header,
+    topics, description`` (each ``""`` when absent). Each block runs until the
+    next heading line.
+    """
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=False)
-    description = ""
-    topics = ""
+    fields = {key: "" for key in _HEADERS.values()}
     for idx, line in enumerate(lines):
         stripped = line.strip()
         low = stripped.lower()
-        if low.startswith("## description:") and not description:
-            description = _extract_block(lines, idx)
-        elif low.startswith("## topics:") and not topics:
-            topics = _extract_block(lines, idx)
-    return description, topics
+        for prefix, key in _HEADERS.items():
+            if low.startswith(prefix) and not fields[key]:
+                fields[key] = _extract_block(lines, idx)
+                break
+    return fields
+
+
+def parse_year(header_value: str, filepath: str) -> int | None:
+    """Structured year: ``## Year:`` if a clean 4-digit Gregorian value, else
+    the filename year ``_(\\d{4})\\.md$``, else ``None``.
+
+    Header values outside the plausible Gregorian range 1400-1999 (e.g. the
+    Hebrew-calendar years 5582/5583 in ``hundtradowsky_judenschule*``) are
+    treated as unusable and fall back to the filename year.
+    """
+    m = _YEAR_HEADER_RE.match(header_value.strip())
+    if m and 1400 <= int(m.group(1)) <= 1999:
+        return int(m.group(1))
+    m = _YEAR_FILENAME_RE.search(filepath)
+    if m:
+        return int(m.group(1))
+    return None
+
+
+def series_id_from_filename(filepath: str) -> str:
+    """Filename stem with date/volume/issue digits stripped (series identity).
+
+    ``alexis_ruhe04_1852`` -> ``alexis_ruhe``;
+    ``augsburgerallgemeine_094_18400403`` -> ``augsburgerallgemeine``;
+    ``nn_nrhz171ii_1848`` -> ``nn_nrhz``.
+    """
+    stem = Path(filepath).stem
+    stem = re.sub(r"_\d{6,8}$", "", stem)  # issue dates (YYYYMMDD / YYMMDD)
+    stem = re.sub(r"_\d{4}$", "", stem)    # trailing year
+    while True:
+        reduced = _SERIES_TAIL_RE.sub("", stem)
+        if reduced == stem or not reduced:
+            break
+        stem = reduced
+    return stem
+
+
+def strip_template_opener(description: str) -> str:
+    """Remove an anchored templated opener phrase (e.g. ``Das Werk``) from the
+    start of a description; the remainder of the sentence is preserved."""
+    return _OPENER_RE.sub("", description, count=1).strip()
+
+
+def fused_text_v2(description: str, topics: str) -> str:
+    """v2 embedding text: template-stripped description fused with the topics
+    keyword list (pure theme signal, dilutes template style)."""
+    stripped = strip_template_opener(description)
+    topics = topics.strip()
+    if stripped and topics:
+        return f"{stripped} | Themen: {topics}"
+    return stripped or f"Themen: {topics}"
 
 
 def collect_records() -> list[Record]:
@@ -145,7 +249,8 @@ def collect_records() -> list[Record]:
                 category = md.relative_to(parent_dir).parts[0]
             except (ValueError, IndexError):
                 category = parent.lower()
-            description, topics = parse_file(md)
+            fields = parse_headers(md)
+            description, topics = fields["description"], fields["topics"]
             if not description and not topics:
                 continue
             rel = md.relative_to(REPO_ROOT).as_posix()
@@ -157,6 +262,10 @@ def collect_records() -> list[Record]:
                     filepath=rel,
                     description=description,
                     topics=topics,
+                    title=fields["title"],
+                    author=fields["author"],
+                    year=parse_year(fields["year_raw"], md.name),
+                    series_id=series_id_from_filename(md.name),
                 )
             )
     return records
@@ -196,46 +305,6 @@ def embed_texts(texts: list[str]) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------- #
-# Qdrant
-# --------------------------------------------------------------------------- #
-def upsert_qdrant(source: str, subset: list[Record], vectors: np.ndarray, recreate: bool) -> None:
-    from qdrant_client import QdrantClient
-    from qdrant_client.models import Distance, PointStruct, VectorParams
-
-    client = QdrantClient(url=QDRANT_URL, timeout=120)
-    name = COLLECTION[source]
-    existing = [c.name for c in client.get_collections().collections]
-    if name in existing and recreate:
-        client.delete_collection(name)
-        existing.remove(name)
-    if name not in existing:
-        client.create_collection(
-            collection_name=name,
-            vectors_config=VectorParams(size=VECTOR_DIM, distance=Distance.COSINE),
-        )
-
-    points = []
-    for rec, vec in zip(subset, vectors):
-        text = getattr(rec, source)
-        points.append(
-            PointStruct(
-                id=rec.point_id,
-                vector=vec.tolist(),
-                payload={
-                    "parent": rec.parent,
-                    "category": rec.category,
-                    "filepath": rec.filepath,
-                    "text": text,
-                },
-            )
-        )
-    for i in range(0, len(points), 256):
-        client.upsert(collection_name=name, points=points[i:i + 256])
-    count = client.count(collection_name=name).count
-    logger.info("Qdrant '%s': upserted %d points (collection count=%d)", name, len(points), count)
-
-
-# --------------------------------------------------------------------------- #
 # Cache
 # --------------------------------------------------------------------------- #
 def _corpus_hash(records: list[Record]) -> str:
@@ -244,30 +313,6 @@ def _corpus_hash(records: list[Record]) -> str:
         h.update(rec.filepath.encode())
         h.update(b"\0")
     return h.hexdigest()[:16]
-
-
-def write_cache(source: str, subset: list[Record], vectors: np.ndarray, corpus_hash: str) -> None:
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    np.save(CACHE_DIR / f"{source}_embeddings.npy", vectors)
-    meta = {
-        "source": source,
-        "corpus_hash": corpus_hash,
-        "count": len(subset),
-        "rows": [
-            {
-                "point_id": r.point_id,
-                "parent": r.parent,
-                "category": r.category,
-                "filepath": r.filepath,
-                "text": getattr(r, source),
-            }
-            for r in subset
-        ],
-    }
-    (CACHE_DIR / f"{source}_meta.json").write_text(
-        json.dumps(meta, ensure_ascii=False), encoding="utf-8"
-    )
-    logger.info("Cache written for '%s': %d rows", source, len(subset))
 
 
 def cache_is_fresh(source: str, corpus_hash: str) -> bool:
@@ -282,49 +327,86 @@ def cache_is_fresh(source: str, corpus_hash: str) -> bool:
     return meta.get("corpus_hash") == corpus_hash
 
 
+def write_cache_v2(subset: list[Record], vectors: np.ndarray, corpus_hash: str) -> None:
+    """The description_v2 cache: fused-text embeddings + enriched meta rows.
+
+    Rows carry the fused v2 ``text`` plus the original description/topics and
+    the parsed structured headers, so downstream stages need no re-parse.
+    """
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    np.save(CACHE_DIR / f"{V2_SOURCE}_embeddings.npy", vectors)
+    meta = {
+        "source": V2_SOURCE,
+        "variant": "v2",
+        "embed_model": EMBED_MODEL,
+        "embed_task": EMBED_TASK,
+        "dim": OUTPUT_DIM,
+        "corpus_hash": corpus_hash,
+        "count": len(subset),
+        "rows": [
+            {
+                "point_id": r.point_id,
+                "parent": r.parent,
+                "category": r.category,
+                "filepath": r.filepath,
+                "text": fused_text_v2(r.description, r.topics),
+                "title": r.title,
+                "author": r.author,
+                "year": r.year,
+                "series_id": r.series_id,
+                "description": r.description,
+                "topics": r.topics,
+            }
+            for r in subset
+        ],
+    }
+    (CACHE_DIR / f"{V2_SOURCE}_meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False), encoding="utf-8"
+    )
+    logger.info("v2 cache written: %d rows", len(subset))
+
+
 # --------------------------------------------------------------------------- #
 # Orchestration
 # --------------------------------------------------------------------------- #
-def run(recreate: bool = False, skip_qdrant: bool = False) -> None:
+def _report_v2(records: list[Record]) -> None:
+    """Parse/transform report (verification requirement)."""
+    from collections import Counter
+
+    n = len(records)
+    n_year = sum(1 for r in records if r.year is not None)
+    n_title = sum(1 for r in records if r.title)
+    n_author = sum(1 for r in records if r.author)
+    n_stripped = sum(1 for r in records if strip_template_opener(r.description) != r.description)
+    series_sizes = Counter(r.series_id for r in records)
+    multi = {s: c for s, c in series_sizes.items() if c > 1}
+    logger.info("v2 parse report: %d records", n)
+    logger.info("  title=%d  author=%d  year=%d (%.1f%%)", n_title, n_author, n_year, 100.0 * n_year / n)
+    logger.info("  template opener stripped: %d/%d (%.1f%%)", n_stripped, n, 100.0 * n_stripped / n)
+    logger.info("  series: %d distinct, %d with >1 member, %d points in multi-series",
+                len(series_sizes), len(multi), sum(multi.values()))
+    for s, c in sorted(multi.items(), key=lambda kv: -kv[1])[:5]:
+        logger.info("    %-40s %d", s, c)
+
+
+def run_v2(recreate: bool = False) -> None:
+    """Stage 1: the enriched fused-text embedding cache (no Qdrant)."""
     records = collect_records()
     if not records:
         sys.exit("ERROR: no records parsed from dta_corpus.")
 
     corpus_hash = _corpus_hash(records)
+    _report_v2(records)
 
-    # Per-parent parse report (verification requirement).
-    from collections import Counter
-    desc_by_parent: Counter = Counter()
-    top_by_parent: Counter = Counter()
-    for r in records:
-        if r.description:
-            desc_by_parent[r.parent] += 1
-        if r.topics:
-            top_by_parent[r.parent] += 1
-    logger.info("Parsed %d documents total.", len(records))
-    for p in PARENTS:
-        logger.info("  %-18s descriptions=%-5d topics=%-5d", p, desc_by_parent[p], top_by_parent[p])
+    subset = [r for r in records if r.description.strip() or r.topics.strip()]
+    if cache_is_fresh(V2_SOURCE, corpus_hash) and not recreate:
+        logger.info("v2 cache fresh (%d rows); skipping re-embed.", len(subset))
+        return
 
-    for source in SOURCES:
-        subset = [r for r in records if getattr(r, source).strip()]
-        if not subset:
-            logger.warning("No non-empty '%s' texts; skipping.", source)
-            continue
-
-        if cache_is_fresh(source, corpus_hash) and not recreate:
-            logger.info("Cache fresh for '%s' (%d rows); skipping re-embed.", source, len(subset))
-            vectors = np.load(CACHE_DIR / f"{source}_embeddings.npy")
-        else:
-            texts = [getattr(r, source) for r in subset]
-            logger.info("Embedding %d '%s' texts...", len(texts), source)
-            vectors = embed_texts(texts)
-            write_cache(source, subset, vectors, corpus_hash)
-
-        if not skip_qdrant:
-            try:
-                upsert_qdrant(source, subset, vectors, recreate)
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("Qdrant upsert failed for '%s': %s", source, exc)
+    texts = [fused_text_v2(r.description, r.topics) for r in subset]
+    logger.info("Embedding %d fused v2 texts (jina-v3, task=%s)...", len(texts), EMBED_TASK)
+    vectors = embed_texts(texts)
+    write_cache_v2(subset, vectors, corpus_hash)
 
 
 def main() -> None:
@@ -333,11 +415,13 @@ def main() -> None:
         format="%(asctime)s %(levelname)s %(message)s",
         datefmt="%H:%M:%S",
     )
-    ap = argparse.ArgumentParser(description="Embed dta_corpus Description/Topics with jina-embeddings-v3 (Matryoshka).")
-    ap.add_argument("--recreate", action="store_true", help="Force re-embed and recreate collections.")
-    ap.add_argument("--skip-qdrant", action="store_true", help="Only build the disk cache.")
+    ap = argparse.ArgumentParser(
+        description="Build the description_v2 cache: fused Description + Topics "
+                    "text embedded with jina-embeddings-v3 (Matryoshka).")
+    ap.add_argument("--recreate", action="store_true",
+                    help="Re-embed even when the cache matches the corpus.")
     args = ap.parse_args()
-    run(recreate=args.recreate, skip_qdrant=args.skip_qdrant)
+    run_v2(recreate=args.recreate)
 
 
 if __name__ == "__main__":

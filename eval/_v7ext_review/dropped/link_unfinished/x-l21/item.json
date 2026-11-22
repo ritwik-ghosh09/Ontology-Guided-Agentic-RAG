@@ -1,0 +1,98 @@
+{
+ "slot_id": "x-l21",
+ "reasoning_type": "compositional",
+ "bridge": "Porzellanmanufaktur und Glasmalereianstalt",
+ "bridge_description": "die beiden Anstalten, denen der König im Landtagsabschied neben den Berg- und Hüttenwerken Ausstände, Vorräte und Rohmaterialien als Betriebskapital zuwies",
+ "question": "Welche Ausscheidung ihres Kassen- und Rechnungswesens von dem der Berg- und Hüttenwerke hielt der König wegen der neuen Etatsaufstellung für notwendig bei den beiden Anstalten, denen er laut Landtagsabschied neben den Berg- und Hüttenwerken Ausstände und Rohmaterialien als Betriebskapital zuweisen wollte, weil aus anderen Fonds keine Zuschüsse mehr fließen sollten?",
+ "steps": [
+  {
+   "question": "Welche Zusammenfassung finanzieller und administrativer Vorgänge nennt im Landtagsabschied die beiden Anstalten, die neben den Berg- und Hüttenwerken Ausstände, Vorräte und Rohmaterialien als Betriebskapital erhalten sollten, da Zuschüsse aus anderen Fonds nicht mehr entnommen werden sollen?",
+   "answer": "Die Glasmalereianstalt und die Porzellanmanufaktur sollten neben den Berg- und Hüttenwerken die Ausstände, Vorräte an Fabrikaten und Rohmaterialien als Betriebskapital erhalten, da Zuschüsse aus anderen Fonds nicht mehr entnommen werden sollen; dem Antrag auf Trennung dieser beiden Anstalten von der Berg- und Hüttenverwaltung war der König bereits mit einer Zusicherung entgegengekommen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Betriebskapital"
+    ],
+    [
+     "Hüttenwerke"
+    ],
+    [
+     "Landtagsabschied"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "erteilen Wir in dem Anbetracht, daß Zuschüsse aus anderen Fonds nicht mehr entnommen werden sollen, folglich hierin das einzige Mittel zum Fortbetrieb zu suchen ist, Unsere Zustimmung"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Nachdem Wir dem Antrage auf Trennung der Porzellainmanufaktur und Glasmalereianstalt von der Berg und Hüttenverwaltung bereits mit der entsprechenden Zusicherung entgegen gekommen sind"
+    }
+   ]
+  },
+  {
+   "question": "Welche Ausscheidung des Kassen- und Rechnungswesens von dem der Berg- und Hüttenwerke hielt der König für #1 nach den amtlichen Mitteilungen zur Wirtschaft wegen der neuen Etatsaufstellung für notwendig, und was gilt für deren Passivreste?",
+   "answer": "Der König hielt die strengste Ausscheidung des Kassen- und Rechnungswesens der Porzellanmanufaktur und Glasmalereianstalt von dem der Berg- und Hüttenwerke wegen der neuen Etatsaufstellung für die Jahre 1849 bis 1851 für notwendig geboten; ebenso zweckmäßig erschien ihm die Ausscheidung ihrer Passivreste von denen der Berg- und Hüttenwerke und die gesonderte Überweisung der Passivreste an die Centralkassa.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Porzellanmanufaktur",
+     "Porzellainmanufaktur"
+    ],
+    [
+     "Rechnungswesen"
+    ],
+    [
+     "Etatsaufstellung"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Dagegen müssen Wir die strengste Ausscheidung des Kassa und Rechnungswesens der Porzellainmanufaktur und Glasmalereianstalt von jenem der Berg = und Hüttenwerke als durch die neue Etatsaufstellung für die Jahre 1849--51 notwendig geboten"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "die Ausscheidung der Passivreste dieser beiden Anstalten und der Berg = und Hüttenwerke, so wie die gesonderte Überweisung der Passivreste an die Centralkassa als vollkommen zweckmäßig erkennen"
+    }
+   ]
+  }
+ ],
+ "answer": "Der König hielt im Landtagsabschied die strengste Ausscheidung des Kassen- und Rechnungswesens der Porzellanmanufaktur und der Glasmalereianstalt von dem der Berg- und Hüttenwerke wegen der neuen Etatsaufstellung für die Jahre 1849 bis 1851 für notwendig geboten [2]. Ebenso zweckmäßig erschien ihm die Ausscheidung der Passivreste dieser beiden Anstalten von denen der Berg- und Hüttenwerke samt ihrer gesonderten Überweisung an die Centralkassa [2]. In einem anderen Abschnitt stimmte er dem Wunsch zu, Ausstände, Vorräte an Fabrikaten und Rohmaterialien den Berg- und Hüttenwerken, der Glasmalereianstalt und der Porzellanmanufaktur als Betriebskapital zuzuweisen, weil Zuschüsse aus anderen Fonds nicht mehr entnommen werden sollen [1]. Dem Antrag auf Trennung der Porzellanmanufaktur und der Glasmalereianstalt von der Berg- und Hüttenverwaltung war er nach eigener Aussage bereits mit einer Zusicherung entgegengekommen [1].",
+ "key_points": [
+  {
+   "point": "Der König hielt die strengste Ausscheidung des Kassen- und Rechnungswesens der Porzellanmanufaktur und Glasmalereianstalt von dem der Berg- und Hüttenwerke für notwendig.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Begründung: die neue Etatsaufstellung für die Jahre 1849 bis 1851.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Auch die Passivreste der beiden Anstalten und der Berg- und Hüttenwerke sollten ausgeschieden und gesondert an die Centralkassa überwiesen werden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Ausstände, Vorräte und Rohmaterialien wurden den Berg- und Hüttenwerken, der Glasmalereianstalt und der Porzellanmanufaktur als Betriebskapital zugewiesen, weil keine Zuschüsse aus anderen Fonds mehr fließen sollten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Dem Antrag auf Trennung von der Berg- und Hüttenverwaltung war der König bereits mit einer Zusicherung entgegengekommen.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Die Trennung von Porzellanmanufaktur und Glasmalereianstalt von der Berg- und Hüttenverwaltung im königlichen Landtagsabschied vom Juli 1850",
+ "person_names": [],
+ "rationale": "The Landtagsabschied is printed in instalments over several issues; the source-side instalment grants the works their receivables as working capital and recalls the promised separation of the porcelain and glass-painting institutes, the other instalment states which separation of accounts the king thought necessary, so the second hop is reached only through the event."
+}

@@ -1,0 +1,24 @@
+{
+ "n_gold": 100,
+ "hits": {
+  "flat_cut": 28,
+  "full_walk_cut": 27,
+  "full_prior": 92,
+  "flat_top30": 72,
+  "full_walk_top30": 79,
+  "vector_top40": 63
+ },
+ "mean_size": {
+  "flat_cut": 5.32,
+  "full_walk_cut": 5.36,
+  "full_prior": 5.04,
+  "flat_top30": 38.28,
+  "full_walk_top30": 40.92,
+  "vector_top40": 62.28
+ },
+ "full_prior_source": {
+  "reflector": 48,
+  "both": 9,
+  "probe_pin": 35
+ }
+}

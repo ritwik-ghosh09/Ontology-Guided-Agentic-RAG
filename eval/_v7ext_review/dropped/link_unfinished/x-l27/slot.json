@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-l27",
+ "mode": "link",
+ "parents": [
+  "political-newspaper",
+  "1848-49-revolutionary-reportage"
+ ],
+ "children": [
+  "political-newspaper__0_historical-newspaper-compilation",
+  "1848-49-revolutionary-reportage__0_political-chronicle"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Maiaufstand in Elberfeld 1849: Kampf mit dem 16. Regiment, Bildung des Sicherheitsausschusses an Stelle der städtischen Behörden",
+ "anchor_terms": [
+  [
+   "Elberfeld"
+  ],
+  [
+   "Sicherheitsausschu",
+   "Sicherheits-Ausschu"
+  ],
+  [
+   "Gemeinderat"
+  ],
+  [
+   "Oberbürgermeister"
+  ],
+  [
+   "16er"
+  ]
+ ],
+ "linking_entity": "Elberfelder Sicherheitsausschuss",
+ "linking_entity_kind": "event",
+ "docs": {
+  "political-newspaper__0_historical-newspaper-compilation": [
+   "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md"
+  ],
+  "1848-49-revolutionary-reportage__0_political-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_nrhz295b_1849.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "political-newspaper__0_historical-newspaper-compilation": [
+   "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md#22",
+   "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md#23"
+  ],
+  "1848-49-revolutionary-reportage__0_political-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_nrhz295b_1849.md#0"
+  ]
+ }
+}

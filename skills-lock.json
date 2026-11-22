@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "neo4j-cypher-skill": {
+      "source": "neo4j-contrib/neo4j-skills",
+      "sourceType": "github",
+      "skillPath": "neo4j-cypher-skill/SKILL.md",
+      "computedHash": "41c1a186535852ca8375659ced1d4ccd3c8622473b0e2614bb3ab3affaa32a4e"
+    },
+    "neo4j-gds-skill": {
+      "source": "neo4j-contrib/neo4j-skills",
+      "sourceType": "github",
+      "skillPath": "neo4j-gds-skill/SKILL.md",
+      "computedHash": "ba4d8ac99ddefb936b27b58483b1f001655e775a50ed44280a0807baea6fb4b8"
+    },
+    "neo4j-graphrag-skill": {
+      "source": "neo4j-contrib/neo4j-skills",
+      "sourceType": "github",
+      "skillPath": "neo4j-graphrag-skill/SKILL.md",
+      "computedHash": "64a0594bfb1174560eb9f928f45c145c39cc28abe6ecfba355af5651f194915c"
+    },
+    "neo4j-vector-index-skill": {
+      "source": "neo4j-contrib/neo4j-skills",
+      "sourceType": "github",
+      "skillPath": "neo4j-vector-index-skill/SKILL.md",
+      "computedHash": "7a2eed7f61e4d33d9a85f335a00645d28ae4055165aa5fbe761af9681f7df88a"
+    }
+  }
+}

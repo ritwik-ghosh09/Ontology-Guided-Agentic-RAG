@@ -1,0 +1,2062 @@
+{
+ "source": "bloom-visualisation.svg, Neo4j Bloom export of the Ontology_v4 database (v4.3 snapshot), supplied by the user 2026-11-19",
+ "note": "Bloom circle centres in SVG units (y down), before the export's uniform translate. element_id = suffix of the Neo4j element id; its order equals the node order of out/v4_3/v4_nodes.json (ids 486-499 = nodes 243-256). caption = Bloom's truncated node caption, kept to verify the mapping. The 39 theme links of the export match causal_edges.json in type and direction.",
+ "nodes": [
+  {
+   "element_id": 0,
+   "concept_id": "1848-49-revolutionary-reportage",
+   "kind": "theme",
+   "x": -421.104,
+   "y": 748.081,
+   "caption": "1848/49 revolutio"
+  },
+  {
+   "element_id": 1,
+   "concept_id": "bavarian-political-chronicle",
+   "kind": "theme",
+   "x": -8.342,
+   "y": 1998.708,
+   "caption": "Bavarian political c"
+  },
+  {
+   "element_id": 2,
+   "concept_id": "state-affairs-compilation",
+   "kind": "theme",
+   "x": 222.548,
+   "y": 1932.999,
+   "caption": "State Affairs Compil"
+  },
+  {
+   "element_id": 3,
+   "concept_id": "periodical-survey-of-events",
+   "kind": "theme",
+   "x": -1807.181,
+   "y": -90.579,
+   "caption": "Periodical Survey of"
+  },
+  {
+   "element_id": 4,
+   "concept_id": "women-in-society",
+   "kind": "theme",
+   "x": 648.57,
+   "y": -454.984,
+   "caption": "Women in Society"
+  },
+  {
+   "element_id": 5,
+   "concept_id": "family-and-class-conflicts",
+   "kind": "theme",
+   "x": 831.604,
+   "y": 9.487,
+   "caption": "Family and Class Co"
+  },
+  {
+   "element_id": 6,
+   "concept_id": "village-social-dynamics",
+   "kind": "theme",
+   "x": 1000.361,
+   "y": -207.304,
+   "caption": "Village Social Dyna"
+  },
+  {
+   "element_id": 7,
+   "concept_id": "human-longing-and-adversity",
+   "kind": "theme",
+   "x": 902.35,
+   "y": 354.168,
+   "caption": "Human Longing"
+  },
+  {
+   "element_id": 8,
+   "concept_id": "letter-based-forced-marriage-tale",
+   "kind": "theme",
+   "x": 666.499,
+   "y": -211.112,
+   "caption": "Letter-based Force"
+  },
+  {
+   "element_id": 9,
+   "concept_id": "legislative-debate-documentation",
+   "kind": "theme",
+   "x": 949.254,
+   "y": -1081.8,
+   "caption": "Legislative debate"
+  },
+  {
+   "element_id": 10,
+   "concept_id": "topical-news-roundup",
+   "kind": "theme",
+   "x": -1488.28,
+   "y": -753.158,
+   "caption": "Topical News Ro"
+  },
+  {
+   "element_id": 11,
+   "concept_id": "political-news-compilations",
+   "kind": "theme",
+   "x": -648.035,
+   "y": 836.311,
+   "caption": "Political news co"
+  },
+  {
+   "element_id": 12,
+   "concept_id": "political-newspaper",
+   "kind": "theme",
+   "x": -151.473,
+   "y": 672.953,
+   "caption": "Political Newspape"
+  },
+  {
+   "element_id": 13,
+   "concept_id": "diplomatic-military-chronicles",
+   "kind": "theme",
+   "x": -23.264,
+   "y": -1164.747,
+   "caption": "Diplomatic-Milita"
+  },
+  {
+   "element_id": 14,
+   "concept_id": "local-news-and-advertising-digest",
+   "kind": "theme",
+   "x": 72.363,
+   "y": 525.692,
+   "caption": "Local news and adv"
+  },
+  {
+   "element_id": 15,
+   "concept_id": "life-narrative",
+   "kind": "theme",
+   "x": 780.652,
+   "y": 556.484,
+   "caption": "Life narrative"
+  },
+  {
+   "element_id": 16,
+   "concept_id": "travel-narrative",
+   "kind": "theme",
+   "x": -974.895,
+   "y": -1101.389,
+   "caption": "Travel Narrative"
+  },
+  {
+   "element_id": 17,
+   "concept_id": "governmental-confrontation",
+   "kind": "theme",
+   "x": 36.238,
+   "y": 848.763,
+   "caption": "Governmental"
+  },
+  {
+   "element_id": 18,
+   "concept_id": "periodical-news-reporting",
+   "kind": "theme",
+   "x": 314.097,
+   "y": -1083.649,
+   "caption": "Periodical News Re"
+  },
+  {
+   "element_id": 19,
+   "concept_id": "news-digest",
+   "kind": "theme",
+   "x": 1058.345,
+   "y": -829.518,
+   "caption": "News Digest"
+  },
+  {
+   "element_id": 20,
+   "concept_id": "earth-and-cosmos",
+   "kind": "theme",
+   "x": 1329.914,
+   "y": -16.985,
+   "caption": "Earth and Cosmos"
+  },
+  {
+   "element_id": 21,
+   "concept_id": "physical-sciences",
+   "kind": "theme",
+   "x": 1138.925,
+   "y": 129.109,
+   "caption": "Physical Sciences"
+  },
+  {
+   "element_id": 22,
+   "concept_id": "systematic-treatises",
+   "kind": "theme",
+   "x": -331.486,
+   "y": 1588.12,
+   "caption": "Systematic"
+  },
+  {
+   "element_id": 23,
+   "concept_id": "german-poetry-collections",
+   "kind": "theme",
+   "x": 1426.005,
+   "y": 494.361,
+   "caption": "German Poetry Co"
+  },
+  {
+   "element_id": 24,
+   "concept_id": "love-as-a-literary-theme",
+   "kind": "theme",
+   "x": 1130.15,
+   "y": 587.375,
+   "caption": "Love as a Literary T"
+  },
+  {
+   "element_id": 25,
+   "concept_id": "divine-revelation-in-nature",
+   "kind": "theme",
+   "x": 1583.692,
+   "y": 264.062,
+   "caption": "Divine Revelation i"
+  },
+  {
+   "element_id": 26,
+   "concept_id": "municipal-journalism-record",
+   "kind": "theme",
+   "x": 478.544,
+   "y": -1675.712,
+   "caption": "Municipal journalis"
+  },
+  {
+   "element_id": 27,
+   "concept_id": "theory-of-the-beautiful-in-art",
+   "kind": "theme",
+   "x": -749.827,
+   "y": 345.728,
+   "caption": "Theory of the Beau"
+  },
+  {
+   "element_id": 28,
+   "concept_id": "theater-and-society",
+   "kind": "theme",
+   "x": -1474.184,
+   "y": -1302.764,
+   "caption": "Theater and Socie"
+  },
+  {
+   "element_id": 29,
+   "concept_id": "classical-heritage",
+   "kind": "theme",
+   "x": -1072.575,
+   "y": 1378.772,
+   "caption": "Classical Heritage"
+  },
+  {
+   "element_id": 30,
+   "concept_id": "emigration-information-resources",
+   "kind": "theme",
+   "x": 1606.894,
+   "y": -1020.976,
+   "caption": "Emigration Informa"
+  },
+  {
+   "element_id": 31,
+   "concept_id": "royal-and-state-activities",
+   "kind": "theme",
+   "x": -1302.159,
+   "y": 1156.456,
+   "caption": "Royal and State Acti"
+  },
+  {
+   "element_id": 32,
+   "concept_id": "asian-area-studies",
+   "kind": "theme",
+   "x": 1077.069,
+   "y": -1619.274,
+   "caption": "Asian Area Studies"
+  },
+  {
+   "element_id": 33,
+   "concept_id": "current-affairs-compilation",
+   "kind": "theme",
+   "x": 1547.448,
+   "y": 1068.54,
+   "caption": "Current Affairs C"
+  },
+  {
+   "element_id": 34,
+   "concept_id": "discourse-on-german-language-and-poetics",
+   "kind": "theme",
+   "x": -528.115,
+   "y": 92.158,
+   "caption": "Discourse on Germ"
+  },
+  {
+   "element_id": 35,
+   "concept_id": "history-of-law",
+   "kind": "theme",
+   "x": -1083.954,
+   "y": -361.957,
+   "caption": "History of Law"
+  },
+  {
+   "element_id": 36,
+   "concept_id": "state-and-warfare-coverage",
+   "kind": "theme",
+   "x": 301.189,
+   "y": 647.82,
+   "caption": "State and Warfare"
+  },
+  {
+   "element_id": 37,
+   "concept_id": "periodical-event-documentation",
+   "kind": "theme",
+   "x": 1979.962,
+   "y": 489.509,
+   "caption": "Periodical Event Do"
+  },
+  {
+   "element_id": 38,
+   "concept_id": "regional-historical-accounts",
+   "kind": "theme",
+   "x": -135.945,
+   "y": -1442.083,
+   "caption": "Regional Historical"
+  },
+  {
+   "element_id": 39,
+   "concept_id": "political-and-military-chronicle",
+   "kind": "theme",
+   "x": -321.146,
+   "y": -992.462,
+   "caption": "Political and Milit"
+  },
+  {
+   "element_id": 40,
+   "concept_id": "urban-gazette-compilation",
+   "kind": "theme",
+   "x": -855.738,
+   "y": 1853.361,
+   "caption": "Urban Gazette Com"
+  },
+  {
+   "element_id": 41,
+   "concept_id": "legal-and-administrative-regulations",
+   "kind": "theme",
+   "x": 437.59,
+   "y": 203.273,
+   "caption": "Legal and Administ"
+  },
+  {
+   "element_id": 42,
+   "concept_id": "historical-events-and-observations",
+   "kind": "theme",
+   "x": -640.487,
+   "y": -1073.466,
+   "caption": "Historical Events a"
+  },
+  {
+   "element_id": 43,
+   "concept_id": "horticulture-and-agriculture",
+   "kind": "theme",
+   "x": 809.368,
+   "y": 1546.597,
+   "caption": "Horticulture and A"
+  },
+  {
+   "element_id": 44,
+   "concept_id": "newspaper-issue-compilation",
+   "kind": "theme",
+   "x": 323.006,
+   "y": -1843.273,
+   "caption": "Newspaper Issue C"
+  },
+  {
+   "element_id": 45,
+   "concept_id": "periodical-report-collection",
+   "kind": "theme",
+   "x": -795.975,
+   "y": -1642.257,
+   "caption": "Periodical Report C"
+  },
+  {
+   "element_id": 46,
+   "concept_id": "mainzer-journal-reportage",
+   "kind": "theme",
+   "x": 1268.446,
+   "y": 1285.326,
+   "caption": "Mainzer Journal r"
+  },
+  {
+   "element_id": 47,
+   "concept_id": "knowledge-systems",
+   "kind": "theme",
+   "x": -1609.468,
+   "y": 732.204,
+   "caption": "Knowledge"
+  },
+  {
+   "element_id": 48,
+   "concept_id": "construction-and-technology",
+   "kind": "theme",
+   "x": -217.436,
+   "y": 1347.144,
+   "caption": "Construction and T"
+  },
+  {
+   "element_id": 49,
+   "concept_id": "patriotic-physical-training",
+   "kind": "theme",
+   "x": 1880.474,
+   "y": -228.517,
+   "caption": "Patriotic physical t"
+  },
+  {
+   "element_id": 50,
+   "concept_id": "christian-theology",
+   "kind": "theme",
+   "x": 22.153,
+   "y": -317.568,
+   "caption": "Christian Theology"
+  },
+  {
+   "element_id": 51,
+   "concept_id": "moral-and-religious-instruction",
+   "kind": "theme",
+   "x": 2.065,
+   "y": -6.052,
+   "caption": "Moral and Religious"
+  },
+  {
+   "element_id": 52,
+   "concept_id": "moral-instruction-works",
+   "kind": "theme",
+   "x": 1632.665,
+   "y": -573.177,
+   "caption": "Moral Instruction"
+  },
+  {
+   "element_id": 53,
+   "concept_id": "biographical-reference-works",
+   "kind": "theme",
+   "x": -1795.438,
+   "y": -867.216,
+   "caption": "Biographical refere"
+  },
+  {
+   "element_id": 54,
+   "concept_id": "domestic-economy",
+   "kind": "theme",
+   "x": -223.674,
+   "y": -1960.689,
+   "caption": "Domestic Economy"
+  },
+  {
+   "element_id": 55,
+   "concept_id": "theoretical-psychology-of-mind-and-soul",
+   "kind": "theme",
+   "x": -1412.495,
+   "y": 532.779,
+   "caption": "Theoretical Psychol"
+  },
+  {
+   "element_id": 56,
+   "concept_id": "criminality-and-legal-systems",
+   "kind": "theme",
+   "x": -821.343,
+   "y": -462.306,
+   "caption": "Criminality and Leg"
+  },
+  {
+   "element_id": 57,
+   "concept_id": "systematic-philosophy",
+   "kind": "theme",
+   "x": -1058.149,
+   "y": 525.071,
+   "caption": "Systematic"
+  },
+  {
+   "element_id": 58,
+   "concept_id": "economic-history",
+   "kind": "theme",
+   "x": -1059.673,
+   "y": 292.254,
+   "caption": "Economic History"
+  },
+  {
+   "element_id": 59,
+   "concept_id": "comparative-biology",
+   "kind": "theme",
+   "x": 643.883,
+   "y": 1255.606,
+   "caption": "Comparative"
+  },
+  {
+   "element_id": 60,
+   "concept_id": "technical-handbooks",
+   "kind": "theme",
+   "x": -500.734,
+   "y": 1443.756,
+   "caption": "Technical Handbook"
+  },
+  {
+   "element_id": 61,
+   "concept_id": "metallurgy-and-technical-processes",
+   "kind": "theme",
+   "x": 61.553,
+   "y": 1346.457,
+   "caption": "Metallurgy and Tec"
+  },
+  {
+   "element_id": 62,
+   "concept_id": "church-state-relations",
+   "kind": "theme",
+   "x": 161.082,
+   "y": -554.271,
+   "caption": "Church-State"
+  },
+  {
+   "element_id": 63,
+   "concept_id": "doctrinal-critique",
+   "kind": "theme",
+   "x": -249.101,
+   "y": -455.363,
+   "caption": "Doctrinal Critique"
+  },
+  {
+   "element_id": 64,
+   "concept_id": "education-and-governance",
+   "kind": "theme",
+   "x": -1123.522,
+   "y": -34.837,
+   "caption": "Education and Gove"
+  },
+  {
+   "element_id": 65,
+   "concept_id": "public-health",
+   "kind": "theme",
+   "x": 329.377,
+   "y": 1334.866,
+   "caption": "Public Health"
+  },
+  {
+   "element_id": 66,
+   "concept_id": "1848-49-revolutionary-reportage__0_political-chronicle",
+   "kind": "sub-theme",
+   "x": -384.9,
+   "y": 926.753,
+   "caption": "Political Chronicle"
+  },
+  {
+   "element_id": 67,
+   "concept_id": "1848-49-revolutionary-reportage__1_insurrectionary-news-collection",
+   "kind": "sub-theme",
+   "x": -437.77,
+   "y": 578.183,
+   "caption": "Insurrectionary Ne"
+  },
+  {
+   "element_id": 68,
+   "concept_id": "bavarian-political-chronicle__0_political-journalism-in-bavaria",
+   "kind": "sub-theme",
+   "x": -232.6,
+   "y": 2021.792,
+   "caption": "Political journalis"
+  },
+  {
+   "element_id": 69,
+   "concept_id": "bavarian-political-chronicle__1_bavarian-governmental-and-legislative-reports",
+   "kind": "sub-theme",
+   "x": 22.825,
+   "y": 2217.372,
+   "caption": "Bavarian governm"
+  },
+  {
+   "element_id": 70,
+   "concept_id": "state-affairs-compilation__0_state-proceedings-compilation",
+   "kind": "sub-theme",
+   "x": 143.768,
+   "y": 1743.636,
+   "caption": "State Proceedings C"
+  },
+  {
+   "element_id": 71,
+   "concept_id": "state-affairs-compilation__1_political-affairs",
+   "kind": "sub-theme",
+   "x": 436.255,
+   "y": 1840.841,
+   "caption": "Political Affairs"
+  },
+  {
+   "element_id": 72,
+   "concept_id": "state-affairs-compilation__2_confederation-political-struggles",
+   "kind": "sub-theme",
+   "x": 341.392,
+   "y": 2126.786,
+   "caption": "Confederation Poli"
+  },
+  {
+   "element_id": 73,
+   "concept_id": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+   "kind": "sub-theme",
+   "x": -1631.581,
+   "y": 99.761,
+   "caption": "Compendium of 19t"
+  },
+  {
+   "element_id": 74,
+   "concept_id": "periodical-survey-of-events__1_annual-news-compendium",
+   "kind": "sub-theme",
+   "x": -2025.631,
+   "y": -228.902,
+   "caption": "Annual News Co"
+  },
+  {
+   "element_id": 75,
+   "concept_id": "periodical-survey-of-events__2_comprehensive-news-periodical",
+   "kind": "sub-theme",
+   "x": -1592.195,
+   "y": -83.295,
+   "caption": "Comprehensive Ne"
+  },
+  {
+   "element_id": 76,
+   "concept_id": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+   "kind": "sub-theme",
+   "x": -1599.797,
+   "y": -272.688,
+   "caption": "Eclectic Current A"
+  },
+  {
+   "element_id": 77,
+   "concept_id": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+   "kind": "sub-theme",
+   "x": -2031.252,
+   "y": 28.973,
+   "caption": "Spanish Affairs N"
+  },
+  {
+   "element_id": 78,
+   "concept_id": "periodical-survey-of-events__6_chronological-events-digest",
+   "kind": "sub-theme",
+   "x": -1816.109,
+   "y": -347.497,
+   "caption": "Chronological Even"
+  },
+  {
+   "element_id": 79,
+   "concept_id": "periodical-survey-of-events__7_december-1848-news-compendium",
+   "kind": "sub-theme",
+   "x": -1839.776,
+   "y": 178.174,
+   "caption": "December 1848 New"
+  },
+  {
+   "element_id": 80,
+   "concept_id": "women-in-society__0_women-s-social-role",
+   "kind": "sub-theme",
+   "x": 471.447,
+   "y": -395.87,
+   "caption": "Women's Social Rol"
+  },
+  {
+   "element_id": 81,
+   "concept_id": "women-in-society__1_journalistic-coverage",
+   "kind": "sub-theme",
+   "x": 833.632,
+   "y": -453.001,
+   "caption": "Journalistic"
+  },
+  {
+   "element_id": 82,
+   "concept_id": "women-in-society__3_maternal-health-and-childbirth",
+   "kind": "sub-theme",
+   "x": 501.601,
+   "y": -610.788,
+   "caption": "Maternal Health a"
+  },
+  {
+   "element_id": 83,
+   "concept_id": "women-in-society__4_women-s-social-and-personal-chronicles",
+   "kind": "sub-theme",
+   "x": 676.148,
+   "y": -675.02,
+   "caption": "Women's Social an"
+  },
+  {
+   "element_id": 84,
+   "concept_id": "family-and-class-conflicts__0_noble-court-intrigues",
+   "kind": "sub-theme",
+   "x": 827.555,
+   "y": -167.271,
+   "caption": "Noble Court Intrig"
+  },
+  {
+   "element_id": 85,
+   "concept_id": "family-and-class-conflicts__1_inheritance-and-marriage-intrigues",
+   "kind": "sub-theme",
+   "x": 701.365,
+   "y": 103.121,
+   "caption": "Inheritance and Ma"
+  },
+  {
+   "element_id": 86,
+   "concept_id": "village-social-dynamics__0_pastoral-existentialism",
+   "kind": "sub-theme",
+   "x": 1141.561,
+   "y": -357.34,
+   "caption": "Pastoral Existential"
+  },
+  {
+   "element_id": 87,
+   "concept_id": "letter-based-forced-marriage-tale__0_epistolary-literature",
+   "kind": "sub-theme",
+   "x": 492.041,
+   "y": -163.43,
+   "caption": "Epistolary Literature"
+  },
+  {
+   "element_id": 88,
+   "concept_id": "legislative-debate-documentation__0_historical-political-and-social-chronicles",
+   "kind": "sub-theme",
+   "x": 991.004,
+   "y": -1303.352,
+   "caption": "Historical political"
+  },
+  {
+   "element_id": 89,
+   "concept_id": "legislative-debate-documentation__1_international-political-reporting",
+   "kind": "sub-theme",
+   "x": 767.82,
+   "y": -1238.039,
+   "caption": "International politi"
+  },
+  {
+   "element_id": 90,
+   "concept_id": "legislative-debate-documentation__2_parliamentary-proceedings",
+   "kind": "sub-theme",
+   "x": 1155.658,
+   "y": -1154.138,
+   "caption": "Parliamentary"
+  },
+  {
+   "element_id": 91,
+   "concept_id": "legislative-debate-documentation__3_political-news-compilations",
+   "kind": "sub-theme",
+   "x": 767.542,
+   "y": -985.65,
+   "caption": "Political news co"
+  },
+  {
+   "element_id": 92,
+   "concept_id": "topical-news-roundup__0_political-and-judicial-review",
+   "kind": "sub-theme",
+   "x": -1595.1,
+   "y": -590.11,
+   "caption": "Political and Judic"
+  },
+  {
+   "element_id": 93,
+   "concept_id": "topical-news-roundup__1_topical-digest-with-advertisements",
+   "kind": "sub-theme",
+   "x": -1333.785,
+   "y": -861.146,
+   "caption": "Topical Digest with"
+  },
+  {
+   "element_id": 94,
+   "concept_id": "political-newspaper__0_historical-newspaper-compilation",
+   "kind": "sub-theme",
+   "x": -199.345,
+   "y": 825.806,
+   "caption": "Historical Newspap"
+  },
+  {
+   "element_id": 95,
+   "concept_id": "political-newspaper__1_democratic-political-newspaper",
+   "kind": "sub-theme",
+   "x": -244.021,
+   "y": 498.04,
+   "caption": "Democratic Political"
+  },
+  {
+   "element_id": 96,
+   "concept_id": "diplomatic-military-chronicles__0_political-and-cultural-affairs",
+   "kind": "sub-theme",
+   "x": 121.539,
+   "y": -1072.854,
+   "caption": "Political and Cultu"
+  },
+  {
+   "element_id": 97,
+   "concept_id": "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+   "kind": "sub-theme",
+   "x": 15.671,
+   "y": -932.813,
+   "caption": "European Diplomac"
+  },
+  {
+   "element_id": 98,
+   "concept_id": "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle",
+   "kind": "sub-theme",
+   "x": -192.597,
+   "y": -1208.695,
+   "caption": "Governmental and"
+  },
+  {
+   "element_id": 99,
+   "concept_id": "diplomatic-military-chronicles__7_diverse-news-roundup",
+   "kind": "sub-theme",
+   "x": 105.002,
+   "y": -1328.949,
+   "caption": "Diverse News Ro"
+  },
+  {
+   "element_id": 100,
+   "concept_id": "local-news-and-advertising-digest__0_local-political-newspaper",
+   "kind": "sub-theme",
+   "x": 256.83,
+   "y": 414.488,
+   "caption": "Local political news"
+  },
+  {
+   "element_id": 101,
+   "concept_id": "local-news-and-advertising-digest__1_assembly-debate-coverage",
+   "kind": "sub-theme",
+   "x": 127.426,
+   "y": 342.775,
+   "caption": "Assembly debate c"
+  },
+  {
+   "element_id": 102,
+   "concept_id": "local-news-and-advertising-digest__2_news-compilations",
+   "kind": "sub-theme",
+   "x": -83.539,
+   "y": 402.351,
+   "caption": "News compilati"
+  },
+  {
+   "element_id": 103,
+   "concept_id": "local-news-and-advertising-digest__4_revolutionary-era-news-compilations",
+   "kind": "sub-theme",
+   "x": 103.23,
+   "y": 675.182,
+   "caption": "Revolutionary era n"
+  },
+  {
+   "element_id": 104,
+   "concept_id": "life-narrative__0_developmental-biography",
+   "kind": "sub-theme",
+   "x": 626.195,
+   "y": 642.166,
+   "caption": "Developmental"
+  },
+  {
+   "element_id": 105,
+   "concept_id": "life-narrative__1_experiential-autobiography",
+   "kind": "sub-theme",
+   "x": 766.965,
+   "y": 783.208,
+   "caption": "Experiential"
+  },
+  {
+   "element_id": 106,
+   "concept_id": "travel-narrative__0_systematic-voyage-documentation",
+   "kind": "sub-theme",
+   "x": -1010.675,
+   "y": -1330.833,
+   "caption": "Systematic Voyage"
+  },
+  {
+   "element_id": 107,
+   "concept_id": "travel-narrative__1_municipal-affairs",
+   "kind": "sub-theme",
+   "x": -1202.129,
+   "y": -1130.187,
+   "caption": "Municipal Affairs"
+  },
+  {
+   "element_id": 108,
+   "concept_id": "travel-narrative__2_reflective-travelogue",
+   "kind": "sub-theme",
+   "x": -1046.278,
+   "y": -891.546,
+   "caption": "Reflective Travelogu"
+  },
+  {
+   "element_id": 109,
+   "concept_id": "governmental-confrontation__0_cabinet-crisis-and-confrontation",
+   "kind": "sub-theme",
+   "x": -54.428,
+   "y": 987.904,
+   "caption": "Cabinet Crisis and"
+  },
+  {
+   "element_id": 110,
+   "concept_id": "governmental-confrontation__1_berlin-historical-accounts",
+   "kind": "sub-theme",
+   "x": 219.204,
+   "y": 929.942,
+   "caption": "Berlin Historical Ac"
+  },
+  {
+   "element_id": 111,
+   "concept_id": "periodical-news-reporting__0_global-events-summary",
+   "kind": "sub-theme",
+   "x": 517.434,
+   "y": -1160.294,
+   "caption": "Global Events Sum"
+  },
+  {
+   "element_id": 112,
+   "concept_id": "periodical-news-reporting__1_european-political-affairs",
+   "kind": "sub-theme",
+   "x": 505.459,
+   "y": -925.403,
+   "caption": "European Political"
+  },
+  {
+   "element_id": 113,
+   "concept_id": "periodical-news-reporting__2_schleswig-holstein-crisis-coverage",
+   "kind": "sub-theme",
+   "x": 347.415,
+   "y": -1291.202,
+   "caption": "Schleswig-Holstein"
+  },
+  {
+   "element_id": 114,
+   "concept_id": "periodical-news-reporting__3_interstate-rivalries-and-unification",
+   "kind": "sub-theme",
+   "x": 308.794,
+   "y": -881.436,
+   "caption": "Interstate Rivalries"
+  },
+  {
+   "element_id": 115,
+   "concept_id": "news-digest__0_military-conflict-reporting",
+   "kind": "sub-theme",
+   "x": 1014.204,
+   "y": -605.196,
+   "caption": "Military Conflict R"
+  },
+  {
+   "element_id": 116,
+   "concept_id": "news-digest__1_news-compilation",
+   "kind": "sub-theme",
+   "x": 870.311,
+   "y": -782.637,
+   "caption": "News Compilati"
+  },
+  {
+   "element_id": 117,
+   "concept_id": "news-digest__2_governmental-affairs-and-princely-guidance",
+   "kind": "sub-theme",
+   "x": 1229.979,
+   "y": -667.329,
+   "caption": "Governmental Affa"
+  },
+  {
+   "element_id": 118,
+   "concept_id": "news-digest__3_political-reporting",
+   "kind": "sub-theme",
+   "x": 1233.782,
+   "y": -925.814,
+   "caption": "Political Reporting"
+  },
+  {
+   "element_id": 119,
+   "concept_id": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+   "kind": "sub-theme",
+   "x": 1385.614,
+   "y": 143.996,
+   "caption": "Celestial Mechanic"
+  },
+  {
+   "element_id": 120,
+   "concept_id": "earth-and-cosmos__1_earth-sciences",
+   "kind": "sub-theme",
+   "x": 1401.095,
+   "y": -202.158,
+   "caption": "Earth Sciences"
+  },
+  {
+   "element_id": 121,
+   "concept_id": "physical-sciences__0_electrical-phenomena-and-technology",
+   "kind": "sub-theme",
+   "x": 1135.858,
+   "y": -66.365,
+   "caption": "Electrical Phenome"
+  },
+  {
+   "element_id": 122,
+   "concept_id": "physical-sciences__1_infrastructure-and-networks",
+   "kind": "sub-theme",
+   "x": 989.187,
+   "y": 132.513,
+   "caption": "Infrastructure and"
+  },
+  {
+   "element_id": 123,
+   "concept_id": "systematic-treatises__0_algebraic-logic-expositions",
+   "kind": "sub-theme",
+   "x": -417.332,
+   "y": 1786.111,
+   "caption": "Algebraic Logic Exp"
+  },
+  {
+   "element_id": 124,
+   "concept_id": "systematic-treatises__1_systematic-mathematics-texts",
+   "kind": "sub-theme",
+   "x": -156.23,
+   "y": 1692.501,
+   "caption": "Systematic Mathem"
+  },
+  {
+   "element_id": 125,
+   "concept_id": "german-poetry-collections__0_literary-motifs",
+   "kind": "sub-theme",
+   "x": 1635.685,
+   "y": 503.694,
+   "caption": "Literary motifs"
+  },
+  {
+   "element_id": 126,
+   "concept_id": "german-poetry-collections__1_patriotic-poetry",
+   "kind": "sub-theme",
+   "x": 1306.355,
+   "y": 376.661,
+   "caption": "Patriotic Poetry"
+  },
+  {
+   "element_id": 127,
+   "concept_id": "german-poetry-collections__2_poetic-anthologies",
+   "kind": "sub-theme",
+   "x": 1527.465,
+   "y": 716.446,
+   "caption": "Poetic Anthologi"
+  },
+  {
+   "element_id": 128,
+   "concept_id": "love-as-a-literary-theme__0_evolution-of-love",
+   "kind": "sub-theme",
+   "x": 1272.188,
+   "y": 713.76,
+   "caption": "Evolution of Love"
+  },
+  {
+   "element_id": 129,
+   "concept_id": "love-as-a-literary-theme__1_anthological-love-poetry",
+   "kind": "sub-theme",
+   "x": 1074.228,
+   "y": 848.027,
+   "caption": "Anthological Love P"
+  },
+  {
+   "element_id": 130,
+   "concept_id": "love-as-a-literary-theme__2_mytho-moral-love-poetry",
+   "kind": "sub-theme",
+   "x": 968.082,
+   "y": 659.294,
+   "caption": "Mytho-Moral Love P"
+  },
+  {
+   "element_id": 131,
+   "concept_id": "divine-revelation-in-nature__0_nature-and-transcendence",
+   "kind": "sub-theme",
+   "x": 1789.219,
+   "y": 241.365,
+   "caption": "Nature and Transce"
+  },
+  {
+   "element_id": 132,
+   "concept_id": "divine-revelation-in-nature__1_nature-as-god-s-handiwork",
+   "kind": "sub-theme",
+   "x": 1640.928,
+   "y": 28.764,
+   "caption": "Nature as God's Ha"
+  },
+  {
+   "element_id": 133,
+   "concept_id": "municipal-journalism-record__0_municipal-newspaper-contents",
+   "kind": "sub-theme",
+   "x": 584.681,
+   "y": -1483.787,
+   "caption": "Municipal newspap"
+  },
+  {
+   "element_id": 134,
+   "concept_id": "municipal-journalism-record__1_political-and-cultural-reporting",
+   "kind": "sub-theme",
+   "x": 657.659,
+   "y": -1811.754,
+   "caption": "Political and Cultu"
+  },
+  {
+   "element_id": 135,
+   "concept_id": "municipal-journalism-record__2_municipal-journalism-record-sub-theme-3",
+   "kind": "sub-theme",
+   "x": 297.318,
+   "y": -1563.654,
+   "caption": "Municipal journalis"
+  },
+  {
+   "element_id": 136,
+   "concept_id": "theory-of-the-beautiful-in-art__0_art-historical-studies",
+   "kind": "sub-theme",
+   "x": -617.026,
+   "y": 468.78,
+   "caption": "Art Historical Studi"
+  },
+  {
+   "element_id": 137,
+   "concept_id": "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics",
+   "kind": "sub-theme",
+   "x": -769.18,
+   "y": 179.209,
+   "caption": "Doctrine of Aesthe"
+  },
+  {
+   "element_id": 138,
+   "concept_id": "theater-and-society__0_artistic-identity",
+   "kind": "sub-theme",
+   "x": -1544.989,
+   "y": -1097.047,
+   "caption": "Artistic Identity"
+  },
+  {
+   "element_id": 139,
+   "concept_id": "theater-and-society__1_tragic-drama",
+   "kind": "sub-theme",
+   "x": -1311.88,
+   "y": -1452.165,
+   "caption": "Tragic Drama"
+  },
+  {
+   "element_id": 140,
+   "concept_id": "classical-heritage__0_greek-myth-dramatizations",
+   "kind": "sub-theme",
+   "x": -964.237,
+   "y": 1213.072,
+   "caption": "Greek Myth Drama"
+  },
+  {
+   "element_id": 141,
+   "concept_id": "classical-heritage__1_greek-history-and-culture",
+   "kind": "sub-theme",
+   "x": -1261.305,
+   "y": 1483.857,
+   "caption": "Greek History and"
+  },
+  {
+   "element_id": 142,
+   "concept_id": "emigration-information-resources__0_california-gold-rush-reporting",
+   "kind": "sub-theme",
+   "x": 1795.13,
+   "y": -880.475,
+   "caption": "California Gold Rus"
+  },
+  {
+   "element_id": 143,
+   "concept_id": "emigration-information-resources__1_colonization-scheme-documentation",
+   "kind": "sub-theme",
+   "x": 1753.994,
+   "y": -1201.293,
+   "caption": "Colonization Schem"
+  },
+  {
+   "element_id": 144,
+   "concept_id": "emigration-information-resources__2_emigration-information",
+   "kind": "sub-theme",
+   "x": 1446.246,
+   "y": -1183.029,
+   "caption": "Emigration"
+  },
+  {
+   "element_id": 145,
+   "concept_id": "emigration-information-resources__7_german-americana",
+   "kind": "sub-theme",
+   "x": 1490.831,
+   "y": -838.488,
+   "caption": "German American"
+  },
+  {
+   "element_id": 146,
+   "concept_id": "royal-and-state-activities__0_royal-and-state-news-digests",
+   "kind": "sub-theme",
+   "x": -1170.206,
+   "y": 1006.811,
+   "caption": "Royal and State Ne"
+  },
+  {
+   "element_id": 147,
+   "concept_id": "royal-and-state-activities__1_political-and-ceremonial-events",
+   "kind": "sub-theme",
+   "x": -1502.87,
+   "y": 1229.699,
+   "caption": "Political and Cere"
+  },
+  {
+   "element_id": 148,
+   "concept_id": "asian-area-studies__0_social-dynamics",
+   "kind": "sub-theme",
+   "x": 1008.898,
+   "y": -1837.291,
+   "caption": "Social Dynamics"
+  },
+  {
+   "element_id": 149,
+   "concept_id": "asian-area-studies__1_comprehensive-country-monographs",
+   "kind": "sub-theme",
+   "x": 865.337,
+   "y": -1560.498,
+   "caption": "Comprehensive Co"
+  },
+  {
+   "element_id": 150,
+   "concept_id": "asian-area-studies__2_colonial-affairs-digest",
+   "kind": "sub-theme",
+   "x": 1259.784,
+   "y": -1482.426,
+   "caption": "Colonial Affairs Di"
+  },
+  {
+   "element_id": 151,
+   "concept_id": "current-affairs-compilation__0_municipal-news-chronicle",
+   "kind": "sub-theme",
+   "x": 1591.81,
+   "y": 1281.646,
+   "caption": "Municipal News Chr"
+  },
+  {
+   "element_id": 152,
+   "concept_id": "current-affairs-compilation__1_public-life-in-austria-hungary",
+   "kind": "sub-theme",
+   "x": 1373.515,
+   "y": 981.031,
+   "caption": "Public life in Austri"
+  },
+  {
+   "element_id": 153,
+   "concept_id": "current-affairs-compilation__2_diplomatic-military-affairs-review",
+   "kind": "sub-theme",
+   "x": 1738.303,
+   "y": 974.795,
+   "caption": "Diplomatic-Military"
+  },
+  {
+   "element_id": 154,
+   "concept_id": "discourse-on-german-language-and-poetics__0_music-theory",
+   "kind": "sub-theme",
+   "x": -400.592,
+   "y": -170.185,
+   "caption": "Music theory"
+  },
+  {
+   "element_id": 155,
+   "concept_id": "discourse-on-german-language-and-poetics__1_german-cultural-identity",
+   "kind": "sub-theme",
+   "x": -369.526,
+   "y": -2.13,
+   "caption": "German Cultural I"
+  },
+  {
+   "element_id": 156,
+   "concept_id": "discourse-on-german-language-and-poetics__2_german-rhetorical-and-grammatical-study",
+   "kind": "sub-theme",
+   "x": -701.069,
+   "y": 6.562,
+   "caption": "German rhetorica"
+  },
+  {
+   "element_id": 157,
+   "concept_id": "discourse-on-german-language-and-poetics__3_linguistics",
+   "kind": "sub-theme",
+   "x": -497.06,
+   "y": 273.492,
+   "caption": "Linguistics"
+  },
+  {
+   "element_id": 158,
+   "concept_id": "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres",
+   "kind": "sub-theme",
+   "x": -621.002,
+   "y": -124.116,
+   "caption": "Theory of German"
+  },
+  {
+   "element_id": 159,
+   "concept_id": "discourse-on-german-language-and-poetics__6_development-of-print-culture",
+   "kind": "sub-theme",
+   "x": -354.003,
+   "y": 253.486,
+   "caption": "Development of Pri"
+  },
+  {
+   "element_id": 160,
+   "concept_id": "history-of-law__0_roman-history-and-culture",
+   "kind": "sub-theme",
+   "x": -1341.676,
+   "y": -439.392,
+   "caption": "Roman History and"
+  },
+  {
+   "element_id": 161,
+   "concept_id": "history-of-law__1_roman-legal-doctrine",
+   "kind": "sub-theme",
+   "x": -1198.603,
+   "y": -602.454,
+   "caption": "Roman Legal Doctri"
+  },
+  {
+   "element_id": 162,
+   "concept_id": "history-of-law__2_law-of-nations",
+   "kind": "sub-theme",
+   "x": -1234.025,
+   "y": -280.947,
+   "caption": "Law of Nations"
+  },
+  {
+   "element_id": 163,
+   "concept_id": "history-of-law__3_science-of-state-and-constitution",
+   "kind": "sub-theme",
+   "x": -1039.897,
+   "y": -554.794,
+   "caption": "Science of State and"
+  },
+  {
+   "element_id": 164,
+   "concept_id": "history-of-law__4_history-of-german-law",
+   "kind": "sub-theme",
+   "x": -921.474,
+   "y": -259.707,
+   "caption": "History of German L"
+  },
+  {
+   "element_id": 165,
+   "concept_id": "state-and-warfare-coverage__0_political-and-military-affairs",
+   "kind": "sub-theme",
+   "x": 437.537,
+   "y": 537.932,
+   "caption": "Political and Milit"
+  },
+  {
+   "element_id": 166,
+   "concept_id": "state-and-warfare-coverage__1_intrigue-and-moral-reckoning",
+   "kind": "sub-theme",
+   "x": 416.373,
+   "y": 812.335,
+   "caption": "Intrigue and Mora"
+  },
+  {
+   "element_id": 167,
+   "concept_id": "periodical-event-documentation__0_revolutionary-period-reporting",
+   "kind": "sub-theme",
+   "x": 2175.655,
+   "y": 600.643,
+   "caption": "Revolutionary Peri"
+  },
+  {
+   "element_id": 168,
+   "concept_id": "periodical-event-documentation__1_imperial-gazette-compilation",
+   "kind": "sub-theme",
+   "x": 2087.64,
+   "y": 281.757,
+   "caption": "Imperial Gazette C"
+  },
+  {
+   "element_id": 169,
+   "concept_id": "periodical-event-documentation__2_austrian-political-military-chronicle",
+   "kind": "sub-theme",
+   "x": 1867.456,
+   "y": 684.191,
+   "caption": "Austrian Political-"
+  },
+  {
+   "element_id": 170,
+   "concept_id": "regional-historical-accounts__0_regional-newspaper-edition",
+   "kind": "sub-theme",
+   "x": -339.277,
+   "y": -1433.547,
+   "caption": "Regional Newspap"
+  },
+  {
+   "element_id": 171,
+   "concept_id": "regional-historical-accounts__1_regional-history",
+   "kind": "sub-theme",
+   "x": -240.786,
+   "y": -1658.832,
+   "caption": "Regional History"
+  },
+  {
+   "element_id": 172,
+   "concept_id": "regional-historical-accounts__2_european-political-and-military-affairs",
+   "kind": "sub-theme",
+   "x": 13.511,
+   "y": -1582.412,
+   "caption": "European Political"
+  },
+  {
+   "element_id": 173,
+   "concept_id": "political-and-military-chronicle__0_periodical-news-digest",
+   "kind": "sub-theme",
+   "x": -445.1,
+   "y": -803.516,
+   "caption": "Periodical News Dig"
+  },
+  {
+   "element_id": 174,
+   "concept_id": "political-and-military-chronicle__1_european-military-and-diplomatic-chronicle",
+   "kind": "sub-theme",
+   "x": -169.108,
+   "y": -929.164,
+   "caption": "European Military a"
+  },
+  {
+   "element_id": 175,
+   "concept_id": "political-and-military-chronicle__2_campaign-narratives",
+   "kind": "sub-theme",
+   "x": -265.244,
+   "y": -778.256,
+   "caption": "Campaign Narrative"
+  },
+  {
+   "element_id": 176,
+   "concept_id": "urban-gazette-compilation__0_multifaceted-urban-periodical",
+   "kind": "sub-theme",
+   "x": -672.559,
+   "y": 1972.059,
+   "caption": "Multifaceted Urban"
+  },
+  {
+   "element_id": 177,
+   "concept_id": "urban-gazette-compilation__1_russian-affairs-reporting",
+   "kind": "sub-theme",
+   "x": -993.711,
+   "y": 1692.217,
+   "caption": "Russian Affairs Re"
+  },
+  {
+   "element_id": 178,
+   "concept_id": "legal-and-administrative-regulations__0_political-conflict-and-reform",
+   "kind": "sub-theme",
+   "x": 315.962,
+   "y": 109.601,
+   "caption": "Political Conflict a"
+  },
+  {
+   "element_id": 179,
+   "concept_id": "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances",
+   "kind": "sub-theme",
+   "x": 508.354,
+   "y": 29.819,
+   "caption": "Gypsy Exclusion Or"
+  },
+  {
+   "element_id": 180,
+   "concept_id": "legal-and-administrative-regulations__2_anti-vagrancy-ordinances",
+   "kind": "sub-theme",
+   "x": 529.849,
+   "y": 348.055,
+   "caption": "Anti-Vagrancy"
+  },
+  {
+   "element_id": 181,
+   "concept_id": "historical-events-and-observations__0_slave-trade-and-colonial-exploitation",
+   "kind": "sub-theme",
+   "x": -776.864,
+   "y": -880.833,
+   "caption": "Slave Trade and Col"
+  },
+  {
+   "element_id": 182,
+   "concept_id": "historical-events-and-observations__1_peace-treaty-summaries",
+   "kind": "sub-theme",
+   "x": -606.091,
+   "y": -855.359,
+   "caption": "Peace Treaty Summ"
+  },
+  {
+   "element_id": 183,
+   "concept_id": "historical-events-and-observations__2_current-events",
+   "kind": "sub-theme",
+   "x": -722.889,
+   "y": -1327.888,
+   "caption": "Current Events"
+  },
+  {
+   "element_id": 184,
+   "concept_id": "historical-events-and-observations__3_community-affairs-and-regulation",
+   "kind": "sub-theme",
+   "x": -520.943,
+   "y": -1285.584,
+   "caption": "Community Affairs"
+  },
+  {
+   "element_id": 185,
+   "concept_id": "historical-events-and-observations__4_state-affairs",
+   "kind": "sub-theme",
+   "x": -461.549,
+   "y": -1113.029,
+   "caption": "State Affairs"
+  },
+  {
+   "element_id": 186,
+   "concept_id": "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+   "kind": "sub-theme",
+   "x": -796.191,
+   "y": -1118.868,
+   "caption": "Seventeenth-Centu"
+  },
+  {
+   "element_id": 187,
+   "concept_id": "horticulture-and-agriculture__0_plant-science",
+   "kind": "sub-theme",
+   "x": 986.637,
+   "y": 1422.793,
+   "caption": "Plant Science"
+  },
+  {
+   "element_id": 188,
+   "concept_id": "horticulture-and-agriculture__1_garden-literature",
+   "kind": "sub-theme",
+   "x": 611.5,
+   "y": 1603.689,
+   "caption": "Garden Literature"
+  },
+  {
+   "element_id": 189,
+   "concept_id": "horticulture-and-agriculture__2_soil-fertility-management",
+   "kind": "sub-theme",
+   "x": 1026.446,
+   "y": 1679.854,
+   "caption": "Soil Fertility Manag"
+  },
+  {
+   "element_id": 190,
+   "concept_id": "horticulture-and-agriculture__3_agricultural-science",
+   "kind": "sub-theme",
+   "x": 774.398,
+   "y": 1803.108,
+   "caption": "Agricultural"
+  },
+  {
+   "element_id": 191,
+   "concept_id": "newspaper-issue-compilation__0_swiss-national-character",
+   "kind": "sub-theme",
+   "x": 109.57,
+   "y": -1853.028,
+   "caption": "Swiss National Char"
+  },
+  {
+   "element_id": 192,
+   "concept_id": "newspaper-issue-compilation__1_regional-newspaper-content",
+   "kind": "sub-theme",
+   "x": 401.219,
+   "y": -2039.436,
+   "caption": "Regional Newspap"
+  },
+  {
+   "element_id": 193,
+   "concept_id": "periodical-report-collection__0_courtly-military-news-digest",
+   "kind": "sub-theme",
+   "x": -778.351,
+   "y": -1868.664,
+   "caption": "Courtly-Military"
+  },
+  {
+   "element_id": 194,
+   "concept_id": "periodical-report-collection__1_epochal-political-compendium",
+   "kind": "sub-theme",
+   "x": -1018.643,
+   "y": -1638.612,
+   "caption": "Epochal Political"
+  },
+  {
+   "element_id": 195,
+   "concept_id": "periodical-report-collection__2_yearbook-of-political-and-military-affairs",
+   "kind": "sub-theme",
+   "x": -579.672,
+   "y": -1614.581,
+   "caption": "Yearbook of Politic"
+  },
+  {
+   "element_id": 196,
+   "concept_id": "mainzer-journal-reportage__0_local-political-journalism",
+   "kind": "sub-theme",
+   "x": 1315.947,
+   "y": 1493.745,
+   "caption": "Local political journ"
+  },
+  {
+   "element_id": 197,
+   "concept_id": "mainzer-journal-reportage__1_political-reporting",
+   "kind": "sub-theme",
+   "x": 1130.007,
+   "y": 1139.211,
+   "caption": "Political reporting"
+  },
+  {
+   "element_id": 198,
+   "concept_id": "knowledge-systems__0_political-economy",
+   "kind": "sub-theme",
+   "x": -1735.38,
+   "y": 947.691,
+   "caption": "Political Economy"
+  },
+  {
+   "element_id": 199,
+   "concept_id": "knowledge-systems__1_structural-organization",
+   "kind": "sub-theme",
+   "x": -1464.865,
+   "y": 894.311,
+   "caption": "Structural Organizati"
+  },
+  {
+   "element_id": 200,
+   "concept_id": "knowledge-systems__2_hierarchies-of-cognition",
+   "kind": "sub-theme",
+   "x": -1836.309,
+   "y": 658.69,
+   "caption": "Hierarchies of Cog"
+  },
+  {
+   "element_id": 201,
+   "concept_id": "christian-theology__0_catechism-commentary",
+   "kind": "sub-theme",
+   "x": -179.055,
+   "y": -277.45,
+   "caption": "Catechism"
+  },
+  {
+   "element_id": 202,
+   "concept_id": "christian-theology__1_lutheran-theology",
+   "kind": "sub-theme",
+   "x": -71.106,
+   "y": -173.214,
+   "caption": "Lutheran Theology"
+  },
+  {
+   "element_id": 203,
+   "concept_id": "christian-theology__2_repentance-and-transformation",
+   "kind": "sub-theme",
+   "x": 211.579,
+   "y": -217.211,
+   "caption": "Repentance and Tra"
+  },
+  {
+   "element_id": 204,
+   "concept_id": "christian-theology__3_religious-controversy",
+   "kind": "sub-theme",
+   "x": 247.523,
+   "y": -365.249,
+   "caption": "Religious Controver"
+  },
+  {
+   "element_id": 205,
+   "concept_id": "christian-theology__4_pastoral-exegesis",
+   "kind": "sub-theme",
+   "x": -3.094,
+   "y": -483.445,
+   "caption": "Pastoral Exegesis"
+  },
+  {
+   "element_id": 206,
+   "concept_id": "moral-and-religious-instruction__0_anti-judaic-polemics",
+   "kind": "sub-theme",
+   "x": 97.866,
+   "y": 144.327,
+   "caption": "Anti-Judaic"
+  },
+  {
+   "element_id": 207,
+   "concept_id": "moral-and-religious-instruction__1_moral-theology",
+   "kind": "sub-theme",
+   "x": 196.258,
+   "y": -46.158,
+   "caption": "Moral Theology"
+  },
+  {
+   "element_id": 208,
+   "concept_id": "moral-and-religious-instruction__2_pest-control-and-supernatural-beliefs",
+   "kind": "sub-theme",
+   "x": -183.908,
+   "y": 21.914,
+   "caption": "Pest Control and Su"
+  },
+  {
+   "element_id": 209,
+   "concept_id": "moral-and-religious-instruction__3_christian-theology",
+   "kind": "sub-theme",
+   "x": -117.738,
+   "y": 185.948,
+   "caption": "Christian theology"
+  },
+  {
+   "element_id": 210,
+   "concept_id": "moral-instruction-works__0_social-conduct-manuals",
+   "kind": "sub-theme",
+   "x": 1443.492,
+   "y": -494.818,
+   "caption": "Social Conduct Man"
+  },
+  {
+   "element_id": 211,
+   "concept_id": "moral-instruction-works__1_child-education-handbooks",
+   "kind": "sub-theme",
+   "x": 1846.988,
+   "y": -558.251,
+   "caption": "Child Education Ha"
+  },
+  {
+   "element_id": 212,
+   "concept_id": "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine",
+   "kind": "sub-theme",
+   "x": -1475.086,
+   "y": 327.888,
+   "caption": "Mind-Body"
+  },
+  {
+   "element_id": 213,
+   "concept_id": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+   "kind": "sub-theme",
+   "x": -1643.877,
+   "y": 447.376,
+   "caption": "Systematic Psychol"
+  },
+  {
+   "element_id": 214,
+   "concept_id": "theoretical-psychology-of-mind-and-soul__2_developmental-psychology-of-the-soul",
+   "kind": "sub-theme",
+   "x": -1315.132,
+   "y": 698.151,
+   "caption": "Developmental Psyc"
+  },
+  {
+   "element_id": 215,
+   "concept_id": "criminality-and-legal-systems__0_artisan-guild-statutes",
+   "kind": "sub-theme",
+   "x": -865.443,
+   "y": -658.081,
+   "caption": "Artisan Guild Sta"
+  },
+  {
+   "element_id": 216,
+   "concept_id": "criminality-and-legal-systems__1_criminal-law-principles",
+   "kind": "sub-theme",
+   "x": -690.59,
+   "y": -327.948,
+   "caption": "Criminal Law Princ"
+  },
+  {
+   "element_id": 217,
+   "concept_id": "criminality-and-legal-systems__2_historical-criminology-of-secret-languages",
+   "kind": "sub-theme",
+   "x": -656.075,
+   "y": -574.456,
+   "caption": "Historical Criminol"
+  },
+  {
+   "element_id": 218,
+   "concept_id": "economic-history__0_human-development",
+   "kind": "sub-theme",
+   "x": -1246.168,
+   "y": 234.618,
+   "caption": "Human Developm"
+  },
+  {
+   "element_id": 219,
+   "concept_id": "economic-history__1_moral-economic-thought",
+   "kind": "sub-theme",
+   "x": -908.807,
+   "y": 407.692,
+   "caption": "Moral-Economic"
+  },
+  {
+   "element_id": 220,
+   "concept_id": "economic-history__2_marxist-analysis-of-capital-and-finance",
+   "kind": "sub-theme",
+   "x": -985.04,
+   "y": 139.109,
+   "caption": "Marxist Analysis"
+  },
+  {
+   "element_id": 221,
+   "concept_id": "economic-history__3_foundations-of-economic-theory",
+   "kind": "sub-theme",
+   "x": -1205.796,
+   "y": 421.386,
+   "caption": "Foundations of Econ"
+  },
+  {
+   "element_id": 222,
+   "concept_id": "comparative-biology__0_empirical-biology-of-organisms",
+   "kind": "sub-theme",
+   "x": 554.829,
+   "y": 1389.091,
+   "caption": "Empirical Biology o"
+  },
+  {
+   "element_id": 223,
+   "concept_id": "comparative-biology__1_systematic-description",
+   "kind": "sub-theme",
+   "x": 635.207,
+   "y": 994.74,
+   "caption": "Systematic"
+  },
+  {
+   "element_id": 224,
+   "concept_id": "comparative-biology__2_physiognomic-analysis",
+   "kind": "sub-theme",
+   "x": 841.979,
+   "y": 1065.515,
+   "caption": "Physiognomic"
+  },
+  {
+   "element_id": 225,
+   "concept_id": "comparative-biology__3_comparative-anatomy-and-physiology",
+   "kind": "sub-theme",
+   "x": 511.765,
+   "y": 1093.582,
+   "caption": "Comparative Anato"
+  },
+  {
+   "element_id": 226,
+   "concept_id": "comparative-biology__4_cellular-heredity",
+   "kind": "sub-theme",
+   "x": 830.492,
+   "y": 1253.923,
+   "caption": "Cellular Heredity"
+  },
+  {
+   "element_id": 227,
+   "concept_id": "technical-handbooks__0_applied-mechanics",
+   "kind": "sub-theme",
+   "x": -681.454,
+   "y": 1260.408,
+   "caption": "Applied Mechanics"
+  },
+  {
+   "element_id": 228,
+   "concept_id": "technical-handbooks__1_technical-and-applied-knowledge",
+   "kind": "sub-theme",
+   "x": -627.663,
+   "y": 1629.791,
+   "caption": "Technical and Appli"
+  },
+  {
+   "element_id": 229,
+   "concept_id": "technical-handbooks__2_fortification-and-artillery-manuals",
+   "kind": "sub-theme",
+   "x": -758.541,
+   "y": 1465.381,
+   "caption": "Fortification and Ar"
+  },
+  {
+   "element_id": 230,
+   "concept_id": "technical-handbooks__3_systematic-instruction",
+   "kind": "sub-theme",
+   "x": -482.084,
+   "y": 1274.407,
+   "caption": "Systematic"
+  },
+  {
+   "element_id": 231,
+   "concept_id": "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+   "kind": "sub-theme",
+   "x": 88.019,
+   "y": 1178.042,
+   "caption": "Evolution of Iron a"
+  },
+  {
+   "element_id": 232,
+   "concept_id": "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations",
+   "kind": "sub-theme",
+   "x": 18.538,
+   "y": 1504.474,
+   "caption": "Alchemical Distillat"
+  },
+  {
+   "element_id": 233,
+   "concept_id": "church-state-relations__0_religious-history",
+   "kind": "sub-theme",
+   "x": 68.604,
+   "y": -726.616,
+   "caption": "Religious History"
+  },
+  {
+   "element_id": 234,
+   "concept_id": "church-state-relations__1_imperial-governance",
+   "kind": "sub-theme",
+   "x": 307.894,
+   "y": -654.149,
+   "caption": "Imperial Governan"
+  },
+  {
+   "element_id": 235,
+   "concept_id": "doctrinal-critique__0_religious-textual-criticism",
+   "kind": "sub-theme",
+   "x": -438.031,
+   "y": -547.804,
+   "caption": "Religious Textual C"
+  },
+  {
+   "element_id": 236,
+   "concept_id": "doctrinal-critique__1_zarathustrian-moral-critique",
+   "kind": "sub-theme",
+   "x": -424.128,
+   "y": -363.266,
+   "caption": "Zarathustrian Mora"
+  },
+  {
+   "element_id": 237,
+   "concept_id": "doctrinal-critique__2_polemical-attacks-on-zinzendorf",
+   "kind": "sub-theme",
+   "x": -167.441,
+   "y": -608.868,
+   "caption": "Polemical Attacks o"
+  },
+  {
+   "element_id": 238,
+   "concept_id": "education-and-governance__0_university-governance-and-pedagogy",
+   "kind": "sub-theme",
+   "x": -1311.701,
+   "y": 62.358,
+   "caption": "University Governa"
+  },
+  {
+   "element_id": 239,
+   "concept_id": "education-and-governance__1_moral-pedagogy",
+   "kind": "sub-theme",
+   "x": -1313.899,
+   "y": -114.297,
+   "caption": "Moral Pedagogy"
+  },
+  {
+   "element_id": 240,
+   "concept_id": "education-and-governance__2_educational-theory",
+   "kind": "sub-theme",
+   "x": -948.88,
+   "y": -80.934,
+   "caption": "Educational"
+  },
+  {
+   "element_id": 241,
+   "concept_id": "public-health__0_healing-arts-and-materia-medica",
+   "kind": "sub-theme",
+   "x": 317.983,
+   "y": 1532.733,
+   "caption": "Healing Arts and"
+  },
+  {
+   "element_id": 242,
+   "concept_id": "public-health__1_life-sciences",
+   "kind": "sub-theme",
+   "x": 320.882,
+   "y": 1147.537,
+   "caption": "Life Sciences"
+  },
+  {
+   "element_id": 486,
+   "concept_id": "systematic-philosophy__0_logic-and-ontology",
+   "kind": "sub-theme",
+   "x": -1090.25,
+   "y": 742.648,
+   "caption": "Logic and Ontology"
+  },
+  {
+   "element_id": 487,
+   "concept_id": "systematic-philosophy__1_theory-of-knowledge",
+   "kind": "sub-theme",
+   "x": -908.733,
+   "y": 645.275,
+   "caption": "Theory of Knowledg"
+  },
+  {
+   "element_id": 488,
+   "concept_id": "construction-and-technology__0_architecture-and-building",
+   "kind": "sub-theme",
+   "x": -337.868,
+   "y": 1146.863,
+   "caption": "Architecture and B"
+  },
+  {
+   "element_id": 489,
+   "concept_id": "construction-and-technology__1_engineering-and-technical-inventions",
+   "kind": "sub-theme",
+   "x": -159.174,
+   "y": 1176.407,
+   "caption": "Engineering and Te"
+  },
+  {
+   "element_id": 490,
+   "concept_id": "political-news-compilations__0_election-reports",
+   "kind": "sub-theme",
+   "x": -859.123,
+   "y": 943.876,
+   "caption": "Election Reports"
+  },
+  {
+   "element_id": 491,
+   "concept_id": "political-news-compilations__1_legislation-and-party-politics",
+   "kind": "sub-theme",
+   "x": -715.695,
+   "y": 680.757,
+   "caption": "Legislation and Par"
+  },
+  {
+   "element_id": 492,
+   "concept_id": "political-news-compilations__2_democracy-and-revolution",
+   "kind": "sub-theme",
+   "x": -630.634,
+   "y": 1015.454,
+   "caption": "Democracy and Rev"
+  },
+  {
+   "element_id": 493,
+   "concept_id": "patriotic-physical-training__0_gymnastics-and-physical-exercise",
+   "kind": "sub-theme",
+   "x": 1682.187,
+   "y": -267.014,
+   "caption": "Gymnastics and Ph"
+  },
+  {
+   "element_id": 494,
+   "concept_id": "patriotic-physical-training__1_cavalier-education",
+   "kind": "sub-theme",
+   "x": 1970.27,
+   "y": -39.282,
+   "caption": "Cavalier Education"
+  },
+  {
+   "element_id": 495,
+   "concept_id": "biographical-reference-works__0_lives-and-works-of-german-writers",
+   "kind": "sub-theme",
+   "x": -1906.135,
+   "y": -674.685,
+   "caption": "Lives and Works of"
+  },
+  {
+   "element_id": 496,
+   "concept_id": "domestic-economy__0_cookery-and-nutrition",
+   "kind": "sub-theme",
+   "x": -74.352,
+   "y": -2116.824,
+   "caption": "Cookery and Nutri"
+  },
+  {
+   "element_id": 497,
+   "concept_id": "domestic-economy__1_household-and-herbal-manuals",
+   "kind": "sub-theme",
+   "x": -440.295,
+   "y": -1917.435,
+   "caption": "Household and Her"
+  },
+  {
+   "element_id": 498,
+   "concept_id": "human-longing-and-adversity__0_memory-and-longing",
+   "kind": "sub-theme",
+   "x": 1066.106,
+   "y": 380.362,
+   "caption": "Memory and Long"
+  },
+  {
+   "element_id": 499,
+   "concept_id": "human-longing-and-adversity__1_artistic-self-discovery",
+   "kind": "sub-theme",
+   "x": 734.456,
+   "y": 327.41,
+   "caption": "Artistic Self-Disco"
+  }
+ ]
+}

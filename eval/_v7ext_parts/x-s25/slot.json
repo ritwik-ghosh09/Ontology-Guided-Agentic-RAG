@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s25",
+ "mode": "single-hop",
+ "parents": [
+  "periodical-event-documentation"
+ ],
+ "children": [
+  "periodical-event-documentation__0_revolutionary-period-reporting",
+  "periodical-event-documentation__2_austrian-political-military-chronicle"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Wiener Oktoberaufstand: Stellung im Schwarzenbergischen Garten und Auerspergs Rückzug zum Wienerberg",
+ "anchor_terms": [
+  [
+   "Schwarzenbergischen"
+  ],
+  [
+   "Wieten"
+  ],
+  [
+   "Auersperg"
+  ]
+ ],
+ "linking_entity": "Auerspergs Rückzug zum Wienerberg",
+ "linking_entity_kind": "event",
+ "docs": {
+  "periodical-event-documentation__0_revolutionary-period-reporting": [
+   "dta_corpus/Zeitung/politik/nn_nrhz118_1848.md"
+  ],
+  "periodical-event-documentation__2_austrian-political-military-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_mainzerjournal115_1848.md"
+  ]
+ },
+ "chunks": {
+  "periodical-event-documentation__0_revolutionary-period-reporting": [
+   "dta_corpus/Zeitung/politik/nn_nrhz118_1848.md#10"
+  ],
+  "periodical-event-documentation__2_austrian-political-military-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_mainzerjournal115_1848.md#24"
+  ]
+ },
+ "max_chunks": 4
+}

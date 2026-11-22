@@ -1,0 +1,103 @@
+{
+ "slot_id": "x-l07",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Darstellung der Wirkung, die die Verlesung der Augsburgischen Konfession auf dem Reichstag auf die abgesagten Feinde der lutherischen Religion hatte, in einer Katechismus-Erklärung der 1650er Jahre von der Darstellung der 1840er Jahre zu Schmalkaldischem Bund und Machtverschiebungen, die die Verlesung in der Kapitelstube des bischöflichen Hofes schildert?",
+ "steps": [
+  {
+   "question": "Was mussten nach einer Katechismus-Erklärung der christlichen Lehre mit Sakramenten und Christologie aus den 1650er Jahren die abgesagten Feinde der lutherischen Religion bei der Ablesung der Augsburgischen Konfession auf dem Reichstag erfahren?",
+   "answer": "Auf dem Reichstag zu Augsburg mussten die abgesagten Feinde der lutherischen Religion bei der Ablesung der Augsburgischen Konfession sich empfindlich ändern und andere Gedanken schöpfen, als sie mitgebracht hatten.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Auf dem Reichstage zu Augsburg mußten die abgesagten Feinde der Lutherischen Religion mit Ablesung der Augsburgischen Konfession sich empfindlich ändern/ und andere Gedanken davon schöpfen/ als sie zuvor mitgebracht."
+    }
+   ],
+   "constraints": [
+    [
+     "Ablesung",
+     "Verlesung"
+    ],
+    [
+     "abgesagten Feinde"
+    ],
+    [
+     "Augsburgischen Konfession",
+     "Augsburgische Konfession"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert eine Darstellung der 1840er Jahre zu Schmalkaldischem Bund, Luther und Zwingli und den politischen Machtverschiebungen die Verlesung der Konfession in der Kapitelstube des bischöflichen Hofes und ihre Aufnahme bei den Katholiken?",
+   "answer": "Der Kaiser wählte statt des größeren Saals die Kapitelstube des bischöflichen Hofes, wo nur Mitglieder der Reichsversammlung Zutritt hatten; der sächsische Kanzler Christian Bayer verlas das deutsche Bekenntnis laut und klar. Die geistlichen Fürsten waren aus Furcht vor Vorwürfen nur wenig zugegen, und den Katholiken erschien die Verlesung als eine große und sehr unverdiente Ehre, über die Eck noch zwei Jahre später schalt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "der Kaiser beliebte das kleinere, die Kapitelstube des bischöflichen Hofes, wo er wohnte, und wo nur die Mitglieder der Reichsversammlung Zutritt fanden."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Hierauf verlas der jüngere sächsische Kanzler, Dr. Christian Bayer, das deutsche Bekenntnis mit einer Vernehmlichkeit der Stimme"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Die geistlichen Fürsten waren nicht sehr zahlreich zugegen: sie hatten gefürchtet, manchen unbequemen Vorwurf anhören zu müssen."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Auch den Katholiken erschien die Verlesung als eine große und zwar sehr unverdiente Ehre. Noch zwei Jahr später schmält Eck darüber."
+    }
+   ],
+   "constraints": [
+    [
+     "Kapitelstube"
+    ],
+    [
+     "bischöflichen Hof"
+    ]
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die beiden Darstellungen der Wirkung auf die Gegner?",
+   "answer": "Die Katechismus-Erklärung der 1650er Jahre behauptet einen Sinneswandel der Gegner durch die Ablesung; die Darstellung der 1840er Jahre zeigt keinen solchen Wandel, sondern Fernbleiben der geistlichen Fürsten und den Unmut der Katholiken über die unverdiente Ehre der Verlesung."
+  }
+ ],
+ "common_topic": "Die Verlesung der Augsburgischen Konfession auf dem Reichstag zu Augsburg",
+ "person_names": [],
+ "rationale": "The Lutheran catechism explanation of the 1650s (source side) claims that the reading of the Augsburg Confession at the diet changed the minds of the Lutherans' sworn enemies; the history of the 1840s (target side) narrates the reading in the bishop's chapter room and its cool Catholic reception, so the confessional event links doctrine and imperial politics along the INFLUENCES link; the target work is reached only through the event.",
+ "answer": "Die Katechismus-Erklärung der 1650er Jahre deutet die Verlesung als göttlich gewirkten Erfolg: Auf dem Reichstag zu Augsburg hätten die abgesagten Feinde der lutherischen Religion bei der Ablesung der Augsburgischen Konfession sich empfindlich ändern und andere Gedanken schöpfen müssen, als sie mitgebracht hatten [1]. Die Darstellung der 1840er Jahre schildert dagegen, dass der Kaiser statt eines öffentlichen Saals die Kapitelstube des bischöflichen Hofes wählte, wo nur Mitglieder der Reichsversammlung Zutritt hatten [2]. Dort verlas der sächsische Kanzler Christian Bayer das deutsche Bekenntnis mit klarer, vernehmlicher Stimme [2]. Die geistlichen Fürsten waren nur wenig zugegen, weil sie unbequeme Vorwürfe fürchteten, und die Zustimmenden freuten sich an Inhalt und Vortrag [3]. Den Katholiken aber erschien die Verlesung als eine große und sehr unverdiente Ehre, über die Eck noch zwei Jahre später schalt [3]. Während also die ältere Darstellung einen Sinneswandel der Gegner behauptet, zeigt die jüngere Fernbleiben und Unmut auf katholischer Seite [1][3].",
+ "key_points": [
+  {
+   "point": "1650er Jahre: Die Gegner der lutherischen Religion mussten bei der Ablesung ihre Gedanken empfindlich ändern.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1840er Jahre: Verlesung in der Kapitelstube des bischöflichen Hofes, nur vor der Reichsversammlung, durch Kanzler Bayer.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "1840er Jahre: Die geistlichen Fürsten blieben aus Furcht vor Vorwürfen großenteils fern.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "1840er Jahre: Den Katholiken galt die Verlesung als unverdiente Ehre; Eck schalt noch zwei Jahre später.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Gegensatz: behaupteter Sinneswandel der Gegner gegenüber Fernbleiben und Unmut der Katholiken.",
+   "cites": [
+    1,
+    3
+   ]
+  }
+ ]
+}

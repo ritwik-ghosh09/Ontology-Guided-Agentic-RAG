@@ -8,10 +8,12 @@ Implements Part A of Ingestion-and-Retrieval.md:
 - Collection ``chunks`` (Layer 2, ~1M+ pts): named dense jina-v3 (1024-d, cosine)
   + named sparse ``bm42`` (IDF-weighted). One point per chunk (embeds the
   ``chunk_summary``; stores the raw ``Text_Chunk`` in payload).
-- Collection ``metatheme_concepts`` (graph entry, dozens-hundreds pts): dense-only
-  jina-v3. One point per Neo4j ``:MetaTheme`` (embeds concept+definition+aliases).
+- Collection ``metatheme_concepts`` (graph entry, 243 pts): two named jina-v3
+  vectors per Neo4j ``:MetaTheme`` -- ``dense`` (heterogeneous: concept +
+  definition + aliases + concept_de/alternatives_de) and ``dense_de``
+  (homogeneous German: concept_de + definition_de + alternatives_de).
 
-Design invariants (cross-checked against Ontology_nodes.md):
+Design invariants (cross-checked against Enhanced-Ontology.md):
 - ``payload.ID`` == the ontology cache ``filepath`` string, repo-root-relative,
   e.g. ``dta_corpus/Wissenschaft/medizin/<stem>.md`` (no leading slash). It is the
   graph<->vector join key and is never vectorized.
@@ -63,6 +65,7 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------------------------------- #
 DENSE_DIM = 1024                     # jina-embeddings-v3 (Matryoshka prefix)
 DENSE_VECTOR_NAME = "dense"          # named dense vector (both layers)
+DENSE_DE_VECTOR_NAME = "dense_de"    # metatheme_concepts: homogeneous German text
 SPARSE_VECTOR_NAME = "bm42"          # named sparse vector (Layer 2 only)
 
 # UUID5 namespace so Qdrant point IDs are deterministic and match the ontology
@@ -178,19 +181,25 @@ class QdrantUploader:
             self._create_indexes(self.chunks)
             logger.info("Created collection: %s (Layer 2, dense+bm42)", self.chunks)
 
-        # Graph entry -- metatheme_concepts: dense-only, tiny.
+        # Graph entry -- metatheme_concepts: tiny; two named dense vectors:
+        # ``dense`` (heterogeneous EN+DE concept text) and ``dense_de``
+        # (homogeneous German: concept_de + definition_de + alternatives_de).
         if self._maybe_drop(self.metatheme, recreate):
             self.client.create_collection(
                 collection_name=self.metatheme,
                 vectors_config={
-                    DENSE_VECTOR_NAME: _dense_params(on_disk=False, quantize=False)
+                    DENSE_VECTOR_NAME: _dense_params(on_disk=False, quantize=False),
+                    DENSE_DE_VECTOR_NAME: _dense_params(
+                        on_disk=False, quantize=False
+                    ),
                 },
             )
-            self.client.create_payload_index(
-                collection_name=self.metatheme,
-                field_name="concept_id",
-                field_schema=PayloadSchemaType.KEYWORD,
-            )
+            for field in ("concept_id", "granularity"):
+                self.client.create_payload_index(
+                    collection_name=self.metatheme,
+                    field_name=field,
+                    field_schema=PayloadSchemaType.KEYWORD,
+                )
             logger.info("Created collection: %s (graph entry)", self.metatheme)
 
     def _create_indexes(self, collection: str) -> None:

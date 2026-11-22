@@ -1,0 +1,52 @@
+{
+ "slot_id": "x-l38",
+ "mode": "link",
+ "parents": [
+  "systematic-philosophy",
+  "theoretical-psychology-of-mind-and-soul"
+ ],
+ "children": [
+  "systematic-philosophy__0_logic-and-ontology",
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Kants Widerlegung des Mendelssohnschen Beweises von der Beharrlichkeit der Seele: Beurteilung in Hegels Logik (1816) und in Herbarts Psychologie (1824)",
+ "anchor_terms": [
+  [
+   "Kant",
+   "Kants",
+   "Kantische",
+   "Kantischen"
+  ],
+  [
+   "Mendelssohn",
+   "Mendelssohnschen"
+  ],
+  [
+   "Substanz"
+  ],
+  [
+   "Beweis"
+  ]
+ ],
+ "linking_entity": "Kants Widerlegung des Mendelssohnschen Beweises",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "systematic-philosophy__0_logic-and-ontology": [
+   "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "systematic-philosophy__0_logic-and-ontology": [
+   "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md#429"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#225"
+  ]
+ }
+}

@@ -1,0 +1,916 @@
+{
+  "generated_at": "2026-10-04T19:52:16+00:00",
+  "pipeline_version": "2.0",
+  "params": {
+    "maxlag": 2,
+    "min_active_decades": 3,
+    "smoothing": "2-decade moving average",
+    "p_corroborated": 0.05,
+    "p_contradictory": 0.1,
+    "policy": "corroboration flag, not a hard veto; an edge is dropped only when it fails both the LLM agreement gate and Granger (p >= 0.10). All edges here passed the agreement gate, so none are dropped by Granger alone."
+  },
+  "decade_grid": [
+    1520,
+    1910
+  ],
+  "n_edges": 14,
+  "stats": {
+    "uncorroborated_p_ge_0.10": 9,
+    "corroborated": 4,
+    "inconclusive": 1
+  },
+  "series_meta": {
+    "church-state-relations": {
+      "n_active_decades": 10
+    },
+    "moral-and-religious-instruction": {
+      "n_active_decades": 16
+    },
+    "diplomatic-military-chronicles": {
+      "n_active_decades": 22
+    },
+    "christian-theology": {
+      "n_active_decades": 16
+    },
+    "construction-and-technology": {
+      "n_active_decades": 9
+    },
+    "royal-and-state-activities": {
+      "n_active_decades": 15
+    },
+    "news-digest": {
+      "n_active_decades": 18
+    },
+    "village-social-dynamics": {
+      "n_active_decades": 7
+    },
+    "human-longing-and-adversity": {
+      "n_active_decades": 5
+    },
+    "regional-historical-accounts": {
+      "n_active_decades": 19
+    },
+    "asian-area-studies": {
+      "n_active_decades": 13
+    },
+    "political-newspaper": {
+      "n_active_decades": 3
+    },
+    "doctrinal-critique": {
+      "n_active_decades": 6
+    },
+    "economic-history": {
+      "n_active_decades": 18
+    },
+    "horticulture-and-agriculture": {
+      "n_active_decades": 21
+    },
+    "municipal-journalism-record": {
+      "n_active_decades": 13
+    },
+    "periodical-survey-of-events": {
+      "n_active_decades": 24
+    },
+    "newspaper-issue-compilation": {
+      "n_active_decades": 14
+    },
+    "metallurgy-and-technical-processes": {
+      "n_active_decades": 13
+    }
+  },
+  "edges": [
+    {
+      "pair_id": "15x34",
+      "source": "royal-and-state-activities",
+      "target": "political-newspaper",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.715,
+      "rationale": "Reports of royal and state activities furnished the core political content that political newspapers disseminated and commented upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.727,
+          "n_hits": 6,
+          "rationale": "Reports of royal and state activities furnished the core political content that political newspapers disseminated and commented upon."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.703,
+          "n_hits": 6,
+          "rationale": "The Neue Rheinische Zeitung’s political reporting on diplomatic negotiations, military movements and royal houses shows its content is shaped by the court and state activities it documents."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.16,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1737,
+      "granger_p": 0.821054,
+      "corroborated": false
+    },
+    {
+      "pair_id": "16x42",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.675,
+      "rationale": "The chronicles supply diplomatic and military reports that regional histories draw upon as source material.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.742,
+          "n_hits": 6,
+          "rationale": "The chronicles supply diplomatic and military reports that regional histories draw upon as source material."
+        },
+        "muse-glimmer-30b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.608,
+          "n_hits": 6,
+          "rationale": "Contemporary diplomatic-military periodicals collecting reports on missions, wars and finance provide the source material on which later comprehensive regional historical accounts of Poland and 1848 are built."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.3453,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1639,
+      "granger_p": 0.351086,
+      "corroborated": false
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.688,
+      "rationale": "Contemporary news digests supply the reports and data that historians later compile into regional historical accounts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.755,
+          "n_hits": 6,
+          "rationale": "Contemporary news digests supply the reports and data that historians later compile into regional historical accounts."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.62,
+          "n_hits": 6,
+          "rationale": "Beilagen and Staats- und Gelehrte Zeitung digests compile parliamentary, military and social reports, supplying the contemporary raw reports that enable later comprehensive regional historical accounts of 1848 Poland and similar periods."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2369,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1639,
+      "granger_p": 0.104107,
+      "corroborated": false
+    },
+    {
+      "pair_id": "22x62",
+      "source": "news-digest",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.662,
+      "rationale": "Contemporary news digests provide the primary source material (market, trade, policy reports) that later economic historians analyze.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.725,
+          "n_hits": 6,
+          "rationale": "Contemporary news digests provide the primary source material (market, trade, policy reports) that later economic historians analyze."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.6,
+          "n_hits": 6,
+          "rationale": "Periodical digests containing parliamentary finance debates, social statistics and gold reports supply contemporary economic data that can enable later historical studies of capital and markets."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2303,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1692,
+      "granger_p": 0.017197,
+      "corroborated": true
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.745,
+      "rationale": "Prussian state diplomatic and military expeditions to Ostasien produced travel accounts that formed the empirical basis for Asian area studies.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.767,
+          "n_hits": 6,
+          "rationale": "Prussian state diplomatic and military expeditions to Ostasien produced travel accounts that formed the empirical basis for Asian area studies."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.723,
+          "n_hits": 6,
+          "rationale": "State-sponsored royal expeditions and court reporting provide diplomatic access and documentation that make systematic Asian area studies possible, as shown by the Prussian Ostasien Expedition."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2833,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1696,
+      "granger_p": 0.149001,
+      "corroborated": false
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.744,
+      "rationale": "The Judas moral tracts explicitly use theological discussions, biblical wonders and divine justice, showing Christian theological content shaping the moral instruction works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.8,
+          "n_hits": 6,
+          "rationale": "Christian theological doctrines provide the necessary framework for moral and religious instruction works that teach sin, virtue, and divine punishment."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.688,
+          "n_hits": 6,
+          "rationale": "The Judas moral tracts explicitly use theological discussions, biblical wonders and divine justice, showing Christian theological content shaping the moral instruction works."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1436,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1616,
+      "granger_p": 0.000503,
+      "corroborated": true
+    },
+    {
+      "pair_id": "48x62",
+      "source": "newspaper-issue-compilation",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "confidence": 0.725,
+      "rationale": "The compilation of newspaper issues supplies contemporary economic data and reporting that historians of economics draw upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.783,
+          "n_hits": 6,
+          "rationale": "The compilation of newspaper issues supplies contemporary economic data and reporting that historians of economics draw upon."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.656,
+          "n_hits": 5,
+          "rationale": "St. Galler Volksblatt issues contain price indications, grain and bread price analyses and railway finance reports that provide contemporary economic data usable for economic history scholarship."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1472,
+      "temporal_check": "passed",
+      "year_min_source": 1659,
+      "year_min_target": 1692,
+      "granger_p": 0.10036,
+      "corroborated": false
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 0.9167,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.73,
+      "rationale": "Lutheran theological reforms reshaped the political arrangement between religious authorities and secular powers, as seen in Reformation-era conflicts documented in the church-state sources.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.77,
+          "n_hits": 5,
+          "rationale": "Lutheran theological reforms reshaped the political arrangement between religious authorities and secular powers, as seen in Reformation-era conflicts documented in the church-state sources."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.697,
+          "n_hits": 6,
+          "rationale": "Catechetical and sacramental theology and Lutheran critiques of papal power provide the doctrinal content that fuels the reform and Counter-Reformation disputes central to church-state relations."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3678,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1652,
+      "granger_p": 0.207002,
+      "corroborated": false
+    },
+    {
+      "pair_id": "29x62",
+      "source": "municipal-journalism-record",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.66,
+      "rationale": "Municipal journalism records supply financial, industrial, and administrative reports that provide the empirical data enabling regional economic history research.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.683,
+          "n_hits": 6,
+          "rationale": "Municipal journalism records supply financial, industrial, and administrative reports that provide the empirical data enabling regional economic history research."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.625,
+          "n_hits": 4,
+          "rationale": "Local newspaper records provide administrative, financial, railway and industrial reports that supply primary source material for economic historical study."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1504,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1692,
+      "granger_p": 0.003778,
+      "corroborated": true
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.712,
+      "rationale": "Periodic surveys of events supply the contemporaneous reporting that later regional historical accounts draw upon for their analysis.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.758,
+          "n_hits": 6,
+          "rationale": "Periodic surveys of events supply the contemporaneous reporting that later regional historical accounts draw upon for their analysis."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.643,
+          "n_hits": 4,
+          "rationale": "Regional historical accounts explicitly summarize Mitteilungen der Neuen Rheinischen Zeitung, showing contemporary periodical surveys provide source material for later historical compilations."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.075,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1639,
+      "granger_p": 0.081447,
+      "corroborated": false
+    },
+    {
+      "pair_id": "54x67",
+      "source": "christian-theology",
+      "target": "doctrinal-critique",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.762,
+      "rationale": "Doctrinal critique presupposes an existing body of Christian doctrine, catechisms and sacramental teaching to attack or defend.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.6667,
+          "direction_stability": 0.6667,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.762,
+          "n_hits": 4,
+          "rationale": "Christian theological writings provide the doctrinal content that doctrinal critiques engage with and criticize, influencing the critiques' focus."
+        },
+        "muse-glimmer-30b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.762,
+          "n_hits": 6,
+          "rationale": "Doctrinal critique presupposes an existing body of Christian doctrine, catechisms and sacramental teaching to attack or defend."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2003,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1620,
+      "granger_p": 0.625873,
+      "corroborated": false
+    },
+    {
+      "pair_id": "9x10",
+      "source": "village-social-dynamics",
+      "target": "human-longing-and-adversity",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.65,
+      "rationale": "Village social dynamics depict interpersonal relationships and moral conflicts that shape narratives of personal longing and adversity.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.675,
+          "n_hits": 6,
+          "rationale": "Village social dynamics depict interpersonal relationships and moral conflicts that shape narratives of personal longing and adversity."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.613,
+          "n_hits": 4,
+          "rationale": "Village social dynamics provide the ländliche Milieu and interpersonal conflicts in which personal Sehnsucht, Schuld, Krankheit and Liebesverwicklungen are enacted."
+        }
+      },
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1938,
+      "temporal_check": "passed",
+      "year_min_source": 1785,
+      "year_min_target": 1793,
+      "granger_p": 0.834865,
+      "corroborated": false
+    },
+    {
+      "pair_id": "52x65",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8889,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 4,
+      "confidence": 0.688,
+      "rationale": "Metallurgical processing supplied the metals essential for building structures, enabling advances in construction technology.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 0.8,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.75,
+          "n_hits": 4,
+          "rationale": "Metallurgical processing supplied the metals essential for building structures, enabling advances in construction technology."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.625,
+          "n_hits": 4,
+          "rationale": "Furni Philosophici handbooks on furnaces, distillation and metal separation provide the metallurgical processing knowledge that historically enables the building, engineering and construction debates in the evidence."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1973,
+      "temporal_check": "passed",
+      "year_min_source": 1603,
+      "year_min_target": 1652,
+      "granger_p": 0.153872,
+      "corroborated": false
+    },
+    {
+      "pair_id": "9x47",
+      "source": "horticulture-and-agriculture",
+      "target": "village-social-dynamics",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 4,
+      "confidence": 0.707,
+      "rationale": "Agricultural practices and land use underpin the economic base of village life, shaping social relationships, conflicts, and moral debates documented in village social dynamics works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        0.6667
+      ],
+      "judge_relations": [
+        "PRECONDITION_OF",
+        "ENABLES"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.738,
+          "n_hits": 4,
+          "rationale": "Agricultural practices and land use underpin the economic base of village life, shaping social relationships, conflicts, and moral debates documented in village social dynamics works."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.675,
+          "n_hits": 4,
+          "rationale": "Village social dynamics texts describe agrarian milieu and land use conflicts, indicating agricultural practice underpins village community life."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1501,
+      "temporal_check": "passed",
+      "year_min_source": 1616,
+      "year_min_target": 1785,
+      "granger_p": 0.001968,
+      "corroborated": true
+    }
+  ]
+}

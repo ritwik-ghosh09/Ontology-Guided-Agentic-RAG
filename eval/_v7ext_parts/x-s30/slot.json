@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s30",
+ "mode": "single-hop",
+ "parents": [
+  "political-news-compilations"
+ ],
+ "children": [
+  "political-news-compilations__0_election-reports",
+  "political-news-compilations__2_democracy-and-revolution"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Demokratische Pressekritik an der habsburgischen Aufspaltung und Ausschaltung südslawischer Führungsfiguren",
+ "anchor_terms": [
+  [
+   "Suplikaz"
+  ],
+  [
+   "Südslaven"
+  ],
+  [
+   "Illyrer"
+  ]
+ ],
+ "linking_entity": "Habsburgische Kontrolle südslawischer Führungsfiguren",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "political-news-compilations__0_election-reports": [
+   "dta_corpus/Zeitung/politik/nn_nrhz209_1849.md"
+  ],
+  "political-news-compilations__2_democracy-and-revolution": [
+   "dta_corpus/Zeitung/politik/nn_nrhz226_1849.md"
+  ]
+ },
+ "chunks": {
+  "political-news-compilations__0_election-reports": [
+   "dta_corpus/Zeitung/politik/nn_nrhz209_1849.md#24"
+  ],
+  "political-news-compilations__2_democracy-and-revolution": [
+   "dta_corpus/Zeitung/politik/nn_nrhz226_1849.md#26"
+  ]
+ },
+ "max_chunks": 4
+}

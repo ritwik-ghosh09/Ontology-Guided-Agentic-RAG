@@ -1,0 +1,482 @@
+{
+  "absolute": {
+    "preconditions:economic-history|A1": {
+      "item": "J1",
+      "n_claims": 24,
+      "n_supported": 17,
+      "n_unsupported": 7,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 5,
+      "note": ""
+    },
+    "causes:church-state-relations|B": {
+      "item": "J2",
+      "n_claims": 23,
+      "n_supported": 13,
+      "n_unsupported": 10,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 5,
+      "note": ""
+    },
+    "causes:regional-historical-accounts|B": {
+      "item": "J1",
+      "n_claims": 18,
+      "n_supported": 8,
+      "n_unsupported": 10,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 3,
+      "completeness": 4,
+      "note": ""
+    },
+    "effects:royal-and-state-activities|B": {
+      "item": "J2",
+      "n_claims": 32,
+      "n_supported": 13,
+      "n_unsupported": 19,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 4,
+      "note": ""
+    },
+    "preconditions:village-social-dynamics|A1": {
+      "item": "J1",
+      "n_claims": 22,
+      "n_supported": 14,
+      "n_unsupported": 8,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 5,
+      "completeness": 5,
+      "note": ""
+    },
+    "effects:metallurgy-and-technical-processes|A1": {
+      "item": "J2",
+      "n_claims": 20,
+      "n_supported": 6,
+      "n_unsupported": 14,
+      "n_link_claims_unsupported": 3,
+      "causal_structure": 3,
+      "completeness": 3,
+      "note": ""
+    },
+    "preconditions:doctrinal-critique|A1": {
+      "item": "J1",
+      "n_claims": 14,
+      "n_supported": 6,
+      "n_unsupported": 8,
+      "n_link_claims_unsupported": 3,
+      "causal_structure": 3,
+      "completeness": 3,
+      "note": ""
+    },
+    "preconditions:village-social-dynamics|A2": {
+      "item": "J2",
+      "n_claims": 17,
+      "n_supported": 6,
+      "n_unsupported": 11,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 4,
+      "completeness": 4,
+      "note": ""
+    },
+    "effects:horticulture-and-agriculture|B": {
+      "item": "J1",
+      "n_claims": 11,
+      "n_supported": 5,
+      "n_unsupported": 6,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "effects:horticulture-and-agriculture|A2": {
+      "item": "J1",
+      "n_claims": 19,
+      "n_supported": 8,
+      "n_unsupported": 11,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "effects:horticulture-and-agriculture|A1": {
+      "item": "J1",
+      "n_claims": 24,
+      "n_supported": 10,
+      "n_unsupported": 14,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "causes:regional-historical-accounts|A2": {
+      "item": "J2",
+      "n_claims": 18,
+      "n_supported": 6,
+      "n_unsupported": 12,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "causes:human-longing-and-adversity|B": {
+      "item": "J1",
+      "n_claims": 20,
+      "n_supported": 8,
+      "n_unsupported": 12,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 4,
+      "note": ""
+    },
+    "causes:political-newspaper|B": {
+      "item": "J2",
+      "n_claims": 11,
+      "n_supported": 4,
+      "n_unsupported": 7,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 4,
+      "note": ""
+    },
+    "preconditions:economic-history|B": {
+      "item": "J1",
+      "n_claims": 24,
+      "n_supported": 16,
+      "n_unsupported": 8,
+      "n_link_claims_unsupported": 1,
+      "causal_structure": 2,
+      "completeness": 4,
+      "note": ""
+    },
+    "causes:human-longing-and-adversity|A2": {
+      "item": "J2",
+      "n_claims": 13,
+      "n_supported": 4,
+      "n_unsupported": 9,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 4,
+      "note": ""
+    },
+    "preconditions:doctrinal-critique|B": {
+      "item": "J1",
+      "n_claims": 10,
+      "n_supported": 5,
+      "n_unsupported": 5,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 3,
+      "completeness": 4,
+      "note": ""
+    },
+    "effects:metallurgy-and-technical-processes|A2": {
+      "item": "J2",
+      "n_claims": 12,
+      "n_supported": 4,
+      "n_unsupported": 8,
+      "n_link_claims_unsupported": 1,
+      "causal_structure": 2,
+      "completeness": 4,
+      "note": ""
+    },
+    "preconditions:construction-and-technology|A1": {
+      "item": "J1",
+      "n_claims": 36,
+      "n_supported": 26,
+      "n_unsupported": 10,
+      "n_link_claims_unsupported": 7,
+      "causal_structure": 4,
+      "completeness": 5,
+      "note": ""
+    },
+    "preconditions:doctrinal-critique|A2": {
+      "item": "J2",
+      "n_claims": 16,
+      "n_supported": 13,
+      "n_unsupported": 3,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 5,
+      "completeness": 4,
+      "note": ""
+    },
+    "causes:political-newspaper|A2": {
+      "item": "J1",
+      "n_claims": 12,
+      "n_supported": 3,
+      "n_unsupported": 9,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "causes:regional-historical-accounts|A1": {
+      "item": "J2",
+      "n_claims": 20,
+      "n_supported": 6,
+      "n_unsupported": 14,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 3,
+      "completeness": 4,
+      "note": ""
+    },
+    "preconditions:construction-and-technology|A2": {
+      "item": "J1",
+      "n_claims": 26,
+      "n_supported": 12,
+      "n_unsupported": 14,
+      "n_link_claims_unsupported": 6,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "preconditions:village-social-dynamics|B": {
+      "item": "J2",
+      "n_claims": 7,
+      "n_supported": 7,
+      "n_unsupported": 0,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 5,
+      "completeness": 5,
+      "note": ""
+    },
+    "causes:human-longing-and-adversity|A1": {
+      "item": "J1",
+      "n_claims": 21,
+      "n_supported": 9,
+      "n_unsupported": 12,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "causes:church-state-relations|A1": {
+      "item": "J2",
+      "n_claims": 20,
+      "n_supported": 9,
+      "n_unsupported": 11,
+      "n_link_claims_unsupported": 7,
+      "causal_structure": 4,
+      "completeness": 5,
+      "note": ""
+    },
+    "effects:metallurgy-and-technical-processes|B": {
+      "item": "J1",
+      "n_claims": 26,
+      "n_supported": 11,
+      "n_unsupported": 15,
+      "n_link_claims_unsupported": 5,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "causes:church-state-relations|A2": {
+      "item": "J2",
+      "n_claims": 19,
+      "n_supported": 11,
+      "n_unsupported": 8,
+      "n_link_claims_unsupported": 1,
+      "causal_structure": 2,
+      "completeness": 3,
+      "note": ""
+    },
+    "effects:royal-and-state-activities|A1": {
+      "item": "J1",
+      "n_claims": 28,
+      "n_supported": 14,
+      "n_unsupported": 14,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 3,
+      "completeness": 3,
+      "note": ""
+    },
+    "effects:royal-and-state-activities|A2": {
+      "item": "J1",
+      "n_claims": 29,
+      "n_supported": 17,
+      "n_unsupported": 12,
+      "n_link_claims_unsupported": 0,
+      "causal_structure": 3,
+      "completeness": 3,
+      "note": ""
+    }
+  },
+  "pairwise": {
+    "causes:human-longing-and-adversity|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "effects:metallurgy-and-technical-processes|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:regional-historical-accounts|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:human-longing-and-adversity|B_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "preconditions:doctrinal-critique|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "effects:metallurgy-and-technical-processes|B_vs_A1|xsecond": {
+      "better": "2",
+      "reason": ""
+    },
+    "effects:horticulture-and-agriculture|B_vs_A1|xsecond": {
+      "better": "1",
+      "reason": "Answer 1 provides a more comprehensive and structured description of the effects, with all claims supported by the cited passages."
+    },
+    "preconditions:village-social-dynamics|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": "Both answers are identical and fully supported by the passages."
+    },
+    "causes:church-state-relations|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": "Both answers are identical and equally supported by the passages."
+    },
+    "causes:regional-historical-accounts|B_vs_A1|xsecond": {
+      "better": "2",
+      "reason": "Answer 2 provides claims that are more directly supported by the cited passages, whereas Answer 1 includes a slightly less direct inference about local authorities organizing festivities."
+    },
+    "effects:horticulture-and-agriculture|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": "Both answers are identical and equally supported by the passages."
+    },
+    "preconditions:doctrinal-critique|B_vs_A1|xsecond": {
+      "better": "2",
+      "reason": "Answer 2 provides a clear, precondition-focused structure with all claims directly supported by the cited passages, whereas Answer 1 includes an unsupported inference about printing technology."
+    },
+    "causes:political-newspaper|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": "Both answers are identical and equally supported by the passages."
+    },
+    "preconditions:construction-and-technology|B_vs_A1|xfirst": {
+      "better": "1",
+      "reason": "Answer 1 provides a clear, well-supported structure focusing on technical and scientific preconditions, while Answer 2 includes an unsupported claim about hydraulic presszylinder in walzwerken in the 1850s and adds less relevant financial/administrative details."
+    },
+    "preconditions:construction-and-technology|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "preconditions:economic-history|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "preconditions:village-social-dynamics|B_vs_A1|xfirst": {
+      "better": "2",
+      "reason": "Answer 2 avoids unsupported claims about surplus and infrastructure, while Answer 1 includes unsupported claims about surplus being necessary and extrapolates infrastructure claims not directly supported by the passages."
+    },
+    "causes:political-newspaper|B_vs_A1|xfirst": {
+      "better": "2",
+      "reason": "Answer 2's claims are more directly supported by the passages and avoid overstating with market terminology, while maintaining a clear causal structure."
+    },
+    "causes:church-state-relations|B_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "preconditions:construction-and-technology|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:regional-historical-accounts|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "effects:royal-and-state-activities|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "preconditions:village-social-dynamics|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:political-newspaper|B_vs_A1|xsecond": {
+      "better": "1",
+      "reason": ""
+    },
+    "preconditions:doctrinal-critique|B_vs_A1|xfirst": {
+      "better": "1",
+      "reason": "Answer 1 provides clear precondition-based explanations with all claims directly supported by the cited passages, whereas Answer 2 includes unsupported inferences about the spread of printed books and the rise of a lay public lacking direct textual basis."
+    },
+    "preconditions:doctrinal-critique|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "preconditions:construction-and-technology|B_vs_A1|xsecond": {
+      "better": "1",
+      "reason": ""
+    },
+    "preconditions:village-social-dynamics|B_vs_A1|xsecond": {
+      "better": "1",
+      "reason": "Answer 1 provides a clear, well-structured response covering political/administrative, material/social, and moral-pedagogical preconditions, with each claim directly supported by the cited passages. Answer 2 includes a claim about public infrastructure that is not directly supported by the passages (passage [4] concerns urban workers' housing, not Dorfgemeinschaftsleben)."
+    },
+    "causes:political-newspaper|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": "Both answers are identical, offering the same causal analysis (democratic mandate, political content, distribution networks, reaction to crisis) with appropriate passage citations; neither is superior to the other."
+    },
+    "causes:church-state-relations|B_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:human-longing-and-adversity|B_vs_A1|xsecond": {
+      "better": "2",
+      "reason": ""
+    },
+    "effects:metallurgy-and-technical-processes|B_vs_A1|xfirst": {
+      "better": "1",
+      "reason": ""
+    },
+    "causes:church-state-relations|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": ""
+    },
+    "effects:royal-and-state-activities|B_vs_A1|xfirst": {
+      "better": "1",
+      "reason": "Answer 1 provides a more detailed and structured analysis of effects, with all claims properly supported by the cited passages."
+    },
+    "preconditions:economic-history|A2_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": "Both answers are identical and equally well-supported."
+    },
+    "effects:royal-and-state-activities|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:human-longing-and-adversity|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": ""
+    },
+    "causes:regional-historical-accounts|B_vs_A1|xfirst": {
+      "better": "tie",
+      "reason": "Both answers list the same set of causes with appropriate citations; neither shows superior support or structure."
+    },
+    "effects:royal-and-state-activities|B_vs_A1|xsecond": {
+      "better": "1",
+      "reason": "Answer 1 explicitly links each mechanism to its stabilizing or destabilizing effect on political stability in a clear table format, providing a more direct response to the causal‑type question."
+    },
+    "effects:horticulture-and-agriculture|B_vs_A1|xfirst": {
+      "better": "1",
+      "reason": "Answer 1 provides fully supported claims; Answer 2 includes an unsupported claim about regional differences."
+    },
+    "effects:metallurgy-and-technical-processes|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": "Both answers are identical and contain the same minor inaccuracy regarding Geschütze numbers."
+    },
+    "preconditions:economic-history|B_vs_A1|xsecond": {
+      "better": "1",
+      "reason": "Answer 1 provides a clearer, more granular structure of six distinct preconditions each directly supported by the cited passages, while Answer 2 groups them into four broader categories, making the linkage less explicit."
+    },
+    "effects:horticulture-and-agriculture|A2_vs_A1|xsecond": {
+      "better": "tie",
+      "reason": "Both answers are identical in content and citation support, so neither is superior."
+    },
+    "preconditions:economic-history|B_vs_A1|xfirst": {
+      "better": "1",
+      "reason": "Answer 1 provides a clear structure of societal and political preconditions, with all claims directly supported by the cited passages, whereas Answer 2 includes some points that are less directly supported or inferential."
+    }
+  }
+}

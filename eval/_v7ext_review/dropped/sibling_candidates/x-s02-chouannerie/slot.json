@@ -1,0 +1,46 @@
+{
+ "slot_id": "x-s02",
+ "mode": "single-hop",
+ "parents": [
+  "news-digest"
+ ],
+ "children": [
+  "news-digest__1_news-compilation",
+  "news-digest__3_political-reporting"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Chouannerie an der Loire: amtliche Beschwichtigung, private Aufstandswarnung und Gefecht bei Segre",
+ "anchor_terms": [
+  [
+   "Vitre",
+   "Vitré"
+  ],
+  [
+   "Chouans",
+   "Chonans"
+  ],
+  [
+   "Loire"
+  ]
+ ],
+ "linking_entity": "Chouannerie an der Loire und Gefecht bei Segre",
+ "linking_entity_kind": "event",
+ "docs": {
+  "news-digest__1_news-compilation": [
+   "dta_corpus/Zeitung/politik/hc_1330606_1832.md"
+  ],
+  "news-digest__3_political-reporting": [
+   "dta_corpus/Zeitung/politik/hc_1381306_1832.md"
+  ]
+ },
+ "chunks": {
+  "news-digest__1_news-compilation": [
+   "dta_corpus/Zeitung/politik/hc_1330606_1832.md#1"
+  ],
+  "news-digest__3_political-reporting": [
+   "dta_corpus/Zeitung/politik/hc_1381306_1832.md#2"
+  ]
+ },
+ "max_chunks": 4
+}

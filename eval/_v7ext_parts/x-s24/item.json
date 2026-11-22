@@ -1,0 +1,108 @@
+{
+ "slot_id": "x-s24",
+ "reasoning_type": "inference",
+ "question": "Wie begründet Zur Lehre vom Lichtsinne bei Rotgrünblindheit die Gegenfarben Rot und Grün, und warum kritisiert der Grundriss der Psychologie die Annahme über Farbenbenennungen und die Analogie zwischen Zersetzung und Restitution bei Gegenfarben sowie Hell und Dunkel?",
+ "steps": [
+  {
+   "question": "Wie untersucht Hering in Zur Lehre vom Lichtsinne die physiologischen Grundlagen der Farbwahrnehmung, Rotgrünblindheit und die Gegenfarben Rot und Grün?",
+   "answer": "Die Lehre vom Lichtsinne erklärt die sogenannte Rotblindheit als Rotgrünblindheit, bei der die rotgrüne Sehsubstanz fehlt oder ihre Wirkung unter die Wahrnehmungsschwelle sinkt. Rot und Grün erscheinen dann farblos, während die übrigen Eindrücke mit Gelb, Blau, Schwarz und Weiß erklärt werden.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Rotgrünblinder",
+     "Rotgrünblindheit"
+    ],
+    [
+     "Rot"
+    ],
+    [
+     "Grün"
+    ],
+    [
+     "Gegenfarben"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Was man jetzt einen Rotblinden nennt, ist vielmehr ein Rotgrünblinder, d."
+    }
+   ]
+  },
+  {
+   "question": "Wie beurteilt Wundts systematischer Grundriss der empirischen Psychologie die Vier-Grundfarben-Hypothese, Gegenfarben und photochemische Zersetzung und Restitution?",
+   "answer": "Die Herleitung der Vier-Grundfarben-Hypothese aus der Bedeutung der Farbenbenennungen wird kritisiert. Einfache Lichtempfindungen verbinden monochromatische und chromatische Prozesse. Die Gleichsetzung der Gegenfarben mit Hell/Dunkel und Zersetzung/Restitution wird verworfen.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Gegenfarben"
+    ],
+    [
+     "Zersetzung"
+    ],
+    [
+     "Restitution"
+    ],
+    [
+     "Hell"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Das einzige, was sich nach dem Stand unserer heutigen Kenntnisse aussagen lässt ist also, dass jede einfache Lichtempfindung physiologisch auf der Verbindung zweier photochemischer Prozesse beruht, eines monochromatischen, der sich wieder aus einer bei größerer Lichtstärke überwiegenden Zersetzung und aus einer bei schwächerem Licht vorwaltenden Restitution zusammensetzt, und eines chromatischen, welcher sich derart stufenweise verändert, dass die ganze Folge der photochemischen Farbenzersetzungen einen Kreisprozess bildet, in dem sich die Zersetzungsproducte je zweier relativ entferntester Stufen wechselseitig neutralisieren."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die überdies von den Anhängern der vier Grundfarben gemachte Annahme, die zwei Gegenfarben verhielten sich hierbei vollkommen wie Hell und Dunkel bei der farblosen Erregung, die eine der Gegenfarben beruhe also auf einer photochemischen Zersetzung (Dissimilation), die andere auf einer Restitution (Assimilation), ist eine Analogie, die mit den tatsächlichen Verhältnissen im Widerspruch steht."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Oder man geht von der psychologisch unhaltbaren Annahme aus, die Farbenbenennungen seien nicht aus dem Einfluss bestimmter äußerer Objekte, sondern aus der realen Bedeutung der entsprechenden Empfindungen hervorgegangen (s."
+    }
+   ]
+  },
+  {
+   "question": "Wie begründet Zur Lehre vom Lichtsinne bei Rotgrünblindheit die Gegenfarben Rot und Grün, und warum kritisiert der Grundriss der Psychologie die Annahme über Farbenbenennungen und die Analogie zwischen Zersetzung und Restitution bei Gegenfarben sowie Hell und Dunkel?",
+   "answer": "Die Kritik betrifft damit sowohl die Begründung der Vier-Grundfarben-Hypothese als auch die behauptete vollständige Analogie ihrer Gegenprozesse.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Lehre vom Lichtsinne erklärt die sogenannte Rotblindheit als Rotgrünblindheit, bei der die rotgrüne Sehsubstanz fehlt oder ihre Wirkung unter die Wahrnehmungsschwelle sinkt [1]. Rot und Grün erscheinen dann farblos, während die übrigen Eindrücke mit Gelb, Blau, Schwarz und Weiß erklärt werden [1]. Der Grundriss der Psychologie kritisiert die Annahme, Farbenbenennungen beruhten auf der realen Bedeutung entsprechender Empfindungen statt auf dem Einfluss äußerer Objekte [3]. Mit dieser Annahme werde die Zuordnung der Gegenpaare Rot und Grün sowie Gelb und Blau als Substrate der Farbenempfindungen begründet [3]. Er beschreibt einfache Lichtempfindungen durch das Zusammenwirken monochromatischer und chromatischer photochemischer Prozesse [2]. Die zusätzliche Annahme, zwei Gegenfarben verhielten sich wie Hell und Dunkel und beruhten jeweils auf Zersetzung beziehungsweise Restitution, widerspreche den tatsächlichen Verhältnissen [2]. Die Kritik betrifft damit sowohl die Begründung der Vier-Grundfarben-Hypothese als auch die behauptete vollständige Analogie ihrer Gegenprozesse [1][2][3].",
+ "key_points": [
+  {
+   "point": "Die Lehre vom Lichtsinne deutet Rotblindheit als Störung der rotgrünen Sehsubstanz.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Vier-Grundfarben-Hypothese setzt Rot/Grün und Gelb/Blau gegenüber.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Wundt beschreibt monochromatische und chromatische photochemische Prozesse.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Er verwirft die vollständige Analogie von Gegenfarben mit Hell/Dunkel und Zersetzung/Restitution.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Annahme über den Ursprung der Farbenbenennungen wird ausdrücklich kritisiert.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Herings Gegenfarbentheorie",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

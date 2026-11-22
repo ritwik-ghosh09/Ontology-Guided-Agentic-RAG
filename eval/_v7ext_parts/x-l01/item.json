@@ -1,0 +1,127 @@
+{
+ "slot_id": "x-l01",
+ "reasoning_type": "inference",
+ "question": "Wie gibt die Catechismus-Milch über das Abendmahl die Einwände Zwinglis und Oecolampads gegen Luthers „das ist mein Leib“ beim Marburger Religionsgespräch wieder, die sich auf die natürliche Eigenschaft des Leibes Christi stützten, und was folgt daraus für das oberländische Bündnis, über das man danach in Schleiz beriet?",
+ "steps": [
+  {
+   "question": "Wie behandelt die Catechismus-Milch in ihrer Lehre vom Sakrament des Abendmahls die Frage nach dem Leib Christi, die Zwingli und Oecolampad beim Marburger Religionsgespräch gegen Luther aufwarfen?",
+   "answer": "Luther hatte Gottes Wort, den klaren Buchstaben „das ist mein Leib“, für sich; Zwingli und Oecolampad setzten dem neben dem 6. Kapitel Johannis die natürliche Eigenschaft des Leibes Christi entgegen, nach der ein Leib an einem Ort sein müsse. Die Katechismus-Erklärung fragt daher, ob die Einsetzungsworte nach dem Buchstaben oder figürlich zu verstehen seien.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "der einfältige Lntherus hatte für sich Gottes Wort/ den klaren Buchstaben/ das ist mein Leib/ dem Zvvinglius und Oecolampadius, nächst dem 6. Cap. Johannis/ de quo proxime, opponiert die natürliche Eigenschaft des Leibs Christi"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "quod nobis similis sit Christus, corpus in loco esse oportere"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "auf die Wort der Einsetzung Christi/ ob sie nach dem Buchstaben oder figürlicher weiß zu verstehen"
+    }
+   ],
+   "constraints": [
+    [
+     "Zwingl",
+     "Zvvingl"
+    ],
+    [
+     "Oecolampad"
+    ],
+    [
+     "natürliche Eigenschaft"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verlief der Streit der Reformatoren über das Abendmahl beim Marburger Religionsgespräch, und welche politischen Folgen hatte er für das von Landgraf Philipp erstrebte Bündnis mit den Oberländischen?",
+   "answer": "Zwingli führte die figürliche Bedeutung des „Ist“, das 6. Kapitel Johannis und die Unmöglichkeit an, dass ein Leib an mehr als einem Ort sei; Luther hatte die Worte „das ist mein Leib“ vor sich auf die Tafel geschrieben und blieb dabei, dass man an Gottes Worten nicht deuteln dürfe. Man einigte sich nicht darüber, ob der wahre Leib leiblich im Brot sei; der politische Zweck des Landgrafen Philipp blieb verfehlt, und in Schleiz beschloss man, dass zur gegenseitigen Verteidigung vollkommene Einheit des Glaubens gehöre.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "die figürliche Bedeutung des Ist in anderen Stellen, die Erläuterung, die Christus im 6ten Kapitel Johannis selbst gebe"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "endlich die Unmöglichkeit, daß ein Leib anders als an Einem Ort sei"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "er blieb dabei, daß das Gottes Worte seien, an denen man nicht deuteln müsse"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "nur über die Eine Frage kann man sich nicht vereinigen, ob dieser wahre Leib nun auch leiblich im Brote sei"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "der politische Zweck dagegen, den Landgraf Philipp im Auge gehabt, wie er von dem Moment geboten wurde, war und blieb verfehlt"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Man wurde eins, daß eine vollkommene Einheit des Glaubens dazu gehöre, wenn man sich gegenseitig verteidigen wolle"
+    }
+   ],
+   "constraints": [
+    [
+     "Marburg"
+    ],
+    [
+     "Schleiz"
+    ],
+    [
+     "Oberländ"
+    ]
+   ]
+  },
+  {
+   "question": "Was folgt aus beiden Darstellungen für das oberländische Bündnis, über das man nach dem Marburger Religionsgespräch in Schleiz beriet?",
+   "answer": "Beide zeigen dieselbe unüberbrückbare Lehrdifferenz: Luther hielt am Buchstaben „das ist mein Leib“ fest, Zwingli und Oecolampad am Argument, ein Leib müsse an einem Ort sein. Weil Luther diese Differenz nicht als bloß theologische Frage gelten ließ, wurde sie politisch wirksam: Ohne Einheit des Glaubens kam das Verteidigungsbündnis nicht zustande, die Lehrfrage entschied über das Bündnis."
+  }
+ ],
+ "answer": "Die Catechismus-Milch über das Abendmahl berichtet zum Marburger Religionsgespräch, Luther habe Gottes Wort, den klaren Buchstaben „das ist mein Leib“, für sich gehabt, während Zwingli und Oecolampad ihm neben dem 6. Kapitel Johannis die natürliche Eigenschaft des Leibes Christi entgegengesetzt hätten [1]. Beide hätten darauf beharrt, dass Christus einen wahren, uns ähnlichen Leib habe und ein Leib an einem Ort sein müsse; die Catechismus-Milch setzt dem die Frage entgegen, ob die Einsetzungsworte nach dem Buchstaben oder figürlich zu verstehen seien [1]. Die Deutsche Geschichte im Zeitalter der Reformation zeigt dieselbe Frontstellung: Zwingli führte die figürliche Bedeutung des „Ist“, das 6. Kapitel Johannis und die Unmöglichkeit an, dass ein Leib an mehr als einem Ort sei, Luther aber hatte „das ist mein Leib“ vor sich auf die Tafel geschrieben und blieb dabei, dass man an diesen Gottesworten nicht deuteln dürfe [2]. In Marburg einigte man sich über die Glaubensartikel bis auf die eine Frage, ob der wahre Leib auch leiblich im Brot sei, und Luther verweigerte die Anerkennung als eine einzige Gemeinschaft [3]. Der politische Zweck, den Landgraf Philipp mit dem Gespräch verfolgte, blieb deshalb verfehlt; in Schleiz beschloss man, dass zur gegenseitigen Verteidigung eine vollkommene Einheit des Glaubens gehöre und niemand in die Verbindung aufgenommen werde, der in einem Artikel abweiche [3]. Daraus folgt, dass die in beiden Werken beschriebene Lehrdifferenz über die Einsetzungsworte das oberländische Bündnis verhinderte: Die Glaubensfrage wurde zur Bedingung des politischen Bündnisses [1][3].",
+ "key_points": [
+  {
+   "point": "Nach der Catechismus-Milch hielt Luther in Marburg am klaren Buchstaben „das ist mein Leib“ fest.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Zwingli und Oecolampad beriefen sich auf Johannes 6 und die natürliche Eigenschaft des Leibes Christi: ein Leib müsse an einem Ort sein.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Luther schrieb „das ist mein Leib“ auf die Tafel und ließ an Gottes Worten nicht deuteln; uneinig blieb man über die leibliche Gegenwart im Brot.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Der politische Zweck des Landgrafen Philipp blieb verfehlt.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "In Schleiz wurde vollkommene Einheit des Glaubens zur Bedingung gegenseitiger Verteidigung; die Lehrdifferenz verhinderte das Bündnis mit den Oberländischen.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Der Abendmahlsstreit um „das ist mein Leib“ beim Marburger Gespräch und seine Folgen für das protestantische Bündnis",
+ "person_names": [
+  "Zwingli",
+  "Oecolampad",
+  "Luther",
+  "Philipp"
+ ],
+ "rationale": "The Lutheran catechism explanation (source side) reports the Marburg dispute over the words of institution; the later history (target side) narrates the same dispute and how the doctrinal split defeated the Landgrave's alliance, so the doctrine shaped the church-state conflict along the INFLUENCES link."
+}

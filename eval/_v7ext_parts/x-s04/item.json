@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-s04",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich die mikroskopischen Untersuchungen der 1830er Jahre und das systematische Landwirtschaftslehrbuch der 1870er Jahre bei Zellenkernen und Entwicklungsstufen unwillkürlicher Muskeln sowie der Zerlegung quergestreifter Fasern durch Alkohol und Säuren?",
+ "steps": [
+  {
+   "question": "Wie ordnet das systematische Lehrbuch der Tierzucht und Landwirtschaft seine Gegenstände nach einem einheitlichen Schema, insbesondere Arten, Merkmale und Eigenschaften willkürlicher und unwillkürlicher Muskelfasern?",
+   "answer": "Krafft unterscheidet Quer- und Längsstreifung. Alkohol und verdünnte Säuren zerlegen Fasern entlang unterschiedlicher Richtungen.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Nach dem Kochen in Alkohol zerfallen die Muskelfasern, entsprechend der Längsstreifung, in Längsfasern, Primitivfasern, und nach dem Kochen in verdünnten Säuren, entsprechend der Querstreifung, in Querscheiben."
+    }
+   ],
+   "constraints": [
+    [
+     "Muskelfasern",
+     "quergestreifter Fasern"
+    ],
+    [
+     "Alkohol"
+    ],
+    [
+     "Säuren"
+    ],
+    [
+     "Muskeln"
+    ]
+   ]
+  },
+  {
+   "question": "Wie untersucht Schwanns Mikroskopische Untersuchungen die zelluläre Entwicklung, Zellenkerne und Entstehung unwillkürlicher Muskelbündel im Vergleich zu willkürlichen Muskeln?",
+   "answer": "Zellenkerne stützen die Zuordnung unwillkürlicher Fasern zu Primitivbündeln. Schwann deutet fehlende feinere Fasern als tiefere Entwicklungsstufe.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Zellenkerne haben die unwillkürlichen Muskeln ebenfalls, und diese beweisen, dass die Fasern, welche die unwillkürlichen Muskeln zusammensetzen, nicht etwa den Primitivfasern der willkürlichen Muskeln, sondern den Primitivbündeln entsprechen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Sie bleiben in diesem Punkte auf einer tieferen Entwicklungsstufe stehen, als die willkürlichen Muskelfasern."
+    }
+   ],
+   "constraints": [
+    [
+     "Zellenkerne"
+    ],
+    [
+     "Entwicklungsstufe"
+    ],
+    [
+     "Muskeln"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die mikroskopischen Untersuchungen der 1830er Jahre und das systematische Landwirtschaftslehrbuch der 1870er Jahre bei Zellenkernen und Entwicklungsstufen unwillkürlicher Muskeln sowie der Zerlegung quergestreifter Fasern durch Alkohol und Säuren?",
+   "answer": "Der frühere Vergleich argumentiert somit über Zellkerne und Entwicklung, während die spätere systematische Darstellung die sichtbare Gliederung und deren chemische Zerlegung hervorhebt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die mikroskopischen Untersuchungen der 1830er Jahre nehmen die Zellenkerne als Beleg dafür, dass die Fasern unwillkürlicher Muskeln den Primitivbündeln und nicht den feineren Primitivfasern willkürlicher Muskeln entsprechen [2]. Ihre fehlende oder unvollkommene Längsstreifung wird als Verbleiben auf einer tieferen Entwicklungsstufe gedeutet [2]. Das Landwirtschaftslehrbuch der 1870er Jahre beschreibt dagegen die deutliche Querstreifung und schwächere Längsstreifung der Muskelfasern [1]. Kochen in Alkohol zerlegt sie demnach in Längs- beziehungsweise Primitivfasern, Kochen in verdünnten Säuren in Querscheiben [1]. Der frühere Vergleich argumentiert somit über Zellkerne und Entwicklung, während die spätere systematische Darstellung die sichtbare Gliederung und deren chemische Zerlegung hervorhebt [1][2].",
+ "key_points": [
+  {
+   "point": "Zellenkerne stützen die Zuordnung unwillkürlicher Fasern zu Primitivbündeln.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Schwann deutet fehlende feinere Fasern als tiefere Entwicklungsstufe.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Krafft unterscheidet Quer- und Längsstreifung.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Alkohol und verdünnte Säuren zerlegen Fasern entlang unterschiedlicher Richtungen.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Vergleich der Struktur und zellulären Entwicklung willkürlicher und unwillkürlicher Muskelfasern",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

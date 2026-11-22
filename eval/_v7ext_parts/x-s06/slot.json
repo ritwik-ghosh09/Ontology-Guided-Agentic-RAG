@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-s06",
+ "mode": "single-hop",
+ "parents": [
+  "horticulture-and-agriculture"
+ ],
+ "children": [
+  "horticulture-and-agriculture__0_plant-science",
+  "horticulture-and-agriculture__1_garden-literature"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Praktische Eigenschaften und handwerkliche Nutzung von Hartriegel, Hasel, Spilbaum und Buche",
+ "anchor_terms": [
+  [
+   "Hartriegel",
+   "Cornus"
+  ],
+  [
+   "Hasel",
+   "Corylus"
+  ],
+  [
+   "Spilbaum",
+   "Spillbaum",
+   "Evonymus"
+  ],
+  [
+   "Buche",
+   "Fagus",
+   "Büge"
+  ]
+ ],
+ "linking_entity": "Hartriegel, Hasel und Spilbaum als Nutzholz",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "horticulture-and-agriculture__0_plant-science": [
+   "dta_corpus/Wissenschaft/physica/gleditsch_abhandlungen03_1789.md"
+  ],
+  "horticulture-and-agriculture__1_garden-literature": [
+   "dta_corpus/Wissenschaft/physica/elssholtz_gartenbaw_1666.md"
+  ]
+ },
+ "chunks": {
+  "horticulture-and-agriculture__0_plant-science": [
+   "dta_corpus/Wissenschaft/physica/gleditsch_abhandlungen03_1789.md#115"
+  ],
+  "horticulture-and-agriculture__1_garden-literature": [
+   "dta_corpus/Wissenschaft/physica/elssholtz_gartenbaw_1666.md#600"
+  ]
+ },
+ "max_chunks": 4
+}

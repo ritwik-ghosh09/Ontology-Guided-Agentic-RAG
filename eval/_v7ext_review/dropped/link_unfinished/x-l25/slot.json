@@ -1,0 +1,51 @@
+{
+ "slot_id": "x-l25",
+ "mode": "link",
+ "parents": [
+  "political-newspaper",
+  "1848-49-revolutionary-reportage"
+ ],
+ "children": [
+  "political-newspaper__1_democratic-political-newspaper",
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Hinrichtung des Leipziger Abgeordneten Robert Blum in Wien im November 1848 und ihre Bewertung als Verletzung der Rechte der Reichsversammlung",
+ "anchor_terms": [
+  [
+   "Blum"
+  ],
+  [
+   "Leipzig"
+  ],
+  [
+   "Wien"
+  ],
+  [
+   "erschossen",
+   "zum Tode verurteilt",
+   "Pulver und Blei",
+   "Tötung"
+  ]
+ ],
+ "linking_entity": "Robert Blum",
+ "linking_entity_kind": "event",
+ "docs": {
+  "political-newspaper__1_democratic-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz180_1848.md"
+  ],
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": [
+   "dta_corpus/Zeitung/politik/nn_nrhz147i_1848.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "political-newspaper__1_democratic-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz180_1848.md#13"
+  ],
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": [
+   "dta_corpus/Zeitung/politik/nn_nrhz147i_1848.md#33"
+  ]
+ }
+}

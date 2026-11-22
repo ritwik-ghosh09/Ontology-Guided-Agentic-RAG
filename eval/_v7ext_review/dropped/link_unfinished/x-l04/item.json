@@ -1,0 +1,112 @@
+{
+ "slot_id": "x-l04",
+ "reasoning_type": "compositional",
+ "question": "Was erreichten die kaiserlichen Gesandten auf dem Konzil gegen den Widerstand der Spanier mit ihren Forderungen nach der Priesterehe, nach einer Reform der Kardinäle und nach derjenigen Gewährung, um die sich ein Kaiser laut seinem in der Catechismus-Milch angeführten Brief an einen Papst in Trient bemüht hatte?",
+ "steps": [
+  {
+   "question": "Worum bemühte sich ein Kaiser nach seinem in einer Katechismus-Erklärung zum Sakrament des Abendmahls angeführten Brief an einen Papst, als in Trient das Konzil tagte, und was erhoffte er sich davon?",
+   "answer": "Ferdinand I. schreibt an Papst Pius IV., er habe sich, als in Trient das Ökumenische Konzil tagte, um die Konzession des Kelches bemüht, weil sie zur Rückführung der Abgefallenen und Irrenden und zur Wiederherstellung von Einheit und Frieden der Kirche sehr nützlich sei.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "insonderheit die Klage Ferdinandi I. Imper. Rom. der in seinen Briefen an Papst Pium IV. unter anderen also schreibt:"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "cum proxime celebraretur Tridenti Sacrum Oecumenicum Konsilium, ut ageremus & laboraremus pro concessione calicis"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "plurimum momenti allaturam in specie ad reductionem lapsorum & errantium, nec non ad faciendum jam tandem utile principium restaurandae unitatis & pacis Ecclesiae"
+    }
+   ],
+   "constraints": [
+    [
+     "Papst"
+    ],
+    [
+     "Trient",
+     "Tridenti"
+    ],
+    [
+     "Konzil",
+     "Konsilium"
+    ]
+   ]
+  },
+  {
+   "question": "Was forderten die kaiserlichen Gesandten laut einer Darstellung der päpstlichen Macht und kirchlichen Reformen auf dem Konzil neben dem #1 und der Priesterehe, etwa eine Reform der Kardinäle, und was wurde gegen den Widerstand der Spanier erreicht?",
+   "answer": "Die Gesandten verlangten eine Reform des Papstes, der Kurie, der Kardinalsernennung und des Konklaves; Ferdinand forderte außerdem die Erlaubnis des Kelches und der Priesterehe, Nachlass der Fasten, Armenschulen, deutsche Kirchengesänge und eine Klosterreform. Die Spanier verdammten Laienkelch und Priesterweihe; auf dem Konzil kam es zu keinem Zugeständnis, durchgesetzt wurde nur, dass die Erlaubnis dem Papst anheimgestellt wurde.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Das Konsilium müsse sowohl die Ernennung der Kardinäle als das Konklave reformieren."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Aber überdies forderte er die Erlaubnis des Kelches und der Priesterehe, für einige seiner Untertanen Nachlaß der Fasten, die Errichtung von Schulen für die Armen"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Laienkelch und Priesterweihe verdammten sie auf das lebhafteste; und wenigstens auf dem Konsilium konnte es zu keinem Zugeständnis in dieser Hinsicht gebracht werden: nur die Heimstellung der Erlaubnis an den Papst wurde durchgesetzt"
+    }
+   ],
+   "constraints": [
+    [
+     "Spanier"
+    ],
+    [
+     "Priesterehe",
+     "Priesterweihe"
+    ],
+    [
+     "Kardinäle",
+     "Kardinal"
+    ],
+    [
+     "Kelch",
+     "Laienkelch"
+    ]
+   ]
+  }
+ ],
+ "common_topic": "Die Forderung des Laienkelchs durch Ferdinand I. auf dem Konzil von Trient",
+ "person_names": [],
+ "rationale": "The Lutheran catechism explanation (source side) quotes Emperor Ferdinand I's letter to Pius IV on his lobbying for the lay chalice at Trent as evidence for communion in both kinds; the later history of the papacy (target side) narrates the imperial demands at the council and their outcome, so the doctrinal question leads to the church-state negotiation along the INFLUENCES link; the target work is reached only through the event.",
+ "answer": "In der Catechismus-Milch wird die Klage Kaiser Ferdinands I. angeführt, der in seinen Briefen an Papst Pius IV. schreibt, er habe sich, als in Trient das Ökumenische Konzil tagte, um die Konzession des Kelches bemüht [1]. Er erwartete davon großen Nutzen für die Rückführung der Abgefallenen und Irrenden und für die Wiederherstellung von Einheit und Frieden der Kirche [1]. Auf dem Konzil reichten die kaiserlichen Gesandten Artikel ein, nach denen sich auch der Papst einer Reform seiner Person, seines Staates und seiner Kurie unterwerfen und das Konzil Kardinalsernennung und Konklave reformieren sollte [2]. Ferdinand forderte überdies die Erlaubnis des Kelches und der Priesterehe, Nachlass der Fasten, Schulen für die Armen, deutsche Kirchengesänge und eine Reform der Klöster [2]. Die Spanier verdammten Laienkelch und Priesterweihe auf das lebhafteste, so dass es auf dem Konzil zu keinem Zugeständnis kam [3]. Durchgesetzt wurde nur, dass die Erlaubnis dem Papst anheimgestellt wurde [3]. Ferdinands Bemühen um den Kelch blieb in Trient also ohne Beschluss und führte zur Entscheidung durch den Papst, an den er sich in seinem Brief wandte [1][3].",
+ "key_points": [
+  {
+   "point": "Ferdinand I. bemühte sich laut seinem Brief an Pius IV. in Trient um die Konzession des Kelches, zur Rückführung der Abgefallenen und Einheit der Kirche.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die kaiserlichen Gesandten forderten eine Reform von Papst, Kurie, Kardinalsernennung und Konklave.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Ferdinand verlangte Kelch, Priesterehe, Fastennachlass, Armenschulen, deutsche Kirchengesänge und Klosterreform.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Spanier verdammten Laienkelch und Priesterweihe; auf dem Konzil gab es kein Zugeständnis.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Erreicht wurde nur, dass die Erlaubnis dem Papst anheimgestellt wurde.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "bridge": "Kelch"
+}

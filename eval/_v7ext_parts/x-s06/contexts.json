@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/gleditsch_abhandlungen03_1789.md#115",
+  "file": "dta_corpus/Wissenschaft/physica/gleditsch_abhandlungen03_1789.md",
+  "title": "Vermischte botanisch‑ökonomische Abhandlungen über Forst‑ und Gartenbau, Imkerei, Bodenkunde, Viehseuchen, Heilpflanzen und Holzarten",
+  "author": "Johann Gottlieb Gleditsch",
+  "year": 1789,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "horticulture-and-agriculture__0_plant-science",
+  "chunk_summary": "Eigenschaften und Bearbeitbarkeit verschiedener Harthölzer wie Carpinum, Hartbaum, Haselstaude, Hambutten, Spillbaum und Büge",
+  "text": "Hier nennt jedermann Carpinum, Weißbüge, doch wollen einige Art Fagi mit weißerer Rinde lieber Weißbüge nennen. 9) Hartbaum, Hartriegel Cornus foem. Lob. Ossea, ist hart und zähe wie Apfelbaum, aber weiß wie Weißbüchern, läßt sich gut bear bieten. 10) Haselstaude, Corylus sylv. Lob. ist weich aber etwas härter und zäher als die Weide, Linde, und Pappel, es ist so zähe und hart wie die Birke. Der Stamm ist weich, aber die Wurzel ist härter so wie das Birkenholz. Der Stamm läßt sich nicht gut hobeln, aber die Wurzel besser. 11) Hambutten, Wiepken, Cynosbatus Offic. Rosa sylv. Taben. ist sehr hart und zähe, etwas gelblich. Was nicht astig und wimmerig ist, läßt sich sauber bearbeiten. 12) Spillbaum, Evonymus Dod. ist hart und zähe wie das Hambuttenholz, aber gelber, darum wird es auch von den Tischlern verarbeitet. Das gerade Holz läßt sich sauber bearbeiten und ist fein Holz. 13) Büge, Rotbuche, Fagus Dod. ist an Härte verschieden. Es liegt vieles an dem Grunde und an der Sonne. Wenn sie so steht, daß sie Luft und Sonne hat, und nicht schadhaft wird, so kommt sie dem Weißbüchern gleich."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/elssholtz_gartenbaw_1666.md#600",
+  "file": "dta_corpus/Wissenschaft/physica/elssholtz_gartenbaw_1666.md",
+  "title": "Vom Gartenbau, oder Unterricht von der Gärtnerei auf das Klima der Kur‑Mark Brandenburg, wie auch der benachbarten Länder gerichtet, in sechs Büchern abgefasst und mit nötigen Figuren geziert",
+  "author": "Johann Sigismund Elsholtz",
+  "year": 1666,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "horticulture-and-agriculture__1_garden-literature",
+  "chunk_summary": "Holz- und Nutzpflanzen mit ihren Anwendungen: Birke, Hartriegel, Hasel, Spindel, Buche und Esche",
+  "text": "Wenn der stamm im Frühling eingebohrt wird/ fließet der bekannte Birken-Saft heraus/ welchen man wieder den Stein und andere Zufälle alsdann zu trinken pflegt: sie wächst hie zu Lande häufig/ und wird also mit zum brennholtz gebraucht. Cornus Foemina, C. B. Lob. Tab. Hartriegel/ Trag. Cornus sylvestris, Lon. Virga sanguinea, Matt. Dod. Ruell. Ist ein sehr hartes Holz/ dient allerhand wahrhaftig Geschirr daraus zu verfertigen. Corylus sylvestris, C. B. Wilde Haselnüsse. Corylus, Dod. sylvestris, Lob. Matth. Clus. Die Frucht ist klein gegen denen/ so in Gärten gezielt werden: dennoch wenn sie wohl geraten/ nicht zu verachten. Evonymus vulgaris granis rubentibus, C. B. Spilbaum. Evonymus, Matt. Dod. Lob. Tab. Tetragonja, Theophr. Quadratoria, Gazae. Das Holz ist gelb/ und wird wegen seiner härte zu allerhand Werk gesucht. Fagus, C. B. Matth. Dod. Lob. Tab. & caeterorum. Büge. Die Früchte gleichen kleinen Kastanien/ werden Bucheckern genannt/ und sind eine angenehme Mast der Schweine. Fraxinus excelsior, C. B. Esche. Fraxinus, Matt. Dod. Lob. Tab. Dieses Holz ist weiß/ ohne knoten/ leicht/"
+ }
+]

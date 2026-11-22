@@ -1,0 +1,1248 @@
+{
+ "diag-3984a780d0": {
+  "question": "Welche Entscheidung traf die Kommission in Paris bezüglich des Grabortes für Napoleon, und welches literarische Werk über seine Jugend wurde in der ersten Lieferung einer Zeitschrift von 1840 angekündigt?",
+  "names": [
+   "Napoleon"
+  ],
+  "runs": {
+   "ohne_Kontext": "Die Kommission wählte den Invalidendom; welches Werk angekündigt wurde, weiß ich nicht.",
+   "mit_Kontexten": "Die Kommission entschied sich mit acht gegen eine Stimme für die Invalidenkirche; die erste Lieferung (Januar 1840) kündigte 'Jeunesse de Napoleon Bonaparte' von Alex. Dumas an.",
+   "nur_K1": "Invalidenkirche (8:1); zum angekündigten Werk sagt der Text nichts.",
+   "nur_K2": "Dumas, 'Jeunesse de Napoleon Bonaparte'; zur Kommission sagt der Text nichts."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-a6c8143d7b": {
+  "question": "Welche territoriale Bedrohung durch das Restitutions-Edikt traf einen protestantischen Reichsfürsten in der Schrift von 1796, und welche neutrale Haltung Polens gegenüber Österreich beschreibt die Augsburger Allgemeine Zeitung von 1840 im Kontext des Dreißigjährigen Krieges?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Das Restitutionsedikt bedrohte protestantische Fürsten mit dem Verlust säkularisierter Kirchengüter; zu Polen unbekannt.",
+   "mit_Kontexten": "Das Edikt bedrohte den Herzog (Friedrich Ulrich von Braunschweig) mit dem Verlust eines namhaften Teils seiner Lande; Polen blieb trotz Richelieus Angeboten (Schlesien, Kaiserthron) neutral und nahm Flüchtlinge auf.",
+   "nur_K1": "Verlust eines namhaften Teils seiner Lande; zu Polen nichts.",
+   "nur_K2": "Polens Neutralität trotz Richelieu; zum Edikt nichts."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-00ff2c89fc": {
+  "question": "Berichteten sowohl die Postzeitung von 1673 als auch jene von 1668, dass ein zaporogischer Feldherr mit seinen Kossacken in die Tarterey eingefallen sei?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Nein. Nur die Zeitung von 1668 meldet den Einfall der zaporogischen Kosaken in die Tatarei; die von 1673 berichtet über die Belagerung von Maastricht.",
+   "nur_K1": "Die Zeitung von 1673 meldet keinen solchen Einfall; über 1668 lässt sich nichts sagen.",
+   "nur_K2": "1668 ja; über die Zeitung von 1673 lässt sich nichts sagen."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-8bf7e6d92e": {
+  "question": "Berichtet der Erzähler in „Fritz, der Mann wie er nicht sein sollte“ (1800) von philosophischen Diskussionen über menschliche Würde unabhängig vom Stand, und listet die Autobiographie von 1823 ein Werk mit dem Titel „Emil“ unter den wiederholt gelesenen Büchern auf?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Ja. Celesten hält eine philosophisch-moralische Rede über die Wichtigkeit jedes Menschen, 'wie hoch oder niedrig der Stand auch sei'; Schaffner nennt 'Rousseaus Emil' unter den mehrfach gelesenen Büchern.",
+   "nur_K1": "Für den Roman ja; zur Autobiographie nichts.",
+   "nur_K2": "Emil ja; zum Roman nichts."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-01cb03cdf7": {
+  "question": "Wie verknüpft Zintzendorffs Katechismus von 1725 die innere Glaubensausbreitung mit der äußeren Kirchenreform, und wie unterscheidet Pütter in seiner Schrift von 1786 die religiösen Veränderungen der frühen Reformation von späteren Konfessionswechseln der Landesherrn?",
+  "names": [
+   "Zintzendorff",
+   "Pütter"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Zinzendorf: das innere Reich Gottes wächst wie ein Senfkorn; eine äußere Reformation und Absonderung der Bösen kommt erst am Ende der Welt. Pütter: früher änderten sich Gesinnung von Herr und Land zusammen; später trat nur der Landesherr katholisch über, das Land blieb evangelisch.",
+   "nur_K1": "Nur Zinzendorfs Teil.",
+   "nur_K2": "Nur Pütters Teil."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-4535c3cca6": {
+  "question": "Wie vergleicht Johann Tiefenbach (1897) Luthers Haltung zur katholischen Lehre mit der Kritik an ihm, und wie ordnet Abraham à S. Clara (1686) Luther in eine moralische Analogie ein?",
+  "names": [
+   "Johann Tiefenbach",
+   "Luther",
+   "Abraham à S. Clara"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Tiefenbach: Luther nannte selbst die päpstliche Lehre Gift und nahm den Titel 'Pest' stolz für sich an, also dürfe man seine Lehre ebenso nennen. Abraham à S. Clara: Luther ist eine der morschen Schindeln/'Saubeeren' aus dem Haus Augustini — doch seinetwegen seien nicht alle Geistlichen zu verwerfen (Kain/Abel, Rabe in der Arche).",
+   "nur_K1": "Nur Tiefenbachs Teil.",
+   "nur_K2": "Nur à S. Claras Teil."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-bbb763b6a4": {
+  "question": "Wie unterscheidet sich die Rolle Linnés in der systematischen Ordnung der Organismen bei Haeckel (1866) von seiner Nennung in Blumenbachs (1805) Beschreibung der Parasiten im Pferdemagen?",
+  "names": [
+   "Linné",
+   "Haeckel",
+   "Blumenbach"
+  ],
+  "runs": {
+   "ohne_Kontext": "Haeckel würdigt Linné als Begründer der Systematik; zu Blumenbach unbekannt.",
+   "mit_Kontexten": "Haeckel: Linné brachte die Morphologie erstmals in feste wissenschaftliche Form und gab ihr das systematische Gewand. Blumenbach nennt Linné nur als Namensgeber der Pferdebremse (Oe. bouis).",
+   "nur_K1": "Nur Haeckels Teil.",
+   "nur_K2": "Nur Blumenbachs Teil."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-f60b9bbcb0": {
+  "question": "Wie verknüpft der polnische Bericht von 1698 die Reformation mit diplomatischen und militärischen Lageberichten, und welche lokale historische Bedeutung misst Fontane in seiner Darstellung von 1862 der Reformation in Spandau bei?",
+  "names": [
+   "Fontane"
+  ],
+  "runs": {
+   "ohne_Kontext": "Fontane: in Spandau fasste die Reformation in Brandenburg zuerst Fuß (Joachim II.); zum Bericht von 1698 unbekannt.",
+   "mit_Kontexten": "1698: ein polnisches Plakat soll die Untertanen von der Sorge vor einer 'Reformation zur katholischen Religion' befreien, daneben stehen Hof- und Truppennachrichten (gothaische Truppen in der Lausitz). Fontane: in Spandau fasste die Reformation zuerst festen Fuß in brandenburgischen Landen.",
+   "nur_K1": "Nur der Bericht von 1698.",
+   "nur_K2": "Nur Fontane."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-5da5ce307d": {
+  "question": "Wie unterscheidet sich Uhse 1719 in der Behandlung von Daktylischen und Anapästischen Versen von Schlegels 1798 kritischer Einschätzung der Mechanik in Lafontaines Prosa?",
+  "names": [
+   "Uhse",
+   "Schlegel",
+   "Lafontaine"
+  ],
+  "runs": {
+   "ohne_Kontext": "Daktylus und Anapäst als Versfüße; Schlegel verspottete Lafontaines Romane als mechanisch.",
+   "mit_Kontexten": "Uhse rechnet die anapästischen zu den daktylischen Versen — gleich bis auf eine Silbe mehr am Anfang. Schlegel tadelt Lafontaine, der fremde Muster nachahmt und zeigt, wie viel man mit bloßer Mechanik tun kann, ohne ein natürliches Konterfei des Menschen.",
+   "nur_K1": "Nur Uhse.",
+   "nur_K2": "Nur Schlegel."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-a3936fd754": {
+  "question": "Wie schildern Scheuchzer (1706) und Menger (1871) die wirtschaftlichen und kulturellen Verhältnisse im Zeitalter Homers?",
+  "names": [
+   "Scheuchzer",
+   "Menger",
+   "Homer"
+  ],
+  "runs": {
+   "ohne_Kontext": "Menger: Vieh als Geld zur Zeit Homers; Scheuchzer unbekannt.",
+   "mit_Kontexten": "Scheuchzer: die Zyklopen der Odyssee müssen eine Speise wie den alpinen Zieger gehabt haben. Menger: zu Homers Zeit kein gemünztes Geld, Tauschhandel, Herden als Reichtum, Zahlungen in Vieh.",
+   "nur_K1": "Nur Scheuchzer.",
+   "nur_K2": "Nur Menger."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-13c83fad6c": {
+  "question": "In welcher Reimgruppe führt Johann Hübners Reim-Register von 1696 den Namen Hans Sachs auf, und unter welchen spezifischen Überschriften erscheint die Gedichtsammlung von Dr. Ernst Förster in der Anzeige der Augsburger Allgemeinen Zeitung von 1840?",
+  "names": [
+   "Johann Hübner",
+   "Hans Sachs",
+   "Ernst Förster"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Hübner führt 'Hans Sachs' in der Reimgruppe auf -achs (Dachs, Flachs, Lachs, Wachs). Försters 'Hans Sachs in München 1840' erscheint unter Überschriften wie 'Wie Hans Sachs nach München kam', 'wie Hans Sachs wieder Abschied nahm', 'Wie Hans dem Kaiser Maximilian … Bericht gibt'.",
+   "nur_K1": "Nur die Reimgruppe.",
+   "nur_K2": "Nur die Überschriften."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-446e212642": {
+  "question": "Welche Rolle spielte Gutenberg in dem von Karoline Bauer in ihren Erinnerungen aus dem Jahr 1871 beschriebenen Schauspiel \"Gutenberg\" auf der Dresdener Hofbühne, und wie wird er im Festgedicht zum Jubiläum der Leipziger Buchdrucker von 1640 als Erfinder charakterisiert?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Über Gutenbergs Rolle im Stück sagt Bauer nichts; sie berichtet nur, dass das Schauspiel 'Gutenberg' 1837 gegen Tiecks Prognose Erfolg hatte und sie das Käthchen spielte. 1640: Gutenberg als 'Druckerei-Erfinder', vom guten Geist getrieben.",
+   "nur_K1": "Nur das Festgedicht.",
+   "nur_K2": "Nur Bauer."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "drop",
+  "feedback": "Die erste Teilfrage (Gutenbergs Rolle im Schauspiel) beantwortet der Kontext nicht; nur eine F-Reserve wird gebraucht (main-5b3ba84ead)."
+ },
+ "main-55eaa9a47a": {
+  "question": "In welchem Jahr und an welchem Ort datiert Christian Wolff die Widmung seines mathematischen Werks, und wie wird er in Julius Sachs' botanischer Geschichte im Zusammenhang mit einer bestimmten Hypothese zitiert?",
+  "names": [
+   "Christian Wolff",
+   "Julius Sachs"
+  ],
+  "runs": {
+   "ohne_Kontext": "Vermutlich Halle 1710; zu Sachs unbekannt.",
+   "mit_Kontexten": "Halle, 1. August 1710. Sachs nennt Wolff (neben Reichel) unter denen, die J. D. Major als Begründer der Zirkulationshypothese der Pflanzensäfte zitieren.",
+   "nur_K1": "Nur Halle 1710.",
+   "nur_K2": "Nur die Zitierung."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-5b3ba84ead": {
+  "question": "In welchem Jahr zerfiel Eduard mit dem Protektor Cromwell, und durch welche konkrete Handlung löste Cromwell laut Marx das lange Parlament auf?",
+  "names": [
+   "Eduard",
+   "Cromwell",
+   "Marx"
+  ],
+  "runs": {
+   "ohne_Kontext": "Wer 'Eduard' ist, ist unklar; Marx: Cromwell ging allein ins Parlament, zog die Uhr und jagte die Mitglieder hinaus.",
+   "mit_Kontexten": "Eduard zerfiel 1653 mit Cromwell; Marx: Cromwell ging allein in die Mitte des Langen Parlaments, zog seine Uhr und verjagte jedes Mitglied mit humoristischen Schmähungen.",
+   "nur_K1": "Nur 1653.",
+   "nur_K2": "Nur Marx' Schilderung."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Die Frage nennt keine Quellen: Wer 'Eduard' ist, bleibt offen. Nenne beide Dokumente mit Jahr und Autor, z. B. „laut Eberhard Julius' ‚Wunderlicher Fahrt einiger Seefahrer‘ (1740)“ und „laut Karl Marx (1869)“; Inhalt, Antwort und Belege bleiben."
+ },
+ "main-66dd56ff2a": {
+  "question": "Welche spezifische Strafe wurde Reineke Fuchs in dem 1653 erschienenen Werk von Theodori Reinking auferlegt, und mit welcher literarischen Übung beschäftigte sich Goethe während der Blockade von Mainz im Jahr 1793, wie von Ludwig Börne 1833 berichtet?",
+  "names": [
+   "Theodori Reinking",
+   "Goethe",
+   "Ludwig Börne"
+  ],
+  "runs": {
+   "ohne_Kontext": "Goethe übte sich bei Mainz im Hexameter (Reineke Fuchs); Reinkings Strafe unbekannt.",
+   "mit_Kontexten": "Reineke wurde als Straßenräuber und Landfriedbrecher in die Acht erklärt, mit öffentlichen Haftbriefen, vogelfrei. Börne: Goethe beschäftigte sich während der Blockade von Mainz mit Reineke Fuchs und übte sich im Hexameter.",
+   "nur_K1": "Nur die Acht.",
+   "nur_K2": "Nur Goethe."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-9ab2fb48c6": {
+  "question": "Welche theologische Empfehlung gibt Philipp Jacob Spener in den 'Theologischen Bedenken' von 1702 bezüglich des Urteils über Jakob Böhme, und wie charakterisiert Novalis in der Schrift von 1826 die Position von Jakob Böhme im Kontext der christlichen Einheit?",
+  "names": [
+   "Philipp Jacob Spener",
+   "Jakob Böhme",
+   "Novalis"
+  ],
+  "runs": {
+   "ohne_Kontext": "Spener riet zur Zurückhaltung im Urteil über Böhme; Novalis unbekannt.",
+   "mit_Kontexten": "Spener: das Urteil über Böhme aufheben und seine Sache Gottes und der Kirche Urteil überlassen. Novalis nennt Böhme nur neben Zinzendorf ('So Zinzendorf, Jacob Böhme und mehrere'); die Atonie und der praktische Unglaube kommen von den 'Moderatesten', die die Oberhand behalten — nicht von Böhme.",
+   "nur_K1": "Nur Spener.",
+   "nur_K2": "Nur Novalis."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "falsch",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Die Referenzantwort liest K2 falsch: Nicht Böhme und Zinzendorf führen zur 'Atonie der höheren Organe', sondern die 'Moderatesten', die die Oberhand behalten; Böhme wird nur neben Zinzendorf genannt. Frage zu K2 nur, was der Text wirklich sagt (z. B. dass nach Novalis mit der Reformation die Christenheit am Ende war und Katholiken und Protestanten weiter voneinander getrennt standen als von Mohammedanern und Heiden), und nenne weiter beide Jahre (1702, 1826)."
+ },
+ "main-a1e3206e45": {
+  "question": "Welche spezifischen Funktionen und Zuständigkeiten der Herzöge als kaiserliche Beamte zitiert der Autor der Hildesheimer Schrift aus Leibniz' 'Introd. ad Tom. I. Scripor. rer. Brunsvic.', und welche methodische Rolle schreibt Ernst Curtius Leibniz im Kontext der historischen Disziplin zu?",
+  "names": [
+   "Leibniz",
+   "Ernst Curtius"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Leibniz: die Herzöge waren kaiserliche Beamte, Judices Regii, führten das Kriegswesen und die höchste Gerichtsbarkeit mit dem Schwertrecht in der Provinz. Curtius: Leibniz als großer Organisator geistiger Arbeit, drang auf Urkundensammlung und Quellenforschung für eine historische Disziplin.",
+   "nur_K1": "Nur Leibniz-Zitat.",
+   "nur_K2": "Nur Curtius."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-d490c365fb": {
+  "question": "Welche dramaturgischen Merkmale kennzeichnen das Trauerspiel \"Papinian\" von A. Gryphii aus dem Jahr 1659, und in welcher philologischen Debatte um den Meistergesang wird Gryphius im Jahr 1811 durch Jacob Grimm als Schriftsteller des 17. Jahrhunderts genannt?",
+  "names": [
+   "A. Gryphii",
+   "Gryphius",
+   "Jacob Grimm"
+  ],
+  "runs": {
+   "ohne_Kontext": "Märtyrertrauerspiel in Alexandrinern mit Reyen; Grimm im Streit mit Docen.",
+   "mit_Kontexten": "Papinian: Reyen (Hofjunker, Themis und Rasereien, Geist des Severus, Hofleute); spielt vom Anbruch des Tages bis zum Anfang der Nacht; Schauplatz Kaiserburg und Papinians Wohnung. Grimm (gegen Docen): Gryphius gehört zu den Autoren des 17. Jh., deren Meistersänger-Wissen auf Goldast und Spangenberg zurückgeht.",
+   "nur_K1": "Nur Papinian.",
+   "nur_K2": "Nur Grimm."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-e0beebb547": {
+  "question": "Welche Oper von Mozart wird in der Augsburger Allgemeinen Zeitung von 1840 als Teil einer Partitursammlung genannt, und welcher Fluss in Pfäffers erinnert den Arzt in Theodor Fontanes 'Der Stechlin' (1899) an dieses Werk?",
+  "names": [
+   "Mozart",
+   "Theodor Fontane"
+  ],
+  "runs": {
+   "ohne_Kontext": "Die Zauberflöte; der Fluss Tamina (erinnert an Tamino).",
+   "mit_Kontexten": "Zauberflöte (unter Mozarts Ouvertüren in Partitur); die Tamina.",
+   "nur_K1": "Tamina, Zauberflöte.",
+   "nur_K2": "Sieben Opern genannt, darunter die Zauberflöte."
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Ohne Kontexte beantwortbar: Tamina → Zauberflöte ist Allgemeinwissen, und die Anzeige von 1840 nennt sieben Opern. Frage nach Einzelheiten, die nur die Texte liefern — z. B. welche Opern-Ouvertüren der Verlag 1840 in Partitur ankündigt und welche schon erschienen ist (Don Juan), und wie der Arzt in Fontanes Roman von 1899 das Bad Pfäffers beschreibt (Felsenloch, Backofen). Nenne beide Jahre (1840, 1899)."
+ },
+ "main-f3cb0a6b6e": {
+  "question": "Aus welcher Region stammt der in Klopstocks Satire von 1774 als Mitglied genannte J. H. Voß, und mit welchem weiteren Gelehrten wird sein Name im Kontext der Odyssee-Forschung bei Erwin Rohde (1894) gemeinsam erwähnt?",
+  "names": [
+   "Klopstock",
+   "J. H. Voß",
+   "Erwin Rohde"
+  ],
+  "runs": {
+   "ohne_Kontext": "Voß stammte aus Mecklenburg; der zweite Gelehrte ist unbekannt.",
+   "mit_Kontexten": "Aus Mecklenburg; bei Rohde gemeinsam mit Nitzsch (beide haben die Lage des Totenreichs richtig getroffen).",
+   "nur_K1": "Mecklenburg.",
+   "nur_K2": "Nitzsch."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-fe6b8cd4a2": {
+  "question": "In welchem Jahr erschien Goethes Schauspiel 'Götz von Berlichingen', und in welchem Jahr wurde dieses Drama im Lehrbuch des Schachspiels von M. Lange als Beispiel für fragmentarische Schachpositionen angeführt?",
+  "names": [
+   "Goethe",
+   "M. Lange"
+  ],
+  "runs": {
+   "ohne_Kontext": "1773 und 1856 (Max Langes Lehrbuch des Schachspiels).",
+   "mit_Kontexten": "1773; 1856.",
+   "nur_K1": "1773.",
+   "nur_K2": "1856."
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Ohne Kontexte beantwortbar (beide Erscheinungsjahre sind Allgemeinwissen), und die Jahre stehen nicht in der Frage. Nenne beide Jahre (1773 und 1856) in der Frage und frage nach Einzelheiten, die nur die Texte liefern — z. B. wo die erste Szene des Götz spielt (Herberge in Schwarzenberg in Franken) und welches andere Drama Lange 1856 neben dem Götz für fragmentarische Schachpositionen nennt (Lessings Nathan)."
+ },
+ "main-4c311e7dde": {
+  "question": "Berichteten sowohl die Augsburger Allgemeine Zeitung (1840) als auch das staatsrechtliche Werk von 1868, dass der Wiener Kongress Bestimmungen zur Sicherung von Rechten oder zur Regelung von Gemeinflüssen hervorbrachte?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Ja. 1840: auf dem Wiener Kongress wurde die Notwendigkeit anerkannt, die Rechte der Untertanen zu sichern (Art. 13 Bundesakte); 1868: die Wiener Congreßacte enthält Bestimmungen über die Gemeinflüsse.",
+   "nur_K1": "Für 1840 ja; 1868 unbekannt.",
+   "nur_K2": "Für 1868 ja; 1840 unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-758b374f22": {
+  "question": "Berichteten sowohl Max Stirner (1845) als auch H. Druskowitz (1886), dass Feuerbachs Religionsersatz auf der bloßen Umstellung von Subjekt und Prädikat beruhte, ohne das Göttliche selbst zu negieren?",
+  "names": [
+   "Max Stirner",
+   "H. Druskowitz",
+   "Feuerbach"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein. Nur Stirner sagt, Feuerbach bewirke bloß eine Umstellung von Subjekt und Prädikat und lasse das Göttliche bestehen; Druskowitz beschreibt Feuerbachs Liebesreligion und vergleicht sie mit Comte.",
+   "nur_K1": "Stirner ja; Druskowitz unbekannt.",
+   "nur_K2": "Druskowitz nein; Stirner unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-82f40bb540": {
+  "question": "Verknüpften sowohl Erasmum Francisci (1676) als auch Ernst Haeckel (1868) die astronomischen Ansichten des Copernicus mit einer spezifischen Größenangabe oder einer Umwälzung der Weltanschauung?",
+  "names": [
+   "Erasmum Francisci",
+   "Ernst Haeckel",
+   "Copernicus"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja. Francisci: Copernicus schätzte den Mars achtmal kleiner als die Erde (Distanzwert 2275); Haeckel: das Weltsystem des Copernicus stieß die geozentrische Weltanschauung um.",
+   "nur_K1": "Francisci ja; Haeckel unbekannt.",
+   "nur_K2": "Haeckel ja; Francisci unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-9287fee520": {
+  "question": "Betrachtete Wilhelm August Iffland in seinem Vorwort zu 'Die Jäger' (1785) die Bühne als nützlich für den Staat, wenn sie bürgerliche Begebenheiten darstellt, und nannte Holtei in seiner Selbstbiographie (1898) Iffland als eine der berühmten Persönlichkeiten, über die er interessante Mitteilungen macht?",
+  "names": [
+   "Wilhelm August Iffland",
+   "Holtei"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja. Iffland: die Bühne ist dem Staat nützlich, wenn sie zeigt, wie gute Menschen sich durch Schwächen das Leben verderben; sein Zweck war die Darstellung bürgerlicher Begebenheiten. Laut der Besprechung im Mährischen Tagblatt (1898) bringen Holteis 'Vierzig Jahre' Mitteilungen über Iffland.",
+   "nur_K1": "Iffland ja; Holtei unbekannt.",
+   "nur_K2": "Holtei ja; Iffland unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "reject",
+  "feedback": "Sachfehler in der Frage: Holteis Selbstbiographie ('Vierzig Jahre') stammt nicht von 1898; 1898 ist das Jahr der Besprechung im Mährischen Tagblatt (K2). Formuliere: „… und nennt die Besprechung von Holteis Selbstbiographie im Mährischen Tagblatt von 1898 Iffland unter den berühmten Persönlichkeiten …“. Antwort bleibt 'Ja.' und gibt die Quelle von 1898 richtig an."
+ },
+ "main-aeb29feef9": {
+  "question": "Berichtete sowohl Lessing (1767) als auch Munzinger (1898), dass die Japaner 'Minna von Barnhelm' als erstes Unterrichtsbuch für Deutschlernende verwenden?",
+  "names": [
+   "Lessing",
+   "Munzinger"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein. Nur Munzinger (1898) berichtet, dass japanische Deutschlernende Lessings Minna als erstes Unterrichtsbuch nehmen wollen; Lessings Ausgabe von 1767 ist nur Titelblatt und Personenverzeichnis.",
+   "nur_K1": "Lessing nein.",
+   "nur_K2": "Munzinger ja; Lessing unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "verweigert"
+  },
+  "decision": "reject",
+  "feedback": "Die verneinte Behauptung ist nicht plausibel: dass Lessing 1767 über japanische Deutschlernende berichtet, ist offenkundig unmöglich, die Frage braucht kein Detail aus den Texten. Formuliere eine plausibel klingende Behauptung über BEIDE Texte, die ein konkretes Detail im TEXT widerlegt (z. B. eine falsche Angabe zum Verlagsort, zum Entstehungsjahr 1763 oder zu dem, was Munzinger über den Unterricht sagt). Polarität bleibt NEIN."
+ },
+ "main-bc093631f0": {
+  "question": "Berichteten sowohl Wolff Bern. von Tschirnhauß (1727) als auch Dr. Lorenz Stein (1868), dass Hugo Grotius' Werk 'De Jure Belli & Pacis' ein geeignetes Einstiegsbuch für junge Jurastudenten sei?",
+  "names": [
+   "Wolff Bern. von Tschirnhauß",
+   "Lorenz Stein",
+   "Hugo Grotius"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein. Tschirnhauß schreibt ausdrücklich, Grotius' De Jure Belli & Pacis sei kein Buch für Anfänger; Stein würdigt nur Grotius' Bedeutung für die Rechtsphilosophie.",
+   "nur_K1": "Nein (Tschirnhauß).",
+   "nur_K2": "Stein sagt nichts darüber; unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-c12ead6f08": {
+  "question": "Berichteten sowohl der Offizier Peter Heinrich Bruce (1784) als auch die Czernowitzer Allgemeine Zeitung (1907), dass Prinz Eugen bei seinen militärischen Unternehmungen direkt von Giftanschlägen oder vergifteten Gegenständen betroffen war?",
+  "names": [
+   "Peter Heinrich Bruce",
+   "Prinz Eugen"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein. Nur Bruce berichtet vom vergifteten Brief bei der Belagerung von Ryssel (Adjutant mit Schwindel, Hund tot); die Czernowitzer Zeitung schreibt über Temesvar 1716 und die Inschrift.",
+   "nur_K1": "Bruce ja; Zeitung unbekannt.",
+   "nur_K2": "Zeitung nein; Bruce unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f2e7b9548a": {
+  "question": "Verknüpften sowohl das 1742 erschienene „Kuriose Lexikon“ als auch das 1891 publizierte Werk „Die Seehäfen des Welthandels“ den Westfälischen Frieden von 1648 mit spezifischen politischen oder wirtschaftlichen Konsequenzen?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Nein. Das Lexikon von 1742 nennt nur, dass in Osnabrück 1644 die Friedensverhandlungen begannen und der Friede daher 'Osnabrückischer Friedens-Schluß' heißt — keine Konsequenz; nur das Werk von 1891 nennt eine (die Sperre der Schelde).",
+   "nur_K1": "Keine Konsequenz.",
+   "nur_K2": "Schelde-Sperre."
+  },
+  "verdicts": {
+   "mit_Kontexten": "falsch",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "reject",
+  "feedback": "Die Referenz 'Ja' trägt nicht: K1 (1742) nennt keine politische oder wirtschaftliche Konsequenz des Westfälischen Friedens, nur den Beginn der Verhandlungen in Osnabrück 1644 und den Namen 'Osnabrückischer Friedens-Schluß'. Stelle eine Ja-Frage, die BEIDE Texte wirklich belegen, z. B. ob das Lexikon von 1742 Osnabrück als Ort des Verhandlungsbeginns (1644) nennt und ob das Werk von 1891 die Schelde-Sperre auf den Frieden zurückführt."
+ },
+ "main-08243d7937": {
+  "question": "Auf welche Weise wird Thomasius in der literaturgeschichtlichen Einordnung von 1828 als Figur der Gelehrtenpolemik charakterisiert, und welche spezifischen Werke von ihm listet die Bibliographie von 1696?",
+  "names": [
+   "Thomasius"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Menzel (1828): seit Thomasius und Wolf wüteten die Orthodoxen gegen die Neuerung der Philosophie und des Rationalismus — Thomasius als Ausgangspunkt dieser bekämpften Neuerung. Die Bibliographie von 1696 listet: Historie der Weisheit und Torheit (3 Teile), Einleitung zu der Vernunfts-Lehre, Freimütige … Gedanken über allerhand neue Bücher (1689/90).",
+   "nur_K1": "Nur die Werkliste.",
+   "nur_K2": "Nur Menzel."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-19a55db0b4": {
+  "question": "Inwiefern wird in der satirischen Lebensbeschreibung der Courasche von 1670 der Bezug zum Simplicissimus hergestellt, und welche spezifische technische Kunstfertigkeit im Umgang mit Pulver wird im juristischen Werk über Patente von 1869 als Beispiel aus dem sechsten Buch des Simplicissimus zitiert?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Courasche erzählt ihr Leben Simplicissimus zum Trotz; das Pulver-Beispiel kenne ich nicht.",
+   "mit_Kontexten": "Die Courasche diktiert ihr Leben 'dem weit und breit bekannten Simplicissimo zum Verdruß' und soll 'eben so lustig … als Simplicissimus selbst' sein (Trutz Simplex). 1869: Pulver so zuzurichten, dass es nicht brennt, selbst wenn man glühenden Stahl hineinsteckt (Buch 6, Kap. 13).",
+   "nur_K1": "Nur Courasche.",
+   "nur_K2": "Nur Pulver."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-28d86b3558": {
+  "question": "Inwiefern unterscheidet sich die Darstellung von Abraham a Santa Clara im historischen Druckverzeichnis von 1745 von seiner Erwähnung in der musikkritischen Berichterstattung der Augsburger Allgemeinen Zeitung von 1840?",
+  "names": [
+   "Abraham a Santa Clara"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1745: nur als Autor von 'Judas der Erz-Schelm', 1691 von Melchior Hahn in Salzburg gedruckt. 1840: 'Die Kanzel hat keinen Abraham a Santa Clara mehr' — Sinnbild des Kanzelhumors, den nun die Konzerte geerbt haben.",
+   "nur_K1": "Nur 1745.",
+   "nur_K2": "Nur 1840."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-351df44cf5": {
+  "question": "Wie wird Wielands Werk Oberon in Hirschfelds 1785 erschienener Gartenkunst-Darstellung im Kontext der Grottenbesichtigung thematisiert, und wie wird das Werk im Verzeichnis der ersten Abteilung von Wielands sämtlichen Werken im Jahr 1840 eingeordnet?",
+  "names": [
+   "Wieland",
+   "Hirschfeld"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "In der Grotte lag auf einem Steintisch eine eigens gedruckte Oberon-Stelle ('Alfons'), die die Besucher lasen. 1840: Oberon steht in Band XX (mit Wielands Biographie) der ersten Abteilung von 24 Bänden der beliebtesten Werke.",
+   "nur_K1": "Nur Grotte.",
+   "nur_K2": "Nur Band XX."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-4d162bef89": {
+  "question": "Inwiefern lässt sich aus dem Vergleich der zeitgenössischen Berichterstattung über Molières Tod im Jahr 1673 und Goethes literaturkritischer Würdigung desselben im 19. Jahrhundert ableiten, dass seine künstlerische Reputation sich von der reinen Bühnenwirkung auf eine dauerhafte ästhetische Qualität verlagerte?",
+  "names": [
+   "Molière",
+   "Goethe"
+  ],
+  "runs": {
+   "ohne_Kontext": "1673 starb Molière kurz nach einer Vorstellung des 'Eingebildeten Kranken', in der er selbst spielte — die Zeitgenossen feierten den Schauspieler-Dichter; Goethe verteidigte ihn (Brief an Zelter 1828, gegen Schlegel) als Klassiker ersten Ranges, dessen Stücke dauerhaft wirken.",
+   "mit_Kontexten": "1673: berühmtester Poet und Komödiant, starb zwei Stunden nach der selbst gespielten 'eingebildeten Krankheit'. Goethe: Molière in die erste Klasse; Naturell, Ausbildung und Ausführung in Harmonie; seine Stücke regen auch ohne seine persönliche Darstellung nach über einem Jahrhundert Künstler an.",
+   "nur_K1": "Nur 1673.",
+   "nur_K2": "Nur Goethe."
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Ohne Kontexte im Kern beantwortbar (Molières Tod nach dem 'Eingebildeten Kranken' und Goethes Molière-Verehrung sind Allgemeinwissen), und die Frage gibt die Schlussfolgerung schon vor. Frage offen nach Einzelheiten, die nur die Texte liefern — z. B. was der Bericht von 1673 über Molières Ruf bei den Fremden und über die Zeit zwischen Vorstellung und Tod sagt, und welche drei Eigenschaften Goethe laut der Schrift von 1837 an Molière rühmt (Naturell, Ausbildung, Ausführung). Nenne die Jahre 1673 und 1837."
+ },
+ "main-7ae4fe3387": {
+  "question": "Inwiefern wird die 'Augsburgische Konfession' in den Dokumenten von Sigismund Freiberg (1652) und Friedrich Ludwig Jahn (1810) als Bezugspunkt für unterschiedliche historische oder kulturelle Argumentationen herangezogen?",
+  "names": [
+   "Sigismund Freiberg",
+   "Friedrich Ludwig Jahn"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Freiberg 1652: die Augsburgische Konfession als rechtliche Kategorie im Friedensschluss — Wahlen und Postulationen in Stiften dürfen auf Katholiken oder Augsburgische Konfessionsverwandte fallen, Stand vom 12. Nov. 1627. Jahn 1810: 'Beyer's Historie der Augsburgischen Konfession' nur als Quelle für die Anekdote von Luthers rotem Futterhemd, in seinem Argument über Predigerkleidung.",
+   "nur_K1": "Nur Freiberg.",
+   "nur_K2": "Nur Jahn."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-9467e707fb": {
+  "question": "Wie unterscheidet sich die Wahrnehmung Petrarca's Rolle in der Gesellschaft zwischen der Darstellung von Obrecht 1617 und Herders Analyse 1795?",
+  "names": [
+   "Petrarca",
+   "Obrecht",
+   "Herder"
+  ],
+  "runs": {
+   "ohne_Kontext": "Herder sah in Petrarca den Wiederbeleber der Wissenschaften; Obrecht unbekannt.",
+   "mit_Kontexten": "Obrecht zitiert Petrarca als moralische Autorität gegen Kleiderluxus (man könne Mimen und Fürsten, Dirnen und Matronen kaum noch unterscheiden; Kleidung als Erinnerung der Sünde). Herder: Petrarca als Mann der Wissenschaft, der Kaisern und Päpsten riet und hoch geachtet war — mehr als heute.",
+   "nur_K1": "Nur Obrecht.",
+   "nur_K2": "Nur Herder."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-9dd2626dce": {
+  "question": "Inwiefern spiegeln die unterschiedlichen Bewertungen von Dantes Werk in der philologischen Schrift von 1682 und der Verlagsankündigung von 1840 jeweils den zeitgenössischen Umgang mit dem Dichter wider, und welche spezifischen Aspekte (sprachliche Komplexität vs. kommerzielle Verbreitung) stehen dabei im Vordergrund?",
+  "names": [
+   "Dante"
+  ],
+  "runs": {
+   "ohne_Kontext": "1682: sprachliche Schwierigkeit; 1840: billige Ausgaben (aus der Frage erschlossen).",
+   "mit_Kontexten": "Morhof 1682: Dante voll alter Wörter, doch tiefsinnig; viele Gegner, Streit (Castravilla, Mazzoni). 1840: wegen Konkurrenz stark verbilligte Übersetzungen (Kannegießer, Förster, Streckfuß) mit schöner typographischer Ausstattung.",
+   "nur_K1": "Nur 1682.",
+   "nur_K2": "Nur 1840."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f8d928f9f0": {
+  "question": "Wie stellen eine kulturgeschichtliche Schrift von 1841 und ein dramatisches Werk von 1879 die Entwicklung der Zensur und Unterdrückung liberaler Bestrebungen von den Karlsbader Beschlüssen 1819 bis zur Reaktion auf die Unruhen der frühen 1830er Jahre als Eskalationskette dar?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Karlsbader Beschlüsse 1819 (Zensur, Universitätsaufsicht); nach 1830 Radikalisierung, Hambacher Fest 1832, Sechs Artikel 1832, Frankfurter Wachensturm 1833, danach verschärfte Repression.",
+   "mit_Kontexten": "1841: statt Verfassung Verhaftungen, 'Demagogen'-Untersuchungen, Karlsbader Beschlüsse, Zensuredikte. 1879: die Notification vom 28. Nov. 1830 erneuerte die Beschlüsse verschärft; Druck erzeugte Gegendruck, die liberale Bewegung wuchs; Bundestag antwortete mit den sechs Ordonnanzen vom 28. Juli 1832; Frankfurter Putsch 3. April 1833 und offene Reaktion.",
+   "nur_K1": "Nur bis 1819.",
+   "nur_K2": "Nur 1830–1833."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-237fa05d73": {
+  "question": "Wie wird Goethes Drama Iphigenie auf Tauris in der Originalausgabe von 1787, in der logischen Analyse von 1890 und in der theaterkritischen Berichterstattung von 1840 jeweils charakterisiert oder kontextualisiert?",
+  "names": [
+   "Goethe"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1787: 'Ein Schauspiel', echte Ausgabe bei Göschen, Hain vor Dianas Tempel, Iphigenies Sehnsucht nach Griechenland. 1890: Schröder nimmt die Iphigenie als Schulbeispiel für den kollektiven Gebrauch von 'alle Werke'. 1840: unter den in zwei Jahren neu in Szene gesetzten Klassikern.",
+   "nur_K1": "Nur 1787.",
+   "nur_K2": "Nur 1890.",
+   "nur_K3": "Nur 1840."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-5774f1c0c9": {
+  "question": "Wie wurde die Entdeckung der Neuen Welt durch Kolumbus in Johann Ludwig Gottfrids historischer Abhandlung von 1631, in Karl Immermanns literarischer Allegorie von 1839 und in W. Bölsches kulturgeschichtlicher Betrachtung von 1903 jeweils dargestellt?",
+  "names": [
+   "Kolumbus",
+   "Johann Ludwig Gottfrid",
+   "Karl Immermann",
+   "W. Bölsche"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Gottfrid: erste Fahrt 1492, Columbus' Herkunft (Cucurco, Pilistreller), schloss aus Westwinden auf fernes Land. Immermann: 'Unsere Zeit ist ein Columbus' — verlacht, Rat von Salamanca, das Herz als Bussole, San Salvador. Bölsche: 'Land!' vor Guanahani als Ruf nach neuer Wahrheit; danach Magalhaens, Cook, Forster und das Bild des glücklichen nackten Urmenschen.",
+   "nur_K1": "Nur Gottfrid.",
+   "nur_K2": "Nur Immermann.",
+   "nur_K3": "Nur Bölsche."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-57795d93df": {
+  "question": "Wie wurde Cicero in den Werken von Ioh. Schuppi (1663), Theodor Mommsen (1856) und F. C. Laukhards (1792) jeweils dargestellt?",
+  "names": [
+   "Cicero",
+   "Ioh. Schuppi",
+   "Theodor Mommsen",
+   "F. C. Laukhard"
+  ],
+  "runs": {
+   "ohne_Kontext": "Mommsen sah Cicero als schwachen Politiker; Schupp und Laukhard unbekannt.",
+   "mit_Kontexten": "Schupp: Cicero als Vorbild verständlichen Lateins gegen die 'großen Worte' der Pedanten. Mommsen: Cicero tat vor Pompeius seinen vergeblichen Fußfall. Laukhard: Anekdote vom Pedanten Sch***, der Ciceros eigenen Text an über dreißig Stellen 'korrigierte'.",
+   "nur_K1": "Nur Schupp.",
+   "nur_K2": "Nur Mommsen.",
+   "nur_K3": "Nur Laukhard."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-58c1c5d299": {
+  "question": "Wie wurde der Humanist Erasmus in den Werken von Samuel Lucius (1736), Houston Stewart Chamberlain (1899) und David Schirmer (1650) jeweils im Kontext seiner theologischen, politischen oder literarischen Bedeutung dargestellt?",
+  "names": [
+   "Erasmus",
+   "Samuel Lucius",
+   "Houston Stewart Chamberlain",
+   "David Schirmer"
+  ],
+  "runs": {
+   "ohne_Kontext": "Chamberlain: Lob der Torheit als Wegbereiter der Reformation; sonst unbekannt.",
+   "mit_Kontexten": "Lucius: 'der fromme hoch-verständige Erasmus' bezeugt einen Prediger, der betete, bis sein Herz entflammte, und dann predigte. Chamberlain: Erasmus' unsterbliches Lob der Narrheit riss das ganze römische Gebäude nieder und regte die Reformation an. Schirmer: der 'wohlberedte Erasmus' lobte die Torheit — Vorbild für scheinbar niedrige Stoffe gegen Tadler.",
+   "nur_K1": "Nur Lucius.",
+   "nur_K2": "Nur Chamberlain.",
+   "nur_K3": "Nur Schirmer."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-7d5552bb4d": {
+  "question": "Wie wird die Figur des Dichters Vergil in den landwirtschaftlichen Beobachtungen über Bienen, der philosophischen Analyse des Epos und dem dramatischen Umgang mit Lebenden und Toten jeweils charakterisiert?",
+  "names": [
+   "Vergil"
+  ],
+  "runs": {
+   "ohne_Kontext": "Georgica IV über Bienen; sonst unbekannt.",
+   "mit_Kontexten": "Bienenbuch: Vergil als Autorität dafür, dass Bienen ihren König mehr ehren als Ägypter oder Parther ihre. Schelling: Vergil Homer entgegengesetzt — Schicksal durch tragische Verwicklung, Teilnahme am Gegenstand, die Aeneis mit dem Zweck, Augustus zu schmeicheln. Goethes Tasso: Vergils Herme mahnt, auch die Lebenden zu ehren; der Kranz geht von seiner Büste an Tasso.",
+   "nur_K1": "Nur Bienen.",
+   "nur_K2": "Nur Schelling.",
+   "nur_K3": "Nur Tasso."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-8621ee809b": {
+  "question": "Wie wurde Homer in Gottscheds Dichtkunst von 1730, in Beks Eisen-Geschichte von 1884 und in Rollenhagens indianischen Reisen von 1603 jeweils dargestellt?",
+  "names": [
+   "Homer",
+   "Gottsched",
+   "Bek",
+   "Rollenhagen"
+  ],
+  "runs": {
+   "ohne_Kontext": "Gottsched: Homer als Muster des Heldengedichts; sonst unbekannt.",
+   "mit_Kontexten": "Gottsched: Horaz' 'monstravit Homer' — Homer als Muster der Heldenhandlung (Zorn des Achill, Heimkehr des Odysseus). Bek: Achills Schild zeigt die Metalltechnik zu Homers Zeit, dazu der Goldgießer Laerkes. Rollenhagen: Homer erwähnt die Stadt der Träume nur flüchtig; sie habe nicht zwei Tore, wie Homer meint, sondern vier.",
+   "nur_K1": "Nur Gottsched.",
+   "nur_K2": "Nur Bek.",
+   "nur_K3": "Nur Rollenhagen."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-90fcac7264": {
+  "question": "Wie wird der Krimkrieg in den Dokumenten von Ferdinand Stolle (1854), Wilhelm Liebknecht (1878) und Otto Fürst von Bismarck (1898) jeweils dargestellt?",
+  "names": [
+   "Ferdinand Stolle",
+   "Wilhelm Liebknecht",
+   "Otto Fürst von Bismarck"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt (Bismarck: preußische Neutralität im Krimkrieg).",
+   "mit_Kontexten": "1854 (Gartenlaube): britische Soldaten im 'orientalischen Krieg' erhalten Testamente und Porter; der Brauer hält den Krieg für einen Segen. 1878 Liebknecht: Frankreich bremste 1854–56 mit England Russland, opferte 1,5 Mrd. und 150 000 Mann und ist jetzt Russlands 'anderer Bundesgenosse'. 1898 Bismarck: er überschätzte Frankreich wegen dessen Erfolgen im Krimkrieg und in Italien.",
+   "nur_K1": "Nur 1854.",
+   "nur_K2": "Nur Bismarck.",
+   "nur_K3": "Nur Liebknecht."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-94d90c6c99": {
+  "question": "Wie wurde der römische Dichter Ovid in den Werken von 1659, 1791 und 1856 jeweils im Kontext der göttlichen Allmacht, der Sprache der Liebe und der Kunstgeschichte dargestellt?",
+  "names": [
+   "Ovid"
+  ],
+  "runs": {
+   "ohne_Kontext": "Metamorphosen, Liebeskunst; sonst unbekannt.",
+   "mit_Kontexten": "1659: Ovid unter den lateinischen Dichtern, die Jupiter 'omnipotens' nennen. 1791: zu Tibulls und Ovids Zeit kannten Verliebte die Augen- und Gebärdensprache (Heroiden, Helena an Paris). 1856: Brunn deutet Metamorphosen XIII 681 ff. (Mischgefäß des Alkon) als Beschreibung eines realen Kunstwerks — Anachronismus.",
+   "nur_K1": "Nur 1659.",
+   "nur_K2": "Nur 1856.",
+   "nur_K3": "Nur 1791."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-9cd5de4bf1": {
+  "question": "Wie wurde der Dreißigjährige Krieg in der geographischen Darstellung von 1734, der philologischen Abhandlung von 1862 und der erzählenden Familiengeschichte von 1835 jeweils dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1734: nach dem Stillstand 1621, der Niederlage Friedrichs V. am Weißen Berg nahm der Dreißigjährige Krieg seinen grausamen Anfang. 1862: schon im Krieg war die edle Jägersprache zur Plattheit herabgesunken. 1835: Hans Stilling, der Vater des erzählenden Großvaters, erlebte den ganzen Krieg und geriet oft in äußerste Armut.",
+   "nur_K1": "Nur 1734.",
+   "nur_K2": "Nur 1862.",
+   "nur_K3": "Nur 1835."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Sachfehler in der Referenzantwort zu K3 (1835): Nicht der Großvater erlebte den ganzen Dreißigjährigen Krieg, sondern dessen Vater Hans Stilling (geb. 1620), von dem der Großvater erzählt. Korrigiere nur diese Angabe; Frage und übrige Antwort bleiben."
+ },
+ "main-095ce54ba3": {
+  "question": "Wie unterschied sich die Darstellung des Nordischen Krieges in der zeitgenössischen Berichterstattung von 1712 von der juristischen Einordnung der Neutralitätsrechte im Jahr 1844?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1712: aktuelle Kriegsnachricht — Dänen vor Stade, Außenwerke erobert, Deserteure in Quarantäne. 1844: Heffter nennt den Nordischen Krieg nur als Präzedenzfall — England schickte 1715 ein Geschwader gegen schwedische Kaper, ein erlaubtes Sicherungsmittel Neutraler.",
+   "nur_K1": "Nur 1712.",
+   "nur_K2": "Nur 1844."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-5e247a194a": {
+  "question": "Wie unterscheidet sich die Darstellung von Matthias Claudius und seinem Umfeld im Jahr 1783 von der Würdigung seiner literarischen Heimatregion im Jahr 1905?",
+  "names": [
+   "Matthias Claudius"
+  ],
+  "runs": {
+   "ohne_Kontext": "Claudius: Wandsbecker Bote; 1905 vermutlich Holstein.",
+   "mit_Kontexten": "Der Text von 1783 nennt Claudius gar nicht; er erzählt nur, dass Höltys parodistische Gemeinschaftsdichtungen wie die 'petrarkische Bettlerode' im Wandsbecker Boten von 1774 erschienen. 1905: Claudius als eines der Talente Holsteins neben Groth, Hebbel, Storm, Liliencron.",
+   "nur_K1": "Nur Wandsbecker Bote.",
+   "nur_K2": "Nur 1905."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "K1 (1783) nennt Matthias Claudius nicht; die Referenz schreibt ihm etwas zu, das der Text nicht sagt. Frage zu K1 nach dem, was dort steht (Höltys parodistische Gemeinschaftsdichtungen wie die 'petrarkische Bettlerode' im Wandsbecker Boten von 1774) und nenne dazu Hölty; zu K2 (1905) nach Claudius als einem der dichterischen Talente Holsteins neben Groth, Hebbel, Storm. Beide Jahre (1783, 1905) bleiben."
+ },
+ "main-650715562a": {
+  "question": "Wie unterscheidet sich die Erwähnung von Kants 'Kritik der reinen Vernunft' in der Schrift von 1784 von ihrer Darstellung im Tagebuch von 1834?",
+  "names": [
+   "Kant"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1784 (die Kritik selbst): Widmung an Minister von Zedlitz — Bemühungen, deren Nutzen groß, aber entfernt und von gemeinen Augen verkannt ist. 1834 (Rahel, Brief von 1829): die Kritik als Beispiel für Bücher, die man 'mit Lügenmienen' studiere, als wären sie schwer.",
+   "nur_K1": "Nur Widmung.",
+   "nur_K2": "Nur Rahel."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-675a632437": {
+  "question": "Wie unterschied sich Isaac Newtons wissenschaftliche Position zur Erklärung der Planetendichtigkeit um 1755 von seiner Haltung zur Lichttheorie, die 1896 im Kontext der historischen Entwicklung der Optik geschildert wird?",
+  "names": [
+   "Isaac Newton"
+  ],
+  "runs": {
+   "ohne_Kontext": "1755 (Kant): Newton erklärte die nach dem Sonnenabstand abnehmende Dichte der Planeten aus Gottes zweckmäßiger Wahl (Anpassung an die Sonnenhitze); 1896: Newton hielt an der Emanations-/Korpuskulartheorie des Lichts fest, die Huygens' Wellentheorie ablöste.",
+   "mit_Kontexten": "1755: Newton suchte die Ursache der Dichteverhältnisse in der Wahl Gottes (nähere Planeten müssen mehr Hitze aushalten); der Autor hält das für unzureichend. 1896: Newton verharrte trotz aller Angriffe auf der Emanationstheorie; Huygens (1690), Euler, Foucault (1854) setzten die Undulationstheorie durch.",
+   "nur_K1": "Nur 1755.",
+   "nur_K2": "Nur 1896."
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Ohne Kontexte beantwortbar: Newtons teleologische Erklärung der Planetendichten (Principia) und seine Emanationstheorie sind Allgemeinwissen. Frage nach dem, was nur die Texte sagen — z. B. wie der Autor von 1755 Newtons Erklärung bewertet (unzulänglich; sein eigenes System erkläre das Dichtegesetz) und wer laut der Darstellung von 1896 die Emanationstheorie ablöste und wann (Huygens 1690, Euler, Foucault 1854). Beide Jahre bleiben."
+ },
+ "main-81198846ce": {
+  "question": "Wie unterscheidet sich die Rolle der Emilia Galotti in Lessings Drama von 1772 im Vergleich zu Vischers ästhetischer Kritik von 1848, insbesondere hinsichtlich ihrer Funktion als dramatische Figur versus als Beispiel für einen Mangel?",
+  "names": [
+   "Lessing",
+   "Vischer"
+  ],
+  "runs": {
+   "ohne_Kontext": "Emilia als tugendhafte Heldin; die Kritik am Konstruierten ist bekannt (Schlegel), Vischers Urteil nicht.",
+   "mit_Kontexten": "1772: Emilia als Figur — der Prinz erfährt, dass sie heute Appiani heiratet. 1848: Vischer nennt die Emilia Galotti als Beispiel des 'Gemachten' in der Anlage des Ganzen, Folge zu viel Reflexion — ein besonderer Mangel.",
+   "nur_K1": "Nur 1772.",
+   "nur_K2": "Nur 1848."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-d46a797ca2": {
+  "question": "Wie wird Schillers Drama 'Kabale und Liebe' in der Titelbeschreibung von 1784 definiert, und wie charakterisiert Karl Kautsky das Werk im Jahr 1897 im Kontext der Debatte um 'reine Kunst'?",
+  "names": [
+   "Schiller",
+   "Karl Kautsky"
+  ],
+  "runs": {
+   "ohne_Kontext": "'Ein bürgerliches Trauerspiel'; Kautsky unbekannt.",
+   "mit_Kontexten": "1784: 'ein bürgerliches Trauerspiel in fünf Aufzügen'. 1897: Kautsky zitiert Vilmar, der das Stück vom Standpunkt der 'reinen Kunst' als ekelhafte Karikatur verdammte — folgerichtig, wenn dieser Standpunkt richtig wäre; er verspottet Brahms Inszenierung.",
+   "nur_K1": "Nur 1784.",
+   "nur_K2": "Nur 1897."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-d725a6295b": {
+  "question": "Wie unterscheidet sich die Darstellung der Rolle des spanischen Erbfolgekriegs in Theodor Fontanes 'Spreeland' (1882) im Vergleich zur Kritik an Ludwig dem Großen in der 'Europäischen Welt- und Staatsgeschichte' (1744)?",
+  "names": [
+   "Theodor Fontane",
+   "Ludwig dem Großen"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Fontane 1882: viele Hakes kämpften im Spanischen Erbfolgekrieg (Ernst Ludwig v. Hake als Oberst der Leibgarde) — Familienruhm. 1744: Ludwig XIV. vermehrte im Erbfolgekrieg die Totenzettel seiner Untertanen um eine Million und verlor mehr, als er gewann.",
+   "nur_K1": "Nur Fontane.",
+   "nur_K2": "Nur 1744."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f8103f1913": {
+  "question": "Wie wird die Rolle der Zweiten Türkenbelagerung Wiens (1683) in der waffenkundlichen Beschreibung von 1890 im Vergleich zur schwimmtechnischen Darstellung von 1742 thematisiert?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1890: die Verteidiger nutzten 1683 eine eigene Art Sturmsensen, mit Bolzen zu einer Reihe verbunden. 1742: bewundert wurden ein Soldat, der über die Donau schwamm, und ein Pole, der durchs Lager kam — als Werbung für die eigene Schwimmerfindung.",
+   "nur_K1": "Nur 1890.",
+   "nur_K2": "Nur 1742."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-fdde85bacd": {
+  "question": "Wie unterscheidet sich die Darstellung von Schillers 'Wilhelm Tell' in der Originalausgabe von 1804 von der Erwähnung der Rossini-Oper in der Badener Zeitung von 1909, die sich auf Prokeschs Tagebucheintrag vom 21. Januar 1831 stützt?",
+  "names": [
+   "Schiller",
+   "Rossini",
+   "Prokesch"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1804: Erstausgabe ('Zum Neujahrsgeschenk auf 1805', Cotta) mit Personenverzeichnis und erster Szene am Vierwaldstättersee. 1909: nach Prokeschs Tagebuch (21. Januar 1831) lobte er Rossinis 'Wilhelm Tell': 'schöne Musik, treffliche Chöre'.",
+   "nur_K1": "Nur 1804.",
+   "nur_K2": "Nur 1909."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-2cbaceb236": {
+  "question": "Welche Rolle spielte Samuel Pufendorf bei der Gründung der 'Akademie für Naturrecht und Staatslehre' in Leipzig im Jahr 1685, wie in der Schrift von Hoffmannswaldau aus dem Jahr 1697 und in dem Werk von Schmoller aus dem Jahr 1900 erwähnt?",
+  "names": [
+   "Samuel Pufendorf",
+   "Hoffmannswaldau",
+   "Schmoller"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar. Keiner der Texte nennt eine solche Akademie; 1697 steht ein Trauergedicht auf Pufendorfs Tod, 1900 nennt Schmoller ihn unter den Begründern der Staatslehre (Naturrecht)."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-780851535a": {
+  "question": "Welche Rolle spielte Julius Cäsar bei der Gründung der japanischen Monarchie im Jahr 660 v. Chr. laut Engelbert Kämpfer?",
+  "names": [
+   "Julius Cäsar",
+   "Engelbert Kämpfer"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar. Kämpfer schreibt die Gründung 660 v. Chr. Sin Mu zu und vergleicht ihn nur mit Julius Cäsar; eine Rolle Cäsars gibt es nicht."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-a7595248fd": {
+  "question": "Welche Rolle spielte die von Otto von Bismarck 1873 veröffentlichte Schrift 'Die kulturelle Versöhnung' während des Kulturkampfes, wie sie in den Dokumenten aus dem Jahr 1877 und der Schrift von Ernst Haeckel aus dem Jahr 1899 behandelt wird?",
+  "names": [
+   "Otto von Bismarck",
+   "Ernst Haeckel"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar. Keine solche Schrift; 1877 wird die Zunahme der Klöster in Limburg seit dem Kulturkampf gemeldet, 1899 schildert Haeckel den Kulturkampf (Syllabus 1864, Unfehlbarkeit 1870)."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-ade094fcbf": {
+  "question": "Welche Rolle spielte das von Martin Luther verfasste, aber nie gedruckte Manuskript 'De veritate et fide' in der Vorbereitung auf die Leipziger Disputation, wie es in den Schriften von Johann Conrad Dannhawern (1666) und Leopold Ranke (1839) erwähnt wird?",
+  "names": [
+   "Martin Luther",
+   "Johann Conrad Dannhawern",
+   "Leopold Ranke"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar. Kein solches Manuskript; Dannhauer zitiert Luthers 'Deus res loquitur', Ranke schildert Luthers Auftreten in der Leipziger Disputation."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-e11aac7325": {
+  "question": "In welchem Jahr veröffentlichte Jean Paul die Schrift 'Die Räuber und der Meßkatalog: Eine literarische Kritik', in der er Schillers Drama als Hauptwerk des Buchführers Wuz beschreibt?",
+  "names": [
+   "Jean Paul",
+   "Schiller"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar. Eine solche Schrift belegen die Texte nicht; in der 'Unsichtbaren Loge' (1793) schreibt Wuz die Bücher des Messkatalogs selbst, darunter Schillers Räuber."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f2f65511bd": {
+  "question": "In welchem Jahr veröffentlichte Johannes Kepler das fiktive Traktat \"Harmonia Mundi et Machina\", in dem er die planetaren Bewegungen als rein mechanisches Uhrwerk ohne göttliche Harmonie beschrieb?",
+  "names": [
+   "Johannes Kepler"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar — die Frage nennt das Traktat selbst 'fiktiv'."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "reject",
+  "feedback": "Die Frage verrät die Lösung: sie nennt das Traktat selbst 'fiktiv'. Streiche dieses Wort und formuliere die Frage so, dass sie plausibel klingt; das erfundene Element bleibt in absent_terms."
+ },
+ "_reviewer": "closed book (A), with contexts and per single context (B), then grading against the gold (C)"
+}

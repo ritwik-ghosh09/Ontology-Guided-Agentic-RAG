@@ -1,0 +1,96 @@
+{
+ "slot_id": "x-s08",
+ "reasoning_type": "fan-in",
+ "question": "Wie zeigen die Berichte über das britische Kabinett den Konflikt um Ballot und Korngesetze: zwischen alten Whigs und radikaler Fraktion sowie zwischen den Erklärungen des Kriegsministers in Edinburg und der Finalität der Reformbill?",
+ "steps": [
+  {
+   "question": "Wie schildert die zeitgenössische Sammlung politischer, diplomatischer, sozialer und kultureller Ereignisse einschließlich parlamentarischer Debatten in der Augsburger Allgemeinen Zeitung Melbournes Kabinettsstreit über Ballot und Korngesetze?",
+   "answer": "Der Standard behauptet eine Spaltung des Kabinetts über Ballot und Korngesetze. Alte Whigs könnten bei einem Sieg des radikalen Flügels zur Opposition wechseln.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Das Ministerium ist in sich gespalten über den Plan, das Ballot und die Aufhebung der Korngesetze zu Kabinettsfragen zu machen; Lord Melbourne und einige seiner Kollegen, die diesen radikalen Vorschlägen sich tapfer widersetzen, sind in der Minorität."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "In letzterem Falle würden dann die wenigen noch übrigen alten Whigs und ihre Freunde im Unterhaus zurücktreten und sich der Opposition gegen das durchgreifende Radicalencabinet anschließen, Lord Melbourne's Platz aber würde von Lord Durham oder Lord Normanby eingenommen werden."
+    }
+   ],
+   "constraints": [
+    [
+     "Ballot"
+    ],
+    [
+     "Korngesetze"
+    ],
+    [
+     "radikalen Fraktion",
+     "radikaler Fraktion"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert die Augsburger Allgemeine Zeitung die britische Regierungspolitik, die parlamentarische Debatte über die irische Municipalreform und Melbournes Auseinandersetzung mit Londonderry?",
+   "answer": "Die Erklärung des Kriegsministers in Edinburg wird gegen die Haltung des Premiers gestellt. Die Finalität der Reformbill dient als Prüfstein politischer Grundsätze.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Als solche bezeichnete Lord Londonderry den jetzigen Kriegsminister, Hrn."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Wie reime das mit der Finalität der Reformbill zusammen, zu welcher Lord Melbourne und seine älteren Kollegen sich wiederholt bekannt hätten?"
+    }
+   ],
+   "constraints": [
+    [
+     "Kriegsminister"
+    ],
+    [
+     "Edinburg"
+    ],
+    [
+     "Finalität"
+    ]
+   ]
+  },
+  {
+   "question": "Wie zeigen die Berichte über das britische Kabinett den Konflikt um Ballot und Korngesetze: zwischen alten Whigs und radikaler Fraktion sowie zwischen den Erklärungen des Kriegsministers in Edinburg und der Finalität der Reformbill?",
+   "answer": "Beide Meldungen stellen damit die innere Geschlossenheit und politische Glaubwürdigkeit des Kabinetts infrage, einmal als Parteikonflikt und einmal als parlamentarischen Vorwurf widersprüchlicher Prinzipien.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der erste Bericht gibt die Behauptung des Standard wieder, das Kabinett sei über Ballot und die Aufhebung der Korngesetze gespalten [1]. Die gemäßigte Minderheit um den Premier stehe vor der Alternative, den radikaleren Teil zum Nachgeben zu zwingen oder selbst zu unterliegen, worauf alte Whigs in die Opposition wechseln könnten [1]. Der zweite Bericht schildert eine parlamentarische Kritik an dieser Zusammensetzung der Regierung [2]. Dem Kriegsminister werden Erklärungen vor seinen Wählern in Edinburg vorgehalten, die bei Ballot und Korngesetzen denen des Premiers widersprächen [2]. Auch die behauptete Finalität der Reformbill wird gegen die Offenheit neuer Minister für weitere Veränderungen ausgespielt [2]. Beide Meldungen stellen damit die innere Geschlossenheit und politische Glaubwürdigkeit des Kabinetts infrage, einmal als Parteikonflikt und einmal als parlamentarischen Vorwurf widersprüchlicher Prinzipien [1][2].",
+ "key_points": [
+  {
+   "point": "Der Standard behauptet eine Spaltung des Kabinetts über Ballot und Korngesetze.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Alte Whigs könnten bei einem Sieg des radikalen Flügels zur Opposition wechseln.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Erklärung des Kriegsministers in Edinburg wird gegen die Haltung des Premiers gestellt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Finalität der Reformbill dient als Prüfstein politischer Grundsätze.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Britischer Kabinettsstreit um Ballot, Korngesetze und die Finalität der Reformbill",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

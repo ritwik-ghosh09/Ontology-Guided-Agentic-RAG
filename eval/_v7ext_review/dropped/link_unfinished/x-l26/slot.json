@@ -1,0 +1,55 @@
+{
+ "slot_id": "x-l26",
+ "mode": "link",
+ "parents": [
+  "political-newspaper",
+  "1848-49-revolutionary-reportage"
+ ],
+ "children": [
+  "political-newspaper__0_historical-newspaper-compilation",
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Staatsprozess vor dem Hohen Gerichtshof in Bourges gegen die Angeklagten des 15. Mai 1848 (Barbès, Blanqui, Raspail, Sobrier, Courtais u. a.), März/April 1849",
+ "anchor_terms": [
+  [
+   "Blanqui"
+  ],
+  [
+   "Raspail"
+  ],
+  [
+   "Barbes",
+   "Barbès"
+  ],
+  [
+   "Sobrier"
+  ],
+  [
+   "Courtais"
+  ],
+  [
+   "Flotte"
+  ]
+ ],
+ "linking_entity": "Staatsprozess von Bourges",
+ "linking_entity_kind": "event",
+ "docs": {
+  "political-newspaper__0_historical-newspaper-compilation": [
+   "dta_corpus/Zeitung/politik/nn_nrhz265_1849.md"
+  ],
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": [
+   "dta_corpus/Zeitung/politik/nn_nrhz243b_1849.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "political-newspaper__0_historical-newspaper-compilation": [
+   "dta_corpus/Zeitung/politik/nn_nrhz265_1849.md#33"
+  ],
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": [
+   "dta_corpus/Zeitung/politik/nn_nrhz243b_1849.md#18"
+  ]
+ }
+}

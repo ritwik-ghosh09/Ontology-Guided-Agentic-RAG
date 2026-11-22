@@ -1,0 +1,109 @@
+{
+ "slot_id": "x-l33",
+ "reasoning_type": "inference",
+ "question": "Wie begründet eine Abhandlung über Elektrizität und Thermodynamik mit der Weltbildungstheorie, die wie Kants Entwurf den Urstoff in allgemeiner Zerstreuung annimmt und sich durch notwendige Gesetze von Epikur unterscheidet, dass Magma Wasser und Wasserstoff enthält und die Körperatome einst zerstreut waren?",
+ "steps": [
+  {
+   "question": "Wie nimmt Kants Entwurf der mechanischen Weltentstehung den ersten Zustand der Natur an, und worin unterscheidet er sich von der Lehre des Epikur?",
+   "answer": "Kant setzt den ersten Zustand der Natur in die allgemeine Zerstreuung des Urstoffs aller Weltkörper, der Atomen, und lässt daraus nach Attraktion und Zurückstoßung ein geordnetes Weltsystem entstehen. Von Epikur unterscheidet er sich dadurch, dass dieser alle Ordnung aus ungefährem Zufall herleitete, während bei Kant die Materie an notwendige Gesetze gebunden ist.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Epikur"
+    ],
+    [
+     "Zerstreuung"
+    ],
+    [
+     "Urstoff"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Ich nehme die Materie aller Welt in einer allgemeinen Zerstreuung an und mache aus derselben ein vollkommenes Chaos."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "in der allgemeinen Zerstreuung des Urstoffs aller Weltkörper, oder der Atomen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "leiteten alle Ordnung die sich an demselben wahrnehmen läßt aus dem ungefähren Zufalle her"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "In meiner Lehrverfaßung hingegen finde ich die Materie an gewisse notwendige Gesetze gebunden."
+    }
+   ]
+  },
+  {
+   "question": "Warum ist es nach der Abhandlung über Elektrizität und Thermodynamik nicht überraschend, dass das Magma Wasser und Wasserstoff enthält, wenn man von der Weltbildungstheorie von Kant und Laplace ausgeht, und was muss man über die Körperatome annehmen?",
+   "answer": "Dass das Magma Wasser und Wasserstoff enthält, ist für das Wasser erwiesen und nach der Abhandlung nicht überraschend, wenn man von der Kant-Laplaceschen Weltbildungstheorie ausgeht. Nach dieser muss man annehmen, dass die Körperatome im Anfang einzeln im Raume des Weltalls zerstreut waren.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Magma"
+    ],
+    [
+     "Weltbildungstheorie"
+    ],
+    [
+     "Körperatome"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Dass das Magma Wasser und Wasserstoff enthält, ist für Ersteres erwiesen und auch nicht überraschend, wenn man von der Kant-Laplace'schen Weltbildungstheorie ausgeht."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Nach dieser muss man annehmen, dass die Körperatome im Anfang einzeln im Raume des Weltalls zerstreut waren."
+    }
+   ]
+  },
+  {
+   "question": "Wie hängen Kants Annahme und die Begründung der späteren Abhandlung zusammen?",
+   "answer": "Beide gehen von einer anfänglichen allgemeinen Zerstreuung der Materie aus: Kant lässt aus dem zerstreuten Urstoff nach notwendigen Gesetzen das Weltsystem entstehen, und die spätere Abhandlung folgert aus der Weltbildungstheorie von Kant und Laplace, dass die Körperatome zerstreut waren und das Magma deshalb Wasser und Wasserstoff enthält.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Kant nimmt in seinem Entwurf die Materie aller Welt in allgemeiner Zerstreuung an und setzt den ersten Zustand der Natur in die Zerstreuung des Urstoffs aller Weltkörper, der Atomen [1]. Daraus lässt er nach den Gesetzen der Attraktion und der Zurückstoßung ein wohlgeordnetes Weltsystem entstehen [1]. Von Epikur unterscheidet er sich dadurch, dass dieser alle Ordnung aus ungefährem Zufall herleitete, während bei Kant die Materie an notwendige Gesetze gebunden ist [1]. Die spätere Abhandlung greift diese Weltbildungstheorie von Kant und Laplace auf [2]. Danach muss man annehmen, dass die Körperatome im Anfang einzeln im Raume des Weltalls zerstreut waren, und deshalb ist es nicht überraschend, dass das Magma Wasser und Wasserstoff enthält [2].",
+ "key_points": [
+  {
+   "point": "Kant: Der erste Zustand der Natur ist die allgemeine Zerstreuung des Urstoffs aller Weltkörper, der Atomen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kant: Aus der Zerstreuung entsteht nach Attraktion und Zurückstoßung ein geordnetes Weltsystem.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Unterschied zu Epikur: Die Materie ist an notwendige Gesetze gebunden, nicht an ungefähren Zufall.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Später: Aus der Kant-Laplaceschen Weltbildungstheorie folgt, dass das Magma Wasser und Wasserstoff enthält.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Später: Die Körperatome waren im Anfang einzeln im Weltall zerstreut.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Kant-Laplacesche Weltbildungstheorie: die anfängliche Zerstreuung der Materie",
+ "person_names": [],
+ "rationale": "Astronomy and the physics of the earth (Kant's 1755 mechanical origin of the world from scattered matter, set against Epicurus) rest on the physical sciences; the electrical engineer's treatise reaches the same theory only as the premise from which he finds water and hydrogen in the magma unsurprising."
+}

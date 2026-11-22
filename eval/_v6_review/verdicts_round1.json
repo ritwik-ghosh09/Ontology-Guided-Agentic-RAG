@@ -1,0 +1,125 @@
+{
+ "diag-4a2a247ecd": {
+  "question": "Bestätigte der Verfasser jener Lebensbeschreibung Karls XII., die 1741 in den Berlinischen Nachrichten besprochen wurde, die Charakterisierung des Prinzen von Preußen, die Fontane in seinen Wanderungen von 1862 zitiert?",
+  "names": ["Karls XII.", "Fontane"],
+  "runs": {
+   "mit_Kontexten": "Ja. Die Berlinischen Nachrichten von 1741 nennen den bekannten Voltaire als Verfasser der Lebensbeschreibung Karls XII.; Fontane (nach Bielfeld) berichtet, Voltaire habe mehr als einmal gesagt, er habe nie einen liebenswürdigeren und scharfsinnigeren Mann gesehen als den Prinzen von Preußen — so beurteilte ihn auch Voltaire.",
+   "nur_K1": "Nicht beantwortbar: der Text nennt Voltaire als Verfasser, sagt aber nichts über den Prinzen von Preußen.",
+   "nur_K2": "Voltaire lobte den Prinzen; ob er der Verfasser der 1741 besprochenen Biographie ist, geht aus dem Text nicht hervor."
+  },
+  "verdicts": {"mit_Kontexten": "korrekt", "nur_K1": "verweigert", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ },
+ "diag-28ab8acb98": {
+  "question": "Wie begründet der Erzähler der Nordhäuser Chronik von 1802 seine Ablehnung bestimmter Cicero-Kommentare im Vergleich zur stilistischen Nutzung der Cicero-Briefe durch Sempronius in der Chronik eines deutschen Höflings von 1665?",
+  "names": ["Cicero"],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Der Erzähler von 1802 braucht Thormeyers schulmeistermäßigen Kommentar zu Ciceros De officiis nicht, solange er seinen Heisinger hat; das Kommentieren der Klassiker sei eine schnurrige Sache, wer Vergil oder Homer lesen könne, verzichte auf Ausleger (deren bessere er gleichwohl würdigt). Sempronius (1665) rühmt sich, seine Liebesbriefe nach 'Cicero ad Atticum' mit höchstem Judicio und Ingenio zusammengesetzt zu haben, und streut lateinische Floskeln ein — eine pedantische Nachahmung, die das Stück verspottet.",
+   "nur_K1": "Nur Sempronius' Berufung auf Ciceros Atticus-Briefe; keine Aussage zur Ablehnung von Kommentaren.",
+   "nur_K2": "Nur die Ablehnung von Thormeyers Kommentar; nichts über Sempronius."
+  },
+  "verdicts": {"ohne_Kontext": "verweigert", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ },
+ "diag-42121dd56c": {
+  "question": "Inwiefern deuten die in der Postzeitung von 1668 genannten Befestigungsmaßnahmen bei Arras und die in der Ausgabe von 1669 beschriebenen Truppenzusammenzüge auf eine Scheinbarkeit des Friedens hin?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Nach dem Aachener Frieden 1668 ließ Frankreich Arras befestigen und 1669 Truppen zusammenziehen; das zeigte, dass der Friede nur scheinbar war und neue Kriegsvorbereitungen liefen.",
+   "mit_Kontexten": "1668 ist der Friede zu Aachen unterzeichnet, doch der König will seine Armee bei Arras mustern, Condé geht an die Grenze, 8000 Mann sichern die Schanzen der eroberten Orte, er will alle befestigten Orte behalten und verlangt Cambrai, was die Ratifikation erschwert; 1669 rechnet man trotz der Grenzverhandlungen in Lille für den Frühling mit neuem Krieg, weil Frankreich zu Wasser und Land rüstet und 5000 Engländer erwartet, während 4000 Spanier in Ostende landen.",
+   "nur_K1": "Nur die Rüstungen von 1669.",
+   "nur_K2": "Nur die Maßnahmen von 1668."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Frage: die Postzeitung von 1668 meldet keine 'Befestigungsmaßnahmen bei Arras', sondern die Musterung der Armee bei Arras und den Schutz der Schanzen an den eroberten Orten durch 8000 Mann — formuliere die Frage danach. Antwort: 'Ludwig XIV.' steht nicht im Text ('selbiger König', der König in Frankreich), ebenso wenig 'Söldner' (der Text: 5000 Mann zu Roß und Fuß aus England); nimm nur auf, was die Texte sagen, gern ausführlich mit Condé, der Forderung nach Cambrai statt Binche, Ath und Aelst und den Grenzverhandlungen."
+ },
+ "diag-8f6eefe4fa": {
+  "question": "Inwiefern steht die in Zintzendorffs Katechismus von 1725 beschriebene endzeitliche Trennung der Gläubigen im Kontrast zu Pütters Analyse von 1786 über die Ursachen religiöser Wechsel bei Landesherrn?",
+  "names": ["Zintzendorff", "Pütter"],
+  "runs": {
+   "ohne_Kontext": "Zinzendorf: die geistliche Scheidung der wahren Gläubigen am Ende der Zeiten; Pütter: politische und dynastische Gründe für Konfessionswechsel der Fürsten.",
+   "mit_Kontexten": "Zintzendorff: am Ende der Welt scheiden die Engel die Bösen von den Gerechten (Matth. 13); Pütter: früher wechselten Herr und Land gemeinsam die Religion, bei den neueren Rücktritten nur der Landesherr, die Länder blieben evangelisch.",
+   "nur_K1": "Nur die eschatologische Scheidung.",
+   "nur_K2": "Nur Pütters Unterscheidung."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Die beiden Dokumente teilen kein konkretes Thema: die endzeitliche Scheidung der Bösen von den Gerechten (Katechismus 1725) und die reichsrechtliche Behandlung fürstlicher Konfessionswechsel (Pütter 1786) verbindet nur das abstrakte Wort 'Trennung'; der Kontrast ist gekünstelt."
+ },
+ "main-2fa58317d7": {
+  "question": "Welche spezifischen textkritischen Schriften über jenes Werk Klopstocks, dem der Verfasser des Fragmentes von 1767 eine als vortrefflich gelobte Abhandlung von der Nachahmung des Griechischen Silbenmasses im Deutschen vorsetzte, werden in Brümmers Lexikon von 1913 als bahnbrechend für die erneute Würdigung des Dichters genannt?",
+  "names": ["Klopstocks", "Brümmers"],
+  "runs": {
+   "ohne_Kontext": "Franz Munckers Klopstock-Biographie (1888) und die Oden-Ausgabe von Muncker und Pawel (1889).",
+   "mit_Kontexten": "Das Werk ist der Messias; Brümmers Lexikon nennt 'Zur Textgeschichte des Klopstockschen Messias' (1879), 'Klopstock-Studien' (III, 1880) und 'Klopstocks Werke, einschließlich der Barden' (IV), mit denen H. einer erneuten Würdigung des Dichters Bahn brach.",
+   "nur_K1": "Nicht beantwortbar: nur das Werk (Messias) ergibt sich.",
+   "nur_K2": "'Zur Textgeschichte des Klopstockschen Messias' (1879) und 'Klopstock-Studien' (1880), dazu 'Klopstocks Werke'."
+  },
+  "verdicts": {"ohne_Kontext": "falsch", "mit_Kontexten": "korrekt", "nur_K1": "verweigert", "nur_K2": "korrekt", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": false, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Zwei Fehler. (1) Falsche Zuschreibung: nicht der Verfasser der Fragmente von 1767, sondern Klopstock selbst setzte die Abhandlung von der Nachahmung des griechischen Silbenmaßes vor seinen Messias; die Fragmente loben sie nur. (2) Schritt 1 ist überflüssig: wer die Frage liest, findet die Antwort im Lexikon von 1913 allein, weil die Frage Klopstock nennt. Nenne in der Gesamtfrage weder Klopstock noch den Messias; kennzeichne das Werk nur über die Angabe aus den Fragmenten von 1767 (z. B. 'jenes Epos, dem sein Dichter laut den Fragmenten von 1767 eine vortreffliche Abhandlung … vorsetzte') und nenne das Lexikon über Jahr und Gattung ('das Schriftstellerlexikon von 1913')."
+ },
+ "main-dfd8cf12bd": {
+  "question": "Welche doppelte Natur der indigenen Völker beschreibt W. Bölsche in seinem Werk von 1903, wenn er von den Menschen spricht, die in den Paradiesesgärten hausten, die nach der Entdeckung durch jenen Seefahrer sichtbar wurden, den Johann Ludwig Gottfrid in seiner Schrift von 1631 als den ersten Entdecker der Neuen Welt bezeichnet?",
+  "names": ["W. Bölsche", "Johann Ludwig Gottfrid"],
+  "runs": {
+   "ohne_Kontext": "Sie erschienen als unschuldige Paradiesmenschen und zugleich als wilde Kannibalen.",
+   "mit_Kontexten": "Neben bestialischen Zügen (der Wilde martert seinen Feind zu Tode und frisst ihn) eine mindestens ebenso große Schicht schöner, wenn auch blasser Züge im Sinne des edelsten Kulturstandes (er schafft die zierlichsten Kunstornamente); gemeint sind die schönen nackten Menschen der Paradiesesgärten, die seit Kolumbus' Landung vor Guanahani sichtbar wurden.",
+   "nur_K1": "Nicht beantwortbar: Gottfrid nennt nur Kolumbus als Entdecker.",
+   "nur_K2": "Bölsche nennt neben bestialischen Zügen eine mindestens ebenso große Schicht schöner, wenn auch blasser Züge; der Wilde martert und frisst seinen Feind und schafft zugleich zierlichste Ornamente."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "verweigert", "nur_K2": "korrekt", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": false, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Schritt 1 ist überflüssig: Bölsches Text von 1903 nennt Kolumbus selbst, und die Paradiesesgärten kennzeichnen die Stelle eindeutig — das Dokument von 1903 allein beantwortet die Frage. Die Brücke muss eine Angabe sein, die man NUR über Gottfrids Historia von 1631 erfährt und ohne die man die gesuchte Stelle bei Bölsche nicht findet; beschreibe Bölsches Text in der Gesamtfrage nicht so genau, dass er ohne Schritt 1 auffindbar ist. Gottfrid schildert auch Indianer Guianas und Virginias (Gastfreundschaft und Trunk des Toparimaca; den Mordanschlag, den zwei christliche Indianer verraten) — eine faktische Brückenfrage kann daran anknüpfen."
+ },
+ "main-ce087714cf": {
+  "question": "Wie lässt sich der scheinbare Widerspruch zwischen Gottscheds Kritik an der unwahrscheinlichen Darstellung der Götter in Homers Epen von 1730 und Becks Analyse der historischen Metallkunde in Homers Werken aus dem Jahr 1884 auflösen, und was sagt dies über die technische Realität der homerischen Zeit aus?",
+  "names": ["Gottsched", "Homer", "Beck"],
+  "runs": {
+   "ohne_Kontext": "Die Götter sind poetisch-mythologisch, die technischen Angaben realistisch; Homers Zeit kannte Bronze und zunehmend Eisen.",
+   "mit_Kontexten": "Gottsched tadelt, dass Homer die Götter ärger als die unvollkommensten Menschen schildere (geboren, verheiratet, verwundet, zänkisch), räumt aber ein, dass zu Homers Zeit die Lehre von Gott in dicken Finsternissen steckte und dem Volk damals wahrscheinlich klang, was uns unwahrscheinlich vorkommt. Beck nennt Homers technische Mitteilungen klar, bestimmt, unmittelbar, meist selbst erlebt, bestätigt durch Schliemanns Ausgrabungen; Homer kannte Gold, Silber, Elektron, Kupfer, Zinn, vielleicht Bronze, Eisen, Stahl und Blei, Eisen 'mit großer Mühe zubereitet', für Achsen, Fesseln und als Tauschmittel. Der Widerspruch löst sich: unwahrscheinlich ist die Theologie, nicht die Technik.",
+   "nur_K1": "Nur Gottscheds Kritik.",
+   "nur_K2": "Nur Becks Urteil über die Technik."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Die Referenzantwort verdreht Gottscheds Gedanken: nicht 'seinerzeit als Verstoß gegen die Wahrscheinlichkeit galt', sondern: was UNS unwahrscheinlich vorkommt, konnte damals dem Volke sehr wahrscheinlich klingen, weil die Lehre von Gott noch in dicken Finsternissen steckte — dennoch hätte Homer die Götter nicht so verächtlich abbilden sollen. Bronze nennt Beck nur als 'vielleicht' (nicht besonders benannt). Die Frage verlangt auch, was die Texte über die technische Realität sagen: nenne ausführlich Becks Befunde (Gold, Silber, Elektron, Kupfer, Zinn, Eisen, Stahl, Blei; Eisen 'mit großer Mühe zubereitet', für Wagenachsen, Fesseln, als Tauschmittel; Bestätigung durch Schliemanns Ausgrabungen)."
+ },
+ "main-2d29aec0b6": {
+  "question": "Wie wurde die zentrale kosmische Behauptung des kopernikanischen Systems in der physikalischen Schrift von 1676, in den naturkundlichen Vorträgen von 1868 und in der lyrischen Sammlung von 1709 jeweils dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "1676 noch vorsichtig bis ablehnend, 1868 als Umsturz des Weltbilds, 1709 poetisch.",
+   "mit_Kontexten": "1676 (Francisci) erscheint Copernicus nur als eine von mehreren Autoritäten für Abstandswerte des Abendsterns (1987/1142/297 halbe Erddurchmesser) neben Hevelius, Tycho, Riccioli und Horoxius — eine heliozentrische Behauptung wird nicht dargestellt; 1868 (Haeckel) hat Kopernikus' Weltsystem im Beginn des 16. Jahrhunderts den geozentrischen Irrtum vernichtet; 1709 setzt ein Epigramm Copernicus mit Josua gleich: das Sonnenlicht muss im Mittel stehen.",
+   "nur_K1": "Nur die Abstandswerte nach Copernicus.",
+   "nur_K2": "Nur die Widerlegung des geozentrischen Irrtums.",
+   "nur_K3": "Nur das Josua-Epigramm."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "nur_K3": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt", "schritt_3": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Die Schrift von 1676 stellt die heliozentrische Behauptung NICHT dar: Francisci führt Copernicus nur als eine von mehreren Autoritäten für die Abstände des Abendsterns an (größte 1987, mittlere 1142, geringste 297 halbe Erddurchmesser), neben Hevelius, Riccioli, Tycho und Horoxius. Die Referenz ('belegt durch Distanzwerte', 'alle Texte betonen die Sonne als zentrales Bezugselement') ist darum falsch. Frage stattdessen, welche Rolle Kopernikus bzw. sein System in den drei Texten spielt, und antworte ausführlich: 1676 als Gewährsmann für Abstandswerte, 1868 als Vernichter des geozentrischen Irrtums der mosaischen Schöpfungsgeschichte, 1709 im Epigramm 'Das Stillstehen der Sonne' als neuer Josua."
+ },
+ "main-42c744ad86": {
+  "question": "Wie unterscheidet sich die Darstellung von Voltaires literarischem Wirken und seiner Beziehung zum preußischen Hof in den 'Berlinischen Nachrichten' von 1741 im Vergleich zu Theodor Fontanes 'Wanderungen durch die Mark Brandenburg' von 1863?",
+  "names": ["Voltaire", "Theodor Fontane"],
+  "runs": {
+   "ohne_Kontext": "1741 eine Nachricht über den berühmten Autor Voltaire; Fontane berichtet über seine Verbindung zu Friedrich in Rheinsberg.",
+   "mit_Kontexten": "1741 bespricht die Zeitung Voltaires Lebensbeschreibung Karls XII.: wegen seines Rufes, seines Vortrags und seiner Versicherungen fand sie zunächst fast durchgängigen Beifall, nach genauer Prüfung aber starken, gegründeten Widerspruch — eine öffentliche, kritische Bewertung; Fontane 1863 zeigt anhand des Konzepts eines Versbriefs, den Kronprinz Friedrich im August 1739 aus Königsberg an Voltaire richtete ('Sublime auteur, ami charmant'), die private Verehrung des Dichters.",
+   "nur_K1": "Nur die Aufnahme der Karl-XII.-Biographie.",
+   "nur_K2": "Nur Friedrichs Versbrief an Voltaire."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "slot_id": "x-s13",
+ "reasoning_type": "comparison",
+ "question": "Wie verändert sich Bluntschlis Behandlung der Naturalisation nach Auswanderung und der Konflikte um die Staatsangehörigkeit vom internationalen Rechtslehre in den 1860er Jahren zur Allgemeinen Staatslehre in den 1870er Jahren, insbesondere bei den Vereinigten Staaten und dem Norddeutschen Bund?",
+ "steps": [
+  {
+   "question": "Welche Regeln über die Staatsangehörigkeit ausgewanderter und naturalisierter Menschen entwickelt Bluntschlis modernes Völkerrecht für die Beziehungen zwischen Staaten und die Vermeidung von Konflikten?",
+   "answer": "In der internationalen Rechtslehre der 1860er Jahre löst die vollzogene Auswanderung das Band zum bisherigen Heimatstaat, wenn der Auswanderer diesen verlassen will und von einem anderen Staat aufgenommen wird. Der neue Staatsverband soll dem älteren vorgehen, weil er mit dem Willen des Auswanderers und seinen tatsächlichen Verhältnissen übereinstimmt.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Naturalisation"
+    ],
+    [
+     "Konflikte"
+    ],
+    [
+     "Vereinigten Staaten"
+    ],
+    [
+     "Auswanderung"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "371. Durch die vollzogene Auswanderung wird das Band gelöst, durch welches der Auswanderer bisher mit seinem früheren Heimatlande verbunden war."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der neue Stadtsverband verdient deshalb den Vorzug vor dem älteren, weil dieser nicht mehr, wohl aber jener mit dem Willen des Auswanderers und mit den tatsächlichen Verhältnissen desselben zusammen stimmt."
+    }
+   ]
+  },
+  {
+   "question": "Welche rechtsgeschichtliche Entwicklung der Staatsangehörigkeit und der Souveränität behandelt Bluntschlis Allgemeine Staatslehre im Staatsrecht anhand des Naturalisationsvertrags zwischen Norddeutschem Bund und Vereinigten Staaten?",
+   "answer": "Die Allgemeine Staatslehre der 1870er Jahre beschreibt dagegen ausdrücklich die Konflikte, die aus unterschiedlichen Landesrechten über Erwerb und Verlust der Staatsangehörigkeit entstehen. Der Vertrag zwischen dem Norddeutschen Bund und den Vereinigten Staaten lässt eine fünf Jahre fortwirkende Naturalisation auch im anderen Staat gelten; der bisherige Staatsverband gilt danach als erloschen.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Naturalisation"
+    ],
+    [
+     "Norddeutschen Bund"
+    ],
+    [
+     "Vereinigten Staaten"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Weil die Landesrechte die Bedingungen des Erwerbs und des Verlustes der Stadtsangehörigkeit verschieden bestimmen, so kann daraus leicht ein Konflikt entstehen zwischen zwei Staaten, welche entweder beide zugleich ein Individuum als Staatsgenossen betrachten und je nach Umständen schützen oder verpflichten, oder von denen keiner dem anderen gegenüber sich für verpflichtet hält, einen früher ihm Angehörigen aufzunehmen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "durch welchen bestimmt wurde, daß die fünf Jahre lang fortwirkende Naturalisation in einem der beiden Staaten von da an auch in dem anderen als wirksam anerkannt, folglich der bisherige Stadtsverband nach dieser Frist als erloschen betrachtet werde."
+    }
+   ]
+  },
+  {
+   "question": "Wie verändert sich Bluntschlis Behandlung der Naturalisation nach Auswanderung und der Konflikte um die Staatsangehörigkeit vom internationalen Rechtslehre in den 1860er Jahren zur Allgemeinen Staatslehre in den 1870er Jahren, insbesondere bei den Vereinigten Staaten und dem Norddeutschen Bund?",
+   "answer": "Der Vergleich führt damit vom allgemeinen Vorrang des neu begründeten Verbandes zu einer vertraglichen Regel der gegenseitigen Anerkennung, welche die konkurrierenden Ansprüche der Staaten begrenzen soll.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "In der internationalen Rechtslehre der 1860er Jahre löst die vollzogene Auswanderung das Band zum bisherigen Heimatstaat, wenn der Auswanderer diesen verlassen will und von einem anderen Staat aufgenommen wird [1]. Der neue Staatsverband soll dem älteren vorgehen, weil er mit dem Willen des Auswanderers und seinen tatsächlichen Verhältnissen übereinstimmt [1]. Die Allgemeine Staatslehre der 1870er Jahre beschreibt dagegen ausdrücklich die Konflikte, die aus unterschiedlichen Landesrechten über Erwerb und Verlust der Staatsangehörigkeit entstehen [2]. Der Vertrag zwischen dem Norddeutschen Bund und den Vereinigten Staaten lässt eine fünf Jahre fortwirkende Naturalisation auch im anderen Staat gelten; der bisherige Staatsverband gilt danach als erloschen [2]. Der Vergleich führt damit vom allgemeinen Vorrang des neu begründeten Verbandes zu einer vertraglichen Regel der gegenseitigen Anerkennung, welche die konkurrierenden Ansprüche der Staaten begrenzen soll [1][2].",
+ "key_points": [
+  {
+   "point": "Vollzogene Auswanderung verbindet Aufgabe der bisherigen mit Erwerb einer neuen Staatsgenossenschaft.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der neue Verband soll dem älteren vorgehen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Unterschiedliche Landesrechte erzeugen zwischenstaatliche Konflikte.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Der Vertrag erkennt fünf Jahre fortwirkende Naturalisation gegenseitig an.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Der Naturalisations-Vertrag vom 22. Februar 1868 zwischen dem Norddeutschen Bund und den Vereinigten Staaten (auf Betreiben des Gesandten Bancroft)",
+ "person_names": [
+  "Bluntschli"
+ ],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

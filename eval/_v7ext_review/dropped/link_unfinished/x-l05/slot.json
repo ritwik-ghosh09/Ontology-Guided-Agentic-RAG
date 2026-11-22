@@ -1,0 +1,55 @@
+{
+ "slot_id": "x-l05",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "church-state-relations"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "church-state-relations__1_imperial-governance"
+ ],
+ "question_type": "Faktentreue",
+ "event": "Carlstadts Wittenberger Bildersturm 1521/22, Luthers Widerspruch und der daraus erwachsene Abendmahlsstreit",
+ "anchor_terms": [
+  [
+   "Carlstad",
+   "Carolstad",
+   "Karlstad"
+  ],
+  [
+   "Bilder"
+  ],
+  [
+   "Abendmahl",
+   "Nachtmahl"
+  ],
+  [
+   "Luther"
+  ],
+  [
+   "Sakrament"
+  ]
+ ],
+ "linking_entity": "Wittenberger Bildersturm",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md"
+  ],
+  "church-state-relations__1_imperial-governance": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation02_1839.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#250"
+  ],
+  "church-state-relations__1_imperial-governance": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation02_1839.md#24",
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation02_1839.md#39",
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation02_1839.md#221"
+  ]
+ }
+}

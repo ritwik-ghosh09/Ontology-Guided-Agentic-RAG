@@ -1,6 +1,7 @@
 """
-Interactive 3D clustering visualization for dta_corpus Description / Topics
-embeddings (jina-embeddings-v3, Matryoshka-reduced).
+Interactive 3D clustering visualization for the dta_corpus ``description_v2``
+embeddings (fused Description + Topics text, jina-embeddings-v3,
+Matryoshka-reduced — the ontology pipeline's Stage 1 cache).
 
 Reads the on-disk cache produced by ``description_embedder.py``, reduces the
 embeddings to 3D with UMAP, clusters with HDBSCAN, and renders a Plotly Dash app:
@@ -9,8 +10,8 @@ embeddings to 3D with UMAP, clusters with HDBSCAN, and renders a Plotly Dash app
   * points colored by category (folder); same category => same color
   * translucent convex-hull "morph" meshes per HDBSCAN cluster
   * sidebar legend of categories; hovering a category greys out all others
-  * per-point hover shows the active source text (Description or Topics)
-  * a source toggle (Description | Topics) and live UMAP / HDBSCAN sliders
+  * per-point hover shows the member's fused Description + Topics text
+  * live UMAP / HDBSCAN sliders
 
 Run:
     python visualization/cluster_app.py
@@ -31,7 +32,8 @@ from dash import Dash, dcc, html, Input, Output, State
 logger = logging.getLogger("cluster_app")
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
-SOURCES = ["description", "topics"]
+SOURCES = ["description_v2"]
+SOURCE_LABELS = {"description_v2": "Description + Topics"}
 NOISE_LABEL = -1
 
 # In-memory caches so slider/source changes never re-embed and avoid recompute.
@@ -266,7 +268,7 @@ app = Dash(__name__, title="DTA Corpus Clusters")
 server = app.server
 
 _sources = available_sources()
-_default_source = _sources[0] if _sources else "description"
+_default_source = _sources[0] if _sources else SOURCES[0]
 
 app.layout = html.Div(className="app", children=[
     html.Div(className="sidebar", children=[
@@ -275,7 +277,7 @@ app.layout = html.Div(className="app", children=[
             html.Label("Text source"),
             dcc.RadioItems(
                 id="source",
-                options=[{"label": s.capitalize(), "value": s} for s in SOURCES],
+                options=[{"label": SOURCE_LABELS[s], "value": s} for s in SOURCES],
                 value=_default_source,
                 inline=True,
             ),

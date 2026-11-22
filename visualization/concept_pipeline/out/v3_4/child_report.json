@@ -1,0 +1,103 @@
+{
+  "provenance": {
+    "pipeline_version": "3.0",
+    "stage": "C7-verify",
+    "generated_at": "2026-08-31T17:59:38+00:00"
+  },
+  "all_ok": true,
+  "checks": [
+    {
+      "check": "partition-disjoint-subset",
+      "pass": true,
+      "detail": "violations=0"
+    },
+    {
+      "check": "member-conservation",
+      "pass": true,
+      "detail": "children=2340 noise=548 parents_total=2972"
+    },
+    {
+      "check": "point-ids-resolve",
+      "pass": true,
+      "detail": "unresolved=0"
+    },
+    {
+      "check": "filepaths-exist",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "check": "concept-ids-unique",
+      "pass": true,
+      "detail": "dupes=[]"
+    },
+    {
+      "check": "child-label-differs-from-parent",
+      "pass": true,
+      "detail": "collisions=0"
+    },
+    {
+      "check": "child-labels-english",
+      "pass": true,
+      "detail": "violations=[]"
+    },
+    {
+      "check": "nli-status-carried",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "check": "dedup-no-straddle",
+      "pass": true,
+      "detail": "straddles=0"
+    },
+    {
+      "check": "v3-node-counts",
+      "pass": true,
+      "detail": "parents=66 children=177"
+    },
+    {
+      "check": "edges-endpoints-are-parents",
+      "pass": true,
+      "detail": "bad=0 of 23"
+    },
+    {
+      "check": "child-theme-ids-consistent",
+      "pass": true,
+      "detail": "declared-only=0 actual-only=0"
+    },
+    {
+      "check": "color-all-nodes",
+      "pass": true,
+      "detail": "missing/inconsistent=[]"
+    },
+    {
+      "check": "color-hex-valid",
+      "pass": true,
+      "detail": "invalid=[]"
+    },
+    {
+      "check": "color-unique-per-family",
+      "pass": true,
+      "detail": "families=66 colors=66"
+    },
+    {
+      "check": "hierarchy-edges-consistent",
+      "pass": true,
+      "detail": "pairs=177 direction/parent mismatches=0"
+    },
+    {
+      "check": "hierarchy-edges-family-colored",
+      "pass": true,
+      "detail": "edges with parent/child color mismatch=0"
+    }
+  ],
+  "summary": {
+    "n_parents": 66,
+    "n_children": 177,
+    "n_child_members": 2340,
+    "n_noise_members": 548,
+    "n_edges": 23
+  },
+  "note": "C8 (AuraDB load) additionally requires the v2 chain dry-run skipping all 15 stages (cascade proof)."
+}

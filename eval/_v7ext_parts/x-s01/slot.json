@@ -1,0 +1,62 @@
+{
+ "slot_id": "x-s01",
+ "mode": "single-hop",
+ "parents": [
+  "earth-and-cosmos"
+ ],
+ "children": [
+  "earth-and-cosmos__0_celestial-mechanics-and-observation",
+  "earth-and-cosmos__1_earth-sciences"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Steinfall von L'Aigle (26. April 1803): Feuerkugel und Meteorsteine, von Biot untersucht; die Zeitungen spotteten über den Bericht des Maire, der Minister entsandte Biot erst nach zwei Monaten",
+ "anchor_terms": [
+  [
+   "L'Aigle",
+   "Aigle"
+  ],
+  [
+   "Biot"
+  ],
+  [
+   "Feuerkugel",
+   "Feuerkugeln"
+  ],
+  [
+   "Steinfall",
+   "Meteorsteine",
+   "Meteorsteinen",
+   "Steine"
+  ],
+  [
+   "Zeitungen",
+   "Zeitung"
+  ],
+  [
+   "Minister"
+  ],
+  [
+   "Lambotin"
+  ]
+ ],
+ "linking_entity": "Steinfall von L'Aigle 1803",
+ "linking_entity_kind": "event",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": [
+   "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md"
+  ],
+  "earth-and-cosmos__1_earth-sciences": [
+   "dta_corpus/Wissenschaft/physica/quenstedt_mineralogie_1854.md"
+  ]
+ },
+ "max_chunks": 8,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": [
+   "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md#526"
+  ],
+  "earth-and-cosmos__1_earth-sciences": [
+   "dta_corpus/Wissenschaft/physica/quenstedt_mineralogie_1854.md#174"
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l32",
+ "mode": "link",
+ "parents": ["earth-and-cosmos", "physical-sciences"],
+ "children": ["earth-and-cosmos__0_celestial-mechanics-and-observation", "physical-sciences__0_electrical-phenomena-and-technology"],
+ "question_type": "Faktentreue",
+
+ "event": "Seebeck's thermo-magnetic experiments (bismuth-copper junction deflecting the needle) and Henry's thermo-electric measurement of sunspot heat in the Kosmos, versus the later treatise on thermo-electricity discovered by Seebeck in Berlin, its use for tiny temperature differences and its weaknesses as a source of current",
+ "anchor_terms": [["Seebeck"], ["Thermo"], ["Temperatur"], ["Wärme"]],
+ "linking_entity": "Thermo-Elektrizität",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md"]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md#325"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#424"]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "slot_id": "x-l28",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Vereinbarungstheorie des Ministeriums Camphausen, die in den 1840er Jahren als Vereinbarung der Bourgeoisie mit der Krone gedeutet wird, von der Lage in den 1850er Jahren, als der König die Camphausenschen Propositionen zurückwies und eine unfertige Verfassung nicht beschwören wollte?",
+ "steps": [
+  {
+   "question": "Wie deutet ein Artikel eines demokratischen Organs über Wahlen, Verfassungsfragen und Bürgerrechte die Vereinbarungstheorie, die die Bourgeoisie im Ministerium Camphausen als Grundlage proklamierte?",
+   "answer": "Die Märzrevolution habe die Krone nur gezwungen, sich mit der Bourgeoisie zu vereinbaren; die Krone opfere der Bourgeoisie den Adel, die Bourgeoisie der Krone das Volk; Camphausen spreizte sich als Wehmutter des konstitutionellen Thrones, während die Krone die Protektorschaft nur widerstrebend duldete und auf bessere Tage wartete.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Sie hat nur die Krone, den absolutistischen Staat, gezwungen, sich mit der Bourgeoisie zu verständigen, sich mit ihrem alten Rivalen zu vereinbaren."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Krone wird der Bourgeoisie den Adel, die Bourgeoisie wird der Krone das Volk opfern."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Wie spreizte sich der Minister Camphausen als Wehmutter des konstitutionellen Thrones."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Krone und ihr Anhang duldete widerstrebend diese demütigende Protektorschaft, sie machte bonne mine à mauvais jeu in Erwartung Bessrer Tage."
+    }
+   ],
+   "constraints": [
+    [
+     "Vereinbarungstheorie"
+    ],
+    [
+     "Camphausen"
+    ],
+    [
+     "Bourgeoisie"
+    ]
+   ]
+  },
+  {
+   "question": "Wie stand es laut einem Werk, das aktuelle politische Vorgänge wie Parlamentsdebatten und diplomatische Angelegenheiten sammelt und analysiert, in Berlin um die Beratungen mit Camphausen, und was erklärte der König zu den Camphausenschen Propositionen und zur Verfassung?",
+   "answer": "Die Hoffnungen auf einen Erfolg der Beratungen mit Camphausen waren verschwunden; der König wies die Camphausenschen Propositionen entschieden zurück und wollte eine wegen des fehlenden ersten Hauses unfertige Verfassung nicht beschwören; die Verfassung sollte, soweit durch die vereinbarte Revision vollendet, als endgültiges Landesgesetz republiziert und die Vereinbarung über die fehlenden Bestimmungen vorbehalten bleiben.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die gestern Morgens noch gehegten Hoffnungen auf einen Erfolg der mit Herrn Camphausen gepflogenen Beratungen sind heute wieder verschwunden."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Der König soll die Camphausenschen Propositionen entschieden von der Hand gewiesen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "eine durch den Mangel eines ersten Hauses unfertiger Verf. nicht zu beschwören vermöge"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Dagegen sollte die Verf. , in so weit sie durch die vereinbarte Revision vollendet sei, als endgültiges LandesGesetz republicirt werden und zugleich die Vereinbarung über die noch mangelnden Bestimmungen vorbehalten bleiben."
+    }
+   ],
+   "constraints": [
+    [
+     "Camphausen"
+    ],
+    [
+     "Proposition"
+    ],
+    [
+     "beschwören"
+    ]
+   ]
+  },
+  {
+   "question": "Worin unterscheidet sich die Vereinbarung in den 1840er Jahren von der Lage in den 1850er Jahren?",
+   "answer": "1848 erscheint die Vereinbarung als Bündnis, in dem die Bourgeoisie unter Camphausen die geschwächte Krone deckt und das Volk opfert, während die Krone auf bessere Tage wartet; im Januar 1850 setzt der König die Bedingungen: Er weist Camphausens Propositionen zurück, die Verfassung wird als Landesgesetz republiziert und die Vereinbarung nur für die fehlenden Bestimmungen vorbehalten.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ein Kölner Artikel vom Dezember 1848 deutet die Vereinbarungstheorie, die die im Ministerium Camphausen zur Regierung gelangte Bourgeoisie proklamierte, als Ergebnis der Märzrevolution, die die Krone nur gezwungen habe, sich mit ihrem alten Rivalen, der Bourgeoisie, zu vereinbaren [1]. Nach diesem Bündnis werde die Krone der Bourgeoisie den Adel, die Bourgeoisie der Krone das Volk opfern [1]. Camphausen erscheint dabei als „Wehmutter des konstitutionellen Thrones“, während die Krone und ihr Anhang diese Protektorschaft nur widerstrebend duldeten und auf bessere Tage warteten [1]. Im Januar 1850 waren dagegen in Berlin die Hoffnungen auf einen Erfolg der Beratungen mit Camphausen wieder verschwunden, denn der König wies die Camphausenschen Propositionen entschieden zurück [2]. Er erklärte, eine wegen des fehlenden ersten Hauses unfertige Verfassung nicht beschwören zu können; die Verfassung sollte, soweit sie durch die vereinbarte Revision vollendet war, als endgültiges Landesgesetz republiziert werden, und nur die Vereinbarung über die fehlenden Bestimmungen blieb vorbehalten [2]. Während 1848 die Vereinbarung als Bündnis erscheint, in dem Camphausens Bourgeoisie die geschwächte Krone deckt, gibt 1850 der König selbst die Bedingungen vor und lässt Camphausens Vorschläge scheitern [1][2].",
+ "key_points": [
+  {
+   "point": "1848: Die Märzrevolution zwang die Krone, sich mit der Bourgeoisie zu vereinbaren (Vereinbarungstheorie des Ministeriums Camphausen).",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1848: Die Krone opfert der Bourgeoisie den Adel, die Bourgeoisie der Krone das Volk; die Krone wartet auf bessere Tage.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Januar 1850: Der König weist die Camphausenschen Propositionen zurück und will keine unfertige Verfassung beschwören.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "1850: Die Verfassung soll als Landesgesetz republiziert, die Vereinbarung nur über fehlende Bestimmungen vorbehalten werden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Gegensatz: 1848 deckt die Bourgeoisie die geschwächte Krone, 1850 setzt der König die Bedingungen.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Vereinbarung zwischen Krone und Volksvertretung über die preußische Verfassung 1848 und 1850",
+ "person_names": [],
+ "rationale": "The source-side issue (December 1848) analyses the agreement doctrine of the Camphausen ministry (bourgeoisie and crown agreeing on the constitution); the target-side weekly (January 1850) reports the king rejecting Camphausen's propositions and the plan to republish the constitution with the agreement reserved; the same concept is compared at two time points."
+}

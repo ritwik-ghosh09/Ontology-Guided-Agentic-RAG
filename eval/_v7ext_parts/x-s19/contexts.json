@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/philologie/herder_litteratur01_1767.md#79",
+  "file": "dta_corpus/Wissenschaft/philologie/herder_litteratur01_1767.md",
+  "title": "Über die neuere deutsche Literatur – Erste Sammlung von Fragmenten",
+  "author": null,
+  "year": 1767,
+  "category": "Wissenschaft/philologie",
+  "role": "evidence",
+  "node": "discourse-on-german-language-and-poetics__1_german-cultural-identity",
+  "chunk_summary": "Mangel an spondeischen Füßen und seine Folgen für den deutschen Hexameter",
+  "text": "hierzu kommt, daß wir gezwungen sein, uns anstatt der Spondeen mehrenteils der Trochäen zu bedienen, daß wir sehr wenige Daktylen haben u. s. w.\" Bloß diese beide letzte Punkte beweisen, daß ein Vers, wo es einerlei ist - - oder - ⏑; entweder - ⏑ ⏑ oder - ⏑ - oder gar - - ⏑ zu setzen, unmöglich eben derselbe Vers der Alten sein kann, indem jedes Sylbenmaas aufs genaueste bestimmt war. \"Wir können also bloß den alten Hexameter auf gewisse Weise nachahmen, und da unsere Tonmessung in vielen Stücken noch gar nicht unter gehörige Regeln gebracht ist: so muß indessen das Ohr hauptsächlich die Richtigkeit des Deutschen Hexameters entscheiden. Dieses muß am sichersten bestimmen, ob ein Wort an einem gewissen Orte vorteilhafter lang oder kurz gebraucht werden könne: dieses muß uns lehren, daß man auf einen Trochäen nicht einen Daktylus müsse folgen lassen, dessen erste Silbe lang oder kurz sein kann, weil sonst das Sylbenmaas verwirrt wird, und dergleichen mehr; alsdann erfolget statt der Harmonie eine unausbleibliche Verwirrung, und das Ohr wird weit mißvergnügter, als bei einer noch so unharmonischen Prosa."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1798.md#49",
+  "file": "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1798.md",
+  "title": "Der Athenaeum – Zeitschrift für Literatur, Kunst und Wissenschaft",
+  "author": "August Wilhelm Schlegel und Friedrich Schlegel",
+  "year": 1798,
+  "category": "Belletristik/aufsatz",
+  "role": "evidence",
+  "node": "discourse-on-german-language-and-poetics__3_linguistics",
+  "chunk_summary": "Trochäen, Spondeen und die Lesbarkeit des deutschen Hexameters im Vergleich zur griechischen Gesangsform",
+  "text": "Deutscher. \"Der Trochäen vertritt ja den Spondeen beinahe. Er beschützte euch vor den übermäßigen Längenreihen, wenn ihr ihn ebenfalls aufnahmt. \" Grieche. Mit der Gleichzeitigkeit der beiden Hälften jedes Fußes, wäre der ruhige, ebenmäßige Rhythmus des Hexameters zerstört worden. Deutscher. Das beruht wieder auf dem Einfall mit der doppelten Dauer der Länge. Grieche. Nennst du es auch einen Einfall wenn jemand Dreiachteltakte zwischen Zweivierteltakte einmischen wollte, und ein Musiker sagte ihm, das ginge nicht? Deutscher. Verse und Musik sind auch sehr verschieden. Grieche. Bei euch freilich, unsere Hexameter wurden gesungen. Dies vergißt Klopstock auch, wenn er seinen, für den Vorleser ganz richtigen, Unterschied zwischen künstlichen und Wortfüßen auf uns anwendet, und daraus folgert. Wie die Poesie überhaupt bei uns weit mehr Gewalt über die Sprache hatte, so vermehrte sie auch ihre so schon große Stetigkeit, und was ein Abschnitt des Verses in sich schloß, wurde gleichsam zu einem einzigen poetischen Worte. Deutscher. Du verwirfst also unseren Hexameter gänzlich? Grieche. Nicht doch, ich kann nur nicht zugeben, daß er unserem vorgezogen werde. Eben weil der Deutsche nur zum Vorlesen bestimmt ist, darf sein Gesetz weniger streng sein. Überdies hat ja Klopstock, wo er wollte, und mehrere eurer Dichter haben gezeigt, daß man im Deutschen Hexameter machen kann, die in Ansehung des Rhythmischen, von der Euphonie ist hier nicht die Rede, unseren sehr nahe kommen."
+ }
+]

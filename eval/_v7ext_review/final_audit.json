@@ -1,0 +1,980 @@
+{
+ "created_utc": "2026-11-09T01:59:31.516336+00:00",
+ "items": 50,
+ "by_mode": {
+  "link": 17,
+  "single-hop": 33
+ },
+ "by_type": {
+  "Boolesche Logik": 10,
+  "Faktentreue": 8,
+  "Komplexes Schließen": 12,
+  "Zeitlicher Vergleich": 12,
+  "Kontextuelle Zusammenfassung": 8
+ },
+ "boolean_polarity": {
+  "Nein": 5,
+  "Ja": 5
+ },
+ "gold_chunks": 109,
+ "unique_gold_chunks": 109,
+ "frozen_links": [
+  "x-l01",
+  "x-l02",
+  "x-l06",
+  "x-l08",
+  "x-l09",
+  "x-l10",
+  "x-l11",
+  "x-l15",
+  "x-l16",
+  "x-l29",
+  "x-l36",
+  "x-l38",
+  "x-l39",
+  "x-l40",
+  "x-l47",
+  "x-l49",
+  "x-l50"
+ ],
+ "frozen_full_rows_equal": true,
+ "frozen_source_parts_verified": 85,
+ "frozen_corpus_files_verified": 26,
+ "resumed_siblings": [
+  "x-s01",
+  "x-s13",
+  "x-s14",
+  "x-s15",
+  "x-s16",
+  "x-s17",
+  "x-s18",
+  "x-s19",
+  "x-s20",
+  "x-s21",
+  "x-s22",
+  "x-s23",
+  "x-s24"
+ ],
+ "new_siblings": [
+  "x-s02",
+  "x-s03",
+  "x-s04",
+  "x-s05",
+  "x-s06",
+  "x-s07",
+  "x-s08",
+  "x-s09",
+  "x-s10",
+  "x-s11",
+  "x-s12",
+  "x-s25",
+  "x-s26",
+  "x-s27",
+  "x-s28",
+  "x-s29",
+  "x-s30",
+  "x-s31",
+  "x-s32",
+  "x-s33"
+ ],
+ "new_parents_disjoint": true,
+ "all_checks_current": true,
+ "subagents_used": false,
+ "external_model_authoring_or_review": false,
+ "guard_unit_tests": {
+  "passed": 6,
+  "command": ".venv/bin/python -m unittest discover -s eval/test -p test_v7ext_workflow.py -v"
+ },
+ "sha256": {
+  "eval/eval_v7_ext.jsonl": "14936bfb2190895496da14f59e4f6370d6a0f9121fdb368faf830e9a24b537ed",
+  "eval/eval_v7_ext.csv": "0e0abea1b1723d97825c2579a13d0a2314c9cc8a6bf204c15a4f280a60ff510a",
+  "eval/_v7ext_build_report.json": "a8d35d76e972bdc185caf5967519040f091380be606c9ac06a6f7b01daacd319",
+  "eval/generate_dataset_v7_ext.py": "ec31d637d8c32b49d13749ee971890bc4a50db2a22ce5c60b2d3dd79d8d5f4e6",
+  "eval/v7ext_workflow.py": "f4074d2c66c2493fa1d4abcd72a7f8180276d5b5a4d31bdbc4be01faee812c79"
+ },
+ "corpus_metadata_issue": {
+  "slot": "x-s27",
+  "file": "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_verordnung_1683.md",
+  "header_year": 1679,
+  "closing_date": "5. März 1683",
+  "action": "Original corpus header retained; no date filter used."
+ },
+ "slots": [
+  {
+   "slot_id": "x-l01",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "christian-theology",
+    "church-state-relations"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#258": 6,
+    "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#207": 3,
+    "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#210": 2
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "9e7d8f9273d18b72e555bbda713f8d04"
+  },
+  {
+   "slot_id": "x-l02",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "political-newspaper",
+    "1848-49-revolutionary-reportage"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_nrhz151_1848.md#39": 4,
+    "dta_corpus/Zeitung/politik/nn_nrhz233_1849.md#2": 5
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "9a7868b062d650515046c39d049ddf85"
+  },
+  {
+   "slot_id": "x-l06",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "christian-theology",
+    "church-state-relations"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 5,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md#57": 5,
+    "dta_corpus/Wissenschaft/geschichte/ranke_reformation05_1843.md#507": 5,
+    "dta_corpus/Wissenschaft/geschichte/ranke_reformation05_1843.md#508": 2
+   },
+   "sentences": 6,
+   "key_points": 4,
+   "check_fingerprint": "04a74b96fe125952765675678a3fb179"
+  },
+  {
+   "slot_id": "x-l08",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "technical-handbooks",
+    "construction-and-technology"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 5,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/furttenbach_buechsenmeister_1643.md#34": 5,
+    "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#365": 5
+   },
+   "sentences": 8,
+   "key_points": 5,
+   "check_fingerprint": "5a98ad6ee0f33b52b327d97cc8935162"
+  },
+  {
+   "slot_id": "x-l09",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "technical-handbooks",
+    "construction-and-technology"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 6,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/gerstner_mechanik03_1834.md#267": 6,
+    "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#131": 3,
+    "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#132": 5
+   },
+   "sentences": 7,
+   "key_points": 5,
+   "check_fingerprint": "a93ac5ad16460986d67d476609a754e3"
+  },
+  {
+   "slot_id": "x-l10",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "technical-handbooks",
+    "construction-and-technology"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 6,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/gerstner_mechanik02_1832.md#705": 6,
+    "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#48": 6
+   },
+   "sentences": 6,
+   "key_points": 4,
+   "check_fingerprint": "1b84ab6120facb289cee328479de8d10"
+  },
+  {
+   "slot_id": "x-l11",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "technical-handbooks",
+    "construction-and-technology"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 5,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/wirtschaft/baumstark_encyclopaedie_1835.md#71": 5,
+    "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#124": 3,
+    "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#125": 5
+   },
+   "sentences": 7,
+   "key_points": 5,
+   "check_fingerprint": "e15ebf4e876e4d62487d6a2b54567fab"
+  },
+  {
+   "slot_id": "x-l15",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "metallurgy-and-technical-processes",
+    "construction-and-technology"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 5,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/geschichte/beck_eisen04_1899.md#64": 6,
+    "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#24": 5
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "1fb1664f62f9a4bc061e2670c06eac4f"
+  },
+  {
+   "slot_id": "x-l16",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "metallurgy-and-technical-processes",
+    "construction-and-technology"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 6,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/geschichte/beck_eisen04_1899.md#68": 6,
+    "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#65": 6
+   },
+   "sentences": 5,
+   "key_points": 5,
+   "check_fingerprint": "145399443c26a2b8c8ad9de627445d86"
+  },
+  {
+   "slot_id": "x-l29",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "earth-and-cosmos",
+    "physical-sciences"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 7,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md#87": 7,
+    "dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#374": 7
+   },
+   "sentences": 7,
+   "key_points": 5,
+   "check_fingerprint": "45275bd375516c73d9869283da3256a6"
+  },
+  {
+   "slot_id": "x-l36",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "systematic-philosophy",
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philosophie/kant_rvernunft_1781.md#37": 5,
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md#534": 3,
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md#546": 3
+   },
+   "sentences": 7,
+   "key_points": 5,
+   "check_fingerprint": "a759c1452eddd58e7a171c88f91c4a46"
+  },
+  {
+   "slot_id": "x-l38",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "systematic-philosophy",
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md#429": 4,
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#225": 4
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "20fe7213b29b9e91d72a17a54eedc808"
+  },
+  {
+   "slot_id": "x-l39",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "systematic-philosophy",
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md#427": 4,
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#111": 3,
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#114": 3
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "19b77c3b4bb35b22dd6de09bd6e92627"
+  },
+  {
+   "slot_id": "x-l40",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "systematic-philosophy",
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md#203": 4,
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md#629": 4
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "fc5f5a02fbcaac6dc33cb21fa03cefe2"
+  },
+  {
+   "slot_id": "x-l47",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "love-as-a-literary-theme",
+    "german-poetry-collections"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md#49": 3,
+    "dta_corpus/Belletristik/lyrik/hoelderlin_gedichte_1826.md#76": 3
+   },
+   "sentences": 6,
+   "key_points": 4,
+   "check_fingerprint": "f8e62ed9a34ec5add90d313285c96d73"
+  },
+  {
+   "slot_id": "x-l49",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "family-and-class-conflicts",
+    "village-social-dynamics"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md#115": 4,
+    "dta_corpus/Belletristik/erzaehlung/brentano_kasperl_1838.md#24": 3
+   },
+   "sentences": 7,
+   "key_points": 4,
+   "check_fingerprint": "2adacd0114661c96c8babb14c6e21daa"
+  },
+  {
+   "slot_id": "x-l50",
+   "status": "ok",
+   "origin": "frozen-link",
+   "parent_ids": [
+    "letter-based-forced-marriage-tale",
+    "family-and-class-conflicts"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Belletristik/erzaehlung/richardson_clarissa05_1750.md#132": 4,
+    "dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md#91": 2,
+    "dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md#105": 3
+   },
+   "sentences": 7,
+   "key_points": 5,
+   "check_fingerprint": "f7cdf6e9625375c518167d04f9d42603"
+  },
+  {
+   "slot_id": "x-s01",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "earth-and-cosmos"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md#526": 4,
+    "dta_corpus/Wissenschaft/physica/quenstedt_mineralogie_1854.md#174": 7
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "265be2b441d6cbad506b2c515147da3b"
+  },
+  {
+   "slot_id": "x-s02",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "public-health"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/medizin/woyt_gazophylacium_1737.md#243": 3,
+    "dta_corpus/Wissenschaft/medizin/buerger_candidatus_1692.md#123": 3
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "4b400a48afb53d5f90bade56c7680f85"
+  },
+  {
+   "slot_id": "x-s03",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "historical-events-and-observations"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_nordischermercurius0022_1673.md#1": 3,
+    "dta_corpus/Zeitung/politik/nn_postzeitung0027_1673.md#4": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "4648966e5940451ba502ad18c869a1fd"
+  },
+  {
+   "slot_id": "x-s04",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "comparative-biology"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/krafft_landwirthschaft03_1876.md#20": 3,
+    "dta_corpus/Wissenschaft/physica/schwann_mikroskopische_1839.md#233": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "f3fc84d8a5d4d795006db076bd662ca6"
+  },
+  {
+   "slot_id": "x-s05",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "economic-history"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philosophie/marx_kapital02_1885.md#193": 3,
+    "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre07_1868.md#69": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "6b30bd230e48889fc63a2b5db0d931fa"
+  },
+  {
+   "slot_id": "x-s06",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "horticulture-and-agriculture"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/gleditsch_abhandlungen03_1789.md#115": 4,
+    "dta_corpus/Wissenschaft/physica/elssholtz_gartenbaw_1666.md#600": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "4c941d22b7b07ee6c65143a8472985b4"
+  },
+  {
+   "slot_id": "x-s07",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "local-news-and-advertising-digest"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_nrhz047_1848.md#31": 3,
+    "dta_corpus/Zeitung/vermischtes/nn_nrhz049b_1848.md#1": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "fe035723e7cf773469b76bb1face3b8c"
+  },
+  {
+   "slot_id": "x-s08",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "legislative-debate-documentation"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/augsburgerallgemeine_056_18400225.md#1": 4,
+    "dta_corpus/Zeitung/politik/augsburgerallgemeine_107_18400416.md#0": 4
+   },
+   "sentences": 6,
+   "key_points": 4,
+   "check_fingerprint": "a4fbb73b198d7923547038795846901e"
+  },
+  {
+   "slot_id": "x-s09",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "periodical-news-reporting"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_nrhz285ii_1849.md#21": 3,
+    "dta_corpus/Zeitung/politik/nn_nrhz285i_1849.md#37": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "f53a8d3e33623bf115162df833408f20"
+  },
+  {
+   "slot_id": "x-s10",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "diplomatic-military-chronicles"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_bayerische279_1850.md#3": 4,
+    "dta_corpus/Zeitung/politik/nn_bayerische270_1850.md#6": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "dc88bb8e8c8709f9c74fc25edd522959"
+  },
+  {
+   "slot_id": "x-s11",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "periodical-report-collection"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/hc_540504_1741.md#0": 4,
+    "dta_corpus/Zeitung/politik/nn_berlin059_1740.md#2": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "912f2c74efb19c0c51da5820f0f42313"
+  },
+  {
+   "slot_id": "x-s12",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "knowledge-systems"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Gebrauchsliteratur/kulturgeschichte/jahn_volksthum_1810.md#36": 3,
+    "dta_corpus/Gebrauchsliteratur/naturkunde/haeckel_schoepfungsgeschichte_1868.md#222": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "5f8217976977b8e6625259f6110090e5"
+  },
+  {
+   "slot_id": "x-s13",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "history-of-law"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_voelkerrecht_1868.md#155": 4,
+    "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_staatslehre_1875.md#157": 6
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "f3e3d69e95fb491ec9dbd0a54410c0e5"
+  },
+  {
+   "slot_id": "x-s14",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "history-of-law"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 5,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/geschichte/niebuhr_roemische01_1811.md#293": 5,
+    "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_voelkerrecht_1868.md#308": 5
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "46a51185e65a4cacdfb28b2c696e83ad"
+  },
+  {
+   "slot_id": "x-s15",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "christian-theology"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 5,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#640": 6,
+    "dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum02_1610.md#133": 5
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "96af99eb3213f16b5b943bb96b5a5165"
+  },
+  {
+   "slot_id": "x-s16",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "moral-and-religious-instruction"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Gebrauchsliteratur/theologie/santa_judas03_1692.md#105": 4,
+    "dta_corpus/Gebrauchsliteratur/theologie/santa_judas03_1692.md#106": 3,
+    "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/reinkingk_policey_1653.md#432": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "f626d6757f48536b7472946a00d6f612"
+  },
+  {
+   "slot_id": "x-s17",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "church-state-relations"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md#639": 5,
+    "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md#99": 5
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "d73c4caf2852d38c2bf0dc796adc0eeb"
+  },
+  {
+   "slot_id": "x-s18",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "emigration-information-resources"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/ausland/nn_auswandererzeitung046_1852.md#4": 5,
+    "dta_corpus/Zeitung/ausland/nn_auswandererzeitung037_1852.md#8": 5
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "65373d2401539481f73eaa8004b74550"
+  },
+  {
+   "slot_id": "x-s19",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "discourse-on-german-language-and-poetics"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philologie/herder_litteratur01_1767.md#79": 4,
+    "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1798.md#49": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "3766a3b260642c376cf8c66ed556c988"
+  },
+  {
+   "slot_id": "x-s20",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "discourse-on-german-language-and-poetics"
+   ],
+   "question_type": "Faktentreue",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Belletristik/satire/bodmer_sammlung06_1742.md#113": 4,
+    "dta_corpus/Wissenschaft/philologie/herder_humanitaet08_1796.md#36": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "513704eca12da04dd7a356fadd9b3a8a"
+  },
+  {
+   "slot_id": "x-s21",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "theory-of-the-beautiful-in-art"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/philologie/winckelmann_kunstgeschichte01_1764.md#273": 4,
+    "dta_corpus/Wissenschaft/philosophie/rosenkranz_aesthetik_1853.md#388": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "a64ed4d40c44438abbcb4f8b74e05bd8"
+  },
+  {
+   "slot_id": "x-s22",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "classical-heritage"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 4,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Belletristik/epos/voss_oduessee_1781.md#190": 4,
+    "dta_corpus/Wissenschaft/theologie/rohde_psyche_1894.md#18": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "78e0de5ce14b9aa0c64ca2292fe549a9"
+  },
+  {
+   "slot_id": "x-s23",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "systematic-treatises"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/mathematik/gauss_theoria_1831.md#8": 4,
+    "dta_corpus/Wissenschaft/mathematik/hilbert_mathematische_1900.md#27": 4
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "8a492a9c99bca478839913ce5697951a"
+  },
+  {
+   "slot_id": "x-s24",
+   "status": "ok",
+   "origin": "resumed-sibling",
+   "parent_ids": [
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 8,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/hering_lichtsinn_1878.md#179": 9,
+    "dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md#94": 3,
+    "dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md#92": 8
+   },
+   "sentences": 7,
+   "key_points": 5,
+   "check_fingerprint": "fc8c3b2af7a4fd0ce4c1b04dadb1c244"
+  },
+  {
+   "slot_id": "x-s25",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "periodical-event-documentation"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_nrhz118_1848.md#10": 3,
+    "dta_corpus/Zeitung/politik/nn_mainzerjournal115_1848.md#24": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "7dd66506471906014521cbf19f08919b"
+  },
+  {
+   "slot_id": "x-s26",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "current-affairs-compilation"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_badener087_1908.md#7": 3,
+    "dta_corpus/Zeitung/vermischtes/nn_reichspost143_1900.md#41": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "cffe7060800a0743f2bb20c8049b0f39"
+  },
+  {
+   "slot_id": "x-s27",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "legal-and-administrative-regulations"
+   ],
+   "question_type": "Komplexes Schließen",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_zigeuner_1685.md#0": 3,
+    "dta_corpus/Gebrauchsliteratur/recht/wuerttemberg_verordnung_1683.md#0": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "6601c0eb7ce81869b12503a310e1f913"
+  },
+  {
+   "slot_id": "x-s28",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "political-and-military-chronicle"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_kriegscurier0022_1673.md#1": 3,
+    "dta_corpus/Zeitung/politik/nn_kriegscurier0020_1673.md#0": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "cd92327876f7a0567342a211e44832f9"
+  },
+  {
+   "slot_id": "x-s29",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "regional-historical-accounts"
+   ],
+   "question_type": "Boolesche Logik",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/vermischtes/nn_nrhz060_1848.md#17": 3,
+    "dta_corpus/Zeitung/politik/nn_nrhz059_1848.md#11": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "13cd9843fd3166b3859e09e15f4190b6"
+  },
+  {
+   "slot_id": "x-s30",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "political-news-compilations"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_nrhz209_1849.md#24": 3,
+    "dta_corpus/Zeitung/politik/nn_nrhz226_1849.md#26": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "e8a7643a3ad216d06e7bf5c56eff6359"
+  },
+  {
+   "slot_id": "x-s31",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "state-affairs-compilation"
+   ],
+   "question_type": "Kontextuelle Zusammenfassung",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#12": 3,
+    "dta_corpus/Zeitung/politik/nn_bayerische255_1850.md#14": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "eb66f00d54fb11b55be896bc56e08205"
+  },
+  {
+   "slot_id": "x-s32",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "travel-narrative"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/physica/forster_reise01_1778.md#113": 3,
+    "dta_corpus/Belletristik/erzaehlung/huber_reisejournal_1811.md#134": 3
+   },
+   "sentences": 6,
+   "key_points": 5,
+   "check_fingerprint": "79aad3d694c8e2739faaa4116a1452a0"
+  },
+  {
+   "slot_id": "x-s33",
+   "status": "ok",
+   "origin": "new-sibling",
+   "parent_ids": [
+    "criminality-and-legal-systems"
+   ],
+   "question_type": "Zeitlicher Vergleich",
+   "shared_anchor_groups": 3,
+   "anchor_groups_per_chunk": {
+    "dta_corpus/Wissenschaft/jurisprudenz/beseler_kommentar_1851.md#582": 3,
+    "dta_corpus/Wissenschaft/philologie/avelallemant_gaunerthum04_1862.md#477": 3
+   },
+   "sentences": 5,
+   "key_points": 4,
+   "check_fingerprint": "780fdce8eaf461168d8133cae89acf7b"
+  }
+ ]
+}

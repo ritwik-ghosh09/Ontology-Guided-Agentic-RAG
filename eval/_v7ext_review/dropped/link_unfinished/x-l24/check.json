@@ -1,0 +1,50 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "political-newspaper__0_historical-newspaper-compilation",
+   "side": "source",
+   "seeds": [
+    "political-newspaper"
+   ],
+   "direction": "none",
+   "def_rank": 48,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 11,
+   "n_files": 35,
+   "parent_mass": 0.15,
+   "vec_rank": 3
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "1848-49-revolutionary-reportage__0_political-chronicle",
+   "side": "target",
+   "seeds": [
+    "political-newspaper"
+   ],
+   "direction": "none",
+   "def_rank": 11,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 4,
+   "file_rank": 5,
+   "n_files": 11,
+   "parent_mass": 0.0415,
+   "vec_rank": 4
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "the Generator prompt is stale (question, steps or chunks changed): run --prompt and re-check the answer's [n]",
+  "step 1 (source): sub-theme definition rank 48/191 (> 25)",
+  "step 1 (source): document rank 11/35 in its sub-theme (shortlist 5)"
+ ],
+ "fingerprint": "1167f7b4cd89900ed340b257891fbc93"
+}

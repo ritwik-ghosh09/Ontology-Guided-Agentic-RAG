@@ -1,0 +1,53 @@
+{
+ "ontology": "v3.4",
+ "sets": {
+  "main": {
+   "n": 50,
+   "types": {
+    "Faktentreue": 10,
+    "Boolesche Logik": 8,
+    "Komplexes Schließen": 9,
+    "Kontextuelle Zusammenfassung": 8,
+    "Zeitlicher Vergleich": 9,
+    "Unbeantwortbar": 6
+   },
+   "difficulty": {
+    "Medium": 41,
+    "Hard": 8,
+    "Easy": 1
+   },
+   "path_kind": {
+    "cross-family": 38,
+    "causal-link": 10,
+    "same-family": 1,
+    "same-family+unmapped": 1
+   },
+   "entity_kind": {
+    "work": 12,
+    "person": 29,
+    "event": 9
+   }
+  },
+  "diagnostic": {
+   "n": 10,
+   "types": {
+    "Faktentreue": 2,
+    "Boolesche Logik": 2,
+    "Komplexes Schließen": 4,
+    "Kontextuelle Zusammenfassung": 2
+   },
+   "difficulty": {
+    "Hard": 3,
+    "Medium": 4,
+    "Easy": 3
+   },
+   "path_kind": {
+    "causal-link": 6,
+    "same-family": 4
+   },
+   "entity_kind": {
+    "ontology-path": 10
+   }
+  }
+ }
+}

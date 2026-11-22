@@ -1,0 +1,100 @@
+{
+ "slot_id": "x-l04",
+ "reasoning_type": "comparison",
+ "question": "Hängt die Brückenbahn der Menai-Kettenbrücke, deren erste Hauptkette laut dem Handbuch der Mechanik binnen einer Stunde und 35 Minuten eingehängt wurde, auch in der späteren Schilderung, in der Telfords Kettenbrücke dicht neben Stephensons Riesenbau schwebt und die Menge dem Meister zujubelt, an ebenso vielen Ketten?",
+ "steps": [
+  {
+   "question": "Wann und wie rasch wurde nach dem Handbuch der Mechanik die erste Hauptkette der Menai-Kettenbrücke eingehängt, und wie viele Ketten tragen dort die Brücke?",
+   "answer": "Die erste Hauptkette wurde am 26. April 1825 binnen einer Stunde und 35 Minuten eingehängt; das Handbuch rechnet mit dem Gewicht der gesamten 16 Ketten von 7885 Zentnern bei einer Kettenlänge von 588,4 Fuß.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "am 26. April 1825 die erste Hauptkette (binnen einer Stunde und 35 Minuten) eingehängt"
+    },
+    {
+     "ctx": "K1b",
+     "quote": "Wenn man nun das Gewicht der gesamten 16 Ketten (7885 Zentner) mit ihrer Länge (588,4 Fuß) dividiert"
+    }
+   ],
+   "constraints": [
+    "Menai",
+    "Hauptkette",
+    [
+     "eingehängt",
+     "einhängen"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert die spätere Darstellung, in der Telfords Kettenbrücke dicht neben Stephensons Riesenbau schwebt, das Hochziehen der ersten Kette, und an wie vielen Ketten hängt die Brücke danach?",
+   "answer": "Die erste der 40 Ketten, an denen die Brücke hängt, mehr als 1000 Fuß lang und mehr als 1000 Zentner schwer, wurde unter Hörnermusik von Hunderten von Händen emporgewunden; die versammelte Menge brach danach in nicht endenwollende Hurras für den Meister aus.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Dicht neben der düsteren Riesenschöpfung Robert Stephenson's schwebt Telford's Kettenbrücke"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Als aber die erste der 40 Ketten, an denen die Brücke hängt, mehr als 1000 Fuß lang, mehr als 1000 Zentner schwer"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "die versammelte Menge in nicht endenwollende Hurras für den kühnen Meister ausbrach"
+    }
+   ],
+   "constraints": [
+    "Telford",
+    "Stephenson",
+    "Kettenbrücke",
+    [
+     "Riesenbau",
+     "Riesenschöpfung",
+     "Riesen"
+    ]
+   ]
+  },
+  {
+   "question": "Hängt die Brücke nach beiden Darstellungen an gleich vielen Ketten?",
+   "answer": "Nein: Das Handbuch der Mechanik rechnet mit 16 Ketten, die spätere Schilderung spricht von 40 Ketten."
+  }
+ ],
+ "answer": "Nein. Nach dem Handbuch der Mechanik wurde die Kettenbrücke über die Menai-Straße, die die Insel Anglesey mit dem festen Land verbindet, auf Beschluss des Parlaments von 1818 nach Telfords Projekt gebaut; ihre erste Hauptkette wurde am 26. April 1825 binnen einer Stunde und 35 Minuten eingehängt, und die Brücke wurde am 30. Januar 1826 eröffnet [1]. Für die Brücke rechnet das Handbuch mit dem Gewicht der „gesamten 16 Ketten“ von 7885 Zentnern bei einer Kettenlänge von 588,4 Fuß [2]. Die spätere Darstellung in «Im Reich der Eisen‑ und Stahltechnik» zeigt Telfords Kettenbrücke dicht neben Stephensons Röhrenbrücke, 34 Meter über dem Wasserspiegel, und gibt nach Weber das Hochziehen der ersten Kette als Ereignis vor einer erregten Menge wieder, die an dem Gelingen des Werkes zweifelte [3]. Dort ist von der „ersten der 40 Ketten, an denen die Brücke hängt“, die Rede, die mehr als 1000 Fuß lang und mehr als 1000 Zentner schwer unter Hörnermusik emporgewunden wurde, worauf die Menge dem Meister zujubelte [3]. Die beiden Darstellungen weichen damit in der Zahl der Ketten deutlich voneinander ab: Den 16 Ketten des Handbuchs [2] stehen 40 Ketten in der späteren Schilderung gegenüber [3].",
+ "key_points": [
+  {
+   "point": "Nein: Die beiden Darstellungen nennen nicht dieselbe Zahl von Ketten.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Handbuch der Mechanik: erste Hauptkette am 26. April 1825 binnen einer Stunde und 35 Minuten eingehängt.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Handbuch der Mechanik: gesamte 16 Ketten, zusammen 7885 Zentner, 588,4 Fuß lang.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Spätere Schilderung: Telfords Kettenbrücke steht dicht neben Stephensons Röhrenbrücke.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Spätere Schilderung: die erste der 40 Ketten, über 1000 Fuß lang und 1000 Zentner schwer, unter dem Jubel der Menge hochgezogen.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Das Einhängen der Ketten von Telfords Kettenbrücke über die Menai-Straße",
+ "person_names": [],
+ "rationale": "Technical-handbook mechanics (Gerstner's 1831 account of the Menai chain bridge with its chain data) is taken up by the later engineering survey, which retells the hoisting of the first chain next to Stephenson's tubular bridge; the question names the handbook and the event and reaches the later survey only through the event."
+}

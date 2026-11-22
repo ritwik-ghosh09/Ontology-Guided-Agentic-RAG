@@ -1,0 +1,538 @@
+{
+ "oss": {
+  "model": "gpt-oss-120b",
+  "context_window": 131072,
+  "budget_chars": 182621,
+  "sub_questions_scored": {
+   "c5": 91,
+   "c2": 91,
+   "c5r": 11
+  },
+  "calls": {
+   "c5": {
+    "chunks_per_call_median": 4,
+    "calls_made": 453,
+    "null_replies": 0,
+    "null_rate": 0.0,
+    "missing_verdict_rate": 0.0,
+    "s_per_call_median": 12.4,
+    "s_per_call_p90": 18.0,
+    "prompt_chars_max": 44357
+   },
+   "c2": {
+    "chunks_per_call_median": 10.0,
+    "calls_made": 182,
+    "null_replies": 0,
+    "null_rate": 0.0,
+    "missing_verdict_rate": 0.007,
+    "s_per_call_median": 21.5,
+    "s_per_call_p90": 28.7,
+    "prompt_chars_max": 101824
+   },
+   "c5r": {
+    "chunks_per_call_median": 4.0,
+    "calls_made": 60,
+    "null_replies": 0,
+    "null_rate": 0.0,
+    "missing_verdict_rate": 0.0,
+    "s_per_call_median": 12.4,
+    "s_per_call_p90": 17.9,
+    "prompt_chars_max": 59835
+   }
+  },
+  "score_by_position_non_gold": {
+   "c5": {
+    "1": 2.81,
+    "2": 2.5,
+    "3": 2.22,
+    "4": 2.19,
+    "5": 2.07,
+    "6": 2.26,
+    "7": 2.25,
+    "8": 3
+   },
+   "c2": {
+    "1": 2.55,
+    "2": 2.41,
+    "3": 2.46,
+    "4": 2.22,
+    "5": 2.27,
+    "6": 2.33,
+    "7": 2.08,
+    "8": 2.22,
+    "9": 2.02,
+    "10": 1.97,
+    "11": 2.4,
+    "12": 2.5
+   },
+   "c5r": {
+    "1": 2.65,
+    "2": 2.36,
+    "3": 2.29,
+    "4": 2,
+    "5": 2.1,
+    "6": 3.5,
+    "7": 2,
+    "8": 2
+   }
+  },
+  "vs_c5": {
+   "c2": {
+    "sub_questions": 91,
+    "wall_s_per_sub_question_median": {
+     "c5": 16.0,
+     "c2": 24.5
+    },
+    "agreement": {
+     "exact": 0.552,
+     "within_1": 0.918,
+     "qwk": 0.759,
+     "keep>=4_flips": 0.155,
+     "mean_shift": -0.125
+    },
+    "scores": {
+     "c5": {
+      "auc_gold_vs_other": 0.847,
+      "gold_mean": 4.02,
+      "other_mean": 2.4,
+      "gold_>=4": 0.855,
+      "other_>=4": 0.224,
+      "n_gold": 138
+     },
+     "c2": {
+      "auc_gold_vs_other": 0.869,
+      "gold_mean": 4.06,
+      "other_mean": 2.25,
+      "gold_>=4": 0.839,
+      "other_>=4": 0.198,
+      "n_gold": 137
+     }
+    },
+    "chunks": {
+     "v7": {
+      "items": 24,
+      "c5": {
+       "precision": 0.216,
+       "recall": 0.299,
+       "f1": 0.247,
+       "n": 4.292
+      },
+      "c2": {
+       "precision": 0.252,
+       "recall": 0.312,
+       "f1": 0.273,
+       "n": 4
+      },
+      "delta_precision": {
+       "mean": 0.036,
+       "ci95": [
+        -0.023,
+        0.097
+       ],
+       "items_changed": 12,
+       "wilcoxon_p": 0.277
+      },
+      "delta_recall": {
+       "mean": 0.014,
+       "ci95": [
+        -0.042,
+        0.069
+       ],
+       "items_changed": 5,
+       "wilcoxon_p": null
+      },
+      "delta_f1": {
+       "mean": 0.026,
+       "ci95": [
+        -0.033,
+        0.083
+       ],
+       "items_changed": 12,
+       "wilcoxon_p": 0.31
+      }
+     },
+     "v7_ext": {
+      "items": 35,
+      "c5": {
+       "precision": 0.455,
+       "recall": 0.69,
+       "f1": 0.532,
+       "n": 3.629
+      },
+      "c2": {
+       "precision": 0.459,
+       "recall": 0.71,
+       "f1": 0.542,
+       "n": 3.743
+      },
+      "delta_precision": {
+       "mean": 0.004,
+       "ci95": [
+        -0.065,
+        0.075
+       ],
+       "items_changed": 21,
+       "wilcoxon_p": 0.903
+      },
+      "delta_recall": {
+       "mean": 0.019,
+       "ci95": [
+        -0.048,
+        0.09
+       ],
+       "items_changed": 9,
+       "wilcoxon_p": 0.738
+      },
+      "delta_f1": {
+       "mean": 0.01,
+       "ci95": [
+        -0.056,
+        0.079
+       ],
+       "items_changed": 21,
+       "wilcoxon_p": 0.917
+      }
+     },
+     "all": {
+      "items": 59,
+      "c5": {
+       "precision": 0.358,
+       "recall": 0.531,
+       "f1": 0.416,
+       "n": 3.898
+      },
+      "c2": {
+       "precision": 0.375,
+       "recall": 0.548,
+       "f1": 0.433,
+       "n": 3.847
+      },
+      "delta_precision": {
+       "mean": 0.017,
+       "ci95": [
+        -0.032,
+        0.066
+       ],
+       "items_changed": 33,
+       "wilcoxon_p": 0.642
+      },
+      "delta_recall": {
+       "mean": 0.017,
+       "ci95": [
+        -0.031,
+        0.068
+       ],
+       "items_changed": 14,
+       "wilcoxon_p": 0.702
+      },
+      "delta_f1": {
+       "mean": 0.016,
+       "ci95": [
+        -0.031,
+        0.064
+       ],
+       "items_changed": 33,
+       "wilcoxon_p": 0.514
+      }
+     }
+    }
+   },
+   "c5r": {
+    "sub_questions": 11,
+    "wall_s_per_sub_question_median": {
+     "c5": 13.4,
+     "c5r": 17.5
+    },
+    "agreement": {
+     "exact": 0.571,
+     "within_1": 0.916,
+     "qwk": 0.741,
+     "keep>=4_flips": 0.103,
+     "mean_shift": -0.113
+    },
+    "scores": {
+     "c5": {
+      "auc_gold_vs_other": 0.885,
+      "gold_mean": 4.22,
+      "other_mean": 2.45,
+      "gold_>=4": 0.889,
+      "other_>=4": 0.2,
+      "n_gold": 18
+     },
+     "c5r": {
+      "auc_gold_vs_other": 0.882,
+      "gold_mean": 4.17,
+      "other_mean": 2.33,
+      "gold_>=4": 0.889,
+      "other_>=4": 0.205,
+      "n_gold": 18
+     }
+    },
+    "chunks": {
+     "v7": {
+      "items": 7,
+      "c5": {
+       "precision": 0.333,
+       "recall": 0.429,
+       "f1": 0.372,
+       "n": 3
+      },
+      "c5r": {
+       "precision": 0.357,
+       "recall": 0.429,
+       "f1": 0.382,
+       "n": 3.143
+      },
+      "delta_precision": {
+       "mean": 0.024,
+       "ci95": [
+        0.0,
+        0.071
+       ],
+       "items_changed": 1,
+       "wilcoxon_p": null
+      },
+      "delta_recall": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "items_changed": 0,
+       "wilcoxon_p": null
+      },
+      "delta_f1": {
+       "mean": 0.01,
+       "ci95": [
+        0.0,
+        0.029
+       ],
+       "items_changed": 1,
+       "wilcoxon_p": null
+      }
+     },
+     "all": {
+      "items": 7,
+      "c5": {
+       "precision": 0.333,
+       "recall": 0.429,
+       "f1": 0.372,
+       "n": 3
+      },
+      "c5r": {
+       "precision": 0.357,
+       "recall": 0.429,
+       "f1": 0.382,
+       "n": 3.143
+      },
+      "delta_precision": {
+       "mean": 0.024,
+       "ci95": [
+        0.0,
+        0.071
+       ],
+       "items_changed": 1,
+       "wilcoxon_p": null
+      },
+      "delta_recall": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "items_changed": 0,
+       "wilcoxon_p": null
+      },
+      "delta_f1": {
+       "mean": 0.01,
+       "ci95": [
+        0.0,
+        0.029
+       ],
+       "items_changed": 1,
+       "wilcoxon_p": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "deepseek": {
+  "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "context_window": 1000000,
+  "budget_chars": 1486013,
+  "sub_questions_scored": {
+   "c5": 11,
+   "c2": 11,
+   "c5r": 0
+  },
+  "calls": {
+   "c5": {
+    "chunks_per_call_median": 4,
+    "calls_made": 59,
+    "null_replies": 5,
+    "null_rate": 0.085,
+    "missing_verdict_rate": 0.09,
+    "s_per_call_median": 53.3,
+    "s_per_call_p90": 301.1,
+    "prompt_chars_max": 36186
+   },
+   "c2": {
+    "chunks_per_call_median": 10,
+    "calls_made": 23,
+    "null_replies": 3,
+    "null_rate": 0.13,
+    "missing_verdict_rate": 0.13,
+    "s_per_call_median": 131.3,
+    "s_per_call_p90": 269.0,
+    "prompt_chars_max": 88271
+   }
+  },
+  "score_by_position_non_gold": {
+   "c5": {
+    "1": 2.79,
+    "2": 2.67,
+    "3": 2.55,
+    "4": 2.17,
+    "5": 2.1,
+    "6": 3,
+    "7": 2,
+    "8": 4
+   },
+   "c2": {
+    "1": 2.18,
+    "2": 2.53,
+    "3": 2.93,
+    "4": 2.83,
+    "5": 2.42,
+    "6": 2.72,
+    "7": 2.53,
+    "8": 2.79,
+    "9": 2.35,
+    "10": 2.59,
+    "11": 2.5,
+    "12": 4
+   }
+  },
+  "vs_c5": {
+   "c2": {
+    "sub_questions": 11,
+    "wall_s_per_sub_question_median": {
+     "c5": 301.1,
+     "c2": 238.7
+    },
+    "agreement": {
+     "exact": 0.614,
+     "within_1": 0.809,
+     "qwk": 0.626,
+     "keep>=4_flips": 0.236,
+     "mean_shift": 0.141
+    },
+    "scores": {
+     "c5": {
+      "auc_gold_vs_other": 0.829,
+      "gold_mean": 4.13,
+      "other_mean": 2.55,
+      "gold_>=4": 0.867,
+      "other_>=4": 0.239,
+      "n_gold": 15
+     },
+     "c2": {
+      "auc_gold_vs_other": 0.885,
+      "gold_mean": 4.41,
+      "other_mean": 2.61,
+      "gold_>=4": 0.941,
+      "other_>=4": 0.266,
+      "n_gold": 17
+     }
+    },
+    "chunks": {
+     "v7": {
+      "items": 7,
+      "c5": {
+       "precision": 0.429,
+       "recall": 0.512,
+       "f1": 0.453,
+       "n": 3.143
+      },
+      "c2": {
+       "precision": 0.464,
+       "recall": 0.548,
+       "f1": 0.495,
+       "n": 3.143
+      },
+      "delta_precision": {
+       "mean": 0.036,
+       "ci95": [
+        -0.095,
+        0.179
+       ],
+       "items_changed": 4,
+       "wilcoxon_p": null
+      },
+      "delta_recall": {
+       "mean": 0.036,
+       "ci95": [
+        0.0,
+        0.107
+       ],
+       "items_changed": 1,
+       "wilcoxon_p": null
+      },
+      "delta_f1": {
+       "mean": 0.041,
+       "ci95": [
+        -0.043,
+        0.147
+       ],
+       "items_changed": 4,
+       "wilcoxon_p": null
+      }
+     },
+     "all": {
+      "items": 7,
+      "c5": {
+       "precision": 0.429,
+       "recall": 0.512,
+       "f1": 0.453,
+       "n": 3.143
+      },
+      "c2": {
+       "precision": 0.464,
+       "recall": 0.548,
+       "f1": 0.495,
+       "n": 3.143
+      },
+      "delta_precision": {
+       "mean": 0.036,
+       "ci95": [
+        -0.095,
+        0.179
+       ],
+       "items_changed": 4,
+       "wilcoxon_p": null
+      },
+      "delta_recall": {
+       "mean": 0.036,
+       "ci95": [
+        0.0,
+        0.107
+       ],
+       "items_changed": 1,
+       "wilcoxon_p": null
+      },
+      "delta_f1": {
+       "mean": 0.041,
+       "ci95": [
+        -0.043,
+        0.147
+       ],
+       "items_changed": 4,
+       "wilcoxon_p": null
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "slot_id": "x-l03",
+ "reasoning_type": "comparison",
+ "question": "Schildert auch die spätere Darstellung des Täuferreichs zu Münster, in der der König mit Krone, Kette und Weltkugel auf seinem Thron am Markt Gericht hielt, dass sein Gefährte die Menge mit dem Geist anblies, wie es die 80 Grundfragen zur lutherischen Lehre neben einer zinnernen Schüssel, einem Klotz und einer dreifachen Krone berichten?",
+ "steps": [
+  {
+   "question": "Welche Seltsamkeiten führen die 80 Grundfragen zur lutherischen Lehre als Beispiele schwärmerischen Wahns an, darunter eine zinnerne Schüssel, ein Klotz, eine dreifache Krone eines Täuferführers und der Ruf „Nehmet hin den H. Geist“ an die Gemeinde?",
+   "answer": "Johann von Leiden setzte sich selbst eine dreifache Krone auf; Knipperdolling sprang, wenn seine Gemeinde beisammen war, oben auf die Leute, kroch ihnen auf den Köpfen herum, blies sie an und sagte: Nehmet hin den H. Geist.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Daß Joh. von Leiden ihm selbst eine dreifache Krone aufsetzt?"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Daß Knipperdolling, wenn seine Gemeine beisammen gewesen/ oben auf die Leute gesprungen/ ihnen auf den Köpfen herum gekrochen/ sie angeblasen und gesagt:"
+    }
+   ],
+   "constraints": [
+    [
+     "dreifach"
+    ],
+    [
+     "Schüssel"
+    ],
+    [
+     "Klotz"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert die spätere Darstellung der Täuferbewegung und ihrer religiösen Konflikte in Münster den König, der mit Krone, Kette und Weltkugel am Markt auf seinem Thron Gericht hielt, und den Mann mit dem Schwert eine Stufe tiefer, der die Menge mit dem Geist anzublasen versuchte?",
+   "answer": "Jan Bockelsohn von Leiden wurde zum König der ganzen Welt ausgerufen; dreimal in der Woche erschien er mit Krone und Kette auf dem Markt und hielt auf seinem Thron Gericht, eine Stufe tiefer stand Knipperdolling mit dem Schwert. Auf dem Marktplatz schwang sich Knipperdolling einmal über die dichtgescharte Menge empor, um einen jeden mit dem Geist anzublasen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Dusentschuer rief Jan Bockelsohn zum König der ganzen Welt aus."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Dreimal in der Woche erschien er mit Krone und Kette auf dem Markt, saß nieder auf seinem Thron und hielt Gericht; eine Stufe tiefer stand Knipperdolling mit dem Schwert."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Auf dem Marktplatz schwang er sich einmal über die dichtgescharte Menge empor, um einen jeden mit dem Geist anzublasen."
+    }
+   ],
+   "constraints": [
+    [
+     "Thron"
+    ],
+    [
+     "Weltkugel"
+    ],
+    [
+     "Schwert"
+    ]
+   ]
+  },
+  {
+   "question": "Stimmen beide Darstellungen darin überein, dass der Gefährte des Königs die Versammelten mit dem Geist anblies?",
+   "answer": "Ja: Die Grundfragen berichten, Knipperdolling habe seine Gemeinde angeblasen und gesagt „Nehmet hin den H. Geist“; die spätere Darstellung schildert, wie er sich auf dem Marktplatz über die Menge emporschwang, um jeden mit dem Geist anzublasen."
+  }
+ ],
+ "common_topic": "Johann von Leidens Königtum und Knipperdollings Geist-Anblasen im Täuferreich zu Münster",
+ "person_names": [],
+ "rationale": "A Lutheran doctrinal defence (source side, 1731) cites the Münster Anabaptists' self-display — Johann von Leiden's crown, Knipperdolling breathing the Spirit on his congregation — as examples of enthusiast delusion; the later Reformation history (target side) narrates the same scenes of the Münster kingdom, so the doctrinal polemic is linked to the church-state event along the INFLUENCES link; the question names the source work and reaches the history only through the event.",
+ "answer": "Ja. Die 80 Grundfragen zur lutherischen Lehre führen Johann von Leiden und Knipperdolling als Beispiele schwärmerischer Selbstinszenierung an: Johann von Leiden habe sich selbst eine dreifache Krone aufgesetzt [1]. Knipperdolling sei, wenn seine Gemeinde beisammen war, oben auf die Leute gesprungen, ihnen auf den Köpfen herumgekrochen, habe sie angeblasen und gesagt: „Nehmet hin den H. Geist“ [1]. Die spätere Geschichtsdarstellung des Täuferreichs zu Münster berichtet, dass Jan Bockelsohn von Leiden zum König der ganzen Welt ausgerufen wurde und sich Johann den gerechten König nannte [2]. Dreimal in der Woche erschien er mit Krone und Kette auf dem Markt, saß auf seinem Thron und hielt Gericht, während Knipperdolling eine Stufe tiefer mit dem Schwert stand [3]. Auch dort schwang sich Knipperdolling auf dem Marktplatz über die dichtgescharte Menge empor, um einen jeden mit dem Geist anzublasen [3]. Beide Darstellungen stimmen damit in dem Bild überein, dass Knipperdolling die Versammelten mit dem Geist anblies [1][3].",
+ "key_points": [
+  {
+   "point": "Ja: beide Darstellungen berichten, dass Knipperdolling die Versammelten mit dem Geist anblies.",
+   "cites": [
+    1,
+    3
+   ]
+  },
+  {
+   "point": "Grundfragen: Johann von Leiden setzte sich selbst eine dreifache Krone auf.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Grundfragen: Knipperdolling sprang auf die Leute, blies sie an und rief „Nehmet hin den H. Geist“.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Darstellung: Jan Bockelsohn als König der ganzen Welt, mit Krone und Kette auf dem Thron am Markt, Knipperdolling mit dem Schwert darunter.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Spätere Darstellung: Knipperdolling schwang sich über die Menge, um jeden mit dem Geist anzublasen.",
+   "cites": [
+    3
+   ]
+  }
+ ]
+}

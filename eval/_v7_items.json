@@ -1,0 +1,1290 @@
+[
+ {
+  "slot_id": "v7-s01",
+  "reasoning_type": "inference",
+  "question": "Wie grenzen sich die Vorrede zu Celanders Liebes- und Grabgedichten von 1716 und die Zueignung und Vorrede zum sechsten Teil der Hoffmannswaldau-Sammlung von 1709 vom Ruhm der großen deutschen Dichter ab, und welches gemeinsame Verständnis von Dichtung lässt sich daraus erschließen?",
+  "answer": "Beide Vorreden ordnen die eigene Dichtung bescheiden einem festen Kanon vorbildlicher deutscher Dichter unter. Der Verfasser der Celander-Gedichte von 1716 will sich ausdrücklich nicht zum Poeten machen, weil der Name zwar leicht auszusprechen, aber schwer zu erlangen sei, und überlässt die Ehre Lohenstein, Hoffmannswaldau, Abschatz, Canitz, Besser, Opitz, den beiden Gryphius, Neukirch und anderen. Der Herausgeber des sechsten Teils von 1709 begehrt keinen Platz dort, wo Abschatz, Hoffmannswaldau und Lohenstein sitzen, sondern nur den letzten Ort unter den Poeten seines Gönners, des Freiherrn von Schweinitz. Zugleich bestreitet er, dass die Poesie eine Tochter der Unsinnigkeit, des Enthusiasmus oder der Völlerei sei, denn Opitz, Lohenstein, Hoffmannswaldau, Gryphius und Neukirch hätten ihre Gedichte ohne Entzückung und ohne die Hilfe des Bacchus verfertigt. Daraus lässt sich schließen, dass beide die Dichtung als eine an Vorbildern geschulte, vernünftig betriebene Kunst verstehen, deren Rang man sich erst verdienen muss, und nicht als Gabe rauschhafter Begeisterung.",
+  "steps": [
+   {
+    "question": "Wie stellt sich der Verfasser der Celander-Gedichte von 1716 zu den anerkannten deutschen Poeten?",
+    "answer": "Er will sich nicht zum Poeten machen, weil der Name schwer zu erlangen sei, und überlässt die Ehre den allgemein anerkannten Dichtern wie Lohenstein, Hoffmannswaldau, Opitz und den beiden Gryphius.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "ich gestehe aber gleich anfangs/ daß ich mich dadurch zu keinen Poeten zu machen suche"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Der Nahme Poet/ ist zwar leicht auszusprechen/ aber schwer zu erlangen"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "wie dann solche denen Herrn von Lohenstein/ von Hoffmannswaldau/ von Abschatz/ von Canitz/ von Besser/ Opitz/ beiden Gryphiis"
+     }
+    ]
+   },
+   {
+    "question": "Wie ordnet der Herausgeber der Sammlung von 1709 seine eigene Poesie ein, und wodurch entstehen nach ihm gute Gedichte nicht?",
+    "answer": "Er beansprucht keinen Platz neben Abschatz, Hoffmannswaldau und Lohenstein, sondern nur den letzten Ort unter den Poeten seines Gönners, und weist die Ansicht zurück, Poesie entspringe Raserei oder Rausch, da die großen Dichter ihre Werke ohne solche Entzückung geschaffen hätten.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "wo die großen tiger Abschatz, Hoffmannswaldau und Lohenstein platz genommen"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "wenn Sie ihr unter Deren Poeten nur den letzten Ort einzuräumen geruhen wollen"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "daß Opitz, Lohenstein, Hoffmannswaldau, Gryphius und Neukirch viel herrliche Gedichte ohne so seltsame Entzückung, und Beihilfe des Bacchi verfertiget"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "wenn man die Poesie zu einer Tochter der Unsinnigkeit, enthusiasterey oder Völlerei macht"
+     }
+    ]
+   },
+   {
+    "question": "Welches gemeinsame Dichtungsverständnis folgt aus beiden Haltungen?",
+    "answer": "Beide messen die eigene Dichtung an einem festen Kanon von Musterdichtern und behandeln den Dichternamen als erworbene Ehre; Poesie erscheint als erlernbare, vernünftige Kunst, nicht als Eingebung oder Rausch.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Dichterkanon und Bescheidenheitstopos in Gedichtvorreden um 1710",
+  "person_names": [
+   "Hoffmannswaldau",
+   "Celander"
+  ],
+  "rationale": "Sibling children of love-as-a-literary-theme share the Silesian poets (Hoffmannswaldau, Opitz, Lohenstein) in their persons; both prefaces rank the author below that canon, and the 1709 preface adds a poetics against frenzy, so the shared view of poetry as learned craft must be inferred from both."
+ },
+ {
+  "slot_id": "v7-s02",
+  "reasoning_type": "comparison",
+  "question": "Stimmen Savignys System des heutigen römischen Rechts von 1840 und Beselers Volksrecht und Juristenrecht von 1843 darin überein, dass die Rezeption des römischen Rechts in Deutschland als ein Vorgang des Gewohnheitsrechts zu erklären ist?",
+  "answer": "Ja. Savigny bezeichnet 1840 die Rezeption des römischen Rechts als den größten und merkwürdigsten Akt eines allgemeinen Gewohnheitsrechts zu Beginn der neueren Zeit, der in Deutschland, wo das römische Recht ein ganz neues Rechtselement war, besonders fühlbar wurde und mit klarem Bewusstsein und bestimmter Begrenzung erfolgte. Beseler erklärt 1843 die Rezeption ebenfalls ausdrücklich als Ausfluss des Gewohnheitsrechts. Die Übereinstimmung betrifft jedoch nur die Einordnung: Beseler stellt dieses Gewohnheitsrecht dem Volksrecht gegenüber, das es sogar verderben könne, und wirft Savigny vor, diese Entartung der Rechtserzeugung nicht anzuerkennen und stets eine naturgemäße Entwicklung anzunehmen. Deshalb kann für Beseler auch das Juristenrecht, soweit es rezipiertes römisches Recht enthält, keine Fortsetzung des Volksrechts sein.",
+  "steps": [
+   {
+    "question": "Wie erklärt das System des heutigen römischen Rechts von 1840 die Aufnahme des römischen Rechts in Deutschland?",
+    "answer": "Als größten und merkwürdigsten Akt eines allgemeinen Gewohnheitsrechts zu Beginn der neuen Zeit, der in Deutschland besonders fühlbar war, weil das römische Recht dort ein ganz neues Rechtselement war.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Der größte und merkwürdigste Akt eines allgemeinen Gewohnheitsrechts in diesem Anfang der neuen Zeit war eben die Rezeption des Römischen Rechts selbst"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Weit fühlbarer aber mußte jene Rezeption in Deutschland werden, wo das Römische Recht selbst ein ganz neues, bisher unbekanntes Rechtselement war"
+     }
+    ]
+   },
+   {
+    "question": "Wie erklärt die Schrift Volksrecht und Juristenrecht von 1843 die Rezeption, und was hält sie Savigny vor?",
+    "answer": "Sie erklärt die Rezeption als Ausfluss des Gewohnheitsrechts im Gegensatz zum Volksrecht und wirft Savigny vor, die Entartung der Rechtserzeugung nicht anzuerkennen und stets einen naturgemäßen Entwicklungsprozess anzunehmen.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "weil die Rezeption des römischen Rechts in ihrem geschichtlichen Verlaufe sich nur als ein Ausfluß des Gewohnheitsrechts im Gegensatz zum Volksrecht erklären läßt"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Indem v. Savigny diese Entartung der Rechtserzeugung nicht anerkennt, sondern stets einen naturgemäßen Entwicklungsprozeß vor sich gehen läßt"
+     }
+    ]
+   },
+   {
+    "question": "Stimmen beide in der Zuordnung der Rezeption zum Gewohnheitsrecht überein?",
+    "answer": "Ja; beide führen die Rezeption auf das Gewohnheitsrecht zurück, bewerten dieses aber gegensätzlich.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Rezeption des römischen Rechts als Gewohnheitsrecht",
+  "person_names": [
+   "Savigny",
+   "Beseler"
+  ],
+  "rationale": "The Roman-law and German-law children of history-of-law share Savigny, customary law and the reception of Roman law; the Boolean needs both chunks because agreement on the classification only shows when Savigny's own account is set beside Beseler's critique of it."
+ },
+ {
+  "slot_id": "v7-s03",
+  "reasoning_type": "compositional",
+  "bridge": "Gellert",
+  "question": "Welche Wirkung hatte nach den Erinnerungen Aus meinem Leben von 1812 jener Dichter auf die jungen Leute in Leipzig, dessen Fabeln in der Klostergeschichte von 1776 ein gutmütiger Hauptmann als leicht und faßlich geschriebene Lektüre mitbringt?",
+  "answer": "Gemeint ist Gellert, dessen Fabeln der Hauptmann in der Klostergeschichte von 1776 mitbringt, weil sich darin alles leicht und faßlich liest; später bildet dort ein Buchhändler den Geschmack der jungen Freunde mit Gellert, Rabener, Haller, Lichtwer und Hagedorn. Nach den Erinnerungen Aus meinem Leben von 1812 genoss Gellert in Leipzig von allen jungen Leuten eine außerordentliche Verehrung und Liebe; der Erzähler setzte durch, seine Literargeschichte und sein Practicum zu besuchen. Zu ihm vorzudringen kostete Mühe, denn seine zwei Famuli bewachten ihn wie Priester ein Heiligtum, weil er sonst seinen ganzen Tag den vielen Besuchern hätte opfern müssen. Der junge Erzähler hoffte sogar, einmal neben Hagedorn, Gellert und ähnlichen Männern mit Ehre genannt zu werden.",
+  "steps": [
+   {
+    "question": "Wessen Fabeln bringt der Hauptmann in der Klostergeschichte von 1776 als leicht lesbare Lektüre mit, und welche Dichter schickt später ein Buchhändler?",
+    "answer": "Gellerts Fabeln; später schickt ein Buchhändler den Freunden Gellert, Rabener, Haller, Lichtwer und Hagedorn, um ihren Geschmack zu bilden.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Eins heißt: Gellerts Fabeln, und und es liest sich gut darin, weil alles so leicht und faßlich ist"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Der rechtschaffene Buchhändler schickte ihnen von freien Sicken den Gellert, Rabener, Haller, Lichtwer und Hagedorn zu"
+     }
+    ]
+   },
+   {
+    "question": "Welche Verehrung genoss #1 nach den Erinnerungen von 1812 bei den jungen Leuten in Leipzig, und wie zugänglich war er?",
+    "answer": "Er genoss bei allen jungen Leuten außerordentliche Verehrung und Liebe; der Zugang zu ihm war schwer, weil seine zwei Famuli ihn wie Priester ein Heiligtum hüteten, und der junge Erzähler hoffte, einmal neben ihm genannt zu werden.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Die Verehrung und Liebe, welche Gellert von allen jungen Leuten genoß, war außerordentlich."
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Seine zwei Famuli schienen Priester, die ein Heiligtum bewahren"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "daß ich wohl einmal neben Hagedorn, Gellert und anderen solchen Männern mit Ehre dürfte genannt werden"
+     }
+    ]
+   }
+  ],
+  "common_topic": "Gellert als Leitfigur jugendlicher Lektüre und Geschmacksbildung",
+  "person_names": [],
+  "rationale": "Both life-narrative children mention Gellert; the question hides him behind the 1776 description (bridge), so the reader must identify him in the developmental novel before reading the 1812 autobiography about his effect on Leipzig students."
+ },
+ {
+  "slot_id": "v7-s04",
+  "reasoning_type": "compositional",
+  "bridge": "Restitutionsedikt",
+  "question": "Welches Recht verweigerte der Papst nach der Darstellung von 1836 dem Kaiser bei den geistlichen Stellen, die jener Erlass zurückbrachte, mit dem laut der Reichsverfassungsgeschichte von 1786 alle in evangelische Hände gekommenen Stifter, Klöster und Kirchen wieder katholisch werden sollten, und was wurde im Prager Frieden aus ihm?",
+  "answer": "Gemeint ist das Restitutionsedikt vom 6. März 1629, das nach Tillys Sieg über den dänischen König bei Lutter am Barenberge alles, was nach katholischer Meinung widerrechtlich in evangelische Hände gekommen war, auf katholischen Fuß wiederherstellen sollte. Nach der Darstellung von 1836 bat der Kaiser darum, die dadurch gewonnenen geistlichen Stellen wenigstens das erste Mal selbst besetzen zu dürfen; der Papst schlug es ihm ab, weil er die Konkordate nicht verletzen dürfe, eine fast höhnische Begründung, da gerade das französische Konkordat dem König dieses Recht gewährte. Auch den Wunsch, die zurückgewonnenen Klöster in Kollegien für die Jesuiten umzuwandeln, beschied der Papst mit dem Hinweis, sie seien zunächst den Bischöfen zu übergeben. Im Prager Frieden ließ der Kaiser das Restitutionsedikt schließlich fallen, obwohl der Papst sich allem widersetzte, was ihm zuwider beschlossen werden konnte.",
+  "steps": [
+   {
+    "question": "Welcher Erlass ordnete nach der Reichsverfassungsgeschichte von 1786 an, alles in evangelische Hände Gekommene an Stiftern, Klöstern und Kirchen auf katholischen Fuß wiederherzustellen?",
+    "answer": "Das Restitutionsedikt vom 6. März 1629, ergangen nachdem Tilly den dänischen König bei Lutter am Barenberge geschlagen hatte.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "erging endlich am 6. März 1629. ein schon geraume Zeit in Bereitschaft gehaltenes förmliches Restitutionsedikt"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "nach der katholischen Meinung widerrechtlich, in evangelische Hände gekommen war, auf katholischen Fuß wieder hergestellt werden sollte"
+     }
+    ]
+   },
+   {
+    "question": "Welches Recht verweigerte der Papst dem Kaiser bei den durch #1 gewonnenen geistlichen Stellen, und was wurde im Prager Frieden aus #1?",
+    "answer": "Der Papst verweigerte dem Kaiser das Recht, die gewonnenen geistlichen Stellen wenigstens das erste Mal selbst zu besetzen; im Prager Frieden ließ der Kaiser das Edikt fallen.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Der Kaiser bat um das Recht die durch das Restitutionsedikt gewonnenen geistlichen Stellen wenigstens das erste Mal selbst zu besetzen: der Papst schlug es ihm ab"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Der Kaiser ließ sein Restitutionsedikt fallen"
+     }
+    ]
+   }
+  ],
+  "common_topic": "Restitutionsedikt zwischen Kaiser, Papst und Reichsverfassung",
+  "person_names": [],
+  "rationale": "The imperial-governance and religious-history children of church-state-relations meet in the Counter-Reformation; the edict is the hidden bridge: it is identified from Pütter's constitutional history and then followed into Ranke's account of the papal response and its abandonment."
+ },
+ {
+  "slot_id": "v7-s05",
+  "reasoning_type": "comparison",
+  "question": "Wie unterscheidet sich die Kritik an der klassischen Lehre von der Arbeitsteilung in Marx' Kapital von 1867 von derjenigen in Mengers Grundsätzen der Volkswirtschaftslehre von 1871?",
+  "answer": "Das Kapital von 1867 setzt bei den Kosten der Arbeitsteilung für den Arbeiter an: Es zitiert Smith selbst, wonach der lebenslang mit wenigen einfachen Operationen beschäftigte Teilarbeiter so stupid und unwissend werde, wie es für einen Menschen möglich sei, weshalb Smith Volksunterricht von Staatswegen, wenn auch in homöopathischen Dosen, empfehle. Die Bereicherung des Gesamtarbeiters und damit des Kapitals an gesellschaftlicher Produktivkraft sei durch die Verarmung des Arbeiters an individuellen Produktivkräften bedingt. Die Grundsätze von 1871 bestreiten dagegen nicht die Folgen für den Arbeiter, sondern die Erklärungskraft der Lehre: Smith habe die Arbeitsteilung zum Angelpunkt des wirtschaftlichen Fortschritts gemacht, aber nur eine einzelne Ursache des Wohlstands erkannt. Selbst ein Jägervolk mit weit getriebener Arbeitsteilung erreiche nicht den Fortschritt, den Völker durch den Übergang zu Gütern höherer Ordnung erzielen. Marx kritisiert also die soziale Wirkung, Menger die theoretische Reichweite der Smithschen Lehre.",
+  "steps": [
+   {
+    "question": "Welche Folgen der Arbeitsteilung hebt das Kapital von 1867 unter Berufung auf Smith hervor?",
+    "answer": "Die Verkümmerung des Teilarbeiters, gegen die Smith Volksunterricht von Staatswegen empfehle, und die Bereicherung des Kapitals auf Kosten der individuellen Produktivkräfte des Arbeiters.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "In der Manufaktur ist die Bereicherung des Gesamtarbeiters, und daher des Kapitals, an gesellschaftlicher Produktivkraft bedingt durch die Verarmung des Arbeiters an individuellen Produktivkräften."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Um die aus der Teilung der Arbeit entspringende völlige Verkümmerung der Volksmasse zu verhindern, empfiehlt A. Smith Volksunterricht von Staatswegen"
+     }
+    ]
+   },
+   {
+    "question": "Wie beurteilen die Grundsätze von 1871 Smiths Erklärung des Wohlstands durch die Arbeitsteilung?",
+    "answer": "Smith habe die Arbeitsteilung zum Angelpunkt des Fortschritts gemacht, aber nur eine einzelne Ursache des Wohlstands erkannt; wichtiger sei der Übergang zu Gütern höherer Ordnung.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Adam Smith hat solcherart die fortschreitende Arbeitsteilung zum Angelpunkte des wirtschaftlichen Fortschrittes der Menschen gemacht"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "in seinem Kapitel über die Arbeitsteilung nur eine einzelne Ursache des fortschreitenden Wohlstandes der Menschen ans Licht gezogen hat"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "zu den Gütern dritter, vierter und höherer Ordnung und schreitet dasselbe in der Heranziehung von Gütern zur Befriedigung seiner Bedürfnisse zu immer höheren Ordnungen fort"
+     }
+    ]
+   },
+   {
+    "question": "Worin unterscheiden sich die beiden Einwände gegen Smith?",
+    "answer": "1867 werden die sozialen Kosten der Arbeitsteilung für den Arbeiter kritisiert, 1871 ihre überschätzte Rolle als Ursache des Wohlstands.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Adam Smiths Lehre von der Arbeitsteilung in der Kritik",
+  "person_names": [
+   "Marx",
+   "Menger"
+  ],
+  "rationale": "The Marxist-analysis and economic-theory children of economic-history share Arbeitsteilung and Adam Smith; the temporal comparison requires both critiques, social (1867) versus explanatory (1871)."
+ },
+ {
+  "slot_id": "v7-s06",
+  "reasoning_type": "comparison",
+  "question": "Wie begründen die Poetik eines Mitglieds der Fruchtbringenden Gesellschaft von 1653 und die Fragmente über die neuere deutsche Literatur von 1767 die Bedeutung der Muttersprache für das Dichten, und worin unterscheiden sie sich?",
+  "answer": "Die Poetik von 1653 betont den Unterricht: Wer ohne vorhergehenden Bericht und Unterricht dichte, könne so wenig ein wohlklingendes Gedicht aufsetzen wie ein Knabe ohne Übung gut singen. Wie Hebräer, Griechen und Römer ihre Kinder in die Schulen der Redner und Poeten schickten, um die angeborene Muttersprache von Grund auf zu studieren, so müsse auch die deutsche Muttersprache kunstmäßig erlernt werden. Die Fragmente von 1767 begründen das Dichten in der Muttersprache dagegen aus der Natur des Ausdrucks: Weil Gedanke und Ausdruck in der Poesie fest aneinander kleben, müsse der Dichter in der Sprache dichten, über die er die meiste Gewalt habe, und das sei die Muttersprache, die sich in den zartesten Jahren einpräge und in die die Denkart gepflanzt sei. Zugleich beklagen sie, dass das Latein als allein gelehrte Sprache die Muttersprache lange zur Mundart der Mütter, Weiber und Ungelehrten herabgesetzt habe. Beide werten die Muttersprache auf; 1653 aber als Gegenstand gelehrter Schulung, 1767 als ursprünglicher, durch nichts ersetzbarer Grund der dichterischen Kraft.",
+  "steps": [
+   {
+    "question": "Wie verbindet die Poetik von 1653 Dichten und Muttersprache?",
+    "answer": "Gute Gedichte erfordern Unterricht; wie die Alten ihre Kinder in Rednerschulen schickten, um die angeborene Muttersprache gründlich zu studieren, muss die Muttersprache erlernt werden.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "so wenig wird einer ohne vorhergehenden Bericht und Unterricht ein wohlklingendes Gedicht aufsetzen können"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "ihre Kinder in die Schule der Redner und Poeten geschickt/ ihre angeborene Muttersprache aus den Grund zu studieren"
+     }
+    ]
+   },
+   {
+    "question": "Wie begründen die Fragmente von 1767 das Dichten in der Muttersprache, und welche Stellung hatte sie früher?",
+    "answer": "Weil Gedanke und Ausdruck untrennbar sind, muss der Dichter in der Muttersprache dichten, in die seine Denkart gepflanzt ist; früher galt sie gegenüber dem Latein als Mundart der Mütter, Weiber und Ungelehrten.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "so muß ich ohne Zweifel in der Sprache dichten, wo ich das meiste Ansehen, und Gewalt über die Worte"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "in sie ist unsere Denkart gleichsam gepflanzt"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "die Muttersprache wurde als eine Mundart der Mütter, der Weiber und der Ungelehrten angesehen"
+     }
+    ]
+   },
+   {
+    "question": "Worin unterscheiden sich die beiden Begründungen?",
+    "answer": "1653 ist die Muttersprache Gegenstand gelehrter Schulung, 1767 der natürliche Ursprung dichterischen Ausdrucks.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Muttersprache als Grundlage der Dichtung",
+  "person_names": [],
+  "rationale": "The rhetorical-grammatical and cultural-identity children share Muttersprache and German language topics; the temporal comparison contrasts a Baroque poetics of instruction with Herder's expressive argument."
+ },
+ {
+  "slot_id": "v7-s07",
+  "reasoning_type": "inference",
+  "question": "Warum hält die Geschichte der Erde von 1746 die Erklärung der Sintflut durch einen Kometen für unbewiesen, und was folgt, wenn man daneben die Deutung des nahe an der Erdbahn vorbeigezogenen Kometen in den Kosmologischen Briefen von 1761 stellt?",
+  "answer": "Die Geschichte der Erde von 1746 referiert Whistons Theorie, die Sündflut sei dem Kometen von 1680 zuzuschreiben, und nennt sie die artigste aller erdachten Vorstellungen, findet aber zwischen ihr und einem mathematischen Beweis einen so großen Unterschied, dass sie sie nicht für ausgemacht hält. Mechanisch sei kaum zu glauben, dass der Komet die Erdrinde zerrissen und den unterirdischen Wassern einen Ausbruch verschafft habe, und selbst bei größter Annäherung bleibe unerklärt, wie er sich wieder von der Erde entfernen konnte. Die Kosmologischen Briefe von 1761 deuten denselben Kometen von 1680, der der Erdbahn so nahe kam wie der Mond der Erde, als Beleg dafür, dass hier weder Glück noch Zufall walte, sondern die Absicht des Schöpfers, Erde und Komet zu erhalten; das Aneinanderstoßen von Weltkörpern liege am weitesten von den Absichten der Schöpfung entfernt. Stellt man beides zusammen, so lehnen beide eine kometarisch ausgelöste Weltkatastrophe ab, aber aus verschiedenen Gründen: 1746 aus Mangel an mathematischem Beweis und wegen mechanischer Schwierigkeiten, 1761 aus der teleologischen Ordnung des Weltbaus, in der Whistons Sintflut-Komet eine ausgeschlossene Ausnahme wäre.",
+  "steps": [
+   {
+    "question": "Wie beurteilt die Geschichte der Erde von 1746 die Zuschreibung der Sündflut an einen Kometen?",
+    "answer": "Whiston schreibe die Sündflut dem Kometen von 1680 zu; die Idee sei artig, aber weit von einem mathematischen Beweis entfernt, und es bleibe unerklärt, wie der Komet sich wieder von der Erde habe entfernen können.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Er schreibt die Sündflut dem Kometen zu, welcher im Jahr 1680. erschienen ist"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "zwischen ihr und einen mathematischen Beweise noch einen so großen Unterschied antreffe"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "so bliebe doch die Schwierigkeit noch übrig, wie er sich wieder von der Erde habe entfernen können"
+     }
+    ]
+   },
+   {
+    "question": "Wie deuten die Kosmologischen Briefe von 1761 den nahen Vorübergang dieses Kometen?",
+    "answer": "Nicht als Glück oder Zufall, sondern als Absicht des Schöpfers zur Erhaltung von Erde und Komet; Zusammenstöße von Weltkörpern widersprächen den Absichten der Schöpfung.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "so nahe bei der Erdbahn vorbei gegangen, daß er von derselben nicht weiter weg gewesen, als der Mond von der Erde ist"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "es wird eine Absicht des Schöpfers heißen, daß er für die Erhaltung der Erde und des Kometen auf diese Art sorgen wollte"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Das Aneinanderstossen der Weltkörper scheint mir noch immer von den Absichten der Schöpfung am weitesten entfernt"
+     }
+    ]
+   },
+   {
+    "question": "Was folgt aus beiden Deutungen für die Kometentheorie der Sintflut?",
+    "answer": "Beide verwerfen eine kometarische Katastrophe, 1746 aus physikalisch-mathematischen, 1761 aus teleologischen Gründen; in der Ordnung von 1761 wäre ein Sintflut-Komet eine ausgeschlossene Ausnahme.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Der Komet von 1680 zwischen Sintfluttheorie und Weltordnung",
+  "person_names": [],
+  "rationale": "The earth-sciences and celestial-mechanics children of earth-and-cosmos share comets (kometen) and Kepler-era astronomy; both chunks treat the comet of 1680, and the joint conclusion about a comet-caused Flood is stated in neither."
+ },
+ {
+  "slot_id": "v7-s08",
+  "reasoning_type": "fan-in",
+  "question": "Wie lassen sich die Regeln für Angreifer und Verteidiger einer Belagerung aus dem Kriegsbuch von 1607 und dem Examen der Kriegsbaukunst von 1703 zusammenfassen?",
+  "answer": "Das Kriegsbuch von 1607 behandelt die Belagerung aus der Sicht des Angreifers: Sie geschieht durch Berennen, Umschanzen, Beschießen und Bestürmen, doch soll sich ein Feldoberst in keine unnötige, langwierige und missliche Belagerung begeben, weil sie Leute, Geld und Zeit verzehrt und der feindliche Entsatz dazwischenkommen kann; Winterbelagerungen seien besonders zu meiden. Das Examen von 1703 ergänzt die Pflichten des Verteidigers: Der Kommandant soll gleich zu Beginn alles unnütze Gesindel aus der Festung weisen, damit der Proviant bei einer langen Belagerung reicht, und mit der Bürgerschaft eine Feuerordnung gegen Bomben und glühende Kugeln einrichten, wofür Schornsteinfeger, Zimmerleute, Maurer und die Einwohner einzusetzen sind. Für den Angreifer verlangt es, dass eine Armee, die einen wichtigen feindlichen Ort angreifen will, mehr und schwereres grobes Geschütz mitführt als eine, die keine Belagerung vorhat. Zusammen ergibt sich: Eine Belagerung ist ein Wettlauf um Vorräte und Zeit, den der Angreifer nur mit genügend Geschütz und ohne langwierige Winterlager, der Verteidiger nur durch sparsame Versorgung und Brandschutz gewinnen kann.",
+  "steps": [
+   {
+    "question": "Welche Schritte und Vorsichtsregeln nennt das Kriegsbuch von 1607 für eine Belagerung?",
+    "answer": "Berennen, Umschanzen, Beschießen und Bestürmen; keine unnötige, langwierige Belagerung, die Leute, Geld und Zeit verzehrt und den Entsatz ermöglicht, und keine Winterbelagerungen.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Muß geschehen durch folgende posten/ durch das Berennen/ durch Umschanzen/ durch Beschissen/ durch Bestürmen"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "dann verzehret man Leute/ gelt und Zeit/ und kommt des Feindes entsatzung dazwischen"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Und sind insonders die Belagerungen Winterßzeit zu meiden."
+     }
+    ]
+   },
+   {
+    "question": "Welche Pflichten von Kommandant und Armee nennt das Examen von 1703?",
+    "answer": "Unnützes Gesindel ausweisen, um den Proviant zu strecken, eine Feuerordnung mit der Bürgerschaft einrichten und für eine Belagerung mehr schweres Geschütz mitführen.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "die soll ein Commendante auch gleich zu Anfangs der Belagerung ausjagen/ damit er um so viel besser mit dem befindlichen Proviant bei einer langen Belagerung zureichen könne"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "eine gute Feuer-Ordnung abfasse und einrichte"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "so darf solche so viel und großes grobes Geschütz nicht mit sich führen/ als eine andere/ welche einen importanten feindlichen Ort zu ataqviren gesonnen ist"
+     }
+    ]
+   },
+   {
+    "question": "Welches Gesamtbild der Belagerung ergibt sich aus beiden Werken?",
+    "answer": "Ein Wettlauf um Vorräte und Zeit: der Angreifer braucht Geschütz und muss lange Winterbelagerungen meiden, der Verteidiger muss Proviant sparen und Brandschutz sichern.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Regeln der Festungsbelagerung für Angreifer und Verteidiger",
+  "person_names": [],
+  "rationale": "The systematic-instruction and fortification-manual children of technical-handbooks share Festungsbau, Belagerungstechnik and Militärorganisation; the fan-in synthesis needs the attacker's rules (1607) and the defender's duties and artillery planning (1703)."
+ },
+ {
+  "slot_id": "v7-s09",
+  "reasoning_type": "comparison",
+  "question": "Wie unterscheidet sich die Begründung der Ansprüche auf Schleswig-Holstein in der Hamburger Zeitung vom Mai 1848 von der Darstellung in den 1898 erschienenen Gedanken und Erinnerungen?",
+  "answer": "Die Hamburger Zeitung vom Mai 1848 druckt die Proklamation der provisorischen Regierung, die sich auf das Wort des Landesherrn beruft, wenigstens die gegenwärtige Verbindung der beiden Herzogtümer aufrechtzuerhalten, und die dänischen Maßregeln als offenen Bruch der alten Verträge brandmarkt. Aus Schleswig heißt es, man opfere gern alles, wenn nur durch Schleswigs Aufnahme in den werdenden deutschen Bundesstaat der mehrhundertjährige Streit aufhöre und Schleswig-Holstein als deutscher Staat von Dänemark gelöst werde. Die Erinnerungen von 1898 schildern dagegen die Lage von 1863/64 aus der Sicht der preußischen Regierung: Der König blieb dabei, kein Recht auf Holstein zu haben, während der Verfasser einwandte, die Augustenburger hätten nie ein Recht gehabt und auf den königlichen Teil 1721 und 1852 verzichtet. Wirksam sei die Aussicht auf die Erwerbung der von zwei Meeren umspülten Provinzen gewesen. 1848 werden die Ansprüche also aus Verträgen und dem nationalen Selbstbestimmungswunsch der Herzogtümer begründet, 1898 aus dynastischem Erbrecht und preußischem Erwerbsinteresse.",
+  "steps": [
+   {
+    "question": "Worauf stützt die Hamburger Zeitung vom Mai 1848 die Ansprüche der Herzogtümer?",
+    "answer": "Auf das Wort des Landesherrn, die Verbindung der Herzogtümer zu erhalten, auf die alten Verträge und auf die Hoffnung, durch Aufnahme in den werdenden deutschen Bundesstaat von Dänemark gelöst zu werden.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "daß wenigstens die gegenwärtige Verbindung der beiden Herzogtümer aufrecht erhalten werden solle"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "welche nur als ein offener Bruch unserer alten Verträge und als ein Aufgeben der Ansprüche, die allein sein Recht auf die Herzogtümer begründen, angesehen werden können"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "der mehrhundertjährige Streit durch Schleswigs Aufnahme in den werdenden deutschen Bundesstaat aufhören"
+     }
+    ]
+   },
+   {
+    "question": "Wie wird die Rechtsfrage in den Erinnerungen von 1898 dargestellt?",
+    "answer": "Der König meinte, kein Recht auf Holstein zu haben; der Verfasser hielt dagegen, die Augustenburger hätten 1721 und 1852 verzichtet, und warb mit der Erwerbung der Provinzen.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Ich habe kein Recht auf Holstein."
+     },
+     {
+      "ctx": "K2a",
+      "quote": "und auf den Königlichen Teil zweimal 1721 und 1852 entsagt hätten"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Wenn auch die Erwerbung dieser von zwei Meeren umspülten Provinzen"
+     }
+    ]
+   },
+   {
+    "question": "Worin unterscheiden sich die Begründungen von 1848 und 1898?",
+    "answer": "1848 national-vertragsrechtlich aus Sicht der Herzogtümer, 1898 dynastisch und machtpolitisch aus Sicht der preußischen Regierung.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Rechtsansprüche auf Schleswig-Holstein",
+  "person_names": [],
+  "rationale": "The crisis-coverage and interstate-rivalry children of periodical-news-reporting share the Schleswig-Holstein question; the temporal comparison sets the 1848 duchies' legal-national claim against Bismarck's 1898 dynastic and power-political account."
+ },
+ {
+  "slot_id": "v7-s10",
+  "reasoning_type": "fan-in",
+  "question": "Wie erscheint das Gebiet am Missouri als Ziel deutscher Auswanderer im Reisebericht von 1820 und im Roman Der Amerika-Müde von 1855?",
+  "answer": "Der Reisebericht von 1820 zeichnet das Gebiet als fruchtbares, aufblühendes Siedlungsland: Der etwa sechs Meilen breite Missouri-Thalgrund verrate durch seine Holzarten und seine Aussicht höchste Fruchtbarkeit, an der ersten Poststation erquicken sich die Reisenden an reifen Pfirsichen, und St. Charles sei mit neuen Backsteinhäusern sehr im Aufblühen begriffen. Im Roman von 1855 preist ein Fremder dem Auswanderer Moorfeld das ganze Gebiet des unteren Missouri als vorzüglichsten Boden, dessen Üppigkeit allem Glauben spotte; dieser Fremde entpuppt sich jedoch als Betrüger, dem Moorfeld den Rücken kehrt. Der Roman kritisiert zudem die Amerikabücher der vorigen Generation, die wie Duden über Missouri in einer politisch gefilterten, geschönten Sonnenbeleuchtung geschrieben hätten. Zusammen zeigt sich ein Wandel: Was 1820 als nüchterne Beobachtung der Fruchtbarkeit erscheint, ist 1855 zur Lockrede von Schwindlern und zum Kennzeichen einer idealisierenden Auswandererliteratur geworden.",
+  "steps": [
+   {
+    "question": "Wie beschreibt der Reisebericht von 1820 das Land am Missouri?",
+    "answer": "Als höchst fruchtbaren, etwa sechs Meilen breiten Thalgrund mit Pfirsichgärten und einem aufblühenden St. Charles.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Der Missouri-Thalgrund (Bottom) ist hier etwa 6 Meilen breit, und verrät, durch seine Holzarten, so wie durch seine Aussicht, die höchste Fruchtbarkeit."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Diese Stadt ist jetzt sehr im Aufblühen begriffen"
+     }
+    ]
+   },
+   {
+    "question": "Wie wird das Gebiet am unteren Missouri im Roman von 1855 angepriesen, von wem, und wie bewertet der Roman solche Schilderungen?",
+    "answer": "Ein Fremder, der sich als Betrüger erweist, preist es als vorzüglichsten, unglaublich üppigen Boden; der Roman wirft den Amerikabüchern wie Duden über Missouri eine geschönte, gefilterte Darstellung vor.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "das ganze Gebiet des unteren Missouri, sagte der Fremde, indem er Moorfelde vor eine der vorhandenen Karten führte, das ist der vorzüglichste Boden für unsere Nationalität"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Die Üppigkeit des unteren Missouri spottet allem Glauben."
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Mit diesen Worten wandte er dem Betrüger den Rücken"
+     },
+     {
+      "ctx": "K2c",
+      "quote": "So schrieben Racknitz und Scherpf über Texas, Bramme über Florida, Duden über Missouri, Gerke über Illinois"
+     },
+     {
+      "ctx": "K2c",
+      "quote": "In dieser filtrierten Sonnenbeleuchtung nun überkamen die Gebildeten der vorigen Generation Amerika's Bild."
+     }
+    ]
+   },
+   {
+    "question": "Welches Gesamtbild ergibt sich aus beiden Darstellungen?",
+    "answer": "Die 1820 beobachtete Fruchtbarkeit wird 1855 zur Lockrede eines Schwindlers und zum Merkmal geschönter Auswandererliteratur.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Das Missouri-Gebiet im Bild der deutschen Amerika-Auswanderung",
+  "person_names": [],
+  "rationale": "The German-Americana and emigration-information children share Auswanderung, Nordamerika and colonisation topics; the fan-in needs the 1820 travel report and three chunks of Kürnberger's novel (praise, swindler, critique of the Duden-style literature)."
+ },
+ {
+  "slot_id": "v7-s11",
+  "reasoning_type": "inference",
+  "question": "Warum hätte die Bewertung der Ackerfruchtbarkeit nach dem Humusgehalt, wie sie das Lehrbuch der rationellen Landwirtschaft von 1810 vornimmt, aus der Sicht der Pflanzenkunde von 1848 nicht ausgereicht?",
+  "answer": "Das Lehrbuch von 1810 behandelt den Humus als notwendige Bedingung der Fruchtbarkeit und als vegetabilische Nahrung: Sein Gehalt nehme nach dem Verhältnis der abgenommenen Früchte zur gegebenen Düngung ab, und eine sehr starke Düngung von 200 Zentnern Mist hinterlasse nach der Vermoderung kaum 30 Zentner trockenen Humus, weshalb es wichtig sei, wie viel von dieser Nahrung der Boden schon enthalte. Die Pflanzenkunde von 1848 bestreitet diese Voraussetzung: Am Beispiel der Gesteinsbesiedlung zeigt sie, dass die Vegetation nicht von dem Humus lebt, der sich mit jeder absterbenden Generation vermehrt, sondern durch ihn nur mit Nahrung aus der Atmosphäre versorgt wird. Mit Liebig fragt sie, warum im humusreichsten Boden, in reiner Baumerde, kein Weizen gedeihe, und antwortet: weil ihm die Kieselerde fehlt, ohne die er nicht bestehen kann. Daraus folgt, dass ein hoher Humusgehalt allein nichts über die Eignung eines Bodens sagt; maßgeblich wären die unorganischen Aschenbestandteile, die die jeweilige Pflanze braucht, und diese erfasst eine Bewertung nach Humusprozenten nicht.",
+  "steps": [
+   {
+    "question": "Welche Rolle spielt der Humus für die Bodenbewertung im Lehrbuch von 1810?",
+    "answer": "Er gilt als notwendige Bedingung der Fruchtbarkeit und als vegetabilische Nahrung, deren Menge durch Ernten abnimmt und durch Mist nur schwer zu ersetzen ist.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Bei Mischung des Humus in anderen Bodenarten als notwendige Bedingung ihrer Fruchtbarkeit."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Eine sehr starke Düngung von 200 Zentner Mist hinterläßt nach ihrer Vermoderung kaum 30 Zentner trockenen Humus"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "ob und in welchem Verhältnisse der Boden diese vegetabilische Nahrung schon enthalte"
+     }
+    ]
+   },
+   {
+    "question": "Wie bestimmt die Pflanzenkunde von 1848 das Verhältnis von Pflanze, Humus und mineralischen Stoffen?",
+    "answer": "Pflanzen ernähren sich nicht vom Humus, sondern erhalten durch ihn Nahrung aus der Atmosphäre; nach Liebig wächst im humusreichsten Boden kein Weizen, weil ihm die Kieselerde fehlt.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "nicht von jenem Humus sich ernährend, der sich vielmehr mit jeder absterbenden Generation vermehrt, statt vermindert, sondern durch ihn nur mit Nahrung aus der Atmosphäre versehen"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Weshalb, fragt er dagegen, gedeiht in dem humusreichsten Boden, in reiner Baumerde, kein Weizen?"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Weil der Weizen einen Stoff, die Kieselerde, enthält, ohne den er nicht bestehen kann"
+     }
+    ]
+   },
+   {
+    "question": "Was folgt daraus für eine Bodenbewertung nach dem Humusgehalt?",
+    "answer": "Sie verkennt, dass der Humus nicht die Pflanzennahrung ist, und übersieht die mineralischen Bestandteile, von denen das Gedeihen bestimmter Pflanzen abhängt.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Humus und mineralische Pflanzennahrung",
+  "person_names": [],
+  "rationale": "The soil-fertility and plant-science children of horticulture-and-agriculture share Humus, manuring and Liebig; the inference about the insufficiency of Thaer's humus-based valuation follows only from both chunks."
+ },
+ {
+  "slot_id": "v7-s12",
+  "reasoning_type": "comparison",
+  "question": "Führen die Schrift über den Umgang mit Menschen von 1788 und das Spielbuch für die Jugend von 1796 kindlichen Eigensinn auf dieselbe Erziehungspraxis zurück?",
+  "answer": "Nein. Die Schrift über den Umgang mit Menschen von 1788 sieht die Ursache bei Erwachsenen, die den ungezogenen Kindern der Großen niederträchtig schmeicheln und dadurch Hochmut, Eigensinn und Eitelkeit dieser schon verdorbenen Kinder nähren, statt dem Grundgesetz der Natur zu folgen, dass das Kind dem reiferen Alter huldige. Sie rügt außerdem Eltern, die den Erzieher ihrer Kinder wie einen Dienstboten behandeln, weil dies der Bildung der Jugend schade. Das Spielbuch von 1796 macht dagegen die Abschottung verantwortlich: Eltern, die ihre Kinder ängstlich im kleinen häuslichen Kreis erziehen und von der übrigen Kinderwelt fernhalten, liefen Gefahr, eigensinnige, unduldsame, unerfahrene und zu empfindliche Nachkommen zu haben; heitere Spiele in Gemeinschaft wirkten dem entgegen. Beide beklagen also Eigensinn, führen ihn aber auf verschiedene Praktiken zurück: Schmeichelei der Erwachsenen dort, Isolation von Gleichaltrigen hier.",
+  "steps": [
+   {
+    "question": "Worin sieht die Schrift von 1788 eine Ursache für Eigensinn und Hochmut von Kindern, und was schadet nach ihr der Bildung der Jugend?",
+    "answer": "In der Schmeichelei gegenüber den ungezogenen Kindern der Großen, die Hochmut, Eigensinn und Eitelkeit nährt; der Jugend schadet auch, wenn Eltern den Erzieher wie einen Dienstboten behandeln.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "die ungezogenen Knaben und Mädchen der Großen niederträchtigerweise zu schmeicheln, dadurch den Hochmut, den Eigensinn und die Eitelkeit dieser mehrenteils schon so sehr verderbten Dingerchen zu nähren"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Schämen sollten sich die Menschen, die den Erzieher ihrer Kinder als eine Art von Dienstboten behandeln!"
+     }
+    ]
+   },
+   {
+    "question": "Welche Erziehungspraxis macht das Spielbuch von 1796 für eigensinnige Kinder verantwortlich?",
+    "answer": "Die Erziehung im kleinen häuslichen Kreis, abgeschirmt von der übrigen Kinderwelt.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "eure Meinung ist gut, aber euer Erziehungsplan gewiss sehr übel berechnet; ihr seid in Gefahr eigensinnige, unduldsame, unerfahrene, und zu empfindliche Nachkömmlinge zu haben"
+     }
+    ]
+   },
+   {
+    "question": "Führen beide den Eigensinn auf dieselbe Praxis zurück?",
+    "answer": "Nein: 1788 auf Schmeichelei der Erwachsenen, 1796 auf die Abschottung von anderen Kindern.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Ursachen kindlichen Eigensinns in der Erziehung",
+  "person_names": [],
+  "rationale": "The conduct-manual and child-education children of moral-instruction-works share Erziehung and Kindererziehung; both name Eigensinn, but only comparing both chunks shows the different causes, which makes the answer Nein."
+ },
+ {
+  "slot_id": "v7-m01",
+  "reasoning_type": "inference",
+  "question": "Wie nutzen die Streitschrift Reformation oder Revolution? von 1897 und Rankes Deutsche Geschichte im Zeitalter der Reformation von 1840 die Klagen Melanchthons, und welcher Schluss ergibt sich daraus für die Deutung seiner Ängste?",
+  "answer": "Die Streitschrift von 1897 liest Melanchthons Klagen als Beleg für den sittlichen Verfall und die Aufruhrneigung der Reformation, während Ranke 1840 sie als Gewissensnot eines Mannes darstellt, der eine Veränderung von Reich und Religion fürchtete; diese Ängste sprechen eher gegen die revolutionäre Deutung. Die Schrift von 1897 zitiert Melanchthons Brief an seinen Busenfreund Camerarius, ihn beängstigten nicht nur die wütenden Gegner, sondern auch die vielen Sünden und Laster der Eigenen. Zugleich behauptet sie, Melanchthon habe Luthers Überzeugung geteilt, das Evangelium lasse sich nicht ohne Tumult und Aufruhr durchsetzen, und führt seinen Wunsch an, Gott möge einem tapferen Mann den Geist zum Tyrannenmord am englischen König eingeben. Ranke schildert dagegen, wie Melanchthon nach den Verhandlungen über die Anhänger Zwinglis heimkehrte, vor dem Gedanken an eine Veränderung des Reiches und der Religion erschrak, sich am 17. Mai halb tot fühlte und schließlich seine Nürnberger Freunde bat, die geplante Verbindung lieber zu verhüten. Wer Melanchthons Briefe nach Rankes Darstellung liest, sieht in seinen Ängsten also gerade die Furcht vor politischem Umsturz, was der Inanspruchnahme Melanchthons als Befürworter des Aufruhrs widerspricht.",
+  "steps": [
+   {
+    "question": "Wie verwendet die Streitschrift von 1897 die Briefe Melanchthons?",
+    "answer": "Als Zeugnis für die Sünden und Laster in den eigenen Reihen und als Beleg, dass Melanchthon die Durchsetzung des Evangeliums mit Aufruhr bejaht und den Tod des englischen Tyrannen gewünscht habe.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Schon lange beängstigen mich, wie du wohl weißt, nicht nur die wütenden Gegner, sondern auch die vielen Sünden und Laster der Unseren."
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Auch Melanchthon war derselben Überzeugung."
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Möge doch Gott irgend einem tapferen Mann diesen Geist eingeben."
+     }
+    ]
+   },
+   {
+    "question": "Wie stellt die Deutsche Geschichte im Zeitalter der Reformation von 1840 Melanchthons Klagen dar?",
+    "answer": "Als innere Qual eines Mannes, der vor einer Veränderung des Reiches und der Religion erschrak, sich halb tot fühlte und seine Nürnberger Freunde bat, die geplante Verbindung zu verhindern.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Er erschrak bei dem Gedanken, daß eine Veränderung des Reiches und der Religion daraus hervorgehen könne."
+     },
+     {
+      "ctx": "K2a",
+      "quote": "ist durch diese Dinge beunruhigt; ich bin halb tot, indem ich sie mir überlege"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "ersuchte er endlich auf seine eigene Hand seine Freunde in Nürnberg, den Abschluß der entworfenen Verbindung lieber zu verhüten"
+     }
+    ]
+   },
+   {
+    "question": "Welcher Schluss folgt aus beiden Verwendungen für die Deutung von Melanchthons Ängsten?",
+    "answer": "Dieselben Klagen dienen 1897 als Anklage, 1840 als Zeugnis der Gewissensnot; da Melanchthon den Umsturz fürchtete, widersprechen seine Ängste der Deutung als Befürworter des Aufruhrs.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Melanchthons Klagebriefe in konfessioneller und historistischer Geschichtsschreibung",
+  "person_names": [
+   "Melanchthon",
+   "Ranke"
+  ],
+  "rationale": "Christian-theology INFLUENCES church-state-relations; the Lutheran-theology and religious-history children share Melanchthon and the Reformation, and the inference about how to read his fears needs both the polemical use (two chunks of 1897) and Ranke's account (1840)."
+ },
+ {
+  "slot_id": "v7-m02",
+  "reasoning_type": "compositional",
+  "bridge": "Solution und Präzipitation",
+  "question": "Welches Urteil fällt die Fortsetzung der chymischen Werke von 1659 über Magisterien, die auf jene Weise bereitet sind, nach der das medizinische Lexikon von 1737 den Begriff Magisterium bestimmt, und welchen Magisterien stellt sie diese gegenüber?",
+  "answer": "Die Schrift von 1659 hält solche durch Lösung und Fällung bereiteten Magisterien für tote Körper, eine grobe, irdische, kraftlose Materie, und stellt ihnen die von Paracelsus gelehrten extrahierten Magisterien als gute, herzstärkende, lebendige Arzneien gegenüber. Das Lexikon von 1737 definiert Magisterium als chemisches Kunstwort für die durch Solution und Präzipitation bereiteten Pulver; so wird etwa das Korallen-Magisterium gewonnen, indem man Korallen in destilliertem Weinessig auflöst und mit Oleum Tartari ein sehr weißes Pulver niederschlägt. Einige dieser Präparate dienen nach dem Lexikon auch als Schminke, etwa ein gefälltes Pulver, das als Spanische Schminke das Gesicht weiß macht. Genau diese Bereitungsart schreibt die Schrift von 1659 den Schülern des Paracelsus zu, die präzipitierte Magisterien lehrten, welche den extrahierten in allem ungleich seien und, so schön, weiß und glänzend sie aussähen, keine Heilkraft besäßen.",
+  "steps": [
+   {
+    "question": "Durch welches Verfahren werden Magisterien nach dem medizinischen Lexikon von 1737 bereitet, und wozu dienen manche davon?",
+    "answer": "Durch Solution und Präzipitation; das Korallen-Magisterium etwa wird aus in Essig gelösten Korallen mit Oleum Tartari als weißes Pulver gefällt, und manche gefällten Pulver dienen als Schminke.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Magisterium, ist ein Chemisch Kunst-Wort, und wird von denen durch eine Solution und Präzipitation bereiteten Pulvern genommen."
+     },
+     {
+      "ctx": "K2a",
+      "quote": "tröpfle oleum Tartari per deliq. so wird sich auf dem Boden ein sehr weißes Pulver, nämlich das Magisterium, präzipitieren"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Es ist das Kosmetikum, welches man Blanc d' Espagne, oder die Spanische Schminke nennt"
+     }
+    ]
+   },
+   {
+    "question": "Wie beurteilt die Schrift von 1659 Magisterien, die durch #1 bereitet werden, im Vergleich zu denen des Paracelsus?",
+    "answer": "Paracelsus' extrahierte Magisterien seien lebendige, herzstärkende Arzneien gewesen, die von seinen Schülern gelehrten präzipitierten dagegen tote Körper und kraftlose Materie, so schön und weiß sie auch seien.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Seine Discipuli zum Teil aber/ lehren präzipitierte Magisteria machen/ welche den vorigen in allen ganz ungleich sein."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Ohne Zweifel sind Paracelsi Magisteria gute Herz stärkende lebendige Medicamenta gewesen/ hingegen die andere Tode Corpora."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "dennoch nur als ein grobe irdische kraftlose Materie befunden werden"
+     }
+    ]
+   }
+  ],
+  "common_topic": "Das Magisterium zwischen paracelsischer Arznei und gefälltem Pulver",
+  "person_names": [],
+  "rationale": "Metallurgy ENABLES public-health; the alchemical-preparations and materia-medica children share Paracelsus and chemical remedies, and the hidden bridge (the precipitation method) must be read from the 1737 lexicon before Glauber's 1659 verdict on it can be retrieved."
+ },
+ {
+  "slot_id": "v7-m03",
+  "reasoning_type": "comparison",
+  "question": "Stimmen die Geschichte des Eisens von 1903 und die Darstellung der Eisen- und Stahltechnik von 1900 darin überein, dass Bessemerwerke zwei Konverter nutzen, die von einem gemeinsamen Kran bedient werden, und dass diese Anordnung auf die Anfangszeit des Verfahrens zurückgeht?",
+  "answer": "Ja. Die Geschichte des Eisens von 1903 berichtet, dass Bessemers Patent vom 8. Januar 1862 neben Verbesserungen am Konverterboden und an den Windkästen die Disposition von zwei gegenüberstehenden Birnen betraf, die von einer gemeinschaftlichen hydraulischen Kranenpfanne bedient werden. Die Darstellung von 1900 stellt fest, dass sich in der Gesamtdisposition der europäischen Bessemerwerke seit Einführung des Verfahrens 1856 kaum etwas geändert habe. Fast überall habe man die Anordnung von zwei Konvertern an einer halbkreisförmigen Gießgrube beibehalten, die durch einen gemeinsamen Gießkran bedient werden; nur mitunter lägen mehrere Konverter in einer Reihe mit einem fahrbaren Kran. Beide führen das Konverterpaar mit gemeinsamem Kran also auf die frühen Jahre des Verfahrens zurück und bezeugen seine Fortdauer bis zur Jahrhundertwende.",
+  "steps": [
+   {
+    "question": "Welche Anordnung der Konverter beschreibt die Geschichte des Eisens von 1903 für Bessemers Patent von 1862?",
+    "answer": "Zwei gegenüberstehende Birnen, die von einer gemeinschaftlichen hydraulischen Kranenpfanne bedient werden.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Das folgende Patent Bessemers vom 8. Januar 1862 bezieht sich auf verschiedene Verbesserungen des Konverters"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "die Disposition von zwei gegenüberstehenden Birnen, die von einer gemeinschaftlichen hydraulischen Kranenpfanne bedient werden"
+     }
+    ]
+   },
+   {
+    "question": "Wie beschreibt die Darstellung von 1900 die Anordnung der Bessemerwerke seit der Einführung des Verfahrens?",
+    "answer": "Seit 1856 kaum verändert: fast überall zwei Konverter an einer halbkreisförmigen Gießgrube mit gemeinsamem Gießkran.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "In der Gesamtdisposition der europäischen Bessemerwerke hat sich seit Einführung dieses Verfahrens (1856) kaum etwas geändert."
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Man hat fast überall die Anordnung von zwei Konvertern an einer halbkreisförmigen Gießgrube beibehalten, welche durch einen gemeinsamen Gießkrahn bedient werden."
+     }
+    ]
+   },
+   {
+    "question": "Stimmen beide Darstellungen überein?",
+    "answer": "Ja; beide führen das Konverterpaar mit gemeinsamem Kran auf die Frühzeit des Verfahrens zurück.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Anordnung der Konverter im Bessemerverfahren",
+  "person_names": [],
+  "rationale": "Metallurgy ENABLES construction-and-technology; the iron-and-steel and engineering-inventions children share iron and steel production and the Bessemer process, and the Boolean needs the 1862 patent (1903) and the plant layout since 1856 (1900)."
+ },
+ {
+  "slot_id": "v7-m04",
+  "reasoning_type": "fan-in",
+  "question": "Wie dient der Katechismus in der Katechismus-Auslegung von 1666 und im Laster-Spiegel von 1681 als Grundlage christlicher Lehre und Lebensführung?",
+  "answer": "In der Auslegung von 1666 ist der Katechismus das Fundament der ganzen Lehre und die Form, die den Gläubigen prägt, während der Laster-Spiegel von 1681 seine Erklärungen als verbindliche Autorität im Kampf gegen die Laster anführt. Die Auslegung nennt den Katechismus die Grund-Lehre, auf der der Bau der christlichen Lehre beruht, und vergleicht ihn mit einer Gussform: Wie Metall die Gestalt seiner Form annimmt, trägt der Katechismus-Schüler Nachbild und Gestalt dieses Vorbilds. Mit Luther und 5. Mose 6 beruft sie sich darauf, dass Gottes Worte den Kindern einzuschärfen seien, und zählt den kleinen Katechismus zu den wichtigsten befohlenen Lehren. Der Laster-Spiegel zitiert die Erklärung der sechsten Bitte gegen Versuchung und Verführung, verweist darauf, dass das würdig empfangene Abendmahl nach dem Katechismus zur Stärkung des Glaubens und Besserung des Lebens dient, und folgert aus der Katechismus-Erklärung des vierten Gebots, dass, wer den Oberen ungehorsam ist, Gott selbst ungehorsam ist. Zusammen zeigt sich der Katechismus als Lehrfundament der Erziehung und zugleich als Maßstab für Sittenpredigt und Gehorsam.",
+  "steps": [
+   {
+    "question": "Welche Rolle schreibt die Katechismus-Auslegung von 1666 dem Katechismus zu?",
+    "answer": "Er ist die Grund-Lehre und das Fundament der christlichen Lehre, eine Form, deren Gestalt der Schüler annimmt, und eine den Kindern einzuschärfende Lehre.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "die Grund-Lehre/ das Fundament so gelegt wird/ darauf der Bau der Christlichen Lehre beruhet"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Also ist auch der Catechismus das Vorbild/ dessen Nachbild und Gestalt der Katechismus-Schüler trägt"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "unter solchen befohlenen Lehren ist freilich auch der kleine Catechismus nicht der geringste"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "sollt du zu Herzen nehmen/ und sollt sie deinen Kindern schärfen"
+     }
+    ]
+   },
+   {
+    "question": "Wie zieht der Laster-Spiegel von 1681 den Katechismus heran?",
+    "answer": "Als Autorität für Mittel gegen die Laster: die Erklärung der sechsten Bitte, das Abendmahl zur Besserung des Lebens und das vierte Gebot, nach dem Ungehorsam gegen Obere Ungehorsam gegen Gott ist.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "wie die Erklärung der 6. Bitte/ in unserem Catechismo lautet"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "zu Stärkung seines Glaubens/ und Besserung seines Lebens/ sagt unser Christliche Catechismus"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "wer demnach den Oberen ungehorsam ist/ der ist eben hiermit Gott und seinem Gebot selbst ungehorsam"
+     }
+    ]
+   },
+   {
+    "question": "Welches Gesamtbild des Katechismus ergibt sich aus beiden Werken?",
+    "answer": "Er ist zugleich Lehrfundament und prägende Form der Erziehung sowie Maßstab für Sittenpredigt und Gehorsam.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Der Katechismus als Fundament von Lehre und Sittenzucht",
+  "person_names": [],
+  "rationale": "Christian-theology INFLUENCES moral-and-religious-instruction; the Lutheran-theology and Christian-theology children share catechism and church-order topics, and the fan-in needs Dannhauer's doctrinal account (two chunks) and Bauller's moral use of the catechism (two chunks)."
+ },
+ {
+  "slot_id": "v7-m05",
+  "reasoning_type": "comparison",
+  "question": "Wie verhalten sich die Physiologie von 1759 und das Handbuch der vergleichenden Anatomie von 1805 zu der Frage, was Beobachtungen an Tieren über den menschlichen Körper lehren können?",
+  "answer": "Die Physiologie von 1759 gewinnt ihre Lehre vom menschlichen Herzen unmittelbar aus Tierversuchen, während das Handbuch von 1805 den Wert der vergleichenden Anatomie zwar noch höher stellt, aber vor vorschnellen Übertragungen von Tieren auf den Menschen warnt. 1759 wird berichtet, dass das Herz aus einem elftägigen Ei nach 24 Stunden mit der Wärme wieder in Bewegung kam und dass junge Tiere eine größere Herzreizbarkeit besitzen; aus Versuchen an abgelösten Muskeln folgert der Verfasser, dass Reizbarkeit und Empfindlichkeit völlig verschieden seien und das Herz alle übrigen Muskeln an Reizbarkeit übertreffe. Das Handbuch von 1805 beruft sich auf Hallers Satz, die Physiologie habe von der vergleichenden Anatomie mehr Licht erhalten als von der Zergliederung menschlicher Leichen. Zugleich schränkt es Hallers Schluss stark ein, was an den Knochen bebrüteter Hühnchen gezeigt sei, gelte für alle Tierklassen und den Menschen, denn etwa die durch die Fontanellen bewirkte Schiebbarkeit der Schädelknochen sei nur beim Kind zur Erleichterung der Geburt erforderlich. Aus dem Analogieschluss von 1759 wird so 1805 ein vergleichendes Verfahren, das gerade die Unterschiede zwischen Tier und Mensch beachtet.",
+  "steps": [
+   {
+    "question": "Welche Schlüsse über das Herz zieht die Physiologie von 1759 aus Beobachtungen an Tieren?",
+    "answer": "Aus Versuchen an Hühnerembryonen, jungen Tieren und abgelösten Muskeln folgert sie, dass das Herz besonders reizbar ist und Reizbarkeit und Empfindlichkeit verschieden sind.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Es nahm das Herz, welches man aus einem eilftägigen Eye herausgenommen hatte, nach 24 Stunden in der Hand des Zergliederers mit der Wärme wieder die Bewegung an."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "daß das Herz in jungen Tieren offenbar eine größere Reizbarkeit besizzet"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "daß die Grenzen der Reizbarkeit und der Empfindlichkeit völlig von einander unterschieden sind"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "daß es alle übrigen Muskeln an Reizbarkeit übertrifft"
+     }
+    ]
+   },
+   {
+    "question": "Wie beurteilt das Handbuch von 1805 den Nutzen und die Grenzen von Tiervergleichen für den Menschen?",
+    "answer": "Es lobt mit Haller den Erkenntnisgewinn der vergleichenden Anatomie, schränkt aber Hallers Übertragung von Hühnerknochen auf alle Tierklassen und den Menschen stark ein.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "die Physiologie habe von der vergleichenden Anatomie mehr Licht erhalten als selbst von der Zergliederung menschlicher Leichen"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "wie große Einschränkung es leiden muss was Hr. von Haller am Schluss seiner übrigens so musterhaften Beobachtungen über die Bildung der Knochen im bebrüteten Küchelchen sagt"
+     }
+    ]
+   },
+   {
+    "question": "Worin unterscheiden sich beide Haltungen?",
+    "answer": "1759 werden Tierbefunde direkt auf den Menschen übertragen, 1805 wird der Vergleich als Methode geschätzt, aber auf die artspezifischen Unterschiede hin begrenzt.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Tierbeobachtung und vergleichende Anatomie als Quelle der Physiologie",
+  "person_names": [],
+  "rationale": "Public-health RELATES_TO comparative-biology; the life-sciences and comparative-anatomy children share Haller, irritability and anatomy, and the temporal comparison needs Haller's animal experiments (1759, two chunks) and Blumenbach's endorsement and restriction (1805, two chunks)."
+ },
+ {
+  "slot_id": "v7-m06",
+  "reasoning_type": "inference",
+  "question": "Wie verknüpfen die Vorlesungen über Naturlehre von 1832 und der Kosmos von 1845 das Nordlicht mit dem Erdmagnetismus, und welcher Schluss ergibt sich daraus für den Streit über die Höhe der Nordlichter?",
+  "answer": "Beide binden das Nordlicht an den Erdmagnetismus, und gerade diese Bindung an die Erde spricht 1845 für eine niedrige, wolkennahe Lage gegen die großen Höhen, über die 1832 noch gestritten wurde. Die Vorlesungen von 1832 berichten, dass die Nordlichtstrahlen der Neigungsnadel, also der Richtung der magnetischen Kraft, parallel seien und der Hauptsitz der Nordlichter nahe den vier magnetischen Polen liege. Über die Höhe stehen sich dort Dalton, der aus gleichzeitigen Beobachtungen über 20 deutsche Meilen angibt, und Farquharson gegenüber, der das Nordlicht mit Wolken von kaum mehr als 2000 Fuß verbindet. Der Kosmos von 1845 erklärt, Faradays Entdeckung habe Halleys Vermutung, das Nordlicht sei magnetisch, zur empirischen Gewissheit erhoben, und deutet es als bis zum Leuchten gesteigerte tellurische Tätigkeit. Die Höhenmessungen hält er für wenig vertrauenswürdig, berichtet aber, die neuesten Beobachter versetzten das Phänomen in die Wolkenregion selbst; der Streit hat sich damit zugunsten der niedrigen Lage verschoben, ohne dass die Messunsicherheit beseitigt wäre.",
+  "steps": [
+   {
+    "question": "Wie verbinden die Vorlesungen von 1832 Nordlicht und Magnetismus, und welche Höhenangaben stehen sich dort gegenüber?",
+    "answer": "Die Strahlen liegen der Neigungsnadel parallel und der Hauptsitz liegt nahe den magnetischen Polen; Dalton nennt über 20 deutsche Meilen, Farquharson verbindet das Nordlicht mit Wolken von etwa 2000 Fuß.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "also doch über 20 deutsche Meilen an"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "das Nordlicht stehe aber mit Wolken, die nicht viel über 2000 Fuß hoch sein möchten, in Verbindung"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "der Neigungsnadel oder der Richtung der magnetischen Kraft in der Gegend, wo sie entstehen, parallel sind"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Der eigentliche Hauptsitz der Nordlichter scheint in der Nähe der vier magnetischen Pole der Erde zu sein"
+     }
+    ]
+   },
+   {
+    "question": "Wie deutet der Kosmos von 1845 das Nordlicht, und wo verorten die neuesten Beobachter es?",
+    "answer": "Als empirisch gesicherte magnetische, tellurische Tätigkeit; die neuesten Beobachter setzen es in die Wolkenregion, während Höhenmessungen wenig Vertrauen verdienen.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "so hat Faraday's glänzende Entdeckung (Lichtentwickelung durch magnetische Kräfte) jene Vermutung zu einer empirischen Gewißheit erhoben"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "sondern vielmehr als eine bis zum leuchtenden Phänomen gesteigerte tellurische Tätigkeit"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Die neuesten Beobachter sind geneigt, das Phänomen nicht an die Grenze der Atmosphäre, sondern in die Wolkenregion selbst zu versetzen"
+     }
+    ]
+   },
+   {
+    "question": "Was folgt daraus für den Streit über die Höhe der Nordlichter?",
+    "answer": "Die Deutung als erdgebundene magnetische Tätigkeit stützt die niedrige, wolkennahe Lage gegen Daltons große Höhen, ohne die Messunsicherheit aufzuheben.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Nordlicht und Erdmagnetismus",
+  "person_names": [],
+  "rationale": "Earth-and-cosmos RELATES_TO physical-sciences; the celestial-observation and electrical-phenomena children share magnetism and the aurora, and the conclusion about the height dispute requires Brandes' two chunks (magnetic alignment, height dispute) and Humboldt's two (telluric nature, cloud region)."
+ },
+ {
+  "slot_id": "v7-m07",
+  "reasoning_type": "inference",
+  "question": "Inwiefern nimmt die Kritik am ehelichen Gehorsamsversprechen im Briefroman Clarissa von 1748 die Argumente der Schrift über die bürgerliche Verbesserung der Weiber von 1792 vorweg, und wo bleibt der Roman hinter ihr zurück?",
+  "answer": "Der Roman von 1748 nimmt die Kritik vorweg, soweit es um den Gehorsam der Ehefrau geht, bleibt aber beim kindlichen Gehorsam gegenüber dem Vater stehen, den die Schrift von 1792 gerade als Wurzel der Ungleichheit benennt. In einem Brief an die Heldin wird die kleine wunderliche Zeile verspottet, die ein herrschsüchtiger Mann in die Trauformel gerückt habe, um durch ein Versprechen zur Schuldigkeit zu machen, was er sonst nie für ein Recht hätte halten können. Clarissa selbst erklärt jedoch, sie wolle sich niemals dem Gehorsam gegen ihren Vater in einer billigen Sache entziehen, und versteht das Landgut ihres Großvaters als Belohnung ihres Gehorsams. Die Schrift von 1792 geht weiter: Das Elternrecht habe die Ungleichheit unter den Menschen erzeugt, die Frau sei dem Staate nur durch den Mann verwandt, und Staaten, die zum Schutz der Menschenrechte entstanden, entzögen ihn der Hälfte ihrer bürgerfähigen Einwohner. Der Roman kritisiert also eine einzelne Formel der Ehe, die Schrift dagegen die rechtliche und politische Ordnung, die mit dem Elternrecht beginnt und die Frau vom Staat ausschließt.",
+  "steps": [
+   {
+    "question": "Wie wird das Gehorsamsversprechen der Ehefrau im Briefroman von 1748 beurteilt, und wie steht die Heldin zum Gehorsam gegenüber ihrem Vater?",
+    "answer": "Ein Brief an die Heldin verspottet die Gehorsamszeile der Trauformel als Werk eines herrschsüchtigen Mannes; Clarissa selbst will sich dem Gehorsam gegen den Vater in billigen Dingen nie entziehen und sieht ihr Erbe als Lohn ihres Gehorsams.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "die kleine wunderliche Zeile verehret haben, die ein herrschsüchtiger Mann in die Trauformul gerückt hat, um durch ein Versprechen das zur Schuldigkeit zu machen, was er sonst nie für ein Recht hätte halten können"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "mich jemals dem Gehorsam gegen meinen Vater in einer billigen Sache zu entziehen"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Der gute selige Mann vermachte mir das Land-Gut als eine Belohnung meines Gehorsams"
+     }
+    ]
+   },
+   {
+    "question": "Worin sieht die Schrift von 1792 die Ursache der Ungleichheit, und wie bestimmt sie das Verhältnis der Frau zum Staat?",
+    "answer": "Das Elternrecht habe die Ungleichheit unter den Menschen erzeugt; die Frau sei dem Staat nur durch den Mann verbunden, und die Staaten entzögen der Hälfte ihrer Einwohner den Schutz der Menschenrechte.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "hat (wer sollt' es denken!) die Ungleichheit unter den Menschen erzeugt"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "und doch ist ein Weib dem Staate nur durch den Mann verwandt und zugetan"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Staaten, die zum Schutze der Menschenrechte entstanden, entziehen ihn der Hälfte ihrer bürgerfähigen Einwohner"
+     }
+    ]
+   },
+   {
+    "question": "Inwiefern nimmt der Roman die Argumente von 1792 vorweg, und wo bleibt er zurück?",
+    "answer": "Er nimmt die Kritik am ehelichen Gehorsam vorweg, hält aber am kindlichen Gehorsam fest, den die Schrift von 1792 als Ursprung der Ungleichheit benennt, und berührt die staatsbürgerliche Ausschließung der Frau nicht.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Gehorsam der Frau gegenüber Vater, Ehemann und Staat",
+  "person_names": [],
+  "rationale": "The RELATES_TO link between the forced-marriage epistolary tale and women-in-society shares Geschlechterrollen and Selbstbestimmung; the inference needs the novel's critique of the marriage vow and its filial obedience as well as Hippel's thesis on parental right and the state's exclusion of women."
+ },
+ {
+  "slot_id": "v7-m08",
+  "reasoning_type": "compositional",
+  "bridge": "Wien",
+  "question": "Welchem Fluch schrieben die Osmanen nach der Geschichte des Osmanischen Reiches von 1745 ihre Niederlage vor jener Stadt zu, deren Rettung vor den Türken die 1876 erschienene Darstellung Polens um die Mitte des 18. Jahrhunderts als ruhmvollstes Unternehmen eines polnischen Königs bezeichnet?",
+  "answer": "Sie schrieben ihre Niederlage vor Wien dem Fluch Süleymans zu, der seine Nachfolger mit dem heftigsten Fluch (Länet) verpflichtet hatte, Wien nimmermehr wieder zu belagern. Die Darstellung Polens von 1876 nennt die Rettung Wiens vor den Türken das ruhmvollste Unternehmen Johann Sobieskis, das der Republik aber keine rechte Frucht mehr getragen habe und wie ein letzter hellstrahlender Lichtblick der untergehenden Sonne vorübergegangen sei. Nach der Geschichte des Osmanischen Reiches von 1745 behaupteten die Türken öffentlich, ihr Verlust bei Wien zu Lebzeiten des Verfassers sei gänzlich daher gekommen, dass sie den durch Süleymans Fluch verbotenen Boden betreten und damit den Zorn Gottes als Rächer gebrochener Gelübde gereizt hätten. Der Verfasser vermerkt zugleich, dass dieser Geschichte das Zeugnis der zuverlässigeren Geschichtsschreiber fehle, sie aber dennoch von jedermann fest geglaubt werde.",
+  "steps": [
+   {
+    "question": "Welche Stadt rettete der polnische König nach der Darstellung Polens von 1876 in seinem ruhmvollsten Unternehmen vor den Türken, und was trug es der Republik ein?",
+    "answer": "Wien; Johann Sobieskis Rettung Wiens vor den Türken trug der Republik keine rechte Frucht mehr.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Aber auch sein ruhmvollstes Unternehmen, die Rettung Wiens vor den Türken, hatte ihr keine rechte Frucht mehr getragen."
+     }
+    ]
+   },
+   {
+    "question": "Welchem Fluch schrieben die Osmanen nach der Geschichte des Osmanischen Reiches von 1745 ihre Niederlage vor #1 zu, und wie zuverlässig ist diese Überlieferung?",
+    "answer": "Dem Fluch Süleymans, der seinen Nachfolgern verbot, Wien je wieder zu belagern; der Geschichte fehlt das Zeugnis zuverlässigerer Geschichtsschreiber, doch wird sie fest geglaubt.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Aus dieser Ursache verband derselbe seine Nachfolger mit dem heftigsten Fluche (Länet), künftig Wien nimmermehr wieder zu belagern."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "ihr Verlust bei Wien zu meinen Zeiten wäre gänzlich daher gekommen, weil sie denjenigen Boden betreten, der ihnen durch Süleymans Fluch untersaget worden"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Dieser Geschichte fehlet es zwar an dem Zeugnisse ihrer richtigeren Geschichtsschreiber"
+     }
+    ]
+   }
+  ],
+  "common_topic": "Die Türkenbelagerung Wiens aus osmanischer und polnischer Sicht",
+  "person_names": [],
+  "rationale": "The RELATES_TO link between diplomatic-military chronicles and regional historical accounts shares the Ottoman Empire and diplomatic-military actions; Vienna is the hidden bridge that must be identified in Roepell's history of Poland before Cantemir's Ottoman history explains the defeat."
+ },
+ {
+  "slot_id": "v7-m09",
+  "reasoning_type": "fan-in",
+  "question": "Wie bestimmen die Enzyklopädie der Staatswissenschaften von 1859 und das Handbuch der Verwaltungslehre und des Verwaltungsrechts von 1870 Aufgabe und Grenzen der Polizei?",
+  "answer": "Die Enzyklopädie von 1859 fasst die Polizei weit als jede Tätigkeit, mit der der Staat über die Rechtsordnung hinaus die Lebenszwecke der Bürger fördert, das Handbuch von 1870 grenzt sie enger auf die selbständige Sicherung der Gesamtheit vor Gefahren ein. Nach der Enzyklopädie soll der Staat durch Anwendung der Gesamtkraft die Lebenszwecke und Interessen der Bürger möglichst fördern; die wissenschaftliche Gesamtbezeichnung dieser Tätigkeit sei Polizei, und Zwang sei etwa bei Maßregeln gegen ansteckende Krankheiten oder zur Abwendung von Feuersgefahr gerechtfertigt. Zugleich nennt sie es vollkommen sinnlos, kleine Diebstähle und Verbalinjurien Polizeivergehen zu nennen und von Polizeibehörden bestrafen zu lassen. Das Handbuch von 1870 trennt davon die bloße Vollziehung für Rechtspflege und Verwaltung, für die nicht Polizeirecht, sondern Zwangsrecht gelte; das eigentliche Polizeiwesen beginne erst, wo die Sicherung der Gesamtheit vor Gefahren als selbständige Funktion mit eigenem Organismus und Recht auftrete. Es würdigt dabei Mohls Präventivjustiz als ersten, aber nicht zum klaren Bewusstsein gelangten Versuch, eine selbständige Sicherheitspolizei aufzustellen, so dass beide Werke die Polizei von der Rechtspflege lösen, das spätere aber schärfer begrenzt.",
+  "steps": [
+   {
+    "question": "Wie bestimmt das Handbuch der Verwaltungslehre von 1870 das eigentliche Polizeiwesen, und wie beurteilt es frühere Versuche?",
+    "answer": "Das eigentliche Polizeiwesen beginnt erst mit der selbständigen Sicherung der Gesamtheit vor Gefahren; Vollziehung für andere Organe ist Zwangsrecht. Mohls Präventivjustiz gilt als erster, unklarer Versuch einer selbständigen Sicherheitspolizei.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Das eigentliche Polizeiwesen beginnt daher erst da, wo die Aufgabe der inneren Verwaltung, die Gesamtheit vor Gefahren zu sicheren, als selbständige Funktion mit eigenem Organismus und eigenem Recht auftritt."
+     },
+     {
+      "ctx": "K1a",
+      "quote": "ist deshalb auch kein Polizeirecht, sondern das Zwangsrecht"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Mohl hat wieder in der Präventivjustiz den ersten, aber nicht zum klaren Bewußtsein gelangten Versuch gemacht, eine selbständige Sicherheitspolizei aufzustellen"
+     }
+    ]
+   },
+   {
+    "question": "Welche Aufgabe weist die Enzyklopädie von 1859 der Polizei zu, wann ist Zwang gerechtfertigt, und was hält sie für verfehlt?",
+    "answer": "Die Polizei fördert durch die Gesamtkraft des Staates die Lebenszwecke der Bürger; Zwang ist etwa gegen ansteckende Krankheiten und Feuersgefahr gerechtfertigt; sinnlos sei es, kleine Rechtsverletzungen als Polizeivergehen zu behandeln.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "sondern er soll auch unmittelbar durch Anwendung der Gesamtkraft die Lebenszwecke der Bürger, also ihre Interessen, möglichst fördern"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Die wissenschaftliche Gesamtbezeichnung dieser Tätigkeit ist Polizei"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "bei den Maßregeln gegen ansteckende Krankheiten; bei den Vorschriften zur Abwendung von Feuersgefahr"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "vollkommen sinnlos, die unbedeutenderen Rechtsverletzungen, z. B. kleine Diebstähle, Verbalinjurien u. dgl., Polizeivergehen genannt werden"
+     }
+    ]
+   },
+   {
+    "question": "Welches Gesamtbild von Aufgabe und Grenzen der Polizei ergibt sich aus beiden Werken?",
+    "answer": "Beide trennen die Polizei von der Rechtspflege; 1859 erscheint sie als umfassende Wohlfahrtsförderung, 1870 als eng umgrenzte, selbständige Gefahrenabwehr, die das Handbuch ausdrücklich gegenüber Mohls Ansatz schärft.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Begriff und Grenzen der Polizei in der Staats- und Verwaltungswissenschaft",
+  "person_names": [],
+  "rationale": "The RELATES_TO link between education-and-governance and history-of-law shares Polizeirecht and Verwaltungsrecht; the fan-in synthesis needs Mohl's broad welfare notion and Stein's narrower definition, which itself comments on Mohl."
+ },
+ {
+  "slot_id": "v7-m10",
+  "reasoning_type": "comparison",
+  "question": "Wie unterscheidet sich der Umgang mit den Seelenvermögen in den Unterhaltungen über die Psyche von 1791 von dem in der 1824 erschienenen Psychologie als Wissenschaft, gegründet auf Erfahrung, Metaphysik und Mathematik?",
+  "answer": "Die Unterhaltungen von 1791 arbeiten mit den Seelenvermögen als nützlicher begrifflicher Einteilung, das Werk von 1824 verwirft sie als Erklärungsprinzip. 1791 werden der Seele die Vermögen der Empfindung, der Einbildungskraft und des Gedächtnisses sowie der Verstand oder das Denkvermögen beigelegt; die Unterscheidung der Begriffe sei aber keine Trennung der Vermögen selbst, die jede Seelenhandlung gemeinsam hervorbringen, und man sondere sie nur in Begriffen ab, um Art und Gesetze ihrer Aktivität leichter zu erforschen. 1824 heißt es dagegen, je weniger die Begriffe der Vermögen von den Tatsachen enthielten, desto schlechter gelinge die Erklärung; es fehlten die Mittelglieder zur Verknüpfung, so dass die Vermögen wie Inseln aus einem unergründlichen Meer herausragten. Wolffs Verfahren, Vermögen anzunehmen, weil etwas möglich ist, wird mit dem Schluss verspottet, der Stein habe ein Vermögen, warm zu werden. Aus dem 1791 noch fruchtbaren Ordnungsschema ist 1824 eine leere Scheinerklärung geworden, an deren Stelle eine Verknüpfung durch Mittelglieder treten soll.",
+  "steps": [
+   {
+    "question": "Welche Seelenvermögen unterscheiden die Unterhaltungen von 1791, und welchen Status hat diese Unterscheidung?",
+    "answer": "Empfindung, Einbildungskraft, Gedächtnis und Verstand; ihre Unterscheidung ist nur begrifflich, keine Trennung, und dient der Erforschung ihrer Gesetze.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "daß man die Unterscheidung der Begriffe der Seelenvermögen nicht für eine Trennung der Seelenvermögen selbst halte"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Wir sondern sie indes in Begriffen von einander ab, um auf diese Weise leichter die Art und die Gesetze ihrer Aktivität erforschen zu können"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Außer den bisher betrachteten Vermögen der Seele, der Empfindung, der Einbildungskraft und dem Gedächtnis, legen wir ihr noch den Verstand oder das Denkvermögen bei"
+     }
+    ]
+   },
+   {
+    "question": "Wie beurteilt das Werk von 1824 die Erklärung durch Seelenvermögen?",
+    "answer": "Als mangelhaft: es fehlen die Mittelglieder, die Vermögen stehen wie Inseln nebeneinander, und Wolffs Vermögensschluss gleicht dem Satz, der Stein habe ein Vermögen warm zu werden.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Es fehlen die Mittelglieder zur Verknüpfung."
+     },
+     {
+      "ctx": "K2a",
+      "quote": "die nun gleich Inseln aus einem unergründlichen und unfahrbaren Meere herausragen"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Der Stein kann warm werden; also hat er ein Vermögen warm zu werden."
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Man lege also nur die verschiedenen Möglichkeiten in die Eine Kraft hinein, damit man sie alsdann wieder daraus begreifen könne!"
+     }
+    ]
+   },
+   {
+    "question": "Worin unterscheidet sich der Umgang mit den Seelenvermögen 1791 und 1824?",
+    "answer": "1791 sind sie ein nützliches begriffliches Ordnungsschema, 1824 eine leere Scheinerklärung, die durch Verknüpfung über Mittelglieder ersetzt werden soll.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Seelenvermögen als Erklärungsprinzip der Psychologie",
+  "person_names": [],
+  "rationale": "The RELATES_TO link between knowledge-systems and theoretical psychology shares Seelenlehre; the temporal comparison sets Schaumann's heuristic faculty scheme (two chunks) against Herbart's critique of faculties and of Wolff (two chunks)."
+ },
+ {
+  "slot_id": "v7-m11",
+  "reasoning_type": "comparison",
+  "question": "Wie unterscheidet sich die Behandlung des Wasserrads als Mühlenantrieb in der Handwerks- und Technologielehre von 1777 von der im Handbuch der Mechanik von 1832?",
+  "answer": "Die Technologielehre von 1777 beschreibt das Wasserrad als Bauteil bestimmter Mühlen, das Handbuch von 1832 berechnet seine Wirkung. 1777 werden bei der Papier-Stampfmühle die Teile aufgezählt, nämlich das Wasserrad, die Daumwelle, die eisenbeschlagenen Stampfen und der Löcherbaum, und vermerkt, dass Papiermühlen auch vom Wind getrieben werden können, wie die meisten in Holland. Bei der Pulvermühle treibt ein Wasserrad zwei senkrechte Wellen, die marmorne Läufer über einen liegenden Marmor führen; eine solche Mühle sei zuerst von Pater Fairy angegeben und 1754 zu Essonne gebaut worden, und die Maße der Steine werden genannt. 1832 wird dagegen aus Tabellen entschieden, wann ober- oder unterschlächtige Räder vorzuziehen sind: Beim unterschlächtigen Rad bleibe stets die Hälfte des Gefälles ungenützt, bei einem Gefälle von 5½ Fuß sei die Wahl gleichgültig, und durch weitere Radkränze lasse sich derselbe Effekt mit weniger Wasser erzielen, was für Hammerwerke mit sommerlichem Wassermangel wichtig sei. Aus der beschreibenden Bestandsaufnahme des Handwerks ist so eine quantitative Theorie der Wasserkraftnutzung geworden.",
+  "steps": [
+   {
+    "question": "Wie berechnet das Handbuch der Mechanik von 1832 den Einsatz ober- und unterschlächtiger Räder?",
+    "answer": "Unterschlächtige Räder lassen die Hälfte des Gefälles ungenützt; bei 5½ Fuß Gefälle ist die Wahl gleichgültig; weitere Radkränze sparen Wasser, wichtig für Hammerwerke bei sommerlichem Wassermangel.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "dass bei denselben in jedem Falle die Hälfte des Gefälles unbenützt bleiben müsse"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "folglich wäre es bei dem Gefälle von 51/2 Fuß gleichgültig ein ober- oder unterschlächtiges Rad anzulegen"
+     },
+     {
+      "ctx": "K1a",
+      "quote": "Dass dies in Gegenden, wo die Hammer vorzüglich in Sommermonaten wegen Wassermangel durch eine längere Zeit stehen müssen, von der größten Wichtigkeit sei"
+     }
+    ]
+   },
+   {
+    "question": "Wie stellt die Technologielehre von 1777 das Wasserrad in der Papier- und der Pulvermühle dar?",
+    "answer": "Als ersten Bestandteil der Stampfmühle neben Daumwelle und Stampfen, ersetzbar durch Windkraft, und als Antrieb zweier senkrechter Wellen in der Pulvermühle nach Pater Fairy, mit Herkunft und Maßen.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "Die Teile der Mühle sind: das Wasserrad; die Daumwelle; die mit Eisen beschlagenen Stampfen oder Hammer"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "Die Papiermühlen können auch vom Winde getrieben werden"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "Durch ein Wasserrad werden zwei senkrechte Wellen umgetrieben"
+     },
+     {
+      "ctx": "K2b",
+      "quote": "So viel ich weiß, ist eine solche Mühle zuerst vom Pater Fairy angegeben, und im Jahre 1754 zu Essonne in Frankreich gebaut worden"
+     }
+    ]
+   },
+   {
+    "question": "Worin unterscheidet sich die Behandlung des Wasserrads 1777 und 1832?",
+    "answer": "1777 beschreibend als Bauteil im Inventar der Gewerbe, 1832 rechnend als Gegenstand einer Theorie des Wirkungsgrads.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Das Wasserrad als Mühlenantrieb zwischen Gewerbekunde und Mechanik",
+  "person_names": [],
+  "rationale": "The ENABLES link from technical handbooks to construction and technology runs through machine engineering; the temporal comparison needs Gerstner's quantitative waterwheel theory and both of Beckmann's descriptive mill chunks."
+ },
+ {
+  "slot_id": "v7-m12",
+  "reasoning_type": "comparison",
+  "question": "Dient das Testament im Lustspiel Die Erbschleicher von 1789 und im Roman Die Flegeljahre von 1804 jeweils einem vermögenden Erblasser dazu, seine Angehörigen für ihre Fürsorge zu belohnen?",
+  "answer": "Nein. Nur im Lustspiel von 1789 will ein vermögender Erblasser, Gerhard, ein reicher Privatmann, mit seinem Testament die Liebe und Sorgfalt seiner Verwandten vergelten und es noch vor Abend aufsetzen, während die Erbschleicher heuchlerisch abwehren, er solle keinen Zankapfel unter die Familie werfen. In den Flegeljahren von 1804 liegt dagegen der verschuldete Elsässer Flette angeblich auf dem Sterbebett und lässt einen Notar kommen, obwohl er nur vorgibt, tödlich krank zu sein. Sein Scheintestament zugunsten des Hofagenten Neupeter soll ihm dessen Tochter gewinnen und es ihm erleichtern, seinen Gläubiger Dr. Hut zu bezahlen. Das Testament ist hier also kein Lohn für Fürsorge, sondern eine List eines Mittellosen.",
+  "steps": [
+   {
+    "question": "Wer will im Lustspiel von 1789 ein Testament machen, mit welcher Absicht, und wie reagieren die Verwandten?",
+    "answer": "Gerhard, ein reicher Privatmann, will seinen Verwandten ihre Liebe und Sorgfalt durch ein Testament noch vor Abend vergelten; sie warnen heuchlerisch vor einem Zankapfel.",
+    "doc": "K1",
+    "evidence": [
+     {
+      "ctx": "K1a",
+      "quote": "Gerhard, ein reicher Privatmann."
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Wie kann ich Eure Liebe, Eure Sorgfalt wieder gut machen"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Noch vor Abend will ich mein Testament"
+     },
+     {
+      "ctx": "K1b",
+      "quote": "Ums Himmelswillen, werfen Sie keinen Zankapfel unter die Familie!"
+     }
+    ]
+   },
+   {
+    "question": "Wozu dient das Testament im Roman von 1804?",
+    "answer": "Der verschuldete Flette stellt sich todkrank und macht ein Scheintestament zugunsten des Hofagenten Neupeter, um dessen Tochter zu gewinnen und seinen Gläubiger Dr. Hut leichter zu bezahlen.",
+    "doc": "K2",
+    "evidence": [
+     {
+      "ctx": "K2a",
+      "quote": "er liege auf dem Sterbebette und wünsche noch diesen Abend sein Testament durch einen Notar zu machen"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "gesetzt aber, er stelle sich ein wenig tödlich krank, und mache sein Testament"
+     },
+     {
+      "ctx": "K2a",
+      "quote": "wenn er sein Vermögen dem Hofagent Neupeter vermache, gewinne diesen nach der schon längst gewonnenen Tochter und könne sie heiraten und Herrn Hut leichter bezahlen"
+     }
+    ]
+   },
+   {
+    "question": "Dient das Testament in beiden Werken einem vermögenden Erblasser zur Belohnung seiner Angehörigen?",
+    "answer": "Nein: nur 1789; 1804 ist es die List eines verschuldeten Schwindlers.",
+    "doc": null,
+    "evidence": []
+   }
+  ],
+  "common_topic": "Das Testament als Motiv von Erbschaft und Intrige",
+  "person_names": [],
+  "rationale": "The RELATES_TO link between family-and-class conflicts and village social dynamics shares inheritance and family conflict; the Boolean is only decidable from both works, as the rich testator (two Gotter chunks) contrasts with Jean Paul's sham deathbed testament."
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-s09",
+ "reasoning_type": "comparison",
+ "question": "Trifft beides zu, dass die Neue Rheinische Zeitung den Sieg bei Kolding auf das ruhige Schießen der Artilleristen zurückführt und ihr anderer Bericht eines leichtverwundeten Fähnrichs schildert, wie das dänische Bataillon bei seinem Übergehen die Gewehre wegwarf und auf der Flucht gefangen wurde?",
+ "steps": [
+  {
+   "question": "Wie berichtet das Organ der Demokratie in seinen ausländischen und heimischen Militärnachrichten über den Sieg bei Kolding, Bonins Führung und die Tapferkeit der Dänen?",
+   "answer": "Der Siegesbericht hebt ruhiges und sicheres Artilleriefeuer hervor. Ein dänisches Bataillon streckte die Waffen; Offiziere wurden gefangen.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Allein ihre ausdauernde Tapferkeit, das feste Vertrauen auf den Führer Bonin und endlich das ruhige, sichere Schießen unserer Artilleristen, siegte endlich so vollkommen, daß die Schlacht als glänzend gewonnen für uns zu betrachten ist."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Zahl der Gefangenen, die wir gemacht haben, ist sehr groß, denn fast das ganze 13."
+    }
+   ],
+   "constraints": [
+    [
+     "Kolding"
+    ],
+    [
+     "Artilleristen"
+    ],
+    [
+     "ruhige"
+    ]
+   ]
+  },
+  {
+   "question": "Welche politischen und militärischen Entwicklungen in den europäischen Staaten schildert die Neue Rheinische Zeitung Nr. 285 anhand des Gefechts bei Kolding, des dänischen Bataillons und Bonins Bericht?",
+   "answer": "Der Fähnrich berichtet vom Wegwerfen der Gewehre und anschließender Flucht. Holsteinische Dragoner nahmen die Flüchtenden gefangen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Ein anderer mündlicher Bericht eines leichtverwundeten Fähnrichs, der Kolding den 23., Abends 6 Uhr, verlassen hatte, lautet im Wesentlichen gleichlautend, doch sollen nach ihm nur 9 Bataillone Dänen nebst Artillerie und Kavallerie den Schleswig-Holsteinern gegenübergestanden haben."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Bei dem zweiten Vordringen ist das 13."
+    }
+   ],
+   "constraints": [
+    [
+     "Kolding"
+    ],
+    [
+     "Fähnrichs"
+    ],
+    [
+     "Gewehre"
+    ]
+   ]
+  },
+  {
+   "question": "Trifft beides zu, dass die Neue Rheinische Zeitung den Sieg bei Kolding auf das ruhige Schießen der Artilleristen zurückführt und ihr anderer Bericht eines leichtverwundeten Fähnrichs schildert, wie das dänische Bataillon bei seinem Übergehen die Gewehre wegwarf und auf der Flucht gefangen wurde?",
+   "answer": "Die Berichte verbinden damit den militärischen Erfolg mit der Gefangennahme, wobei der zweite den Ablauf des als Übergehen bezeichneten Vorgangs erläutert.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ja. Der Siegesbericht nennt ausdauernde Tapferkeit, Vertrauen in den Führer und das ruhige, sichere Schießen der Artilleristen als Gründe des Erfolgs bei Kolding [1]. Er berichtet außerdem, dass ein dänisches Bataillon am Abend die Waffen streckte und seine Offiziere von Dragonern gefangen wurden [1]. Der mündliche Bericht des leichtverwundeten Fähnrichs schildert näher, dass das Bataillon beim erneuten Vordringen die Gewehre wegwarf, floh und auf der Flucht von holsteinischen Dragonern gefangen wurde [2]. Die Berichte verbinden damit den militärischen Erfolg mit der Gefangennahme, wobei der zweite den Ablauf des als Übergehen bezeichneten Vorgangs erläutert [1][2].",
+ "key_points": [
+  {
+   "point": "Der Siegesbericht hebt ruhiges und sicheres Artilleriefeuer hervor.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Ein dänisches Bataillon streckte die Waffen; Offiziere wurden gefangen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Fähnrich berichtet vom Wegwerfen der Gewehre und anschließender Flucht.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Holsteinische Dragoner nahmen die Flüchtenden gefangen.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Schlacht bei Kolding: Artilleriesieg und Gefangennahme des dänischen Bataillons durch Dragoner",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

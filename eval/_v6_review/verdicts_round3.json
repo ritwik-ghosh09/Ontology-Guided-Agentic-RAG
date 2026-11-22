@@ -1,0 +1,53 @@
+{
+ "main-e483428a96": {
+  "question": "Wie wurde die Rolle von Linné in der Entwicklung und Kritik der zoologischen Systematik in der Berliner Zeitung von 1741, in Carus' Geschichte der Zoologie von 1872 und in Vogts Zoologischen Briefen von 1851 dargestellt?",
+  "names": ["Linné", "Carus", "Vogts"],
+  "runs": {
+   "ohne_Kontext": "1741 als neuer Systematiker gelobt und angefochten, 1851/1872 als Begründer der binären Nomenklatur mit künstlichem System.",
+   "mit_Kontexten": "1741 verteidigt Gleditsch Linnäus' botanische Lehren gegen Siegesbecks ungegründete Beschuldigungen; Carus 1872 nennt es Lokalstolz, wenn Kleins Biograph Linné 'den Klein der nordischen Reiche' nennt (Klein sei kein großes naturhistorisches Genie); Vogt 1851 nennt Linné den Vater der heutigen Zoologie, dem Ray die Wege bahnte.",
+   "nur_K1": "Nur die Verteidigung von 1741.", "nur_K2": "Nur Carus.", "nur_K3": "Nur Vogt."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "nur_K3": "teilweise", "schritt_1": "korrekt", "schritt_2": "falsch", "schritt_3": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Schritt 2 ist falsch: 'kein großes naturhistorisches Genie' sagt Carus über KLEIN, nicht über Linné; über Linné steht nur, dass Kleins Biograph Sändel Linné 'den Klein der nordischen Reiche' nennt, was Carus als Lokalstolz abtut. Die Berlinischen Nachrichten von 1741 betreffen Linnés BOTANIK (Gleditsch gegen Siegesbeck), nicht die zoologische Systematik — frage nach Linnés Ansehen und Rolle in der Systematik der Naturgeschichte allgemein. Antworte ausführlich und nur mit dem, was die Texte sagen."
+ },
+ "main-6765cfcd2e": {
+  "question": "Wie unterschied sich die juristische Einordnung der britischen Handelsflotte im Kontext des Großen Nordischen Krieges in der Schrift von 1844 von der diplomatischen Berichterstattung in der Zeitung von 1712?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1844 (Heffter) zählt das Konvoyieren von Handelsschiffen durch Kriegsschiffe zu den erlaubten Sicherungsmitteln der Neutralen und führt als Beleg an, dass England 1715 im nordischen Krieg wegen schwedischer Kaper ein Geschwader in die Nordsee sandte; die Zeitung von 1712 berichtet zeitgenössisch von der Reise des Zaren, dem Marsch seiner Truppen nach Pommern, dem König von Schweden bei Bender und mecklenburgischen Beschwerden — ohne die britische Flotte oder eine rechtliche Bewertung.",
+   "nur_K1": "Nur Heffters Einordnung.", "nur_K2": "Nur die Kriegsnachrichten von 1712."
+  },
+  "verdicts": {"ohne_Kontext": "verweigert", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ },
+ "main-b96d468412": {
+  "question": "Wie unterschied sich die Darstellung der historischen Authentizität der Ilias in den Anmerkungen zu Lohensteins 'Arminius' von 1690 von der in Heinrich Schliemanns Ausgrabungsbericht von 1874?",
+  "names": ["Lohensteins", "Heinrich Schliemanns"],
+  "runs": {
+   "ohne_Kontext": "1690 galt die Ilias als Dichtung; Schliemann wollte 1874 beweisen, dass Troja wirklich existierte.",
+   "mit_Kontexten": "Die Anmerkungen von 1690 behandeln die Echtheit der Ilias nicht; sie enthalten nur Registerzeilen (Homers viertes Buch der Ilias 'macht gesund', Homer 'entspringet aus des Orpheus Geschlecht'). Schliemann 1874: die Lage der Stadt entspreche allen Angaben der Ilias, die Ilias beruhe auf wirklichen Tatsachen, Troja sei nur kleiner.",
+   "nur_K1": "Nur Registerzeilen.", "nur_K2": "Nur Schliemann."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "verweigert", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Die Anmerkungen von 1690 bieten zur Ilias nur Registerzeilen; ein Vergleich der 'Darstellung der historischen Authentizität' hat dort keinen Gegenstand."
+ },
+ "main-cb581a2b2d": {
+  "question": "Wie unterschied sich die Darstellung der volkstümlichen Wirkung von Haydns Oratorium 'Die Schöpfung' in der Marburger Zeitung von 1909 von der literarischen Beschreibung des Haydn-Spiels in Jean Pauls 'Titan' von 1802?",
+  "names": ["Haydns", "Jean Pauls"],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1909: keines der Oratorien habe die Volkstümlichkeit der Schöpfung erreicht, sie sei tief in die breiten Schichten eingedrungen; Aufführung zum 100. Todestag mit großem Chor. 1802: Karl spielt ein Prestissimo von Haydn, 'diesem rechten Stundenrufer jauchzender Stunden', vom Blatt, zur Verwunderung der Frauen, im kleinen Zimmer.",
+   "nur_K1": "Nur die Zeitung.", "nur_K2": "Nur Titan."
+  },
+  "verdicts": {"ohne_Kontext": "verweigert", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Im Titan spielt Karl ein Prestissimo von Haydn, nicht die Schöpfung — sprich nicht von 'der Rezeption des Werkes'. Streiche die Verallgemeinerung über 'das 19. Jahrhundert' und 'aristokratisch-bürgerliche Musizierpraxis' (das sagt kein Text); vergleiche nur, was beide Texte zeigen: 1909 die Volkstümlichkeit der Schöpfung in breiten Schichten und die Gedenkaufführung mit großem Chor, 1802 das virtuose, freudige Haydn-Spiel im kleinen Kreis ('Stundenrufer jauchzender Stunden')."
+ }
+}

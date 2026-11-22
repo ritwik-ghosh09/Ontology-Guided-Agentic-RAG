@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-s26",
+ "reasoning_type": "fan-in",
+ "question": "Wie verbinden die Berichte die Laibacher Konflikte zwischen kommunalen und staatlichen Instanzen mit einsprachigen Straßentafeln, dem Rekurs an den Verwaltungsgerichtshof, Leichenbildern auf Ansichtskarten und dem Brief des Fürstbischofs?",
+ "steps": [
+  {
+   "question": "Wie dokumentiert der periodisch zusammengestellte politische und gesellschaftliche Ereignisbericht der Badener Zeitung Gewalttaten gegen deutsche Minderheiten in Laibach und die Verantwortung der Behörden?",
+   "answer": "Die spätere Darstellung kritisiert den Umgang mit Leichenbildern und Ausschreitungen. Sie beanstandet die Nichtveröffentlichung des bischöflichen Briefes.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Leichen wurden auf Ansichtskarten abgebildet und die Agitatoren gingen von Laden zu Laden, um diese Karten zu verlangen!!"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "den Brief des Fürstbischofs an den Grafen Barbo, der die Exzesse bedauert und verurteilt, veröffentlichen zu lassen."
+    }
+   ],
+   "constraints": [
+    [
+     "Leichen"
+    ],
+    [
+     "Ansichtskarten"
+    ],
+    [
+     "Fürstbischof"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert die zeitgenössische Zeitschrift für Österreich-Ungarn in ihrer politischen und gesellschaftlichen Rundschau den Konflikt um Laibachs Straßentafeln unter Hribar?",
+   "answer": "Das Innenministerium verlangt zweisprachige Straßentafeln. Der Gemeinderat beschließt einen Rekurs an den Verwaltungsgerichtshof.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Bürgermeister Hribar und seine Getreuen geben noch keine Ruhe."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Nunmehr hat der Gemeinderat beschlossen, gegen die Entscheidung des Ministeriums des Inneren, wonach die einsprachigslovenischen Straßentafeln durch doppelsprachige zu ersetzen seien, den Rekurs an den Verwaltungsgerichtshof zu ergreifen."
+    }
+   ],
+   "constraints": [
+    [
+     "Straßentafel"
+    ],
+    [
+     "Rekurs"
+    ],
+    [
+     "Verwaltungsgerichtshof"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verbinden die Berichte die Laibacher Konflikte zwischen kommunalen und staatlichen Instanzen mit einsprachigen Straßentafeln, dem Rekurs an den Verwaltungsgerichtshof, Leichenbildern auf Ansichtskarten und dem Brief des Fürstbischofs?",
+   "answer": "Beide Meldungen stellen damit örtliche Nationalitätenkonflikte über das Verhalten der zuständigen Behörden dar, einmal anhand eines Verwaltungsrekurses und einmal als parteiliche Anklage mangelnden Schutzes.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die frühere Meldung erklärt, das Innenministerium habe die Ersetzung einsprachig slowenischer durch zweisprachige Straßentafeln verlangt [2]. Der Gemeinderat wolle dagegen den Verwaltungsgerichtshof anrufen, wodurch sich der Sprachkonflikt als Streit zwischen kommunaler und staatlicher Zuständigkeit zeigt [2]. Die spätere Badener Darstellung wirft den Behörden vor, Gewaltexzesse nicht verhindert und die Verwendung von Leichenbildern auf Ansichtskarten begünstigt zu haben [1]. Sie kritisiert außerdem die unterlassene Veröffentlichung eines Briefes des Fürstbischofs, der die Ausschreitungen verurteilt habe [1]. Beide Meldungen stellen damit örtliche Nationalitätenkonflikte über das Verhalten der zuständigen Behörden dar, einmal anhand eines Verwaltungsrekurses und einmal als parteiliche Anklage mangelnden Schutzes [1][2].",
+ "key_points": [
+  {
+   "point": "Das Innenministerium verlangt zweisprachige Straßentafeln.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Der Gemeinderat beschließt einen Rekurs an den Verwaltungsgerichtshof.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die spätere Darstellung kritisiert den Umgang mit Leichenbildern und Ausschreitungen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Sie beanstandet die Nichtveröffentlichung des bischöflichen Briefes.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Laibacher Nationalitätenkonflikt: kommunale Zuständigkeit, Straßensprache und Verantwortung für Gewaltexzesse",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

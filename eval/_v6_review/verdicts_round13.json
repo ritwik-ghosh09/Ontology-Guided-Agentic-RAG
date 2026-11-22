@@ -1,0 +1,86 @@
+{
+ "diag-0d1a8d1827": {
+  "question": "Wie unterscheidet sich die Funktion Homers in Mörikes Text von 1838 von der Bedingung, die Körner in seiner Schrift von 1814 für Homers Gesang nennt?",
+  "names": [
+   "Mörike",
+   "Körner"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Mörike 1838: der Maler Eberhard Wächter, in seine hohen Wände eingeschlossen, vor seinen Tüchern, 'gestärkt am reinen Atem des Homer' — Homer als innere Kraftquelle eines einzelnen Künstlers; Körner 1814: 'Und Homer, er hätte nie gesungen, doch sein Griechenland war frei' — die Kunst verlangt ein Vaterland, Freiheit ist Bedingung des Gesangs.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-ba1bac366b": {
+  "question": "Inwiefern spiegeln Herbarts Vorwurf an Kants Substanzbegriff in der Schrift von 1825 und Vischers Urteil über Kants Subjektivismus in der Schrift von 1846 eine gemeinsame Unausgearbeitetheit in Kants Theorie?",
+  "names": [
+   "Herbart",
+   "Vischer"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Herbart 1825: Kant gesteht selbst (Prolegomena §27), keinen Begriff von der Möglichkeit einer Substanz und der wechselseitigen Abhängigkeit der Dinge zu haben; Vischer 1846: Kants Subjektivismus ließe tiefe Gedanken über das Komische erwarten, Kant gibt so gut als nichts. Gemeinsam: Kant bleibt an einem Punkt die erwartbare Ausführung schuldig.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-509a7e0281": {
+  "question": "Inwiefern lässt sich aus Theodor Fontanes Bericht von 1862 über die Quellenbasis von Arndts Erzählung zu den Hallenser Studenten und der Rezension der Augsburger Allgemeinen Zeitung von 1840 an Arndts schwedischer Geschichte ein spezifisches Spannungsfeld in der Methodik und Wirkung seiner historischen Schriften ableiten?",
+  "names": [
+   "Theodor Fontane",
+   "Ernst Moritz Arndt"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Fontane 1862: Arndt erzählt die Geschichte der vier Hallenser Studenten nach Mitteilungen, die er Kriegsrat Schaffner zu verdanken scheint (Zeitzeuge); AAZ 1840: Tatsachen im Ganzen wahr, aber grelle Farben, unangenehm für Viele, und kleine Verwechslungen von Namen und Titeln — Zeitzeugennähe und Tatsachentreue vs. Überzeichnung und Detailungenauigkeit.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

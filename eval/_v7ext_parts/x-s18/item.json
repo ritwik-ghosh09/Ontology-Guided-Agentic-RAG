@@ -1,0 +1,92 @@
+{
+ "slot_id": "x-s18",
+ "reasoning_type": "compositional",
+ "question": "Welche Landschenkung für Familien und Witwen und welche Warnung vor einer Auswanderung ohne Attest des Agenten nennt die Auswanderer-Zeitung für jene Kolonie, deren Entfernung von der See und Transportkosten über Rio Pardo und Jacuhy sie als wirtschaftlichen Nachteil beschreibt?",
+ "steps": [
+  {
+   "question": "Welche Kolonie am Rio Pardo und Jacuhy behandelt die Auswanderer-Zeitung neben Nachrichten über Kalifornien, Goldsuche, Reisewege und praktische Lebensbedingungen für deutsche Auswanderer?",
+   "answer": "Santa Cruz",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Rio Pardo"
+    ],
+    [
+     "Jacuhy"
+    ],
+    [
+     "Transportkosten"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "sowohl die seewärts einzuführenden Fabrikate, als die seewärts auszuführenden Produkte um die Transportkosten dieser Strecke verteuert werden, und dadurch für Santa Cruz in Vergleich zu anderen näher oder auch unmittelbar an der Seeküste gelegenen Kolonien ein Nachteil entsteht, der sich für den Ankauf aller seewärts importierten Bedürfnismittel sogleich, für den Verkaufe der eigenen Produkte aber, und also für das auf einen internationalen Verkehr sich stützende kommerzielle Aufblühen der Kolonie alsdann fühlbar macht, wenn ihre Produktion die Grenzen des inneren Bedarf_es erreicht hat."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der Nebenfluß Rio Pardo, an dem 4 Leguas aufwärts von seiner Mündung die Kolonie Santa Cruz liegt, ist nach dem eigenen Bericht des Hrn."
+    }
+   ]
+  },
+  {
+   "question": "Welche praktischen Informationen über Arbeitsmöglichkeiten, Ansiedlung und Landzuteilungen an Auswanderer in #1 gibt die Auswanderer-Zeitung neben Berichten über deutsche Gesellschaften und Schiffsverhältnisse in New York?",
+   "answer": "Die andere Ausgabe nennt dagegen das konkrete Angebot einer staatlich zugesicherten Landschenkung für jeden Familienvater, heiratswilligen ledigen Mann sowie jede Witwe mit arbeitsfähigen Kindern. Zugleich warnt sie Unbemittelte vor einer Auswanderung nach Rio Grande ohne Attest des Auswanderungsagenten: Sie würden sonst entweder nicht angenommen oder müssten eine Kaution stellen.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Attest"
+    ],
+    [
+     "Schenkung",
+     "Landschenkung"
+    ],
+    [
+     "Witwe",
+     "Witwen"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "eine Schenkung von Land ( 60,000 rheinländische Quadratruten für jeden Familienvater, jeden ledigen Mann, der sich verheiraten will, und jede Witwe mit arbeitsfähigen Söhnen und Töchtern ) Seitens der Regierung zugesichert ist."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Warnen müssen wir schließlich noch alle Unbemittelten vor einer Auswanderung nach Rio Grande ohne Attest des Hrn."
+    }
+   ]
+  }
+ ],
+ "answer": "Die gesuchte Kolonie ist Santa Cruz am Rio Pardo im Flussgebiet des Jacuhy [1]. Der spätere Bericht warnt, dass ihre Entfernung von der See die Einfuhr von Fabrikaten und die Ausfuhr eigener Produkte um Transportkosten verteuert [1]. Die andere Ausgabe nennt dagegen das konkrete Angebot einer staatlich zugesicherten Landschenkung für jeden Familienvater, heiratswilligen ledigen Mann sowie jede Witwe mit arbeitsfähigen Kindern [2]. Zugleich warnt sie Unbemittelte vor einer Auswanderung nach Rio Grande ohne Attest des Auswanderungsagenten: Sie würden sonst entweder nicht angenommen oder müssten eine Kaution stellen [2]. Die Landschenkung beseitigt daher weder die Bedingungen der Aufnahme noch die im anderen Bericht erläuterten Verkehrs- und Absatzrisiken der Kolonie [1][2].",
+ "key_points": [
+  {
+   "point": "Die Kolonie ist Santa Cruz am Rio Pardo.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die große Entfernung zur See verteuert Einfuhr und Absatz.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Regierung verspricht Land an bestimmte Familien und Ansiedler.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Ohne Attest drohen Unbemittelten Ablehnung oder Kaution.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Kolonie Santa Cruz am Rio Pardo in Rio Grande do Sul",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question.",
+ "bridge": "Santa Cruz"
+}

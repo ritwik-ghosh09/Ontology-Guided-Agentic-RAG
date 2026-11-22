@@ -1,0 +1,64 @@
+{
+ "slot_id": "x-s14",
+ "mode": "single-hop",
+ "parents": [
+  "history-of-law"
+ ],
+ "children": [
+  "history-of-law__0_roman-history-and-culture",
+  "history-of-law__2_law-of-nations"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Die Deditionsformel der Collatiner (Livius I. 37/38): der römische König fragt die Gesandten Collatias, ob sie Stadt, Äcker, Wasser und Götter in Roms Gewalt geben; sie bejahen und er nimmt an",
+ "anchor_terms": [
+  [
+   "Collatin",
+   "Collatino",
+   "Collatinos",
+   "Collatinus",
+   "Collatia"
+  ],
+  [
+   "Deditisne",
+   "Dedimus",
+   "Deditionsformel",
+   "dederitis",
+   "dederetis",
+   "Deditos",
+   "Deditio"
+  ],
+  [
+   "Livi",
+   "Livius"
+  ],
+  [
+   "aquam",
+   "Wasser"
+  ],
+  [
+   "Gesandt",
+   "legati",
+   "Legat"
+  ]
+ ],
+ "linking_entity": "Deditionsformel von Collatia",
+ "linking_entity_kind": "event",
+ "docs": {
+  "history-of-law__0_roman-history-and-culture": [
+   "dta_corpus/Wissenschaft/geschichte/niebuhr_roemische01_1811.md"
+  ],
+  "history-of-law__2_law-of-nations": [
+   "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_voelkerrecht_1868.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "history-of-law__0_roman-history-and-culture": [
+   "dta_corpus/Wissenschaft/geschichte/niebuhr_roemische01_1811.md#293"
+  ],
+  "history-of-law__2_law-of-nations": [
+   "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_voelkerrecht_1868.md#308"
+  ]
+ }
+}

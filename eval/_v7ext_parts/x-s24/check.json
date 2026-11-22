@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine",
+   "side": "sibling",
+   "seeds": [
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "direction": "none",
+   "def_rank": 13,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 7
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+   "side": "sibling",
+   "seeds": [
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "fc8c3b2af7a4fd0ce4c1b04dadb1c244"
+}

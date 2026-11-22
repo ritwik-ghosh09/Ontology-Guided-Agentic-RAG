@@ -1,0 +1,50 @@
+{
+ "slot_id": "x-s20",
+ "mode": "single-hop",
+ "parents": [
+  "discourse-on-german-language-and-poetics"
+ ],
+ "children": [
+  "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres",
+  "discourse-on-german-language-and-poetics__6_development-of-print-culture"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Chapelains Jeanne d'Arc und Voltaires Henriade im Streit um das französische Heldengedicht: Bodmers Kritik deutscher Heldengedichte (1742) und Herders Urteil über die Epopöe nach der Reformation (1796)",
+ "anchor_terms": [
+  [
+   "Chapelain"
+  ],
+  [
+   "Henriade"
+  ],
+  [
+   "Voltaire"
+  ],
+  [
+   "Heldengedicht",
+   "Heldengedichte",
+   "Epopöe",
+   "Epopöen"
+  ]
+ ],
+ "linking_entity": "Chapelain und Voltaires Henriade als Epen",
+ "linking_entity_kind": "work",
+ "docs": {
+  "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": [
+   "dta_corpus/Belletristik/satire/bodmer_sammlung06_1742.md"
+  ],
+  "discourse-on-german-language-and-poetics__6_development-of-print-culture": [
+   "dta_corpus/Wissenschaft/philologie/herder_humanitaet08_1796.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": [
+   "dta_corpus/Belletristik/satire/bodmer_sammlung06_1742.md#113"
+  ],
+  "discourse-on-german-language-and-poetics__6_development-of-print-culture": [
+   "dta_corpus/Wissenschaft/philologie/herder_humanitaet08_1796.md#36"
+  ]
+ }
+}

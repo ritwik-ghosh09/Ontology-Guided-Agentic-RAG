@@ -1,0 +1,92 @@
+{
+ "slot_id": "x-s30",
+ "reasoning_type": "fan-in",
+ "question": "Wie deuten die demokratischen Zeitungsberichte die als Vielgötter beschriebene Aufspaltung der Südslaven und die behauptete Ermordung eines demokratischen Serben als Woiwoden in Karlowitz?",
+ "steps": [
+  {
+   "question": "Wie berichtet das demokratische Wahlblatt Neue Rheinische Zeitung über Wahlergebnisse, Grundrechtsdebatten und die von Kuranda kritisierten österreichischen Verhältnisse der Südslaven?",
+   "answer": "Die erste Meldung deutet neue Führungsfiguren als Mittel gegen Jellachichs Einfluss. Die Vielgötter-Metapher bezeichnet politische Aufspaltung.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Man suchte daher, um den Jellachismus der Südslaven zu zerstückeln, in eben der Weise neue Jellachich's zu produzieren, wie man aus gleichen Zwecken in ganz Ungarn und Galizien immerfort neue Nationen heraufbeschwor."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Sie alle sollten den Abgott Jellachich Vielgöttern helfen."
+    }
+   ],
+   "constraints": [
+    [
+     "Vielgötter"
+    ],
+    [
+     "Südslaven"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert das Organ der demokratischen Bewegung Neue Rheinische Zeitung revolutionäre Vorgänge, Proteste, politische Prozesse und die Unterdrückung demokratischer Serben um Suplikaz?",
+   "answer": "Die zweite Meldung behauptet Suplikaz Ermordung auf kaiserlichen Befehl. Sie erklärt dies mit Furcht vor nationaler Serbendemokratie.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Suplikaz, der erste Woiwode, soll, wie ich höre, ein demokratischer Serbe gewesen sein."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Man fürchtete ihn mit seiner nationalen Serbendemokratie an der Spitze seines Heeres und hatte Recht."
+    }
+   ],
+   "constraints": [
+    [
+     "Woiwode"
+    ],
+    [
+     "Karlowitz"
+    ],
+    [
+     "demokratisch"
+    ]
+   ]
+  },
+  {
+   "question": "Wie deuten die demokratischen Zeitungsberichte die als Vielgötter beschriebene Aufspaltung der Südslaven und die behauptete Ermordung eines demokratischen Serben als Woiwoden in Karlowitz?",
+   "answer": "Zusammen zeichnen die Berichte somit ein polemisches Bild von Instrumentalisierung und anschließender Ausschaltung nationaler Bewegungen; ihre Mordbehauptung bleibt eine Zuschreibung der berichtenden Presse.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der erste Bericht behauptet, die habsburgische Führung habe konkurrierende südslawische Führungsfiguren geschaffen, um die Verehrung Jellachichs aufzuspalten [1]. Die Metapher der Vielgötter bezeichnet diese Strategie, einen politischen Abgott durch mehrere Rivalen zu schwächen [1]. Der zweite Bericht behauptet, der demokratische serbische Woiwode Suplikaz sei nach seiner Ankunft in Karlowitz auf kaiserlichen Befehl ermordet worden [2]. Als Motiv nennt er die Furcht vor dessen nationaler Serbendemokratie und ihrer militärischen Führungskraft [2]. Zusammen zeichnen die Berichte somit ein polemisches Bild von Instrumentalisierung und anschließender Ausschaltung nationaler Bewegungen; ihre Mordbehauptung bleibt eine Zuschreibung der berichtenden Presse [1][2].",
+ "key_points": [
+  {
+   "point": "Die erste Meldung deutet neue Führungsfiguren als Mittel gegen Jellachichs Einfluss.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Vielgötter-Metapher bezeichnet politische Aufspaltung.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die zweite Meldung behauptet Suplikaz Ermordung auf kaiserlichen Befehl.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Sie erklärt dies mit Furcht vor nationaler Serbendemokratie.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Demokratische Pressekritik an der habsburgischen Aufspaltung und Ausschaltung südslawischer Führungsfiguren",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

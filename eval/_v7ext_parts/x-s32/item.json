@@ -1,0 +1,113 @@
+{
+ "slot_id": "x-s32",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich die Schilderung einer Weltumsegelung der 1770er Jahre und das Reisejournal über Holland der 1810er Jahre bei Beobachtungen der Jahrszeiten, des Krals und des Viehs und dem Gegensatz zwischen Kolbes Nachrichten und dem Ideal des Waldmenschen?",
+ "steps": [
+  {
+   "question": "Wie beschreibt Forsters wissenschaftlicher Reisebericht die Lebensbedingungen am Kap, das Klima der Jahreszeiten und die als Hottentotten bezeichneten Bewohner ihrer Krale?",
+   "answer": "Der Weltreisebericht nennt Rückzug ins Binnenland und Viehhandel am Kap. Wenige Begegnungen begrenzen neue Beobachtungen; Kolbe bleibt Referenz. Das Klima umfasst milde Winter und starke jahreszeitliche Winde.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Hottentotten oder ursprünglichen Landes-Einwohner, haben sich in die inneren Gegenden des Landes zurückgezogen, so daß ihr nächstes Kral oder Dorf fast hundert englische Meilen von der Stadt am Kap entfernt ist."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Dennoch kommen sie bisweilen hierher, teils um ihr eigenes Vieh zum Verkaufe zu bringen, teils um den holländischen Pächtern, ihre Herden zu Markt treiben zu helfen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Wir hatten keine Gelegenheit, neue Beobachtungen über dies Volk zu machen; denn wir sahen nur einige wenige einzelne Personen von ihnen, an deren keiner wir etwas fanden, das Peter Kolbe nicht schon bemerkt haben sollte."
+    }
+   ],
+   "constraints": [
+    [
+     "Kral"
+    ],
+    [
+     "Vieh"
+    ],
+    [
+     "Kolbe"
+    ],
+    [
+     "Jahrszeiten"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verbindet Hubers Reisejournal über Holland persönliche Beobachtungen der Bauernhäuser mit philosophischen Reflexionen über Menschentypen und den fehlenden Besuch eines Krals?",
+   "answer": "Im Reisejournal fehlt der Kral in einer Reihe von Wohnformen. Das Ideal des Waldmenschen führt zur Reflexion über Kultur und Entwicklung. Das Journal nennt den Wechsel der Jahrszeiten beim Berner Landmann.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "mir fehlt noch ein Hottentotten Kral um die Typen -- das ist ja ein Modewort -- von Menschenwohnungen durchgegangen zu sein."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "denn das Ideal fehlt mir noch."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "von der Herrlichkeit der Waldmenschen so weit entfernt, daß wir fördersamst wohl lieber nach dem Anderen streben müssen."
+    }
+   ],
+   "constraints": [
+    [
+     "Kral"
+    ],
+    [
+     "Ideal"
+    ],
+    [
+     "Waldmenschen"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die Schilderung einer Weltumsegelung der 1770er Jahre und das Reisejournal über Holland der 1810er Jahre bei Beobachtungen der Jahrszeiten, des Krals und des Viehs und dem Gegensatz zwischen Kolbes Nachrichten und dem Ideal des Waldmenschen?",
+   "answer": "Begrenzte empirische Beobachtung und Rückgriff auf ältere Berichte stehen so einer ausdrücklich reflektierten Suche nach einem kulturellen Ideal gegenüber.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der Weltreisebericht der 1770er Jahre erklärt, die ursprünglichen Bewohner hätten sich ins Landesinnere zurückgezogen und kämen gelegentlich zum Viehverkauf oder als Helfer beim Markttreiben an das Kap [1]. Weil die Reisenden nur wenige Einzelne sehen, beanspruchen sie keine neuen Beobachtungen und verweisen vor allem auf Kolbes Nachrichten [1]. Die Beschreibung des milden Winters und starker jahreszeitlicher Winde am Kap verortet diese Begegnungen in einem konkreten Lebensumfeld [1]. Das Reisejournal der 1810er Jahre nennt dagegen den noch nicht besuchten Kral als fehlendes Glied einer Reihe beobachteter Wohnformen, darunter der Wechsel der Jahrszeiten beim Berner Landmann [2]. Die Vorstellung der Waldmenschen wird dabei zum Ideal, an dem sich Fragen nach Kultur, Entwicklung und einem erhofften geschlossenen Kreis entzünden [2]. Begrenzte empirische Beobachtung und Rückgriff auf ältere Berichte stehen so einer ausdrücklich reflektierten Suche nach einem kulturellen Ideal gegenüber [1][2].",
+ "key_points": [
+  {
+   "point": "Der Weltreisebericht nennt Rückzug ins Binnenland und Viehhandel am Kap.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Wenige Begegnungen begrenzen neue Beobachtungen; Kolbe bleibt Referenz.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Im Reisejournal fehlt der Kral in einer Reihe von Wohnformen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Das Ideal des Waldmenschen führt zur Reflexion über Kultur und Entwicklung.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Jahrszeiten betreffen das Klima am Kap und die Wohnbeobachtung beim Berner Landmann.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Reisebeobachtung und reflektiertes Ideal menschlicher Kultur am Beispiel des südafrikanischen Krals",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

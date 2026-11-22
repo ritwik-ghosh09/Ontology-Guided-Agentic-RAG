@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz151_1848.md#39",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz151_1848.md",
+  "title": "Neue Rheinische Zeitung – Organ der Demokratie: Berichte zur Nationalversammlung, zum Wiener Belagerungszustand und zu demokratischen Aktionen 1848/49",
+  "author": null,
+  "year": 1848,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-newspaper__1_democratic-political-newspaper",
+  "chunk_summary": "Bürgerwehraktion in Köln: Steuerverweigerung und Wahl eines Abgeordneten",
+  "text": "Die empörende Behandlung unserer Stadt verdient, der Rheinprovinz durch ihr Blatt bekannt zu werden. Die Stimmung der immensen Mehrheit, ausgenommen natürlich die Gemeinderäte, die Hunderttausendmänner und eine Zahl reaktionärer Studenten, hatte sich unzweideutig zu Gunsten der Nationalversammlung ausgesprochen. Auch die Bürgerwehr, leider durch teils tatlose, teils reaktionäre Offiziere im Handeln gelähmt, stand auf dieser Seite. Ganz der Volkssache und der Steuerverweigerung feindlich ist der Gemeinderat, an seiner Spitze die Person des Oberbürgermeisters Oppenhoff, eines tätigen und bis auf einen gewissen Grad schlauen Bürokraten. Durch eine kameradschaftliche, von Wehrmännern aller fünf Kompagnien eingeleitete Bürgerwehrversammlung wurde das Offizierkorps zu einer Generalversammlung gedrängt, welche den ausgesprochenen Zweck hatte, die Wahl des Abgeordneten zum Berliner Bürgerwehrkongreß vorzunehmen. Dies war am vorigen Sonnabend. Nach erledigter Wahl wurde von der Bürgerwehr, der sich eine neu zu organisierende Studentenkompagnie anschloß, einstimmig beschlossen, die Steuerverweigerung mit den Waffen zu unterstützen und zu diesem Zwecke die Tore zu besetzen."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz233_1849.md#2",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz233_1849.md",
+  "title": "Neue Rheinische Zeitung – Rechtsverteidigung, Revolutionsberichte und internationale Aufrufe 1848/49",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "1848-49-revolutionary-reportage__1_insurrectionary-news-collection",
+  "chunk_summary": "Karl Schappers Verteidigungsrede zu den Anklagepunkten gegen ihn und Marx im Kölner Prozess",
+  "text": "Verhandelt zu Köln den 8. Februar. (Schluß. Siehe Nr. 232.) Karl Schapper: Meine Herrn Geschworenen. - Nach der Vertheidungsrede meines Mitangeklagten, des Herrn Marx, habe ich nur noch wenige Worte an Sie zu richten. Das öffentliche Ministerium hat versucht sich bei der Anklage gegen uns auf den konstitutionellen Boden zu stellen, es ist ihm dieses jedoch, Sie werden mit mir der Meinung sein, sehr schlecht gelungen. Es hat versucht zu beweisen: 1) daß der König das Recht gehabt habe, die konstituierende preußische Nationalversammlung zu vertagen und aufzulösen; dieselbe folglich nach dem 9. November vorigen Jahres keine Beschlüsse, also auch keinen Steuerverweigerungsbeschluß mehr fassen konnte; 2) daß die Nationalversammlung überhaupt nicht das Recht hatte, die Steuern zu verweigern; 3) daß wenn sie selbst das Recht die Steuern zu verweigern besessen hätte, sie es doch ohne die allerhöchste Not nicht hätte ausüben dürfen, da ein solches Mittel direkt zum Bürgerkrieg führe - und diese allerhöchste Not sei noch nicht vorhanden gewesen und endlich 4) daß wir, die Angeklagten, noch viel weiter gegangen seien, als die Herrn Vereinbarer, daß wir direkt versucht hätten, den Steuerverweigerungsbeschluß zur Ausführung zu bringen, folglich dem Strafkode verfallen seien."
+ }
+]

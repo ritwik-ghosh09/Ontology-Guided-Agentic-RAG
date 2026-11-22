@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "local-news-and-advertising-digest__0_local-political-newspaper",
+   "side": "sibling",
+   "seeds": [
+    "local-news-and-advertising-digest"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 5,
+   "n_files": 34,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "local-news-and-advertising-digest__2_news-compilations",
+   "side": "sibling",
+   "seeds": [
+    "local-news-and-advertising-digest"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 2,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 58,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "fe035723e7cf773469b76bb1face3b8c"
+}

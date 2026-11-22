@@ -1,0 +1,1073 @@
+{
+  "generated_at": "2026-10-18T15:26:51+00:00",
+  "pipeline_version": "4.0",
+  "n_pairs": 199,
+  "n_existing": 18,
+  "packets": [
+    {
+      "packet": "packet_01.md",
+      "pairs": [
+        {
+          "id": "E01",
+          "key": "diplomatic-military-chronicles|regional-historical-accounts",
+          "existing": true
+        },
+        {
+          "id": "E02",
+          "key": "economic-history|news-digest",
+          "existing": true
+        },
+        {
+          "id": "E03",
+          "key": "christian-theology|moral-and-religious-instruction",
+          "existing": true
+        },
+        {
+          "id": "E04",
+          "key": "christian-theology|church-state-relations",
+          "existing": true
+        },
+        {
+          "id": "E05",
+          "key": "political-newspaper|royal-and-state-activities",
+          "existing": true
+        },
+        {
+          "id": "E06",
+          "key": "news-digest|regional-historical-accounts",
+          "existing": true
+        },
+        {
+          "id": "E07",
+          "key": "asian-area-studies|royal-and-state-activities",
+          "existing": true
+        },
+        {
+          "id": "E08",
+          "key": "economic-history|newspaper-issue-compilation",
+          "existing": true
+        },
+        {
+          "id": "E09",
+          "key": "economic-history|systematic-philosophy",
+          "existing": true
+        },
+        {
+          "id": "E10",
+          "key": "family-and-class-conflicts|life-narrative",
+          "existing": true
+        },
+        {
+          "id": "E11",
+          "key": "asian-area-studies|diplomatic-military-chronicles",
+          "existing": true
+        },
+        {
+          "id": "E12",
+          "key": "economic-history|municipal-journalism-record",
+          "existing": true
+        },
+        {
+          "id": "E13",
+          "key": "periodical-survey-of-events|regional-historical-accounts",
+          "existing": true
+        },
+        {
+          "id": "E14",
+          "key": "construction-and-technology|technical-handbooks",
+          "existing": true
+        },
+        {
+          "id": "E15",
+          "key": "construction-and-technology|metallurgy-and-technical-processes",
+          "existing": true
+        }
+      ]
+    },
+    {
+      "packet": "packet_02.md",
+      "pairs": [
+        {
+          "id": "E16",
+          "key": "metallurgy-and-technical-processes|public-health",
+          "existing": true
+        },
+        {
+          "id": "E17",
+          "key": "horticulture-and-agriculture|village-social-dynamics",
+          "existing": true
+        },
+        {
+          "id": "E18",
+          "key": "theoretical-psychology-of-mind-and-soul|theory-of-the-beautiful-in-art",
+          "existing": true
+        },
+        {
+          "id": "H019",
+          "key": "family-and-class-conflicts|village-social-dynamics",
+          "existing": false
+        },
+        {
+          "id": "H020",
+          "key": "earth-and-cosmos|knowledge-systems",
+          "existing": false
+        },
+        {
+          "id": "H021",
+          "key": "bavarian-political-chronicle|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H022",
+          "key": "education-and-governance|moral-instruction-works",
+          "existing": false
+        },
+        {
+          "id": "H023",
+          "key": "domestic-economy|public-health",
+          "existing": false
+        },
+        {
+          "id": "H024",
+          "key": "german-poetry-collections|love-as-a-literary-theme",
+          "existing": false
+        },
+        {
+          "id": "H025",
+          "key": "human-longing-and-adversity|theater-and-society",
+          "existing": false
+        },
+        {
+          "id": "H026",
+          "key": "human-longing-and-adversity|village-social-dynamics",
+          "existing": false
+        },
+        {
+          "id": "H027",
+          "key": "economic-history|knowledge-systems",
+          "existing": false
+        },
+        {
+          "id": "H028",
+          "key": "systematic-philosophy|theoretical-psychology-of-mind-and-soul",
+          "existing": false
+        },
+        {
+          "id": "H029",
+          "key": "doctrinal-critique|legal-and-administrative-regulations",
+          "existing": false
+        },
+        {
+          "id": "H030",
+          "key": "knowledge-systems|theoretical-psychology-of-mind-and-soul",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_03.md",
+      "pairs": [
+        {
+          "id": "H031",
+          "key": "classical-heritage|moral-and-religious-instruction",
+          "existing": false
+        },
+        {
+          "id": "H032",
+          "key": "comparative-biology|knowledge-systems",
+          "existing": false
+        },
+        {
+          "id": "H033",
+          "key": "family-and-class-conflicts|human-longing-and-adversity",
+          "existing": false
+        },
+        {
+          "id": "H034",
+          "key": "periodical-report-collection|systematic-philosophy",
+          "existing": false
+        },
+        {
+          "id": "H035",
+          "key": "systematic-philosophy|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "H036",
+          "key": "letter-based-forced-marriage-tale|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "H037",
+          "key": "construction-and-technology|education-and-governance",
+          "existing": false
+        },
+        {
+          "id": "H038",
+          "key": "doctrinal-critique|periodical-report-collection",
+          "existing": false
+        },
+        {
+          "id": "H039",
+          "key": "domestic-economy|metallurgy-and-technical-processes",
+          "existing": false
+        },
+        {
+          "id": "H040",
+          "key": "construction-and-technology|economic-history",
+          "existing": false
+        },
+        {
+          "id": "H041",
+          "key": "christian-theology|doctrinal-critique",
+          "existing": false
+        },
+        {
+          "id": "H042",
+          "key": "asian-area-studies|historical-events-and-observations",
+          "existing": false
+        },
+        {
+          "id": "H043",
+          "key": "royal-and-state-activities|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "H044",
+          "key": "education-and-governance|patriotic-physical-training",
+          "existing": false
+        },
+        {
+          "id": "H045",
+          "key": "historical-events-and-observations|periodical-news-reporting",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_04.md",
+      "pairs": [
+        {
+          "id": "H046",
+          "key": "human-longing-and-adversity|life-narrative",
+          "existing": false
+        },
+        {
+          "id": "H047",
+          "key": "life-narrative|village-social-dynamics",
+          "existing": false
+        },
+        {
+          "id": "H048",
+          "key": "moral-and-religious-instruction|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H049",
+          "key": "technical-handbooks|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "H050",
+          "key": "classical-heritage|urban-gazette-compilation",
+          "existing": false
+        },
+        {
+          "id": "H051",
+          "key": "economic-history|metallurgy-and-technical-processes",
+          "existing": false
+        },
+        {
+          "id": "H052",
+          "key": "doctrinal-critique|moral-and-religious-instruction",
+          "existing": false
+        },
+        {
+          "id": "H053",
+          "key": "mainzer-journal-reportage|periodical-report-collection",
+          "existing": false
+        },
+        {
+          "id": "H054",
+          "key": "metallurgy-and-technical-processes|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H055",
+          "key": "church-state-relations|periodical-report-collection",
+          "existing": false
+        },
+        {
+          "id": "H056",
+          "key": "earth-and-cosmos|physical-sciences",
+          "existing": false
+        },
+        {
+          "id": "H057",
+          "key": "divine-revelation-in-nature|earth-and-cosmos",
+          "existing": false
+        },
+        {
+          "id": "H058",
+          "key": "classical-heritage|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "H059",
+          "key": "economic-history|legislative-debate-documentation",
+          "existing": false
+        },
+        {
+          "id": "H060",
+          "key": "legislative-debate-documentation|news-digest",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_05.md",
+      "pairs": [
+        {
+          "id": "H061",
+          "key": "newspaper-issue-compilation|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H062",
+          "key": "local-news-and-advertising-digest|royal-and-state-activities",
+          "existing": false
+        },
+        {
+          "id": "H063",
+          "key": "periodical-report-collection|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H064",
+          "key": "newspaper-issue-compilation|periodical-news-reporting",
+          "existing": false
+        },
+        {
+          "id": "H065",
+          "key": "education-and-governance|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H066",
+          "key": "historical-events-and-observations|news-digest",
+          "existing": false
+        },
+        {
+          "id": "H067",
+          "key": "construction-and-technology|knowledge-systems",
+          "existing": false
+        },
+        {
+          "id": "H068",
+          "key": "bavarian-political-chronicle|news-digest",
+          "existing": false
+        },
+        {
+          "id": "H069",
+          "key": "systematic-treatises|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H070",
+          "key": "asian-area-studies|discourse-on-german-language-and-poetics",
+          "existing": false
+        },
+        {
+          "id": "H071",
+          "key": "political-news-compilations|topical-news-roundup",
+          "existing": false
+        },
+        {
+          "id": "H072",
+          "key": "asian-area-studies|comparative-biology",
+          "existing": false
+        },
+        {
+          "id": "H073",
+          "key": "local-news-and-advertising-digest|regional-historical-accounts",
+          "existing": false
+        },
+        {
+          "id": "H074",
+          "key": "governmental-confrontation|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "H075",
+          "key": "governmental-confrontation|legislative-debate-documentation",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_06.md",
+      "pairs": [
+        {
+          "id": "H076",
+          "key": "historical-events-and-observations|travel-narrative",
+          "existing": false
+        },
+        {
+          "id": "H077",
+          "key": "periodical-news-reporting|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H078",
+          "key": "historical-events-and-observations|royal-and-state-activities",
+          "existing": false
+        },
+        {
+          "id": "H079",
+          "key": "current-affairs-compilation|periodical-report-collection",
+          "existing": false
+        },
+        {
+          "id": "H080",
+          "key": "historical-events-and-observations|regional-historical-accounts",
+          "existing": false
+        },
+        {
+          "id": "H081",
+          "key": "comparative-biology|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "H082",
+          "key": "discourse-on-german-language-and-poetics|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "H083",
+          "key": "criminality-and-legal-systems|economic-history",
+          "existing": false
+        },
+        {
+          "id": "H084",
+          "key": "patriotic-physical-training|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H085",
+          "key": "life-narrative|travel-narrative",
+          "existing": false
+        },
+        {
+          "id": "H086",
+          "key": "political-and-military-chronicle|state-and-warfare-coverage",
+          "existing": false
+        },
+        {
+          "id": "H087",
+          "key": "discourse-on-german-language-and-poetics|education-and-governance",
+          "existing": false
+        },
+        {
+          "id": "H088",
+          "key": "current-affairs-compilation|regional-historical-accounts",
+          "existing": false
+        },
+        {
+          "id": "H089",
+          "key": "local-news-and-advertising-digest|state-and-warfare-coverage",
+          "existing": false
+        },
+        {
+          "id": "H090",
+          "key": "periodical-news-reporting|urban-gazette-compilation",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_07.md",
+      "pairs": [
+        {
+          "id": "H091",
+          "key": "economic-history|moral-and-religious-instruction",
+          "existing": false
+        },
+        {
+          "id": "H092",
+          "key": "criminality-and-legal-systems|knowledge-systems",
+          "existing": false
+        },
+        {
+          "id": "H093",
+          "key": "economic-history|education-and-governance",
+          "existing": false
+        },
+        {
+          "id": "H094",
+          "key": "criminality-and-legal-systems|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H095",
+          "key": "economic-history|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H096",
+          "key": "current-affairs-compilation|state-and-warfare-coverage",
+          "existing": false
+        },
+        {
+          "id": "H097",
+          "key": "bavarian-political-chronicle|diplomatic-military-chronicles",
+          "existing": false
+        },
+        {
+          "id": "H098",
+          "key": "discourse-on-german-language-and-poetics|physical-sciences",
+          "existing": false
+        },
+        {
+          "id": "H099",
+          "key": "comparative-biology|public-health",
+          "existing": false
+        },
+        {
+          "id": "H100",
+          "key": "1848-49-revolutionary-reportage|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H101",
+          "key": "divine-revelation-in-nature|municipal-journalism-record",
+          "existing": false
+        },
+        {
+          "id": "H102",
+          "key": "comparative-biology|moral-and-religious-instruction",
+          "existing": false
+        },
+        {
+          "id": "H103",
+          "key": "emigration-information-resources|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H104",
+          "key": "current-affairs-compilation|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "H105",
+          "key": "education-and-governance|history-of-law",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_08.md",
+      "pairs": [
+        {
+          "id": "H106",
+          "key": "discourse-on-german-language-and-poetics|moral-instruction-works",
+          "existing": false
+        },
+        {
+          "id": "H107",
+          "key": "criminality-and-legal-systems|earth-and-cosmos",
+          "existing": false
+        },
+        {
+          "id": "H108",
+          "key": "life-narrative|physical-sciences",
+          "existing": false
+        },
+        {
+          "id": "H109",
+          "key": "legislative-debate-documentation|topical-news-roundup",
+          "existing": false
+        },
+        {
+          "id": "H110",
+          "key": "periodical-event-documentation|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H111",
+          "key": "governmental-confrontation|political-newspaper",
+          "existing": false
+        },
+        {
+          "id": "H112",
+          "key": "comparative-biology|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H113",
+          "key": "political-news-compilations|urban-gazette-compilation",
+          "existing": false
+        },
+        {
+          "id": "H114",
+          "key": "construction-and-technology|criminality-and-legal-systems",
+          "existing": false
+        },
+        {
+          "id": "H115",
+          "key": "legislative-debate-documentation|political-news-compilations",
+          "existing": false
+        },
+        {
+          "id": "H116",
+          "key": "local-news-and-advertising-digest|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H117",
+          "key": "current-affairs-compilation|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H118",
+          "key": "periodical-survey-of-events|political-and-military-chronicle",
+          "existing": false
+        },
+        {
+          "id": "H119",
+          "key": "earth-and-cosmos|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H120",
+          "key": "local-news-and-advertising-digest|political-newspaper",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_09.md",
+      "pairs": [
+        {
+          "id": "H121",
+          "key": "historical-events-and-observations|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H122",
+          "key": "1848-49-revolutionary-reportage|political-newspaper",
+          "existing": false
+        },
+        {
+          "id": "H123",
+          "key": "economic-history|theoretical-psychology-of-mind-and-soul",
+          "existing": false
+        },
+        {
+          "id": "H124",
+          "key": "political-newspaper|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H125",
+          "key": "bavarian-political-chronicle|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H126",
+          "key": "periodical-survey-of-events|urban-gazette-compilation",
+          "existing": false
+        },
+        {
+          "id": "H127",
+          "key": "moral-and-religious-instruction|news-digest",
+          "existing": false
+        },
+        {
+          "id": "H128",
+          "key": "diplomatic-military-chronicles|news-digest",
+          "existing": false
+        },
+        {
+          "id": "H129",
+          "key": "moral-instruction-works|political-newspaper",
+          "existing": false
+        },
+        {
+          "id": "H130",
+          "key": "news-digest|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H131",
+          "key": "knowledge-systems|legislative-debate-documentation",
+          "existing": false
+        },
+        {
+          "id": "H132",
+          "key": "periodical-report-collection|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "H133",
+          "key": "current-affairs-compilation|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H134",
+          "key": "diplomatic-military-chronicles|periodical-news-reporting",
+          "existing": false
+        },
+        {
+          "id": "H135",
+          "key": "horticulture-and-agriculture|knowledge-systems",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_10.md",
+      "pairs": [
+        {
+          "id": "H136",
+          "key": "legislative-debate-documentation|royal-and-state-activities",
+          "existing": false
+        },
+        {
+          "id": "H137",
+          "key": "news-digest|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H138",
+          "key": "comparative-biology|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H139",
+          "key": "emigration-information-resources|physical-sciences",
+          "existing": false
+        },
+        {
+          "id": "H140",
+          "key": "construction-and-technology|legislative-debate-documentation",
+          "existing": false
+        },
+        {
+          "id": "H141",
+          "key": "legislative-debate-documentation|metallurgy-and-technical-processes",
+          "existing": false
+        },
+        {
+          "id": "H142",
+          "key": "discourse-on-german-language-and-poetics|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "H143",
+          "key": "diplomatic-military-chronicles|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "H144",
+          "key": "classical-heritage|periodical-news-reporting",
+          "existing": false
+        },
+        {
+          "id": "H145",
+          "key": "local-news-and-advertising-digest|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "H146",
+          "key": "earth-and-cosmos|municipal-journalism-record",
+          "existing": false
+        },
+        {
+          "id": "H147",
+          "key": "current-affairs-compilation|diplomatic-military-chronicles",
+          "existing": false
+        },
+        {
+          "id": "H148",
+          "key": "history-of-law|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H149",
+          "key": "diplomatic-military-chronicles|periodical-survey-of-events",
+          "existing": false
+        },
+        {
+          "id": "H150",
+          "key": "education-and-governance|periodical-survey-of-events",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_11.md",
+      "pairs": [
+        {
+          "id": "H151",
+          "key": "periodical-survey-of-events|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "D02",
+          "key": "christian-theology|divine-revelation-in-nature",
+          "existing": false
+        },
+        {
+          "id": "D03",
+          "key": "christian-theology|knowledge-systems",
+          "existing": false
+        },
+        {
+          "id": "D04",
+          "key": "church-state-relations|doctrinal-critique",
+          "existing": false
+        },
+        {
+          "id": "D05",
+          "key": "moral-and-religious-instruction|moral-instruction-works",
+          "existing": false
+        },
+        {
+          "id": "D08",
+          "key": "comparative-biology|divine-revelation-in-nature",
+          "existing": false
+        },
+        {
+          "id": "D09",
+          "key": "divine-revelation-in-nature|german-poetry-collections",
+          "existing": false
+        },
+        {
+          "id": "D10",
+          "key": "criminality-and-legal-systems|history-of-law",
+          "existing": false
+        },
+        {
+          "id": "D11",
+          "key": "history-of-law|legal-and-administrative-regulations",
+          "existing": false
+        },
+        {
+          "id": "D12",
+          "key": "criminality-and-legal-systems|legal-and-administrative-regulations",
+          "existing": false
+        },
+        {
+          "id": "D14",
+          "key": "classical-heritage|history-of-law",
+          "existing": false
+        },
+        {
+          "id": "D15",
+          "key": "church-state-relations|history-of-law",
+          "existing": false
+        },
+        {
+          "id": "D16",
+          "key": "legal-and-administrative-regulations|state-affairs-compilation",
+          "existing": false
+        },
+        {
+          "id": "D19",
+          "key": "discourse-on-german-language-and-poetics|patriotic-physical-training",
+          "existing": false
+        },
+        {
+          "id": "D20",
+          "key": "moral-instruction-works|women-in-society",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_12.md",
+      "pairs": [
+        {
+          "id": "D21",
+          "key": "domestic-economy|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "D23",
+          "key": "discourse-on-german-language-and-poetics|german-poetry-collections",
+          "existing": false
+        },
+        {
+          "id": "D24",
+          "key": "letter-based-forced-marriage-tale|love-as-a-literary-theme",
+          "existing": false
+        },
+        {
+          "id": "D26",
+          "key": "family-and-class-conflicts|letter-based-forced-marriage-tale",
+          "existing": false
+        },
+        {
+          "id": "D28",
+          "key": "human-longing-and-adversity|love-as-a-literary-theme",
+          "existing": false
+        },
+        {
+          "id": "D32",
+          "key": "biographical-reference-works|life-narrative",
+          "existing": false
+        },
+        {
+          "id": "D34",
+          "key": "classical-heritage|theater-and-society",
+          "existing": false
+        },
+        {
+          "id": "D35",
+          "key": "theater-and-society|theory-of-the-beautiful-in-art",
+          "existing": false
+        },
+        {
+          "id": "D36",
+          "key": "family-and-class-conflicts|theater-and-society",
+          "existing": false
+        },
+        {
+          "id": "D39",
+          "key": "biographical-reference-works|discourse-on-german-language-and-poetics",
+          "existing": false
+        },
+        {
+          "id": "D41",
+          "key": "earth-and-cosmos|metallurgy-and-technical-processes",
+          "existing": false
+        },
+        {
+          "id": "D42",
+          "key": "physical-sciences|technical-handbooks",
+          "existing": false
+        },
+        {
+          "id": "D43",
+          "key": "construction-and-technology|physical-sciences",
+          "existing": false
+        },
+        {
+          "id": "D47",
+          "key": "physical-sciences|systematic-treatises",
+          "existing": false
+        },
+        {
+          "id": "D48",
+          "key": "systematic-philosophy|systematic-treatises",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_13.md",
+      "pairs": [
+        {
+          "id": "D50",
+          "key": "comparative-biology|horticulture-and-agriculture",
+          "existing": false
+        },
+        {
+          "id": "D51",
+          "key": "domestic-economy|horticulture-and-agriculture",
+          "existing": false
+        },
+        {
+          "id": "D54",
+          "key": "public-health|theoretical-psychology-of-mind-and-soul",
+          "existing": false
+        },
+        {
+          "id": "D55",
+          "key": "public-health|women-in-society",
+          "existing": false
+        },
+        {
+          "id": "D59",
+          "key": "knowledge-systems|systematic-philosophy",
+          "existing": false
+        },
+        {
+          "id": "D61",
+          "key": "asian-area-studies|travel-narrative",
+          "existing": false
+        },
+        {
+          "id": "D62",
+          "key": "emigration-information-resources|travel-narrative",
+          "existing": false
+        },
+        {
+          "id": "D65",
+          "key": "1848-49-revolutionary-reportage|governmental-confrontation",
+          "existing": false
+        },
+        {
+          "id": "D67",
+          "key": "1848-49-revolutionary-reportage|mainzer-journal-reportage",
+          "existing": false
+        },
+        {
+          "id": "D68",
+          "key": "1848-49-revolutionary-reportage|political-news-compilations",
+          "existing": false
+        },
+        {
+          "id": "D69",
+          "key": "1848-49-revolutionary-reportage|legislative-debate-documentation",
+          "existing": false
+        },
+        {
+          "id": "D72",
+          "key": "political-news-compilations|political-newspaper",
+          "existing": false
+        },
+        {
+          "id": "D75",
+          "key": "diplomatic-military-chronicles|political-and-military-chronicle",
+          "existing": false
+        },
+        {
+          "id": "D76",
+          "key": "historical-events-and-observations|political-and-military-chronicle",
+          "existing": false
+        },
+        {
+          "id": "D77",
+          "key": "periodical-report-collection|royal-and-state-activities",
+          "existing": false
+        }
+      ]
+    },
+    {
+      "packet": "packet_14.md",
+      "pairs": [
+        {
+          "id": "D78",
+          "key": "current-affairs-compilation|periodical-event-documentation",
+          "existing": false
+        },
+        {
+          "id": "D80",
+          "key": "periodical-news-reporting|periodical-report-collection",
+          "existing": false
+        },
+        {
+          "id": "D81",
+          "key": "municipal-journalism-record|newspaper-issue-compilation",
+          "existing": false
+        },
+        {
+          "id": "D82",
+          "key": "municipal-journalism-record|urban-gazette-compilation",
+          "existing": false
+        }
+      ]
+    }
+  ]
+}

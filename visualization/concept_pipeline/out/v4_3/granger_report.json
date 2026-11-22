@@ -1,0 +1,1172 @@
+{
+  "generated_at": "2026-10-09T22:44:03+00:00",
+  "pipeline_version": "2.0",
+  "params": {
+    "maxlag": 2,
+    "min_active_decades": 3,
+    "smoothing": "2-decade moving average",
+    "p_corroborated": 0.05,
+    "p_contradictory": 0.1,
+    "policy": "corroboration flag, not a hard veto; an edge is dropped only when it fails both the LLM agreement gate and Granger (p >= 0.10). All edges here passed the agreement gate, so none are dropped by Granger alone."
+  },
+  "decade_grid": [
+    1520,
+    1910
+  ],
+  "n_edges": 18,
+  "stats": {
+    "uncorroborated_p_ge_0.10": 11,
+    "corroborated": 6,
+    "inconclusive": 1
+  },
+  "series_meta": {
+    "royal-and-state-activities": {
+      "n_active_decades": 15
+    },
+    "family-and-class-conflicts": {
+      "n_active_decades": 11
+    },
+    "periodical-survey-of-events": {
+      "n_active_decades": 24
+    },
+    "metallurgy-and-technical-processes": {
+      "n_active_decades": 13
+    },
+    "church-state-relations": {
+      "n_active_decades": 10
+    },
+    "newspaper-issue-compilation": {
+      "n_active_decades": 14
+    },
+    "theoretical-psychology-of-mind-and-soul": {
+      "n_active_decades": 12
+    },
+    "political-newspaper": {
+      "n_active_decades": 3
+    },
+    "village-social-dynamics": {
+      "n_active_decades": 7
+    },
+    "public-health": {
+      "n_active_decades": 16
+    },
+    "economic-history": {
+      "n_active_decades": 18
+    },
+    "theory-of-the-beautiful-in-art": {
+      "n_active_decades": 11
+    },
+    "diplomatic-military-chronicles": {
+      "n_active_decades": 22
+    },
+    "municipal-journalism-record": {
+      "n_active_decades": 13
+    },
+    "systematic-philosophy": {
+      "n_active_decades": 10
+    },
+    "technical-handbooks": {
+      "n_active_decades": 20
+    },
+    "horticulture-and-agriculture": {
+      "n_active_decades": 21
+    },
+    "construction-and-technology": {
+      "n_active_decades": 9
+    },
+    "life-narrative": {
+      "n_active_decades": 12
+    },
+    "christian-theology": {
+      "n_active_decades": 16
+    },
+    "moral-and-religious-instruction": {
+      "n_active_decades": 16
+    },
+    "asian-area-studies": {
+      "n_active_decades": 13
+    },
+    "regional-historical-accounts": {
+      "n_active_decades": 19
+    },
+    "news-digest": {
+      "n_active_decades": 18
+    }
+  },
+  "edges": [
+    {
+      "pair_id": "16x42",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.68,
+      "rationale": "Collected diplomatic and military reports provided the source material that regional histories could compile.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.753,
+          "n_hits": 6,
+          "rationale": "Collected diplomatic and military reports provided the source material that regional histories could compile."
+        },
+        "muse-glimmer-30b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.608,
+          "n_hits": 6,
+          "rationale": "Contemporary diplomatic-military periodicals collecting reports on missions, wars and finance provide the source material on which later comprehensive regional historical accounts of Poland and 1848 are built."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.3453,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1639,
+      "granger_p": 0.351086,
+      "corroborated": false
+    },
+    {
+      "pair_id": "22x62",
+      "source": "news-digest",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.664,
+      "rationale": "News digests compile contemporary economic and political reports that later serve as primary sources for economic history research.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.728,
+          "n_hits": 6,
+          "rationale": "News digests compile contemporary economic and political reports that later serve as primary sources for economic history research."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.6,
+          "n_hits": 6,
+          "rationale": "Periodical digests containing parliamentary finance debates, social statistics and gold reports supply contemporary economic data that can enable later historical studies of capital and markets."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2303,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1692,
+      "granger_p": 0.017197,
+      "corroborated": true
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.732,
+      "rationale": "Moral and religious instruction works repeatedly cite biblical narratives and theological doctrines, showing that Christian theology provides the doctrinal content that shapes these instructional texts.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.775,
+          "n_hits": 6,
+          "rationale": "Moral and religious instruction works repeatedly cite biblical narratives and theological doctrines, showing that Christian theology provides the doctrinal content that shapes these instructional texts."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.688,
+          "n_hits": 6,
+          "rationale": "The Judas moral tracts explicitly use theological discussions, biblical wonders and divine justice, showing Christian theological content shaping the moral instruction works."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1436,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1616,
+      "granger_p": 0.000503,
+      "corroborated": true
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.738,
+      "rationale": "Systematic Christian doctrines define the theological claims that underlie the political conflicts and power negotiations between church and secular authorities.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.78,
+          "n_hits": 6,
+          "rationale": "Systematic Christian doctrines define the theological claims that underlie the political conflicts and power negotiations between church and secular authorities."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.697,
+          "n_hits": 6,
+          "rationale": "Catechetical and sacramental theology and Lutheran critiques of papal power provide the doctrinal content that fuels the reform and Counter-Reformation disputes central to church-state relations."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3678,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1652,
+      "granger_p": 0.207002,
+      "corroborated": false
+    },
+    {
+      "pair_id": "15x34",
+      "source": "royal-and-state-activities",
+      "target": "political-newspaper",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 0.9167,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "confidence": 0.72,
+      "rationale": "Reports on royal and state affairs constitute a primary source of content for political newspapers covering current events.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.74,
+          "n_hits": 5,
+          "rationale": "Reports on royal and state affairs constitute a primary source of content for political newspapers covering current events."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.703,
+          "n_hits": 6,
+          "rationale": "The Neue Rheinische Zeitung’s political reporting on diplomatic negotiations, military movements and royal houses shows its content is shaped by the court and state activities it documents."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.16,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1737,
+      "granger_p": 0.821054,
+      "corroborated": false
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.674,
+      "rationale": "The compiled political and military reports in news digests supplied the factual material that later regional historical accounts drew upon for their comprehensive narratives.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.738,
+          "n_hits": 5,
+          "rationale": "The compiled political and military reports in news digests supplied the factual material that later regional historical accounts drew upon for their comprehensive narratives."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.62,
+          "n_hits": 6,
+          "rationale": "Beilagen and Staats- und Gelehrte Zeitung digests compile parliamentary, military and social reports, supplying the contemporary raw reports that enable later comprehensive regional historical accounts of 1848 Poland and similar periods."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2369,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1639,
+      "granger_p": 0.104107,
+      "corroborated": false
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "confidence": 0.735,
+      "rationale": "State‑driven diplomatic missions and expeditions, such as the Prussian East‑Asian expedition, make the production of Asian area studies possible.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.75,
+          "n_hits": 5,
+          "rationale": "State‑driven diplomatic missions and expeditions, such as the Prussian East‑Asian expedition, make the production of Asian area studies possible."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.723,
+          "n_hits": 6,
+          "rationale": "State-sponsored royal expeditions and court reporting provide diplomatic access and documentation that make systematic Asian area studies possible, as shown by the Prussian Ostasien Expedition."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2833,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1696,
+      "granger_p": 0.149001,
+      "corroborated": false
+    },
+    {
+      "pair_id": "48x62",
+      "source": "newspaper-issue-compilation",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "confidence": 0.703,
+      "rationale": "Compiled newspaper issues provide primary data on prices, trade, and fiscal policies that economic historians rely on.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.742,
+          "n_hits": 6,
+          "rationale": "Compiled newspaper issues provide primary data on prices, trade, and fiscal policies that economic historians rely on."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.656,
+          "n_hits": 5,
+          "rationale": "St. Galler Volksblatt issues contain price indications, grain and bread price analyses and railway finance reports that provide contemporary economic data usable for economic history scholarship."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1472,
+      "temporal_check": "passed",
+      "year_min_source": 1659,
+      "year_min_target": 1692,
+      "granger_p": 0.10036,
+      "corroborated": false
+    },
+    {
+      "pair_id": "61x62",
+      "source": "systematic-philosophy",
+      "target": "economic-history",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "confidence": 0.663,
+      "rationale": "Systematic philosophical frameworks shape economic thought, as seen in Marx’s Das Kapital, indicating an influence on economic history.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.683,
+          "n_hits": 6,
+          "rationale": "Systematic philosophical frameworks shape economic thought, as seen in Marx’s Das Kapital, indicating an influence on economic history."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.64,
+          "n_hits": 5,
+          "rationale": "Hegelian dialectical logic and systematic critique of metaphysics shaped Marx's systematic analysis in Das Kapital, linking systematic philosophy to economic history."
+        }
+      },
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1612,
+      "temporal_check": "passed",
+      "year_min_source": 1691,
+      "year_min_target": 1692,
+      "granger_p": 0.709415,
+      "corroborated": false
+    },
+    {
+      "pair_id": "8x18",
+      "source": "family-and-class-conflicts",
+      "target": "life-narrative",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.678,
+      "rationale": "Works on family and class conflicts supply thematic content that authors incorporate into autobiographical life narratives.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.718,
+          "n_hits": 6,
+          "rationale": "Works on family and class conflicts supply thematic content that authors incorporate into autobiographical life narratives."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.63,
+          "n_hits": 5,
+          "rationale": "Aristocratic and bourgeois family and class conflicts over honor, inheritance and marriage provide the social material that shapes the content of life narratives and autobiographical fiction."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.118,
+      "temporal_check": "passed",
+      "year_min_source": 1665,
+      "year_min_target": 1738,
+      "granger_p": 7.7e-05,
+      "corroborated": true
+    },
+    {
+      "pair_id": "16x35",
+      "source": "diplomatic-military-chronicles",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 6,
+      "confidence": 0.714,
+      "rationale": "Diplomatic‑military chronicles supply the primary diplomatic and travel information that scholars of Asian area studies draw upon for their systematic descriptions.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.765,
+          "n_hits": 6,
+          "rationale": "Diplomatic‑military chronicles supply the primary diplomatic and travel information that scholars of Asian area studies draw upon for their systematic descriptions."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 1,
+          "support_ba": 3,
+          "confidence": 0.637,
+          "n_hits": 4,
+          "rationale": "Diplomatic-military chronicles and Prussian Ostasien expedition reports supply contemporary diplomatic and military accounts that Asian area studies later synthesize."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1607,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1696,
+      "granger_p": 0.219959,
+      "corroborated": false
+    },
+    {
+      "pair_id": "29x62",
+      "source": "municipal-journalism-record",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.67,
+      "rationale": "Local newspaper reports on economic, industrial and financial matters, providing primary data that economic historians draw upon.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.7,
+          "n_hits": 6,
+          "rationale": "Local newspaper reports on economic, industrial and financial matters, providing primary data that economic historians draw upon."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.625,
+          "n_hits": 4,
+          "rationale": "Local newspaper records provide administrative, financial, railway and industrial reports that supply primary source material for economic historical study."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1504,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1692,
+      "granger_p": 0.003778,
+      "corroborated": true
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.671,
+      "rationale": "Contemporary periodical surveys supplied material that later regional historical accounts drew upon for their narratives.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.69,
+          "n_hits": 6,
+          "rationale": "Contemporary periodical surveys supplied material that later regional historical accounts drew upon for their narratives."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.643,
+          "n_hits": 4,
+          "rationale": "Regional historical accounts explicitly summarize Mitteilungen der Neuen Rheinischen Zeitung, showing contemporary periodical surveys provide source material for later historical compilations."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.075,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1639,
+      "granger_p": 0.081447,
+      "corroborated": false
+    },
+    {
+      "pair_id": "52x64",
+      "source": "technical-handbooks",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 6,
+      "confidence": 0.745,
+      "rationale": "Handbooks offering practical engineering and artillery instructions supply the technical knowledge essential for construction and technology projects.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.792,
+          "n_hits": 6,
+          "rationale": "Handbooks offering practical engineering and artillery instructions supply the technical knowledge essential for construction and technology projects."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 0.6667,
+          "support_ab": 1,
+          "support_ba": 3,
+          "confidence": 0.675,
+          "n_hits": 4,
+          "rationale": "Systematic handbooks on fortification, artillery and mathematical sciences supply the practical instructions and theoretical foundations that enable later engineering debates and building practice."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.4004,
+      "temporal_check": "passed",
+      "year_min_source": 1605,
+      "year_min_target": 1652,
+      "granger_p": 0.025085,
+      "corroborated": true
+    },
+    {
+      "pair_id": "52x65",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.701,
+      "rationale": "Descriptions of metal extraction and processing provide the material base that makes advanced construction and engineering projects possible.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.752,
+          "n_hits": 6,
+          "rationale": "Descriptions of metal extraction and processing provide the material base that makes advanced construction and engineering projects possible."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.625,
+          "n_hits": 4,
+          "rationale": "Furni Philosophici handbooks on furnaces, distillation and metal separation provide the metallurgical processing knowledge that historically enables the building, engineering and construction debates in the evidence."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1973,
+      "temporal_check": "passed",
+      "year_min_source": 1603,
+      "year_min_target": 1652,
+      "granger_p": 0.153872,
+      "corroborated": false
+    },
+    {
+      "pair_id": "65x69",
+      "source": "metallurgy-and-technical-processes",
+      "target": "public-health",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 4,
+      "confidence": 0.645,
+      "rationale": "The metallurgical handbooks provide detailed methods for producing chemical preparations used in medicine, which underlie the practices described in public‑health texts, thus enabling them.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.667,
+          "n_hits": 6,
+          "rationale": "The metallurgical handbooks provide detailed methods for producing chemical preparations used in medicine, which underlie the practices described in public‑health texts, thus enabling them."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 1,
+          "confidence": 0.613,
+          "n_hits": 4,
+          "rationale": "Distillation and alchemical preparation techniques described in metallurgy works provide the material methods for medical preparations used in public health practice."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2313,
+      "temporal_check": "passed",
+      "year_min_source": 1603,
+      "year_min_target": 1680,
+      "granger_p": 0.327779,
+      "corroborated": false
+    },
+    {
+      "pair_id": "9x47",
+      "source": "horticulture-and-agriculture",
+      "target": "village-social-dynamics",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.708,
+      "rationale": "Texts on horticulture and agriculture provide the knowledge and practices that make rural village economies and social relations possible, as reflected in the village social dynamics passages.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.73,
+          "n_hits": 6,
+          "rationale": "Texts on horticulture and agriculture provide the knowledge and practices that make rural village economies and social relations possible, as reflected in the village social dynamics passages."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.675,
+          "n_hits": 4,
+          "rationale": "Village social dynamics texts describe agrarian milieu and land use conflicts, indicating agricultural practice underpins village community life."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1501,
+      "temporal_check": "passed",
+      "year_min_source": 1616,
+      "year_min_target": 1785,
+      "granger_p": 0.001968,
+      "corroborated": true
+    },
+    {
+      "pair_id": "30x59",
+      "source": "theoretical-psychology-of-mind-and-soul",
+      "target": "theory-of-the-beautiful-in-art",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.75,
+      "direction_stability": 0.9,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 5,
+      "confidence": 0.65,
+      "rationale": "The 18th‑19th‑century works on mind and consciousness provide concepts of perception and affect that shape aesthetic theories of beauty.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        0.6667
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "gpt-oss-120b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.68,
+          "n_hits": 5,
+          "rationale": "The 18th‑19th‑century works on mind and consciousness provide concepts of perception and affect that shape aesthetic theories of beauty."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.613,
+          "n_hits": 4,
+          "rationale": "18th-19th century theories of mind, feeling and consciousness informed aesthetic discussions of beauty and artistic imitation."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1591,
+      "temporal_check": "passed",
+      "year_min_source": 1683,
+      "year_min_target": 1764,
+      "granger_p": 0.104719,
+      "corroborated": false
+    }
+  ]
+}

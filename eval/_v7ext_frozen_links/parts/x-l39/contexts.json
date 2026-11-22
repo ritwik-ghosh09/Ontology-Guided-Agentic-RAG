@@ -1,0 +1,44 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md#427",
+  "file": "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md",
+  "title": "Die subjektive Logik, oder die Lehre vom Begriff",
+  "author": "Georg Wilhelm Friedrich Hegel",
+  "year": 1816,
+  "category": "Wissenschaft/philosophie",
+  "role": "evidence",
+  "node": "systematic-philosophy__0_logic-and-ontology",
+  "chunk_summary": "Der Paralogismus des Ichs: Fehlannahme einer substantiellen, unabhängigen Selbstidentität",
+  "text": "dies Ich hat dabei nach Kants eigenem Ausdruck, die Unbequemlichkeit, daß wir uns jederzeit seiner schon bedienen müssen, um irgend etwas von ihm zu urteilen; denn es ist nicht sowohl eine Vorstellung, wodurch ein besonderes Objekt unterschieden wird, sondern eine Form derselben überhaupt, insofern sie Erkenntnis genannt werden soll. -- Der Paralogismus, den die rationale Seelenlehre begehe, bestehe nun darin, daß Modi des Selbstbewußtseins im Denken, zu Verstandesbegriffen als von einem Objekte gemacht, daß jenes: Ich denke als ein denkendes Wesen, ein Dingan-sich genommen werde; auf welche Weise daraus, daß Ich im Bewußtsein immer als Subjekt und zwar als singuläres, bei aller Mannigfaltigkeit der Vorstellung identisches, und von ihr als äußerlicher mich unterscheidendes vorkomme, unberechtigt abgeleitet wird, daß Ich eine Substanz, ferner ein qualitativ einfaches, und ein Eins, und ein von den räumlichen und zeitlichen Dingen unabhängig existierendes sei. -- Ich habe diese Darstellung ausführlicher ausgezogen, weil sich sowohl die Natur der vormaligen Metaphysik über die Seele, als besonders auch der Kritik, wodurch sie zu Grunde gegangen ist, bestimmt daraus erkennen läßt."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#111",
+  "file": "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md",
+  "title": "Psychologie als Wissenschaft, gegründet auf Erfahrung, Metaphysik und Mathematik",
+  "author": "Johann Friedrich Herbart",
+  "year": 1824,
+  "category": "Wissenschaft/philosophie",
+  "role": "evidence",
+  "node": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+  "chunk_summary": "Kritik an Kants rationaler Psychologie und deren Paralogismen",
+  "text": "Das Bewußtsein und das Selbstbewußtsein zum Prinzip der Kantschen Philosophie, und damit der Philosophie selbst, -- als zu dem Einen was Not tue, zu erheben? An diesen Versuch haben Mehrere der scharfsinnigsten Männer ihre Kräfte gewendet, und zum Teil verschwendet; in der Tat aus zu großem Vertrauen auf die Kantische Lehre, welche sie dadurch besser zu stützen gedachten. Gegenwärtig ist es Zeit, es laut zu sagen, dass dieser Weg irre führt; obgleich die Kantischen Schriften einen Schatz von Belehrungen enthalten, den Niemand verschmähen soll. Was nun insbesondere Kants Kritik der rationalen Psychologie anlangt: so sind darüber zwei Bemerkungen zu machen. Die eine ist nur Anwendung einer allgemeinen Betrachtung auf einen speziellen Fall. Kant hat nämlich überhaupt nicht genug dafür gesorgt, an den Stellen, wo er die ältere Metaphysik widerlegen will, sich Metaphysik von der besten Art zu verschaffen. So nun auch schiebt er die Schuld des Irrtums in der rationalen Psychologie auf einen Paralogismus, der wohl schwerlich fähig sein oder gewesen sein möchte, irgend Jemanden unter den besseren und sorgfältigeren Denkern zu täuschen."
+ },
+ {
+  "cid": "K2b",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#114",
+  "file": "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md",
+  "title": "Psychologie als Wissenschaft, gegründet auf Erfahrung, Metaphysik und Mathematik",
+  "author": "Johann Friedrich Herbart",
+  "year": 1824,
+  "category": "Wissenschaft/philosophie",
+  "role": "evidence",
+  "node": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+  "chunk_summary": "Kritik an Kants Ich‑Begriff und Fichtes Beitrag zur Einheit des Bewusstseins",
+  "text": "-- oder er muss nachweisen, wie das zusammengesetzte Substrat eine wahre Einheit des Bewußtseins besitzen könne, welches man wohl eine offenbare Ungereimtheit nennen darf . Mit der Angabe eines Paralogismus aber, dessen sich Niemand schuldig macht, ist hier gar nichts gewonnen; und am wenigsten dann etwas gewonnen, wenn noch obendrein die Begriffe selbst, aus denen der vorgebliche Paralogismus seinen Ursprung nehmen soll, im höchsten Grade mangelhaft aufgefasst sind. Dies ist die zweite Bemerkung, welche hier gegen Kant gemacht werden muss. Es kann gar nicht zugegeben werden, dass Kant den Begriff des Ich richtig gefaßt habe. Dieser Begriff ist der Anfangspunkt einer weitläufigen Untersuchung, auf deren Bahn uns Fichte geholfen hat; ein nicht genug zu schätzendes Verdienst, zu dessen Anerkennung ich durch das gegenwärtige Buch etwas beizutragen wünsche. Kants Kritik d. r. V. S. 411. Leibnitii op. Vol. II. pag. 32. Ich lasse hier unentschieden, ob die Seele Substanz für sich allein, oder ob nur Eine Substanz für mehrere Individuen anzunehmen sei?"
+ }
+]

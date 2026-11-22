@@ -1,0 +1,109 @@
+{
+ "slot_id": "x-l19",
+ "reasoning_type": "comparison",
+ "question": "Beruhte die Explosion des Laboratoriums in Rendsburg, in dem Shrapnells eingestampft wurden und das neben dem Arsenal liegt, auf einem feindlichen Anschlag, nachdem sie zuerst nur als Beschädigung von Häusern der Altstadt gemeldet worden war?",
+ "steps": [
+  {
+   "question": "Welche Berichte und Aufzeichnungen über militärische und gesellschaftliche Vorgänge melden aus Rendsburg am 7. August die Explosion im Laboratorium, in dem Shrapnells eingestampft wurden, und welche Häuser der Altstadt wurden beschädigt?",
+   "answer": "Um 11 Uhr vormittags flog ein Teil des Laboratoriums, in dem Shrapnells eingestampft wurden, in die Luft; durch die Explosion wurden besonders in der Altstadt mehrere Häuser beschädigt, der militärische Teil der Stadt blieb unverletzt.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Laboratorium"
+    ],
+    [
+     "Shrapnells"
+    ],
+    [
+     "Altstadt"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "flog ein Teil des Laboratoriums, worin Shrapnells eingestampft wurden, in die Luft"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Durch diese Explosion wurden besonders in der Altstadt mehrere Häuser beschädigt"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "der militärische Teil der Stadt blieb jedoch unverletzt"
+    }
+   ]
+  },
+  {
+   "question": "Was war nach den militärischen Berichten über die Schleswig-Holstein-Krise aus Rendsburg die Ursache der Explosion des Laboratoriums neben dem Arsenal?",
+   "answer": "Beim Stampfen der Schrappnells waren Eisensplitter in den Stampfer gedrungen und gaben beim Berühren des Materials Funken von sich; das Laboratorium liegt auf einer Insel zwischen Alt- und Neustadt, dicht neben dem Arsenal.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Explosion"
+    ],
+    [
+     "Laboratorium"
+    ],
+    [
+     "Arsenal"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Explosion ist dadurch entstanden, daß bei den Stampfern von Schrappnells in den Stampfer Eisensplitter gedrungen waren"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Funken von sich gaben"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das Laboratorium liegt auf einer Insel zwischen der Alt= und Neustadt, dicht neben ihm das Arsenal."
+    }
+   ]
+  },
+  {
+   "question": "War die Explosion die Folge eines feindlichen Anschlags?",
+   "answer": "Nein: Sie entstand durch Funken von Eisensplittern im Stampfer, nicht durch einen Anschlag.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Die erste Meldung aus Rendsburg vom 7. August berichtete nur, dass vormittags ein Teil des Laboratoriums, in dem Shrapnells eingestampft wurden, in die Luft flog [1]. Dabei seien besonders in der Altstadt mehrere Häuser beschädigt worden, während der militärische Teil der Stadt unverletzt blieb [1]. Spätere Berichte nennen als Ursache, dass bei den Stampfern von Schrappnells Eisensplitter in den Stampfer gedrungen waren und beim Kontakt mit dem zu stampfenden Material Funken gaben [2]. Das Laboratorium liegt nach diesem Bericht auf einer Insel zwischen Alt- und Neustadt, dicht neben dem Arsenal [2]. Von einem feindlichen Anschlag ist in beiden Berichten keine Rede [1][2].",
+ "key_points": [
+  {
+   "point": "Nein: Die Explosion entstand durch Funken von Eisensplittern im Stampfer, nicht durch einen feindlichen Anschlag.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Erste Meldung: Ein Teil des Laboratoriums, in dem Shrapnells eingestampft wurden, flog vormittags in die Luft.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Besonders in der Altstadt wurden mehrere Häuser beschädigt; der militärische Teil der Stadt blieb unverletzt.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Ursache: In den Stampfer der Schrappnells waren Eisensplitter gedrungen, die beim Kontakt mit dem Material Funken gaben.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Das Laboratorium liegt auf einer Insel zwischen Alt- und Neustadt neben dem Arsenal.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Explosion des Laboratoriums in Rendsburg am 7. August 1850",
+ "person_names": [],
+ "rationale": "Source-side news item (7 August) reports the laboratory explosion; the later issue gives the official and private reports on its cause (iron splinters, sparks), so the negative Boolean verdict follows from the event."
+}

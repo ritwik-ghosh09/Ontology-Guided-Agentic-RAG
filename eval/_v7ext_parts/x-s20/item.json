@@ -1,0 +1,90 @@
+{
+ "slot_id": "x-s20",
+ "reasoning_type": "compositional",
+ "question": "Welchen Wert besitzt für Herders Humanitätsbriefe jenes französische Heldengedicht, das Bodmers Sammlung kritischer Schriften bei der Kritik an Telemach und Tragödien als Wiederherstellung der durch Chapelain geschmälerten Ehre lobt, angesichts des Streits zwischen Dichtung und Geschichte?",
+ "steps": [
+  {
+   "question": "Welches französische Heldengedicht stellt Bodmers satirische Sammlung in ihrer Kritik an Übersetzungen, Milton und dem deutschen gegenüber dem französischen Literaturgeschmack Chapelains Werk gegenüber?",
+   "answer": "Henriade",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Telemach"
+    ],
+    [
+     "Chapelain"
+    ],
+    [
+     "Tragödien"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Franzosen haben itzo an ihrem Voltaire einen Poeten, der ihre Ehre gegen die vorerwähnten beiden Nationen durch seine Henriade so gut behauptet, als selbige durch den Chapelain war geschmälert worden."
+    }
+   ]
+  },
+  {
+   "question": "Wie beurteilt Herder in den Briefen zur Beförderung der Humanität die Entwicklung der europäischen Buch- und Druckkultur und die epische Dichtung anhand von #1 und Chapelain?",
+   "answer": "Die Humanitätsbriefe beurteilen dasselbe Gedicht zurückhaltender und lassen es nur stellenweise als philosophisches Lehrgedicht gelten. Der Streit zwischen Dichtung und Geschichte bleibe in ihm widrig; auch Heinrich der Vierte sei keine bleibende nationale Heldengestalt einer Epopöe geworden.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Dichtung"
+    ],
+    [
+     "Geschichte"
+    ],
+    [
+     "Henriade"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Auch mit größeren Talenten als Chapelain hatte, wäre seine Jeanne d' Arc so wenig die bleibende National-Heldin einer Epopöe geworden, als wenig es Voltaire's Heinrich der vierte worden ist."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Nur in Stellen kann seine Henriade etwa als ein philosophisches Lehrgedicht gelten: der Streit zwischen Dichtung und Geschichte ist und bleibt in ihr widrig."
+    }
+   ]
+  }
+ ],
+ "answer": "Gesucht ist Voltaires Henriade: Die Sammlung kritischer Schriften lobt sie dafür, die durch Chapelain geschmälerte Ehre der französischen Dichtung wiederhergestellt zu haben [1]. Dieses Lob steht neben der Zurückweisung deutscher Versuche wie Telemach und der Anerkennung französischer Meisterschaft in Tragödie und Komödie [1]. Die Humanitätsbriefe beurteilen dasselbe Gedicht zurückhaltender und lassen es nur stellenweise als philosophisches Lehrgedicht gelten [2]. Der Streit zwischen Dichtung und Geschichte bleibe in ihm widrig; auch Heinrich der Vierte sei keine bleibende nationale Heldengestalt einer Epopöe geworden [2]. Dem vergleichenden Lob der früheren Kritik steht damit eine grundsätzliche Begrenzung der modernen historischen Epopöe gegenüber [1][2].",
+ "key_points": [
+  {
+   "point": "Das gesuchte Gedicht ist Voltaires Henriade.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Sammlung lobt die Wiederherstellung französischer Dichterehre.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Humanitätsbriefe erkennen nur stellenweise ein philosophisches Lehrgedicht an.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Der Konflikt zwischen Dichtung und Geschichte begrenzt den epischen Wert.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Chapelains Jeanne d'Arc und Voltaires Henriade im Streit um das französische Heldengedicht",
+ "person_names": [
+  "Herder",
+  "Bodmer",
+  "Chapelain"
+ ],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question.",
+ "bridge": "Henriade"
+}

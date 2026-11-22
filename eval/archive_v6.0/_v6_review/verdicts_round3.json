@@ -1,0 +1,86 @@
+{
+ "main-9ab2fb48c6": {
+  "question": "Welche Maßnahme bezüglich des Urteils über Jakob Böhme empfiehlt Philipp Jacob Spener in den 'Theologischen Bedenken' von 1702, und welche Konsequenz für die Christenheit stellt Novalis in der Schrift von 1826 fest?",
+  "names": [
+   "Philipp Jacob Spener",
+   "Jakob Böhme",
+   "Novalis"
+  ],
+  "runs": {
+   "ohne_Kontext": "Spener riet zur Zurückhaltung im Urteil; Novalis: 'Mit der Reformation war's um die Christenheit getan'.",
+   "mit_Kontexten": "Das Urteil über Böhme aufheben und seine Sache Gott und der Kirche heimgeben; Novalis: mit der Reformation war es um die Christenheit getan, die Konfessionen standen weiter voneinander als von Mohammedanern und Heiden.",
+   "nur_K1": "Nur Spener.",
+   "nur_K2": "Nur Novalis."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-e0beebb547": {
+  "question": "Zu welchem Subskriptionspreis bot ein Verlag 1840 die Ouvertüre zur Zauberflöte in Partitur an, und womit vergleicht der Arzt in Fontanes 'Der Stechlin' (1899), den ein Fluss in Pfäffers an die Zauberflöte erinnert, das Bad?",
+  "names": [
+   "Fontane"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "½ Rthlr. (54 kr. rhein. oder 42 kr. C. M.) je Ouvertüre; der Arzt nennt Pfäffers ein Felsenloch, einen großen Backofen.",
+   "nur_K1": "Nur Backofen/Felsenloch.",
+   "nur_K2": "Nur der Preis."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-fe6b8cd4a2": {
+  "question": "Welche Person wird in Goethes Drama 'Götz von Berlichingen' (1773) als 'des Bischofs rechte Hand' bezeichnet, und welche Schach-Travestie eines Gedichts von Schiller erwähnt M. Lange im Lehrbuch des Schachspiels (1856) neben dem Götz?",
+  "names": [
+   "Goethe",
+   "Schiller",
+   "M. Lange"
+  ],
+  "runs": {
+   "ohne_Kontext": "Vermutlich Weislingen; die Schach-Travestie kenne ich nicht.",
+   "mit_Kontexten": "Weislingen; Mindings Schach-Travestie von Schillers 'Glocke' (Berliner Schachzeitung 1853).",
+   "nur_K1": "Weislingen.",
+   "nur_K2": "Mindings Travestie."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-4d162bef89": {
+  "question": "Inwiefern korrespondiert die zeitgenössische Beschreibung von Molières Tod und seinem Ruf als berühmtester Poet im Pariser Bericht einer Zeitung von 1673 mit der späteren Einschätzung in den Denkwürdigkeiten von 1837, die seine künstlerische Vollkommenheit begründet?",
+  "names": [
+   "Molière"
+  ],
+  "runs": {
+   "ohne_Kontext": "Tod nach dem 'Eingebildeten Kranken'; spätere Würdigung als Klassiker — die drei Eigenschaften kenne ich nicht.",
+   "mit_Kontexten": "1673: berühmtester Poet und Komödiant, starb zwei Stunden nach der selbst gespielten Vorstellung; 1837: Naturell, Ausbildung und Ausführung in vollkommenster Harmonie — die Hochschätzung bleibt, begründet nun im Werk.",
+   "nur_K1": "Nur 1673.",
+   "nur_K2": "Nur 1837."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

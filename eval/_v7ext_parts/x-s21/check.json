@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "theory-of-the-beautiful-in-art__0_art-historical-studies",
+   "side": "sibling",
+   "seeds": [
+    "theory-of-the-beautiful-in-art"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 3,
+   "n_files": 13,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics",
+   "side": "sibling",
+   "seeds": [
+    "theory-of-the-beautiful-in-art"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 2,
+   "n_files": 10,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "a64ed4d40c44438abbcb4f8b74e05bd8"
+}

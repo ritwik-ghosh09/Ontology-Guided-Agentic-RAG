@@ -1,0 +1,414 @@
+{
+  "generated_at": "2026-08-30T01:58:47+00:00",
+  "pipeline_version": "2.0",
+  "params": {
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "temperature": 0.1,
+    "prompt": "Stage 11 Pass-2 decision prompt (full evidence + rubric), AB order, no direction/temporal hints",
+    "acceptance_rule": "recover iff one primary-model call asserts a non-NONE relation in the gptoss direction; relation type from the re-call (primary model owns type)",
+    "veto_rule": "strict Stage 12 year_min rule, margin 0 (pre-filter)",
+    "user_decisions": [
+      "re-arbitrate flips with the primary model (deepseekv4), not gptoss (it was the original confirming model)",
+      "strict min-only temporal veto retained; median-decade outlier analysis recorded in Enhanced-Ontology.md only",
+      "no redundant LLM calls: temporally-dead flips get zero calls"
+    ]
+  },
+  "n_flips": 10,
+  "n_winnable": 6,
+  "n_temporal_dead": 4,
+  "n_recovered": 0,
+  "flips": [
+    {
+      "pair_id": "1x4",
+      "primary": {
+        "source": "1848-49-revolutionary-reportage",
+        "target": "periodical-survey-of-events",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "periodical-survey-of-events",
+        "target": "1848-49-revolutionary-reportage",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1609,
+        "year_min_target": 1840,
+        "outcome": "pass"
+      },
+      "sample": {
+        "order": "AB",
+        "ok": true,
+        "error": null,
+        "source": "1848-49-revolutionary-reportage",
+        "target": "periodical-survey-of-events",
+        "relation": "NONE",
+        "confidence": 0.9,
+        "rationale": "The two themes are distinct genres of periodical reporting with no evidence of a causal or influential link; revolutionary reportage is a specific subset of press coverage, not a cause or influence on general periodical surveys."
+      },
+      "outcome": "rejected_none"
+    },
+    {
+      "pair_id": "24x65",
+      "primary": {
+        "source": "physical-sciences",
+        "target": "metallurgy-and-technical-processes",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 1.0,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "metallurgy-and-technical-processes",
+        "target": "physical-sciences",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1603,
+        "year_min_target": 1744,
+        "outcome": "pass"
+      },
+      "sample": {
+        "order": "AB",
+        "ok": true,
+        "error": null,
+        "source": "physical-sciences",
+        "target": "metallurgy-and-technical-processes",
+        "relation": "NONE",
+        "confidence": 0.9,
+        "rationale": "The themes address distinct domains—physical sciences focused on electricity and telegraphy, while metallurgy covers alchemical distillation and furnace construction—with no member passages indicating causal, enabling, or influential connections."
+      },
+      "outcome": "rejected_none"
+    },
+    {
+      "pair_id": "34x41",
+      "primary": {
+        "source": "royal-and-state-activities",
+        "target": "periodical-event-documentation",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "periodical-event-documentation",
+        "target": "royal-and-state-activities",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1668,
+        "year_min_target": 1673,
+        "outcome": "pass"
+      },
+      "sample": {
+        "order": "AB",
+        "ok": true,
+        "error": null,
+        "source": "royal-and-state-activities",
+        "target": "periodical-event-documentation",
+        "relation": "NONE",
+        "confidence": 0.85,
+        "rationale": "Both themes describe overlapping sets of periodical publications reporting on political, military, and diplomatic events; they represent content-focused vs. genre-focused perspectives on the same material, not a causal or enabling relationship."
+      },
+      "outcome": "rejected_none"
+    },
+    {
+      "pair_id": "40x44",
+      "primary": {
+        "source": "state-and-warfare-coverage",
+        "target": "urban-gazette-compilation",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "urban-gazette-compilation",
+        "target": "state-and-warfare-coverage",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1669,
+        "year_min_target": 1668,
+        "outcome": "dead"
+      },
+      "outcome": "temporal_dead"
+    },
+    {
+      "pair_id": "42x46",
+      "primary": {
+        "source": "regional-historical-accounts",
+        "target": "historical-events-and-observations",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "historical-events-and-observations",
+        "target": "regional-historical-accounts",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1631,
+        "year_min_target": 1639,
+        "outcome": "pass"
+      },
+      "sample": {
+        "order": "AB",
+        "ok": true,
+        "error": null,
+        "source": "regional-historical-accounts",
+        "target": "historical-events-and-observations",
+        "relation": "NONE",
+        "confidence": 0.9,
+        "rationale": "The two themes are overlapping genres of historical reporting with no evidence of one causing, enabling, preconditioning, or influencing the other."
+      },
+      "outcome": "rejected_none"
+    },
+    {
+      "pair_id": "46x48",
+      "primary": {
+        "source": "historical-events-and-observations",
+        "target": "newspaper-issue-compilation",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 1.0,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "newspaper-issue-compilation",
+        "target": "historical-events-and-observations",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1659,
+        "year_min_target": 1631,
+        "outcome": "dead"
+      },
+      "outcome": "temporal_dead"
+    },
+    {
+      "pair_id": "51x61",
+      "primary": {
+        "source": "knowledge-systems",
+        "target": "systematic-philosophy",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "systematic-philosophy",
+        "target": "knowledge-systems",
+        "relation": "INFLUENCES"
+      },
+      "temporal": {
+        "year_min_source": 1691,
+        "year_min_target": 1610,
+        "outcome": "dead"
+      },
+      "outcome": "temporal_dead"
+    },
+    {
+      "pair_id": "52x64",
+      "primary": {
+        "source": "construction-and-technology",
+        "target": "technical-handbooks",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "technical-handbooks",
+        "target": "construction-and-technology",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1605,
+        "year_min_target": 1652,
+        "outcome": "pass"
+      },
+      "sample": {
+        "order": "AB",
+        "ok": true,
+        "error": null,
+        "source": "construction-and-technology",
+        "target": "technical-handbooks",
+        "relation": "INFLUENCES",
+        "confidence": 0.6,
+        "rationale": "Advances in construction and technology generated practical knowledge that was codified into systematic technical handbooks, shaping their content and methods."
+      },
+      "outcome": "rejected_direction"
+    },
+    {
+      "pair_id": "52x65",
+      "primary": {
+        "source": "construction-and-technology",
+        "target": "metallurgy-and-technical-processes",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "metallurgy-and-technical-processes",
+        "target": "construction-and-technology",
+        "relation": "ENABLES"
+      },
+      "temporal": {
+        "year_min_source": 1603,
+        "year_min_target": 1652,
+        "outcome": "pass"
+      },
+      "sample": {
+        "order": "AB",
+        "ok": true,
+        "error": null,
+        "source": "construction-and-technology",
+        "target": "metallurgy-and-technical-processes",
+        "relation": "INFLUENCES",
+        "confidence": 0.55,
+        "rationale": "Construction and engineering knowledge (e.g., furnace design, apparatus building) shapes the practical technical procedures of metallurgy and distillation, as seen in the alchemical furnace construction guides."
+      },
+      "outcome": "rejected_direction"
+    },
+    {
+      "pair_id": "59x61",
+      "primary": {
+        "source": "theoretical-psychology-of-mind-and-soul",
+        "target": "systematic-philosophy",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "direction_stability": 0.6667,
+        "n_samples": 3
+      },
+      "gptoss": {
+        "source": "systematic-philosophy",
+        "target": "theoretical-psychology-of-mind-and-soul",
+        "relation": "INFLUENCES"
+      },
+      "temporal": {
+        "year_min_source": 1691,
+        "year_min_target": 1683,
+        "outcome": "dead"
+      },
+      "outcome": "temporal_dead"
+    }
+  ],
+  "recovered_edges": [],
+  "llm": {
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "workers": 32,
+    "stats": {
+      "calls": 6,
+      "failed_calls": 0,
+      "transient_errors": 0,
+      "throttle_downs": 0,
+      "recoveries": 0,
+      "effective_concurrency": 32,
+      "configured_workers": 32,
+      "thread_local_fallback": false
+    },
+    "providers": {
+      "fau": {
+        "name": "fau",
+        "base_url": "https://hub.nhr.fau.de/api/llmgw/v1",
+        "max_concurrent": 32,
+        "in_flight": 0,
+        "rate_gate": null,
+        "cooldown": false,
+        "cooldown_reason": "",
+        "cooled_models": [],
+        "consecutive_failures": 0,
+        "disabled_models": [],
+        "calls": 4,
+        "ok": 4,
+        "transient": 0,
+        "hard": 0,
+        "cooldowns": 0,
+        "skipped_cooldown": 0
+      },
+      "nvidia": {
+        "name": "nvidia",
+        "base_url": "https://integrate.api.nvidia.com/v1",
+        "max_concurrent": 20,
+        "in_flight": 0,
+        "rate_gate": {
+          "limit_per_window": 40,
+          "window_s": 60.0,
+          "sends_in_window": 0
+        },
+        "cooldown": false,
+        "cooldown_reason": "",
+        "cooled_models": [],
+        "consecutive_failures": 1,
+        "disabled_models": [],
+        "calls": 1,
+        "ok": 0,
+        "transient": 1,
+        "hard": 0,
+        "cooldowns": 0,
+        "skipped_cooldown": 0
+      },
+      "openrouter": {
+        "name": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "max_concurrent": 4,
+        "in_flight": 0,
+        "rate_gate": null,
+        "cooldown": false,
+        "cooldown_reason": "",
+        "cooled_models": [],
+        "consecutive_failures": 0,
+        "disabled_models": [],
+        "calls": 2,
+        "ok": 2,
+        "transient": 0,
+        "hard": 0,
+        "cooldowns": 0,
+        "skipped_cooldown": 0
+      },
+      "tokenrouter": {
+        "name": "tokenrouter",
+        "base_url": "https://api.tokenrouter.com/v1",
+        "max_concurrent": 8,
+        "in_flight": 0,
+        "rate_gate": null,
+        "cooldown": true,
+        "cooldown_reason": "auth/credit/permission denied (provider unusable)",
+        "cooled_models": [],
+        "consecutive_failures": 0,
+        "disabled_models": [],
+        "calls": 1,
+        "ok": 0,
+        "transient": 0,
+        "hard": 1,
+        "cooldowns": 1,
+        "skipped_cooldown": 0
+      },
+      "zenmux": {
+        "name": "zenmux",
+        "base_url": "https://zenmux.ai/api/v1",
+        "max_concurrent": 8,
+        "in_flight": 0,
+        "rate_gate": null,
+        "cooldown": true,
+        "cooldown_reason": "auth/credit/permission denied (provider unusable)",
+        "cooled_models": [],
+        "consecutive_failures": 0,
+        "disabled_models": [],
+        "calls": 2,
+        "ok": 0,
+        "transient": 0,
+        "hard": 2,
+        "cooldowns": 2,
+        "skipped_cooldown": 0
+      }
+    }
+  },
+  "wall_clock_seconds": 391.6
+}

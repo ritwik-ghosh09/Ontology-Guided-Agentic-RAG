@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-10-04T23:40:13+00:00",
+  "judge_model": "nim:nvidia/nemotron-3-super-120b-a12b",
+  "n_questions": 12,
+  "n_with_hint": 11,
+  "walk": {
+    "causes": {
+      "questions": 4,
+      "intent_label_matches": 4,
+      "anchor_seeded": 4,
+      "with_links": 4,
+      "links_crossed_backward": 7,
+      "forward_walk_links_same_seeds": 1
+    },
+    "preconditions": {
+      "questions": 4,
+      "intent_label_matches": 4,
+      "anchor_seeded": 4,
+      "with_links": 4,
+      "links_crossed_backward": 6,
+      "forward_walk_links_same_seeds": 2
+    },
+    "effects": {
+      "questions": 4,
+      "intent_label_matches": 4,
+      "anchor_seeded": 4,
+      "with_links": 3,
+      "links_crossed_backward": 0,
+      "forward_walk_links_same_seeds": 8
+    }
+  },
+  "absolute": {
+    "A1": {
+      "n": 10,
+      "claims_per_answer": 22.9,
+      "supported_share": 0.511,
+      "unsupported_per_answer": 11.2,
+      "link_claims_unsupported_total": 20,
+      "causal_structure_mean": 3.1,
+      "completeness_mean": 3.9
+    },
+    "A2": {
+      "n": 10,
+      "claims_per_answer": 18.1,
+      "supported_share": 0.464,
+      "unsupported_per_answer": 9.7,
+      "link_claims_unsupported_total": 8,
+      "causal_structure_mean": 2.6,
+      "completeness_mean": 3.4
+    },
+    "B": {
+      "n": 10,
+      "claims_per_answer": 18.2,
+      "supported_share": 0.495,
+      "unsupported_per_answer": 9.2,
+      "link_claims_unsupported_total": 6,
+      "causal_structure_mean": 2.5,
+      "completeness_mean": 4.0
+    }
+  },
+  "pairwise": {
+    "B_vs_A1": {
+      "tie": 4,
+      "first_listed_tie": 4,
+      "x": 10,
+      "first_listed_lost": 6,
+      "A1": 8,
+      "first_listed_won": 12
+    },
+    "A2_vs_A1 (null)": {
+      "tie": 22,
+      "first_listed_tie": 22
+    }
+  },
+  "judge_calls": 41,
+  "judge_seconds": 1089.2
+}

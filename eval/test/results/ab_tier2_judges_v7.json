@@ -1,0 +1,305 @@
+{
+ "n_batches": 210,
+ "discrimination": {
+  "gpt-oss-120b": {
+   "auc_gold_vs_other": 0.724,
+   "gold_mean": 3.73,
+   "other_mean": 2.76,
+   "gold>=3": 0.831,
+   "gold>=4": 0.746,
+   "gold>=5": 0.169,
+   "other>=3": 0.539,
+   "other>=4": 0.33,
+   "other>=5": 0.065
+  },
+  "second judge": {
+   "auc_gold_vs_other": 0.864,
+   "gold_mean": 4.37,
+   "other_mean": 2.76,
+   "gold>=3": 0.966,
+   "gold>=4": 0.881,
+   "gold>=5": 0.525,
+   "other>=3": 0.554,
+   "other>=4": 0.254,
+   "other>=5": 0.073
+  }
+ },
+ "agreement": {
+  "exact": 0.395,
+  "within_1": 0.869,
+  "qwk": 0.606
+ },
+ "table": {
+  "live run (old prompt) | live: >=3 + rescue": {
+   "chunks": {
+    "P": 0.12,
+    "R": 0.688,
+    "F1": 0.202,
+    "Hit@10": 0.917,
+    "MRR": 0.559
+   },
+   "files": {
+    "P": 0.651,
+    "R": 0.875,
+    "F1": 0.719,
+    "Hit@10": 0.958,
+    "MRR": 0.938
+   },
+   "selected": 17.3
+  },
+  "gpt-oss-120b | live: >=3 + rescue": {
+   "chunks": {
+    "P": 0.121,
+    "R": 0.684,
+    "F1": 0.204,
+    "Hit@10": 0.875,
+    "MRR": 0.563
+   },
+   "files": {
+    "P": 0.643,
+    "R": 0.875,
+    "F1": 0.713,
+    "Hit@10": 0.958,
+    "MRR": 0.868
+   },
+   "selected": 16.8
+  },
+  "gpt-oss-120b | >=4, floor 2 at >=3": {
+   "chunks": {
+    "P": 0.149,
+    "R": 0.587,
+    "F1": 0.233,
+    "Hit@10": 0.833,
+    "MRR": 0.556
+   },
+   "files": {
+    "P": 0.725,
+    "R": 0.854,
+    "F1": 0.757,
+    "Hit@10": 0.958,
+    "MRR": 0.868
+   },
+   "selected": 12.3
+  },
+  "second judge | live: >=3 + rescue": {
+   "chunks": {
+    "P": 0.133,
+    "R": 0.722,
+    "F1": 0.221,
+    "Hit@10": 0.875,
+    "MRR": 0.717
+   },
+   "files": {
+    "P": 0.723,
+    "R": 0.875,
+    "F1": 0.759,
+    "Hit@10": 0.958,
+    "MRR": 0.938
+   },
+   "selected": 16.9
+  },
+  "second judge | >=4, floor 2 at >=3": {
+   "chunks": {
+    "P": 0.263,
+    "R": 0.694,
+    "F1": 0.345,
+    "Hit@10": 0.875,
+    "MRR": 0.717
+   },
+   "files": {
+    "P": 0.84,
+    "R": 0.854,
+    "F1": 0.828,
+    "Hit@10": 0.958,
+    "MRR": 0.938
+   },
+   "selected": 10.7
+  }
+ },
+ "tests": {
+  "second judge vs gpt-oss-120b | live: >=3 + rescue": [
+   {
+    "level": "chunks",
+    "metric": "P",
+    "delta": 0.012,
+    "p": 0.1704,
+    "wins": 8,
+    "losses": 4,
+    "p_holm": 1.0
+   },
+   {
+    "level": "chunks",
+    "metric": "R",
+    "delta": 0.038,
+    "p": 0.25,
+    "wins": 4,
+    "losses": 1,
+    "p_holm": 1.0
+   },
+   {
+    "level": "chunks",
+    "metric": "F1",
+    "delta": 0.016,
+    "p": 0.1294,
+    "wins": 9,
+    "losses": 3,
+    "p_holm": 0.9058
+   },
+   {
+    "level": "chunks",
+    "metric": "Hit@10",
+    "delta": 0.0,
+    "p": 1.0,
+    "wins": 0,
+    "losses": 0,
+    "p_holm": 1.0
+   },
+   {
+    "level": "chunks",
+    "metric": "MRR",
+    "delta": 0.154,
+    "p": 0.0059,
+    "wins": 9,
+    "losses": 1,
+    "p_holm": 0.059
+   },
+   {
+    "level": "files",
+    "metric": "P",
+    "delta": 0.08,
+    "p": 0.0117,
+    "wins": 8,
+    "losses": 1,
+    "p_holm": 0.1053
+   },
+   {
+    "level": "files",
+    "metric": "R",
+    "delta": 0.0,
+    "p": 1.0,
+    "wins": 0,
+    "losses": 0,
+    "p_holm": 1.0
+   },
+   {
+    "level": "files",
+    "metric": "F1",
+    "delta": 0.046,
+    "p": 0.0117,
+    "wins": 8,
+    "losses": 1,
+    "p_holm": 0.1053
+   },
+   {
+    "level": "files",
+    "metric": "Hit@10",
+    "delta": 0.0,
+    "p": 1.0,
+    "wins": 0,
+    "losses": 0,
+    "p_holm": 1.0
+   },
+   {
+    "level": "files",
+    "metric": "MRR",
+    "delta": 0.069,
+    "p": 0.3125,
+    "wins": 4,
+    "losses": 1,
+    "p_holm": 1.0
+   }
+  ],
+  "second judge vs gpt-oss-120b | >=4, floor 2 at >=3": [
+   {
+    "level": "chunks",
+    "metric": "P",
+    "delta": 0.113,
+    "p": 0.0049,
+    "wins": 15,
+    "losses": 5,
+    "p_holm": 0.0392
+   },
+   {
+    "level": "chunks",
+    "metric": "R",
+    "delta": 0.108,
+    "p": 0.0703,
+    "wins": 7,
+    "losses": 2,
+    "p_holm": 0.3515
+   },
+   {
+    "level": "chunks",
+    "metric": "F1",
+    "delta": 0.112,
+    "p": 0.0037,
+    "wins": 15,
+    "losses": 5,
+    "p_holm": 0.037
+   },
+   {
+    "level": "chunks",
+    "metric": "Hit@10",
+    "delta": 0.042,
+    "p": 1.0,
+    "wins": 1,
+    "losses": 0,
+    "p_holm": 1.0
+   },
+   {
+    "level": "chunks",
+    "metric": "MRR",
+    "delta": 0.161,
+    "p": 0.0039,
+    "wins": 9,
+    "losses": 1,
+    "p_holm": 0.037
+   },
+   {
+    "level": "files",
+    "metric": "P",
+    "delta": 0.115,
+    "p": 0.0581,
+    "wins": 10,
+    "losses": 2,
+    "p_holm": 0.3486
+   },
+   {
+    "level": "files",
+    "metric": "R",
+    "delta": 0.0,
+    "p": 1.0,
+    "wins": 0,
+    "losses": 0,
+    "p_holm": 1.0
+   },
+   {
+    "level": "files",
+    "metric": "F1",
+    "delta": 0.071,
+    "p": 0.0469,
+    "wins": 10,
+    "losses": 2,
+    "p_holm": 0.3283
+   },
+   {
+    "level": "files",
+    "metric": "Hit@10",
+    "delta": 0.0,
+    "p": 1.0,
+    "wins": 0,
+    "losses": 0,
+    "p_holm": 1.0
+   },
+   {
+    "level": "files",
+    "metric": "MRR",
+    "delta": 0.069,
+    "p": 0.3125,
+    "wins": 4,
+    "losses": 1,
+    "p_holm": 1.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "slot_id": "x-s10",
+ "reasoning_type": "fan-in",
+ "question": "Wie verbinden die Berichte über Kurhessen die Diversion über Neuhof und Brückenau nach Fulda mit der späteren Verbindung des österreichischen Korps zu den Bundestruppen und der preußischen Besetzung der Eisenbahn?",
+ "steps": [
+  {
+   "question": "Wie schildert die Bayerische Presse in ihren Berichten zu politischen Ereignissen, diplomatischen Beziehungen und gesellschaftlichen Verhältnissen die österreichisch-bayerische Zusammenarbeit und preußische Besetzung in Kurhessen?",
+   "answer": "Das österreichische Korps hält später enge Verbindung mit den Bundestruppen. Die preußische Eisenbahnbesetzung wird als feindliches Vorgehen bewertet.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Das österreichische Korps ist zwar nicht, wie bestimmt war, dem Taxischen auf der Schlüchtern = Fuldaer Straße nachgerückt, weil namentlich die Gegend von Neuhof seither schon durch starke Truppenanhaufungen besetzt war; allein es steht doch mit demselben in Linie und in engster Verbindung."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Sie haben sich der Eisenbahn gewaltsam und wider Willen der Regierung bemächtigt, verfahren also fortwährend usurpatorisch im Lande."
+    }
+   ],
+   "constraints": [
+    [
+     "österreichische Korps",
+     "österreichischen Korps"
+    ],
+    [
+     "Eisenbahn"
+    ],
+    [
+     "Neuhof"
+    ]
+   ]
+  },
+  {
+   "question": "Wie dokumentiert die Bayerische Presse die innere Staatskrise in Kurhessen, die amtlichen Truppenbewegungen von Schlüchtern über Neuhof und Brückenau nach Fulda?",
+   "answer": "Die Diversion gegen Fulda erfolgt über Neuhof und Brückenau. Das Ergebnis bleibt im ersten Bericht noch offen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Heute hat der kommandierende General der Bundestruppen, Fürst von Turm und Taxis, eine Diversion gegen Fulda gemacht."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die erste Division ist auf der Straße von Neuhof, die zweite Division gleichzeitig auf der Straße von Brückenau vorgerückt."
+    }
+   ],
+   "constraints": [
+    [
+     "Diversion"
+    ],
+    [
+     "Neuhof"
+    ],
+    [
+     "Brückenau"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verbinden die Berichte über Kurhessen die Diversion über Neuhof und Brückenau nach Fulda mit der späteren Verbindung des österreichischen Korps zu den Bundestruppen und der preußischen Besetzung der Eisenbahn?",
+   "answer": "Zusammen zeigen die Meldungen den Übergang von einem noch unklaren Vorstoß zur koordinierten militärischen Bereitschaft in einem anhaltenden Konflikt um die Kontrolle Kurhessens.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der frühere Bericht beschreibt eine Diversion der Bundestruppen gegen Fulda, bei der eine Division über Neuhof und die andere gleichzeitig über Brückenau vorrückt [2]. Ihr Ergebnis ist dem Korrespondenten noch nicht bekannt; das Ausbleiben des Eilwagens verstärkt seine Erwartung weiterer Nachrichten [2]. Der spätere Bericht erklärt, dass das österreichische Korps wegen vorheriger Truppenanhäufungen nicht auf derselben Straße nachgerückt sei, aber in Linie und enger Verbindung mit dem anderen Korps stehe [1]. Beide Verbände seien schlagfertig, während die preußische Besetzung der Eisenbahn gegen den Willen der Regierung als weiteres feindliches Vorgehen bewertet wird [1]. Zusammen zeigen die Meldungen den Übergang von einem noch unklaren Vorstoß zur koordinierten militärischen Bereitschaft in einem anhaltenden Konflikt um die Kontrolle Kurhessens [1][2].",
+ "key_points": [
+  {
+   "point": "Die Diversion gegen Fulda erfolgt über Neuhof und Brückenau.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Das Ergebnis bleibt im ersten Bericht noch offen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Das österreichische Korps hält später enge Verbindung mit den Bundestruppen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die preußische Eisenbahnbesetzung wird als feindliches Vorgehen bewertet.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Kurhessische Krise: Diversion der Bundestruppen nach Fulda und Verbindung mit dem österreichischen Korps",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

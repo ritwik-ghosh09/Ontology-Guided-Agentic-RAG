@@ -1,0 +1,101 @@
+{
+ "slot_id": "x-s06",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich die Gartenbaulehre der 1660er Jahre und die botanisch-ökonomischen Abhandlungen der 1780er Jahre bei Hartriegel und Spilbaum für Geschirr sowie bei der Bearbeitung der Haselwurzel durch Hobeln?",
+ "steps": [
+  {
+   "question": "Wie untersucht die botanisch-ökonomische Abhandlung Gleditschs Struktur und praktische Verarbeitung von Hartriegel, Hasel, Spillbaum und Buche?",
+   "answer": "Die spätere Abhandlung unterscheidet Härte, Zähigkeit und Bearbeitbarkeit. Die Haselwurzel sei härter und besser zu hobeln als der Stamm.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Haselstaude, Corylus sylv."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der Stamm läßt sich nicht gut hobeln, aber die Wurzel besser."
+    }
+   ],
+   "constraints": [
+    [
+     "Hasel"
+    ],
+    [
+     "Wurzel"
+    ],
+    [
+     "hobeln"
+    ],
+    [
+     "Hartriegel"
+    ]
+   ]
+  },
+  {
+   "question": "Welche praktischen Gartenbau-Anleitungen gibt Elssholtz im Gartenbaw zur Nutzung und Beschaffenheit von Hartriegel, Hasel, Spilbaum und Buche?",
+   "answer": "Hartes Hartriegelholz wird für Geschirr empfohlen. Die Härte des gelben Spilbaumholzes begründet seine Nutzung.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Ist ein sehr hartes Holz/ dient allerhand wahrhaftig Geschirr daraus zu verfertigen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das Holz ist gelb/ und wird wegen seiner härte zu allerhand Werk gesucht."
+    }
+   ],
+   "constraints": [
+    [
+     "Hartriegel",
+     "Cornus"
+    ],
+    [
+     "Geschirr"
+    ],
+    [
+     "Spilbaum",
+     "Spillbaum",
+     "Evonymus"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die Gartenbaulehre der 1660er Jahre und die botanisch-ökonomischen Abhandlungen der 1780er Jahre bei Hartriegel und Spilbaum für Geschirr sowie bei der Bearbeitung der Haselwurzel durch Hobeln?",
+   "answer": "Den allgemeinen Nutzungshinweisen der älteren Gartenbaulehre steht damit eine stärker nach Pflanzenteil und Arbeitsverfahren differenzierte Beschreibung gegenüber.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Gartenbaulehre der 1660er Jahre empfiehlt das sehr harte Hartriegelholz zur Herstellung von Geschirr [2]. Das gelbe Holz des Spilbaums werde wegen seiner Härte für allerlei Arbeiten gesucht [2]. Die botanisch-ökonomischen Abhandlungen der 1780er Jahre unterscheiden genauer zwischen Härte, Zähigkeit und Bearbeitbarkeit einzelner Hölzer [1]. Bei der Hasel wird die Wurzel als härter als der Stamm beschrieben; der Stamm lasse sich schlecht, die Wurzel dagegen besser hobeln [1]. Den allgemeinen Nutzungshinweisen der älteren Gartenbaulehre steht damit eine stärker nach Pflanzenteil und Arbeitsverfahren differenzierte Beschreibung gegenüber [1][2].",
+ "key_points": [
+  {
+   "point": "Hartes Hartriegelholz wird für Geschirr empfohlen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Härte des gelben Spilbaumholzes begründet seine Nutzung.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die spätere Abhandlung unterscheidet Härte, Zähigkeit und Bearbeitbarkeit.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Haselwurzel sei härter und besser zu hobeln als der Stamm.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Praktische Eigenschaften und handwerkliche Nutzung von Hartriegel, Hasel, Spilbaum und Buche",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

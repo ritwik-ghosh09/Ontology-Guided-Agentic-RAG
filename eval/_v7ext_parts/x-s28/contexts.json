@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_kriegscurier0022_1673.md#1",
+  "file": "dta_corpus/Zeitung/politik/nn_kriegscurier0022_1673.md",
+  "title": "Der 22. Deutsche Kriegskurier vom 21. November/1. Dezember 1673: Bericht über französische Truppenbewegungen, Ransom‑Zahlungen und diplomatische Missionen",
+  "author": null,
+  "year": 1673,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-and-military-chronicle__1_european-military-and-diplomatic-chronicle",
+  "chunk_summary": "Französische Ransom‑Zahlungen, Eroberung von Bonn und umliegenden Schlössern, Truppenbewegungen nach Wien, Den Haag und Köln",
+  "text": "worin Herr Graf ohne Horn seinen Sitz genommen. Ammersfort hat gleichesfalls zur Ranzion auf 60000/ und Montfort auf 7000 sich eingelassen. Mit Vorschub eines so gelegten silbernen Brücken hoffen sich nun die Franzosen ihren Feinden in das Feld zustellen. Nach Eroberung der Stadt Bonn/ beider Schlösser Lechenich und Karpfen/ samt anderen Orten/ ist seit diesem auch Düren übergangen/ und soll Gülch eng geschlossen sein/ auch Neuß/ welches sich mit 3. bis 4000 Mann gestärkt/ eine nächste Belagerung besorgen. Herr Graf Montecuccoli geht indessen auf Wien/ Prinz von Oranien nach dem Haag/ und Turenne nach Paris/ dessen Völker durch die untere Pfalz/ nach übermachten Mutwillen/ bei Philippsburg auch nach Lothringen sich begeben. Man hofft der Herren Schweden vielfältig zur Beilegung der entstandenen Kriegs-Empörungen vorgeschlagene Vermittlung werde noch etwas fruchtbarliches auswirken. Ihr letzterer Friedens-Entwurf in Köln ist in öffentlichem Druck. Wessen man sich nun darauf erklären wird/ soll die Zeit lehren."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_kriegscurier0020_1673.md#0",
+  "file": "dta_corpus/Zeitung/politik/nn_kriegscurier0020_1673.md",
+  "title": "Der zwanzigste Deutsche Kriegskurier: Kriegsereignisse, politische Spannungen und Friedensverhandlungen",
+  "author": null,
+  "year": 1673,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-and-military-chronicle__2_campaign-narratives",
+  "chunk_summary": "Montecuccoli erobert Bonn, verbrennt Kerpen und Lechnich; Turenne zieht nach Philippsburg",
+  "text": "Des zwanzigsten Deutschen Kriegskuriers Ab- und Ausfertigung/ Vom 14. 24. Novemb. 1673. Herr Feld-Marschall Montecuccoli soll nach Eroberung der Chur-Cöllnischen Residenz-Stadt Bonn noch mehrere Ort eingenommen haben. Beide Schlösser Kerpen und Lechnich sind berennt/ weil solche schädlich zu sein geachtet worden. Man meint/ es auch Disseldorff gelten dörffte. Hochgedachter Kaiserl. General soll benebens etliche tausend zurück kommandiert haben/ den Turenne aus seinem Nest zu treiben. Diese/ da sie an ihre Churfürstl. Durchl. zu Heidelberg gelangen lassen/ ihnen/ gleich den Franzosen/ eine Brücke bei Monheim über das Wasser zu gestatten/ haben sie nicht allein dessen Willfahrung/ sondern auch dergleichen Anerbietungen/ erlanget/ daß ihnen mit noch bessrer- und größerer Befördernuß/ und Zuneigung als den Franzosen geschehen/ begegnet werden soll. Turenne/ zieht sich/ dem Laut nach/ um dieser Ursache Willen/ wieder gegen Philippsburg/ wohin auch die kupferne Schiffe bereits voran geschickt worden."
+ }
+]

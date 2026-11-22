@@ -1,0 +1,99 @@
+{
+ "slot_id": "x-s28",
+ "reasoning_type": "fan-in",
+ "question": "Wie beschreiben die beiden Kriegskuriere nach der Einnahme Bonns das Zusammenspiel von Ranzionzahlungen, dem Übergang Dürens, Truppenwegen nach Wien und einer bei Heidelberg erbetenen Brücke bei Monheim?",
+ "steps": [
+  {
+   "question": "Wie berichtet der Deutsche Kriegskurier in seiner Chronik europäischer Operationen nach der Eroberung Bonns über Montecuccolis Rückkehr nach Wien und Turennes Truppen bei Philippsburg?",
+   "answer": "Ranzionzahlungen sollen den französischen Truppen erneute Handlungsfähigkeit geben. Der spätere Bericht meldet Düren und getrennte Rückwege der Heerführer.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "zur Ranzion auf 60000/ und Montfort auf 7000 sich eingelassen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Nach Eroberung der Stadt Bonn/ beider Schlösser Lechenich und Karpfen/ samt anderen Orten/ ist seit diesem auch Düren übergangen/ und soll Gülch eng geschlossen sein/ auch Neuß/ welches sich mit 3."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Herr Graf Montecuccoli geht indessen auf Wien/ Prinz von Oranien nach dem Haag/ und Turenne nach Paris/ dessen Völker durch die untere Pfalz/ nach übermachten Mutwillen/ bei Philippsburg auch nach Lothringen sich begeben."
+    }
+   ],
+   "constraints": [
+    [
+     "Ranzion"
+    ],
+    [
+     "Düren"
+    ],
+    [
+     "Wien"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert der zwanzigste Deutsche Kriegskurier zeitgenössische Truppenbewegungen, Belagerungen und diplomatische Verhandlungen bei Bonn, Kerpen und Lechnich sowie Turennes Rückzug nach Philippsburg?",
+   "answer": "Nach Bonn folgen Vorstöße gegen weitere befestigte Orte. Bei Heidelberg wird eine Brücke bei Monheim und Unterstützung erlangt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Herr Feld-Marschall Montecuccoli soll nach Eroberung der Chur-Cöllnischen Residenz-Stadt Bonn noch mehrere Ort eingenommen haben."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "eine Brücke bei Monheim über das Wasser zu gestatten/ haben sie nicht allein dessen Willfahrung/ sondern auch dergleichen Anerbietungen/ erlanget/ daß ihnen mit noch bessrer- und größerer Befördernuß/ und Zuneigung als den Franzosen geschehen/ begegnet werden soll."
+    }
+   ],
+   "constraints": [
+    [
+     "Bonn"
+    ],
+    [
+     "Heidelberg"
+    ],
+    [
+     "Monheim"
+    ]
+   ]
+  },
+  {
+   "question": "Wie beschreiben die beiden Kriegskuriere nach der Einnahme Bonns das Zusammenspiel von Ranzionzahlungen, dem Übergang Dürens, Truppenwegen nach Wien und einer bei Heidelberg erbetenen Brücke bei Monheim?",
+   "answer": "Die Folgen der Eroberung erscheinen damit als Zusammenwirken weiterer Geländegewinne, finanzieller Handlungsspielräume und diplomatisch abgesicherter Verkehrswege.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der zwanzigste Kriegskurier meldet nach der Einnahme Bonns weitere Vorstöße gegen Kerpen und Lechnich sowie die Absicht, französische Truppen zurückzudrängen [2]. Für die eigenen Truppen wird beim Kurfürsten in Heidelberg eine Brücke bei Monheim erbeten und Unterstützung zugesagt [2]. Der spätere Kriegskurier verbindet französische Ranzionzahlungen mit dem Versuch, wieder handlungsfähig zu werden, und meldet zusätzlich den Übergang Dürens [1]. Zugleich beschreibt er getrennte Wege der Heerführer nach Wien, Den Haag und Paris sowie französische Truppenbewegungen über Philippsburg [1]. Die Folgen der Eroberung erscheinen damit als Zusammenwirken weiterer Geländegewinne, finanzieller Handlungsspielräume und diplomatisch abgesicherter Verkehrswege [1][2].",
+ "key_points": [
+  {
+   "point": "Nach Bonn folgen Vorstöße gegen weitere befestigte Orte.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Bei Heidelberg wird eine Brücke bei Monheim und Unterstützung erlangt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Ranzionzahlungen sollen den französischen Truppen erneute Handlungsfähigkeit geben.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der spätere Bericht meldet Düren und getrennte Rückwege der Heerführer.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Folgen der Eroberung Bonns im Feldzug: Ranzionzahlungen, weitere Eroberungen und Truppenrückzüge",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

@@ -1,0 +1,97 @@
+{
+ "id": "chouannerie",
+ "results": [
+  {
+   "sid": "x-s02",
+   "problems": [
+    "step 1 (sibling): parent vector rank 15 (> 10)",
+    "step 2 (sibling): sub-theme definition rank 45/191 (> 25)",
+    "step 2 (sibling): parent vector rank 23 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "news-digest__1_news-compilation",
+     "side": "sibling",
+     "seeds": [
+      "news-digest"
+     ],
+     "direction": "none",
+     "def_rank": 3,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 22,
+     "parent_mass": 0.15,
+     "vec_rank": 15
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "news-digest__3_political-reporting",
+     "side": "sibling",
+     "seeds": [
+      "news-digest"
+     ],
+     "direction": "none",
+     "def_rank": 45,
+     "sib_rank": 2,
+     "n_sib": 4,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 10,
+     "parent_mass": 0.15,
+     "vec_rank": 23
+    }
+   ]
+  },
+  {
+   "sid": "x-s02",
+   "problems": [
+    "step 1 (sibling): parent vector rank 14 (> 10)",
+    "step 2 (sibling): sub-theme definition rank 33/191 (> 25)",
+    "step 2 (sibling): parent vector rank 25 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "news-digest__1_news-compilation",
+     "side": "sibling",
+     "seeds": [
+      "news-digest"
+     ],
+     "direction": "none",
+     "def_rank": 2,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 22,
+     "parent_mass": 0.15,
+     "vec_rank": 14
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "news-digest__3_political-reporting",
+     "side": "sibling",
+     "seeds": [
+      "news-digest"
+     ],
+     "direction": "none",
+     "def_rank": 33,
+     "sib_rank": 2,
+     "n_sib": 4,
+     "pool_rank": 2,
+     "file_rank": 2,
+     "n_files": 10,
+     "parent_mass": 0.15,
+     "vec_rank": 25
+    }
+   ]
+  }
+ ]
+}

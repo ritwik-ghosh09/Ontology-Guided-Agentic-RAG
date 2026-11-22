@@ -1,0 +1,103 @@
+{
+ "slot_id": "x-s22",
+ "reasoning_type": "inference",
+ "question": "Wie lässt sich die Anweisung der Odyssee, den Seher bei Persefoneia vor den Schatten zum Blut zu lassen, mit der Deutung der Nekyia und der Ausnahme des Sehers unter den Seelen in der Psyche über griechischen Seelenkult vereinbaren?",
+ "steps": [
+  {
+   "question": "Welche Reise in das Reich der Persefoneia und zu den Schatten befiehlt Circe Odysseus in der epischen Dramatisierung des griechischen Mythos in Voss Homers Odyssee?",
+   "answer": "In der Odyssee soll der Seher vor den übrigen Schatten zum Blut gelangen, weil ihm allein auch nach dem Tod Erkenntnis und prophetischer Verstand geblieben sind. Die Anweisung stellt ihn damit ausdrücklich den anderen, bloß flatternden Schatten gegenüber.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Seher",
+     "Teiresias"
+    ],
+    [
+     "Blut"
+    ],
+    [
+     "Persefoneia"
+    ],
+    [
+     "Schatten"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Ihm gab Persefoneia im Tode selber Erkenntnis; Und er allein ist weise: die anderen sind flatternde Schatten."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Sich dem Blute nicht nahen, bevor du Teiresias rathfragst."
+    }
+   ]
+  },
+  {
+   "question": "Wie deutet Rohdes Geschichte des griechischen Seelenkults und Unsterblichkeitsglaubens in der Psyche die Nekyia der Odyssee, Tiresias und Persephone?",
+   "answer": "Die Psyche liest die Nekyia im Zusammenhang der homerischen Vorstellung weitgehend kraft- und bewusstloser Seelen. Dass Tiresias durch Persephones Gnade sein Bewusstsein und seine Sehergabe bewahrt, wird dort als Ausnahme behandelt, welche die Regel bestätigt.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Nekyia"
+    ],
+    [
+     "Seher",
+     "Tiresias"
+    ],
+    [
+     "Seelen"
+    ],
+    [
+     "Seelenkult"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Tiresias allein, der Seher, den die Thebanische Sage berühmt vor allen gemacht hatte, hat Bewusstsein und sogar Sehergabe auch unter den Schatten, durch Gnade der Persephone, bewahrt; aber das ist eine Ausnahme, welche die Regel nur bestätigt."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Fast wie absichtliche Bekräftigung orthodox homerischer Ansicht nimmt sich aus, was Antikleie dem Sohne von der Kraft- und Wesenlosigkeit der Seele nach Verbrennung des Leibes sagt ."
+    }
+   ]
+  },
+  {
+   "question": "Wie lässt sich die Anweisung der Odyssee, den Seher bei Persefoneia vor den Schatten zum Blut zu lassen, mit der Deutung der Nekyia und der Ausnahme des Sehers unter den Seelen in der Psyche über griechischen Seelenkult vereinbaren?",
+   "answer": "Seine Sonderstellung lässt sich deshalb mit dieser Deutung vereinbaren: Sie durchbricht den allgemeinen Zustand der Toten ausdrücklich und widerlegt ihn gerade nicht.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "In der Odyssee soll der Seher vor den übrigen Schatten zum Blut gelangen, weil ihm allein auch nach dem Tod Erkenntnis und prophetischer Verstand geblieben sind [1]. Die Anweisung stellt ihn damit ausdrücklich den anderen, bloß flatternden Schatten gegenüber [1]. Die Psyche liest die Nekyia im Zusammenhang der homerischen Vorstellung weitgehend kraft- und bewusstloser Seelen [2]. Dass Tiresias durch Persephones Gnade sein Bewusstsein und seine Sehergabe bewahrt, wird dort als Ausnahme behandelt, welche die Regel bestätigt [2]. Seine Sonderstellung lässt sich deshalb mit dieser Deutung vereinbaren: Sie durchbricht den allgemeinen Zustand der Toten ausdrücklich und widerlegt ihn gerade nicht [1][2].",
+ "key_points": [
+  {
+   "point": "Der Seher behält Erkenntnis und soll vor den Schatten zum Blut gelangen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die übrigen Toten sind flatternde Schatten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Psyche erklärt Tiresias Bewusstsein durch Persephones Gnade.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Seine ausdrücklich markierte Ausnahme bestätigt die allgemeine Regel.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Nekyia der Odyssee",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

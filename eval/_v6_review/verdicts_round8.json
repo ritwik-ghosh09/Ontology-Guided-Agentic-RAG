@@ -1,0 +1,184 @@
+{
+ "diag-4fa9da0bb1": {
+  "question": "Berichtet Beseler in seiner Schrift von 1843, dass Savigny den Juristenstand als eigenständige Rechtsquelle anerkennt, wenn man berücksichtigt, dass Jhering in seiner Abhandlung von 1858 Savignys Systematik zur Usucapio zitiert?",
+  "names": [
+   "Beseler",
+   "Savigny",
+   "Jhering"
+  ],
+  "runs": {
+   "mit_Kontexten": "Beseler 1843 prüft Savignys Stellung des Juristenstandes und fragt, ob der Juristenstand seine Überzeugung zu einer selbständigen Rechtsquelle erheben dürfe; Jhering 1858 zitiert Savignys System nur in einer Fußnote zur Usucapio.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Keine echte Verknüpfung: der Jhering-Teil ('wenn man berücksichtigt …') trägt nichts zur Entscheidung bei, und ob Savigny den Juristenstand als selbständige Rechtsquelle anerkennt, lässt Beseler im Auszug offen."
+ },
+ "main-edb2b8da28": {
+  "question": "Welche Fiktion über den Ursprung des Eigentumsrechts weist Gustav Schmoller in seinem Grundriß von 1900 dem Gelehrten zu, den Wolff Bern. von Tschirnhauß in seiner Anleitung von 1727 als denjenigen nennt, der den Anfang mit der deutlichen Vorlage des Naturrechts gemacht hat?",
+  "names": [
+   "Gustav Schmoller",
+   "Wolff Bern. von Tschirnhauß"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Grotius (Tschirnhauß 1727: 'nachdem der berühmte Hugo Grotius den Anfang gemacht hat'); Schmoller 1900: Fiktion der Naturrechtslehrer (Hugo Grotius), die Menschen seien durch freien Vertrag aus der Gütergemeinschaft ins geteilte Eigentum übergetreten.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Schmoller nennt Grotius in derselben Klammer wie die Fiktion — K2 beantwortet die Frage allein."
+ },
+ "main-428718d0e7": {
+  "question": "Berichtete Christian Wolfen in seiner Schrift von 1723, dass Swedenborg in Schweden fossile Befunde als Ergebnis mehrerer älterer Überschwemmungen deutete, während Dr. Ludwig Bek in seiner Abhandlung von 1897 angab, dass Swedenborg in 'De Ferro' die schwedischen Hüttenprozesse mit ausländischen verglich?",
+  "names": [
+   "Christian Wolfen",
+   "Dr. Ludwig Bek"
+  ],
+  "runs": {
+   "mit_Kontexten": "Wolff 1723: SEINE eigene Folgerung ist, dass vor der Sündflut ältere Überschwemmungen nötig waren; Swedenborg hat nur erinnert, was man in Schweden als Wirkung der Überschwemmungen ansieht, könne nicht in einem Jahr entstanden sein, und erwähnt Schiffsholz und eiserne Haken auf Gebirgen (einstige Häfen). Bek 1897: De Ferro schildert die schwedischen Hüttenprozesse und reiht ausländische zur Vergleichung an.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Gold und Schritt 3 widersprechen sich (Gold 'Nein', Schritt 3 'Ja'), und die Begründung des 'Nein' ist verworren. Mache die falsche Aussage eindeutig: die Mehrfach-Überschwemmungen sind Wolffs eigene Folgerung, Swedenborg sagt nur, die schwedischen Befunde könnten nicht in dem einen Jahr der Sündflut entstanden sein, und nennt Schiffsholz und eiserne Haken auf Gebirgen. Gold 'Nein' mit genau dieser Unterscheidung und Beks zutreffendem Teil; Schlussschritt mit derselben Polarität."
+ },
+ "main-490ce9ffe1": {
+  "question": "Wird in Weismanns Schrift von 1892 die Pangenesis-Theorie des Naturforschers, den Haeckel in seinen Vorträgen von 1868 als Urheber der Verbindung zwischen Vererbung und Anpassung nennt, als erster umfassender Versuch einer gemeinsamen Erklärung aller Vererbungserscheinungen gewertet?",
+  "names": [
+   "Weismanns",
+   "Haeckel"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: Weismann 1892 nennt Darwins Pangenesis den ersten umfassenden Versuch, alle Vererbungserscheinungen von einem gemeinsamen Prinzip aus zu erklären.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: 'die Pangenesis-Theorie' ist eindeutig Darwins, und Weismann nennt ihn selbst — K2 beantwortet die Frage allein."
+ },
+ "main-5e26c82961": {
+  "question": "Wie verband Karl V. die Festungsbau-Strategie an der Küste, wie 1734 geschildert, mit der Förderung der Artillerietechnik, wie 1893 dargelegt, und was folgt daraus für seine Herrschaft?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1734: Karl V. befahl Philipp II. vor allem die Erhaltung der Festung Vlissingen; 1893: Maximilian I. und Karl V. erwarben sich Verdienste um das Geschützwesen. Eine 'Verbindung' beider durch Karl V. beschreibt kein Text.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Erfundener Zusammenhang: die Texte nennen Karl V. nur je einmal beiläufig (Vlissingen; Verdienste ums Geschützwesen); eine 'Festungsbau-Strategie an der Küste' und deren Verbindung mit der Artillerie stehen nirgends."
+ },
+ "main-9f0bafc7cf": {
+  "question": "Auf welche Weise charakterisiert das in der kulturellen Fachschrift von 1858 zitierte Epigramm die Trägerin der Schönheitsflecken, die jener Lyriker ist, dessen dritter Gedichtband 1703 in Leipzig bei Thomas Frischen gedruckt wurde?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Hoffmannswaldaus Epigramm: wer Mouches trägt, habe die Tugenden verpachtet und sei ein öffentliches Haus.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Unsinnige Frage ('die Trägerin …, die jener Lyriker ist') und Abkürzung: die Modegeschichte nennt Hoffmannswaldau als Autor des Epigramms selbst."
+ },
+ "main-b7d9451f4c": {
+  "question": "Inwiefern verdeutlicht der Vergleich zwischen der kollektiven Verteidigungstaktik der Wiener Belagerung 1683 und den individuellen Spionage- und Schwimmakten derselben Zeit, wie unterschiedlich militärische Innovationen in der Schrift von 1890 und der Schrift von 1742 bewertet wurden?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1890 (Böheim): die Wiener Verteidiger 1683 verbanden Sturmsensen mit Bolzen zu einer einzigen Waffe, die so viele Soldaten wie Platz fanden gemeinsam führten; das System sei nicht neu (schon Maximilian I.). 1742 (Bachstrom): man bewunderte einen Soldaten, der über die Donau schwamm, und einen Polen, der dank seiner Türkischkenntnis durchs feindliche Lager kam und dafür im Kupferstich geehrt wurde; Bachstroms Korkküraß soll jeden, auch einen schlechten Soldaten, zu solchen Verrichtungen befähigen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "slot_id": "x-s05",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich die Verwaltungslehre der 1860er Jahre und der zweite Band des Kapitals der 1880er Jahre bei Quesnays Physiokraten: als reine landwirtschaftliche Verwaltung mit Turgot als Praktiker oder als Vorläufer des Kapitalbegriffs der Avance und der Aussaat als fixem Kapital?",
+ "steps": [
+  {
+   "question": "Wie analysiert der zweite Band des Kapitals in der Geschichte ökonomischer Theorien Quesnays und Turgots Begriffe von Kapital, Avance und landwirtschaftlicher Produktion?",
+   "answer": "Turgots Gebrauch von capital für Avance bereitet die spätere Kapitaltheorie vor. Die Diskussion der Aussaat betrifft Kapitalwert und fixe Form.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Dieser gebraucht schon häufiger als Quesnay und die übrigen Physiokraten das Wort capital für Avance, und identifiziert noch mehr die Avance oder capitaux der Manufakturristen mit denen der Pächter."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der ganze Wert der Aussaat ist ebenfalls im eigentlichen Sinn ein fixes Kapital."
+    }
+   ],
+   "constraints": [
+    [
+     "Quesnay"
+    ],
+    [
+     "Avance"
+    ],
+    [
+     "Aussaat"
+    ],
+    [
+     "Turgot"
+    ]
+   ]
+  },
+  {
+   "question": "Wie erklärt Steins Verwaltungslehre die physiokratischen Grundlagen der Wirtschaftswissenschaft, Quesnays System und das Verhältnis von Nationalökonomie und Verwaltung?",
+   "answer": "Quesnays System wird als Begründung wirtschaftlicher Verwaltung verstanden. Turgot erscheint in der Verwaltungslehre als Praktiker.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Dennoch ist Quesnay eben so wenig der Erste auf der von ihm einzuschlagenden Bahn, als sein System die Aufgabe und Absicht hatte, vor allen Dingen eine rein nationalökonomische Theorie zu gründen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "die großartige Begründung eines auf das Tiefste in die gesellschaftlichen und volkswirtschaftlichen Verhältnisse eingreifenden Systems der wirtschaftlichen Verwaltung, das wie es in Quesnay seinen Theoretiker, in Turgot seinen Praktiker und in Mirabeau seinen Sozialisten hatte."
+    }
+   ],
+   "constraints": [
+    [
+     "Quesnay"
+    ],
+    [
+     "landwirtschaftliche Verwaltung"
+    ],
+    [
+     "Praktiker"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die Verwaltungslehre der 1860er Jahre und der zweite Band des Kapitals der 1880er Jahre bei Quesnays Physiokraten: als reine landwirtschaftliche Verwaltung mit Turgot als Praktiker oder als Vorläufer des Kapitalbegriffs der Avance und der Aussaat als fixem Kapital?",
+   "answer": "Beide beziehen sich auf dieselbe physiokratische Tradition, stellen aber ihre Funktion für Verwaltung beziehungsweise die Entwicklung des Kapitalbegriffs in den Vordergrund.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Verwaltungslehre der 1860er Jahre widerspricht der Vorstellung, Quesnay habe vor allem eine selbständige nationalökonomische Theorie gründen wollen [2]. Sie versteht sein System als wissenschaftliche Begründung wirtschaftlicher Verwaltung und nennt Quesnay den Theoretiker sowie Turgot den Praktiker [2]. Der zweite Band des Kapitals der 1880er Jahre hebt dagegen hervor, dass Turgot häufiger als Quesnay capital für Avance verwendet und Vorschüsse von Manufakturunternehmern und Pächtern einander annähert [1]. Die anschließende Diskussion von Smiths Aussaat als fixem Kapital untersucht die begriffliche Bestimmung von Kapitalwert und seinen Formen [1]. Beide beziehen sich auf dieselbe physiokratische Tradition, stellen aber ihre Funktion für Verwaltung beziehungsweise die Entwicklung des Kapitalbegriffs in den Vordergrund [1][2].",
+ "key_points": [
+  {
+   "point": "Quesnays System wird als Begründung wirtschaftlicher Verwaltung verstanden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Turgot erscheint in der Verwaltungslehre als Praktiker.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Turgots Gebrauch von capital für Avance bereitet die spätere Kapitaltheorie vor.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Diskussion der Aussaat betrifft Kapitalwert und fixe Form.",
+   "cites": [
+    1
+   ]
+  }
+ ],
+ "common_topic": "Quesnays Physiokratie als Verwaltungswissenschaft und Turgots Kapitalbegriff der Avance",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

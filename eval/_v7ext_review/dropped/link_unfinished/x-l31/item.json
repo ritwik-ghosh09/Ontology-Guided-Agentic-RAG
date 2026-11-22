@@ -1,0 +1,110 @@
+{
+ "slot_id": "x-l31",
+ "reasoning_type": "compositional",
+ "bridge": "Nordlicht",
+ "bridge_description": "jene Himmelserscheinung, die Parry, Franklin und Richardson am Nordpol, Thienemann in Island und Gieseke in Grönland zusammen tausendfach sahen, ohne je ein Geräusch zu vernehmen",
+ "question": "Welche Himmelserscheinung, die Parry, Franklin und Richardson am Nordpol, Thienemann in Island und Gieseke in Grönland tausendfach ohne jedes Geräusch beobachteten, macht laut einer Abhandlung über Telegraphie die durch Erdmagnetismus in unterirdischen Leitungen induzierten Ströme einigermaßen beträchtlich?",
+ "steps": [
+  {
+   "question": "Welche Himmelserscheinung haben Parry, Franklin und Richardson am Nordpol, Thienemann in Island und Gieseke in Grönland tausendfach ohne jedes Geräusch beobachtet, und was bewirkt sie nach der physischen Weltbeschreibung an den Magnetfeldern der Erde und an der Luftelektrizität?",
+   "answer": "Es ist das Nordlicht: Die genannten Beobachter sahen an tausend Nordlichter und vernahmen nie ein Geräusch. Es verändert zugleich Abweichung, Inklination und Intensität des tellurischen Magnetismus, während der Zustand der Luftelektrizität auch bei den stärksten Nordlichtern nicht verändert gefunden wurde.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Thienemann"
+    ],
+    [
+     "Gieseke"
+    ],
+    [
+     "Parry"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Parry, Franklin und Richardson am Nordpol, Thienemann in Island, Gieseke in Grönland"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "haben zusammen an tausend Nordlichter gesehen, und nie irgend ein Geräusch vernommen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der Zustand der Luftelektrizität wurde während der stärksten Nordlichter nicht verändert gefunden."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "werden alle drei Kraftäußerungen des tellurischen Magnetismus, Abweichung, Inklination und Intensität, zugleich von dem Polarlichte verändert"
+    }
+   ]
+  },
+  {
+   "question": "Wann sind in unterirdischen Telegrafenleitungen mit Guttapercha-Isolation die durch Schwankungen des Erdmagnetismus induzierten Ströme bei #1 einigermaßen beträchtlich, und was können sie stören?",
+   "answer": "Die induzierten Ströme sind nur bei starken Nordlichtern einigermaßen beträchtlich; sie bleiben neben den Strömen bei Wolkenentladungen als veränderliche Elemente übrig, welche den regelmäßigen Dienst der telegraphischen Apparate stören könnten.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Erdmagnetismus"
+    ],
+    [
+     "unterirdisch"
+    ],
+    [
+     "induziert"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "den so störenden Einflüssen der atmosphärischen Elektrizität fast ganz entzogen sind"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "die durch Schwankungen des Erdmagnetismus in ihnen induzierten, nur bei starken Nordlichtern einigermaßen beträchtlichen Ströme"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "den regelmässigen Dienst der benutzten telegraphischen Apparate stören könnten"
+    }
+   ]
+  }
+ ],
+ "answer": "Es ist das Nordlicht [1][2]. Der Kosmos berichtet, dass Parry, Franklin und Richardson am Nordpol, Thienemann in Island und Gieseke in Grönland zusammen an tausend Nordlichter sahen und nie ein Geräusch vernahmen [1]. Nach diesen Beobachtungen verändert die Erscheinung zugleich Abweichung, Inklination und Intensität des tellurischen Magnetismus, während die Luftelektrizität selbst bei den stärksten Nordlichtern unverändert blieb [1]. Eine spätere Abhandlung über Telegraphenleitungen hält fest, dass unterirdische Leitungen den störenden Einflüssen der atmosphärischen Elektrizität fast ganz entzogen sind [2]. Es bleiben nur die durch Schwankungen des Erdmagnetismus in ihnen induzierten Ströme, die nur bei starken Nordlichtern einigermaßen beträchtlich sind und den regelmäßigen Dienst der telegraphischen Apparate stören könnten [2].",
+ "key_points": [
+  {
+   "point": "Die Erscheinung ist das Nordlicht: Es macht die durch Erdmagnetismus-Schwankungen induzierten Ströme in unterirdischen Leitungen beträchtlich.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Kosmos: Die genannten Beobachter sahen an tausend Nordlichter und vernahmen nie ein Geräusch.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kosmos: Das Nordlicht verändert Abweichung, Inklination und Intensität des tellurischen Magnetismus.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kosmos: Die Luftelektrizität blieb selbst bei den stärksten Nordlichtern unverändert.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Später: Die induzierten Ströme sind nur bei starken Nordlichtern beträchtlich und könnten den Telegraphendienst stören.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Das Nordlicht und seine Wirkung auf den Erdmagnetismus und auf Ströme in Telegraphenleitungen",
+ "person_names": [],
+ "rationale": "Astronomy and the physics of the earth (Humboldt's Kosmos on the aurora: no sound, no change of air electricity, but a disturbance of all three magnetic elements) rest on the physical sciences; the telegraph treatise reaches the aurora only as the one condition under which earth-magnetic induced currents in underground lines become noticeable (hidden bridge)."
+}

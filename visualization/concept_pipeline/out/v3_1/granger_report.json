@@ -1,0 +1,1387 @@
+{
+  "generated_at": "2026-10-04T19:08:20+00:00",
+  "pipeline_version": "2.0",
+  "params": {
+    "maxlag": 2,
+    "min_active_decades": 3,
+    "smoothing": "2-decade moving average",
+    "p_corroborated": 0.05,
+    "p_contradictory": 0.1,
+    "policy": "corroboration flag, not a hard veto; an edge is dropped only when it fails both the LLM agreement gate and Granger (p >= 0.10). All edges here passed the agreement gate, so none are dropped by Granger alone."
+  },
+  "decade_grid": [
+    1520,
+    1910
+  ],
+  "n_edges": 50,
+  "stats": {
+    "insufficient_series": 5,
+    "corroborated": 15,
+    "uncorroborated_p_ge_0.10": 28,
+    "inconclusive": 2
+  },
+  "series_meta": {
+    "patriotic-physical-training": {
+      "n_active_decades": 8
+    },
+    "human-longing-and-adversity": {
+      "n_active_decades": 5
+    },
+    "state-and-warfare-coverage": {
+      "n_active_decades": 19
+    },
+    "love-as-a-literary-theme": {
+      "n_active_decades": 10
+    },
+    "news-digest": {
+      "n_active_decades": 18
+    },
+    "urban-gazette-compilation": {
+      "n_active_decades": 16
+    },
+    "political-newspaper": {
+      "n_active_decades": 3
+    },
+    "historical-events-and-observations": {
+      "n_active_decades": 16
+    },
+    "knowledge-systems": {
+      "n_active_decades": 8
+    },
+    "technical-handbooks": {
+      "n_active_decades": 20
+    },
+    "legislative-debate-documentation": {
+      "n_active_decades": 12
+    },
+    "letter-based-forced-marriage-tale": {
+      "n_active_decades": 10
+    },
+    "education-and-governance": {
+      "n_active_decades": 17
+    },
+    "royal-and-state-activities": {
+      "n_active_decades": 15
+    },
+    "periodical-survey-of-events": {
+      "n_active_decades": 24
+    },
+    "topical-news-roundup": {
+      "n_active_decades": 5
+    },
+    "governmental-confrontation": {
+      "n_active_decades": 7
+    },
+    "municipal-journalism-record": {
+      "n_active_decades": 13
+    },
+    "divine-revelation-in-nature": {
+      "n_active_decades": 7
+    },
+    "village-social-dynamics": {
+      "n_active_decades": 7
+    },
+    "theater-and-society": {
+      "n_active_decades": 14
+    },
+    "emigration-information-resources": {
+      "n_active_decades": 6
+    },
+    "life-narrative": {
+      "n_active_decades": 12
+    },
+    "construction-and-technology": {
+      "n_active_decades": 9
+    },
+    "moral-instruction-works": {
+      "n_active_decades": 13
+    },
+    "regional-historical-accounts": {
+      "n_active_decades": 19
+    },
+    "church-state-relations": {
+      "n_active_decades": 10
+    },
+    "history-of-law": {
+      "n_active_decades": 21
+    },
+    "christian-theology": {
+      "n_active_decades": 16
+    },
+    "criminality-and-legal-systems": {
+      "n_active_decades": 14
+    },
+    "moral-and-religious-instruction": {
+      "n_active_decades": 16
+    },
+    "metallurgy-and-technical-processes": {
+      "n_active_decades": 13
+    },
+    "legal-and-administrative-regulations": {
+      "n_active_decades": 18
+    },
+    "asian-area-studies": {
+      "n_active_decades": 13
+    },
+    "periodical-report-collection": {
+      "n_active_decades": 11
+    },
+    "newspaper-issue-compilation": {
+      "n_active_decades": 14
+    },
+    "domestic-economy": {
+      "n_active_decades": 8
+    },
+    "family-and-class-conflicts": {
+      "n_active_decades": 11
+    },
+    "diplomatic-military-chronicles": {
+      "n_active_decades": 22
+    },
+    "doctrinal-critique": {
+      "n_active_decades": 6
+    },
+    "women-in-society": {
+      "n_active_decades": 22
+    },
+    "economic-history": {
+      "n_active_decades": 18
+    },
+    "horticulture-and-agriculture": {
+      "n_active_decades": 21
+    },
+    "political-and-military-chronicle": {
+      "n_active_decades": 6
+    },
+    "1848-49-revolutionary-reportage": {
+      "n_active_decades": 2
+    }
+  },
+  "edges": [
+    {
+      "pair_id": "1x4",
+      "source": "periodical-survey-of-events",
+      "target": "1848-49-revolutionary-reportage",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.767,
+      "rationale": "The broader habit of producing periodical surveys of events made it possible to focus such surveys specifically on the 1848/49 revolutionary period.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2424,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1840,
+      "granger_p": null,
+      "corroborated": false
+    },
+    {
+      "pair_id": "1x13",
+      "source": "topical-news-roundup",
+      "target": "1848-49-revolutionary-reportage",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.74,
+      "rationale": "The generic topical news roundup format provides the structure for aggregating revolutionary reports.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1709,
+      "temporal_check": "passed",
+      "year_min_source": 1789,
+      "year_min_target": 1840,
+      "granger_p": null,
+      "corroborated": false
+    },
+    {
+      "pair_id": "1x29",
+      "source": "municipal-journalism-record",
+      "target": "1848-49-revolutionary-reportage",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.75,
+      "rationale": "Local newspaper reporting supplied the on-the-ground observations and editorial content that were compiled into broader revolutionary reportage collections.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0724,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1840,
+      "granger_p": null,
+      "corroborated": false
+    },
+    {
+      "pair_id": "1x44",
+      "source": "urban-gazette-compilation",
+      "target": "1848-49-revolutionary-reportage",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.73,
+      "rationale": "The urban gazette model of combining war news with local announcements provided a format later used in 1848/49 revolutionary reportage.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1451,
+      "temporal_check": "passed",
+      "year_min_source": 1669,
+      "year_min_target": 1840,
+      "granger_p": null,
+      "corroborated": false
+    },
+    {
+      "pair_id": "1x64",
+      "source": "technical-handbooks",
+      "target": "1848-49-revolutionary-reportage",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.74,
+      "rationale": "Technical handbooks on fortifications and artillery provided the practical knowledge that enabled the military engineering aspects documented in revolutionary reportage of 1848/49.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1087,
+      "temporal_check": "passed",
+      "year_min_source": 1605,
+      "year_min_target": 1840,
+      "granger_p": null,
+      "corroborated": false
+    },
+    {
+      "pair_id": "4x7",
+      "source": "periodical-survey-of-events",
+      "target": "women-in-society",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.63,
+      "rationale": "Periodical surveys disseminated contemporary reports on women's social, political, and economic conditions, which informed later works on women's roles in society.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.137,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1616,
+      "granger_p": 0.027796,
+      "corroborated": true
+    },
+    {
+      "pair_id": "4x29",
+      "source": "municipal-journalism-record",
+      "target": "periodical-survey-of-events",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.7,
+      "rationale": "Local newspaper reporting supplies the on‑the‑ground material that periodical surveys compile into broader event overviews.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0461,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1609,
+      "granger_p": 0.747609,
+      "corroborated": false
+    },
+    {
+      "pair_id": "4x33",
+      "source": "periodical-survey-of-events",
+      "target": "emigration-information-resources",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.683,
+      "rationale": "General periodical surveys of events provided the news and statistics that specialized emigration guides compiled and interpreted for prospective migrants.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.048,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1798,
+      "granger_p": 8e-06,
+      "corroborated": true
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.758,
+      "rationale": "Periodic surveys of events supply the contemporaneous reporting that later regional historical accounts draw upon for their analysis.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.075,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1639,
+      "granger_p": 0.081447,
+      "corroborated": false
+    },
+    {
+      "pair_id": "4x46",
+      "source": "periodical-survey-of-events",
+      "target": "historical-events-and-observations",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.745,
+      "rationale": "Periodical surveys of contemporary events provided the raw material that later historical compilations drew upon, enabling the production of historical event works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1397,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1631,
+      "granger_p": 0.537135,
+      "corroborated": false
+    },
+    {
+      "pair_id": "7x27",
+      "source": "women-in-society",
+      "target": "love-as-a-literary-theme",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.65,
+      "rationale": "Societal views of women shaped how love was depicted in literature, as seen in moral and gender conflicts in love‑themed works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2128,
+      "temporal_check": "passed",
+      "year_min_source": 1616,
+      "year_min_target": 1650,
+      "granger_p": 0.73502,
+      "corroborated": false
+    },
+    {
+      "pair_id": "7x29",
+      "source": "municipal-journalism-record",
+      "target": "women-in-society",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.69,
+      "rationale": "Local newspaper reporting documents women's roles and experiences, providing material for works on women in society.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0909,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1616,
+      "granger_p": 0.386065,
+      "corroborated": false
+    },
+    {
+      "pair_id": "7x58",
+      "source": "domestic-economy",
+      "target": "women-in-society",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.69,
+      "rationale": "Domestic economy manuals shaped societal expectations of women's roles and household duties.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1233,
+      "temporal_check": "passed",
+      "year_min_source": 1598,
+      "year_min_target": 1616,
+      "granger_p": 0.021611,
+      "corroborated": true
+    },
+    {
+      "pair_id": "8x10",
+      "source": "family-and-class-conflicts",
+      "target": "human-longing-and-adversity",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.69,
+      "rationale": "Family and class conflicts create societal pressures that shape personal longing and adversity depicted in works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1499,
+      "temporal_check": "passed",
+      "year_min_source": 1665,
+      "year_min_target": 1793,
+      "granger_p": 0.000228,
+      "corroborated": true
+    },
+    {
+      "pair_id": "9x10",
+      "source": "village-social-dynamics",
+      "target": "human-longing-and-adversity",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.675,
+      "rationale": "Village social dynamics depict interpersonal relationships and moral conflicts that shape narratives of personal longing and adversity.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1938,
+      "temporal_check": "passed",
+      "year_min_source": 1785,
+      "year_min_target": 1793,
+      "granger_p": 0.834865,
+      "corroborated": false
+    },
+    {
+      "pair_id": "9x28",
+      "source": "divine-revelation-in-nature",
+      "target": "village-social-dynamics",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.662,
+      "rationale": "Divine revelation in nature connects sensory nature perception with Christian duties, shaping moral outlook evident in village social dynamics' religious and moral conflicts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0951,
+      "temporal_check": "passed",
+      "year_min_source": 1679,
+      "year_min_target": 1785,
+      "granger_p": 0.609216,
+      "corroborated": false
+    },
+    {
+      "pair_id": "9x47",
+      "source": "horticulture-and-agriculture",
+      "target": "village-social-dynamics",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.738,
+      "rationale": "Agricultural practices and land use underpin the economic base of village life, shaping social relationships, conflicts, and moral debates documented in village social dynamics works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1501,
+      "temporal_check": "passed",
+      "year_min_source": 1616,
+      "year_min_target": 1785,
+      "granger_p": 0.001968,
+      "corroborated": true
+    },
+    {
+      "pair_id": "9x62",
+      "source": "economic-history",
+      "target": "village-social-dynamics",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.662,
+      "rationale": "Economic history provides analytical tools that enable scholarly study of the economic dimensions of village social dynamics.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.158,
+      "temporal_check": "passed",
+      "year_min_source": 1692,
+      "year_min_target": 1785,
+      "granger_p": 0.002439,
+      "corroborated": true
+    },
+    {
+      "pair_id": "10x31",
+      "source": "theater-and-society",
+      "target": "human-longing-and-adversity",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.7,
+      "rationale": "Theater provides a medium through which human longing and adversity are staged and explored in works like Wilhelm Meisters Lehrjahre and Immensee.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0653,
+      "temporal_check": "passed",
+      "year_min_source": 1659,
+      "year_min_target": 1793,
+      "granger_p": 0.002907,
+      "corroborated": true
+    },
+    {
+      "pair_id": "11x27",
+      "source": "love-as-a-literary-theme",
+      "target": "letter-based-forced-marriage-tale",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.74,
+      "rationale": "The literary exploration of love shapes narratives of forced marriage, as seen in epistolary novels like Clarissa.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.3262,
+      "temporal_check": "passed",
+      "year_min_source": 1650,
+      "year_min_target": 1748,
+      "granger_p": 0.816936,
+      "corroborated": false
+    },
+    {
+      "pair_id": "11x54",
+      "source": "christian-theology",
+      "target": "letter-based-forced-marriage-tale",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.68,
+      "rationale": "Christian theological teachings on marriage and morality shape the moral conflicts and societal constraints depicted in the forced‑marriage tale.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1756,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1748,
+      "granger_p": 0.220323,
+      "corroborated": false
+    },
+    {
+      "pair_id": "12x31",
+      "source": "legislative-debate-documentation",
+      "target": "theater-and-society",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.69,
+      "rationale": "Legislative debate documentation records parliamentary discussions that shaped theater financing and state institution reforms, thereby influencing theater's role in society.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1557,
+      "temporal_check": "passed",
+      "year_min_source": 1652,
+      "year_min_target": 1659,
+      "granger_p": 0.10467,
+      "corroborated": false
+    },
+    {
+      "pair_id": "12x40",
+      "source": "legislative-debate-documentation",
+      "target": "state-and-warfare-coverage",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.712,
+      "rationale": "Legislative debate documentation supplies the parliamentary debate content that forms part of state and warfare coverage.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1492,
+      "temporal_check": "passed",
+      "year_min_source": 1652,
+      "year_min_target": 1668,
+      "granger_p": 0.205615,
+      "corroborated": false
+    },
+    {
+      "pair_id": "13x20",
+      "source": "governmental-confrontation",
+      "target": "topical-news-roundup",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.717,
+      "rationale": "Governmental confrontations in Berlin provided key events that shaped the content of topical news roundups.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1149,
+      "temporal_check": "passed",
+      "year_min_source": 1732,
+      "year_min_target": 1789,
+      "granger_p": 0.408731,
+      "corroborated": false
+    },
+    {
+      "pair_id": "15x34",
+      "source": "royal-and-state-activities",
+      "target": "political-newspaper",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.727,
+      "rationale": "Reports of royal and state activities furnished the core political content that political newspapers disseminated and commented upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.16,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1737,
+      "granger_p": 0.821054,
+      "corroborated": false
+    },
+    {
+      "pair_id": "16x42",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.742,
+      "rationale": "The chronicles supply diplomatic and military reports that regional histories draw upon as source material.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.3453,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1639,
+      "granger_p": 0.351086,
+      "corroborated": false
+    },
+    {
+      "pair_id": "16x44",
+      "source": "diplomatic-military-chronicles",
+      "target": "urban-gazette-compilation",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.688,
+      "rationale": "Diplomatic-military chronicles supplied reports on international wars and politics that urban gazettes incorporated into their local news compilations.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0027,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1669,
+      "granger_p": 0.396595,
+      "corroborated": false
+    },
+    {
+      "pair_id": "18x31",
+      "source": "theater-and-society",
+      "target": "life-narrative",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.625,
+      "rationale": "Theater works examine actors' lives and societal roles, which shape autobiographical life narratives that reflect theatrical experiences.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0526,
+      "temporal_check": "passed",
+      "year_min_source": 1659,
+      "year_min_target": 1738,
+      "granger_p": 0.029616,
+      "corroborated": true
+    },
+    {
+      "pair_id": "22x29",
+      "source": "municipal-journalism-record",
+      "target": "news-digest",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.764,
+      "rationale": "Municipal journalism records supply local administrative and political reports that news digests compile into broader overviews, enabling the digest's coverage of municipal affairs.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1639,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1627,
+      "granger_p": 0.605435,
+      "corroborated": false
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.755,
+      "rationale": "Contemporary news digests supply the reports and data that historians later compile into regional historical accounts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2369,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1639,
+      "granger_p": 0.104107,
+      "corroborated": false
+    },
+    {
+      "pair_id": "22x62",
+      "source": "news-digest",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.725,
+      "rationale": "Contemporary news digests provide the primary source material (market, trade, policy reports) that later economic historians analyze.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2303,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1692,
+      "granger_p": 0.017197,
+      "corroborated": true
+    },
+    {
+      "pair_id": "29x42",
+      "source": "municipal-journalism-record",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.775,
+      "rationale": "Local newspaper reporting supplies the primary source material that historians compile into regional historical accounts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0541,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1639,
+      "granger_p": 0.000883,
+      "corroborated": true
+    },
+    {
+      "pair_id": "29x62",
+      "source": "municipal-journalism-record",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.683,
+      "rationale": "Municipal journalism records supply financial, industrial, and administrative reports that provide the empirical data enabling regional economic history research.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1504,
+      "temporal_check": "passed",
+      "year_min_source": 1597,
+      "year_min_target": 1692,
+      "granger_p": 0.003778,
+      "corroborated": true
+    },
+    {
+      "pair_id": "33x34",
+      "source": "royal-and-state-activities",
+      "target": "emigration-information-resources",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.7,
+      "rationale": "Reports of state policies, wars, and diplomacy shape the conditions and information needs documented in emigration guides.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2565,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1798,
+      "granger_p": 0.313609,
+      "corroborated": false
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.767,
+      "rationale": "Prussian state diplomatic and military expeditions to Ostasien produced travel accounts that formed the empirical basis for Asian area studies.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2833,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1696,
+      "granger_p": 0.149001,
+      "corroborated": false
+    },
+    {
+      "pair_id": "35x46",
+      "source": "historical-events-and-observations",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.72,
+      "rationale": "Historical event and observation works produced travel reports and military dispatches about Asia that supplied the empirical basis for later systematic Asian area studies.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0514,
+      "temporal_check": "passed",
+      "year_min_source": 1631,
+      "year_min_target": 1696,
+      "granger_p": 0.805924,
+      "corroborated": false
+    },
+    {
+      "pair_id": "35x49",
+      "source": "periodical-report-collection",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.66,
+      "rationale": "Periodical report collections compile diplomatic missions, military undertakings, and political developments that serve as primary source material for scholars conducting systematic Asian area studies.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.0929,
+      "temporal_check": "passed",
+      "year_min_source": 1649,
+      "year_min_target": 1696,
+      "granger_p": 0.607134,
+      "corroborated": false
+    },
+    {
+      "pair_id": "39x46",
+      "source": "historical-events-and-observations",
+      "target": "history-of-law",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.74,
+      "rationale": "The study of law depends on prior historical events and observations that supply the data for legal development.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2786,
+      "temporal_check": "passed",
+      "year_min_source": 1631,
+      "year_min_target": 1650,
+      "granger_p": 0.1172,
+      "corroborated": false
+    },
+    {
+      "pair_id": "42x43",
+      "source": "political-and-military-chronicle",
+      "target": "regional-historical-accounts",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.767,
+      "rationale": "Contemporary political and military chronicles provide the primary reports that later regional historical accounts compile and analyze.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0927,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1639,
+      "granger_p": 0.850873,
+      "corroborated": false
+    },
+    {
+      "pair_id": "43x62",
+      "source": "political-and-military-chronicle",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.683,
+      "rationale": "Political and military chronicles record troop movements and diplomatic events that economic histories later analyze as factors shaping economic development, indicating influence.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1756,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1692,
+      "granger_p": 0.865626,
+      "corroborated": false
+    },
+    {
+      "pair_id": "45x60",
+      "source": "legal-and-administrative-regulations",
+      "target": "criminality-and-legal-systems",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.82,
+      "rationale": "Legal and administrative regulations establish the laws and penalties that define criminal behavior, thus forming a necessary foundation for the study of crime and legal systems.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1978,
+      "temporal_check": "passed",
+      "year_min_source": 1606,
+      "year_min_target": 1616,
+      "granger_p": 0.001438,
+      "corroborated": true
+    },
+    {
+      "pair_id": "48x62",
+      "source": "newspaper-issue-compilation",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.783,
+      "rationale": "The compilation of newspaper issues supplies contemporary economic data and reporting that historians of economics draw upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1472,
+      "temporal_check": "passed",
+      "year_min_source": 1659,
+      "year_min_target": 1692,
+      "granger_p": 0.10036,
+      "corroborated": false
+    },
+    {
+      "pair_id": "51x52",
+      "source": "knowledge-systems",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.74,
+      "rationale": "Knowledge‑systems works describe the organization and transmission of natural and supernatural wisdom, which provides the theoretical foundation that construction‑and‑technology works apply to build structures and engineer waterworks.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.01,
+      "temporal_check": "passed",
+      "year_min_source": 1610,
+      "year_min_target": 1652,
+      "granger_p": 0.813179,
+      "corroborated": false
+    },
+    {
+      "pair_id": "52x64",
+      "source": "technical-handbooks",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.825,
+      "rationale": "Technical handbooks provided practical instructions that enabled the application of scientific knowledge in construction and technology.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.4004,
+      "temporal_check": "passed",
+      "year_min_source": 1605,
+      "year_min_target": 1652,
+      "granger_p": 0.025085,
+      "corroborated": true
+    },
+    {
+      "pair_id": "52x65",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.75,
+      "rationale": "Metallurgical processing supplied the metals essential for building structures, enabling advances in construction technology.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1973,
+      "temporal_check": "passed",
+      "year_min_source": 1603,
+      "year_min_target": 1652,
+      "granger_p": 0.153872,
+      "corroborated": false
+    },
+    {
+      "pair_id": "53x68",
+      "source": "education-and-governance",
+      "target": "patriotic-physical-training",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.775,
+      "rationale": "State-led educational and governance frameworks promoted physical training as part of national education, enabling the patriotic gymnastics movement.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2102,
+      "temporal_check": "passed",
+      "year_min_source": 1556,
+      "year_min_target": 1660,
+      "granger_p": 0.057011,
+      "corroborated": false
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 3,
+      "confidence": 0.8,
+      "rationale": "Christian theological doctrines provide the necessary framework for moral and religious instruction works that teach sin, virtue, and divine punishment.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1436,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1616,
+      "granger_p": 0.000503,
+      "corroborated": true
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 6,
+      "support_ab": 3,
+      "support_ba": 2,
+      "confidence": 0.77,
+      "rationale": "Lutheran theological reforms reshaped the political arrangement between religious authorities and secular powers, as seen in Reformation-era conflicts documented in the church-state sources.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3678,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1652,
+      "granger_p": 0.207002,
+      "corroborated": false
+    },
+    {
+      "pair_id": "54x67",
+      "source": "christian-theology",
+      "target": "doctrinal-critique",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 2,
+      "confidence": 0.762,
+      "rationale": "Christian theological writings provide the doctrinal content that doctrinal critiques engage with and criticize, influencing the critiques' focus.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2003,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1620,
+      "granger_p": 0.625873,
+      "corroborated": false
+    },
+    {
+      "pair_id": "56x68",
+      "source": "education-and-governance",
+      "target": "moral-instruction-works",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 6,
+      "support_ab": 2,
+      "support_ba": 3,
+      "confidence": 0.68,
+      "rationale": "Discussions of educational organization and governance shape the production and content of moral instruction works aimed at youth.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b",
+      "confirmed_by": "",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.5539,
+      "temporal_check": "passed",
+      "year_min_source": 1556,
+      "year_min_target": 1634,
+      "granger_p": 0.001719,
+      "corroborated": true
+    }
+  ]
+}

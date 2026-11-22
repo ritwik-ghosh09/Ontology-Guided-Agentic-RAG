@@ -1,0 +1,113 @@
+{
+ "slot_id": "x-l29",
+ "reasoning_type": "comparison",
+ "question": "Galt der auffallende Unterschied der Leitung durch Eisen und Kupfer, den nach dem Kosmos die Versuche von Fizeau und Gounelle zu Paris zeigten, bei der Anwendung des Wheatstonischen Drehungs-Apparats erwähnt, auch nach späteren Messungen, die die Werte ihrer Differentialmessmethode in Telegraphenleitungen prüfen, als erwiesen?",
+ "steps": [
+  {
+   "question": "Auf welche Versuche, die sich von den Resultaten Wheatstones und Walkers entfernen, verweist der Kosmos bei der Anwendung des Wheatstonischen Drehungs-Apparats, und welchen Unterschied der Leitung zeigen sie?",
+   "answer": "Der Kosmos nennt die Versuche Mitchels in Cincinnati und von Fizeau und Gounelle zu Paris (April 1850), die sich von Wheatstones und Walkers Resultaten entfernen; die Versuche zeigen auffallende Unterschiede der Leitung durch Eisen und Kupfer.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Gounelle"
+    ],
+    [
+     "Drehungs"
+    ],
+    [
+     "Kupfer"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Der scharfsinnigen Anwendung eines durch Breguet vervollkommneten Wheatstonischen Drehungs-Apparats"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "und von Fizeau und Gounelle zu Paris (April 1850) entfernen sich zugleich von Wheatstone's und Walker's Resultaten"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Auffallende Unterschiede von Leitung durch Eisen und Kupfer zeigen die Versuche"
+    }
+   ]
+  },
+  {
+   "question": "Welche Geschwindigkeiten fanden Fizeau und Gounelle mit ihrer Differentialmessmethode in Telegraphenleitungen für Kupfer und Eisen, und wie beurteilt der Verfasser späterer Messungen die gefundene Verschiedenheit?",
+   "answer": "Fizeau und Gounelle fanden für Kupfer 177792 km und für Eisen 101710 km; ihre Messungen erscheinen von weit größerem Gewicht als die amerikanischen, konnten aber den verzögernden Einfluss der Ladung nicht berücksichtigen, so dass die gefundene Verschiedenheit der Geschwindigkeit in Eisen und Kupfer noch nicht als konstatiert anzusehen ist.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Gounelle"
+    ],
+    [
+     "Differentialmess"
+    ],
+    [
+     "Kupfer"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Fizeau und Gounelle haben mit Hilfe ihrer Differentialmessmethode für galvanische Ströme in Telegraphenleitungen für Kupfer 177792 Km. , für Eisen 101710 Km. gefunden"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Von weit größerem Gewichte erscheinen die Messungen von Fizeau und Gounelle."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Dieselben haben den verzögernden Einfluss der Ladung, auf den ich erst nach Anstellung ihrer Versuche aufmerksam machte, keine Rücksicht nehmen können"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Ich glaube daher, dass auch die von Fizeau gefundene Verschiedenheit der Geschwindigkeit der Elektrizität in Eisen und Kupfer noch nicht als konstatiert anzusehen ist."
+    }
+   ]
+  },
+  {
+   "question": "Gilt der Unterschied zwischen Eisen und Kupfer nach den späteren Messungen als erwiesen?",
+   "answer": "Nein: Der Kosmos berichtet den auffallenden Unterschied, die spätere Darstellung hält die Verschiedenheit der Geschwindigkeit in Eisen und Kupfer noch nicht für konstatiert.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Der Kosmos verweist bei der Anwendung des durch Breguet vervollkommneten Wheatstonischen Drehungs-Apparats auf neuere Versuche, darunter die von Fizeau und Gounelle zu Paris im April 1850, die sich von den Resultaten Wheatstones und Walkers entfernen [1]. Diese Versuche zeigen nach dem Kosmos auffallende Unterschiede der Leitung durch Eisen und Kupfer [1]. Die spätere Darstellung nennt die Werte, die Fizeau und Gounelle mit ihrer Differentialmessmethode in Telegraphenleitungen fanden: 177792 km für Kupfer und 101710 km für Eisen, für Eisen also nur etwa die halbe Geschwindigkeit der eigenen Messungen [2]. Sie gibt den Messungen von Fizeau und Gounelle zwar weit größeres Gewicht als den amerikanischen Messungen von Walker, Mitchell und Gould, hält ihnen aber vor, den verzögernden Einfluss der Ladung nicht berücksichtigt zu haben [2]. Da auch diese Ladungsverzögerung die Differenz nicht erklärt, ist die von Fizeau gefundene Verschiedenheit der Geschwindigkeit der Elektrizität in Eisen und Kupfer dort ausdrücklich noch nicht als konstatiert anzusehen [2]. Der im Kosmos berichtete Unterschied gilt also in der späteren Darstellung nicht als erwiesen [1][2].",
+ "key_points": [
+  {
+   "point": "Nein: Der Unterschied zwischen Eisen und Kupfer gilt nach den späteren Messungen noch nicht als konstatiert.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Kosmos: Die Versuche von Fizeau und Gounelle (Paris, April 1850) entfernen sich von Wheatstones und Walkers Resultaten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kosmos: Die Versuche zeigen auffallende Unterschiede der Leitung durch Eisen und Kupfer.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Später: Fizeau und Gounelle fanden in Telegraphenleitungen 177792 km für Kupfer und 101710 km für Eisen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Später: Ihre Messungen wiegen schwerer als die amerikanischen, berücksichtigen aber die Ladungsverzögerung nicht.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Messungen von Fizeau und Gounelle zur Fortpflanzungsgeschwindigkeit der Elektrizität in Eisen- und Kupferdrähten",
+ "person_names": [],
+ "rationale": "Astronomy and the physics of the earth (Humboldt's Kosmos, 1850, citing the Paris experiments of Fizeau and Gounelle on the velocity of electricity in iron and copper wires) rest on the physical sciences; the later electrical treatise reassesses the same experiments against its own telegraph-line measurements, so the target side is reached only through the event."
+}

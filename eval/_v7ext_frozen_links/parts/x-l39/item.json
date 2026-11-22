@@ -1,0 +1,123 @@
+{
+ "slot_id": "x-l39",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Darstellung des Paralogismus der rationalen Seelenlehre in einer Logik der 1810er Jahre, nach der Modi des Selbstbewusstseins zu Verstandesbegriffen von einem Objekte gemacht werden, von der Bewertung dieses Paralogismus der rationalen Psychologie in den 1820er Jahren, die Kants Begriff des Ich verwirft und sich auf Fichte beruft?",
+ "answer": "Hegels «Wissenschaft der Logik» von 1816 stellt den Paralogismus der rationalen Seelenlehre so dar, dass Modi des Selbstbewusstseins im Denken zu Verstandesbegriffen von einem Objekte gemacht werden und das Ich denke als ein denkendes Wesen, als Ding an sich, genommen wird [1]. Daraus werde unberechtigt abgeleitet, dass Ich eine Substanz, ein qualitativ Einfaches, ein Eins und von räumlichen und zeitlichen Dingen unabhängig existierend sei [1]. Die «Psychologie als Wissenschaft» von 1824 wirft Kant dagegen vor, er schiebe die Schuld des Irrtums der rationalen Psychologie auf einen Paralogismus, der schwerlich einen der sorgfältigeren Denker täuschen könne [2]. Mit der Angabe eines Paralogismus, dessen sich niemand schuldig mache, sei nichts gewonnen, und Kant habe den Begriff des Ich nicht richtig gefasst [3]. Für dessen Untersuchung würdigt die Schrift ausdrücklich das Verdienst Fichtes [3]. In den 1810er Jahren erscheint der Paralogismus also als Fehlschluss, der das Ich denke zur Substanz macht, in den 1820er Jahren dagegen als ein Irrtum, den kein sorgfältiger Denker begeht und dessen Ursache in Kants eigenem Ich-Begriff liegt [1][2][3].",
+ "steps": [
+  {
+   "question": "Worin besteht nach der Darstellung einer Logik der 1810er Jahre der Paralogismus, den die rationale Seelenlehre begehe, wenn Modi des Selbstbewusstseins zu Verstandesbegriffen von einem Objekte gemacht werden?",
+   "answer": "Der Paralogismus besteht darin, dass Modi des Selbstbewusstseins im Denken zu Verstandesbegriffen von einem Objekte gemacht werden und das Ich denke als ein denkendes Wesen, als Ding an sich, genommen wird; daraus werde unberechtigt abgeleitet, dass Ich eine Substanz, ein qualitativ Einfaches, ein Eins und von räumlichen und zeitlichen Dingen unabhängig existierend sei.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Der Paralogismus, den die rationale Seelenlehre begehe, bestehe nun darin, daß Modi des Selbstbewußtseins im Denken, zu Verstandesbegriffen als von einem Objekte gemacht"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "daß Ich eine Substanz, ferner ein qualitativ einfaches, und ein Eins, und ein von den räumlichen und zeitlichen Dingen unabhängig existierendes sei"
+    }
+   ],
+   "constraints": [
+    [
+     "Paralogism"
+    ],
+    [
+     "rationale Seelenlehre",
+     "rationalen Seelenlehre"
+    ],
+    [
+     "Modi"
+    ],
+    [
+     "Verstandesbegriff"
+    ]
+   ]
+  },
+  {
+   "question": "Wie bewertet eine psychologische Schrift der 1820er Jahre, die sich auf Fichte beruft, Kants Rückführung des Irrtums der rationalen Psychologie auf einen Paralogismus, und was hält sie Kants Begriff des Ich vor?",
+   "answer": "Kant schiebe die Schuld des Irrtums der rationalen Psychologie auf einen Paralogismus, der schwerlich einen sorgfältigen Denker täuschen könne und dessen sich niemand schuldig mache, so dass mit seiner Angabe nichts gewonnen sei; Kant habe den Begriff des Ich nicht richtig gefasst, und Fichte habe auf den Weg seiner Untersuchung geholfen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "So nun auch schiebt er die Schuld des Irrtums in der rationalen Psychologie auf einen Paralogismus, der wohl schwerlich fähig sein oder gewesen sein möchte, irgend Jemanden unter den besseren und sorgfältigeren Denkern zu täuschen."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Mit der Angabe eines Paralogismus aber, dessen sich Niemand schuldig macht, ist hier gar nichts gewonnen"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Es kann gar nicht zugegeben werden, dass Kant den Begriff des Ich richtig gefaßt habe."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Dieser Begriff ist der Anfangspunkt einer weitläufigen Untersuchung, auf deren Bahn uns Fichte geholfen hat"
+    }
+   ],
+   "constraints": [
+    [
+     "Paralogism"
+    ],
+    [
+     "Fichte"
+    ],
+    [
+     "rationale Psychologie",
+     "rationalen Psychologie"
+    ],
+    [
+     "Begriff des Ich"
+    ]
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die Darstellung des Paralogismus aus den 1810er Jahren und seine Bewertung in den 1820er Jahren?",
+   "answer": "In den 1810er Jahren erscheint der Paralogismus als Fehlschluss der rationalen Seelenlehre, die das Ich denke als Ding an sich zur Substanz macht; in den 1820er Jahren gilt er als ein Irrtum, den kein sorgfältiger Denker begeht, so dass sein Nachweis nichts gewinnt und der Mangel in Kants eigenem Begriff des Ich liegt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "common_topic": "Kants Paralogismus der rationalen Seelenlehre, in einer Logik dargestellt und in einer Psychologie kritisiert",
+ "person_names": [
+  "Kant",
+  "Fichte"
+ ],
+ "rationale": "The strong RELATES_TO link from systematic philosophy to the theoretical psychology of mind and soul is crossed by one concept-event: Kant's paralogism of rational psychology (Ich denke -> soul as substance), presented in Hegel's logic of 1816 and judged by the later psychology of 1824, which rejects it and invokes Fichte; the target side is reached only through the paralogism, Fichte and the Ich concept, never by its title or author.",
+ "key_points": [
+  {
+   "point": "1810er Jahre: Paralogismus der rationalen Seelenlehre, Modi des Selbstbewusstseins werden zu Verstandesbegriffen von einem Objekte gemacht.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Daraus werde unberechtigt abgeleitet, dass Ich Substanz, einfach, Eins und von Raum und Zeit unabhängig sei.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1820er Jahre: Der Paralogismus könne keinen sorgfältigen Denker täuschen; seine Angabe gewinne nichts.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "1820er Jahre: Kant habe den Begriff des Ich nicht richtig gefasst; Fichte habe die Untersuchung vorangebracht.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Unterschied: Fehlschluss der Seelenlehre (1810er) gegenüber Mangel in Kants eigenem Ich-Begriff (1820er).",
+   "cites": [
+    1,
+    2,
+    3
+   ]
+  }
+ ]
+}

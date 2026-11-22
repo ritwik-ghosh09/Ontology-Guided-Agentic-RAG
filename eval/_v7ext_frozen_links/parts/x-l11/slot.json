@@ -1,0 +1,54 @@
+{
+ "slot_id": "x-l11",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__3_systematic-instruction",
+  "construction-and-technology__0_architecture-and-building"
+ ],
+ "question_type": "Komplexes Schließen",
+ "event": "Der Erdbohrer und sein verlängerbares Gestänge: Bohrversuche nach Lagerstätten und Untersuchung des Baugrunds",
+ "anchor_terms": [
+  [
+   "Erdbohrer",
+   "Bergbohrer"
+  ],
+  [
+   "Gestänge"
+  ],
+  [
+   "Hohlbohrer"
+  ],
+  [
+   "Schraubenmutter"
+  ],
+  [
+   "Stange",
+   "Verlängerung"
+  ]
+ ],
+ "linking_entity": "Erdbohrer",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "technical-handbooks__3_systematic-instruction": [
+   "dta_corpus/Wissenschaft/wirtschaft/baumstark_encyclopaedie_1835.md"
+  ],
+  "construction-and-technology__0_architecture-and-building": [
+   "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md"
+  ]
+ },
+ "max_chunks": 6,
+ "boolean_negative": false,
+ "chunks": {
+  "technical-handbooks__3_systematic-instruction": [
+   "dta_corpus/Wissenschaft/wirtschaft/baumstark_encyclopaedie_1835.md#71"
+  ],
+  "construction-and-technology__0_architecture-and-building": [
+   "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#124",
+   "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#125"
+  ]
+ }
+}

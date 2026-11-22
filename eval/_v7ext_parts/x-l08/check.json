@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "technical-handbooks__1_technical-and-applied-knowledge",
+   "side": "source",
+   "seeds": [
+    "technical-handbooks"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 3,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "construction-and-technology__1_engineering-and-technical-inventions",
+   "side": "target",
+   "seeds": [
+    "technical-handbooks"
+   ],
+   "direction": "effects",
+   "def_rank": 8,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 3,
+   "n_files": 4,
+   "parent_mass": 0.0551,
+   "vec_rank": 33
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "5a98ad6ee0f33b52b327d97cc8935162"
+}

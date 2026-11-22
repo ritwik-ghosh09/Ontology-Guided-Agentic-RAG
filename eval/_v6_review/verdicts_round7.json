@@ -1,0 +1,286 @@
+{
+ "diag-68820c0e92": {
+  "question": "Welches Werk wird in der Schrift von 1887 zitiert, wenn der römische Bürgemeister gemeint ist, den die Übersetzung von 1696 als Urheber der lebenslangen Strafe der Catilina-Verschwörer nennt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Cicero; Tönnies zitiert 'p. Mil.' (Pro Milone) für das Gesetz des Gewissens. 'Am Leben gestraft' heißt hingerichtet, nicht 'lebenslang'.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Falsche Prämisse ('lebenslange Strafe' — 'am Leben gestraft' bedeutet die Todesstrafe) und Abkürzung: Tönnies nennt Cicero selbst, K2 beantwortet die Frage allein."
+ },
+ "diag-42121dd56c": {
+  "question": "Inwiefern deuten die Musterung der französischen Armee bei Arras in der Postzeitung von 1668 und die erwartete neue Kampagne im Frühjahr 1669 auf die Instabilität der diplomatischen Lage an der Grenze zu Spanien hin?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1668: der König will seine Armee bei Arras mustern lassen, Condé an die Grenze, 8000 Mann schützen die eroberten Orte, der König will alle befestigten Orte behalten und verlangt Cambrai statt Binche, Ath und Aelst — das erschwert die Ratifikation des Aachener Friedens. 1669: Grenzkommission in Lille tagt noch, doch man erwartet gegen den Frühling neuen Krieg (große Macht zu Wasser und Land, 5000 Engländer erwartet, 4000 Spanier in Ostende). Folgerung: der Friede war unsicher.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-b3eb2e986c": {
+  "question": "Wie lässt sich anhand der Berichte von 1832 und 1840 der Wandel des politischen Status von Napoleon erklären, der von der Verfolgung seiner Gegner zur staatlichen Ehrung seiner Asche führte?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1832: nur ein Nachrufsatz (Mackintosh verteidigte Peltier gegen Bonapartes Verfolgungen); 1840: Thiers setzt die Beisetzung bei den Invaliden mit dynastischen Rücksichten und Hinweis auf bonapartistische Umtriebe durch.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Kein gemeinsames Thema: Napoleon ist 1832 nur eine Nebenbemerkung in einem Nachruf; der 'Wandel seines politischen Status' und die 'Stärkung der nationalen Identität' sind erfunden."
+ },
+ "diag-d39a1e953a": {
+  "question": "Wie begründete Paracelsus in der Schrift von 1893 die Jatrochemie als Gegenentwurf zur Alchemie, und wie definierte Woyts in seinem Werk von 1737 das daraus abgeleitete Konzept des Alkahest?",
+  "names": [
+   "Paracelsus",
+   "Woyts"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1893 (Beck): Paracelsus als Prophet der Jatrochemie bekämpfte die Goldmacherkunst, um die lebensverlängernde Chemie anzupreisen; die Wissenschaft stieg dadurch nicht wesentlich, aber Apotheker mussten Chemie lernen; der Metallurgie stand er fern. 1737 (Woyts): Alkahest = allgemeines Solvens, das jeden Körper ohne Schaden seiner Kräfte in einen Saft bringt, 'wie Paracelsus und Helmont wollen'; Woyts bezweifelt, dass es ihn gibt, da kein Gefäß ihn hielte.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Paracelsus 'begründete' nichts in der Schrift von 1893 — sie berichtet über ihn; und dass der Alkahest aus der Jatrochemie 'abgeleitet' sei oder 'als Extraktionsprinzip weiterlebte', sagt kein Text. Neue Frage etwa: Wie stellt die Eisengeschichte von 1893 Paracelsus' Verhältnis zu Alchemie und Jatrochemie dar, und wie beschreibt Woyts' Lexikon von 1737 den Alkahest, den es auf Paracelsus und Helmont zurückführt? Gold mit Becks Urteil (Apotheker mussten Chemie lernen, Metallurgie blieb unberührt) und Woyts' Zweifel (kein Gefäß könne ihn halten); Schluss ohne erfundene Ableitung."
+ },
+ "main-a105b5a1f8": {
+  "question": "Welche spezifische Leistung ordnet J. Victor Carus in seiner Schrift von 1872 jener Philosophie zu, die Wolfgang Menzel in seiner Geschichte der deutschen Literatur von 1828 als dasjenige System beschreibt, das berufen war, die gesonderten Wege der Spekulation und der Naturerfahrung zu vereinigen?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Schellings Naturphilosophie; Carus: ihr anregender Einfluss beruht darauf, dass sie der erste Versuch war, empirische Tatsachen philosophisch zu ordnen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Carus nennt 'die sogenannte Naturphilosophie Schelling's und Oken's' selbst, die Beschreibung der Frage passt nur auf sie — K2 beantwortet die Frage allein."
+ },
+ "main-dc379bd2c5": {
+  "question": "Welche Haltung gegenüber dem öffentlichen Ruhm und der Verehrung durch Zeitgenossen nimmt der Dichter ein, dessen Sonett VII der Gegenstand einer Lektion von Menagius im Nutzbares, galantes und kurioses Frauenzimmer‑Lexikon von 1715 ist, wenn man die Analyse in der Schrift Italienische Renaissance von 1860 betrachtet?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Petrarca; Burckhardt: genießt den Weihrauch, hält ihn später für nichtig, will Ruhm bei der Nachwelt, verbittet ihn sich bei den Zeitgenossen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung (Burckhardt nennt Petrarca selbst; nur ihm wird eine Haltung zum Ruhm zugeschrieben) und kein Thema in K1 (nur ein bibliographischer Hinweis auf Menages Vorlesung)."
+ },
+ "main-504aa54181": {
+  "question": "Wie verhält sich Grotius' juristische Definition der Freiheit in der Schrift von 1868 zu seiner Flucht aus Löwenstein in der Chronik von 1629?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1629: Grotius, gewesener Pensionär zu Rotterdam, nach über zwei Jahren Haft auf Löwenstein in einer Bücherkiste von seiner Frau nach Gorcum gebracht, dann als Maurer verkleidet nach Antwerpen. 1868 (Stein): persönliche Freiheit als absolute Grenze der Staatsgewalt, libertas personalis vs. civilis, gegen das jus feudale. Spannung: der Theoretiker der unantastbaren persönlichen Freiheit war selbst Staatsgefangener.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-e2ff0a48e1": {
+  "question": "Wie verknüpft Heerens Bericht über Wallensteins Siege 1626-1628 in seinem Werk von 1809 mit Micraelijes Chronik von 1639 die kaiserliche Dominanz mit der brandenburgischen Furcht und der schwedischen Invasion?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Heeren: Mansfeld bis Ungarn getrieben (1626), Ostseeländer bis auf Stralsund (1628). Micraelius: Aufgebot in Brandenburg aus Furcht vor Wallenstein und Kosaken; Gustav Adolf erobert Livland und rückt nach Litauen — das ist der polnische Krieg, keine Invasion Deutschlands.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "teilweise"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Falsche Prämisse: die 'schwedische Invasion' bei Micraelius ist der Feldzug in Livland und Litauen; die Gold-Antwort erfindet, Wallensteins Siege hätten die Protestanten in schwedische Arme getrieben und so Gustav Adolfs Invasion ermöglicht."
+ },
+ "main-6f77f01e52": {
+  "question": "Wie wurde Jakob Böhmes theologisches Erbe in Houston Stewart Chamberlains Schrift von 1899, in Philipp Jacob Speers theologischen Bedenken von 1702 und in Karl Gutzkows Drama von 1835 jeweils dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Chamberlain: Böhme als anmutigster Mystiker ('Allhier liegt dem Mosi der Deckel vor den Augen'), das Herz als wahre Kirche; den 'Schandfleck' Hölle sagt Chamberlain selbst. Spener 1702: nur eine Inhaltsangabe ('Jacob Böhme. Verlangen der Gewißheit über ihn'). Gutzkow: Vaterschaft Gottes ein dunkles Tal (Böhme), Licht durch den Sohn.",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "falsch",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Das Dokument von 1702 trägt das Thema nicht (nur eine Zeile im Inhaltsverzeichnis, die Gold-Antwort deutet daraus eine 'kritische Haltung'), und Schritt 1 schreibt Chamberlains eigenes Urteil über die Hölle Böhme zu."
+ },
+ "main-b66d4394dd": {
+  "question": "Wie wird Andreas Gryphius in seinem Trauerspiel von 1659, in der historischen Abhandlung von 1824 und in der kritischen Dichtkunst von 1730 dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1659: Widmung und Titel des Papinian, eine Laetus-Szene; 1824 (K. O. Müller): Arion und die sikyonische Tragödie — Gryphius kommt nicht vor; 1730: Gottsched nennt CHRISTIAN Gryphius als ersten Kritiker des Schwulstes.",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "falsch",
+   "schritt_3": "falsch"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Kein gemeinsames Thema: die Abhandlung von 1824 erwähnt Gryphius nicht, und Gottsched spricht von Christian, nicht Andreas Gryphius."
+ },
+ "main-833fa399df": {
+  "question": "Wie unterschied sich die Begründung des Kulturkampfes in der Marburger Zeitung von 1908 von der ideologischen Einordnung in der Schrift von 1874?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1908: Bismarck sah im Zentrum eine Mobilmachung der römischen Kirche und begann den Kulturkampf in Preußen, um den polnischen Umtrieben den ultramontanen Beistand zu entziehen (Aufhebung der katholischen Abteilung 1871, Schulaufsichtsgesetz). 1874 (Pfleiderer): Kosmopolitismus und Patriotismus als Fahnen beider Lager, unter dem Banner des Kosmopolitismus kämpft die Internationale schwarzer und roter Observanz; ein Wendepunkt der Geschichte.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

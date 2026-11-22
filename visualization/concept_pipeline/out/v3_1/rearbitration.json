@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-10-04T19:08:17+00:00",
+  "pipeline_version": "3.1",
+  "retired": true,
+  "reason": "order-balanced protocol: a single-order re-ask is position-biased evidence; direction disputes are resolved by the six order-balanced samples",
+  "n_flips": 0,
+  "n_winnable": 0,
+  "n_temporal_dead": 0,
+  "n_recovered": 0,
+  "flips": [],
+  "recovered_edges": []
+}

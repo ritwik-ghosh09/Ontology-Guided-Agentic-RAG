@@ -1,0 +1,104 @@
+{
+ "slot_id": "x-s01",
+ "reasoning_type": "comparison",
+ "question": "Schildern der Kosmos mit den Beobachtungen über Falaise und Caen und das Handbuch der Mineralogie mit dem Spott der Zeitungen über den Maire und dem Ministerauftrag die Feuerkugel von Aigle bei unterschiedlichen Himmelsverhältnissen?",
+ "steps": [
+  {
+   "question": "Welche astronomischen Beobachtungen einer Feuerkugel über Falaise und Caen bei reinem Himmel und des Steinregens bei Aigle schildert der dritte Band des Kosmos in seiner Geschichte der Himmelserscheinungen?",
+   "answer": "Der Kosmos beschreibt eine große Feuerkugel, die über Alençon, Falaise und Caen bei ganz reinem Himmel gesehen wurde. Bei Aigle folgten Explosionen und der Fall heißer, sichtbar dampfender Meteorsteine.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Feuerkugel"
+    ],
+    [
+     "Falaise"
+    ],
+    [
+     "Caen"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Eine große Feuerkugel, die sich vonSO nach NW bewegte, wurde um 1 Uhr Nachmittags in Alencon, Falaise und Caen bei ganz reinem Himmel gesehen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Es fielen zugleich auf einer elliptischen Bodenfläche, deren große Achse vonSO nach NW 1,2 Meile Länge hatte, viele Meteorsteine, von welchen der größte nur 171/2 Pfund wog."
+    }
+   ]
+  },
+  {
+   "question": "Welche Himmelsverhältnisse beim Steinfall von Aigle und welche Reaktionen von Zeitungen und Minister schildert das Handbuch der Mineralogie, das Mineralien anhand von Kristallformen sowie physikalischen und chemischen Eigenschaften systematisch bestimmt?",
+   "answer": "Die Feuerkugel erschien aus heiterem Himmel und gestaltete sich zu einer kleinen Wolke; die Zeitungen verspotteten den meldenden Maire und der Minister entsandte den Physiker erst später.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Minister"
+    ],
+    [
+     "Zeitungen"
+    ],
+    [
+     "Spott",
+     "belustigten"
+    ],
+    [
+     "Aigle"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "während die Zeitungen sich über den Maire des Ortes, der es offiziell nach Paris meldete, belustigten, und der Minister der Aufklärung erst nach 2 Monaten am 26ten Juni den Physiker Biot an Ort und Stelle sandte."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "der Minister der Aufklärung erst nach 2 Monaten am 26ten Juni den Physiker Biot an Ort und Stelle sandte."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "eine 30 Meilen weit sichtbare Feuerkugel erschien aus heiterem Himmel"
+    }
+   ]
+  },
+  {
+   "question": "Schildern der Kosmos mit den Beobachtungen über Falaise und Caen und das Handbuch der Mineralogie mit dem Spott der Zeitungen über den Maire und dem Ministerauftrag die Feuerkugel von Aigle bei unterschiedlichen Himmelsverhältnissen?",
+   "answer": "Nein: Beide schildern die Feuerkugel bei klarem Himmel.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Der Kosmos berichtet von einer großen Feuerkugel über Falaise und Caen bei ganz reinem Himmel [1]. Das Handbuch der Mineralogie schildert ebenfalls eine Feuerkugel aus heiterem Himmel, die sich anschließend zu einer kleinen Wolke gestaltete [2]. Die Werke unterscheiden sich damit beim Himmelszustand der zunächst sichtbaren Feuerkugel nicht [1][2]. Der Spott der Zeitungen über den Maire und die spätere Entsendung des Physikers betreffen dagegen die öffentliche und amtliche Reaktion auf den Steinfall [2].",
+ "key_points": [
+  {
+   "point": "Der Kosmos nennt ganz reinen Himmel über Falaise und Caen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Das Handbuch beschreibt die Feuerkugel ebenfalls aus heiterem Himmel.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Angaben zum Himmelszustand stimmen überein.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Spott der Zeitungen und späterer Ministerauftrag betreffen die Rezeption.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Steinfall von L'Aigle (26. April 1803)",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

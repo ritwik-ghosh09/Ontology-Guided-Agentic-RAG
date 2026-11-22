@@ -1,0 +1,59 @@
+{
+ "slot_id": "x-l17",
+ "mode": "link",
+ "parents": [
+  "metallurgy-and-technical-processes",
+  "construction-and-technology"
+ ],
+ "children": [
+  "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Herstellung und Einteilung des Probiergewichts: Mark, Lot, Quintlein, Pfenninggewicht",
+ "anchor_terms": [
+  [
+   "Probiergewicht",
+   "Probier-Gewicht",
+   "Probiergewichte"
+  ],
+  [
+   "Pfenninggewicht",
+   "Pfennig-Gewicht"
+  ],
+  [
+   "Mark"
+  ],
+  [
+   "Lot"
+  ],
+  [
+   "Quentchen",
+   "Quintlein",
+   "Quintl"
+  ],
+  [
+   "Heller"
+  ]
+ ],
+ "linking_entity": "Probiergewicht",
+ "linking_entity_kind": "object",
+ "docs": {
+  "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations": [
+   "dta_corpus/Wissenschaft/physica/ercker_aula01_1672.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations": [
+   "dta_corpus/Wissenschaft/physica/ercker_aula01_1672.md#175"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#467"
+  ]
+ }
+}

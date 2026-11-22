@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l50",
+ "mode": "link",
+ "parents": ["letter-based-forced-marriage-tale", "family-and-class-conflicts"],
+ "children": ["letter-based-forced-marriage-tale__0_epistolary-literature", "family-and-class-conflicts__1_inheritance-and-marriage-intrigues"],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Eine junge Frau wird in einem Hurenhaus nach einem Schlaftrunk entehrt: Clarissa Harlowe im Haus der Frau Sinclair und die Bürgerstochter, die ein Leutnant nach dem Ball samt ihrer Mutter in ein Bordell führt",
+ "anchor_terms": [["Schlaftrunk", "Schlaftrünk"], ["Hurenhaus", "Bordell", "scheußlichen Hause"], ["niederträchtig"], ["Weibsleut", "Weibsbild", "Weibsperson"]],
+ "linking_entity": "Schlaftrunk im Hurenhaus",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "letter-based-forced-marriage-tale__0_epistolary-literature": ["dta_corpus/Belletristik/erzaehlung/richardson_clarissa05_1750.md"],
+  "family-and-class-conflicts__1_inheritance-and-marriage-intrigues": ["dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md"]
+ },
+ "max_chunks": 8,
+ "chunks": {
+  "letter-based-forced-marriage-tale__0_epistolary-literature": ["dta_corpus/Belletristik/erzaehlung/richardson_clarissa05_1750.md#132"],
+  "family-and-class-conflicts__1_inheritance-and-marriage-intrigues": ["dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md#91", "dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md#105"]
+ }
+}

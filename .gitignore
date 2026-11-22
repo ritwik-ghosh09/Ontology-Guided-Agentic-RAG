@@ -1,4 +1,5 @@
 .env
+AGENTS.md
 # MCP Memory LevelDB (volatile runtime data)
 # Ignore binary database files, but track JSON exports
 .data/knowledge-graph/
@@ -35,6 +36,9 @@ __pycache__/
 
 # Qdrant local runtime storage (managed by the local container, not source)
 qdrant_storage/
+# local Layer-2 raw-chunk index (ingestion/ingest_raw_chunks.py) + its resume state
+qdrant_l2_storage/
+ingestion/checkpoints/chunks_raw_done.json
 
 # Tooling history
 .specstory/
@@ -45,3 +49,37 @@ dta_corpus/
 # Local ingestion/runtime artifacts
 ingestion/ingestion_checkpoint.json
 fusion_defaults.json
+.pipeline_model.json
+# chat UI runtime state: model probe results + AcademicCloud catalog cache
+.model_health.json
+.academiccloud_models.json
+cerebras_api.txt
+.agents
+.claude
+thesis_figures/
+thesis_skill/
+humanizer/
+.opencode
+AGENTS.md
+
+# Markdown notes and design docs stay local; only the top-level README is
+# published (user, 2026-11-22)
+*.md
+!/README.md
+
+# Runtime state of the chat server / editors
+api/api.pid
+*.pid
+:memory:*
+
+# LaTeX intermediates (compile.sh regenerates them; PDFs are kept)
+thesis-templates-master/build/*.aux
+thesis-templates-master/build/*.bbl
+thesis-templates-master/build/*.bcf
+thesis-templates-master/build/*.blg
+thesis-templates-master/build/*.out
+thesis-templates-master/build/*.run.xml
+thesis-templates-master/build/*.toc
+thesis-templates-master/build/*.lof
+thesis-templates-master/build/*.lot
+thesis-templates-master/build/biber.out

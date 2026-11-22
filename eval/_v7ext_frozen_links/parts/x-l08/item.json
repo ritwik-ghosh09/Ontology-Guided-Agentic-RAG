@@ -1,0 +1,115 @@
+{
+ "reasoning_type": "comparison",
+ "question": "Gilt der Franziskanermönch Berthold Schwarz, der laut der Büchsenmeisterey-Schule beim Zubereiten einer Arznei Salpeter und Schwefel im Mörser entzündete, auch in der späteren Darstellung der Bereitung des Schießpulvers, die das älteste Zeugnis aus Frankreich anführt, als Erfinder?",
+ "common_topic": "Die Erfindung des Schießpulvers und die Gestalt des Berthold Schwarz",
+ "rationale": "The artillery school of the technical-handbook side tells the invention of gunpowder by the monk Berthold Schwarz; the later technology of crafts, on the construction-and-technology side, treats the same story in its chapter on gunpowder making and rejects it as a groundless legend. The question names the source work and the event and reaches the later account only through the invention story.",
+ "steps": [
+  {
+   "question": "Wie kam nach einer Schrift, die praktisches Wissen aus Disziplinen wie Chemie und Ingenieurwesen für Fachpraktiker aufbereitet, der Franziskanermönch Berthold Schwarz beim Zubereiten einer Arznei im Mörser auf das Pulver?",
+   "answer": "Berthold Schwarz, ein in der Medizin bewanderter Franziskanermönch, hatte zu einer Arznei Salpeter und Schwefel in einem mit einem Stein bedeckten Mörser; ein Funke entzündete die Masse und stieß den Stein in die Höhe. Er verfolgte die Sache weiter und ließ schließlich Rohre aus Eisen und Metall gießen, aus denen er schoss.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Mörser"
+    ],
+    [
+     "Arznei"
+    ],
+    [
+     "Franziskaner"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Der war ein Münch gar klug/ im Franziskaner Orden"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "War Berthold Schwarz genannt/ dem auch die Medizin War wissend und bekannt"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Nun auf ein Zeit wollt er/ zurichten ein Arznei/ Hat in einem Mörser schwer/ Salpeter/ und dabei Auch Schwefel/ welches war/ bedeckt mit einem Stein/ Darein fiel ungefähr/ von Feuer ein Fünklein klein/"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Daß er ihm ließ zumal/ bequeme Rhörer gießen Von Eisen und Metall/ aus welchen er täte schießen"
+    }
+   ]
+  },
+  {
+   "question": "Wie beurteilt die spätere Darstellung der Bereitung des Schießpulvers, die das älteste Zeugnis aus Frankreich anführt, die Zuschreibung der Erfindung an Berthold Schwarz?",
+   "answer": "Die Zeit der Erfindung sei noch von niemandem mit Gewissheit bestimmt; die Zuschreibung an einen Deutschen Bartold Schwarz sei eine gemeine, aber grundlose Sage, da man weder seinen Namen noch Stand, Vaterland oder Lebenszeit angeben könne. Das älteste Zeugnis vom Gebrauch des Schießpulvers in Frankreich stamme von 1338.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Berthold",
+     "Bartold"
+    ],
+    [
+     "Frankreich"
+    ],
+    [
+     "Schießpulver"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Zeit der Erfindung unseres Schießpulvers hat noch zur Zeit keiner mit Gewißheit bestimmen können."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Eine gemeine, aber grundlose Sage, schreibt sie einem Deutschen Bartold Schwarz zu"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das älteste Zeugnis vom Gebrauche des Schießpulvers in Frankreich, ist, noch zur Zeit, das vom Jahre 1338."
+    }
+   ]
+  },
+  {
+   "question": "Gilt Berthold Schwarz in beiden Darstellungen als Erfinder des Schießpulvers?",
+   "answer": "Nein: Die Büchsenmeisterey-Schule erzählt seine Erfindung als Tatsache, die spätere Darstellung hält sie für eine grundlose Sage.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "slot_id": "x-l08",
+ "person_names": [],
+ "answer": "Nein. Die Büchsenmeisterey-Schule führt als Erfinder einen klugen Mönch aus dem Franziskanerorden namens Berthold Schwarz ein, der auch in der Medizin bewandert war [1]. Als er eine Arznei zubereiten wollte, hatte er Salpeter und Schwefel in einem mit einem Stein bedeckten Mörser; ein Funke entzündete die Masse und stieß den Stein in die Höhe [1]. Berthold verfolgte die Sache weiter, bis er Rohre aus Eisen und Metall gießen ließ, aus denen er mit Stein, Eisen und Blei schoss [1]. Die Handwerks- und Technologielehre stellt dagegen in ihrem Abschnitt über die Bereitung des Schießpulvers fest, dass niemand die Zeit der Erfindung mit Gewissheit bestimmen könne [2]. Die Zuschreibung an einen Deutschen Bartold Schwarz nennt sie eine gemeine, aber grundlose Sage, weil weder sein Name noch Stand, Vaterland oder Lebenszeit wahrscheinlich anzugeben seien [2]. Als ältestes Zeugnis vom Gebrauch des Schießpulvers führt sie eines aus Frankreich vom Jahre 1338 an [2]. Was die frühere Schrift als Erfindungsgeschichte erzählt, gilt der späteren also nicht als gesichert, sondern als Sage [1][2].",
+ "key_points": [
+  {
+   "point": "Nein: Berthold Schwarz gilt nur in der früheren Schrift als Erfinder.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Büchsenmeisterey-Schule: Franziskanermönch Berthold Schwarz entzündete beim Zubereiten einer Arznei Salpeter und Schwefel im Mörser.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Er ließ danach Rohre aus Eisen und Metall gießen, aus denen er schoss.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Darstellung: Erfindungszeit ungewiss; die Zuschreibung an Bartold Schwarz ist eine grundlose Sage.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Ältestes Zeugnis vom Gebrauch des Schießpulvers: Frankreich, 1338.",
+   "cites": [
+    2
+   ]
+  }
+ ]
+}

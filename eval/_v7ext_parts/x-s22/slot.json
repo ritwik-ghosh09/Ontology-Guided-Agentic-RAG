@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-s22",
+ "mode": "single-hop",
+ "parents": [
+  "classical-heritage"
+ ],
+ "children": [
+  "classical-heritage__0_greek-myth-dramatizations",
+  "classical-heritage__1_greek-history-and-culture"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Odyssee-Nekyia: Sonderstellung des Sehers unter den kraftlosen Schatten und ihre Deutung als Bestätigung homerischer Seelenvorstellungen",
+ "anchor_terms": [
+  [
+   "Teiresias",
+   "Tiresias"
+  ],
+  [
+   "Persefoneia",
+   "Persephone",
+   "Proserpina"
+  ],
+  [
+   "Schatten"
+  ],
+  [
+   "Erebos",
+   "Acheron",
+   "Aidas",
+   "Pluto"
+  ]
+ ],
+ "linking_entity": "Sonderstellung des Tiresias in der Nekyia",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "classical-heritage__0_greek-myth-dramatizations": [
+   "dta_corpus/Belletristik/epos/voss_oduessee_1781.md"
+  ],
+  "classical-heritage__1_greek-history-and-culture": [
+   "dta_corpus/Wissenschaft/theologie/rohde_psyche_1894.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "classical-heritage__0_greek-myth-dramatizations": [
+   "dta_corpus/Belletristik/epos/voss_oduessee_1781.md#190"
+  ],
+  "classical-heritage__1_greek-history-and-culture": [
+   "dta_corpus/Wissenschaft/theologie/rohde_psyche_1894.md#18"
+  ]
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "slot_id": "x-l30",
+ "reasoning_type": "comparison",
+ "question": "Erzeugten Gauß und Weber in Göttingen, deren Epochen der Kosmos neben Faradays Induktionsströmen und Fitzroys Reise auf dem Beagle verzeichnet, die Ströme ihres Telegraphen zwischen dem magnetischen Observatorium und der Sternwarte mit einer galvanischen Batterie?",
+ "steps": [
+  {
+   "question": "Welche Entdeckung Faradays und welche Epochen der Ansichten von Gauß verzeichnet der Kosmos in seiner Übersicht magnetischer Expeditionen, in der auch die Weltreise des Kapitäns Fitzroy auf dem Beagle steht?",
+   "answer": "Der Kosmos verzeichnet 1831 Faradays Induktionsströme, deren Theorie Nobili und Antinori erweitert haben, sowie 1833 und 1839 als zwei wichtige Epochen der ersten Bekanntmachung theoretischer Ansichten von Gauß, darunter die Allgemeine Theorie des Erdmagnetismus von Gauß und Weber.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Fitzroy"
+    ],
+    [
+     "Beagle"
+    ],
+    [
+     "Faraday"
+    ],
+    [
+     "Gauß"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "1831-1836 Cap. Fitzroy in seiner Reise um die Welt auf dem Beagle"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "1831 Faraday's Induktionsströme, deren Theorie Nobili und Antinori erweitert haben"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "1833 und 1839 sind die zwei wichtigen Epochen der ersten Bekanntmachung theoretischer Ansichten von Gauß"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "herausgegeben von Gauß und Weber 1839"
+    }
+   ]
+  },
+  {
+   "question": "Wozu benutzten Gauß und Weber in Göttingen Faradays Entdeckung, und wodurch wurden die Ströme ihres Telegraphen zwischen dem magnetischen Observatorium und der Sternwarte erzeugt?",
+   "answer": "Gauß und Weber in Göttingen nutzten Faradays Entdeckung der Induktion zur Konstruktion eines elektrischen Telegraphen, dessen Ströme nicht durch eine galvanische Batterie, sondern durch Stahlmagnete erzeugt wurden.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Göttingen"
+    ],
+    [
+     "Observatorium"
+    ],
+    [
+     "Sternwarte"
+    ],
+    [
+     "Telegraph"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Gauß und Weber in Göttingen benutzten diese Entdeckung Faraday's zur Konstruktion eines elektrischen Telegraphen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß die elektrischen Ströme nicht durch eine galvanische Batterie, sondern durch Stahlmagnete erzeugt wurden"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "zur telegraphischen Verbindung zwischen dem magnetischen Observatorium in Göttingen und der Sternwarte diente"
+    }
+   ]
+  },
+  {
+   "question": "Nutzten Gauß und Weber demnach eine galvanische Batterie als Stromquelle?",
+   "answer": "Nein: Sie nutzten Faradays Induktion und erzeugten die Ströme mit Stahlmagneten.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Der Kosmos nennt in seiner Übersicht magnetischer Expeditionen und Sternwarten neben der Weltreise des Kapitäns Fitzroy auf dem Beagle auch Faradays Induktionsströme [1]. Er bezeichnet 1833 und 1839 als die zwei wichtigen Epochen, in denen Gauß seine theoretischen Ansichten bekannt machte, darunter die Allgemeine Theorie des Erdmagnetismus von Gauß und Weber [1]. Gauß und Weber in Göttingen benutzten Faradays Entdeckung der Induktion zur Konstruktion eines elektrischen Telegraphen [2]. Dessen Ströme wurden nicht durch eine galvanische Batterie, sondern durch Stahlmagnete erzeugt [2]. Der Telegraph verband das magnetische Observatorium in Göttingen mit der Sternwarte und diente dort von 1833 bis 1844 [2].",
+ "key_points": [
+  {
+   "point": "Nein: Die Ströme des Telegraphen von Gauß und Weber stammten nicht aus einer galvanischen Batterie.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Sie wurden durch Stahlmagnete erzeugt, also durch Faradays Entdeckung der Induktion.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Kosmos: Faradays Induktionsströme stehen in der Übersicht der magnetischen Expeditionen neben Fitzroys Reise auf dem Beagle.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kosmos: 1833 und 1839 sind die Epochen der theoretischen Ansichten von Gauß, die Allgemeine Theorie des Erdmagnetismus erschien mit Weber.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Telegraph verband das Göttinger Observatorium mit der Sternwarte.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Gauß und Weber in Göttingen: Faradays Induktion und der magnetische Telegraph",
+ "person_names": [],
+ "rationale": "Astronomy and the physics of the earth (Humboldt's Kosmos listing magnetic expeditions, observatories and Faraday's induction currents next to Gauss's and Weber's theory) rest on the physical sciences; the telegraph treatise reaches Gauss and Weber only through the same event, their induction telegraph linking the Goettingen observatory with the Sternwarte, run on steel magnets instead of a battery."
+}

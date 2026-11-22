@@ -1,0 +1,92 @@
+{
+ "slot_id": "x-s33",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich der Strafrechtskommentar der 1850er Jahre und das Gaunertum der 1860er Jahre bei Nachschlüsseln und Dietrichen, dem Vorbehalt von Hausbesitzer und Polizeibehörde sowie Kleinpurim und Pumpier als Bezeichnungen für Werkzeuge und Pfandleiher?",
+ "steps": [
+  {
+   "question": "Welche strafrechtlichen Grundsätze erläutert Beselers Kommentar zum preußischen Strafgesetzbuch bei Nachschlüsseln, Dietrichen und Pfandleihern?",
+   "answer": "Schlüsselanfertigung und Abgabe von Nachschlüsseln unterliegen Erlaubnisvorbehalten. Auch gewerbliche Verstöße von Pfandleihern werden genannt.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Genehmigung des Hausbesitzers oder seines Stellvertreters einen Hausschlüssel anfertigen, oder ohne Erlaubnis der Polizeibehörde Nachschlüssel oder Dietriche verabfolgen; 2) Gewerbetreibende, bei denen ein zum Gebrauche in ihrem Gewerbe geeignetes, mit dem Stempel eines inländischen Eichungsamtes nicht versehenes Maß oder Gewicht, oder eine unrichtige Waage vorgefunden wird, oder welche sich einer anderen Übertretung der Vorschriften über die Maaß- und Gewichts-Polizei schuldig machen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "ein Pfandleiher, welcher bei Ausübung seines Gewerbes den darüber gesetzlich erlassenen Anordnungen entgegen handelt."
+    }
+   ],
+   "constraints": [
+    [
+     "Hausbesitz"
+    ],
+    [
+     "Polizeibehörde"
+    ],
+    [
+     "Nachschlüssel"
+    ]
+   ]
+  },
+  {
+   "question": "Wie untersucht Avelallemants historische Darstellung des Gaunertums Geheimsprachen, Nachschlüssel, Dietriche und die Bezeichnung von Geldverleihern als Pumpier?",
+   "answer": "Pumpier/Pompier bedeutet Verleiher oder Pfandleiher. Kleinpurim bezeichnet kleine Einbruchswerkzeuge wie Nachschlüssel und Dietriche.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Pumpier, Pompier, der Verleiher, Pfandleiher; Pumpkeule, ein derber Stock, dessen unteres Ende dicker ist als das obere."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Großpurim sind speziell die größeren Brech- und Stemmeisen; Kleinpurim die Nachschlüssel, Dietriche, Abstecher, Vorleger."
+    }
+   ],
+   "constraints": [
+    [
+     "Kleinpurim"
+    ],
+    [
+     "Pumpier"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich der Strafrechtskommentar der 1850er Jahre und das Gaunertum der 1860er Jahre bei Nachschlüsseln und Dietrichen, dem Vorbehalt von Hausbesitzer und Polizeibehörde sowie Kleinpurim und Pumpier als Bezeichnungen für Werkzeuge und Pfandleiher?",
+   "answer": "Die Texte erschließen denselben Bereich damit aus verschiedenen Perspektiven: rechtliche Kontrolle gewerblicher Handlungen und historische Erklärung einer spezialisierten Geheimsprache.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der Strafrechtskommentar der 1850er Jahre behandelt das Anfertigen von Hausschlüsseln ohne Genehmigung des Hausbesitzers und die Abgabe von Nachschlüsseln oder Dietrichen ohne polizeiliche Erlaubnis als Übertretungen [1]. Daneben nennt er Verstöße von Pfandleihern gegen die für ihr Gewerbe erlassenen Anordnungen [1]. Die Darstellung des Gaunertums der 1860er Jahre erläutert dagegen Pumpier beziehungsweise Pompier als Bezeichnung für Verleiher und Pfandleiher [2]. Kleinpurim bezeichnet dort Nachschlüssel, Dietriche und verwandte Geräte, während Großpurim größere Brech- und Stemmeisen meint [2]. Die Texte erschließen denselben Bereich damit aus verschiedenen Perspektiven: rechtliche Kontrolle gewerblicher Handlungen und historische Erklärung einer spezialisierten Geheimsprache [1][2].",
+ "key_points": [
+  {
+   "point": "Schlüsselanfertigung und Abgabe von Nachschlüsseln unterliegen Erlaubnisvorbehalten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Auch gewerbliche Verstöße von Pfandleihern werden genannt.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Pumpier/Pompier bedeutet Verleiher oder Pfandleiher.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Kleinpurim bezeichnet kleine Einbruchswerkzeuge wie Nachschlüssel und Dietriche.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Nachschlüssel und Dietriche zwischen gewerblichem Strafrecht und historischen Geheimbezeichnungen des Gaunertums",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

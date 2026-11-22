@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "knowledge-systems__1_structural-organization",
+   "side": "sibling",
+   "seeds": [
+    "knowledge-systems"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 3,
+   "parent_mass": 0.15,
+   "vec_rank": 8
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "knowledge-systems__2_hierarchies-of-cognition",
+   "side": "sibling",
+   "seeds": [
+    "knowledge-systems"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 3
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "5f8217976977b8e6625259f6110090e5"
+}

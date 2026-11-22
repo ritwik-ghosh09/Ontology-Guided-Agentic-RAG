@@ -1,0 +1,60 @@
+{
+ "slot_id": "x-l14",
+ "mode": "link",
+ "parents": [
+  "metallurgy-and-technical-processes",
+  "construction-and-technology"
+ ],
+ "children": [
+  "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Der Name Alkali: Suda aus Alicante und Cartagena, gebrannt aus dem Kraut Kali; arabisches al + Kali",
+ "anchor_terms": [
+  [
+   "Alicant"
+  ],
+  [
+   "Cartagena",
+   "Carthagene"
+  ],
+  [
+   "Kali"
+  ],
+  [
+   "Alkali"
+  ],
+  [
+   "Salicornia"
+  ],
+  [
+   "Suda",
+   "Soude",
+   "Sode"
+  ],
+  [
+   "Borde"
+  ]
+ ],
+ "linking_entity": "Herkunft des Namens Alkali aus Kali und der Suda von Alicante",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations": [
+   "dta_corpus/Wissenschaft/medizin/pomet_materialist_1717.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations": [
+   "dta_corpus/Wissenschaft/medizin/pomet_materialist_1717.md#60"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#307"
+  ]
+ }
+}

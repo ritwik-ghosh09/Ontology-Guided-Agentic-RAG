@@ -1,0 +1,44 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md#22",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md",
+  "title": "Neue Rheinische Zeitung – Bericht über den Belagerungszustand, Militärgerichte und die revolutionären Aufstände im Rheinland 1849",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-newspaper__0_historical-newspaper-compilation",
+  "chunk_summary": "Tagesbericht aus Elberfeld: ruhiger Tag, Barrikadenbau und Gerüchte über Truppen",
+  "text": "Es ist nachfolgendes Plakat erschienen: Mitbürger! Um die gesetzliche Ordnung unter dem Banner der Freiheit zu handhaben, haben die Unterzeichneten, da die Behörden unserer Stadt aus ihren Funktionen getreten sind, auf den Wunsch vieler Bürger sich als Sicherheitsausschuß konstituiert. Den Anordnungen desselben, welcher in der Passagierstube des Posthauses für Verwaltungs- und auf dem Rathause für Militärangelegenheiten seine permanenten Sitzungen hält, hat Jeder unbedingt Folge zu leisten. Elberfeld, den 9. Mai 1849. Dr. Höchster. F. W. Hühnerbein. H. P. Schultze. Riotte. H. Hillmann. Körner. J. Römer. E. Bohnstedt. J. Pothmann. Trost von Louisenthal. Der Gemeinderat genehmigt den Sicherheitsausschuß unter der Bedingung, daß demselben vier Mitglieder aus dem Gemeinderat und ein Mitglied der Bürgerschaft beitrete. Aus dem Gemeinderate wurden erwählt: die Gemeindeverordneten Karl Hecker, Schlösser, J. F. Blanke und D. Peters; aus der Bürgerschaft Staatsprokurator Heinzmann. Der Gemeinderat weist die Stadtkasse auf die Anweisung ihrer fünf Mitglieder an, die erforderlichen Geldmittel auszuzahlen."
+ },
+ {
+  "cid": "K1b",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md#23",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md",
+  "title": "Neue Rheinische Zeitung – Bericht über den Belagerungszustand, Militärgerichte und die revolutionären Aufstände im Rheinland 1849",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-newspaper__0_historical-newspaper-compilation",
+  "chunk_summary": "Gründung und Zusammensetzung des Sicherheitsausschusses in Elberfeld",
+  "text": "Die ganze Bürgerschaft wird dringend ermahnt, sich den Anordnungen des Sicherheitsausschusses unbedingt zu fügen, indem er mit dem mitunterzeichneten Beigeordneten die Stelle des Oberbürgermeisters vertretend, alle ihre Funktionen an den Sicherheitsausschuß überträgt. 61 Elberfeld, 12. Mai. Gestern wurde der im Kampfe gebliebene Offizier der 16er mit allen militärischen Ehren von der revolutionären Landwehr zu Grabe gebracht. Das Volk ist großmütig. Es führt Krieg gegen die Lebenden, nicht gegen die Toten. Ein schöner Zug war es auch, daß verschiedene Landwehrmänner, die geladenen Musketen im Arme, hinaus vor die Stadt zogen, um den geschlagenen Soldaten, die seit einem ganzen Tage nichts gegessen hatten, Brot zu bringen. Die Soldaten nahmen das Dargebotene mit dem wärmsten Dank entgegen, und versprachen, nie mehr auf das Volk zielen zu wollen. Das diese Stimmung allmählich unter den Soldaten um sich greift, beweisen die Kanonen und Musketenkugeln, die mehr auf die Dächer der Häuser als auf die Barrikaden gerichtet wurden."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz295b_1849.md#0",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz295b_1849.md",
+  "title": "Außerordentliche Beilage Nr. 295 der Neuen Rheinischen Zeitung – Bericht über Barrikadenkämpfe, Proklamationen und militärische Vorgänge im deutschen Revolutionsjahr",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "1848-49-revolutionary-reportage__0_political-chronicle",
+  "chunk_summary": "Gewaltsamer Soldatenangriff in Elberfeld, Bürgerwehr‑Reaktion und Bau von Barrikaden",
+  "text": "Außerordentliche Beilage zu Nr. 295 der N. Rh. Ztg. Organ der Demokratie. Freitag, 11. Mai 1849. Deutschland. * Köln, 11. Mai. Aus Elberfeld erfahren wir, daß die auf dem Marktplatze aufgestellte Soldateska nach zweimaligem Angriff auf das Volk, mit dem Verluste mehrerer Toten und Verwundeten zurückgeschlagen wurde. Dem Obersten der 16er wurde das Pferd unterm Leibe erschossen; er selbst trug eine gefährliche Verwundung davon. Hauptmann Uttenhoven soll vorn und -- hinten (!), von Kugeln durchbohrt, gefallen sein; man sagt, daß seine eigenen Leute auf ihn gezielt hätten. Der Angriff der Soldaten versetzte Alles in die fürchterlichste Wut. Der größte Teil der Bürgerwehr schlug sich auf die Seite des Volkes An die Stelle des aufgelösten Gemeinderates soll ein Sicherheitsausschuß getreten sein, dem sich auch 4 Mitglieder des früheren Gemeinderats anschlossen. Das Haus des Oberbürgermeisters von Carnap wurde total demoliert; aus dem Mahagonny-Meublement des Hotel von der Heydt wurde eine der wertvollsten Barrikaden gebaut."
+ }
+]

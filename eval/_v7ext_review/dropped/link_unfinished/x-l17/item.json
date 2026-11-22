@@ -1,0 +1,125 @@
+{
+ "slot_id": "x-l17",
+ "reasoning_type": "comparison",
+ "question": "Wie unterschied sich in den 1670er Jahren die Probierkunst der Metallverarbeitung, die Teilgewichte eines Zentners gegen ein Probiergewicht nach Mark, Lot und Quintlein prüft, von der Skalierung des Probiergewichts in den 1770er Jahren nach Pfenninggewicht, Quentchen und Heller?",
+ "steps": [
+  {
+   "question": "Wie prüft die Probierkunst der Metallurgie in den 1670er Jahren bei der Verarbeitung von Erzen und Metallen die Teilgewichte eines Zentners gegen ein Probiergewicht in Mark, Lot und Quintlein?",
+   "answer": "Man wog das Viertel des Zentners gegen ein Probier-Gewicht (Zentner- oder Pfennig-Gewicht) ab und rechnete daraus nach der Regeldetri die Schwere der 16 Pfund: Wenn 25 Pfund am Pfennig-Gewicht eine Mark, 13 Lot und 3 Quintlein wogen, mussten 16 Pfund 19 Lot und einen Heller wiegen. Das Gewicht wurde mit klein gekörntem Kupfer vollendet, und das fertige Probier-Gewicht wurde vom Kleinsten bis zum Größten aufgezogen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Zentner"
+    ],
+    [
+     "Probiergewicht",
+     "Probier-Gewicht"
+    ],
+    [
+     "Quintlein"
+    ],
+    [
+     "Lot"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "wieg solch Viertel Zentner gegen einem Probier-Gewicht"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "wägen am Pfennig-Gewicht ein Mark 13. Lot 3. Quintlein"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so kommen 19. Lot 0 Quintl. 0. Pfennig ein Heller"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "mit klein gekörntem Kupfer vollende dein Gewicht ab"
+    }
+   ]
+  },
+  {
+   "question": "Wie wurde in den 1770er Jahren das Probiergewicht nach Pfenninggewicht, Quentchen und Heller skaliert?",
+   "answer": "Das Probiergewicht nimmt einen Teil des gewöhnlichen Gewichts für das Ganze und teilt ihn wie dieses, so dass die Verhältnisse im Kleinen auch im Großen gelten, wie beim verjüngten Maßstab der Geometer. Bei Silbermünzen ist es entweder Grangewicht oder Pfenninggewicht; das Pfenninggewicht nimmt 256 Richtpfennigteile für die Mark an, die in Lot, Quentchen, Pfennig und Heller geteilt werden.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Probiergewicht"
+    ],
+    [
+     "Pfenninggewicht"
+    ],
+    [
+     "Quentchen"
+    ],
+    [
+     "Heller"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "indem man einen Teil des gewöhnlichen Gewichts für das Ganze annimmt"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "so wie bei dem verjüngten Maßstabe der Geometer"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das Probiergewicht bei den Silbermünzen, ist entweder das Grangewicht, oder das Pfenninggewicht."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "in Lot, Quentchen, Pfennig, Heller geteilt werden"
+    }
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die beiden Zeitpunkte?",
+   "answer": "In den 1670er Jahren ist es eine Werkstattanleitung, die ein Probier-Gewicht durch Abwiegen und Rechnen gegen den Zentner justiert; in den 1770er Jahren wird das Probiergewicht als verjüngter Maßstab des gewöhnlichen Gewichts mit festen Systemen (Grangewicht, Pfenninggewicht) erklärt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Quelle aus den 1670er Jahren gibt eine Werkstattanleitung: Man wiegt das Viertel des Zentners gegen ein Probier-Gewicht ab und berechnet daraus, wie viel 16 Pfund wiegen müssen [1]. Wiegen 25 Pfund am Pfennig-Gewicht eine Mark, 13 Lot und 3 Quintlein, so ergeben sich für 16 Pfund 19 Lot und ein Heller, und das Gewicht wird mit klein gekörntem Kupfer vollendet [1]. Das fertige Probier-Gewicht wird anschließend vom Kleinsten bis zum Größten aufgezogen und nachgeprüft [1]. Die Darstellung aus den 1770er Jahren erklärt das Probiergewicht dagegen als verjüngten Maßstab, der einen Teil des gewöhnlichen Gewichts für das Ganze nimmt und wie dieses teilt, damit die Verhältnisse im Kleinen auch im Großen gelten [2]. Bei Silbermünzen unterscheidet sie Grangewicht und Pfenninggewicht, dessen 256 Richtpfennigteile je Mark in Lot, Quentchen, Pfennig und Heller geteilt werden [2]. Früher stand also das praktische Justieren durch Abwiegen und Rechnen im Vordergrund, später die feste Einteilung des Probiergewichts nach Gran- und Pfenninggewicht [1][2].",
+ "key_points": [
+  {
+   "point": "1670er Jahre: Das Viertel des Zentners wird gegen ein Probier-Gewicht abgewogen und die Schwere der 16 Pfund berechnet.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Beispiel: 25 Pfund wiegen am Pfennig-Gewicht eine Mark 13 Lot 3 Quintlein, 16 Pfund also 19 Lot und einen Heller; vollendet wird mit gekörntem Kupfer.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1770er Jahre: Das Probiergewicht ist ein verjüngter Maßstab des gewöhnlichen Gewichts, dessen Verhältnisse im Kleinen auch im Großen gelten.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Bei Silbermünzen gibt es Grangewicht und Pfenninggewicht; Letzteres teilt 256 Richtpfennigteile je Mark in Lot, Quentchen, Pfennig, Heller.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Unterschied: früher Justieren durch Abwiegen und Rechnen, später feste Einteilung des Probiergewichts.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Das Probiergewicht und seine Einteilung in Mark, Lot, Quintlein und Heller",
+ "person_names": [],
+ "rationale": "The assayer's handbook of the 1670s (source side) teaches how a trial weight is checked against a hundredweight by weighing and computing in marks, lots and quintlein; the technology handbook of the 1770s (target side) describes the same trial weight as a reduced scale in grain or pfennig weight divided into lot, quentchen, pfennig and heller. The target is reached only through the object and the decades, never by its title or author."
+}

@@ -1,0 +1,55 @@
+{
+ "slot_id": "x-l39",
+ "mode": "link",
+ "parents": [
+  "systematic-philosophy",
+  "theoretical-psychology-of-mind-and-soul"
+ ],
+ "children": [
+  "systematic-philosophy__0_logic-and-ontology",
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Kants Paralogismus der rationalen Seelenlehre (Ich denke -> Seele als Substanz): Darstellung in Hegels Logik (1810er) und Kritik in Herbarts Psychologie (1820er)",
+ "anchor_terms": [
+  [
+   "Paralogism"
+  ],
+  [
+   "Kant",
+   "Kants",
+   "Kantische",
+   "Kantischen"
+  ],
+  [
+   "Ich"
+  ],
+  [
+   "rationale Psychologie",
+   "rationalen Psychologie",
+   "rationale Seelenlehre",
+   "rationalen Seelenlehre"
+  ]
+ ],
+ "linking_entity": "Kants Paralogismus der rationalen Psychologie",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "systematic-philosophy__0_logic-and-ontology": [
+   "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "systematic-philosophy__0_logic-and-ontology": [
+   "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md#427"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#111",
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#114"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "slot_id": "x-l43",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "moral-and-religious-instruction__1_moral-theology"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Die Erscheinung des Teufels vor dem heiligen Martin in Gestalt eines gekrönten, purpurgekleideten Königs, der sich als Christus ausgibt (nach Sulpicius Severus)",
+ "anchor_terms": [
+  [
+   "Martin"
+  ],
+  [
+   "Sulpit"
+  ],
+  [
+   "Severus"
+  ],
+  [
+   "Purpur"
+  ],
+  [
+   "Gestank",
+   "stink"
+  ]
+ ],
+ "linking_entity": "Martins Abweisung des falschen Christus",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md"
+  ],
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas04_1695.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md#86"
+  ],
+  "moral-and-religious-instruction__1_moral-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/santa_judas04_1695.md#680"
+  ]
+ }
+}

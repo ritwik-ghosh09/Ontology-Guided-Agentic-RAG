@@ -1,0 +1,121 @@
+{
+ "slot_id": "x-l23",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich Willisens Rolle als Oberkommandeur der schleswig-holsteinischen Armee in den 1850er Jahren, als er die Truppen nach den blutigen Tagen des 24. und 25. Juli würdigte, von seiner Rolle als preußischer Major in den 1830er Jahren, als er über den polnischen Unabhängigkeitskampf schrieb?",
+ "steps": [
+  {
+   "question": "Welche Berichte und Zusammenfassungen militärischer und gesellschaftlicher Vorgänge enthält der Armeebericht des Oberkommandeurs Willisen über die Truppen und die Verluste nach den blutigen Tagen des 24. und 25. Juli?",
+   "answer": "Im vierten Armeebericht bestätigte Willisen, dass der Verlust besonders an Offizieren groß gewesen sei, nannte ihn aber das schönste Zeugnis für die Truppen: Alle Bataillone waren im Feuer, es gab keine Reserve mehr, und der Feind wagte beim Rückzug nicht zu verfolgen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Willisen"
+    ],
+    [
+     "Armeebericht"
+    ],
+    [
+     "Oberkommandeur"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Vierter Armeebericht des Oberkommandeurs Generals Willisen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so schmerzlich aber auch dieser Verlust er ist an sich das schönste Zeugnis für die Truppen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Alle Bataillone, ohne Ausnahme, sind im Feuer gewesen, es gab keine Reserve mehr"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "er wagte nicht, uns zu verfolgen"
+    }
+   ]
+  },
+  {
+   "question": "Was veröffentlichte Willisen laut den Analysen zur Schleswig-Holstein-Krise als Major in einer preußischen Zeitschrift über den polnischen Unabhängigkeitskampf, und was geschah mit seiner Voraussage?",
+   "answer": "Willisen veröffentlichte 1831 im preußischen Militär-Wochenblatt Aufsätze über den damals noch unentschiedenen polnischen Unabhängigkeitskampf, erteilte den polnischen Heerführern Ratschläge und fiel als Major in Ungnade; seine Voraussage, die Russen seien verloren, wenn sie unterhalb Modlin über die Weichsel gingen, traf nicht ein, denn sie taten es und nahmen Warschau.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Willisen"
+    ],
+    [
+     "Major"
+    ],
+    [
+     "polnisch"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "unternahm es Willisen im Jahre 1831"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Aufsätze über den damals noch unentschiedenen polnischen Unabhängigkeitskampf zu veröffentlichen"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Willisen, der damals Major war, fiel in Ungnade."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Willisen nämlich prophezeite: wenn die Russen unterhalb Modelin über die Weichsel gehen, so sind sie verloren."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Sie taten es, u. nahmen bald darauf Warschau, womit der Krieg sein Ende erreichte."
+    }
+   ]
+  },
+  {
+   "question": "Worin unterscheidet sich Willisens Rolle in den 1850er Jahren von der in den 1830er Jahren?",
+   "answer": "In den 1850er Jahren führt er als Oberkommandeur eine Armee im Feld und würdigt ihre Truppen; in den 1830er Jahren schreibt er als Major über einen fremden Krieg, fällt in Ungnade, und seine Voraussage erweist sich als falsch.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Als Oberkommandeur bestätigte Willisen im vierten Armeebericht über die blutigen Tage des 24. und 25. Juli, dass der Verlust besonders an Offizieren groß gewesen sei, nannte ihn aber das schönste Zeugnis für die Truppen [1]. Alle Bataillone seien im Feuer gewesen, eine Reserve habe es nicht mehr gegeben, und der Feind habe beim Rückzug nicht zu verfolgen gewagt [1]. Im Jahr 1831 dagegen veröffentlichte er als Major im preußischen Militär-Wochenblatt Aufsätze über den damals noch unentschiedenen polnischen Unabhängigkeitskampf [2]. Darin erteilte er den polnischen Heerführern Ratschläge und fiel in Ungnade [3]. Seine Voraussage, die Russen seien verloren, wenn sie unterhalb Modlin über die Weichsel gingen, traf nicht ein, denn sie taten es und nahmen bald darauf Warschau [3]. In den 1850er Jahren führt Willisen also selbst eine Armee im Feld und würdigt ihre Truppen, in den 1830er Jahren schreibt er als Major über einen fremden Krieg und irrt sich im Ausgang [1][2][3].",
+ "key_points": [
+  {
+   "point": "1850er: Als Oberkommandeur nennt Willisen den großen Offiziersverlust das schönste Zeugnis für die Truppen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1850er: Alle Bataillone waren im Feuer, es gab keine Reserve mehr, der Feind wagte keine Verfolgung.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1830er: Als Major veröffentlichte er im preußischen Militär-Wochenblatt Aufsätze über den polnischen Unabhängigkeitskampf.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "1830er: Er erteilte den polnischen Heerführern Ratschläge und fiel in Ungnade.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "1830er: Seine Voraussage über die Russen an der Weichsel traf nicht ein; sie nahmen Warschau.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "General Willisen als Oberkommandeur 1850 und als militärischer Schriftsteller 1831",
+ "person_names": [],
+ "rationale": "Source side: Willisen's fourth army report (Idstedt, July 1850); target side: a later issue's biographical series on Willisen (1831 essays on the Polish war), so the two decades are contrasted on one person."
+}

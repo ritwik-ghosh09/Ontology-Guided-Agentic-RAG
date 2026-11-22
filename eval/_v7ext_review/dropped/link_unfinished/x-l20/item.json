@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-l20",
+ "reasoning_type": "compositional",
+ "bridge": "Haftungserklärung",
+ "bridge_description": "jene Erklärung, nach der laut einer Hamburger Meldung vom 7. August die 500 dänischen Gefangenen in der Gewalt Willisens für das verantwortlich seien, was den schleswigischen Angehörigen durch die Dänen geschehe",
+ "question": "Was besagte die Kundmachung des dänischen Kriegsministeriums, derentwegen laut einer Hamburger Meldung vom 7. August General Willisen die 500 dänischen Gefangenen in seiner Gewalt für das verantwortlich erklärte, was den schleswigischen Angehörigen durch die Dänen geschehe?",
+ "steps": [
+  {
+   "question": "Welche Berichte und Zusammenfassungen über militärische und diplomatische Vorgänge nennen aus Hamburg am 7. August, wofür die 500 dänischen Gefangenen in der Gewalt des Generals Willisen verantwortlich sein sollten?",
+   "answer": "General v. Willisen erklärte, dass die in seiner Gewalt befindlichen 500 dänischen Gefangenen für das verantwortlich seien, was den schleswigischen Angehörigen durch die Dänen geschehe.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Willisen"
+    ],
+    [
+     "Hamburg"
+    ],
+    [
+     "Gefangene"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "General v. Willisen erklärt, daß die in seiner Gewalt befindlichen 500 dänischen Gefangenen verantwortlich seien für das, was den schleswigischen Angehörigen durch die Dänen geschehe."
+    }
+   ]
+  },
+  {
+   "question": "Welche Kundmachung des dänischen Kriegsministeriums veranlasste die #1 in den Berichten über Gefangenenfragen und Kriegsvorbereitungen der Schleswig-Holstein-Krise, und was besagte sie über die Behandlung der Gefangenen der schleswig-holsteinischen Armee?",
+   "answer": "Die vom dänischen Kriegsministerium unterzeichnete Kundmachung vom 1. August besagte, dass die schleswig-holsteinische Armee nicht unter dem Schutze des Völkerrechts stehe und ihre in dänische Gefangenschaft geratenden Offiziere, Unteroffiziere und Mannschaften nicht als Kriegsgefangene behandelt würden; Willisen ließ die 500 dänischen Gefangenen dafür haften, dass der Erlass gegen keinen schleswig-holsteinischen Kriegsgefangenen vollzogen werde.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Kriegsministerium"
+    ],
+    [
+     "Gefangene"
+    ],
+    [
+     "Willisen"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Gegenüber der Drohung des dänischen Kriegsministeriums hinsichtlich der Behandlung nichtschleswig =holsteinischer Kriegsgefangener läßt der General v. Willisen folgenden Erlaße veröffentlichen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß die Schleswig=holsteinische Armee nicht unter dem Schutze des Völkerrechts stehe"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "nicht als Kriegsgefangene behandelt werden würden"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "die 500 dänischen Gefangenen, welche bereits in unseren Händen sind, sowie diejenigen, welche noch in unsere Hände fallen sollten, sämtlich dafür haften, daß der dänische Kriegsministerialerlaß vom 1. d. M. gegen keinen Schleswig=holsteinischen Kriegsgefangenen, aus welchem deutschen Lande er auch gebürtig sei, in Vollzug gesetzt werde"
+    }
+   ]
+  }
+ ],
+ "answer": "Die vom dänischen Kriegsministerium unterzeichnete und auf den 1. August datierte Kundmachung besagte, dass die schleswig-holsteinische Armee nicht unter dem Schutze des Völkerrechts stehe [2]. Offiziere, Unteroffiziere und Mannschaften, die in dänische Gefangenschaft gerieten, würden deshalb nicht als Kriegsgefangene behandelt [2]. Laut einer Hamburger Meldung vom 7. August erklärte General Willisen daraufhin, die 500 dänischen Gefangenen in seiner Gewalt seien verantwortlich für das, was den schleswigischen Angehörigen durch die Dänen geschehe [1]. In seinem Erlass aus dem Hauptquartier Rendsburg vom 6. August machte er für den Fall, dass das Aktenstück echt sein sollte, die bereits gefangenen und noch zu machenden dänischen Gefangenen dafür haftbar, dass der Ministerialerlass gegen keinen schleswig-holsteinischen Kriegsgefangenen, gleich aus welchem deutschen Land, vollzogen werde [3].",
+ "key_points": [
+  {
+   "point": "Das dänische Kriegsministerium erklärte in einer Kundmachung vom 1. August, die schleswig-holsteinische Armee stehe nicht unter dem Schutze des Völkerrechts.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Ihre in dänische Gefangenschaft geratenden Offiziere, Unteroffiziere und Mannschaften sollten nicht als Kriegsgefangene behandelt werden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Hamburger Meldung vom 7. August: Willisen erklärt die 500 dänischen Gefangenen verantwortlich für das, was den schleswigischen Angehörigen geschehe.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Willisens Erlass vom 6. August: Die 500 Gefangenen und alle noch folgenden haften dafür, dass der dänische Erlass nicht vollzogen wird.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Willisens Haftungserklärung für die 500 dänischen Gefangenen gegen den dänischen Kriegsministerialerlass vom 1. August 1850",
+ "person_names": [],
+ "rationale": "The source-side wire item (Hamburg, 7 August) gives only Willisen's declaration that the 500 Danish prisoners answer for what happens to Schleswig-Holstein people; the later issue prints the Danish decree it answers and the full text of his proclamation, so the second hop is reached only through the event."
+}

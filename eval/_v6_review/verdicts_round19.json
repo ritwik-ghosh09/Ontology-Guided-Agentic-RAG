@@ -1,0 +1,84 @@
+{
+ "diag-3e46e1a8e4": {
+  "question": "Stellt Tetens in den Philosophischen Versuchen (1777) die Seelenentwicklung als bloße Zusammenfügung konstanter Qualitäten dar, wie es Wundt im Grundriss (1896) tut?",
+  "names": [
+   "Tetens",
+   "Wundt"
+  ],
+  "runs": {
+   "mit_Kontexten": "Wundt 1896 (K1c): die Empfindungsqualitäten bleiben konstant, die Gefühlsqualitäten nehmen zu, und die psychischen Gebilde werden nie durch die Eigenschaften ihrer Elemente erschöpft — es treten neue Eigenschaften hinzu. Tetens 1777: Wachstum der Seele aus den Grundvermögen zum freien Wesen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "falsch",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Dritter Fehlschlag: die Frage unterstellt Wundt eine 'bloße Zusammenfügung konstanter Qualitäten', obwohl K1c gerade das Gegenteil sagt (neue Eigenschaften der Gebilde, zunehmende Gefühlsqualitäten); vorgegebene Formulierung wieder nicht übernommen."
+ },
+ "diag-eb74505752": {
+  "question": "Wie verknüpfen Heine (1772) und Vischer (1847) den Tod Alexanders mit dem Ende der griechischen Kunstblüte, und worin liegt der Unterschied ihrer Begründung?",
+  "names": [
+   "Heine",
+   "Vischer"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Heine 1772: höchste Vollkommenheit bis nach Alexanders Tod (Ol. 114, 2; 324 v. C.), dann Perioden unter den Nachfolgern — Datierung ohne Begründung. Vischer 1847: Griechenland tot, nachdem es erobernd geworden; Scheinfreiheit, Zerfall der Reiche Alexanders; Kürze der Blüte im Wesen (Natursittlichkeit vergänglich wie Jugend).",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-06c695850a": {
+  "question": "Wie wird Alexander von Humboldt in der Gartenlaube von 1854 als Freund und Geistesgröße beschrieben, und wie ordnet Ratzel in seinem Handbuch von 1890 seine spezifische methodische Herangehensweise als 'physikalischer Geograph' im Vergleich zu anderen Pionieren ein?",
+  "names": [
+   "Humboldt",
+   "Ratzel"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Gartenlaube 1854: Karl August zählte Humboldt zu seinen besten Freunden; Humboldt über den geistreichen alten Fürsten; Leopold von Buch als Humboldts Freund. Handbuch 1890: de Candolle (zitiert) nennt Humboldt einen physikalischen Geographen mit dichterischer Vegetationsschilderung, neben de Candolle d. Ä. und Brown.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Verknüpfung nur über den Namen Humboldt: die Gartenlaube-Anekdote (Karl August) hat mit Pflanzengeographie nichts zu tun; zudem ist die Einordnung ein Zitat Alph. de Candolles, nicht Ratzels eigene."
+ }
+}

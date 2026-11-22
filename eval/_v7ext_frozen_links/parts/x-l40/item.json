@@ -1,0 +1,119 @@
+{
+ "slot_id": "x-l40",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Beurteilung von Kants Konstruktion der Materie aus Attraktivkraft und Repulsivkraft in einer Logik der 1810er Jahre von einer psychologischen Schrift der 1820er Jahre, nach der Kohäsion und Dichtigkeit auf einem Gleichgewicht von Attraktion und Repulsion beruhen und die Undurchdringlichkeit ein Wahn ist?",
+ "steps": [
+  {
+   "question": "Wie beurteilt eine Logik der 1810er Jahre Kants Verfahren, die Materie aus Attraktivkraft und Repulsivkraft zu konstruieren, und womit begründet Kant die Repulsion?",
+   "answer": "Kants Verfahren sei im Grunde analytisch, nicht konstruierend: Er setze die Vorstellung der Materie voraus und frage, welche Kräfte dazugehören. Die Attraktivkraft fordere er, weil durch die Repulsion allein keine Materie dasein könnte; die Repulsion leite er aus der Materie ab, weil wir sie uns undurchdringlich vorstellen.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Kants Verfahren ist im Grunde analytisch, nicht konstruierend."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "So fordert er also einesteils die Attraktivkraft darum, weil durch die Repulsion allein, ohne Attraktion, eigentlich keine Materie dasein könnte."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "weil wir uns die Materie undurchdringlich vorstellen"
+    }
+   ],
+   "constraints": [
+    [
+     "Attraktivkraft"
+    ],
+    [
+     "Repulsivkraft"
+    ],
+    [
+     "Konstruktion",
+     "konstruieren"
+    ],
+    [
+     "Kants"
+    ]
+   ]
+  },
+  {
+   "question": "In einer Schrift der 1820er Jahre, die die Psychologie als eigenständige Wissenschaft begründet und sich kritisch mit der Metaphysik auseinandersetzt: Wovon hängen nach ihrer Konstruktion der Materie Kohäsion und Dichtigkeit jeder Materie ab, und was ist die Undurchdringlichkeit?",
+   "answer": "Kohäsion und Dichtigkeit jeder Materie hängen von einem Gleichgewicht zwischen Attraktion und Repulsion ab, das nicht von räumlichen Kräften der einfachen Wesen, sondern von der formalen Notwendigkeit herrührt, dass der äußere Zustand dem inneren entspricht. Jeder Körper ist ein Aggregat einfacher Wesen, und die Undurchdringlichkeit der Materie ist ganz und gar ein Wahn.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Kohäsion und Dichtigkeit jeder Materie hängt ab von einem Gleichgewichte zwischen Attraktion und Repulsion"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Jeder Körper ist anzusehen als ein Aggregat einfacher Wesen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Undurchdringlichkeit der Materie ist ganz und gar ein Wahn"
+    }
+   ],
+   "constraints": [
+    [
+     "Kohäsion"
+    ],
+    [
+     "Dichtigkeit"
+    ],
+    [
+     "Undurchdringlichkeit"
+    ],
+    [
+     "Materie"
+    ]
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die Beurteilung der Materie aus den 1810er Jahren und die aus den 1820er Jahren?",
+   "answer": "In den 1810er Jahren gilt Kants Ableitung der Materie aus Attraktiv- und Repulsivkraft als analytisches Verfahren, das die undurchdringliche Materie voraussetzt; in den 1820er Jahren ist die Undurchdringlichkeit ein Wahn, und Kohäsion und Dichte beruhen auf einem Gleichgewicht von Attraktion und Repulsion zwischen einfachen Wesen.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Hegels «Wissenschaft der Logik» von 1812 nennt Kants Verfahren, die Materie aus Attraktivkraft und Repulsivkraft zu konstruieren, im Grunde analytisch, nicht konstruierend: Kant setze die Vorstellung der Materie voraus und frage, welche Kräfte dazugehören [1]. Die Attraktivkraft fordere er, weil durch die Repulsion allein keine Materie dasein könnte [1]. Die Repulsion leite er daraus ab, dass wir uns die Materie undurchdringlich vorstellen [1]. Die «Psychologie als Wissenschaft» von 1825 lässt Kohäsion und Dichtigkeit jeder Materie von einem Gleichgewicht zwischen Attraktion und Repulsion abhängen [2]. Dieses Gleichgewicht rühre nicht von räumlichen Kräften der einfachen Wesen her, sondern von der formalen Notwendigkeit, dass der äußere Zustand dem inneren entspreche, und die Undurchdringlichkeit der Materie sei ganz und gar ein Wahn [2]. In den 1810er Jahren gilt die undurchdringliche Materie also als Voraussetzung der Kantischen Kräfte, in den 1820er Jahren dagegen als Wahn über Aggregate einfacher Wesen [1][2].",
+ "key_points": [
+  {
+   "point": "1810er Jahre: Kants Konstruktion der Materie aus Attraktiv- und Repulsivkraft ist im Grunde analytisch, nicht konstruierend.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kant fordert die Attraktivkraft, weil Repulsion allein keine Materie ergäbe, und leitet die Repulsion aus der Undurchdringlichkeit ab.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1820er Jahre: Kohäsion und Dichtigkeit hängen von einem Gleichgewicht zwischen Attraktion und Repulsion ab.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "1820er Jahre: Die Undurchdringlichkeit der Materie ist ganz und gar ein Wahn; jeder Körper ist ein Aggregat einfacher Wesen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Unterschied: Die Materie gilt zuerst als undurchdringliche Voraussetzung der Kräfte, später als Wahn über einfache Wesen.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Attraktion und Repulsion bei der Konstruktion der Materie, in Logik und Psychologie",
+ "person_names": [
+  "Kant"
+ ],
+ "rationale": "The strong RELATES_TO link from systematic philosophy to the theoretical psychology of mind and soul is crossed by one conceptual event: Kant's construction of matter from attractive and repulsive force, which Hegel's logic of 1812 judges analytic and which the later psychology of 1825 reworks (equilibrium of attraction and repulsion; impenetrability a delusion); the target side is reached through cohesion, density and impenetrability, never by its title or author."
+}

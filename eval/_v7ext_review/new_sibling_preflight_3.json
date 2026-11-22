@@ -1,0 +1,791 @@
+{
+ "id": "new-variants",
+ "results": [
+  {
+   "sid": "x-s02",
+   "problems": [
+    "step 1 (sibling): sub-theme rank 3/7 among its siblings",
+    "step 1 (sibling): document rank 15/28 in its sub-theme (shortlist 5)",
+    "step 1 (sibling): parent vector rank 12 (> 10)",
+    "step 2 (sibling): sub-theme rank 3/7 among its siblings"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 20,
+     "sib_rank": 3,
+     "n_sib": 7,
+     "pool_rank": 4,
+     "file_rank": 15,
+     "n_files": 28,
+     "parent_mass": 0.15,
+     "vec_rank": 12
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 19,
+     "sib_rank": 3,
+     "n_sib": 7,
+     "pool_rank": 1,
+     "file_rank": 4,
+     "n_files": 42,
+     "parent_mass": 0.15,
+     "vec_rank": 4
+    }
+   ]
+  },
+  {
+   "sid": "x-s02",
+   "problems": [
+    "step 1 (sibling): sub-theme definition rank 32/191 (> 25)",
+    "step 2 (sibling): sub-theme definition rank 45/191 (> 25)",
+    "step 2 (sibling): sub-theme rank 3/7 among its siblings",
+    "step 2 (sibling): parent vector rank 17 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 32,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 3,
+     "file_rank": 5,
+     "n_files": 28,
+     "parent_mass": 0.15,
+     "vec_rank": 10
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 45,
+     "sib_rank": 3,
+     "n_sib": 7,
+     "pool_rank": 3,
+     "file_rank": 3,
+     "n_files": 42,
+     "parent_mass": 0.15,
+     "vec_rank": 17
+    }
+   ]
+  },
+  {
+   "sid": "x-s03",
+   "problems": [
+    "step 2 (sibling): parent vector rank 12 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "historical-events-and-observations__2_current-events",
+     "side": "sibling",
+     "seeds": [
+      "historical-events-and-observations"
+     ],
+     "direction": "none",
+     "def_rank": 12,
+     "sib_rank": 2,
+     "n_sib": 6,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 4,
+     "parent_mass": 0.15,
+     "vec_rank": 10
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+     "side": "sibling",
+     "seeds": [
+      "historical-events-and-observations"
+     ],
+     "direction": "none",
+     "def_rank": 4,
+     "sib_rank": 1,
+     "n_sib": 6,
+     "pool_rank": 1,
+     "file_rank": 3,
+     "n_files": 8,
+     "parent_mass": 0.15,
+     "vec_rank": 12
+    }
+   ]
+  },
+  {
+   "sid": "x-s03",
+   "problems": [
+    "step 1 (sibling): parent vector rank 13 (> 10)",
+    "step 2 (sibling): parent vector rank 12 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "historical-events-and-observations__2_current-events",
+     "side": "sibling",
+     "seeds": [
+      "historical-events-and-observations"
+     ],
+     "direction": "none",
+     "def_rank": 8,
+     "sib_rank": 1,
+     "n_sib": 6,
+     "pool_rank": 3,
+     "file_rank": 1,
+     "n_files": 4,
+     "parent_mass": 0.15,
+     "vec_rank": 13
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+     "side": "sibling",
+     "seeds": [
+      "historical-events-and-observations"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 6,
+     "pool_rank": 1,
+     "file_rank": 2,
+     "n_files": 8,
+     "parent_mass": 0.15,
+     "vec_rank": 12
+    }
+   ]
+  },
+  {
+   "sid": "x-s04",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "comparative-biology__1_systematic-description",
+     "side": "sibling",
+     "seeds": [
+      "comparative-biology"
+     ],
+     "direction": "none",
+     "def_rank": 2,
+     "sib_rank": 1,
+     "n_sib": 5,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 16,
+     "parent_mass": 0.15,
+     "vec_rank": 2
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "comparative-biology__4_cellular-heredity",
+     "side": "sibling",
+     "seeds": [
+      "comparative-biology"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 5,
+     "pool_rank": 2,
+     "file_rank": 4,
+     "n_files": 7,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    }
+   ]
+  },
+  {
+   "sid": "x-s04",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "comparative-biology__1_systematic-description",
+     "side": "sibling",
+     "seeds": [
+      "comparative-biology"
+     ],
+     "direction": "none",
+     "def_rank": 3,
+     "sib_rank": 1,
+     "n_sib": 5,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 16,
+     "parent_mass": 0.15,
+     "vec_rank": 3
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "comparative-biology__4_cellular-heredity",
+     "side": "sibling",
+     "seeds": [
+      "comparative-biology"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 5,
+     "pool_rank": 2,
+     "file_rank": 4,
+     "n_files": 7,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    }
+   ]
+  },
+  {
+   "sid": "x-s07",
+   "problems": [
+    "step 2 (sibling): document rank 6/58 in its sub-theme (shortlist 5)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "local-news-and-advertising-digest__0_local-political-newspaper",
+     "side": "sibling",
+     "seeds": [
+      "local-news-and-advertising-digest"
+     ],
+     "direction": "none",
+     "def_rank": 3,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 1,
+     "file_rank": 5,
+     "n_files": 34,
+     "parent_mass": 0.15,
+     "vec_rank": 2
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "local-news-and-advertising-digest__2_news-compilations",
+     "side": "sibling",
+     "seeds": [
+      "local-news-and-advertising-digest"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 1,
+     "file_rank": 6,
+     "n_files": 58,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    }
+   ]
+  },
+  {
+   "sid": "x-s07",
+   "problems": [
+    "step 1 (sibling): document rank 11/34 in its sub-theme (shortlist 5)",
+    "step 2 (sibling): sub-theme rank 3/4 among its siblings"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "local-news-and-advertising-digest__0_local-political-newspaper",
+     "side": "sibling",
+     "seeds": [
+      "local-news-and-advertising-digest"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 1,
+     "file_rank": 11,
+     "n_files": 34,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "local-news-and-advertising-digest__2_news-compilations",
+     "side": "sibling",
+     "seeds": [
+      "local-news-and-advertising-digest"
+     ],
+     "direction": "none",
+     "def_rank": 13,
+     "sib_rank": 3,
+     "n_sib": 4,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 58,
+     "parent_mass": 0.15,
+     "vec_rank": 4
+    }
+   ]
+  },
+  {
+   "sid": "x-s08",
+   "problems": [
+    "step 1 (sibling): parent vector rank 12 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "legislative-debate-documentation__0_historical-political-and-social-chronicles",
+     "side": "sibling",
+     "seeds": [
+      "legislative-debate-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 4,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 2,
+     "file_rank": 3,
+     "n_files": 10,
+     "parent_mass": 0.15,
+     "vec_rank": 12
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "legislative-debate-documentation__1_international-political-reporting",
+     "side": "sibling",
+     "seeds": [
+      "legislative-debate-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 12,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 2,
+     "file_rank": 5,
+     "n_files": 7,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    }
+   ]
+  },
+  {
+   "sid": "x-s08",
+   "problems": [
+    "step 1 (sibling): sub-theme definition rank 28/191 (> 25)",
+    "step 1 (sibling): parent vector rank 15 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "legislative-debate-documentation__0_historical-political-and-social-chronicles",
+     "side": "sibling",
+     "seeds": [
+      "legislative-debate-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 28,
+     "sib_rank": 2,
+     "n_sib": 4,
+     "pool_rank": 3,
+     "file_rank": 1,
+     "n_files": 10,
+     "parent_mass": 0.15,
+     "vec_rank": 15
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "legislative-debate-documentation__1_international-political-reporting",
+     "side": "sibling",
+     "seeds": [
+      "legislative-debate-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 12,
+     "sib_rank": 1,
+     "n_sib": 4,
+     "pool_rank": 2,
+     "file_rank": 5,
+     "n_files": 7,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    }
+   ]
+  },
+  {
+   "sid": "x-s12",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "knowledge-systems__1_structural-organization",
+     "side": "sibling",
+     "seeds": [
+      "knowledge-systems"
+     ],
+     "direction": "none",
+     "def_rank": 2,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 3,
+     "parent_mass": 0.15,
+     "vec_rank": 8
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "knowledge-systems__2_hierarchies-of-cognition",
+     "side": "sibling",
+     "seeds": [
+      "knowledge-systems"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 6,
+     "parent_mass": 0.15,
+     "vec_rank": 3
+    }
+   ]
+  },
+  {
+   "sid": "x-s12",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "knowledge-systems__1_structural-organization",
+     "side": "sibling",
+     "seeds": [
+      "knowledge-systems"
+     ],
+     "direction": "none",
+     "def_rank": 4,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 3,
+     "parent_mass": 0.15,
+     "vec_rank": 4
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "knowledge-systems__2_hierarchies-of-cognition",
+     "side": "sibling",
+     "seeds": [
+      "knowledge-systems"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 6,
+     "parent_mass": 0.15,
+     "vec_rank": 1
+    }
+   ]
+  },
+  {
+   "sid": "x-s25",
+   "problems": [
+    "step 1 (sibling): document rank 7/40 in its sub-theme (shortlist 5)",
+    "step 1 (sibling): parent vector rank 12 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-event-documentation__0_revolutionary-period-reporting",
+     "side": "sibling",
+     "seeds": [
+      "periodical-event-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 8,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 7,
+     "n_files": 40,
+     "parent_mass": 0.15,
+     "vec_rank": 12
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-event-documentation__2_austrian-political-military-chronicle",
+     "side": "sibling",
+     "seeds": [
+      "periodical-event-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 3,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 12,
+     "parent_mass": 0.15,
+     "vec_rank": 5
+    }
+   ]
+  },
+  {
+   "sid": "x-s25",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-event-documentation__0_revolutionary-period-reporting",
+     "side": "sibling",
+     "seeds": [
+      "periodical-event-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 2,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 3,
+     "n_files": 40,
+     "parent_mass": 0.15,
+     "vec_rank": 5
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-event-documentation__2_austrian-political-military-chronicle",
+     "side": "sibling",
+     "seeds": [
+      "periodical-event-documentation"
+     ],
+     "direction": "none",
+     "def_rank": 3,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 12,
+     "parent_mass": 0.15,
+     "vec_rank": 5
+    }
+   ]
+  },
+  {
+   "sid": "x-s26",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "current-affairs-compilation__0_municipal-news-chronicle",
+     "side": "sibling",
+     "seeds": [
+      "current-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 22,
+     "sib_rank": 2,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 20,
+     "parent_mass": 0.15,
+     "vec_rank": 6
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "current-affairs-compilation__1_public-life-in-austria-hungary",
+     "side": "sibling",
+     "seeds": [
+      "current-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 4,
+     "n_files": 12,
+     "parent_mass": 0.15,
+     "vec_rank": 2
+    }
+   ]
+  },
+  {
+   "sid": "x-s26",
+   "problems": [
+    "step 1 (sibling): sub-theme definition rank 27/191 (> 25)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "current-affairs-compilation__0_municipal-news-chronicle",
+     "side": "sibling",
+     "seeds": [
+      "current-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 27,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 20,
+     "parent_mass": 0.15,
+     "vec_rank": 2
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "current-affairs-compilation__1_public-life-in-austria-hungary",
+     "side": "sibling",
+     "seeds": [
+      "current-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 4,
+     "n_files": 12,
+     "parent_mass": 0.15,
+     "vec_rank": 2
+    }
+   ]
+  },
+  {
+   "sid": "x-s31",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "state-affairs-compilation__0_state-proceedings-compilation",
+     "side": "sibling",
+     "seeds": [
+      "state-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 22,
+     "sib_rank": 2,
+     "n_sib": 3,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 6,
+     "parent_mass": 0.15,
+     "vec_rank": 8
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "state-affairs-compilation__1_political-affairs",
+     "side": "sibling",
+     "seeds": [
+      "state-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 14,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 2,
+     "n_files": 3,
+     "parent_mass": 0.15,
+     "vec_rank": 6
+    }
+   ]
+  },
+  {
+   "sid": "x-s31",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "state-affairs-compilation__0_state-proceedings-compilation",
+     "side": "sibling",
+     "seeds": [
+      "state-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 7,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 6,
+     "parent_mass": 0.15,
+     "vec_rank": 2
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "state-affairs-compilation__1_political-affairs",
+     "side": "sibling",
+     "seeds": [
+      "state-affairs-compilation"
+     ],
+     "direction": "none",
+     "def_rank": 14,
+     "sib_rank": 1,
+     "n_sib": 3,
+     "pool_rank": 1,
+     "file_rank": 2,
+     "n_files": 3,
+     "parent_mass": 0.15,
+     "vec_rank": 6
+    }
+   ]
+  }
+ ]
+}

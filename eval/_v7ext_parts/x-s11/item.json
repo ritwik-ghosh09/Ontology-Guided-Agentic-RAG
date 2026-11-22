@@ -1,0 +1,96 @@
+{
+ "slot_id": "x-s11",
+ "reasoning_type": "comparison",
+ "question": "Beschreiben der Hamburgische Korrespondent beim Befehl an das Kriegsschiff Rupert für Kauffahrer nach Oporto und Lissabon und die Berliner Meldung über das Schicksal Jamaicas nach der Unterredung in Fontainebleau dieselbe militärische Handlung?",
+ "steps": [
+  {
+   "question": "Wie berichtet der Hamburgische Korrespondent in seiner periodischen Zusammenstellung politischer, militärischer und höfischer Ereignisse über englische Kriegsschiffe, Kauffahrer und Vernons Unternehmung von Jamaica aus?",
+   "answer": "Das Kriegsschiff Rupert erhält Befehl zum Geleitschutz für Kauffahrer nach Oporto und Lissabon; von Jamaica aus wird außerdem eine Unternehmung Vernons und Ogles gegen die Spanier gemeldet.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Befehl erhalten, die Kauffahrer zu begleiten, welche nach Oporto und Lissabon gehen sollen."
+    }
+   ],
+   "constraints": [
+    [
+     "Kauffahrer"
+    ],
+    [
+     "Oporto"
+    ],
+    [
+     "Lissabon"
+    ],
+    [
+     "Rupert"
+    ]
+   ]
+  },
+  {
+   "question": "Wie stellt die Berliner periodische Presse in ihrer laufenden Jahreschronik politische, militärische und diplomatische Vorgänge zu England und Spanien dar, insbesondere Gerüchte über die Niederlage Vernons und die Eroberung Jamaicas?",
+   "answer": "Nach dem Bericht zur Unterredung in Fontainebleau werden Nachrichten über die Wegnahme englischer Kauffahrer und über Vernons Niederlage sowie die Eroberung Jamaicas ausdrücklich bezweifelt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Nachricht welche man vor einiger Zeit haben wollen, daß die Spanier eine Menge englische Kauffahrer genommen, ist nicht bekräftiget worden, und man darf an der Wahrheit einer anderen eben so sehr zweifeln, welche ausgebreitet, daß der spanische Admiral Torres den Admiral Vernon geschlagen, und Jamaica erobert hätte."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "und man darf an der Wahrheit einer anderen eben so sehr zweifeln, welche ausgebreitet, daß der spanische Admiral Torres den Admiral Vernon geschlagen, und Jamaica erobert hätte."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Der englische Minister ist zwar nach Fontainebleau gefahren, allein auch gleich nach gehaltener Unterredung, mit dem Herrn Amelot hierher zurück gekehrt."
+    }
+   ],
+   "constraints": [
+    [
+     "Jamaica"
+    ],
+    [
+     "Fontainebleau"
+    ]
+   ]
+  },
+  {
+   "question": "Beschreiben der Hamburgische Korrespondent beim Befehl an das Kriegsschiff Rupert für Kauffahrer nach Oporto und Lissabon und die Berliner Meldung über das Schicksal Jamaicas nach der Unterredung in Fontainebleau dieselbe militärische Handlung?",
+   "answer": "Nein: Die eine Meldung betrifft Geleitschutz, die andere eine bezweifelte Niederlage und Eroberung.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Der Hamburgische Korrespondent gibt den Befehl an das Kriegsschiff Rupert wieder, die Kauffahrer nach Oporto und Lissabon zu begleiten [1]. Die Berliner Meldung nennt im Zusammenhang mit der Unterredung in Fontainebleau dagegen unbestätigte Nachrichten über die Wegnahme englischer Kauffahrer durch Spanier [2]. Ebenso bezweifelt sie die Behauptung, Admiral Torres habe Admiral Vernon geschlagen und Jamaica erobert [2]. Es handelt sich somit um vorgesehenen Geleitschutz einerseits und um einen bezweifelten Sieg mit Eroberung andererseits [1][2].",
+ "key_points": [
+  {
+   "point": "Rupert erhält Befehl zum Geleit der Kauffahrer nach Oporto und Lissabon.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Berliner Meldung nennt die Unterredung in Fontainebleau.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Vernons angebliche Niederlage und die Eroberung Jamaicas werden bezweifelt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Geleitschutz und behauptete Eroberung sind unterschiedliche militärische Handlungen.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Anglo-spanischer Seekrieg: Geleitschutz der Kauffahrer und unbestätigte Nachricht über Vernons Niederlage bei Jamaica",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

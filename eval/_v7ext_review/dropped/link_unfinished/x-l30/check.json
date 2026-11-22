@@ -1,0 +1,53 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+   "side": "source",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 3,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "physical-sciences__1_infrastructure-and-networks",
+   "side": "target",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 5,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 4,
+   "file_rank": 1,
+   "n_files": 12,
+   "parent_mass": 0.0659,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": [
+   "dta_corpus/Gebrauchsliteratur/technik/samter_erfindungen_1896.md#3",
+   "dta_corpus/Gebrauchsliteratur/technik/urbanitzky_electricitaet_1885.md#8",
+   "dta_corpus/Wissenschaft/geschichte/treitschke_geschichte04_1889.md#7"
+  ]
+ },
+ "problems": [
+  "Personenfilter: Keine der genannten Personen (Gauß, Weber, Faraday, Fitzroy) gehört zu K1 (1858), K2 (1866) — weder als Autor noch als dort erwähnte Person; die Pipeline fände dieses Dokument nicht. ENTWEDER nenne zu jedem Beleg-Dokument eine Person, die es kennt (K1 (1858): Alexander von Humboldt; Humboldt | K2 (1866): Dr. W. Siemens; Virchow), ODER nenne in der Frage überhaupt KEINE Person (auch keinen Autor) und bezeichne die Dokumente über Titel, Gattung und Jahr: „Kosmos, oder Entwurf einer physischen Weltbeschreibung“ von 1858, „Die elektrische Telegraphie“ von 1866.",
+  "step 2: 3 other chunks carry all its constraints: ['dta_corpus/Gebrauchsliteratur/technik/samter_erfindungen_1896.md#3', 'dta_corpus/Gebrauchsliteratur/technik/urbanitzky_electricitaet_1885.md#8', 'dta_corpus/Wissenschaft/geschichte/treitschke_geschichte04_1889.md#7']"
+ ],
+ "fingerprint": "62687473f2c39b220f2ab17dc3c4a5e5"
+}

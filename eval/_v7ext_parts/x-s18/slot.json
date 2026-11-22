@@ -1,0 +1,57 @@
+{
+ "slot_id": "x-s18",
+ "mode": "single-hop",
+ "parents": [
+  "emigration-information-resources"
+ ],
+ "children": [
+  "emigration-information-resources__0_california-gold-rush-reporting",
+  "emigration-information-resources__2_emigration-information"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Die Kolonie Santa Cruz am Rio Pardo in Rio Grande do Sul: die Werbung des Herrn Kleudgen mit einer Landschenkung an Familienväter und die Entfernung der Kolonie von der See",
+ "anchor_terms": [
+  [
+   "Santa Cruz",
+   "Santa‑Cruz",
+   "Santa-Cruz"
+  ],
+  [
+   "Pardo"
+  ],
+  [
+   "Jacuhy",
+   "Jacuy"
+  ],
+  [
+   "Kleudgen"
+  ],
+  [
+   "Rio Grande"
+  ],
+  [
+   "Kolonie",
+   "Kolonisten"
+  ]
+ ],
+ "linking_entity": "Kolonie Santa Cruz",
+ "linking_entity_kind": "event",
+ "docs": {
+  "emigration-information-resources__0_california-gold-rush-reporting": [
+   "dta_corpus/Zeitung/ausland/nn_auswandererzeitung046_1852.md"
+  ],
+  "emigration-information-resources__2_emigration-information": [
+   "dta_corpus/Zeitung/ausland/nn_auswandererzeitung037_1852.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "emigration-information-resources__0_california-gold-rush-reporting": [
+   "dta_corpus/Zeitung/ausland/nn_auswandererzeitung046_1852.md#4"
+  ],
+  "emigration-information-resources__2_emigration-information": [
+   "dta_corpus/Zeitung/ausland/nn_auswandererzeitung037_1852.md#8"
+  ]
+ }
+}

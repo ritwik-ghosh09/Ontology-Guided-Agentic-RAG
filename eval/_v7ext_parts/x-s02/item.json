@@ -1,0 +1,110 @@
+{
+ "slot_id": "x-s02",
+ "reasoning_type": "fan-in",
+ "question": "Wie verbinden das medizinische Lexikon und der anatomische Leitfaden die Namen Enterocele, Epiplocele und Sarcocele mit Bruchinhalt, Veränderungen am Peritonaeum und Betasten des Tumors sowie der Unterscheidung zwischen Bubonocele und Oschocele beim Übertritt ins Scrotum?",
+ "steps": [
+  {
+   "question": "Wie erklärt Woyts medizinisch-pharmazeutisches Gazophylacium die Diagnose und Behandlung von Hernien, insbesondere Enterocele, Epiplocele und Sarcocele?",
+   "answer": "Das Lexikon unterscheidet die Bruchformen nach ihrem Inhalt, nennt Veränderungen des Peritonaeums und beschreibt das Betasten zur Unterscheidung der Geschwülste.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Das vornehmste Subjectum oder Glied, welches von den Brüchen angegriffen wird, ist das entweder übel consormirte, oder dilatierte, oder zerrissene Peritonaeum."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Aus obigen unterschiedlichen Ursachen beknmmen die Brüche auch unterschiedliche Namen, so, daß die aus der ersten Ursache entstandene Krankheit Enterocele, oder Hernie intestinales, Darm-Bruch, aus der anderen Epiplocele, oder Hernie Omentales, Netz- Bruch, oder auch Zirbalis, aus der dritten Hydrogele oder Hernie aquosa, Wasser-Bruch, aus der vierten Pnevmatocele oder Hernie ventosa, Wind-Bruch, aus der fünften Sarcocele oder Hernie carnosa, Fleisch- Bruch, aus der sechsten Cirsocele oder Hernie varicosa, Ader-Bruch heißt."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Signa dieser Ursachen kann man aus dem Betasten des Tumoris haben; dann man wird ja wohl die Intestina vom Netz oder Winden, oder Wasser, oder von der Fleischigen, die Ader-Geschwulst, welche beide am Testiculo allein hängen, unterscheiden können."
+    }
+   ],
+   "constraints": [
+    [
+     "Peritonaeum"
+    ],
+    [
+     "Betasten"
+    ],
+    [
+     "Enterocele"
+    ]
+   ]
+  },
+  {
+   "question": "Wie beschreibt Bürgers Candidatus Medicinae in seiner systematischen Darstellung der menschlichen Anatomie die Lage, den Inhalt und die Klassifikation von Hernien wie Enterocele, Epiplocele und Sarcocele?",
+   "answer": "Der Leitfaden unterscheidet die unvollständige Bubonocele neben dem Gemächt von der vollständigen Oschocele im Scrotum und benennt deren Unterarten nach dem Inhalt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Hernie inkomplette oder Bubonocele genannt/ wann das Netz oder Gedärm nicht weiter/ als neben dem Gemächt liegt. 2. Hernie completa, oder Oschocele, wann sie in das Scrotum fallen/ und diese Oschocele hat sechs Species, Als 1. wann die Gedärm hineinfallen/ wird sie Enterocele genannt. 2. Wann das Netz hineingefallen/ wird sie Epiplocele genannt/ wann aber beide zugleich hinein gefallen/ Enteroepiplocele."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Wann ein Fleisch um die Hoden/ und desselben Substanz/ Sarcocele genannt/ oder Fleischbruch."
+    }
+   ],
+   "constraints": [
+    [
+     "Bubonocele"
+    ],
+    [
+     "Oschocele"
+    ],
+    [
+     "Scrotum"
+    ],
+    [
+     "Sarcocele"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verbinden das medizinische Lexikon und der anatomische Leitfaden die Namen Enterocele, Epiplocele und Sarcocele mit Bruchinhalt, Veränderungen am Peritonaeum und Betasten des Tumors sowie der Unterscheidung zwischen Bubonocele und Oschocele beim Übertritt ins Scrotum?",
+   "answer": "Die gemeinsame Klassifikation nach dem Bruchinhalt wird im Gazophylacium durch diagnostische Angaben und im anatomischen Leitfaden durch die Gliederung nach der Lage ergänzt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Das Gazophylacium und der anatomische Leitfaden bezeichnen den Darmbruch als Enterocele, den Netzbruch als Epiplocele und den Fleischbruch als Sarcocele [1][2]. Das Lexikon nennt das fehlgebildete, erweiterte oder zerrissene Peritonaeum als betroffenes Glied und erklärt, durch Betasten ließen sich die unterschiedlichen Inhalte der Geschwulst unterscheiden [1]. Für die damalige Behandlung des Darmbruchs nennt es die Rückverlagerung der Eingeweide und die Verhinderung ihres erneuten Austritts als Ziele [1]. Der anatomische Leitfaden unterscheidet die unvollständige Bubonocele, bei der Netz oder Gedärm neben dem Gemächt liegen, von der vollständigen Oschocele mit Übertritt ins Scrotum [2]. Innerhalb dieser Lageform benennt er die Unterarten nach ihrem Inhalt und nennt für Darm und Netz zusammen die Enteroepiplocele, während auch das Lexikon zusammengesetzte Namen für gemischte Formen vorsieht [1][2]. Die gemeinsame Einteilung nach dem Inhalt wird somit im Lexikon um diagnostische und therapeutische Angaben und im Leitfaden um eine ausdrückliche Gliederung nach der Lage ergänzt [1][2].",
+ "key_points": [
+  {
+   "point": "Enterocele, Epiplocele und Sarcocele bezeichnen Darm-, Netz- und Fleischbruch.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Das Lexikon verbindet Veränderungen des Peritonaeums mit der Unterscheidung des Bruchinhalts durch Betasten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die historischen Behandlungsziele sind Rückverlagerung und Verhinderung erneuten Austritts.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Leitfaden unterscheidet Bubonocele neben dem Gemächt von Oschocele im Scrotum.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Gemischte Formen erhalten zusammengesetzte Namen; Inhalt, Lage und diagnostische Gesichtspunkte ergänzen sich.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Historische Hernienklassifikation nach Inhalt, Lage und diagnostischer Unterscheidung",
+ "person_names": [],
+ "rationale": "The lexical account explains contents and diagnostic differentiation; the surgical account adds incomplete and complete location forms. Both passages are needed for the requested synthesis."
+}

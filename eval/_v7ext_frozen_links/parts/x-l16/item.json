@@ -1,0 +1,127 @@
+{
+ "slot_id": "x-l16",
+ "reasoning_type": "inference",
+ "question": "Wie führten die von Guieysse gebauten schwimmenden Batterien vor Kinburn und Dupuy de Lomes Plan nach einer Geschichte des Eisens zur Panzerfregatte Gloire, und warum verfielen mit dem Baubefehl in Toulon die ungepanzerten Holzschiffe der Verbannung aus der Schlachtflotte?",
+ "steps": [
+  {
+   "question": "Wie führten nach einer Geschichte des Eisens die Erfolge der von Guieysse gebauten schwimmenden Batterien vor Kinburn und Dupuy de Lomes Plan zur Panzerfregatte Gloire, und was begann mit ihrem Stapellauf?",
+   "answer": "Die schwimmenden Batterien Guieysses erzielten bei der Beschießung von Kinburn glänzende Erfolge; daraufhin entstand in Frankreich der Gedanke, auch gepanzerte Kriegsschiffe zu bauen. Ende 1857 legte Dupuy de Lome die Pläne der Panzerfregatte La Gloire vor, deren Bau 1858 zu Toulon begonnen wurde; nach ihrem Stapellauf begann die Epoche der Panzerschiffe und der Eisenpanzerung überhaupt.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Kinburn"
+    ],
+    [
+     "Guieysse"
+    ],
+    [
+     "Dupuy"
+    ],
+    [
+     "Gloire"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "beauftragte 1853 den Ingenieur Guieysse mit dem Bau schwimmender Batterien"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Bei der Beschiessung von Kinburn am 17. Oktober 1854 erzielten die schwimmenden Batterien glänzende Erfolge."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "In Frankreich entstand hierauf der Gedanke, auch gepanzerte Kriegsschiffe zu erbauen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Ende 1857 legte Dupuy de Lome die Pläne der Panzerfregatte La Gloire vor"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Hiermit begann die Epoche der Panzerschiffe und der Eisenpanzerung überhaupt."
+    }
+   ]
+  },
+  {
+   "question": "Was geschah mit den ungepanzerten Holzschiffen, als die Marine-Werft zu Toulon den Befehl zum Bau eines Panzerschiffes nach Dupuy de Lomes Plänen erhielt, und was erwartete man von den neuen Schiffsklassen?",
+   "answer": "Mit dem Befehl an die Marine-Werft zu Toulon im März 1858 verfielen die ungepanzerten Holzschiffe dem Lose der Verbannung aus den Reihen der Schlachtflotte und mussten den neuen Klassen weichen, von denen man bei gleicher Geschwindigkeit und mindestens gleichen nautischen Eigenschaften Schutz gegen feindliche Geschosse erwartete. Frankreich hatte allein die Studien und kostspieligen Versuche abgeschlossen, und die Gloire stand zwei Jahre vor den übrigen Seemächten auf der Helling.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Holzschiffe"
+    ],
+    [
+     "Toulon"
+    ],
+    [
+     "Dupuy"
+    ],
+    [
+     "Gloire"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Anfang März 1858 erhielt die Marine-Werft zu Toulon den Befehl, ein Panzerschiff nach Dupuy de Lome's Plänen auf Stapel zu legen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Mit diesem Tage verfielen die ungepanzerten Holzschiffe dem Lose der Verbannung aus den Reihen der Schlachtflotte"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "von welchen man, bei gleicher Geschwindigkeit und mindestens gleichen nautischen Eigenschaften, Schutz gegen feindliche Geschosse erwartete"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "erhob sich schon die \"Gloire\" auf ihrer Hellig"
+    }
+   ]
+  },
+  {
+   "question": "Warum verfielen die ungepanzerten Holzschiffe der Verbannung aus der Schlachtflotte?",
+   "answer": "Weil die Erfolge der gepanzerten schwimmenden Batterien den Gedanken des Panzerkriegsschiffs hervorbrachten und man von den Panzerschiffen bei gleicher Geschwindigkeit und nautischer Güte Schutz gegen feindliche Geschosse erwartete, den Holzschiffe nicht bieten konnten.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nach der Geschichte des Eisens ließ Napoleon III. durch den Ingenieur Guieysse schwimmende Batterien bauen, die bei der Beschießung von Kinburn glänzende Erfolge, worauf in Frankreich der Gedanke entstand, auch gepanzerte Kriegsschiffe zu bauen [1]. Ende 1857 legte Dupuy de Lome die Pläne der Panzerfregatte La Gloire vor, mit deren Stapellauf die Epoche der Panzerschiffe und der Eisenpanzerung überhaupt begann [1]. Anfang März 1858 erhielt die Marine-Werft zu Toulon den Befehl, ein Panzerschiff nach diesen Plänen auf Stapel zu legen [2]. Mit diesem Tage verfielen die ungepanzerten Holzschiffe dem Lose der Verbannung aus der Schlachtflotte, denn man erwartete von den neuen Schiffsklassen bei gleicher Geschwindigkeit und mindestens gleichen nautischen Eigenschaften Schutz gegen feindliche Geschosse [2]. Die Holzschiffe wurden also verdrängt, weil der aus den Batterieerfolgen erwachsene Panzerschutz einen Vorteil bot, den sie nicht erreichen konnten [1][2].",
+ "key_points": [
+  {
+   "point": "Die schwimmenden Batterien erzielten bei Kinburn glänzende Erfolge; daraufhin kam in Frankreich der Gedanke gepanzerter Kriegsschiffe auf.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Dupuy de Lome legte Ende 1857 die Pläne der Panzerfregatte La Gloire vor; mit ihrem Stapellauf begann die Epoche der Panzerschiffe.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Anfang März 1858 erhielt die Marine-Werft zu Toulon den Befehl, ein Panzerschiff nach Dupuy de Lomes Plänen auf Stapel zu legen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Seit diesem Tage verfielen die ungepanzerten Holzschiffe der Verbannung aus der Schlachtflotte.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Grund: Man erwartete von den Panzerschiffen bei gleicher Geschwindigkeit und nautischer Güte Schutz gegen feindliche Geschosse.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Gloire und der Beginn der Epoche der Panzerschiffe",
+ "person_names": [],
+ "rationale": "The history of iron-making (source side) traces the armoured warship from the floating batteries at Kinburn to Dupuy de Lome's frigate La Gloire, with which the epoch of armoured ships began; the later engineering handbook (target side) tells how the order for that ship at Toulon banished the unarmoured wooden ships from the battle fleet. The target is reached through the Gloire and Dupuy de Lome, never by its title or author."
+}

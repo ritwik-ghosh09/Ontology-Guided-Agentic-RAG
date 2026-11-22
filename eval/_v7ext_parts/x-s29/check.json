@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "regional-historical-accounts__0_regional-newspaper-edition",
+   "side": "sibling",
+   "seeds": [
+    "regional-historical-accounts"
+   ],
+   "direction": "none",
+   "def_rank": 7,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 21,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "regional-historical-accounts__2_european-political-and-military-affairs",
+   "side": "sibling",
+   "seeds": [
+    "regional-historical-accounts"
+   ],
+   "direction": "none",
+   "def_rank": 14,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 2,
+   "n_files": 30,
+   "parent_mass": 0.15,
+   "vec_rank": 10
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "13cd9843fd3166b3859e09e15f4190b6"
+}

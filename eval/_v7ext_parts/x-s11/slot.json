@@ -1,0 +1,50 @@
+{
+ "slot_id": "x-s11",
+ "mode": "single-hop",
+ "parents": [
+  "periodical-report-collection"
+ ],
+ "children": [
+  "periodical-report-collection__0_courtly-military-news-digest",
+  "periodical-report-collection__2_yearbook-of-political-and-military-affairs"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Anglo-spanischer Seekrieg: Geleitschutz der Kauffahrer und unbestätigte Nachricht über Vernons Niederlage bei Jamaica",
+ "anchor_terms": [
+  [
+   "Vernon"
+  ],
+  [
+   "Jamaica",
+   "Jamaika"
+  ],
+  [
+   "Spanier",
+   "Spanischen",
+   "Spanien"
+  ],
+  [
+   "Kauffahrer"
+  ]
+ ],
+ "linking_entity": "Anglo-spanischer Seekrieg und Jamaica",
+ "linking_entity_kind": "event",
+ "docs": {
+  "periodical-report-collection__0_courtly-military-news-digest": [
+   "dta_corpus/Zeitung/politik/hc_540504_1741.md"
+  ],
+  "periodical-report-collection__2_yearbook-of-political-and-military-affairs": [
+   "dta_corpus/Zeitung/politik/nn_berlin059_1740.md"
+  ]
+ },
+ "chunks": {
+  "periodical-report-collection__0_courtly-military-news-digest": [
+   "dta_corpus/Zeitung/politik/hc_540504_1741.md#0"
+  ],
+  "periodical-report-collection__2_yearbook-of-political-and-military-affairs": [
+   "dta_corpus/Zeitung/politik/nn_berlin059_1740.md#2"
+  ]
+ },
+ "max_chunks": 4
+}

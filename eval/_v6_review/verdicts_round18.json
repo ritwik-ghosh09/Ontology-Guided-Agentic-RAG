@@ -1,0 +1,137 @@
+{
+ "diag-3e46e1a8e4": {
+  "question": "Ordnet Wilhelm Wundt in seinem Grundriss von 1896 die Psychologie primär nach einer statischen Systematik an, während Johann Nicolas Tetens in seinen Philosophischen Versuchen von 1777 die Seele ausschließlich als statisches Wesen beschreibt?",
+  "names": [
+   "Wundt",
+   "Tetens"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein. Wundt 1896 will die Psychologie in der durch die Natur des Gegenstandes gebotenen systematischen Anordnung vorführen, behandelt aber ausdrücklich Entwicklung: Partialentwicklungen → Gesamtentwicklung der psychischen Individualität → generelle psychische Entwicklungen (Kinder-, Tier-, Völkerpsychologie). Tetens 1777: die Seele wächst von den Grundvermögen (Fühlen, Vorstellen, Denken, Handeln) zum empfindsamen, denkenden, freien Wesen; Frage Evolution oder Epigenesis.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Abkürzung: das 'Nein' folgt schon aus K2 allein (Tetens beschreibt Entwicklung), Wundts Teil ist irrelevant. 'Statisch' steht in keinem Text, und Wundt ist nicht statisch (K1b: Entwicklungsgeschichte); Schritt 3 widerspricht der Polarität ('Ja, Wundt betont die statische …'). Frage wörtlich: 'Behandeln sowohl Wundt im Grundriss der Psychologie (1896) als auch Tetens in den Philosophischen Versuchen (1777) das Seelenleben als Entwicklung, die von einfachen Anfängen zu höheren Gebilden fortschreitet?' Gold: Ja — Wundt: Partialentwicklungen, Gesamtentwicklung der Individualität, darüber generelle psychische Entwicklungen (Kinder-, Tier-, Völkerpsychologie), neue Eigenschaften der Gebilde über die Elemente hinaus; Tetens: Grundvermögen zum Fühlen, Vorstellen, Denken und Handeln als Keim, aus dem die Seele zum empfindsamen, vorstellenden, denkenden, tätigen und freien Wesen aufwächst; Frage Evolution vs. Epigenesis."
+ },
+ "diag-c4d9c6260a": {
+  "question": "Inwiefern spiegeln Eichendorffs Gedicht 'An die Meisten' (1837) und Prutz' Epigramm 'Sanssouci' (1843) unterschiedliche Haltungen zur Figur des Don Quijoten als Symbol für veralteten Idealismus wider?",
+  "names": [
+   "Eichendorff",
+   "Prutz"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Eichendorff ('An die Meisten', datiert 1810, Gedichte 1837): Freiheit, Ruhm, treue Sitte — das Ritterbild des alten Lebens — zog hohnverlacht als Don Quijote durch die Mitte der Zeitgenossen; der Dichter klagt die Spötter an. Prutz ('Sanssouci. Arie', 1843): 'Deutschland ist nun außer Not: Windmühle hat den Don Quijote' — Spottbild, 'Hauptkapitel aus Cervantes'.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-eb74505752": {
+  "question": "Welche Rolle spielt Alexander der Große für das Ende der griechischen Blüte in Heines Periodisierung (1772) und in Vischers Lehre (1847), und worin unterscheiden sich ihre Begründungen?",
+  "names": [
+   "Vischer",
+   "Heine"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Heine 1772: höchste Vollkommenheit der Kunst bis nach Alexanders Tod (Ol. 114, 2; 324 v. C.), dann Perioden unter den Nachfolgern, Ptolemäern, Seleukiden, Römern — reine Datierung. Vischer 1847: Griechenland ist tot, nachdem es (selbst) erobernd geworden; Scheinfreiheit und Auflösung der Reiche Alexanders ein widerwärtiges Bild; die Kürze der Blüte lag im Wesen der Natursittlichkeit (zufällig, ungarantiert, vergänglich wie Jugend).",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Frage jetzt gut. Gold-Fehler weiterhin: 'Griechenland nach seiner Eroberung tot' und 'Verlust der Freiheit als Ursache' — Vischer sagt, Griechenland sei tot, NACHDEM ES EROBERND GEWORDEN (Griechenland als Eroberer unter Alexander), und die eigentliche Ursache der Kürze liege in ihrem Wesen. Gold wörtlich: 'Heine (1772) setzt die höchste Vollkommenheit der griechischen Kunst bis nach Alexanders des Großen Tod (Olymp. 114, 2; 324 v. C.) an und läßt darauf wechselnde Perioden unter den Nachfolgern Alexanders, den Ptolemäern und Seleukiden und endlich den Römern folgen; Alexanders Tod ist bei ihm nur eine Epochengrenze ohne Begründung. Vischer (1847) sieht in Alexanders Eroberungszug Poesie, erklärt aber: Griechenland ist tot, nachdem es erobernd geworden; die fortdauernde Scheinfreiheit und die Auflösung der Reiche Alexanders seien ein widerwärtiges Bild. Den Grund sieht Vischer im Wesen der Griechen selbst: ihre Natursittlichkeit sei zufällig, ungarantiert und vergänglich wie Jugend. Heine datiert also, Vischer begründet das Ende aus dem Wesen der griechischen Kultur.' Schritt 2 und 3 entsprechend."
+ },
+ "diag-35349fcb8d": {
+  "question": "Wie wurde Louis-Napoleons politische Rolle in der demokratischen Presse von 1848 und 1849 im Kontext seiner Präsidentschaft und der Wahlkämpfe dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1848: absolutistische Blätter ('Presse') rufen jauchzend 'Louis Napoleon Bonaparte wird Präsident der Republik!' — die NRZ deutet das als bezeichnend. 1849: 'Ochse Napoleon' vor seinen Treibern, den Bauern, die nun 700 Deputierte wählen und von jedem verlangen, was Napoleon versprochen und nicht gehalten hat (Steuern, Wucher, Konskription); Italien: Onkel glorreich, Neffe 'schlafmützig, unfranzösisch, ochsig'; Spott über den unbekannten Vizepräsidenten Boulay, 48.000 Fr. verweigert.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-5e3304395b": {
+  "question": "Wie wird Winckelmanns Werk in Sulzers Schrift von 1771 bewertet, und wie reagiert Brunn 1853 auf die damit verbundene Verehrung des Heraklestorso?",
+  "names": [
+   "Sulzer",
+   "Brunn"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Sulzer 1771: Winckelmanns Geschichte der Kunst in jedes Liebhabers Händen, richtigste Nachrichten über Ursprung, Flor und Verfall der Bildkunst. Brunn 1853: der vatikanische Heraklestorso habe durch Michelangelos Bewunderung und Winckelmanns begeisterte Lobrede eine besondere Weihe empfangen; Brunn will diese Bewunderung wesentlich herabstimmen (Vergleich Parthenongiebel, Laokoon).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

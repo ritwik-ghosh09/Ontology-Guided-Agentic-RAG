@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz285ii_1849.md#21",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz285ii_1849.md",
+  "title": "Neue Rheinische Zeitung – Organ der Demokratie: Politische Prozesse, Militärberichte und öffentliche Anzeigen",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "periodical-news-reporting__0_global-events-summary",
+  "chunk_summary": "Fortsetzung des Sieges bei Kolding und Lob an dänische Gegenwehr",
+  "text": "Allein ihre ausdauernde Tapferkeit, das feste Vertrauen auf den Führer Bonin und endlich das ruhige, sichere Schießen unserer Artilleristen, siegte endlich so vollkommen, daß die Schlacht als glänzend gewonnen für uns zu betrachten ist. Die Dänen haben sich teilweise gut geschlagen; besonders ihre blauen Husaren, die aber größtenteils aufgerieben sind, haben ausgezeichneten Mut bewiesen. Ehre auch dem Feind, wenn er es verdient. Die Zahl der Gefangenen, die wir gemacht haben, ist sehr groß, denn fast das ganze 13. Bataillon streckte am Abend freiwillig die Waffen, die Offiziere wurden von unseren Dragonern gefangen. Jetzt stehen unsere Vorposten schon wieder an zwei Stunden nordwärts Kolding und haben heute schon wieder eine dänische Feldwache von 60 Mann gefangen genommen. \" Das nämliche Blatt enthält aus Kiel u. A. folgende Zeilen:\"Die Schlacht bei Kolding hat hier natürlich um so größere Freude erregt, da sie allein von unserer Schleswig-holsteinischen Armee geschlagen worden und diese ohne fremde Hilfe einen so glänzenden Sieg erfochten hat."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz285i_1849.md#37",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz285i_1849.md",
+  "title": "Neue Rheinische Zeitung, Nr. 285 (29. April 1849)",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "periodical-news-reporting__1_european-political-affairs",
+  "chunk_summary": "Bonins Bericht über dänische Kräfte und eigene Fehlentscheidungen bei Kolding",
+  "text": "Wenn die Schleswig-Holsteiner noch immer nicht hieran glauben und dies noch immer nicht einsehen, so sind sie wahrlich wert, daß sie auf eine eklatante Weise angeführt werden. \" So weit der Brief. Die Leser mögen hieraus ersehen, daß nicht bloß wir, sondern auch Andere an Verrat glauben. Den Bonin'schen Bericht über das neue Gefecht bei und in Kolding am 23. d., den ich Ihnen gestern eiligst zusandte, werden Sie erhalten haben. Ein anderer mündlicher Bericht eines leichtverwundeten Fähnrichs, der Kolding den 23., Abends 6 Uhr, verlassen hatte, lautet im Wesentlichen gleichlautend, doch sollen nach ihm nur 9 Bataillone Dänen nebst Artillerie und Kavallerie den Schleswig-Holsteinern gegenübergestanden haben. Zweimal sollen die Deutschen wieder vorgedrungen, aber einmal beinahe ganz aus Kolding hinaus geworfen worden sein. Bei dem zweiten Vordringen ist das 13. dänische Bataillon, etwas über die Hälfte aus Schleswigern bestehend, so zu sagen übergegangen, indem es die Gewehre von sich geworfen, die Flucht ergriffen, auf der Flucht aber von holsteinischen Dragonern gefangen genommen worden."
+ }
+]

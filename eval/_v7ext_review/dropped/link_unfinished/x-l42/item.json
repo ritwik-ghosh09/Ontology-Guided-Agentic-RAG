@@ -1,0 +1,114 @@
+{
+ "slot_id": "x-l42",
+ "reasoning_type": "compositional",
+ "bridge": "Ahasverus",
+ "bridge_description": "jener persische Monarch, der nach der Catechismus-Milch in einer schlaflosen Nacht seine Chronik ablesen ließ",
+ "question": "Was widerfuhr Mardachai und Haman, nachdem sich jener Monarch, der nach der Catechismus-Milch in einer Nacht, als er nicht schlafen konnte, seine Chronik als Bild für die des Himmels-Königs ablesen ließ, aus dem Archiv das Diarium vorlesen ließ, und welcher Nutzen folgt für Kanzleien?",
+ "steps": [
+  {
+   "question": "Welcher persische Monarch ließ sich nach der Catechismus-Milch, einem Katechismus der christlichen Lehre, in einer Nacht, als er nicht schlafen konnte, seine Chronik bringen und ablesen, und wofür steht diese Chronik dort als Bild für Gottes Gedächtnis?",
+   "answer": "Ahasverus: In seiner Chronik stand, wie Mardachai angesagt hatte, dass die zwei Kämmerer Bigthana und Theres dem König nach dem Leben trachteten; ebenso hat der große Himmels-König seine Chronik, sein göttliches unwandelbares Gedächtnis, in dem die Namen seiner Auserwählten und ihre Tränen aufgeschrieben sind.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Chronik"
+    ],
+    [
+     "schlafen"
+    ],
+    [
+     "Himmels-König",
+     "Himmelskönig"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Ahasverus der große Persische Monarch hatte dergleichen Chronik/ die er als er einsmahl in der Nacht nicht wohl schlafen können/ bringen und ablesen lassen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "wie Mardachai hatte angesagt/ daß die zweien Kemper er des Königs Bigthana und Theres getrachtet hatten die Hand an den König Ahasveros zu legen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Also hat auch der große Himmels-König seine Chronik und Denckzedul/ das ist sein Göttliches unwandelbares Gedächtnis"
+    }
+   ]
+  },
+  {
+   "question": "Wie zeigt sich in Gottes Regierung nach der biblischen Esther-Geschichte das Schicksal Mardachais und Hamans, nachdem sich #1 aus dem königlichen Archiv das Diarium vorlesen ließ, und welchen Nutzen für Kanzleien und Gerichte leitet man daraus ab?",
+   "answer": "Weil sich fand, dass Mardachai für die Anzeige der Verschwörung Bigthanas und Theres' noch keine Belohnung erhalten hatte, widerfuhr ihm große Ehre, und der falsche Ankläger Haman wurde an denselben Baum geknüpft, den er Mardachai zugerichtet hatte; mit dem Beispiel der Spartaner, die in ihren Archiven den alten Bund mit den Juden fanden, zeigt es den Nutzen der Aufzeichnungen für eine löbliche Regierung und für Kanzleien, Kammern und Gerichte.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Archiv"
+    ],
+    [
+     "Diarium"
+    ],
+    [
+     "Kanzlei"
+    ],
+    [
+     "Haman"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "lässt aus dem Königlichen Archivo das Diarium und Historien bringen/ und sich daraus vorlesen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "weil sich in der Nachfrage befunden/ daß Mardachai davor noch keine Rekompens geschehen/ widerfährt ihm große Ehre/ aber der Ohrenbläser und falscher Ankläger Haman muß eben an denselben Baum geknüpft werden/ welchen er dem Mardachai zugerichtet"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß sie in ihren alten Schriften befunden/ daß die von Sparta und Juden Brüder sind"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Aus diesen Exempeln ist zusehen/ was vor ein herrlicher Nutzen sei/ zu Führung einer löblichen Regierung/ Administration Rechtens und Gerechtigkeit bei den Kanzleien/ Kammern und Gerichten"
+    }
+   ]
+  }
+ ],
+ "answer": "Nach der Catechismus-Milch ließ sich der persische Monarch Ahasverus, als er in einer Nacht nicht schlafen konnte, seine Chronik ablesen und fand darin, wie Mardachai die Verschwörung der Kämmerer Bigthana und Theres gegen ihn angezeigt hatte [1]. Die Catechismus-Milch macht diese Chronik zum Bild für die Chronik des Himmels-Königs, Gottes unwandelbares Gedächtnis, in dem die Namen der Auserwählten und ihre Tränen aufgeschrieben sind [1]. In der späteren Darstellung lässt sich Ahasverus in derselben schlaflosen Nacht aus dem königlichen Archiv das Diarium und die Historien vorlesen und stößt auf Mardachais Anzeige [2]. Weil sich ergab, dass Mardachai dafür noch keine Belohnung erhalten hatte, widerfuhr ihm große Ehre, und der Ohrenbläser und falsche Ankläger Haman musste an demselben Baum aufgeknüpft werden, den er Mardachai zugerichtet hatte [2]. Zusammen mit dem Beispiel der Spartaner, die in ihren alten Schriften den Bund mit den Juden fanden, dient der Vorgang dort als Beleg für den herrlichen Nutzen der Aufzeichnungen für eine löbliche Regierung, die Rechtspflege und die Kanzleien, Kammern und Gerichte [2]. Dieselbe nächtliche Lesung ist damit einmal Bild für Gottes Gedächtnis, einmal Exempel für den Nutzen der Archive im Regiment [1][2].",
+ "key_points": [
+  {
+   "point": "Ahasverus ließ sich in einer schlaflosen Nacht die Chronik vorlesen und fand Mardachais Anzeige der Verschwörung Bigthanas und Theres'.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Catechismus-Milch: Die Chronik ist Bild für Gottes Gedächtnis, in dem die Namen der Auserwählten stehen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Mardachai, für seine Anzeige noch unbelohnt, erhielt große Ehre.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Haman wurde an dem Baum aufgeknüpft, den er Mardachai zugerichtet hatte.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Nutzen: Aufzeichnungen dienen einer löblichen Regierung und den Kanzleien, Kammern und Gerichten.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Ahasverus' schlaflose Nacht und die Lesung der Chronik (Esther 6)",
+ "rationale": "The Lutheran catechism explanation (source side) uses Ahasverus' sleepless night and the reading of his chronicle as an image of God's memory; the later biblical book of government (target side) retells the same night as an example of the use of archives for chanceries and courts, so the biblical doctrine is carried into moral and political instruction along the INFLUENCES link; the target is reached only through the event (the king is the hidden bridge).",
+ "person_names": []
+}

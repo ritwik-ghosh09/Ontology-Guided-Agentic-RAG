@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "systematic-philosophy__1_theory-of-knowledge",
+   "side": "source",
+   "seeds": [
+    "systematic-philosophy"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 2,
+   "n_files": 5,
+   "parent_mass": 0.15,
+   "vec_rank": 4
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+   "side": "target",
+   "seeds": [
+    "systematic-philosophy"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 5,
+   "file_rank": 2,
+   "n_files": 6,
+   "parent_mass": 0.0205,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "a759c1452eddd58e7a171c88f91c4a46"
+}

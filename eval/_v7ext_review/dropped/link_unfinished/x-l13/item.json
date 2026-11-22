@@ -1,0 +1,117 @@
+{
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Einschätzung der Kettenbrücken in den 1830er Jahren, die sich auf Telfords Versuche mit belasteten Ketten und auf die Hammersmith-Brücke stützt, von der in den 1900er Jahren, als bei Brückenwettbewerben die Frage „Kabel oder Kette“ zu entscheiden war und an die Budapester Kettenbrücke erinnert wurde?",
+ "common_topic": "Die Kettenbrücke in der Brückenbaukunst: Telfords Versuche, Clarks Brücken und die Frage „Kabel oder Kette“",
+ "rationale": "The mechanics handbook (technical-handbook side) builds the theory of chain bridges on Telford's chain experiments and Clark's Hammersmith bridge; the later engineering survey (construction side) recalls Clark's Budapest chain bridge and reports how the bridge competitions weighed cable against chain. The chain bridge links the passages along the ENABLES link; the later work is reached through the chain-bridge question, not by title or author.",
+ "steps": [
+  {
+   "question": "Wie beurteilt ein Handbuch der 1830er Jahre die Kettenbrücken nach Telfords Versuchen mit belasteten Ketten, und wer entwarf die Hammersmith-Brücke?",
+   "answer": "Telfords Versuche von 1814 mit belasteten Ketten bewiesen, dass Kettenbrücken für die größten Spannungen ausführbar seien, dieselbe Sicherheit wie steinerne oder gusseiserne Brücken böten und meist weit weniger kosteten; sie erlauben größere Spannweiten ohne Mittelpfeiler und schnelle Aufstellung. Die Hammersmith-Kettenbrücke über die Themse, 1827 eröffnet, entwarf und baute William Tierney Clark.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Telford"
+    ],
+    [
+     "Hammersmith"
+    ],
+    [
+     "Versuche"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Im Jahre 1814 machte Herr Telford in Verbindung mit den Ingenieurs Donkin, Chapmann und Rennie, dann Hrn. Professor Barlow eine Reihe von Versuchen mit geschmiedeten Eisenstangen und Ketten"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "dass Kettenbrücken für die größten Spannungen ausführbar seien, dass sie dieselbe Sicherheit wie die bisherigen steinernen oder gusseisernen Brücken gewähren, und dass sie in den meisten Fällen einen weit geringeren Kostenaufwand als die letzteren verursachen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Hrn. Clark außerdem für seinen Entwurf und die Bauführung mit 1778 Liv. 16 sh. entschädiget hat"
+    }
+   ]
+  },
+  {
+   "question": "Wie wurde in den 1900er Jahren bei den Brückenwettbewerben die Frage „Kabel oder Kette“ beurteilt, und wie wird dabei an Clarks Kettenbrücke in Budapest erinnert?",
+   "answer": "In Deutschland tritt die Hängebrücke hinter der Bogenbrücke völlig zurück, weil man noch unter dem Eindruck steht, dass Hängebrücken kein langes Leben hatten; die Wettbewerbe brachten aber verbesserte Entwürfe. Hervorragende Fachmänner reden dem Kabel das Wort, weil sich große Spannweiten damit am billigsten und ebenso sicher überbrücken lassen wie mit der Kette, die wesentliche Mehrkosten erfordert. Die alte Kettenbrücke in Budapest, 1840 bis 1849 nach Clarks Plänen gebaut, wurde einst als technisches Weltwunder angestaunt.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Kabel"
+    ],
+    [
+     "Wettbewerb"
+    ],
+    [
+     "Budapest"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Gegenüber der großen Bedeutung, welche in Deutschland das System der Bogenbrücke erlangt hat, tritt jenes der Hängebrücke völlig zurück."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Es hat den Anschein, daß man diesfalls noch zu sehr unter dem Eindrucke vergangener Zeiten"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Hervorragende Fachmänner reden unbedingt dem Kabel das Wort; denn sehr bedeutende Spannweiten können mit dem Kabel am billigsten und ebenso sicher überbrückt werden, wie mit der Kette, welch letztere ganz wesentliche Mehrkosten erfordert."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß die alte Kettenbrücke in Budapest seinerzeit als eine Art technisches Weltwunder angestaunt wurde"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Kettenbrücke wurde in den Jahren 1840 bis 1849 nach den Plänen des englischen Ingenieurs W. T. Clark mit einem Kostenaufwande von 6.24 Millionen Gulden erbaut."
+    }
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die Einschätzungen der Kettenbrücke aus den 1830er und den 1900er Jahren?",
+   "answer": "In den 1830er Jahren gilt die Kettenbrücke als sicher, für die größten Spannungen ausführbar und billiger als Stein- oder Gussbrücken; in den 1900er Jahren gilt die Kette dem Kabel gegenüber als teurer, die Hängebrücke steht in Deutschland hinter der Bogenbrücke zurück, und Clarks Budapester Kettenbrücke erscheint als historisches Wunderwerk.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "slot_id": "x-l13",
+ "person_names": [],
+ "answer": "Das Handbuch der Mechanik berichtet, dass Telford 1814 mit mehreren Ingenieuren und Professor Barlow Versuche mit geschmiedeten Eisenstangen und belasteten Ketten anstellte [1]. Sie bewiesen, dass Kettenbrücken für die größten Spannungen ausführbar seien, dieselbe Sicherheit wie steinerne oder gusseiserne Brücken gewährten und meist weit weniger kosteten [1]. Als Muster beschreibt das Handbuch die 1827 eröffnete Hammersmith-Kettenbrücke, deren Entwurf und Bau William Tierney Clark leitete [1]. Um 1900 tritt dagegen in Deutschland die Hängebrücke hinter der Bogenbrücke völlig zurück, weil man noch unter dem Eindruck steht, dass Hängebrücken früher kein langes Leben hatten [2]. Bei den Brückenwettbewerben war die Frage „Kabel oder Kette“ von einschneidender Bedeutung, und hervorragende Fachmänner gaben dem Kabel den Vorzug, weil es große Spannweiten am billigsten und ebenso sicher überbrückt wie die Kette, die wesentliche Mehrkosten erfordert [2]. Clarks 1840 bis 1849 erbaute Kettenbrücke in Budapest erscheint dort nur noch als einst angestauntes technisches Weltwunder von historischem Interesse [2]. Galt die Kette in den 1830er Jahren als sichere und billige Lösung für große Spannweiten, so gilt sie in den 1900er Jahren gegenüber dem Kabel als teurer [1][2].",
+ "key_points": [
+  {
+   "point": "1830er Jahre: nach Telfords Versuchen sind Kettenbrücken für größte Spannungen ausführbar, sicher und billiger.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Hammersmith-Kettenbrücke (1827) entwarf und baute William Tierney Clark.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1900er Jahre: in Deutschland tritt die Hängebrücke hinter der Bogenbrücke zurück.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Bei den Wettbewerben bevorzugen Fachmänner das Kabel: billiger und ebenso sicher; die Kette kostet mehr.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Clarks Budapester Kettenbrücke (1840–1849) gilt als einstiges technisches Weltwunder.",
+   "cites": [
+    2
+   ]
+  }
+ ]
+}

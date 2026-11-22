@@ -1,0 +1,125 @@
+{
+ "slot_id": "x-l44",
+ "reasoning_type": "inference",
+ "question": "Wie beantwortet die Katechismus-Erklärung, die Straßburg vor Konstantinopel, Rom und Paris begnadigt sieht, die Frage, warum in Tyrus und Sidon nicht solche Wunder geschahen wie in Chorazin und Bethsaida, und was folgt aus Christi Wort, es werde Tyrus und Sidon erträglicher ergehen, später für die höllische Pein der Verdammten?",
+ "steps": [
+  {
+   "question": "Wie legt die lutherische Lehre in einer Katechese zur kirchlichen Praxis dar, warum in Tyrus und Sidon nicht solche Wunder geschahen wie in Chorazin und Bethsaida, und was folgt daraus für die Gnade, die Straßburg vor Konstantinopel, Rom und Paris widerfuhr?",
+   "answer": "Es war Gottes freier Wille, nach dem er einer Stadt vor der anderen Besseres gönnte, ohne eine aus bloßem Hass zu übergehen; Christus selbst kehrte in der Gegend von Tyrus und Sidon ein, und Gott wendet sich von einem Ort ab, der sein Wort zurückweist. Ebenso wurde Straßburg vor Konstantinopel, Rom und Paris begnadigt, nicht um eigenen Verdienstes willen, weshalb die Straßburger zu größerer Dankbarkeit verbunden sind.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Straßburg"
+    ],
+    [
+     "Konstantinopel"
+    ],
+    [
+     "Chorazin",
+     "Chorazim"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "warum in Tyro und Sidon nicht auch solche Wunder geschehen/ wie in Chorazin und Bethsaida?"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Antwort/ es war also Gottes freier Wille/ nach welchem Er einer Stadt vor der anderen Besseres gegönnt/ keine aber absolute aus bloßem Haß und Widerwillen übergangen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Es hat je Christus auch selbst mit seinem Wort/ in der Gegend und Grenzen Tyri und Sidon eingekehrt"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so kehrt Er auch demselben Ort den Rücken/ und wandert anderswohin"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Warum Straßburg für Konstantinopel/ Rom/ Paris angesehen und so hoch begnadiget worden"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Darum dann auch wir Straßburger/ um so viel mehr zu schuldiger Dankbarkeit verbunden/ als größere Barmherzigkeit uns widerfahren"
+    }
+   ]
+  },
+  {
+   "question": "Was folgt aus Christi Wort, es werde Tyrus und Sidon erträglicher ergehen als Chorazin und Bethsaida, für die höllische Pein der Verdammten?",
+   "answer": "Daraus folgt, dass in der höllischen Pein ein Unterschied sein wird: Jedem werden nach Verdienst der Bosheit härtere Strafe und mehr Streiche zuerkannt; öffentliche Verächter des Kreuzes Christi werden ebenso verdammt wie die, die ein ehrbares Leben führten, aber zuletzt ohne Buße und Glauben in verdammlicher Sünde starben, jedoch nicht mit gleicher Pein.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "erträglicher"
+    ],
+    [
+     "höllische"
+    ],
+    [
+     "Bethsaida"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "und härtere Strafe und mehrere Streiche/ nach Verdienst der Bosheit/ jedem zuerkannt sein werden"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Jedoch daß ein Unterschied in der höllischen Pein sein werde/ sagt Christus selbst Matt. 11. v. 22. Es werde Tyro und Sidon erträglicher ergehen/ als Chorazim und Bethsaida"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die jenige/ welche öffentliche Feinde/ Folgere und Verächter des Kreuzes Christi gewesen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "aber zuletzt aus menschlicher Schwachheit/ oder aus Ärgernis/ oder aus Verführung und Sündenlust zur verdammlichen Sünde geraten/ und darin ohne Buße und Glauben weggerafft worden"
+    }
+   ]
+  },
+  {
+   "question": "Wie verhalten sich beide Deutungen desselben Wortes Christi zueinander?",
+   "answer": "Beide lesen aus Matthäus 11 eine ungleiche Behandlung durch Gott: Die Katechismus-Erklärung die ungleiche Austeilung der Gnade nach Gottes freiem Willen, die die Begnadigten zu größerer Dankbarkeit verpflichtet, die spätere Schrift die ungleiche Pein der Verdammten nach dem Maß ihrer Sünde."
+  }
+ ],
+ "answer": "Die Katechismus-Erklärung antwortet auf die Frage, warum in Tyrus und Sidon nicht solche Wunder geschahen wie in Chorazin und Bethsaida, es sei Gottes freier Wille gewesen, nach dem er einer Stadt vor der anderen Besseres gönnte, ohne eine aus bloßem Hass zu übergehen [1]. Christus selbst sei in der Gegend von Tyrus und Sidon eingekehrt, und als gerechter Gott kehre er einem Ort, der sein Wort zurückweise, den Rücken [1]. Mit derselben Antwort erklärt sie, warum Straßburg vor Konstantinopel, Rom und Paris so hoch begnadigt wurde, nämlich nicht um eigenen Verdienstes willen, weshalb die Straßburger zu umso größerer Dankbarkeit verbunden seien [1]. Die spätere Schilderung der Höllenstrafen folgert aus Christi Wort in Matthäus 11, es werde Tyrus und Sidon erträglicher ergehen als Chorazim und Bethsaida, dass in der höllischen Pein ein Unterschied sein werde [2]. Jedem würden nach Verdienst der Bosheit härtere Strafe und mehr Streiche zuerkannt, auch wenn öffentliche Verächter des Kreuzes Christi und Menschen, die zuletzt ohne Buße und Glauben in verdammlicher Sünde starben, gleichermaßen verdammt würden [2]. Dasselbe Wort Christi begründet so einmal die ungleiche Austeilung der Gnade nach Gottes freiem Willen, einmal die ungleiche Pein der Verdammten nach dem Maß ihrer Sünde [1][2].",
+ "key_points": [
+  {
+   "point": "Katechismus-Erklärung: Gottes freier Wille gönnte einer Stadt vor der anderen Besseres, ohne eine aus Hass zu übergehen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Dieselbe Antwort erklärt Straßburgs Begnadigung vor Konstantinopel, Rom und Paris; sie verpflichtet zu größerer Dankbarkeit.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Schrift: Nach Matthäus 11 wird in der höllischen Pein ein Unterschied sein.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Strafe und Streiche richten sich nach dem Verdienst der Bosheit.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Dasselbe Wort Christi begründet ungleiche Gnade und ungleiche Strafe.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Christi Wort über Tyrus und Sidon, Chorazin und Bethsaida (Matthäus 11) als Lehre von ungleicher Gnade und ungleicher Strafe",
+ "rationale": "The Lutheran catechism sermon (source side) reads Matthew 11 (Tyre and Sidon versus Chorazin and Bethsaida) as God's free will in granting grace unequally, applied to Strasbourg; the later description of hell (target side) reads the same word as proof of degrees of punishment, so the doctrine passes into moral instruction along the INFLUENCES link; the target is reached only through the biblical word.",
+ "person_names": []
+}

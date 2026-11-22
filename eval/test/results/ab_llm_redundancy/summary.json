@@ -1,0 +1,2574 @@
+{
+ "reference": "replay",
+ "model": "gpt-oss-120b",
+ "latency_full": {
+  "decompose": {
+   "n": 58,
+   "mean_s": 9.5,
+   "mean_prompt_chars": 2475
+  },
+  "nominate": {
+   "n": 69,
+   "mean_s": 13.0,
+   "mean_prompt_chars": 11165
+  },
+  "arbitrate": {
+   "n": 70,
+   "mean_s": 15.4,
+   "mean_prompt_chars": 7523
+  },
+  "reflect_children": {
+   "n": 70,
+   "mean_s": 13.0,
+   "mean_prompt_chars": 4107
+  },
+  "select_files": {
+   "n": 163,
+   "mean_s": 12.6,
+   "mean_prompt_chars": 5112
+  },
+  "tier1": {
+   "n": 70,
+   "mean_s": 23.6,
+   "mean_prompt_chars": 11983
+  },
+  "tier2": {
+   "n": 140,
+   "mean_s": 25.8,
+   "mean_prompt_chars": 3616
+  }
+ },
+ "arms": {
+  "full": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "71/71",
+   "children_jaccard": 1.0,
+   "graph_files_jaccard": 1.0,
+   "prior_same": "71/71",
+   "prior_jaccard": 1.0,
+   "l2_same": "71/71",
+   "kept_same": "71/71",
+   "final_same": "60/60",
+   "final_set_same": "60/60",
+   "final_jaccard": 1.0,
+   "final_jaccard_min": 1.0,
+   "generator_prompt_same": "60/60",
+   "gold_files_hit": [
+    51,
+    51
+   ],
+   "changed_questions": [],
+   "removed_calls": 0,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "fresh": 58,
+     "replayed": 2
+    },
+    "nominate": {
+     "fresh": 69,
+     "replayed": 2
+    },
+    "arbitrate": {
+     "fresh": 70,
+     "replayed": 1
+    },
+    "reflect_children": {
+     "fresh": 70,
+     "replayed": 1
+    },
+    "select_files": {
+     "fresh": 163,
+     "replayed": 4
+    },
+    "tier1": {
+     "fresh": 70,
+     "replayed": 1
+    },
+    "tier2": {
+     "fresh": 140,
+     "replayed": 2
+    }
+   },
+   "errors": 0
+  },
+  "no_tier1": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "71/71",
+   "children_jaccard": 1.0,
+   "graph_files_jaccard": 1.0,
+   "prior_same": "71/71",
+   "prior_jaccard": 1.0,
+   "l2_same": "71/71",
+   "kept_same": "71/71",
+   "final_same": "60/60",
+   "final_set_same": "60/60",
+   "final_jaccard": 1.0,
+   "final_jaccard_min": 1.0,
+   "generator_prompt_same": "60/60",
+   "gold_files_hit": [
+    51,
+    51
+   ],
+   "changed_questions": [],
+   "removed_calls": 71,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "replayed": 71
+    },
+    "arbitrate": {
+     "replayed": 71
+    },
+    "reflect_children": {
+     "replayed": 71
+    },
+    "select_files": {
+     "replayed": 167
+    },
+    "tier1": {
+     "removed": 71
+    },
+    "tier2": {
+     "replayed": 142
+    }
+   },
+   "errors": 0
+  },
+  "no_tier2": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "71/71",
+   "children_jaccard": 1.0,
+   "graph_files_jaccard": 1.0,
+   "prior_same": "71/71",
+   "prior_jaccard": 1.0,
+   "l2_same": "71/71",
+   "kept_same": "3/71",
+   "final_same": "0/60",
+   "final_set_same": "2/60",
+   "final_jaccard": 0.429,
+   "final_jaccard_min": 0.0,
+   "generator_prompt_same": "0/60",
+   "gold_files_hit": [
+    61,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 10,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Christliche_Theologie-d4f25f81",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 10,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "theologie_landwirtschaft-55c253ca",
+     "set_same": false,
+     "jaccard": 0.269,
+     "added": 13,
+     "dropped": 6,
+     "gold_delta": 1
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": false,
+     "jaccard": 0.75,
+     "added": 5,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatic_News-898b17e7",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 5,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Militaer_Berichterstattung-ee2d06f4",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Asienforschung_Mission-126917f4",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 10,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Naturlehre-4b2da217",
+     "set_same": false,
+     "jaccard": 0.48,
+     "added": 8,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Belletristik-2c7b3fc5",
+     "set_same": false,
+     "jaccard": 0.45,
+     "added": 11,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Handels_und_Wirtschaft-7925c529",
+     "set_same": false,
+     "jaccard": 0.7,
+     "added": 6,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erziehung_und_Oekonomie-9c16f2e7",
+     "set_same": false,
+     "jaccard": 0.231,
+     "added": 14,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Augsburger_Allgemeine-c2a03f7d",
+     "set_same": false,
+     "jaccard": 0.3,
+     "added": 14,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Gebrauchsliteratur_Theologie-bf63c8cb",
+     "set_same": false,
+     "jaccard": 0.3,
+     "added": 14,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Junirevolution_Paris-cd78d0b0",
+     "set_same": false,
+     "jaccard": 0.35,
+     "added": 13,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Zeitung-c58aef7f",
+     "set_same": false,
+     "jaccard": 0.15,
+     "added": 17,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bayerische_Presse-fae7f202",
+     "set_same": false,
+     "jaccard": 0.05,
+     "added": 19,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Militaerische_Auszeichnungen-5aec3e42",
+     "set_same": false,
+     "jaccard": 0.1,
+     "added": 18,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-f0e53271",
+     "set_same": false,
+     "jaccard": 0.95,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematische_Wissenschaften-44e9f5a4",
+     "set_same": false,
+     "jaccard": 0.55,
+     "added": 9,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Belletristik_Erzaehlung-cfee80a5",
+     "set_same": false,
+     "jaccard": 0.15,
+     "added": 17,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Frauenbildung_Gesellschaft-1b6fadbd",
+     "set_same": false,
+     "jaccard": 0.7,
+     "added": 6,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_und_Revolution-16f5bd13",
+     "set_same": false,
+     "jaccard": 0.4,
+     "added": 12,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Theologie_Gebrauchsliteratur-da4b5cfa",
+     "set_same": false,
+     "jaccard": 0.0,
+     "added": 20,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Lutherische_Katechese-e7f53108",
+     "set_same": false,
+     "jaccard": 0.35,
+     "added": 13,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": false,
+     "jaccard": 0.4,
+     "added": 12,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Nachrichtenberichte-73507845",
+     "set_same": false,
+     "jaccard": 0.333,
+     "added": 10,
+     "dropped": 10,
+     "gold_delta": 0
+    },
+    {
+     "id": "Postzeitungen_Chroniken-75548783",
+     "set_same": false,
+     "jaccard": 0.9,
+     "added": 2,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichten-9297755c",
+     "set_same": false,
+     "jaccard": 0.3,
+     "added": 14,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erdgeschichte_und_Sprachursprung-0c3406aa",
+     "set_same": false,
+     "jaccard": 0.35,
+     "added": 13,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Belletristik_Drama-7e54e4b0",
+     "set_same": false,
+     "jaccard": 0.05,
+     "added": 19,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Moralische_Handbuecher-d53ddb79",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 10,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_und_psychologie-2684a0ac",
+     "set_same": false,
+     "jaccard": 0.35,
+     "added": 13,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Bayerische_Presse_Politik-256235ff",
+     "set_same": false,
+     "jaccard": 0.3,
+     "added": 14,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Biblische_Polizey-998fc5cd",
+     "set_same": false,
+     "jaccard": 0.15,
+     "added": 17,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-3c1cba7e",
+     "set_same": false,
+     "jaccard": 0.95,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematik_Abhandlungen-0a7e52be",
+     "set_same": false,
+     "jaccard": 0.375,
+     "added": 11,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reiseliteratur_Belegstellen-857a228c",
+     "set_same": false,
+     "jaccard": 0.05,
+     "added": 19,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Asienforschung_Rein-8076b14c",
+     "set_same": false,
+     "jaccard": 0.25,
+     "added": 15,
+     "dropped": 0,
+     "gold_delta": 2
+    },
+    {
+     "id": "Reformation_Und_Papsttum-8cfce7ef",
+     "set_same": false,
+     "jaccard": 0.95,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Klassische_Dramatik-4e0f559c",
+     "set_same": false,
+     "jaccard": 0.286,
+     "added": 12,
+     "dropped": 8,
+     "gold_delta": 0
+    },
+    {
+     "id": "Naturgeschichte_Biologie-71b2b09e",
+     "set_same": false,
+     "jaccard": 0.65,
+     "added": 7,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Handwerks_Oekonomie-f37faf32",
+     "set_same": false,
+     "jaccard": 0.35,
+     "added": 13,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Indogermanistik_Geschichte-7cc129b8",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 8,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Physiko_Theologie_Lyrik-d22d9d4e",
+     "set_same": false,
+     "jaccard": 0.85,
+     "added": 3,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Kulturgeschichte_Spezialisierung-a62bac04",
+     "set_same": false,
+     "jaccard": 0.3,
+     "added": 14,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bildungsreform_Theorie-014e4701",
+     "set_same": false,
+     "jaccard": 0.7,
+     "added": 6,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Neue_Rheinische_Zeitung-430d2903",
+     "set_same": false,
+     "jaccard": 0.75,
+     "added": 5,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Rechtsgeschichte_Lehrbuch-a39965bb",
+     "set_same": false,
+     "jaccard": 0.048,
+     "added": 19,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Gueter-c282b4c6",
+     "set_same": false,
+     "jaccard": 0.2,
+     "added": 16,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Lebensbeschreibung_Bernds-47f4028d",
+     "set_same": false,
+     "jaccard": 0.4,
+     "added": 12,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_boelsche-ee8d3921",
+     "set_same": false,
+     "jaccard": 0.2,
+     "added": 16,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Ethik_Und_Umgang-78f54d7d",
+     "set_same": false,
+     "jaccard": 0.2,
+     "added": 16,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Marburger_Zeitung-2c6e8c85",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 10,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "deutsche_einheit-223586ec",
+     "set_same": false,
+     "jaccard": 0.45,
+     "added": 11,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-c29067c8",
+     "set_same": false,
+     "jaccard": 0.1,
+     "added": 18,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Algebra_der_Logik-fee4f5fa",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 8,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Buehnenleben_Erinnerungen-48057382",
+     "set_same": false,
+     "jaccard": 0.65,
+     "added": 7,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reise_und_Erinnerung-d98db742",
+     "set_same": false,
+     "jaccard": 0.143,
+     "added": 17,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Belletristik_Erzaehlung-0b8c7d70",
+     "set_same": false,
+     "jaccard": 0.25,
+     "added": 14,
+     "dropped": 4,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 142,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "replayed": 71
+    },
+    "arbitrate": {
+     "replayed": 71
+    },
+    "reflect_children": {
+     "replayed": 71
+    },
+    "select_files": {
+     "replayed": 167
+    },
+    "tier1": {
+     "replayed": 71
+    },
+    "tier2": {
+     "removed": 142
+    }
+   },
+   "errors": 0
+  },
+  "no_select_files": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "71/71",
+   "children_jaccard": 1.0,
+   "graph_files_jaccard": 0.327,
+   "prior_same": "63/71",
+   "prior_jaccard": 0.995,
+   "l2_same": "18/71",
+   "kept_same": "52/71",
+   "final_same": "45/60",
+   "final_set_same": "57/60",
+   "final_jaccard": 0.994,
+   "final_jaccard_min": 0.818,
+   "generator_prompt_same": "45/60",
+   "gold_files_hit": [
+    51,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatic_News-898b17e7",
+     "set_same": false,
+     "jaccard": 0.905,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erziehung_und_Oekonomie-9c16f2e7",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Nachrichtenberichte-73507845",
+     "set_same": false,
+     "jaccard": 0.905,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichten-9297755c",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-3c1cba7e",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": false,
+     "jaccard": 0.818,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_Und_Papsttum-8cfce7ef",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Indogermanistik_Geschichte-7cc129b8",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Kulturgeschichte_Spezialisierung-a62bac04",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Gueter-c282b4c6",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_boelsche-ee8d3921",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Marburger_Zeitung-2c6e8c85",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 167,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "replayed": 71
+    },
+    "arbitrate": {
+     "replayed": 71
+    },
+    "reflect_children": {
+     "replayed": 71
+    },
+    "select_files": {
+     "removed": 167
+    },
+    "tier1": {
+     "fresh": 65,
+     "replayed": 6
+    },
+    "tier2": {
+     "fresh": 6,
+     "replayed": 136
+    }
+   },
+   "errors": 0
+  },
+  "no_reflect_children": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "71/71",
+   "children_jaccard": 0.419,
+   "graph_files_jaccard": 0.703,
+   "prior_same": "66/71",
+   "prior_jaccard": 0.997,
+   "l2_same": "42/71",
+   "kept_same": "55/71",
+   "final_same": "46/60",
+   "final_set_same": "57/60",
+   "final_jaccard": 0.985,
+   "final_jaccard_min": 0.462,
+   "generator_prompt_same": "37/60",
+   "gold_files_hit": [
+    51,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "theologie_landwirtschaft-55c253ca",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": false,
+     "jaccard": 0.765,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Militaer_Berichterstattung-ee2d06f4",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-f0e53271",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Postzeitungen_Chroniken-75548783",
+     "set_same": false,
+     "jaccard": 0.895,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichten-9297755c",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_und_psychologie-2684a0ac",
+     "set_same": false,
+     "jaccard": 0.462,
+     "added": 6,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_Und_Papsttum-8cfce7ef",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Klassische_Dramatik-4e0f559c",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Naturgeschichte_Biologie-71b2b09e",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Indogermanistik_Geschichte-7cc129b8",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Neue_Rheinische_Zeitung-430d2903",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 71,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "replayed": 71
+    },
+    "arbitrate": {
+     "replayed": 71
+    },
+    "reflect_children": {
+     "removed": 71
+    },
+    "select_files": {
+     "fresh": 184,
+     "replayed": 143
+    },
+    "tier1": {
+     "fresh": 36,
+     "replayed": 35
+    },
+    "tier2": {
+     "fresh": 5,
+     "replayed": 137
+    }
+   },
+   "errors": 0
+  },
+  "no_arbitrate": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "0/71",
+   "children_jaccard": 0.629,
+   "graph_files_jaccard": 0.755,
+   "prior_same": "68/71",
+   "prior_jaccard": 0.998,
+   "l2_same": "50/71",
+   "kept_same": "57/71",
+   "final_same": "48/60",
+   "final_set_same": "58/60",
+   "final_jaccard": 0.993,
+   "final_jaccard_min": 0.765,
+   "generator_prompt_same": "25/60",
+   "gold_files_hit": [
+    51,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": false,
+     "jaccard": 0.765,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Militaer_Berichterstattung-ee2d06f4",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Handels_und_Wirtschaft-7925c529",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Gebrauchsliteratur_Theologie-bf63c8cb",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-f0e53271",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Postzeitungen_Chroniken-75548783",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Moralische_Handbuecher-d53ddb79",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": false,
+     "jaccard": 0.818,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Neue_Rheinische_Zeitung-430d2903",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Marburger_Zeitung-2c6e8c85",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 71,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "replayed": 71
+    },
+    "arbitrate": {
+     "removed": 71
+    },
+    "reflect_children": {
+     "fresh": 63,
+     "replayed": 8
+    },
+    "select_files": {
+     "fresh": 55,
+     "replayed": 120
+    },
+    "tier1": {
+     "fresh": 24,
+     "replayed": 47
+    },
+    "tier2": {
+     "fresh": 3,
+     "replayed": 139
+    }
+   },
+   "errors": 0
+  },
+  "no_nominate": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "38/71",
+   "children_jaccard": 0.796,
+   "graph_files_jaccard": 0.839,
+   "prior_same": "69/71",
+   "prior_jaccard": 0.999,
+   "l2_same": "58/71",
+   "kept_same": "62/71",
+   "final_same": "55/60",
+   "final_set_same": "59/60",
+   "final_jaccard": 0.997,
+   "final_jaccard_min": 0.818,
+   "generator_prompt_same": "44/60",
+   "gold_files_hit": [
+    51,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "Handels_und_Wirtschaft-7925c529",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-3c1cba7e",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": false,
+     "jaccard": 0.818,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Kulturgeschichte_Spezialisierung-a62bac04",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 71,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "removed": 71
+    },
+    "arbitrate": {
+     "fresh": 71
+    },
+    "reflect_children": {
+     "fresh": 28,
+     "replayed": 43
+    },
+    "select_files": {
+     "fresh": 16,
+     "replayed": 142
+    },
+    "tier1": {
+     "fresh": 17,
+     "replayed": 54
+    },
+    "tier2": {
+     "replayed": 142
+    }
+   },
+   "errors": 0
+  },
+  "no_graph_llm": {
+   "n": 60,
+   "todos_same": "60/60",
+   "seeds_same": "0/71",
+   "children_jaccard": 0.178,
+   "graph_files_jaccard": 0.068,
+   "prior_same": "49/71",
+   "prior_jaccard": 0.984,
+   "l2_same": "2/71",
+   "kept_same": "33/71",
+   "final_same": "26/60",
+   "final_set_same": "51/60",
+   "final_jaccard": 0.965,
+   "final_jaccard_min": 0.462,
+   "generator_prompt_same": "11/60",
+   "gold_files_hit": [
+    52,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Christliche_Theologie-d4f25f81",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 2,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "theologie_landwirtschaft-55c253ca",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": false,
+     "jaccard": 0.875,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatic_News-898b17e7",
+     "set_same": false,
+     "jaccard": 0.818,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Militaer_Berichterstattung-ee2d06f4",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Belletristik-2c7b3fc5",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erziehung_und_Oekonomie-9c16f2e7",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Gebrauchsliteratur_Theologie-bf63c8cb",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-f0e53271",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematische_Wissenschaften-44e9f5a4",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_und_Revolution-16f5bd13",
+     "set_same": false,
+     "jaccard": 0.778,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Nachrichtenberichte-73507845",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Postzeitungen_Chroniken-75548783",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichten-9297755c",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Moralische_Handbuecher-d53ddb79",
+     "set_same": false,
+     "jaccard": 0.818,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_und_psychologie-2684a0ac",
+     "set_same": false,
+     "jaccard": 0.462,
+     "added": 6,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bayerische_Presse_Politik-256235ff",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Biblische_Polizey-998fc5cd",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-3c1cba7e",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": false,
+     "jaccard": 0.818,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_Und_Papsttum-8cfce7ef",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Klassische_Dramatik-4e0f559c",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Naturgeschichte_Biologie-71b2b09e",
+     "set_same": false,
+     "jaccard": 0.929,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 1
+    },
+    {
+     "id": "Indogermanistik_Geschichte-7cc129b8",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Physiko_Theologie_Lyrik-d22d9d4e",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Kulturgeschichte_Spezialisierung-a62bac04",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bildungsreform_Theorie-014e4701",
+     "set_same": false,
+     "jaccard": 0.929,
+     "added": 0,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Neue_Rheinische_Zeitung-430d2903",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Gueter-c282b4c6",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_boelsche-ee8d3921",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Marburger_Zeitung-2c6e8c85",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Buehnenleben_Erinnerungen-48057382",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 561,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "replayed": 60
+    },
+    "nominate": {
+     "removed": 71
+    },
+    "arbitrate": {
+     "removed": 71
+    },
+    "reflect_children": {
+     "removed": 71
+    },
+    "select_files": {
+     "removed": 348
+    },
+    "tier1": {
+     "fresh": 71
+    },
+    "tier2": {
+     "fresh": 9,
+     "replayed": 133
+    }
+   },
+   "errors": 0
+  },
+  "no_decompose": {
+   "n": 60,
+   "todos_same": "0/60",
+   "seeds_same": "—",
+   "children_jaccard": null,
+   "graph_files_jaccard": null,
+   "prior_same": "—",
+   "prior_jaccard": null,
+   "l2_same": "—",
+   "kept_same": "—",
+   "final_same": "3/60",
+   "final_set_same": "3/60",
+   "final_jaccard": 0.371,
+   "final_jaccard_min": 0.0,
+   "generator_prompt_same": "0/60",
+   "gold_files_hit": [
+    49,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 2,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "Christliche_Theologie-d4f25f81",
+     "set_same": false,
+     "jaccard": 0.455,
+     "added": 1,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "theologie_landwirtschaft-55c253ca",
+     "set_same": false,
+     "jaccard": 0.318,
+     "added": 9,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": false,
+     "jaccard": 0.143,
+     "added": 13,
+     "dropped": 11,
+     "gold_delta": 1
+    },
+    {
+     "id": "Diplomatic_News-898b17e7",
+     "set_same": false,
+     "jaccard": 0.136,
+     "added": 2,
+     "dropped": 17,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Militaer_Berichterstattung-ee2d06f4",
+     "set_same": false,
+     "jaccard": 0.407,
+     "added": 7,
+     "dropped": 9,
+     "gold_delta": 0
+    },
+    {
+     "id": "Asienforschung_Mission-126917f4",
+     "set_same": false,
+     "jaccard": 0.364,
+     "added": 1,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Naturlehre-4b2da217",
+     "set_same": false,
+     "jaccard": 0.348,
+     "added": 6,
+     "dropped": 9,
+     "gold_delta": 1
+    },
+    {
+     "id": "Historische_Belletristik-2c7b3fc5",
+     "set_same": false,
+     "jaccard": 0.111,
+     "added": 0,
+     "dropped": 8,
+     "gold_delta": 0
+    },
+    {
+     "id": "Handels_und_Wirtschaft-7925c529",
+     "set_same": false,
+     "jaccard": 0.429,
+     "added": 7,
+     "dropped": 5,
+     "gold_delta": -1
+    },
+    {
+     "id": "Erziehung_und_Oekonomie-9c16f2e7",
+     "set_same": false,
+     "jaccard": 0.353,
+     "added": 5,
+     "dropped": 6,
+     "gold_delta": -1
+    },
+    {
+     "id": "Augsburger_Allgemeine-c2a03f7d",
+     "set_same": false,
+     "jaccard": 0.158,
+     "added": 13,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Gebrauchsliteratur_Theologie-bf63c8cb",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 0,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Junirevolution_Paris-cd78d0b0",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 1,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Zeitung-c58aef7f",
+     "set_same": false,
+     "jaccard": 0.75,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-f0e53271",
+     "set_same": false,
+     "jaccard": 0.188,
+     "added": 13,
+     "dropped": 13,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematische_Wissenschaften-44e9f5a4",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 1,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Belletristik_Erzaehlung-cfee80a5",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 0,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Frauenbildung_Gesellschaft-1b6fadbd",
+     "set_same": false,
+     "jaccard": 0.421,
+     "added": 5,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_und_Revolution-16f5bd13",
+     "set_same": false,
+     "jaccard": 0.182,
+     "added": 3,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Theologie_Gebrauchsliteratur-da4b5cfa",
+     "set_same": false,
+     "jaccard": 0.0,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Lutherische_Katechese-e7f53108",
+     "set_same": false,
+     "jaccard": 0.571,
+     "added": 0,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": false,
+     "jaccard": 0.294,
+     "added": 9,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Nachrichtenberichte-73507845",
+     "set_same": false,
+     "jaccard": 0.107,
+     "added": 8,
+     "dropped": 17,
+     "gold_delta": 0
+    },
+    {
+     "id": "Postzeitungen_Chroniken-75548783",
+     "set_same": false,
+     "jaccard": 0.269,
+     "added": 8,
+     "dropped": 11,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichten-9297755c",
+     "set_same": false,
+     "jaccard": 0.125,
+     "added": 2,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erdgeschichte_und_Sprachursprung-0c3406aa",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 3,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Moralische_Handbuecher-d53ddb79",
+     "set_same": false,
+     "jaccard": 0.071,
+     "added": 4,
+     "dropped": 9,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_und_psychologie-2684a0ac",
+     "set_same": false,
+     "jaccard": 0.0,
+     "added": 10,
+     "dropped": 7,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bayerische_Presse_Politik-256235ff",
+     "set_same": false,
+     "jaccard": 0.545,
+     "added": 5,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Biblische_Polizey-998fc5cd",
+     "set_same": false,
+     "jaccard": 0.0,
+     "added": 1,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-3c1cba7e",
+     "set_same": false,
+     "jaccard": 0.214,
+     "added": 9,
+     "dropped": 13,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematik_Abhandlungen-0a7e52be",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 2,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reiseliteratur_Belegstellen-857a228c",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": false,
+     "jaccard": 0.143,
+     "added": 15,
+     "dropped": 15,
+     "gold_delta": 0
+    },
+    {
+     "id": "Asienforschung_Rein-8076b14c",
+     "set_same": false,
+     "jaccard": 0.4,
+     "added": 5,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_Und_Papsttum-8cfce7ef",
+     "set_same": false,
+     "jaccard": 0.381,
+     "added": 2,
+     "dropped": 11,
+     "gold_delta": -1
+    },
+    {
+     "id": "Klassische_Dramatik-4e0f559c",
+     "set_same": false,
+     "jaccard": 0.059,
+     "added": 1,
+     "dropped": 15,
+     "gold_delta": 0
+    },
+    {
+     "id": "Naturgeschichte_Biologie-71b2b09e",
+     "set_same": false,
+     "jaccard": 0.412,
+     "added": 4,
+     "dropped": 6,
+     "gold_delta": 1
+    },
+    {
+     "id": "Handwerks_Oekonomie-f37faf32",
+     "set_same": false,
+     "jaccard": 0.364,
+     "added": 4,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Indogermanistik_Geschichte-7cc129b8",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 3,
+     "dropped": 3,
+     "gold_delta": 1
+    },
+    {
+     "id": "Physiko_Theologie_Lyrik-d22d9d4e",
+     "set_same": false,
+     "jaccard": 0.455,
+     "added": 5,
+     "dropped": 7,
+     "gold_delta": 0
+    },
+    {
+     "id": "Kulturgeschichte_Spezialisierung-a62bac04",
+     "set_same": false,
+     "jaccard": 0.111,
+     "added": 3,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bildungsreform_Theorie-014e4701",
+     "set_same": false,
+     "jaccard": 0.562,
+     "added": 2,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Neue_Rheinische_Zeitung-430d2903",
+     "set_same": false,
+     "jaccard": 0.706,
+     "added": 2,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Rechtsgeschichte_Lehrbuch-a39965bb",
+     "set_same": false,
+     "jaccard": 0.2,
+     "added": 3,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Gueter-c282b4c6",
+     "set_same": false,
+     "jaccard": 0.0,
+     "added": 4,
+     "dropped": 4,
+     "gold_delta": 1
+    },
+    {
+     "id": "Lebensbeschreibung_Bernds-47f4028d",
+     "set_same": false,
+     "jaccard": 0.286,
+     "added": 6,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_boelsche-ee8d3921",
+     "set_same": false,
+     "jaccard": 0.286,
+     "added": 3,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Ethik_Und_Umgang-78f54d7d",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 2,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Marburger_Zeitung-2c6e8c85",
+     "set_same": false,
+     "jaccard": 0.154,
+     "added": 3,
+     "dropped": 8,
+     "gold_delta": -3
+    },
+    {
+     "id": "deutsche_einheit-223586ec",
+     "set_same": false,
+     "jaccard": 0.0,
+     "added": 1,
+     "dropped": 9,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-c29067c8",
+     "set_same": false,
+     "jaccard": 0.4,
+     "added": 3,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Algebra_der_Logik-fee4f5fa",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 0,
+     "dropped": 4,
+     "gold_delta": -1
+    },
+    {
+     "id": "Buehnenleben_Erinnerungen-48057382",
+     "set_same": false,
+     "jaccard": 0.429,
+     "added": 1,
+     "dropped": 7,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reise_und_Erinnerung-d98db742",
+     "set_same": false,
+     "jaccard": 0.2,
+     "added": 1,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Belletristik_Erzaehlung-0b8c7d70",
+     "set_same": false,
+     "jaccard": 0.312,
+     "added": 6,
+     "dropped": 5,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 60,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "removed": 60
+    },
+    "nominate": {
+     "fresh": 60
+    },
+    "arbitrate": {
+     "fresh": 60
+    },
+    "reflect_children": {
+     "fresh": 60
+    },
+    "select_files": {
+     "fresh": 154
+    },
+    "tier1": {
+     "fresh": 60
+    },
+    "tier2": {
+     "fresh": 120
+    }
+   },
+   "errors": 0
+  },
+  "fresh": {
+   "n": 60,
+   "todos_same": "18/60",
+   "seeds_same": "15/20",
+   "children_jaccard": 0.796,
+   "graph_files_jaccard": 0.829,
+   "prior_same": "20/20",
+   "prior_jaccard": 1.0,
+   "l2_same": "15/20",
+   "kept_same": "1/20",
+   "final_same": "4/60",
+   "final_set_same": "7/60",
+   "final_jaccard": 0.574,
+   "final_jaccard_min": 0.04,
+   "generator_prompt_same": "2/60",
+   "gold_files_hit": [
+    48,
+    51
+   ],
+   "changed_questions": [
+    {
+     "id": "theologie_bedencken-1278fc7b",
+     "set_same": false,
+     "jaccard": 0.636,
+     "added": 1,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Christliche_Theologie-d4f25f81",
+     "set_same": false,
+     "jaccard": 0.636,
+     "added": 1,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "theologie_landwirtschaft-55c253ca",
+     "set_same": false,
+     "jaccard": 0.348,
+     "added": 10,
+     "dropped": 5,
+     "gold_delta": 1
+    },
+    {
+     "id": "Diplomatische_Nachrichtenuebertragung-abc60904",
+     "set_same": false,
+     "jaccard": 0.28,
+     "added": 10,
+     "dropped": 8,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatic_News-898b17e7",
+     "set_same": false,
+     "jaccard": 0.538,
+     "added": 6,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Militaer_Berichterstattung-ee2d06f4",
+     "set_same": false,
+     "jaccard": 0.379,
+     "added": 9,
+     "dropped": 9,
+     "gold_delta": 0
+    },
+    {
+     "id": "Asienforschung_Mission-126917f4",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 4,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Naturlehre-4b2da217",
+     "set_same": false,
+     "jaccard": 0.636,
+     "added": 5,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Belletristik-2c7b3fc5",
+     "set_same": false,
+     "jaccard": 0.04,
+     "added": 16,
+     "dropped": 8,
+     "gold_delta": 0
+    },
+    {
+     "id": "Handels_und_Wirtschaft-7925c529",
+     "set_same": false,
+     "jaccard": 0.706,
+     "added": 3,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erziehung_und_Oekonomie-9c16f2e7",
+     "set_same": false,
+     "jaccard": 0.571,
+     "added": 2,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "Augsburger_Allgemeine-c2a03f7d",
+     "set_same": false,
+     "jaccard": 0.308,
+     "added": 7,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Gebrauchsliteratur_Theologie-bf63c8cb",
+     "set_same": false,
+     "jaccard": 0.286,
+     "added": 1,
+     "dropped": 4,
+     "gold_delta": -1
+    },
+    {
+     "id": "Junirevolution_Paris-cd78d0b0",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 3,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Zeitung-c58aef7f",
+     "set_same": false,
+     "jaccard": 0.6,
+     "added": 2,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Militaerische_Auszeichnungen-5aec3e42",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-f0e53271",
+     "set_same": false,
+     "jaccard": 0.727,
+     "added": 3,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematische_Wissenschaften-44e9f5a4",
+     "set_same": false,
+     "jaccard": 0.467,
+     "added": 4,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "Belletristik_Erzaehlung-cfee80a5",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Frauenbildung_Gesellschaft-1b6fadbd",
+     "set_same": false,
+     "jaccard": 0.105,
+     "added": 5,
+     "dropped": 12,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_und_Revolution-16f5bd13",
+     "set_same": false,
+     "jaccard": 0.545,
+     "added": 3,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Lutherische_Katechese-e7f53108",
+     "set_same": false,
+     "jaccard": 0.333,
+     "added": 5,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_Relationen-1dea6e78",
+     "set_same": false,
+     "jaccard": 0.778,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Historische_Nachrichtenberichte-73507845",
+     "set_same": false,
+     "jaccard": 0.429,
+     "added": 8,
+     "dropped": 8,
+     "gold_delta": 0
+    },
+    {
+     "id": "Postzeitungen_Chroniken-75548783",
+     "set_same": false,
+     "jaccard": 0.889,
+     "added": 0,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Diplomatische_Nachrichten-9297755c",
+     "set_same": false,
+     "jaccard": 0.333,
+     "added": 0,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "Erdgeschichte_und_Sprachursprung-0c3406aa",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Moralische_Handbuecher-d53ddb79",
+     "set_same": false,
+     "jaccard": 0.615,
+     "added": 3,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_und_psychologie-2684a0ac",
+     "set_same": false,
+     "jaccard": 0.714,
+     "added": 0,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bayerische_Presse_Politik-256235ff",
+     "set_same": false,
+     "jaccard": 0.75,
+     "added": 2,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Biblische_Polizey-998fc5cd",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-3c1cba7e",
+     "set_same": false,
+     "jaccard": 0.118,
+     "added": 15,
+     "dropped": 15,
+     "gold_delta": 0
+    },
+    {
+     "id": "Mathematik_Abhandlungen-0a7e52be",
+     "set_same": false,
+     "jaccard": 0.556,
+     "added": 5,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_und_Gesellschaftliche_Zeitung-b952e318",
+     "set_same": false,
+     "jaccard": 0.538,
+     "added": 6,
+     "dropped": 6,
+     "gold_delta": 0
+    },
+    {
+     "id": "Asienforschung_Rein-8076b14c",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reformation_Und_Papsttum-8cfce7ef",
+     "set_same": false,
+     "jaccard": 0.579,
+     "added": 0,
+     "dropped": 8,
+     "gold_delta": -1
+    },
+    {
+     "id": "Klassische_Dramatik-4e0f559c",
+     "set_same": false,
+     "jaccard": 0.083,
+     "added": 8,
+     "dropped": 14,
+     "gold_delta": 0
+    },
+    {
+     "id": "Naturgeschichte_Biologie-71b2b09e",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 2,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Handwerks_Oekonomie-f37faf32",
+     "set_same": false,
+     "jaccard": 0.875,
+     "added": 1,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Indogermanistik_Geschichte-7cc129b8",
+     "set_same": false,
+     "jaccard": 0.917,
+     "added": 0,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Physiko_Theologie_Lyrik-d22d9d4e",
+     "set_same": false,
+     "jaccard": 0.476,
+     "added": 4,
+     "dropped": 7,
+     "gold_delta": 0
+    },
+    {
+     "id": "Kulturgeschichte_Spezialisierung-a62bac04",
+     "set_same": false,
+     "jaccard": 0.833,
+     "added": 0,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Bildungsreform_Theorie-014e4701",
+     "set_same": false,
+     "jaccard": 0.389,
+     "added": 4,
+     "dropped": 7,
+     "gold_delta": -1
+    },
+    {
+     "id": "Neue_Rheinische_Zeitung-430d2903",
+     "set_same": false,
+     "jaccard": 0.765,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Rechtsgeschichte_Lehrbuch-a39965bb",
+     "set_same": false,
+     "jaccard": 0.333,
+     "added": 1,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Politische_Gueter-c282b4c6",
+     "set_same": false,
+     "jaccard": 0.25,
+     "added": 0,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Lebensbeschreibung_Bernds-47f4028d",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 0,
+     "dropped": 4,
+     "gold_delta": 0
+    },
+    {
+     "id": "philosophie_boelsche-ee8d3921",
+     "set_same": false,
+     "jaccard": 0.4,
+     "added": 1,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Ethik_Und_Umgang-78f54d7d",
+     "set_same": true,
+     "jaccard": 1.0,
+     "added": 0,
+     "dropped": 0,
+     "gold_delta": 0
+    },
+    {
+     "id": "Marburger_Zeitung-2c6e8c85",
+     "set_same": false,
+     "jaccard": 0.389,
+     "added": 8,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "deutsche_einheit-223586ec",
+     "set_same": false,
+     "jaccard": 0.667,
+     "added": 0,
+     "dropped": 3,
+     "gold_delta": 0
+    },
+    {
+     "id": "Zeitung_und_Politik-c29067c8",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 0,
+     "dropped": 1,
+     "gold_delta": 0
+    },
+    {
+     "id": "Algebra_der_Logik-fee4f5fa",
+     "set_same": false,
+     "jaccard": 0.714,
+     "added": 2,
+     "dropped": 2,
+     "gold_delta": 0
+    },
+    {
+     "id": "Buehnenleben_Erinnerungen-48057382",
+     "set_same": false,
+     "jaccard": 0.533,
+     "added": 2,
+     "dropped": 5,
+     "gold_delta": 0
+    },
+    {
+     "id": "Reise_und_Erinnerung-d98db742",
+     "set_same": false,
+     "jaccard": 0.5,
+     "added": 0,
+     "dropped": 2,
+     "gold_delta": -1
+    },
+    {
+     "id": "Belletristik_Erzaehlung-0b8c7d70",
+     "set_same": false,
+     "jaccard": 0.429,
+     "added": 11,
+     "dropped": 1,
+     "gold_delta": 0
+    }
+   ],
+   "removed_calls": 0,
+   "failed_calls": 0,
+   "calls": {
+    "decompose": {
+     "fresh": 60
+    },
+    "nominate": {
+     "fresh": 73
+    },
+    "arbitrate": {
+     "fresh": 73
+    },
+    "reflect_children": {
+     "fresh": 73
+    },
+    "select_files": {
+     "fresh": 180
+    },
+    "tier1": {
+     "fresh": 73
+    },
+    "tier2": {
+     "fresh": 146
+    }
+   },
+   "errors": 0
+  }
+ },
+ "reference_calls": {
+  "decompose": 60,
+  "nominate": 71,
+  "arbitrate": 71,
+  "reflect_children": 71,
+  "select_files": 167,
+  "tier1": 71,
+  "tier2": 142
+ }
+}

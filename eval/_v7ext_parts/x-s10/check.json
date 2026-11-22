@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "diplomatic-military-chronicles__0_political-and-cultural-affairs",
+   "side": "sibling",
+   "seeds": [
+    "diplomatic-military-chronicles"
+   ],
+   "direction": "none",
+   "def_rank": 14,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 3,
+   "file_rank": 1,
+   "n_files": 18,
+   "parent_mass": 0.15,
+   "vec_rank": 6
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle",
+   "side": "sibling",
+   "seeds": [
+    "diplomatic-military-chronicles"
+   ],
+   "direction": "none",
+   "def_rank": 5,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 5,
+   "parent_mass": 0.15,
+   "vec_rank": 10
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "dc88bb8e8c8709f9c74fc25edd522959"
+}

@@ -1,0 +1,47 @@
+{
+ "slot_id": "x-s31",
+ "mode": "single-hop",
+ "parents": [
+  "state-affairs-compilation"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "state-affairs-compilation__1_political-affairs"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Anklagesache Wächter-Spittler vor dem Staatsgerichtshof: Ministerverantwortung und Verfahrenskosten",
+ "anchor_terms": [
+  [
+   "WächterSpittler",
+   "Wächter-Spittler"
+  ],
+  [
+   "Staatsgerichtshof"
+  ],
+  [
+   "Prozeß",
+   "Prozess",
+   "Anklagesache"
+  ]
+ ],
+ "linking_entity": "Anklagesache Wächter-Spittler",
+ "linking_entity_kind": "event",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md"
+  ],
+  "state-affairs-compilation__1_political-affairs": [
+   "dta_corpus/Zeitung/politik/nn_bayerische255_1850.md"
+  ]
+ },
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#12"
+  ],
+  "state-affairs-compilation__1_political-affairs": [
+   "dta_corpus/Zeitung/politik/nn_bayerische255_1850.md#14"
+  ]
+ },
+ "max_chunks": 4
+}

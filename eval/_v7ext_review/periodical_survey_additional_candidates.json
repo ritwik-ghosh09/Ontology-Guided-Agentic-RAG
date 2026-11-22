@@ -1,0 +1,1111 @@
+[
+ {
+  "score": 162.8,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/amtliches/augsburgerallgemeine_114_18400423.md#67",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Aufruf zur Errichtung eines Denkmals für den Historiker Johann v. Müller",
+    "chars": 4171
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_128_18400507.md#57",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Kritik und Proteste gegen das Schwefelmonopol sowie beteiligte Interessen",
+    "chars": 5659
+   }
+  ],
+  "shared": [
+   "Weltstürmers",
+   "Eisgefilden",
+   "Hinscheid",
+   "Beifallsrufen",
+   "Kriegssturm",
+   "Schadows",
+   "Grabsteines",
+   "Kriegsfurie",
+   "Strahlenkranz",
+   "Geisteswerke",
+   "Schillern",
+   "Privatmanns",
+   "Mitbürgers",
+   "Aufschubs",
+   "Denkstein",
+   "Historiographen",
+   "Stadtbibliothek",
+   "Gutenbergs",
+   "Verewigten",
+   "Aspern",
+   "Zeitumständen",
+   "Standbild",
+   "Leipzigs",
+   "Kolossen",
+   "Wohlseins",
+   "Geschichtsschreibers",
+   "Müllern",
+   "Volle",
+   "Meisterhand",
+   "Setzung",
+   "Nötigen",
+   "Manen",
+   "Geboren",
+   "Friedhof",
+   "Wiedereröffnung"
+  ]
+ },
+ {
+  "score": 75.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_057_18400226.md#67",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Umfangreiche Gellert-Ausgabe und Ankündigung von Reise- und Gasthofpublikationen",
+    "chars": 1527
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_065_18400305.md#67",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Neue Ausgaben zu Ungarn, Siebenbürgen und Österreich mit Preisangaben",
+    "chars": 1306
+   }
+  ],
+  "shared": [
+   "Travel",
+   "Hungary",
+   "Transylvania",
+   "Vols",
+   "TURNBULL",
+   "EVAN",
+   "Political",
+   "PAGET",
+   "Armstrong",
+   "Narrative",
+   "Stahlstiche",
+   "Black",
+   "Murray",
+   "Holzschnitt",
+   "Austria"
+  ]
+ },
+ {
+  "score": 71.7,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/amtliches/augsburgerallgemeine_094_18400403.md#56",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Veröffentlichungsankündigungen klassischer Werke und Reiseberichtes",
+    "chars": 1103
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_099_18400408.md#54",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Neuauflagen klassischer lateinischer Werke und Aufruf zur Besetzung einer Musikdirektorenstelle",
+    "chars": 1002
+   }
+  ],
+  "shared": [
+   "Leptinem",
+   "Wolfianam",
+   "Acced",
+   "Bremi",
+   "Aelii",
+   "Aristidis",
+   "Suetonii",
+   "Erläutert",
+   "Demosthenis",
+   "Breme",
+   "Nepos",
+   "Edit",
+   "Zeller"
+  ]
+ },
+ {
+  "score": 59.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_090_18400330.md#64",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Anordnung zur Rückkehr des Gemeinde­rates Karl Braun wegen unerlaubter Auswanderung (1840)",
+    "chars": 1032
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_104_18400413.md#73",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Anordnung zur Rückkehr des abgewanderten Gemeinderats Karl Braun",
+    "chars": 1014
+   }
+  ],
+  "shared": [
+   "Benetz",
+   "Neckarbischofsheim",
+   "Helmstadt",
+   "Betretungsfalle",
+   "Felddienst",
+   "Großherzogl",
+   "Schnalle",
+   "Landesgesetzen",
+   "Polizeibehörden",
+   "Entweichung",
+   "Edictal",
+   "Verlassung",
+   "Überrock"
+  ]
+ },
+ {
+  "score": 59.0,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_013_18400113.md#79",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Ausschreibung zum Bau eines neuen Gasthauses in Triest",
+    "chars": 2600
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_061_18400301.md#48",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Planung und Bau eines neuen, umfassenden Gasthauses in Triest",
+    "chars": 1054
+   }
+  ],
+  "shared": [
+   "Wagenschoppen",
+   "Speisewirtschaft",
+   "Gelasse",
+   "Handelstätigkeit",
+   "Badezimmer",
+   "Gastwirtes",
+   "Kaufläden",
+   "Gasthofes",
+   "Gasthäuser",
+   "Oriente",
+   "Erdgeschoß",
+   "Grundfeste",
+   "Stallungen"
+  ]
+ },
+ {
+  "score": 58.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_011_18400111.md#69",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Neue französische Industriezweige: Eisen‑ und Tonrohrherstellung",
+    "chars": 1413
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_002_18400102.md#68",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Neue Industriezweige: Herstellung von Eisen‑ und Erdröhren",
+    "chars": 1247
+   }
+  ],
+  "shared": [
+   "Abführungskanälen",
+   "Rauchleitungen",
+   "Kostenverminderung",
+   "Gaswasser",
+   "Dampfleitungen",
+   "Gasverlust",
+   "Gasleitungen",
+   "Walzwerk",
+   "Atmosphären",
+   "Eisenwerk"
+  ]
+ },
+ {
+  "score": 55.9,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_158_18400606.md#67",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Reiserouten und Tarife der Donau‑Dampfschifffahrt bis Konstantinopel sowie Verschollenheits‑Erklärung",
+    "chars": 1233
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_162_18400610.md#59",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Erweiterte Routen und Fahrpläne der Donau‑Dampfschifffahrt von Triest zu Adriaküsten",
+    "chars": 1019
+   }
+  ],
+  "shared": [
+   "Kustendje",
+   "Czerna",
+   "Salonich",
+   "Reisedauer",
+   "Orsova",
+   "Geolatz",
+   "Kontumaz",
+   "Beirut",
+   "Trapezunt",
+   "Tarife",
+   "Edictal"
+  ]
+ },
+ {
+  "score": 55.9,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_110_18400419.md#37",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Kritik an Werners geologischer Theorie und Betonung vulkanischer Entstehung der Gebirge",
+    "chars": 10655
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_058_18400227.md#50",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Weltweite fossile Tier‑ und Pflanzenreste und Hinweis auf frühere Klimazonen",
+    "chars": 6842
+   }
+  ],
+  "shared": [
+   "Gebirgsglieder",
+   "Neptunisttischen",
+   "Auftreibungen",
+   "Meeresbodens",
+   "Flöze",
+   "Erdbildung",
+   "Vulcane",
+   "Meeresboden",
+   "Erdrinde",
+   "Geologie",
+   "Festland",
+   "Beobachtern"
+  ]
+ },
+ {
+  "score": 55.4,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/nn_nrhz127b_1848.md#24",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1848,
+    "summary": "Aufforderung zur Abgabe von Lieferungs‑Submissionen für wohltätige Viktualien",
+    "chars": 1019
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/nn_nrhz121b_1848.md#31",
+    "child": "periodical-survey-of-events__6_chronological-events-digest",
+    "year": 1848,
+    "summary": "Ausschreibung von Lebensmittel- und Viehlieferungen für Armenverwaltung",
+    "chars": 1008
+   }
+  ],
+  "shared": [
+   "Kochzucker",
+   "Lieferungslustige",
+   "Brennöl",
+   "Ohmen",
+   "Farin",
+   "Submissionen",
+   "Melis",
+   "Weinessig",
+   "Baumöl",
+   "Pottasche",
+   "Rüböl",
+   "Weingeist"
+  ]
+ },
+ {
+  "score": 54.6,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_013_18400113.md#80",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Gerichtliche Aufforderung zur Vorlage einer verlorenen Obligation in Wiblingen",
+    "chars": 1092
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_002_18400102.md#58",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Gerichtliche Mahnung zur Vorlage einer verlorenen Obligation",
+    "chars": 1008
+   }
+  ],
+  "shared": [
+   "Unterpfandsbuch",
+   "Gerichtsbeschlusses",
+   "Unterpfandsbuche",
+   "Schuldurkunde",
+   "Wiblingen",
+   "Oberamtsgericht",
+   "Heutigen",
+   "Anrufen",
+   "Leopolds",
+   "Gemäß"
+  ]
+ },
+ {
+  "score": 53.8,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_143_18400522.md#0",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Spanische Feldzüge im Mai 1840: Belagerungen, Truppenbewegungen und Ruhe in Navarra",
+    "chars": 2588
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_145_18400524.md#1",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Militärische Aktionen, Typhus und Gräueltaten im spanischen Bürgerkrieg im Mai 1840",
+    "chars": 2424
+   }
+  ],
+  "shared": [
+   "Alcanniz",
+   "Salcedo",
+   "Campredon",
+   "Monroyo",
+   "Ayerbe",
+   "Betete",
+   "Balmaseda",
+   "Donnell",
+   "Morella",
+   "Camp",
+   "Brigadier"
+  ]
+ },
+ {
+  "score": 53.8,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_143_18400522.md#0",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Spanische Feldzüge im Mai 1840: Belagerungen, Truppenbewegungen und Ruhe in Navarra",
+    "chars": 2588
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_119_18400428.md#0",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Esparteros Frühlingsoffensive 1840 in Aragonien und Valencia",
+    "chars": 3158
+   }
+  ],
+  "shared": [
+   "Horcajo",
+   "Monroyo",
+   "Ayerbe",
+   "Halen",
+   "Cannete",
+   "Christinos",
+   "Cantavieja",
+   "Betete",
+   "Donnell",
+   "Morella",
+   "Brigadier"
+  ]
+ },
+ {
+  "score": 51.1,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_045_18400214.md#38",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Spanische Wahl 1840: Sieg der gemäßigten Partei, Unruhen in Katalonien und Carlisten‑Konflikt",
+    "chars": 6391
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_061_18400301.md#0",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Ergebnis der spanischen Kongresswahlen 1840 und politische Spannungen zwischen moderaten und exaltierten Parteien",
+    "chars": 3587
+   }
+  ],
+  "shared": [
+   "Cakeres",
+   "Alcarria",
+   "Castellon",
+   "Almeria",
+   "Toreno",
+   "Tarragona",
+   "Martinez",
+   "Alicante",
+   "Cuenca",
+   "Saragossa"
+  ]
+ },
+ {
+  "score": 50.6,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_078_18400318.md#55",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Holzschnitt als Drucktechnik: Wiederaufleben und Vorteile gegenüber Kupfer‑ und Stahlstich",
+    "chars": 1007
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_071_18400311.md#68",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Aufschwung der Buchdruckkunst durch Holzschnitt und Typografie im 4. Jahrhundert",
+    "chars": 1275
+   }
+  ],
+  "shared": [
+   "Holzschneiderei",
+   "Vervielfältigungsmitteln",
+   "Holzstich",
+   "Bücherdrucks",
+   "Holzstock",
+   "Typographie",
+   "Konzeptionen",
+   "Zeichners",
+   "Stahlstich"
+  ]
+ },
+ {
+  "score": 50.1,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_026_18400126.md#63",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Neue Sammlung deutscher Sprichwörter und Vaudeville‑Auszüge von F. H. Köhler",
+    "chars": 1006
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_034_18400203.md#41",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Veröffentlichungen: Schiller‑Gesamtausgabe, deutsche Sprichwörter und dramatisches Potpourri",
+    "chars": 1001
+   }
+  ],
+  "shared": [
+   "Sprüchwörtersammlung",
+   "Travestien",
+   "Velinpap",
+   "Vaudevilles",
+   "Potpourri",
+   "Dramatisches",
+   "Brosche",
+   "Lustspielen",
+   "Druckpapier",
+   "Sprüchwörter"
+  ]
+ },
+ {
+  "score": 49.7,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_013_18400113.md#79",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Ausschreibung zum Bau eines neuen Gasthauses in Triest",
+    "chars": 2600
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_032_18400201.md#56",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Bauplan des Triester Gasthauses und Aufruf zur Unternehmensführung",
+    "chars": 1020
+   }
+  ],
+  "shared": [
+   "Princivalli",
+   "Wagenschoppen",
+   "Speisewirtschaft",
+   "Gelasse",
+   "Badezimmer",
+   "Gastwirtes",
+   "Kaufläden",
+   "Gastzimmer",
+   "Erdgeschoß",
+   "Stallungen"
+  ]
+ },
+ {
+  "score": 49.5,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_031_18400131.md#56",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Einreichungsfristen, Adressen und Rücksendung ungeeigneter Kunstwerke für die Ausstellung.",
+    "chars": 1082
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_038_18400207.md#51",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Einreichungsfristen, Haftung und Rücksendungen für Kunstwerke",
+    "chars": 1056
+   }
+  ],
+  "shared": [
+   "Einsendungskosten",
+   "Allzugeringe",
+   "Künstlergesellschaft",
+   "Kunstvereins",
+   "Einsendungen",
+   "Kunstverein",
+   "Zusendungen",
+   "Einsender",
+   "Basler",
+   "Züricher"
+  ]
+ },
+ {
+  "score": 49.3,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_110_18400419.md#67",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Postschifffahrtsplan nach Nordamerika und Ankündigung von Monumenti della religione christiana",
+    "chars": 1000
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_067_18400307.md#79",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Zusammenfassung des abschließenden Teils organischer Chemie und religiöser Monumente",
+    "chars": 1000
+   }
+  ],
+  "shared": [
+   "Basiliche",
+   "Antiche",
+   "Gutensohn",
+   "Chiese",
+   "Monumenti",
+   "Raccolta",
+   "Basiliken",
+   "Christiane",
+   "Knapp"
+  ]
+ },
+ {
+  "score": 48.4,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_141_18400520.md#47",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Einladung an Künstler zum Kolosseum in Grätz und Eröffnung der Molken‑ und Badanstalt Kreuth",
+    "chars": 1040
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_148_18400527.md#50",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Einladung zur Nutzung des neu errichteten Rundcoliseums in Grätz für Künstler",
+    "chars": 1107
+   }
+  ],
+  "shared": [
+   "Coliseums",
+   "Withalm",
+   "Rundgebäude",
+   "Nebensäle",
+   "Panoramen",
+   "Wachsfiguren",
+   "Kunstreiter",
+   "Bened",
+   "Seiltänzer"
+  ]
+ },
+ {
+  "score": 47.7,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/amtliches/augsburgerallgemeine_114_18400423.md#25",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Schlacht zwischen Scheikh‑el‑Arab und Abd‑El‑Kader bei Stelsus, Sieg von Ben‑Ganah",
+    "chars": 1016
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_119_18400428.md#50",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Schlacht bei Sselsus zwischen Ben‑Asus und Abd‑El‑Kader",
+    "chars": 1017
+   }
+  ],
+  "shared": [
+   "Farhat",
+   "Ganah",
+   "Blad",
+   "Dscherid",
+   "Scheikh",
+   "Said",
+   "Arab",
+   "Sahara",
+   "Constantine"
+  ]
+ },
+ {
+  "score": 47.1,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_093_18400402.md#76",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Supplement zum Konversationslexikon und Hinweis auf chemische Abhandlung von Köhler",
+    "chars": 1009
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_020_18400120.md#77",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Erscheinungsdetails und Preisangaben zum Supplement des Konversations‑Lexikons",
+    "chars": 1037
+   }
+  ],
+  "shared": [
+   "Druckp",
+   "Schreibp",
+   "Nachdrucken",
+   "Velinp",
+   "Konversations",
+   "Nachschlagen",
+   "Lesebuch",
+   "Conv",
+   "Supplement",
+   "Nachbildungen",
+   "Brockhaus"
+  ]
+ },
+ {
+  "score": 45.7,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_082_18400322.md#71",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Veröffentlichung von Drucken und Lobpreisung des Dichters Johann Ladislav Pyrker",
+    "chars": 1419
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_118_18400427.md#66",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Veröffentlichung von 'Monumenti della religione christiana' und Lob für Pyrkers Werk",
+    "chars": 1131
+   }
+  ],
+  "shared": [
+   "Pyrkers",
+   "Ladislav",
+   "Sophronizon",
+   "Litterator",
+   "Prachtausgabe",
+   "Versart",
+   "Heldengedichte",
+   "Rudolphs",
+   "Anpreisung"
+  ]
+ },
+ {
+  "score": 44.7,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_106_18400415.md#5",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Spanische Truppenbewegungen und Brutalität von Cabrera im Süden",
+    "chars": 1256
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_111_18400420.md#0",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Spanische Feldzüge und Maroto‑Kontroverse im April 1840",
+    "chars": 3954
+   }
+  ],
+  "shared": [
+   "Aliaga",
+   "Maroto",
+   "Hoyos",
+   "Cantavieja",
+   "Betete",
+   "Balmaseda",
+   "Donnell",
+   "Ebro",
+   "Mora",
+   "Polo"
+  ]
+ },
+ {
+  "score": 44.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_139_18400518.md#79",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Einrichtung und Öffnungszeiten des Nord-Seebads Wangerooge",
+    "chars": 1123
+   },
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_131_18400510.md#49",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Anreise zum Wangerooge‑Seebad und Zahlungsaufforderung der Düsseldorf‑Elberfelder Eisenbahn",
+    "chars": 1004
+   }
+  ],
+  "shared": [
+   "Westing",
+   "Alers",
+   "Paketbooten",
+   "Wangerooge",
+   "Jever",
+   "Quest",
+   "Badearzt",
+   "Schleuse"
+  ]
+ },
+ {
+  "score": 44.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_096_18400405.md#76",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Inhaltsbeschreibung des Italien‑Reiseführers: praktische Reisetipps und Statistiken",
+    "chars": 1116
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_141_18400520.md#52",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Beschreibung der zweiten Abteilung des Italien‑Reiseführers mit geographischen und historischen Daten",
+    "chars": 1485
+   }
+  ],
+  "shared": [
+   "Eilposten",
+   "Postgeldes",
+   "Extrapostpferde",
+   "Postordnung",
+   "Poststationen",
+   "Diligencen",
+   "Reiserouten",
+   "Postillons"
+  ]
+ },
+ {
+  "score": 42.9,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_104_18400413.md#73",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Anordnung zur Rückkehr des abgewanderten Gemeinderats Karl Braun",
+    "chars": 1014
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_118_18400427.md#63",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Fahndungsaufruf für flüchtigen Soldaten und Erklärung von Joseph Leber als abwesend",
+    "chars": 1428
+   }
+  ],
+  "shared": [
+   "Benetz",
+   "Neckarbischofsheim",
+   "Betretungsfalle",
+   "Felddienst",
+   "Großherzogl",
+   "Schnalle",
+   "Polizeibehörden",
+   "Entweichung",
+   "Überrock"
+  ]
+ },
+ {
+  "score": 42.9,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_090_18400330.md#64",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Anordnung zur Rückkehr des Gemeinde­rates Karl Braun wegen unerlaubter Auswanderung (1840)",
+    "chars": 1032
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_118_18400427.md#63",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Fahndungsaufruf für flüchtigen Soldaten und Erklärung von Joseph Leber als abwesend",
+    "chars": 1428
+   }
+  ],
+  "shared": [
+   "Benetz",
+   "Neckarbischofsheim",
+   "Betretungsfalle",
+   "Felddienst",
+   "Großherzogl",
+   "Schnalle",
+   "Polizeibehörden",
+   "Entweichung",
+   "Überrock"
+  ]
+ },
+ {
+  "score": 42.8,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_164_18400612.md#1",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Fortsetzung der spanischen Unruhen: Truppenbewegungen, Cabrera‑Streitkräfte und Verhaftungen",
+    "chars": 3948
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_145_18400524.md#1",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Militärische Aktionen, Typhus und Gräueltaten im spanischen Bürgerkrieg im Mai 1840",
+    "chars": 2424
+   }
+  ],
+  "shared": [
+   "Campredon",
+   "Eroles",
+   "Zurbano",
+   "Berga",
+   "Betete",
+   "Balmaseda",
+   "Donnell",
+   "Morella",
+   "Camp"
+  ]
+ },
+ {
+  "score": 42.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_110_18400419.md#36",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Ägyptische Truppen, geplante Dampfschifffahrt nach England und Werner’s geologische Theorien",
+    "chars": 8081
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_113_18400422.md#51",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Verteidigung der Hebungstheorie gegenüber dem Neptunismus",
+    "chars": 7685
+   }
+  ],
+  "shared": [
+   "Gebirgsforschern",
+   "Oberflächenerscheinungen",
+   "Neptunismus",
+   "Erdbildung",
+   "Vulcane",
+   "Hephaistos",
+   "Erdrinde",
+   "Schichtung"
+  ]
+ },
+ {
+  "score": 41.5,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_143_18400522.md#1",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Britisches Unterhaus debattiert Opiumhandel, Wahlkorruption und neue Wahlverfahren",
+    "chars": 6720
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_141_18400520.md#3",
+    "child": "periodical-survey-of-events__4_eclectic-current-affairs-survey",
+    "year": 1840,
+    "summary": "Debatte im britischen Unterhaus über das Ludlow‑Writ und Reden zum Opiumhandel",
+    "chars": 1877
+   }
+  ],
+  "shared": [
+   "Nichtaufschieben",
+   "Writ",
+   "Ludlow",
+   "Darlington",
+   "Aufschieben",
+   "Stanhope",
+   "Opiumhandel",
+   "Stanley"
+  ]
+ },
+ {
+  "score": 41.2,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_086_18400326.md#34",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Werdegang und Einfluss des Sikh‑Fürsten Rundschit Singh im Kontext britischer und russischer Interessen",
+    "chars": 5729
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_054_18400223.md#36",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Geplantes englisches Korps in Afghanistan, russische Vorstöße und Spannungen mit lokalen Machthabern",
+    "chars": 2606
+   }
+  ],
+  "shared": [
+   "Schudscha",
+   "Rundschit",
+   "Sikhs",
+   "Singh",
+   "Lahore",
+   "Kabul",
+   "Afghanistan",
+   "Schah",
+   "Häuptlinge"
+  ]
+ },
+ {
+  "score": 40.6,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_066_18400306.md#19",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Gerüchte über Kabinettsinstabilität, mögliche Kammerauflösung und Karnevalsstimmung",
+    "chars": 3726
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_065_18400305.md#10",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Fortschritte bei der Bildung des französischen Ministeriums unter Tiers",
+    "chars": 2179
+   }
+  ],
+  "shared": [
+   "Lacave",
+   "Laplagne",
+   "Cubieres",
+   "Pelet",
+   "Jaubert",
+   "Vivien",
+   "Remusat",
+   "Ordonnanzen",
+   "Cousin"
+  ]
+ },
+ {
+  "score": 40.4,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_129_18400508.md#47",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Vertreibung der Russen aus Jaksa und Friedensvertrag von Nertschinsk 1689",
+    "chars": 1973
+   },
+   {
+    "id": "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_061_18400301.md#34",
+    "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+    "year": 1840,
+    "summary": "Chinesischer Widerstand gegen britische Einflussnahme, Opiumhandel und russische Grenzaktivitäten",
+    "chars": 6129
+   }
+  ],
+  "shared": [
+   "Jaksa",
+   "Gerbitsi",
+   "Nertschinsk",
+   "Amur",
+   "Hing",
+   "Chan",
+   "Dessenungeachtet",
+   "Laufes"
+  ]
+ },
+ {
+  "score": 39.7,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_086_18400326.md#59",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Detaillierte Auflistung der Unterrichtsfächer der Musterschule",
+    "chars": 1130
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_092_18400401.md#63",
+    "child": "periodical-survey-of-events__2_comprehensive-news-periodical",
+    "year": 1840,
+    "summary": "Weitere Ausführungen zur Musterschule, Standort und Lob",
+    "chars": 2319
+   }
+  ],
+  "shared": [
+   "Zeichnenkunst",
+   "Gewerbeskunde",
+   "Lehrgegenstände",
+   "Kalligraphie",
+   "Berufsarten",
+   "Buchhaltung",
+   "Lernens",
+   "Gymnastik"
+  ]
+ },
+ {
+  "score": 39.4,
+  "chunks": [
+   {
+    "id": "dta_corpus/Zeitung/ausland/augsburgerallgemeine_110_18400419.md#36",
+    "child": "periodical-survey-of-events__0_compendium-of-19th-century-affairs",
+    "year": 1840,
+    "summary": "Ägyptische Truppen, geplante Dampfschifffahrt nach England und Werner’s geologische Theorien",
+    "chars": 8081
+   },
+   {
+    "id": "dta_corpus/Zeitung/politik/augsburgerallgemeine_057_18400226.md#42",
+    "child": "periodical-survey-of-events__1_annual-news-compendium",
+    "year": 1840,
+    "summary": "Finanzlage Kalkuttas und Einleitung zum geologischen Aufsatz",
+    "chars": 11697
+   }
+  ],
+  "shared": [
+   "Oberflächenerscheinungen",
+   "Erdbildung",
+   "Gebirgsmassen",
+   "Gebirgsarten",
+   "Erdrinde",
+   "Geologische",
+   "Oberhaut",
+   "Erstreckung",
+   "Unebenheiten"
+  ]
+ }
+]

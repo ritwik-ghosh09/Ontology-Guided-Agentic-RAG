@@ -1,0 +1,133 @@
+{
+ "slot_id": "x-l46",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich die Bewertung der Wallfahrten nach Loreto und Compostela in der Catechismus-Milch der 1650er Jahre, die die heimkehrenden Jacobsbrüder mit dem Muscheln sammelnden Heer Caligulas vergleicht, von ihrer Bewertung in den 1690er Jahren, als von zwei Kapuzinern auf dem Weg nach Loreto und einem Brief der Jungfrau Maria erzählt wird?",
+ "steps": [
+  {
+   "question": "Wie bewertet die Catechismus-Milch, eine Darstellung der christlichen Lehre im Katechismus, in den 1650er Jahren die Wallfahrten nach Loreto und Compostela, deren heimkehrende Jacobsbrüder sie mit dem Muscheln sammelnden Heer Caligulas vergleicht?",
+   "answer": "Christi Wort an die Samariterin hebt die jüdischen Wallfahrten und mit ihnen die judenzenden Wallfahrten der Christen zum heiligen Grab, nach Loreto, Einsiedeln und Compostela auf; sie sind unnötig und überflüssig, Menschengebot, ungewiss und betrüglich – das Haus von Loreto sei nicht von Engeln getragen, und ob Jacobus je nach Spanien kam, sei ungewiss – und schädlich für Haushalt, Namen, Gesundheit und Leben; die Jacobsbrüder bringen wie Caligulas Heer nur Muscheln und Totenbein heim.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Caligula",
+     "Caji Caligulae"
+    ],
+    [
+     "Muscheln"
+    ],
+    [
+     "Jacobsbrüder"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "den aberglaubeschen Wahlfahrtbrüdern unterschlägt er den Weg nach Jerusalem zum heiligen Grab/ nach S."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "dann solche Wahlfahrten sind unnotwendig und überflüssig"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Also bringen auch die Jacobsbrüder von ihrer Reise nichts/ als Muscheln und Todenbein zu Haus."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Es sind gemeldete Wahlfahrten ungewiß und betrüglich/ wann zum Exempel von S. Loreto ausgeben wird/ es sei Marias Haus und Gemach"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Also laufen die blinden Leute S. Jacob zu Compostel nach/ und ist noch unter ihnen selbst ungewiß/ ob Jacobus einmal in Hispanien kommen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "sie sind gefährlich und schädlich der Haushaltung/ dem guten Namen/ der Gesundheit/ dem Leben"
+    }
+   ]
+  },
+  {
+   "question": "Wie wird das Wallfahrten in einem Werk moralischer und theologischer Unterweisung der 1690er Jahre als Tugend und Werk der Frömmigkeit bewertet, wenn von zwei Kapuzinern auf dem Weg nach Loreto und einem Brief der Jungfrau Maria erzählt wird?",
+   "answer": "Wallfahrten gelten als Gott und allen Heiligen sehr wohlgefälliges Werk, nicht als neue papistische Erfindung, wie die Glaubens-Widersacher behaupten, sondern als löblicher Brauch aus der Zeit vor Christi Himmelfahrt; Gott hat besondere Gnadenorte erwählt und die Wallfahrten mit Wundern bestätigt, etwa als zwei Kapuziner auf dem Weg nach Loreto von einer Frau beherbergt wurden, deren Brief mit „Maria Jungfrau“ unterzeichnet war; deshalb ist das Wallfahrten rühmlich, nützlich und verdienstlich, wie die heilige Brigitta mit ihrer Wallfahrt nach Jerusalem, Rom und Compostela zeigte.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Kapuziner"
+    ],
+    [
+     "Brief"
+    ],
+    [
+     "Loreto"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Wallfahrten gehen/ ist Gott dem Herrn und allen seinen Heiligen ein sehr wohlgefälliges Merke/ und ist nicht ein neue Papistische Invention/ wie unsere Glaubens-Widersacher ausgeben"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "sondern ein löblicher Brauch/ so schon vor der glorreichen Auffahrt Christi her seinen Ursprung genommen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Als auf ein Zeit zwei fromme Religiösen, aus gedachtem Orden mit Erlaubtnuß ihrer Ottern nach Maria Loreto in Italien/ Wallfahrten gegangen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "ich habe mit Sonderem Wohlgefallen dein Liebe und Andacht erkennt zu meinem Lauretanischen Haus"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "So ist dann das Wallfahrten nicht allein rühmlich/ sondern auch höchst nützlich und verdienstlich"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "nachher Jerusalem/ nachher Rom/ ja naher Komposttell/ ein harte/ große/ lange Wallfahrt verrichtete"
+    }
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die Bewertungen der 1650er und der 1690er Jahre?",
+   "answer": "In den 1650er Jahren sind die Wallfahrten nach Loreto und Compostela abgeschaffte, überflüssige, betrügliche und schädliche Menschengebote; in den 1690er Jahren sind sie ein alter, gottgefälliger, durch Wunder bestätigter und verdienstlicher Brauch, und gerade die Legende von Loreto, die die frühere Schrift als unhistorisch verwirft, dient nun als Gnadenort."
+  }
+ ],
+ "answer": "Die Catechismus-Milch der 1650er Jahre liest aus Christi Wort an die Samariterin, dass mit den jüdischen Wallfahrten auch die judenzenden Wallfahrten der Christen zum heiligen Grab, nach Loreto, Einsiedeln und Compostela aufgehoben seien; sie seien unnötig und überflüssig [1]. Die heimkehrenden Jacobsbrüder vergleicht sie mit dem Heer Caligulas, weil sie nichts als Muscheln und Totenbein nach Hause brächten [1]. Zudem nennt sie die Wallfahrten ungewiss und betrüglich, da das Haus von Loreto nicht historisch belegt von Engeln getragen worden und ungewiss sei, ob Jacobus je nach Spanien kam, und schädlich für Haushalt, guten Namen, Gesundheit und Leben [1]. In den 1690er Jahren gilt das Wallfahrten dagegen als Gott und allen Heiligen sehr wohlgefälliges Werk und nicht als neue papistische Erfindung, wie die Glaubensgegner behaupteten, sondern als löblicher Brauch aus der Zeit vor Christi Himmelfahrt [2]. Als Bestätigung dient unter anderem die Erzählung von zwei Kapuzinern, die auf dem Weg nach Loreto von einer Frau beherbergt wurden, deren Brief sich als Dank der Jungfrau Maria für ihre Andacht zu ihrem Lauretanischen Haus erwies [2]. Das Wallfahrten sei daher rühmlich, höchst nützlich und verdienstlich, wie die Wallfahrt der heiligen Brigitta nach Jerusalem, Rom und Compostela zeige [2]. Die frühere Verwerfung als betrügliches Menschengebot steht so der späteren Verteidigung als gottgefälliger, durch Wunder bestätigter Brauch gegenüber [1][2].",
+ "key_points": [
+  {
+   "point": "1650er Jahre: Wallfahrten nach Loreto und Compostela sind durch Christi Wort aufgehoben, unnötig und überflüssig.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Jacobsbrüder bringen wie Caligulas Heer nur Muscheln und Totenbein heim; die Wallfahrten sind betrüglich und schädlich.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1690er Jahre: Wallfahrten sind gottgefällig, keine papistische Erfindung, sondern ein alter Brauch.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Wunder bestätigen sie, etwa der Brief der Jungfrau Maria an zwei Kapuziner auf dem Weg nach Loreto.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Gegensatz: frühere Verwerfung als Menschengebot, spätere Verteidigung als verdienstliches Werk.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Wallfahrten nach Loreto und Compostela: lutherische Verwerfung und katholische Verteidigung",
+ "rationale": "The Lutheran catechism explanation of the 1650s (source side) condemns pilgrimages to Loreto and Compostela as abolished, deceptive and harmful; the Catholic moral work of the 1690s (target side) defends them against 'the opponents of the faith' with miracle stories, including one on the way to Loreto, so the doctrinal controversy is carried into moral instruction along the INFLUENCES link; the target is reached only through the pilgrimage places.",
+ "person_names": []
+}

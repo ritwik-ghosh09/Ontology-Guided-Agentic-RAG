@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/ercker_aula01_1672.md#175",
+  "file": "dta_corpus/Wissenschaft/physica/ercker_aula01_1672.md",
+  "title": "Aula Subterranea – Beschreibung und Erklärung der Erze, Metallurgie und Probierkunst nach Lazarus Ercker",
+  "author": null,
+  "year": 1672,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations",
+  "chunk_summary": "Berechnung und Prüfung von Teilgewichten eines Zentners mittels Probiergewicht",
+  "text": "so sollt du ihm also tun: Wann du die Abteilung bis aufs Viertel des Zentners recht gemacht hast/ so wieg solch Viertel Zentner gegen einem Probier-Gewicht (es sei gleich ein Zentner oder Pfennig Gewicht) ab/ und wie viel solches wiegt/ nach dem kannst du deine Rechnung machen/ wie viel 16. Pfund wägen sollen/ nimm des ein Exempel/ ich setze/ die neuen abgeteilten 25. Pfund/ wägen am Pfennig-Gewicht ein Mark 13. Lot 3. Quintlein. So spreche ich: die 25. Pfund wägen ein Mark 13. Lot 3. Quintlein/ was werden 16. Pfund wägen/ so kommen 19. Lot 0 Quintl. 0. Pfennig ein Heller/ und zu prüfen ein wenig mehr als ein Viertel eines Hellers/ also schwer mussten alsdann sechzehn Pfund wägen/ nach diesem Gewicht oder 16. Pfunden/ Teil dann mit klein gekörntem Kupfer vollende dein Gewicht ab/ aufs kleinste wie du zuvor Bericht bist worden/ und ob gleich der Zentner mehr Pfund hätte/ so kann man doch die ungleiche Abteilung daran/ durch solches gleicher Gestalt auch finden. Ungleich Teil. So nun das Probier-Gewicht ganz und gar fertig gemacht ist worden/ so zeig es gleicher Gestalt vom Kleinsten/"
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#467",
+  "file": "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md",
+  "title": "Handwerks- und Technologielehre für Landwirtschaft, Polizei und Kameralwissenschaft – mit Beiträgen zur Kunstgeschichte",
+  "author": "Johann Beckmann",
+  "year": 1777,
+  "category": "Gebrauchsliteratur/handwerk",
+  "role": "evidence",
+  "node": "construction-and-technology__1_engineering-and-technical-inventions",
+  "chunk_summary": "Probiergewicht: Skalierung und Gewichtseinheiten",
+  "text": "indem man einen Teil des gewöhnlichen Gewichts für das Ganze annimmt, und solches eben so wie letzteres abteilet, da denn die Verhältnis, die das Probiergewicht im Kleinen angibt, auch in großem statt findet; so wie bei dem verjüngten Maßstabe der Geometer. 1. Das Probiergewicht bei den Silbermünzen, ist entweder das Grangewicht, oder das Pfenninggewicht. Bei ersterem werden zur Mark 256 Teile des Richtpfennings genommen, da denn die nötigen Gewichte in folgender Ordnung folgen. 2. Das Pfenninggewicht nimmt auch 256 Richtpfenningtheile für die Mark an, die aber, wie §. 4, in Lot, Quentchen, Pfennig, Heller geteilt werden. Diese Gewichte folgen in dieser Verhältnis auf einander. §. 41. In eine mit Kläre bestreuten, und wohl abgeatmeten Kapelle, trägt man, unter der Muffel im Probierofen, ein der Legierung ungefähr proportionierte Menge reines Blei, oder die nötigen Bleischweren. Wenn alles geflossen ist, wird ein Quentchen gemeinen Gewichts, das ist, eine Mark des Probiergewichts, welches zum Teil aus der Mitte, zum Teil vom Rande der vorher gereinigten Münze genommen worden, hineingetragen."
+ }
+]

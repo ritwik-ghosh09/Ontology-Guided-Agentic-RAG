@@ -1,0 +1,635 @@
+{
+ "main-2fa58317d7": {
+  "question": "Welche textkritischen Schriften über jenes Epos, dem sein Dichter laut den Fragmenten von 1767 eine als vortrefflich gelobte Abhandlung von der Nachahmung des Griechischen Silbenmasses im Deutschen vorsetzte, werden in dem Schriftstellerlexikon von 1913 als bahnbrechend für die erneute Würdigung des Dichters genannt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Messias als Brücke; Brümmer 1913: H. hat mit 'Zur Textgeschichte des Klopstockschen Messias' (1879), 'Klopstock-Studien' (1880), 'Klopstocks Werke' einer erneuten Würdigung Bahn gebrochen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Der Lexikonartikel nennt nur ein Epos (Klopstocks Messias) und die Schriften dazu — K2 beantwortet die Frage allein; Schritt 1 ist überflüssig."
+ },
+ "main-49e4a8f88e": {
+  "question": "Welche Rolle spielte derjenige, dessen Ankunft in Paris im Januar 1849 von der Zeitung 'Neue Rheinische Zeitung' als Konzentration der europäischen Reaktion beschrieben wurde, bei der Versöhnung des badischen Hofs mit den Landständen im Jahr 1820 laut dem Geschichtswerk 'Deutsche Geschichte im neunzehnten Jahrhundert. Dritter Teil' von 1885?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Metternich (NRZ 1849: 'Metternich in Paris!', die ganze europäische Reaktion werde sich wieder in seiner Person konzentrieren). Treitschke 1885: zum Teil das Verdienst von Metternichs besonnenen Ratschlägen, dass der badische Hof sich mit den heimgeschickten Landständen versöhnte; dennoch überwachte er die Demagogenverfolgung in Baden persönlich.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-84baa6a63d": {
+  "question": "Welche literarische Gestalt hebt Heinrich von Treitschke in seiner Geschichte von 1894 als eine so mächtige und unvergeßliche Figur hervor, die dem Dichter gelungen ist, den Heinrich Heine in seinen Reisebildern von 1830 als seinen Freund bezeichnet und dem er das 'Trauerspiel in Tirol' zuschreibt, und wie misst er den Dichter Auerbach an dieser Leistung?",
+  "names": [
+   "Heinrich von Treitschke",
+   "Heinrich Heine",
+   "Auerbach"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Hofschulze im Münchhausen (Immermann); Auerbach gelang nie eine so mächtige Gestalt trotz mehr berechneter Kunstmittel.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Treitschkes Satz nennt Immermann und den Hofschulzen selbst; da die Frage Auerbach ausdrücklich ausnimmt, beantwortet K2 sie allein."
+ },
+ "main-dfd8cf12bd": {
+  "question": "Welche doppelte Natur der Indigenen beschreibt Bölsche 1903 bei den Völkern, die nach der Ankunft des von Gottfrid 1631 als Entdecker der Neuen Welt benannten Seefahrers in Sicht kamen?",
+  "names": [
+   "Bölsche",
+   "Gottfrid"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Kolumbus; Bölsche: neben bestialischen Zügen eine ebenso große Schicht schöner Züge — allgemein über 'wilde Völker', nicht über die Völker nach Kolumbus' Ankunft.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "teilweise"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung (Bölsche nennt Kolumbus selbst) und gezwungene Verknüpfung: die 'doppelte Natur' bezieht sich bei Bölsche auf wilde Völker allgemein; die Gold-Antwort erfindet eine Begründung ('stützt sich auf die Paradiesesgärten')."
+ },
+ "main-0cc50bce6f": {
+  "question": "Begründete Bismarck in der Marburger Zeitung von 1908 den Beginn des Kulturkampfes auf preußischem Boden mit dem Ziel, polnischen Umtrieben den Beistand ultramontaner Gönner zu entziehen, während Dr. Edmund Pfleiderer in seiner Schrift von 1874 denselben Konflikt als Kampf der Internationalen unter dem Banner des Kosmopolitismus beschrieb?",
+  "names": [
+   "Bismarck",
+   "Dr. Edmund Pfleiderer"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: die Marburger Zeitung 1908 berichtet, Bismarck habe den Kulturkampf auf preußischem Boden begonnen, um den polnischen Umtrieben den Beistand ihrer ultramontanen Gönner zu entziehen; Pfleiderer 1874: unter dem Banner des Kosmopolitismus kämpft die Internationale schwarzer und roter Observanz.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Doppelt: dieselben Dokumente (Marburger Zeitung 1908, Pfleiderer 1874) trägt bereits main-833fa399df (Zeitlicher Vergleich); zudem widersprach Schritt 3 der Gold-Antwort."
+ },
+ "main-26dc8be07f": {
+  "question": "Berichtet die Nachricht von 1755 von der Zerstörung der reichsten Stadt Europas durch das Erdbeben am Tage Allerheiligen, und gibt Humboldts Kosmos von 1858 eine Fortpflanzungsgeschwindigkeit für dasselbe Beben an?",
+  "names": [
+   "Humboldts"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: Lissabon, die reichste Stadt Europas, am Tage Allerheiligen zum Steinhaufen, über 100000 Menschen begraben; Humboldt: Michell fand für dasselbe Erdbeben vom 1. Nov. 1755 nur 50 englische Meilen in der Minute, d. i. 4170 statt 7464 Pariser Fuß in der Sekunde (voller Chunk-Text).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-35fcf5cb4e": {
+  "question": "Verteidigte sich der Dichter, der in der Modegeschichte von 1858 als Urheber eines beißenden Epigramms gegen die Sitte der Mouche-Flecken genannt wird, in seinem Gedichtband von 1703 ausdrücklich gegen die Anklage, er trage eine schlechte Magd, die nur verdorrte Nelken und verblühte Rosen auf den Wangen zeige?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Das Gedicht von 1703 spricht eine Frau ('deine schlechte Magd'), die einem 'großmächtigsten' Herrn den Hof verweigert und sich bescheiden als verblüht schildert — keine Anklage, keine Verteidigung des Dichters.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "falsch"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Falsche Prämisse und Fehldeutung: die Sprecherin ist eine 'schlechte Magd', die sich selbst als verblüht beschreibt; die Gold-Antwort lässt Hoffmannswaldau seine eigenen Wangen beschreiben. Zudem beantwortet K2 die Frage allein."
+ },
+ "main-b509857747": {
+  "question": "Stimmen die Schlegel-Brüder (1799) und Chamberlain (1899) darin überein, dass Kants Werk zentral ist, wobei die Ersteren die Verständlichkeit und Letzterer die sittliche Würde betonen?",
+  "names": [
+   "Chamberlain"
+  ],
+  "runs": {
+   "mit_Kontexten": "Schlegel 1799: Wunsch, die Schriften des berühmten Kant verständlich zu machen, ohne seinen Reichtum zu schmälern; Chamberlain 1899: Mittelpunkt von Kants Wirken ist die Frage nach dem sittlichen Kern der Individualität, Kant der rocher de bronze. Dass die Schlegel Kants Werk 'zentral' nennen, steht nicht im Text.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "teilweise",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Prämisse 'stimmen darin überein, dass Kants Werk zentral ist' trägt K1 nicht — die Schlegel nennen Kant nur 'berühmt' und wollen seine Schriften verständlicher ordnen. Frage stattdessen eine prüfbare Verbindung, etwa: Wollen die Schlegel 1799 Kants Schriften durch bessere Ordnung verständlich machen, und sieht Chamberlain 1899 den Mittelpunkt von Kants Wirken in der Frage nach dem sittlichen Kern der Individualität? Gold und Schlussschritt mit gleicher Polarität, ausführlich, nur aus den Texten."
+ },
+ "main-f5e3473793": {
+  "question": "Berichtet Johann George Sulzer in seiner Schrift von 1774, dass Ramler als Dichter ein Vorbild für die sprachliche Klangverbesserung war, und bestätigt Theodor Fonlane in seinem Werk von 1882, dass Ramler in Friedrichsfelde zu den eigens genannten literarischen Größen zählte, die den Ort besuchten?",
+  "names": [
+   "Johann George Sulzer",
+   "Theodor Fonlane"
+  ],
+  "runs": {
+   "mit_Kontexten": "Sulzer 1774: Ramler ist allen folgenden Dichtern mit dem Beispiel vorgegangen, schlecht klingende Wörter gegen wohlklingende zu tauschen. Fontane 1882: Nicolai, Ramler, Engel, Mendelssohn werden eigens genannt — beide Teile treffen zu, also 'Ja'.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "teilweise"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Polarität falsch: Fontane nennt Ramler ausdrücklich ('Nicolai, Ramler, Engel, Mendelssohn werden eigens genannt'), die gefragte Aussage trifft also zu. Wenn die Antwort 'Nein' sein soll, muss die Frage etwas behaupten, das der Text verneint, z. B. dass der Umgang mit diesen literarischen Größen dem Friedrichsfelder Aufenthalt seinen Charakter gab (Text: 'nur nebenher', 'nicht seinen Charakter und seine Signatur'). Nenne den Autor von 1882 nicht ('Fonlane' ist ein Metadatenfehler) — sag 'die Wanderungen durch die Mark Brandenburg von 1882'."
+ },
+ "main-f67deaa66b": {
+  "question": "Führen Bölsche 1903 und Hirschfeld 1782 Wielands 'Oberon' zu demselben Zweck an?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Nein: Bölsche 1903 führt den Oberon an (Titania als Geburtshelferin für Hüons Liebste), um das Kulturgefühl zu zeigen, dass eine Gebärende ohne kundige Hilfe zugrunde ginge; Hirschfeld 1782 empfiehlt Wielands zauberische Werke (Idris, Amadis, Oberon) als Motive für Feenpaläste und Zauberhöhlen in Gärten.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-ce087714cf": {
+  "question": "Wie lässt sich der scheinbare Widerspruch zwischen Gottscheds Kritik an der unwahrscheinlichen Darstellung der Götter in Homers Epen von 1730 und Becks Analyse der historischen Metallkunde in Homers Werken aus dem Jahr 1884 auflösen, und was belegen die Texte über die technische Realität der homerischen Zeit?",
+  "names": [
+   "Gottscheds",
+   "Becks"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Gottsched 1730: Homers Götter unwahrscheinlich (wie Menschen geboren, verwundet, zanken), damals dem Volk aber wahrscheinlich, da die Lehre von Gott in Finsternis lag; Beck 1884: Homers technische Mitteilungen klar, selbst erlebt, durch Schliemann bestätigt; Metalle Gold, Silber, Elektron, Kupfer, Zinn, Eisen, Stahl, Blei; Eisen 'mit großer Mühe zubereitet', Wagenachsen der Hera, Fesseln, Tauschmittel. Auflösung: Unwahrscheinlichkeit betrifft die Götter, nicht die Technik.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-cfe43476f6": {
+  "question": "Wie bestimmen Paul Flemings Gedichte von 1640 und Johann Georg Sulzers Theorie der schönen Künste von 1771 die Bedeutung Martin Opitz' für die deutsche Literatur, und was folgt daraus für das Bild seiner Reform?",
+  "names": [
+   "Paul Flemings",
+   "Johann Georg Sulzers",
+   "Martin Opitz'"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Fleming 1640: Opitz als Deutschlands 'ander Preis der Welt' neben dem Kriegsruhm, sein Tod ein Verlust; Sulzer 1771 zitiert Opitz: Verse nach Gesetzen schreiben sei das Allerwenigste, der Poet brauche sinnreiche Einfälle und ein großes unverzagtes Gemüt. Folgerung: die Reform erscheint als nationale Ehre und als Anspruch über bloße Formregeln hinaus.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-0700d1a69e": {
+  "question": "Wie wurde die Augsburger Konfession in dem Katechismus von 1666, in dem Geschichtswerk von 1843 und im Theatrum Europaeum von 1629 jeweils dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1666: die Augsburgische Konfession 'gleichsam wieder lebendig worden' zum Schmerz der römischen Klerisei; Art. 17 verdammt die Wiedertäufer (Chiliasmus). 1843 (Ranke): Moritz versprach 1551, die Religion laut der Augsburger Konfession zu bekennen und Land und Leute für sie und die deutsche Freiheit zu wagen. 1629: Luthers Warnung — zu Augsburg befunden, dass die Lehre das rechte Evangelium sei; kaiserlicher Befehl, die Augsburgischen Konfessionsverwandten sollten ihr Exercitium in Wien abstellen; Verbote in Böhmen und Mähren.",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-1506cf233a": {
+  "question": "Wie wurden die Karlsbader Beschlüsse und ihr Fortwirken in der historischen Darstellung von 1885, in der Zeitung von 1848 und in den Briefen aus Paris von 1833 jeweils geschildert?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1885: König Wilhelm von Württemberg stimmte 1824 der Verlängerung der Karlsbader Beschlüsse ohne Vorbehalt zu ('wesentlich erhaltende Maßregel'); 1848: Kabinettsordre vom 5. Juli 1819, 'aus dem Jahre der Karlsbader Beschlüsse', dehnt Art. 222 auf schriftliche Beleidigungen aus; 1833 (Börne): nach Warschaus Fall mahnt der Bundestag die Fürsten, die Karlsbader Beschlüsse besser zu vollziehen, neues Preßgesetz, Zensurkommission ergänzt.",
+   "nur_K1": "",
+   "nur_K3": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K3": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-2d29aec0b6": {
+  "question": "Wie wurde das kopernikanische System in der physikalischen Schrift von 1676, in den naturkundlichen Vorträgen von 1868 und in der lyrischen Sammlung von 1709 jeweils dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1676 (Francisci): Copernicus als eine Autorität unter mehreren für Venusdistanzen (größte 1987, mittlere 1142, geringste 297 halbe Erddurchmesser); 1868 (Haeckel): Kopernikus' Weltsystem vernichtete den geozentrischen Irrtum der mosaischen Schöpfungsgeschichte; 1709 (Hoffmannswaldau): Epigramm 'Das Stillstehen der Sonne' — was Josua getan, tut auch Copernicus.",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-4f1bf7d508": {
+  "question": "Wie wurde die Bedeutung von Paracelsus in der medizinischen Rezeptur des 18. Jahrhunderts, in der naturphilosophischen Theorie des 19. Jahrhunderts und im kulturellen Andenken der späten Aufklärung dargestellt?",
+  "names": [
+   "Paracelsus"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1735 Wundbalsam-Rezept; 1890 Lasswitz: bahnbrechendes Verdienst allein Paracelsus, Archeus-Lehre; 1795: Marmordenkmal (stumpfe Pyramide auf drei Kugeln, Brustbild in Mönchstracht, Inschriften, chemisches Gold).",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-e483428a96": {
+  "question": "Wie wurde die Rolle von Linné in der Entwicklung und Kritik der zoologischen Systematik in der Berliner Zeitung von 1741, in Carus' Geschichte der Zoologie von 1872 und in Vogts Zoologischen Briefen von 1851 dargestellt?",
+  "names": [
+   "Linné",
+   "Carus'",
+   "Vogts"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1741: Gleditsch verteidigt Linnés BOTANIK gegen Siegesbeck; Carus 1872: Lokalstolz, wenn Kleins Biograph Linné 'den Klein der nordischen Reiche' nennt; Vogt 1851: Ray bahnt dem Vater der heutigen Zoologie, Linné, die Wege.",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "falsch",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Auch nach der Überarbeitung schreibt Schritt 2 Carus' Urteil über KLEIN ('charakteristische Erscheinung ... Einfluss philosophischer Richtungen') Linné zu, und die Frage nennt 1741 weiter 'zoologische Systematik', obwohl es um Botanik geht."
+ },
+ "main-0bbad9a0bc": {
+  "question": "Wie unterscheidet sich, was die naturkundliche Schrift von 1723 und die Mechanik von 1883 über Newtons Beitrag zur gegenseitigen Anziehung bzw. Wechselwirkung von Körpern sagen?",
+  "names": [
+   "Newtons"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1723: Newton übernimmt Keplers (Gilberts) Meinung, Anziehung = Schwere; Halley trug es leichter vor; gegenseitige Schwere Mond/Erde, Sonne/Erde mit Hooke als Ursache der krummen Bahnen; Mondfall 15½ Schuh/Minute. 1883: wichtigste Prinzipienleistung Newtons ist die allgemeine Formulierung von Wirkung und Gegenwirkung.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-45a2dadd81": {
+  "question": "Wie unterschied sich die juristische Charakterisierung des Rheinbundes in der Schrift von Johann Ludwig Klüber aus dem Jahr 1817 von der politischen Bewertung desselben Bündnisses in den Erinnerungen von Otto Fürst von Bismarck aus dem Jahr 1898?",
+  "names": [
+   "Johann Ludwig Klüber",
+   "Otto Fürst von Bismarck"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Klüber 1817: Staatensystem souveräner Staaten unter dem Protektor Napoleon nach Gesellschaftsrecht, der Theorie nach ohne, der Tat nach mit entscheidender Obergewalt. Bismarck (Brief 1854, gedruckt 1898): eine Trias wäre der Anfang des Rheinbundes und brächte französischen Einfluss bis unter die Tore Berlins; Protektorate lassen sich leicht wechseln.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-779a43abfa": {
+  "question": "Wie unterschied sich die Bewertung des Bauernaufstands in der historischen Schrift von H. Peter Haarern aus dem Jahr 1625 von der politischen Analyse in der Beilage der Neuen Rheinischen Zeitung aus dem Jahr 1848, insbesondere hinsichtlich der Schuldzuweisung an die Beteiligten und der prognostizierten Folgen für die gesellschaftliche Ordnung?",
+  "names": [
+   "H. Peter Haarern"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1625: Tyrannei und Widersetzlichkeit als die zwei schlimmsten Plagen, beide Seiten schuldig, Gott straft einen bösen Buben durch den anderen; ehrlose, plündernde Bauern. 1848: Erhebung von Jacques Bonhomme im Bund mit dem Städtearbeiter bläst das legitimistische Kartenhaus samt Code, Hypotheken und Pacht um.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-ab561ebd75": {
+  "question": "Wie unterschied sich die kunsthistorische Würdigung der Erfindungskraft und der formellen Gestaltung Michelangelos in Jacob Burckhardts Schrift von 1855 von der ästhetischen Kritik an seiner Farb- und Formensprache in der Erzählung von 1787?",
+  "names": [
+   "Jacob Burckhardts"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1855: Bilder, die Michelangelo durch Sebastiano ausführen ließ (Lazarus, Geißelung: das Unleidliche groß gegeben), bei Danieles Kreuzabnahme das Beste von Michelangelo erfunden; 1787: Richtigkeit im Nackenden, Erhabenheit, aber wenig Gefühl für schöne Form, elendes Auge für Farbe, arm an Gestalt.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Die Schritte stimmen jetzt, aber Gold und Schritt 3 enthalten noch den alten Fehler: streiche 'stilbildende Größe', 'überlegene Erfindung im Vergleich zu Bramante' und 'historische Bedeutung und Einfluss' — das schreibt Burckhardt Bramante zu, nicht Michelangelo. Der Vergleich: 1855 Würdigung von Michelangelos Erfindung und dramatischer Wirkung in fremd ausgeführten Bildern, 1787 Lob von Nackt-Richtigkeit und Erhabenheit, aber Tadel von Form, Farbe und Gestalt gegenüber Raffael."
+ },
+ "main-cb581a2b2d": {
+  "question": "Wie unterschied sich die Darstellung der Wirkung von Haydns Musik in der Marburger Zeitung von 1909, die sich auf das Oratorium 'Die Schöpfung' bezieht, von der Beschreibung des Haydn-Spiels in Jean Pauls 'Titan' von 1802?",
+  "names": [
+   "Haydns",
+   "Jean Pauls"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1909: keine Oratorium-Volkstümlichkeit wie die Schöpfung, tief in die breiten Schichten; Gedenkaufführung zum 100. Todestag, großes Chormaterial. 1802: Karl spielt ein Prestissimo von Haydn ('Stundenrufer jauchzender Stunden') im kleinen Zimmer vom Blatt, zur Verwunderung der Frauen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-31574159b4": {
+  "question": "Wie bewertet der Autor von 1899 in 'Die Grundlagen des 19. Jahrhunderts' die These, dass der Dichter, dessen Hölle-Beschreibung in dem Drama 'Papinian, ein Trauerspiel' von 1659 zitiert wird, in seinem Werk 'De monarchia universalis' eine vollständige Trennung von Kirche und Staat forderte, im Verhältnis zum Syllabus von 1864?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Dante (Gryphius zitiert Inferno XII). Chamberlain: Dantes Ansichten über das rein geistige, der weltlichen Macht untergeordnete Amt der Kirche fielen durch §§ 75 und 76 des Syllabus von 1864 einem zweifachen Anathema — das beantwortet die Frage bis auf den falschen Werktitel praktisch."
+  },
+  "verdicts": {
+   "mit_Kontexten": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Zu schwach unbeantwortbar: bis auf den erfundenen Titel 'De monarchia universalis' bewertet Chamberlain genau diese These (Dantes Kirchenbild verfiel dem Syllabus-Anathema), ein System antwortet also sachlich richtig statt abzulehnen. Erfinde ein Element, das der Text sicher nicht enthält und das den Kern der Frage bildet, z. B.: In welchem Jahr setzte die Kirche laut Chamberlain die politische Schrift jenes Dichters auf den Index, dessen Höllen-Beschreibung Gryphius' 'Papinian' von 1659 zitiert? (Antwort null; Evidenz: Chamberlain nennt stattdessen das Syllabus-Anathema von 1864 und Dantes fehlenden Einfluss auf die Kirche.)"
+ },
+ "main-5217fd84cd": {
+  "question": "Welches Werk über die Bartholomäusnacht verfasste der Dichter, der in Franz Brümmer's Lexikon von 1905 als Freund von Maximilian Dauthendey genannt wird, ein Ereignis, das F. C. Laukhards in seiner Schrift von 1797 als 'verdienstliches Werk' durch Jesuitenkritik bezeichnet?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Der sichtbare Brümmer-Text nennt Dauthendey nicht (nur die Abschnittsüberschrift); Schritt 1 (Laukhard über die Bartholomäusnacht) liefert keine Brücke zu Daumer."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert",
+   "schritt_1": "falsch",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Kaputte Brückenstruktur: Schritt 1 liefert nicht die Brücke (Daumer), die Freundschaft mit Dauthendey steht nur in der Abschnittsüberschrift, und Laukhard und Brümmer haben kein gemeinsames Thema."
+ }
+}

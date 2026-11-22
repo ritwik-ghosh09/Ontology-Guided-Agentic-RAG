@@ -1,0 +1,37 @@
+{
+ "items": 24,
+ "by_mode": {
+  "multi-hop": 12,
+  "single-hop": 12
+ },
+ "by_type": {
+  "Boolesche Logik": 4,
+  "Faktentreue": 4,
+  "Komplexes Schließen": 6,
+  "Kontextuelle Zusammenfassung": 4,
+  "Zeitlicher Vergleich": 6
+ },
+ "by_reasoning": {
+  "comparison": 10,
+  "compositional": 4,
+  "inference": 6,
+  "fan-in": 4
+ },
+ "by_path_kind": {
+  "relates-to": 7,
+  "causal-link": 5,
+  "same-family": 12
+ },
+ "hops": {
+  "3": 20,
+  "2": 4
+ },
+ "gold_chunks": 76,
+ "decade_filter_survives": {
+  "true": 24
+ },
+ "author_filter_survives": {
+  "": 20,
+  "true": 4
+ }
+}

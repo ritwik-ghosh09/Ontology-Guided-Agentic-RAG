@@ -1,0 +1,705 @@
+{
+ "round": "v4.1 strict",
+ "judged_by": "claude-opus-5-5",
+ "date": "2026-10-18",
+ "rule": "every link points from the earlier to the later parent (timeline median); RELATES_TO must pass G1 (category overlap >= 0.20) and G2 (>= 1 shared topic found in <= 4 parents) and Claude's stricter relevance review",
+ "judgments": [
+  {
+   "id": "D02",
+   "a": "christian-theology",
+   "b": "divine-revelation-in-nature",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.03 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D03",
+   "a": "christian-theology",
+   "b": "knowledge-systems",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D04",
+   "a": "church-state-relations",
+   "b": "doctrinal-critique",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D05",
+   "a": "moral-and-religious-instruction",
+   "b": "moral-instruction-works",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.15 < 0.20."
+  },
+  {
+   "id": "D09",
+   "a": "divine-revelation-in-nature",
+   "b": "german-poetry-collections",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.64 (lyric) and the topic moralische Reflexion: religious nature poetry within German poetry; one specific topic, standard."
+  },
+  {
+   "id": "D10",
+   "a": "criminality-and-legal-systems",
+   "b": "history-of-law",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.50 (jurisprudence) and the specific topics Rechtsgeschichte and Rechtsphilosophie: penal law and the history of law."
+  },
+  {
+   "id": "D11",
+   "a": "history-of-law",
+   "b": "legal-and-administrative-regulations",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D12",
+   "a": "criminality-and-legal-systems",
+   "b": "legal-and-administrative-regulations",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D15",
+   "a": "church-state-relations",
+   "b": "history-of-law",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.11 < 0.20."
+  },
+  {
+   "id": "D16",
+   "a": "legal-and-administrative-regulations",
+   "b": "state-affairs-compilation",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D23",
+   "a": "discourse-on-german-language-and-poetics",
+   "b": "german-poetry-collections",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.11 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D24",
+   "a": "letter-based-forced-marriage-tale",
+   "b": "love-as-a-literary-theme",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D26",
+   "a": "family-and-class-conflicts",
+   "b": "letter-based-forced-marriage-tale",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.68 and the specific topics Heiratsintrigen, Intrigen, Familienkonflikt: marriage intrigue under family pressure in both."
+  },
+  {
+   "id": "D28",
+   "a": "human-longing-and-adversity",
+   "b": "love-as-a-literary-theme",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.23 and the specific topic Sehnsucht, the core of both definitions (longing, love); standard."
+  },
+  {
+   "id": "D32",
+   "a": "biographical-reference-works",
+   "b": "life-narrative",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.03 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D34",
+   "a": "classical-heritage",
+   "b": "theater-and-society",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is Liebesbeziehungen, incidental to classical heritage and theatre; HDBSCAN support was weak (2/6)."
+  },
+  {
+   "id": "D35",
+   "a": "theater-and-society",
+   "b": "theory-of-the-beautiful-in-art",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.11 < 0.20; no shared specific topic (only generic: kunstkritik)."
+  },
+  {
+   "id": "D36",
+   "a": "family-and-class-conflicts",
+   "b": "theater-and-society",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is 'finanzielle Not', incidental; family-and-class conflict keeps its stronger links (H019, D26, H033)."
+  },
+  {
+   "id": "D39",
+   "a": "biographical-reference-works",
+   "b": "discourse-on-german-language-and-poetics",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.09 < 0.20."
+  },
+  {
+   "id": "D41",
+   "a": "earth-and-cosmos",
+   "b": "metallurgy-and-technical-processes",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D42",
+   "a": "physical-sciences",
+   "b": "technical-handbooks",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "D43",
+   "a": "construction-and-technology",
+   "b": "physical-sciences",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.06 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D47",
+   "a": "physical-sciences",
+   "b": "systematic-treatises",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.10 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D48",
+   "a": "systematic-philosophy",
+   "b": "systematic-treatises",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.10 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D50",
+   "a": "comparative-biology",
+   "b": "horticulture-and-agriculture",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.56 (physica) and the specific topic Tierhaltung: botany and husbandry; one specific topic, standard."
+  },
+  {
+   "id": "D51",
+   "a": "domestic-economy",
+   "b": "horticulture-and-agriculture",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.00 < 0.20."
+  },
+  {
+   "id": "D54",
+   "a": "public-health",
+   "b": "theoretical-psychology-of-mind-and-soul",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is Alchemie, unrelated to the mind-body medicine the round-1 rationale rested on; no HDBSCAN support."
+  },
+  {
+   "id": "D55",
+   "a": "public-health",
+   "b": "women-in-society",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.05 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D59",
+   "a": "knowledge-systems",
+   "b": "systematic-philosophy",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.08 < 0.20."
+  },
+  {
+   "id": "D61",
+   "a": "asian-area-studies",
+   "b": "travel-narrative",
+   "verdict": "drop",
+   "rationale": "Categories 0.25 and only the broad topic Geografie; travel narratives and Asian area studies stay unlinked under the stricter view."
+  },
+  {
+   "id": "D62",
+   "a": "emigration-information-resources",
+   "b": "travel-narrative",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.07 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "D65",
+   "a": "1848-49-revolutionary-reportage",
+   "b": "governmental-confrontation",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: nationalversammlung)."
+  },
+  {
+   "id": "D67",
+   "a": "1848-49-revolutionary-reportage",
+   "b": "mainzer-journal-reportage",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: militärische einsätze, militärische vorgänge, nationalversammlung)."
+  },
+  {
+   "id": "D68",
+   "a": "1848-49-revolutionary-reportage",
+   "b": "political-news-compilations",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.93 and the specific 1849 election topics (Wahlberichte, Wahlmanipulation, demokratische Erfolge) tie the revolutionary reportage to the political news compilations."
+  },
+  {
+   "id": "D69",
+   "a": "1848-49-revolutionary-reportage",
+   "b": "legislative-debate-documentation",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: nationalversammlung, parlamentarische debatten, parlamentsdebatten)."
+  },
+  {
+   "id": "D72",
+   "a": "political-news-compilations",
+   "b": "political-newspaper",
+   "verdict": "drop",
+   "rationale": "Gates pass only on one shared specific topic (Wahlmanipulation); both parents are already joined through the 1848/49 reportage (H122, D68), so this third news-to-news link adds no relevance."
+  },
+  {
+   "id": "D75",
+   "a": "diplomatic-military-chronicles",
+   "b": "political-and-military-chronicle",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.70 and the specific topics Belagerungen and diplomatische Reisen: two war-and-diplomacy chronicles with nearly identical definitions."
+  },
+  {
+   "id": "D76",
+   "a": "historical-events-and-observations",
+   "b": "political-and-military-chronicle",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.57 and the specific topics französische Truppenbewegungen and Plünderungen: the 17th-century war narratives in both."
+  },
+  {
+   "id": "D77",
+   "a": "periodical-report-collection",
+   "b": "royal-and-state-activities",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: diplomatie, diplomatische missionen, diplomatische verhandlungen)."
+  },
+  {
+   "id": "D78",
+   "a": "current-affairs-compilation",
+   "b": "periodical-event-documentation",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: kulturveranstaltungen, truppenbewegungen)."
+  },
+  {
+   "id": "D81",
+   "a": "municipal-journalism-record",
+   "b": "newspaper-issue-compilation",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.67 and the specific local-news topics lokale Ereignisse, lokale Unfälle, lokale Veranstaltungen: two local newspapers; standard."
+  },
+  {
+   "id": "D82",
+   "a": "municipal-journalism-record",
+   "b": "urban-gazette-compilation",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is Kriegsberichterstattung (war reporting), generic in substance for newspapers; the Märkische Blätter overlap alone does not meet the stricter standard."
+  },
+  {
+   "id": "E01",
+   "a": "diplomatic-military-chronicles",
+   "b": "regional-historical-accounts",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.71 and the specific topics Osmanisches Reich, diplomatische Gesandtschaften, militärische Aktionen: chronicles and regional histories of the Ottoman and Balkan sphere."
+  },
+  {
+   "id": "E03",
+   "a": "christian-theology",
+   "b": "moral-and-religious-instruction",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Timeline OK (christian-theology 1704 → moral-and-religious-instruction 1733); the doctrine-shapes-instruction mechanism stands."
+  },
+  {
+   "id": "E04",
+   "a": "christian-theology",
+   "b": "church-state-relations",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Timeline OK (christian-theology 1704 → church-state-relations 1834); doctrinal disputes precede and shape the church-state conflicts."
+  },
+  {
+   "id": "E09",
+   "a": "economic-history",
+   "b": "systematic-philosophy",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Timeline OK (systematic-philosophy 1810 → economic-history 1847); Hegel's system precedes the Young Hegelian and Marxian economic writing."
+  },
+  {
+   "id": "E14",
+   "a": "construction-and-technology",
+   "b": "technical-handbooks",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Timeline OK (technical-handbooks 1775 → construction-and-technology 1845); applied mechanics precedes its application."
+  },
+  {
+   "id": "E15",
+   "a": "construction-and-technology",
+   "b": "metallurgy-and-technical-processes",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Timeline OK (metallurgy 1680 → construction-and-technology 1845); iron and steel production precedes iron construction."
+  },
+  {
+   "id": "E16",
+   "a": "metallurgy-and-technical-processes",
+   "b": "public-health",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Timeline OK (metallurgy 1680 → public-health 1778); medical-chemical preparation precedes the materia medica it supplies."
+  },
+  {
+   "id": "E18",
+   "a": "theoretical-psychology-of-mind-and-soul",
+   "b": "theory-of-the-beautiful-in-art",
+   "verdict": "drop",
+   "rationale": "Against the timeline: theoretical-psychology (median 1826.2) would point to theory-of-the-beautiful-in-art (median 1825.0); the timeline-permitted direction (aesthetics → psychology) is not the defensible mechanism (Tetens' faculty psychology 1777 → Kant's 'Kritik der Urteilskraft' 1790), so the causal link is dropped; as RELATES_TO the pair fails G2 (no specific shared topic)."
+  },
+  {
+   "id": "H019",
+   "a": "family-and-class-conflicts",
+   "b": "village-social-dynamics",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.65 and the specific topics Ehre, Familienkonflikte, Liebeskonflikt, Machtspiele: family and class conflict in bourgeois and village drama."
+  },
+  {
+   "id": "H021",
+   "a": "bavarian-political-chronicle",
+   "b": "state-affairs-compilation",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.82 and the specific topics Deutscher Bund and Landtagsdebatten: two records of the German states' politics around 1850."
+  },
+  {
+   "id": "H022",
+   "a": "education-and-governance",
+   "b": "moral-instruction-works",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.08 < 0.20."
+  },
+  {
+   "id": "H023",
+   "a": "domestic-economy",
+   "b": "public-health",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.12 < 0.20."
+  },
+  {
+   "id": "H024",
+   "a": "german-poetry-collections",
+   "b": "love-as-a-literary-theme",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.55 (lyric) and five specific topics (mythologische Motive, Vergänglichkeit, Tod, Gesellschaftskritik, moralische Reflexion): love poetry within the German poetry collections."
+  },
+  {
+   "id": "H026",
+   "a": "human-longing-and-adversity",
+   "b": "village-social-dynamics",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: moralische konflikte, philosophische reflexionen)."
+  },
+  {
+   "id": "H027",
+   "a": "economic-history",
+   "b": "knowledge-systems",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "H028",
+   "a": "systematic-philosophy",
+   "b": "theoretical-psychology-of-mind-and-soul",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.52 (philosophy) and the specific topics Erkenntnistheorie and Moralphilosophie: systematic philosophy and the psychology of mind and soul."
+  },
+  {
+   "id": "H030",
+   "a": "knowledge-systems",
+   "b": "theoretical-psychology-of-mind-and-soul",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.20 and the specific topic Seelenlehre: the cognition facet of knowledge-systems and the psychology of the soul; standard."
+  },
+  {
+   "id": "H032",
+   "a": "comparative-biology",
+   "b": "knowledge-systems",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.15 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "H033",
+   "a": "family-and-class-conflicts",
+   "b": "human-longing-and-adversity",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.50 (narrative) and the specific topics Familienkonflikt and Krankheit und Tod: family conflict and adversity in fiction."
+  },
+  {
+   "id": "H035",
+   "a": "systematic-philosophy",
+   "b": "theory-of-the-beautiful-in-art",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.52 (philosophy) and the specific topic Ästhetik: aesthetics as part of systematic philosophy; one specific topic, standard."
+  },
+  {
+   "id": "H036",
+   "a": "letter-based-forced-marriage-tale",
+   "b": "women-in-society",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.32 (narrative) and the specific topics Geschlechterrollen and Selbstbestimmung: the forced-marriage tale and the roles of women; standard under the stricter view."
+  },
+  {
+   "id": "H041",
+   "a": "christian-theology",
+   "b": "doctrinal-critique",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.57 (theology) and the specific topic Trinitätslehre: doctrinal polemic on Christian doctrine; one specific topic, standard."
+  },
+  {
+   "id": "H044",
+   "a": "education-and-governance",
+   "b": "patriotic-physical-training",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.00 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "H046",
+   "a": "human-longing-and-adversity",
+   "b": "life-narrative",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.82 (narrative) and six specific shared topics (Selbstfindung, Krankheit, Liebesbeziehungen, gesellschaftliche Zwänge, Familienkonflikt, Französische Revolution): life narratives and narratives of longing and adversity."
+  },
+  {
+   "id": "H052",
+   "a": "doctrinal-critique",
+   "b": "moral-and-religious-instruction",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "H054",
+   "a": "metallurgy-and-technical-processes",
+   "b": "technical-handbooks",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "H056",
+   "a": "earth-and-cosmos",
+   "b": "physical-sciences",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.61 (physica) and the specific topics Magnetismus and Thermodynamik: earth and cosmos rest on the physical sciences."
+  },
+  {
+   "id": "H057",
+   "a": "divine-revelation-in-nature",
+   "b": "earth-and-cosmos",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.15 < 0.20."
+  },
+  {
+   "id": "H058",
+   "a": "classical-heritage",
+   "b": "theory-of-the-beautiful-in-art",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "H060",
+   "a": "legislative-debate-documentation",
+   "b": "news-digest",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.81 and the specific topics Justizreformen and Reichstagswahl 1871: shared parliamentary coverage of 1871; two news genres, hence standard."
+  },
+  {
+   "id": "H069",
+   "a": "systematic-treatises",
+   "b": "technical-handbooks",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.21 (mathematics / physica) and the specific topic Konstruktionsmethoden: mathematics underlying applied mechanics; standard."
+  },
+  {
+   "id": "H071",
+   "a": "political-news-compilations",
+   "b": "topical-news-roundup",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: anzeigen, internationale ereignisse, internationale politik)."
+  },
+  {
+   "id": "H075",
+   "a": "governmental-confrontation",
+   "b": "legislative-debate-documentation",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: nationalversammlung)."
+  },
+  {
+   "id": "H076",
+   "a": "historical-events-and-observations",
+   "b": "travel-narrative",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.32 and the specific topics Bildung and Kunstsammlungen: travel observations in both; standard."
+  },
+  {
+   "id": "H077",
+   "a": "periodical-news-reporting",
+   "b": "periodical-survey-of-events",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: diplomatische beziehungen, diplomatische korrespondenz, friedensverhandlungen)."
+  },
+  {
+   "id": "H082",
+   "a": "discourse-on-german-language-and-poetics",
+   "b": "theory-of-the-beautiful-in-art",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.33 (philosophy / philology) and the specific topics Rhetorik and Ästhetik: poetics and aesthetics; standard."
+  },
+  {
+   "id": "H084",
+   "a": "patriotic-physical-training",
+   "b": "technical-handbooks",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: category overlap 0.00 < 0.20; no shared specific topic."
+  },
+  {
+   "id": "H085",
+   "a": "life-narrative",
+   "b": "travel-narrative",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic."
+  },
+  {
+   "id": "H089",
+   "a": "local-news-and-advertising-digest",
+   "b": "state-and-warfare-coverage",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.61 and the specific topics Italienischer Krieg, Militärberichte, Geburten: shared NRZ war and local reporting; two news genres, standard."
+  },
+  {
+   "id": "H090",
+   "a": "periodical-news-reporting",
+   "b": "urban-gazette-compilation",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is 'militärische Mobilisierung', generic in substance; a shared newspaper series (Hamburgischer Correspondent) is not enough under the stricter view."
+  },
+  {
+   "id": "H093",
+   "a": "economic-history",
+   "b": "education-and-governance",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.64 and the specific topics Kameralwissenschaften, Verwaltungsrecht, Gemeinschaft: cameral and administrative science."
+  },
+  {
+   "id": "H099",
+   "a": "comparative-biology",
+   "b": "public-health",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.35 (medicine / physica) and the specific topic Anatomie: physiology underlying the healing arts; standard."
+  },
+  {
+   "id": "H100",
+   "a": "1848-49-revolutionary-reportage",
+   "b": "periodical-survey-of-events",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is 'internationale Konflikte', generic in substance; the periodical survey is a broad hub and the 1848 reportage keeps its specific links."
+  },
+  {
+   "id": "H105",
+   "a": "education-and-governance",
+   "b": "history-of-law",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Four specific legal topics (Naturrecht, Polizeirecht, Vertragsrecht, Verwaltungsrecht) but categories only 0.41: administrative law in both; standard under the stricter view."
+  },
+  {
+   "id": "H109",
+   "a": "legislative-debate-documentation",
+   "b": "topical-news-roundup",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is Marktberichte (market reports), incidental to the parliamentary subject of both parents; the shared topics that matter (parlamentarische Debatten) are generic."
+  },
+  {
+   "id": "H110",
+   "a": "periodical-event-documentation",
+   "b": "periodical-survey-of-events",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is 'militärische Aktionen', generic in substance; the periodical survey hub is linked through stronger, specific pairs."
+  },
+  {
+   "id": "H111",
+   "a": "governmental-confrontation",
+   "b": "political-newspaper",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.64 and the specific topic Bürgerwehr (the 1848 civic guard): the Berlin confrontation and the democratic paper; one specific topic, hence standard."
+  },
+  {
+   "id": "H115",
+   "a": "legislative-debate-documentation",
+   "b": "political-news-compilations",
+   "verdict": "drop",
+   "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: verfassungsdebatten)."
+  },
+  {
+   "id": "H116",
+   "a": "local-news-and-advertising-digest",
+   "b": "periodical-survey-of-events",
+   "verdict": "drop",
+   "rationale": "The only shared specific topic is 'politische Entwicklungen', generic in substance; a hub-to-news-genre link without a specific shared subject."
+  },
+  {
+   "id": "H120",
+   "a": "local-news-and-advertising-digest",
+   "b": "political-newspaper",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Categories 0.73 and six specific topics (Frankfurter Nationalversammlung, Revolution 1848/49, europäische Demokratie, Aufstände, Militärberichte, Werbeanzeigen): both are the Neue Rheinische Zeitung."
+  },
+  {
+   "id": "H122",
+   "a": "1848-49-revolutionary-reportage",
+   "b": "political-newspaper",
+   "verdict": "keep",
+   "strength": "strong",
+   "rationale": "Both gates pass with the strongest margins (categories 0.98; specific topics revolution 1848/49, Wahlmanipulation, Amnestiedebatte, europäische Revolutionen): the democratic newspaper and the revolution it reported."
+  },
+  {
+   "id": "H134",
+   "a": "diplomatic-military-chronicles",
+   "b": "periodical-news-reporting",
+   "verdict": "keep",
+   "strength": "standard",
+   "rationale": "Categories 0.80 and the specific topics Belagerung Candia and päpstliche Zeremonien: shared coverage of the Ottoman siege of Candia; two news genres, hence standard."
+  }
+ ]
+}

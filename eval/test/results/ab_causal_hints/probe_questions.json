@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-10-04T22:43:36+00:00",
+  "ontology": "v3.2 (out/v3_2, 14 two-judge consensus links)",
+  "independent_of": "the evaluation dataset (built on the old v3 ontology)",
+  "writer_model": "nim:nvidia/nemotron-3-super-120b-a12b",
+  "items": [
+    {
+      "id": "causes:political-newspaper",
+      "type": "causes",
+      "anchor": "political-newspaper",
+      "label_de": "Politische Zeitung",
+      "definition": "A periodical publication that reports on current political events, includes editorial commentary, and serves as an organ of democratic or revolutionary opinion.",
+      "titles": [
+        "Neue Rheinische Zeitung – Organ der Demokratie (Ausgabe Dezember 1848/Jan. 1849)",
+        "Neue Rheinische Zeitung – Politische Nachrichten, Rechts‑ und Wirtschaftshinweise",
+        "Neue Rheinische Zeitung – Organ der europäischen Demokratie: Politische Analysen, Wahlkritik und Grundrechtsdebatten"
+      ],
+      "period": "1737–1849",
+      "question": "Was führte zur Entstehung politischer Zeitungen wie der Neuen Rheinischen Zeitung im 19. Jahrhundert?"
+    },
+    {
+      "id": "causes:church-state-relations",
+      "type": "causes",
+      "anchor": "church-state-relations",
+      "label_de": "Kirchen-Staat-Beziehungen",
+      "definition": "The interplay and conflicts between religious institutions and secular political power, including doctrinal disputes, reform movements, and their political and social consequences.",
+      "titles": [
+        "Fürsten, Völker und die Gegenreformation in Süd‑Europa im 16. und 17. Jahrhundert",
+        "Kirche, Kaiser und Reich: Verfassungs‑ und Machtgeschichte des Heiligen Römischen Reiches bis zur Reformation",
+        "Deutsche Geschichte im Zeitalter der Reformation: Politik, Krieg und kirchliche Umwälzungen (1500‑1545)"
+      ],
+      "period": "1652–1899",
+      "question": "Was führte zu den Konflikten zwischen Kirche und Staat im Heiligen Römischen Reich?"
+    },
+    {
+      "id": "causes:human-longing-and-adversity",
+      "type": "causes",
+      "anchor": "human-longing-and-adversity",
+      "label_de": "Menschliche Sehnsucht und Widrigkeiten",
+      "definition": "Works that explore deep emotional desires, personal struggles, and the challenges of life, including love, loss, illness, and societal pressures.",
+      "titles": [
+        "Immensee",
+        "Alfred Heuvels",
+        "Novellen"
+      ],
+      "period": "1793–1891",
+      "question": "Was löste die Themen menschlicher Sehnsucht und Widrigkeiten in der deutschen Literatur des 19. Jahrhunderts aus?"
+    },
+    {
+      "id": "causes:regional-historical-accounts",
+      "type": "causes",
+      "anchor": "regional-historical-accounts",
+      "label_de": "Regionale historische Berichterstattung",
+      "definition": "A genre of written works that provide comprehensive historical accounts of political events, social structures, and cultural developments in specific regions or nations, often focusing on periods of change, conflict, and reform.",
+      "titles": [
+        "Polen um die Mitte des 18. Jahrhunderts – Verfall des Adels, ausländische Einmischung und Reformbestrebungen",
+        "Neue Rheinische Zeitung – Ausgaben und Analysen zu den politischen und militärischen Ereignissen von 1848",
+        "Neue Rheinische Zeitung, Juli 1848"
+      ],
+      "period": "1639–1914",
+      "question": "Was führte zur Entstehung regionaler historischer Berichte über politische und soziale Veränderungen?"
+    },
+    {
+      "id": "preconditions:village-social-dynamics",
+      "type": "preconditions",
+      "anchor": "village-social-dynamics",
+      "label_de": "Dorfgemeinschaftsleben",
+      "definition": "The complex social, economic, legal, and moral dynamics of life in a village community, encompassing interpersonal relationships, conflicts, traditions, and external pressures.",
+      "titles": [
+        "Vor Sonnenaufgang",
+        "Die Jäger – ein ländliches Sittengemälde",
+        "Der Biber"
+      ],
+      "period": "1785–1896",
+      "question": "Welche Voraussetzungen mussten vorhanden sein, damit ein funktionierendes Dorfgemeinschaftsleben entstehen konnte?"
+    },
+    {
+      "id": "preconditions:doctrinal-critique",
+      "type": "preconditions",
+      "anchor": "doctrinal-critique",
+      "label_de": "Lehrkritik",
+      "definition": "Written works that critically attack and seek to discredit a religious movement, leader, or doctrine, often defending an orthodox position against perceived heresy or false teaching.",
+      "titles": [
+        "Die gegenwärtige Gestalt der Herrnhuterei in ihrer Schalkheit",
+        "Also sprach Zarathustra: Ein Buch für freie Menschen",
+        "Die Herrnhuterei in ihrer Schalkheit, oder wo die schädliche Irreligion des Herrn Grafen von Zinzendorf aus dessen neuesten Schriften entdeckt wird"
+      ],
+      "period": "1620–1891",
+      "question": "Welche Bedingungen machten die kritische Auseinandersetzung mit religiösen Lehren in der frühen Neuzeit möglich?"
+    },
+    {
+      "id": "preconditions:construction-and-technology",
+      "type": "preconditions",
+      "anchor": "construction-and-technology",
+      "label_de": "Bauwesen und Technik",
+      "definition": "The application of scientific and technical knowledge to design, build, and maintain structures, machines, and systems, encompassing civil, mechanical, and architectural domains.",
+      "titles": [
+        "Vortrag im Architekten-Verein zu Berlin am 7. Oktober 1878: Verteidigung hoher wissenschaftlicher Anforderungen und ganzheitlicher Bildung im Bau‑ und Ingenieurberuf",
+        "Reformkritik an den Hochbau‑Ausführungen des Preußischen Staates",
+        "Erhard Weigel – Konzentrierte Wasserkunst und Vorschläge zur Feuerbekämpfung und häuslichen Nutzung"
+      ],
+      "period": "1652–1900",
+      "question": "Welche technischen und wissenschaftlichen Voraussetzungen ermöglichten den Ausbau des Bau‑ und Ingenieurwesens im 19. Jahrhundert?"
+    },
+    {
+      "id": "preconditions:economic-history",
+      "type": "preconditions",
+      "anchor": "economic-history",
+      "label_de": "Wirtschaftsgeschichte",
+      "definition": "The study of economic phenomena, institutions, and developments in their historical context, including the evolution of money, capital, markets, trade, and economic thought, as well as the interplay between economic activities and social, political, and cultural factors.",
+      "titles": [
+        "Grundriß der allgemeinen Volkswirtschaftslehre",
+        "Das Kapital. Kritik der politischen Ökonomie. Erster Band",
+        "Grundsätze der Volkswirtschaftslehre"
+      ],
+      "period": "1692–1900",
+      "question": "Welche gesellschaftlichen und politischen Voraussetzungen waren notwendig für die Entwicklung der modernen Wirtschaftsgeschichte?"
+    },
+    {
+      "id": "effects:christian-theology",
+      "type": "effects",
+      "anchor": "christian-theology",
+      "label_de": "Christliche Theologie",
+      "definition": "The systematic body of teachings and beliefs of Christianity, encompassing doctrines, sacraments, and moral precepts.",
+      "titles": [
+        "Der vierte Teil des christlichen Katechismus: Milch‑ und harte Lehre, Sakramente, Taufe und das Reich Gottes im lutherischen Kontext",
+        "Erklärung und exegetische Analyse der apostolischen Briefe",
+        "Catechismus-Milch: Erklärung des neunten Teils des christlichen Katechismus über das fünfte Hauptstück des Sakraments des heiligen Abendmahls"
+      ],
+      "period": "1600–1897",
+      "question": "Wie beeinflusste die lutherische Theologie das religiöse Leben und die Gesellschaft in Deutschland bis 1900?"
+    },
+    {
+      "id": "effects:horticulture-and-agriculture",
+      "type": "effects",
+      "anchor": "horticulture-and-agriculture",
+      "label_de": "Garten- und Landwirtschaft",
+      "definition": "The theory and practice of cultivating plants and managing land for food, medicine, ornament, and economic use, encompassing gardening, farming, soil science, and related botanical and agronomic knowledge.",
+      "titles": [
+        "Universal-Register der sechs Teile des Land- und Gartenschatzes",
+        "Theorie und Praxis der Gartenkunst – Geschichte, Gestaltung und Kritik europäischer Gartenanlagen",
+        "Vom Gartenbau, oder Unterricht von der Gärtnerei auf das Klima der Kur‑Mark Brandenburg, wie auch der benachbarten Länder gerichtet, in sechs Büchern abgefasst und mit nötigen Figuren geziert"
+      ],
+      "period": "1616–1894",
+      "question": "Welche Auswirkungen hatte die Entwicklung der Garten- und Landwirtschaft auf die ländliche Ernährung im 18. und 19. Jahrhundert?"
+    },
+    {
+      "id": "effects:royal-and-state-activities",
+      "type": "effects",
+      "anchor": "royal-and-state-activities",
+      "label_de": "Hof- und Staatsangelegenheiten",
+      "definition": "The overarching theme of reports and compilations detailing the political, military, diplomatic, ceremonial, and social activities of royal courts and states.",
+      "titles": [
+        "Statistische und Gelehrte Zeitung des holsteinischen unparteiischen Korrespondenten – Nachrichten zu Königshaus, Diplomatie, Recht und Wissenschaft",
+        "Augsburger Allgemeine Zeitung – Gesamtausgabe mit internationalen, politischen und wissenschaftlichen Beiträgen",
+        "Currier aus Wien über kaiserliche Militär- und Friedensangelegenheiten in Ungarn, Polen und dem Reich"
+      ],
+      "period": "1673–1914",
+      "question": "Wie wirkten sich die Hof- und Staatsangelegenheiten auf die politische Stabilität in Europa aus?"
+    },
+    {
+      "id": "effects:metallurgy-and-technical-processes",
+      "type": "effects",
+      "anchor": "metallurgy-and-technical-processes",
+      "label_de": "Metallurgie und technische Verfahren",
+      "definition": "The cluster encompasses works that describe the extraction, processing, and refinement of metals and minerals, as well as related technical procedures, apparatus, and industrial developments from historical and technological perspectives.",
+      "titles": [
+        "Furni Philosophici, oder Philosophischer Ofen: Anleitung zur Destillation und Herstellung alchemistischer und medizinischer Präparate",
+        "Furni Philosophici, oder Philosophischer Ofen – Vierter Teil",
+        "Furni Philosophici, oder Philosophische Öfen – Dritter Teil: Praktische Anleitungen zur Destillation, Öl‑ und Balsamherstellung sowie zu Heilbädern"
+      ],
+      "period": "1603–1903",
+      "question": "Welche Folgen hatten Fortschritte in der Metallurgie für die industrielle Entwicklung im 19. Jahrhundert?"
+    }
+  ]
+}

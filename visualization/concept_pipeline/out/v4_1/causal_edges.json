@@ -1,0 +1,3583 @@
+{
+  "generated_at": "2026-10-18T16:05:22+00:00",
+  "pipeline_version": "4.1",
+  "params": {
+    "judged_by": "claude-opus-5-5",
+    "strength_score": {
+      "strong": 1.0,
+      "standard": 0.833
+    },
+    "evidence": "parent_link_evidence.json",
+    "support_rule": ">= 3 co-clustered members in >= 4 of 6 runs",
+    "max_related_per_parent": 6,
+    "relates_to": "directed from the earlier to the later parent (timeline median), strict node-property gates",
+    "timeline": "every link points from the earlier to the later parent: interpolated median year of the decade histogram, ties by weighted mean",
+    "strict_gates": {
+      "category_min": 0.2,
+      "topic_df_max": 4,
+      "specific_topics_min": 1,
+      "category_synonyms": {
+        "recht": "jurisprudenz",
+        "naturkunde": "physica",
+        "andachtsbuch": "theologie",
+        "agrarwissenschaft": "landwirtschaft",
+        "gedichte": "lyrik",
+        "militaerwissenschaft": "militaer"
+      }
+    },
+    "relation_commitment": [
+      "INFLUENCES",
+      "ENABLES",
+      "PRECONDITION_OF",
+      "CAUSES"
+    ]
+  },
+  "n_input": 39,
+  "n_dropped_cyclic": 0,
+  "relation_histogram": {
+    "INFLUENCES": 3,
+    "ENABLES": 3,
+    "RELATES_TO": 33
+  },
+  "edge_strength_histogram": {
+    "strong": 14,
+    "standard": 25
+  },
+  "dropped_cyclic": [],
+  "edges": [
+    {
+      "pair_id": "christian-theology|church-state-relations",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "kept",
+      "rationale": "Church-state relations are defined through doctrinal disputes and reform movements and their political consequences; the Lutheran controversies of the theology side (Dippel, Brüdergemeine, Pietism debates) shape the confessional conflicts that the Reformation and Counter-Reformation histories (Ranke 1839/40, 'Kirche, Kaiser und Reich') describe; 6/6 runs, co_frac 0.57.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 25.0,
+      "hdbscan_co_frac": 0.5682,
+      "bridge_children": [
+        "christian-theology__0_catechism-commentary",
+        "christian-theology__1_lutheran-theology",
+        "christian-theology__2_repentance-and-transformation",
+        "christian-theology__3_religious-controversy",
+        "christian-theology__4_pastoral-exegesis",
+        "church-state-relations__0_religious-history",
+        "church-state-relations__1_imperial-governance"
+      ],
+      "bridge_files": [
+        "dta_corpus/Gebrauchsliteratur/chronik/diefenbach_reformation_1897.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/bengel_abriss01_1751.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus06_1657.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/hanssen_grundfragen_1731.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken01_1700.md",
+        "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md",
+        "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md",
+        "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md",
+        "dta_corpus/Wissenschaft/geschichte/ranke_reformation01_1839.md",
+        "dta_corpus/Wissenschaft/geschichte/ranke_reformation02_1839.md",
+        "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md"
+      ],
+      "bridge_year_source": 1720,
+      "bridge_year_target": 1839,
+      "bridge_lag_years": 119,
+      "shared_series": [],
+      "shared_authors": [
+        "Philipp Jacob Speers (4/1)"
+      ],
+      "shared_persons": [
+        "Luther",
+        "Melanchthon",
+        "Calvin",
+        "Cicero",
+        "Ovid",
+        "Vergil",
+        "Beckmann",
+        "Cäsar",
+        "Erasmus",
+        "Homer"
+      ],
+      "shared_topics": [
+        "reformation"
+      ],
+      "shared_categories": [
+        "theologie"
+      ],
+      "shared_decades": [
+        1650,
+        1670,
+        1700,
+        1850,
+        1890
+      ],
+      "decade_overlap": 0.269,
+      "co_peak_decades": [
+        1650,
+        1670,
+        1700
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1830,
+      "peak_lag_years": 130,
+      "timeline_directed": true,
+      "timeline_source_year": 1703.8,
+      "timeline_target_year": 1833.8,
+      "timeline_lag_years": 130.0,
+      "category_overlap": 0.3333,
+      "shared_specific_topics": [
+        "reformation"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Timeline OK (christian-theology 1704 → church-state-relations 1834); doctrinal disputes precede and shape the church-state conflicts.",
+      "llm_agreement_score": 1.0,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "granger_p": 0.207002,
+      "corroborated": false
+    },
+    {
+      "pair_id": "christian-theology|moral-and-religious-instruction",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "kept",
+      "rationale": "The systematic doctrine of Christianity (sin, grace, repentance) supplies the theological content that moral and religious instruction works teach; Arndt's 'Wahres Christentum' (1610) co-clusters with 'Gottes weise Absichten' (1741) and 'Judas der Erz-Schelm' (1686), and the doctrine side precedes (bridge medians 1610 vs 1715).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 4,
+      "hdbscan_co_members": 9.33,
+      "hdbscan_co_frac": 0.1637,
+      "bridge_children": [
+        "christian-theology__2_repentance-and-transformation",
+        "moral-and-religious-instruction__1_moral-theology",
+        "moral-and-religious-instruction__3_christian-theology"
+      ],
+      "bridge_files": [
+        "dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum02_1610.md",
+        "dta_corpus/Gebrauchsliteratur/andachtsbuch/arndt_christentum03_1610.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum01_1610.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/birken_sonntagswandel_1681.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/fitzner_anzeige_1736.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen01_1741.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen02_1745.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen04_1766.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/meyer_wiedergebohrne_1759.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/santa_judas01_1686.md"
+      ],
+      "bridge_year_source": 1610,
+      "bridge_year_target": 1715,
+      "bridge_lag_years": 105,
+      "shared_series": [],
+      "shared_authors": [
+        "J. M. Sailer (1/1)"
+      ],
+      "shared_persons": [
+        "Luther",
+        "Cicero",
+        "Homer",
+        "Ovid",
+        "Vergil",
+        "Cäsar",
+        "Erasmus",
+        "Melanchthon",
+        "Alexander der Große",
+        "Calvin"
+      ],
+      "shared_topics": [
+        "busse"
+      ],
+      "shared_categories": [
+        "theologie",
+        "naturkunde"
+      ],
+      "shared_decades": [
+        1610,
+        1650,
+        1660,
+        1670,
+        1680,
+        1700,
+        1720,
+        1730,
+        1750
+      ],
+      "decade_overlap": 0.4212,
+      "co_peak_decades": [
+        1670,
+        1680,
+        1730
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1680,
+      "peak_lag_years": -20,
+      "timeline_directed": true,
+      "timeline_source_year": 1703.8,
+      "timeline_target_year": 1733.3,
+      "timeline_lag_years": 29.5,
+      "category_overlap": 0.6059,
+      "shared_specific_topics": [
+        "busse",
+        "kirchenordnung"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Timeline OK (christian-theology 1704 → moral-and-religious-instruction 1733); the doctrine-shapes-instruction mechanism stands.",
+      "llm_agreement_score": 1.0,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "granger_p": 0.000503,
+      "corroborated": true
+    },
+    {
+      "pair_id": "construction-and-technology|metallurgy-and-technical-processes",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "kept",
+      "rationale": "Iron and steel production made iron construction possible: Beck's 'Geschichte des Eisens' volumes (1884-1903) and the 'Handbuch der Eisenhüttenkunde' co-cluster with 'Im Reich der Eisen- und Stahltechnik' (1900) on bridges, machines and ship-building in 6/6 runs.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 11.83,
+      "hdbscan_co_frac": 0.2817,
+      "bridge_children": [
+        "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+        "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/geschichte/beck_eisen01_1884.md",
+        "dta_corpus/Wissenschaft/geschichte/beck_eisen02_1895.md",
+        "dta_corpus/Wissenschaft/geschichte/beck_eisen03_1897.md",
+        "dta_corpus/Wissenschaft/geschichte/beck_eisen04_1899.md",
+        "dta_corpus/Wissenschaft/geschichte/beck_eisen05_1903.md",
+        "dta_corpus/Wissenschaft/physica/ledebur_eisenhuettenkunde_1884.md",
+        "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md",
+        "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md",
+        "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/poersch_gewerkschaftsbewegung_1897.md"
+      ],
+      "bridge_year_source": 1884,
+      "bridge_year_target": 1897,
+      "bridge_lag_years": 13,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Newton",
+        "Cicero",
+        "Karl der Große",
+        "Ludwig XIV.",
+        "Luther",
+        "Napoleon",
+        "Ovid",
+        "Alexander der Große",
+        "Beckmann",
+        "Bismarck"
+      ],
+      "shared_topics": [],
+      "shared_categories": [],
+      "shared_decades": [
+        1650,
+        1670,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.3667,
+      "co_peak_decades": [
+        1650,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1640,
+      "target_peak_decade": 1670,
+      "peak_lag_years": 30,
+      "timeline_directed": true,
+      "timeline_source_year": 1680.0,
+      "timeline_target_year": 1845.0,
+      "timeline_lag_years": 165.0,
+      "category_overlap": 0,
+      "shared_specific_topics": [],
+      "strict_verdict": "kept",
+      "strict_rationale": "Timeline OK (metallurgy 1680 → construction-and-technology 1845); iron and steel production precedes iron construction.",
+      "llm_agreement_score": 0.8333,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "granger_p": 0.153872,
+      "corroborated": false
+    },
+    {
+      "pair_id": "metallurgy-and-technical-processes|public-health",
+      "source": "metallurgy-and-technical-processes",
+      "target": "public-health",
+      "relation": "ENABLES",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "kept",
+      "rationale": "The alchemical-distillation facet of metallurgy (mineral and chemical preparations, 'Der aufrichtige Materialist und Spezerei-Händler' 1717, mineral-spa analyses of Hirschberg 1619 and Pyrmont 1717) supplied the materia medica of the healing arts ('Gazophylacium medico-physicum' 1737, 'Die Feldapotheke' 1688); 6/6 runs, preparation precedes use (bridge medians 1716 vs 1737). Standard: the mechanism holds for the medical-chemical facet only, not for iron.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 13.17,
+      "hdbscan_co_frac": 0.231,
+      "bridge_children": [
+        "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations",
+        "public-health__0_healing-arts-and-materia-medica"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/medizin/pomet_materialist_1717.md",
+        "dta_corpus/Wissenschaft/philologie/herder_humanitaet04_1794.md",
+        "dta_corpus/Wissenschaft/medizin/muralt_lustgarte_1715.md",
+        "dta_corpus/Wissenschaft/medizin/schwenckfeld_hirschberischen_1619.md",
+        "dta_corpus/Wissenschaft/medizin/seip_gesundbrunnen_1717.md",
+        "dta_corpus/Wissenschaft/physica/pancovius_herbarium_1656.md",
+        "dta_corpus/Wissenschaft/medizin/eiteritz_affe_1719.md",
+        "dta_corpus/Wissenschaft/medizin/gehema_feldapotheke_1688.md",
+        "dta_corpus/Wissenschaft/medizin/hahnemann_organon_1810.md",
+        "dta_corpus/Wissenschaft/medizin/woyt_gazophylacium_1737.md",
+        "dta_corpus/Wissenschaft/medizin/burdach_propaedeutik_1800.md",
+        "dta_corpus/Wissenschaft/medizin/gall_untersuchungen_1791.md"
+      ],
+      "bridge_year_source": 1716,
+      "bridge_year_target": 1737,
+      "bridge_lag_years": 21,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Newton",
+        "Kolumbus",
+        "Paracelsus",
+        "Sachs",
+        "Homer",
+        "Leibniz",
+        "Brunner",
+        "Liebig",
+        "Buffon",
+        "Cicero"
+      ],
+      "shared_topics": [],
+      "shared_categories": [
+        "medizin",
+        "jurisprudenz",
+        "physica"
+      ],
+      "shared_decades": [
+        1680,
+        1710,
+        1760,
+        1790,
+        1860
+      ],
+      "decade_overlap": 0.2667,
+      "co_peak_decades": [
+        1680,
+        1710,
+        1860
+      ],
+      "source_peak_decade": 1640,
+      "target_peak_decade": 1860,
+      "peak_lag_years": 220,
+      "timeline_directed": true,
+      "timeline_source_year": 1680.0,
+      "timeline_target_year": 1777.5,
+      "timeline_lag_years": 97.5,
+      "category_overlap": 0.2037,
+      "shared_specific_topics": [
+        "alchemie"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Timeline OK (metallurgy 1680 → public-health 1778); medical-chemical preparation precedes the materia medica it supplies.",
+      "llm_agreement_score": 0.8333,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "granger_p": 0.327779,
+      "corroborated": false
+    },
+    {
+      "pair_id": "economic-history|systematic-philosophy",
+      "source": "systematic-philosophy",
+      "target": "economic-history",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "kept",
+      "rationale": "Systematic philosophy claims the foundational principles of all sciences, and economic history includes economic thought: Hegel's 'Wissenschaft der Logik' (1812/13) and 'Phänomenologie des Geistes' (1807) shaped the Young Hegelian and Marxian critique filed under economic history - Feuerbach 'Das Wesen des Christentums' (1841), Stirner 'Der Einzige und sein Eigentum' (1845), Marx 'Das Kapital' (1867-94); the node properties share Kant, Hegel, Fichte, Schelling, the author Thomasius and the topic Moralphilosophie. Not co-clustered by HDBSCAN, hence standard.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [],
+      "shared_authors": [
+        "Christian Thomasens (1/2)"
+      ],
+      "shared_persons": [
+        "Leibniz",
+        "Kant",
+        "Hegel",
+        "Cicero",
+        "Newton",
+        "Fichte",
+        "Kepler",
+        "Ovid",
+        "Schelling",
+        "Vergil"
+      ],
+      "shared_topics": [
+        "moralphilosophie"
+      ],
+      "shared_categories": [
+        "philosophie"
+      ],
+      "shared_decades": [
+        1690,
+        1760,
+        1770,
+        1780,
+        1790,
+        1810,
+        1860,
+        1870,
+        1890
+      ],
+      "decade_overlap": 0.51,
+      "co_peak_decades": [
+        1780,
+        1860,
+        1890
+      ],
+      "source_peak_decade": 1810,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 80,
+      "timeline_directed": true,
+      "timeline_source_year": 1810.0,
+      "timeline_target_year": 1846.7,
+      "timeline_lag_years": 36.7,
+      "category_overlap": 0.4,
+      "shared_specific_topics": [
+        "moralphilosophie"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Timeline OK (systematic-philosophy 1810 → economic-history 1847); Hegel's system precedes the Young Hegelian and Marxian economic writing.",
+      "llm_agreement_score": 0.9167,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "granger_p": 0.709415,
+      "corroborated": false
+    },
+    {
+      "pair_id": "construction-and-technology|technical-handbooks",
+      "source": "technical-handbooks",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "kept",
+      "rationale": "Technical handbooks provide the theoretical foundations that construction applies: Gerstner's 'Handbuch der Mechanik' (1808/1831) and the graphic statics of beams and trusses (1868-1875) co-cluster with 'Der praktische Maurer' (1847) and the 'Handwerks- und Technologielehre' (1777) in 6/6 runs; knowledge precedes application (bridge medians 1776 vs 1812).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 21.83,
+      "hdbscan_co_frac": 0.4119,
+      "bridge_children": [
+        "technical-handbooks__0_applied-mechanics",
+        "technical-handbooks__1_technical-and-applied-knowledge",
+        "technical-handbooks__2_fortification-and-artillery-manuals",
+        "technical-handbooks__3_systematic-instruction"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md",
+        "dta_corpus/Wissenschaft/physica/gerstner_mechanik03_1834.md",
+        "dta_corpus/Wissenschaft/physica/mach_mechanik_1883.md",
+        "dta_corpus/Wissenschaft/physica/mohr_eisenkonstruktionen_1868.md",
+        "dta_corpus/Wissenschaft/physica/mohr_fachwerk01_1874.md",
+        "dta_corpus/Wissenschaft/physica/mohr_fachwerk02_1875.md",
+        "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md",
+        "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md",
+        "dta_corpus/Gebrauchsliteratur/chronik/herbart_goettingen_1842.md",
+        "dta_corpus/Gebrauchsliteratur/erziehung/hobrecht_polytechnikum_1878.md",
+        "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md"
+      ],
+      "bridge_year_source": 1776,
+      "bridge_year_target": 1812,
+      "bridge_lag_years": 36,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Newton",
+        "Cicero",
+        "Karl der Große",
+        "Ludwig XIV.",
+        "Luther",
+        "Napoleon",
+        "Ovid",
+        "Alexander der Große",
+        "Beckmann",
+        "Brunner"
+      ],
+      "shared_topics": [],
+      "shared_categories": [
+        "architektur",
+        "technik"
+      ],
+      "shared_decades": [
+        1740,
+        1770,
+        1870,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.2785,
+      "co_peak_decades": [
+        1870,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1710,
+      "target_peak_decade": 1670,
+      "peak_lag_years": -40,
+      "timeline_directed": true,
+      "timeline_source_year": 1775.0,
+      "timeline_target_year": 1845.0,
+      "timeline_lag_years": 70.0,
+      "category_overlap": 0.0488,
+      "shared_specific_topics": [],
+      "strict_verdict": "kept",
+      "strict_rationale": "Timeline OK (technical-handbooks 1775 → construction-and-technology 1845); applied mechanics precedes its application.",
+      "llm_agreement_score": 0.8333,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "granger_p": 0.025085,
+      "corroborated": true
+    },
+    {
+      "pair_id": "1848-49-revolutionary-reportage|political-news-compilations",
+      "source": "1848-49-revolutionary-reportage",
+      "target": "political-news-compilations",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Revolutionary activities and the 1848/49 elections are in both definitions and node properties (shared topics Wahlmanipulation, Wahlberichte, demokratische Erfolge): both draw on the Neue Rheinische Zeitung 1848/49 (shared series 27/17) - the revolutionary reportage vs the NRZ election reports and Reichstag debates.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [
+        "nn_nrhz (27/17)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Metternich",
+        "Napoleon",
+        "Rousseau",
+        "Schapper",
+        "Bismarck",
+        "Goethe",
+        "Gutenberg",
+        "Mozart",
+        "Schlegel",
+        "Byron"
+      ],
+      "shared_topics": [
+        "wahlmanipulation",
+        "wahlberichte",
+        "demokratische erfolge"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes"
+      ],
+      "shared_decades": [
+        1840,
+        1850
+      ],
+      "decade_overlap": 0.8352,
+      "co_peak_decades": [
+        1840,
+        1850
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1845.3,
+      "timeline_target_year": 1846.5,
+      "timeline_lag_years": 1.2,
+      "category_overlap": 0.9261,
+      "shared_specific_topics": [
+        "demokratische erfolge",
+        "wahlberichte",
+        "wahlmanipulation"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.93 and the specific 1849 election topics (Wahlberichte, Wahlmanipulation, demokratische Erfolge) tie the revolutionary reportage to the political news compilations."
+    },
+    {
+      "pair_id": "christian-theology|doctrinal-critique",
+      "source": "christian-theology",
+      "target": "doctrinal-critique",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Doctrinal critique is polemic about Christian doctrine - attacks on or defences against movements and teachings - and the theology side holds the same controversies: the defence of Lutheran doctrine against Dippel (1731) and the 'Abriss der Brüdergemeine' (1751) co-cluster with Strauss' 'Das Leben Jesu' (1835/36) and Schleiermacher's hermeneutics (5/6 runs); shared persons Luther, Calvin, Grotius.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 5,
+      "hdbscan_co_members": 11.67,
+      "hdbscan_co_frac": 0.2713,
+      "bridge_children": [
+        "christian-theology__0_catechism-commentary",
+        "christian-theology__1_lutheran-theology",
+        "christian-theology__2_repentance-and-transformation",
+        "christian-theology__3_religious-controversy",
+        "christian-theology__4_pastoral-exegesis",
+        "doctrinal-critique__0_religious-textual-criticism"
+      ],
+      "bridge_files": [
+        "dta_corpus/Gebrauchsliteratur/theologie/bengel_abriss01_1751.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus06_1657.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/hanssen_grundfragen_1731.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/lange_licht02_1729.md",
+        "dta_corpus/Wissenschaft/theologie/strauss_jesus01_1835.md",
+        "dta_corpus/Wissenschaft/theologie/schleiermacher_hermeneutik_1838.md",
+        "dta_corpus/Wissenschaft/theologie/strauss_jesus02_1836.md"
+      ],
+      "bridge_year_source": 1715,
+      "bridge_year_target": 1836,
+      "bridge_lag_years": 121,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Luther",
+        "Calvin",
+        "Cicero",
+        "Grotius",
+        "Vergil",
+        "Winkler",
+        "Homer",
+        "Horaz",
+        "Alexander der Große",
+        "Benner"
+      ],
+      "shared_topics": [],
+      "shared_categories": [
+        "theologie"
+      ],
+      "shared_decades": [
+        1650,
+        1890
+      ],
+      "decade_overlap": 0.1379,
+      "co_peak_decades": [
+        1650,
+        1890
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1740,
+      "peak_lag_years": 40,
+      "timeline_directed": true,
+      "timeline_source_year": 1703.8,
+      "timeline_target_year": 1750.0,
+      "timeline_lag_years": 46.2,
+      "category_overlap": 0.5714,
+      "shared_specific_topics": [
+        "trinitätslehre"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.57 (theology) and the specific topic Trinitätslehre: doctrinal polemic on Christian doctrine; one specific topic, standard."
+    },
+    {
+      "pair_id": "criminality-and-legal-systems|history-of-law",
+      "source": "criminality-and-legal-systems",
+      "target": "history-of-law",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Penal law is part of the legal systems whose doctrine and history the other parent studies: Feuerbach's 'Lehrbuch des gemeinen peinlichen Rechts' (1801), the Prussian penal-code commentary (1851) and 'Systematischer Überblick über das Deutsche Reichsstrafrecht' (1881) vs Savigny's 'System des heutigen römischen Rechts' and 'Vom Beruf unserer Zeit für Gesetzgebung' (1814); shared topics Rechtsgeschichte, Quellenkritik. Standard: HDBSCAN separates them.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Luther",
+        "Cicero",
+        "Kant",
+        "Karl V.",
+        "Cäsar",
+        "Ovid",
+        "Schiller",
+        "Vergil",
+        "Hegel",
+        "Homer"
+      ],
+      "shared_topics": [
+        "rechtsgeschichte",
+        "quellenkritik"
+      ],
+      "shared_categories": [
+        "jurisprudenz",
+        "geschichte",
+        "philosophie"
+      ],
+      "shared_decades": [
+        1700,
+        1710,
+        1770,
+        1780,
+        1800,
+        1830,
+        1840,
+        1850,
+        1860,
+        1870,
+        1880
+      ],
+      "decade_overlap": 0.4586,
+      "co_peak_decades": [
+        1700,
+        1800,
+        1850
+      ],
+      "source_peak_decade": 1850,
+      "target_peak_decade": 1840,
+      "peak_lag_years": -10,
+      "timeline_directed": true,
+      "timeline_source_year": 1805.0,
+      "timeline_target_year": 1820.0,
+      "timeline_lag_years": 15.0,
+      "category_overlap": 0.5025,
+      "shared_specific_topics": [
+        "rechtsgeschichte",
+        "rechtsphilosophie"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.50 (jurisprudence) and the specific topics Rechtsgeschichte and Rechtsphilosophie: penal law and the history of law."
+    },
+    {
+      "pair_id": "diplomatic-military-chronicles|periodical-news-reporting",
+      "source": "diplomatic-military-chronicles",
+      "target": "periodical-news-reporting",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both report European diplomacy and war in the Ottoman sphere, and the Ordinari Postzeitung coverage of the Ottoman siege of Candia (1668/69) is split across them (shared topic Belagerung Candia, shared series Postzeitung 16/7 and Hamburgischer Correspondent; 6/6 runs). Standard: two news genres.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 9.67,
+      "hdbscan_co_frac": 0.0458,
+      "bridge_children": [
+        "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+        "periodical-news-reporting__0_global-events-summary"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/ausland/nn_postzeitung0010_1669.md",
+        "dta_corpus/Zeitung/politik/nn_postzeitung0021_1668.md",
+        "dta_corpus/Zeitung/ausland/nn_postzeitung0040_1668.md",
+        "dta_corpus/Zeitung/ausland/nn_postzeitung0014_1669.md",
+        "dta_corpus/Zeitung/ausland/nn_postzeitung0036_1668.md",
+        "dta_corpus/Zeitung/politik/nn_postzeitung0029_1668.md",
+        "dta_corpus/Zeitung/ausland/nn_postzeitung0035_1668.md",
+        "dta_corpus/Zeitung/ausland/nn_postzeitung0042_1668.md"
+      ],
+      "bridge_year_source": 1668,
+      "bridge_year_target": 1668,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "hc (7/29)",
+        "nn_postzeitung (16/7)",
+        "nn_bayerische (4/13)",
+        "nn_maerkische (2/5)",
+        "nn_nrhz (2/6)",
+        "augsburgerallgemeine (11/1)",
+        "nn_altonaischer (2/1)",
+        "nn_bayreuther (1/6)",
+        "nn_berlin (6/1)",
+        "nn_nordischermercurius (3/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Napoleon",
+        "Luther",
+        "Cicero",
+        "Friedrich der Große",
+        "Goethe",
+        "Schiller",
+        "Kleist",
+        "Metternich",
+        "Sachs",
+        "Voltaire"
+      ],
+      "shared_topics": [
+        "diplomatische beziehungen",
+        "belagerung candia",
+        "militärische operationen",
+        "friedensverhandlungen",
+        "diplomatische korrespondenz",
+        "papstliche zeremonien"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes",
+        "ausland",
+        "erzaehlung",
+        "amtliches",
+        "geschichte",
+        "lyrik",
+        "theologie"
+      ],
+      "shared_decades": [
+        1660,
+        1670,
+        1690,
+        1720,
+        1730,
+        1740,
+        1750,
+        1770,
+        1780,
+        1810,
+        1840,
+        1850,
+        1870,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.4925,
+      "co_peak_decades": [
+        1660,
+        1740,
+        1840
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 180,
+      "timeline_directed": true,
+      "timeline_source_year": 1698.2,
+      "timeline_target_year": 1785.0,
+      "timeline_lag_years": 86.8,
+      "category_overlap": 0.8035,
+      "shared_specific_topics": [
+        "belagerung candia",
+        "papstliche zeremonien"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.80 and the specific topics Belagerung Candia and päpstliche Zeremonien: shared coverage of the Ottoman siege of Candia; two news genres, hence standard."
+    },
+    {
+      "pair_id": "diplomatic-military-chronicles|regional-historical-accounts",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "converted",
+      "rationale": "Both document the political and military affairs of specific regions (chronicles of diplomacy and war incl. the Ottoman sphere vs. regional political histories); their files meet in the Czernowitzer Allgemeine Zeitung issues 1904-1913 on Balkan and Ottoman politics. The bridge files are contemporaneous issues of one newspaper, not sources and later histories, so no ENABLES mechanism holds.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 22.67,
+      "hdbscan_co_frac": 0.1156,
+      "bridge_children": [
+        "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+        "regional-historical-accounts__0_regional-newspaper-edition"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer1069_1907.md",
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer2811_1913.md",
+        "dta_corpus/Zeitung/politik/nn_czernowitzer1588_1909.md",
+        "dta_corpus/Zeitung/ausland/nn_nordischermercurius0046_1673.md",
+        "dta_corpus/Zeitung/lokalnachrichten/nn_czernowitzer1684_1909.md",
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer1723_1909.md",
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer2329_1911.md",
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer207_1904.md",
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer2400_1912.md",
+        "dta_corpus/Zeitung/vermischtes/nn_czernowitzer118_1904.md"
+      ],
+      "bridge_year_source": 1909,
+      "bridge_year_target": 1909,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_czernowitzer (6/20)",
+        "nn_ankommender (4/4)",
+        "hc (7/3)",
+        "nn_postzeitung (16/3)",
+        "nn_maerkische (2/2)",
+        "nn_nrhz (2/13)",
+        "nn_wochentliche (19/2)",
+        "augsburgerallgemeine (11/1)",
+        "nn_nordischer (1/1)",
+        "nn_nordischermercurius (3/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Napoleon",
+        "Schiller",
+        "Gutenberg",
+        "Cicero",
+        "Luther",
+        "Goethe",
+        "Homer",
+        "Menczel",
+        "Cäsar",
+        "Friedrich der Große"
+      ],
+      "shared_topics": [
+        "diplomatische missionen",
+        "diplomatische verhandlungen",
+        "militärische bewegungen",
+        "militärische aktionen",
+        "osmanisches reich",
+        "diplomatische gesandtschaften",
+        "militärische auseinandersetzungen",
+        "truppenbewegungen",
+        "militärische ereignisse"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes",
+        "erzaehlung",
+        "ausland",
+        "amtliches",
+        "sammlung",
+        "chronik",
+        "geographie",
+        "geschichte",
+        "lyrik"
+      ],
+      "shared_decades": [
+        1640,
+        1660,
+        1670,
+        1680,
+        1690,
+        1720,
+        1770,
+        1780,
+        1790,
+        1840,
+        1850,
+        1860,
+        1870,
+        1890,
+        1900,
+        1910
+      ],
+      "decade_overlap": 0.475,
+      "co_peak_decades": [
+        1660,
+        1690,
+        1840
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 170,
+      "timeline_directed": true,
+      "timeline_source_year": 1698.2,
+      "timeline_target_year": 1843.6,
+      "timeline_lag_years": 145.4,
+      "category_overlap": 0.7092,
+      "shared_specific_topics": [
+        "diplomatische gesandtschaften",
+        "militärische aktionen",
+        "osmanisches reich"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.71 and the specific topics Osmanisches Reich, diplomatische Gesandtschaften, militärische Aktionen: chronicles and regional histories of the Ottoman and Balkan sphere.",
+      "llm_agreement_score": 1.0,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ]
+    },
+    {
+      "pair_id": "discourse-on-german-language-and-poetics|theory-of-the-beautiful-in-art",
+      "source": "discourse-on-german-language-and-poetics",
+      "target": "theory-of-the-beautiful-in-art",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Poetics and music theory are branches of aesthetics: Vischer's 'Ästhetik' has its music volume under the language-and-poetics parent ('Music theory') and its Dichtkunst, Phantasie and Naturschönes volumes under aesthetics (shared author Vischer, shared topic Ästhetik; 6/6 runs). Standard: the file overlap is one work.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 15.5,
+      "hdbscan_co_frac": 0.1396,
+      "bridge_children": [
+        "discourse-on-german-language-and-poetics__0_music-theory",
+        "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/philosophie/vischer_aesthetik030204_1857.md",
+        "dta_corpus/Wissenschaft/philosophie/vischer_aesthetik0201_1847.md",
+        "dta_corpus/Wissenschaft/philosophie/vischer_aesthetik030205_1857.md",
+        "dta_corpus/Wissenschaft/philosophie/vischer_aesthetik0202_1848.md",
+        "dta_corpus/Wissenschaft/philosophie/vischer_aesthetik0301_1851.md",
+        "dta_corpus/Wissenschaft/philosophie/moritz_nachahmung_1788.md",
+        "dta_corpus/Wissenschaft/philosophie/rumohr_forschungen01beygabe_1827.md"
+      ],
+      "bridge_year_source": 1857,
+      "bridge_year_target": 1847,
+      "bridge_lag_years": -10,
+      "shared_series": [
+        "vischer_aesthetik (1/6)"
+      ],
+      "shared_authors": [
+        "Friederich Theodor Vischer (1/3)"
+      ],
+      "shared_persons": [
+        "Homer",
+        "Vergil",
+        "Lessing",
+        "Cicero",
+        "Goethe",
+        "Ovid",
+        "Horaz",
+        "Kant",
+        "Shakespeare",
+        "Schiller"
+      ],
+      "shared_topics": [
+        "ästhetik"
+      ],
+      "shared_categories": [
+        "geschichte",
+        "philologie",
+        "philosophie",
+        "erzaehlung",
+        "physica"
+      ],
+      "shared_decades": [
+        1760,
+        1770,
+        1780,
+        1790,
+        1810,
+        1820,
+        1850,
+        1880
+      ],
+      "decade_overlap": 0.3645,
+      "co_peak_decades": [
+        1760,
+        1810,
+        1850
+      ],
+      "source_peak_decade": 1740,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 110,
+      "timeline_directed": true,
+      "timeline_source_year": 1770.0,
+      "timeline_target_year": 1825.0,
+      "timeline_lag_years": 55.0,
+      "category_overlap": 0.331,
+      "shared_specific_topics": [
+        "rhetorik",
+        "ästhetik"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.33 (philosophy / philology) and the specific topics Rhetorik and Ästhetik: poetics and aesthetics; standard."
+    },
+    {
+      "pair_id": "divine-revelation-in-nature|german-poetry-collections",
+      "source": "divine-revelation-in-nature",
+      "target": "german-poetry-collections",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Divine revelation in nature is carried by German religious nature poetry - Brockes' 'Irdisches Vergnügen in Gott, bestehend aus physikalischen und moralischen Gedichten', Kleist's 'Der Frühling' (1749) - and the German poetry collections name religion and nature as their themes; shared author Ebeling (3/1), shared topic moralische Reflexion, shared keyphrase Natur; co-clustered in 1/6 runs only, hence standard.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 1,
+      "hdbscan_co_members": 7.0,
+      "hdbscan_co_frac": 0.1228,
+      "bridge_children": [
+        "divine-revelation-in-nature__0_nature-and-transcendence",
+        "divine-revelation-in-nature__1_nature-as-god-s-handiwork",
+        "german-poetry-collections__0_literary-motifs",
+        "german-poetry-collections__1_patriotic-poetry",
+        "german-poetry-collections__2_poetic-anthologies"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/lyrik/ebeling_betrachtungen04_1747.md",
+        "dta_corpus/Belletristik/erzaehlung/holz_phantasus01_1898.md",
+        "dta_corpus/Belletristik/erzaehlung/george_seele_1897.md",
+        "dta_corpus/Belletristik/lyrik/kleist_fruehling_1749.md",
+        "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte01_1695.md",
+        "dta_corpus/Belletristik/lyrik/arnim_wunderhorn02_1808.md",
+        "dta_corpus/Belletristik/sammlung/arnim_wunderhorn01_1806.md",
+        "dta_corpus/Belletristik/lyrik/kosegarten_poesieen03_1802.md",
+        "dta_corpus/Belletristik/lyrik/hoelderlin_gedichte_1826.md",
+        "dta_corpus/Belletristik/lyrik/herwegh_gedichte02_1843.md"
+      ],
+      "bridge_year_source": 1823,
+      "bridge_year_target": 1775,
+      "bridge_lag_years": -48,
+      "shared_series": [
+        "ebeling_betrachtungen (3/1)"
+      ],
+      "shared_authors": [
+        "Arno Holz (1/1)",
+        "Johann Just Ebeling (3/1)"
+      ],
+      "shared_persons": [
+        "Cicero",
+        "Hagedorn",
+        "Homer",
+        "Luther",
+        "Newton",
+        "Ovid",
+        "Vergil",
+        "Voltaire",
+        "Bodmer",
+        "Brockes"
+      ],
+      "shared_topics": [
+        "moralische reflexion"
+      ],
+      "shared_categories": [
+        "lyrik",
+        "sammlung",
+        "satire"
+      ],
+      "shared_decades": [
+        1730,
+        1740,
+        1840
+      ],
+      "decade_overlap": 0.1588,
+      "co_peak_decades": [
+        1730,
+        1740,
+        1840
+      ],
+      "source_peak_decade": 1740,
+      "target_peak_decade": 1800,
+      "peak_lag_years": 60,
+      "timeline_directed": true,
+      "timeline_source_year": 1745.6,
+      "timeline_target_year": 1770.0,
+      "timeline_lag_years": 24.4,
+      "category_overlap": 0.6382,
+      "shared_specific_topics": [
+        "moralische reflexion"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.64 (lyric) and the topic moralische Reflexion: religious nature poetry within German poetry; one specific topic, standard."
+    },
+    {
+      "pair_id": "earth-and-cosmos|physical-sciences",
+      "source": "earth-and-cosmos",
+      "target": "physical-sciences",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Astronomy and the physics of the earth rest on the physical sciences: the cosmology works (Kant's 'Allgemeine Naturgeschichte und Theorie des Himmels' 1755, 'Die Wunder des Himmels' 1834) co-cluster with the physics side (4/6 runs), and the parents share the authors Brandes (Naturlehre), Treviranus, Laßwitz and Stifter and the persons Newton, Galilei, Humboldt.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 4,
+      "hdbscan_co_members": 12.83,
+      "hdbscan_co_frac": 0.1944,
+      "bridge_children": [
+        "earth-and-cosmos__0_celestial-mechanics-and-observation",
+        "earth-and-cosmos__1_earth-sciences",
+        "physical-sciences__1_infrastructure-and-networks"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/erzaehlung/lasswitz_planeten01_1897.md",
+        "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md",
+        "dta_corpus/Gebrauchsliteratur/naturkunde/littrow_weltsystem01_1834.md",
+        "dta_corpus/Wissenschaft/physica/kant_naturgeschichte_1755.md",
+        "dta_corpus/Wissenschaft/physica/francisci_lusthaus_1676.md",
+        "dta_corpus/Wissenschaft/physica/lambert_einrichtung_1761.md",
+        "dta_corpus/Belletristik/erzaehlung/lasswitz_planeten02_1897.md",
+        "dta_corpus/Belletristik/erzaehlung/keller_sinngedicht_1882.md",
+        "dta_corpus/Gebrauchsliteratur/postwesen/raabe_postgeheimnisse_1803.md",
+        "dta_corpus/Wissenschaft/geschichte/huber_verkehr_1893.md",
+        "dta_corpus/Wissenschaft/geschichte/hartmann_posten_1868.md",
+        "dta_corpus/Belletristik/erzaehlung/lasswitz_seife_1890.md"
+      ],
+      "bridge_year_source": 1805,
+      "bridge_year_target": 1889,
+      "bridge_lag_years": 84,
+      "shared_series": [
+        "brandes_naturlehre (1/2)",
+        "lasswitz_planeten (1/1)",
+        "treviranus_biologie (1/1)"
+      ],
+      "shared_authors": [
+        "Adalbert Stifter (1/1)",
+        "Gottfried Reinhold Treviranus (1/1)",
+        "Heinrich Wilhelm Brandes (1/2)",
+        "Kurd Laßwitz (1/2)"
+      ],
+      "shared_persons": [
+        "Newton",
+        "Humboldt",
+        "Galilei",
+        "Kolumbus",
+        "Kant",
+        "Leibniz",
+        "Luther",
+        "Cicero",
+        "Goethe",
+        "Homer"
+      ],
+      "shared_topics": [],
+      "shared_categories": [
+        "physica",
+        "erzaehlung",
+        "naturkunde"
+      ],
+      "shared_decades": [
+        1740,
+        1760,
+        1770,
+        1780,
+        1800,
+        1830,
+        1840,
+        1850,
+        1860,
+        1890
+      ],
+      "decade_overlap": 0.3939,
+      "co_peak_decades": [
+        1740,
+        1830,
+        1850
+      ],
+      "source_peak_decade": 1830,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 60,
+      "timeline_directed": true,
+      "timeline_source_year": 1772.5,
+      "timeline_target_year": 1861.7,
+      "timeline_lag_years": 89.2,
+      "category_overlap": 0.6061,
+      "shared_specific_topics": [
+        "magnetismus",
+        "thermodynamik"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.61 (physica) and the specific topics Magnetismus and Thermodynamik: earth and cosmos rest on the physical sciences."
+    },
+    {
+      "pair_id": "economic-history|education-and-governance",
+      "source": "education-and-governance",
+      "target": "economic-history",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Cameral and administrative science joins the two: the histories of 'Ökonomie-, Polizei- und Kameralwissenschaften' (1781/82) co-cluster with the 'Grundlehre aller Kameralwissenschaften' for the Kameral-Hochschule (1779), and Lorenz Stein's 'Verwaltungslehre' is split across both parents (shared topic Kameralwissenschaften; 5/6 runs). Standard: one facet of each.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 5,
+      "hdbscan_co_members": 10.0,
+      "hdbscan_co_frac": 0.1266,
+      "bridge_children": [
+        "economic-history__1_moral-economic-thought",
+        "education-and-governance__0_university-governance-and-pedagogy",
+        "education-and-governance__1_moral-pedagogy"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/theologie/wuelffer_gottesgeschick_1656.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/jungstilling_versuch_1779.md",
+        "dta_corpus/Wissenschaft/geschichte/marperger_militare_1724.md",
+        "dta_corpus/Wissenschaft/geschichte/westphalus_gedancken_1734.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/heckert_schulgesetzgebung_1847.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/pufendorf_einleitung_1691.md",
+        "dta_corpus/Wissenschaft/philosophie/thomasius_ausuebungsittenlehre_1696.md",
+        "dta_corpus/Wissenschaft/geschichte/roessig_oekonomie01_1781.md",
+        "dta_corpus/Wissenschaft/geschichte/roessig_oekonomie02_1782.md",
+        "dta_corpus/Wissenschaft/philosophie/dilthey_geisteswissenschaften_1883.md",
+        "dta_corpus/Wissenschaft/philosophie/stirner_einzige_1845.md",
+        "dta_corpus/Wissenschaft/wirtschaft/darjes_cameralwissenschaften_1756.md"
+      ],
+      "bridge_year_source": 1667,
+      "bridge_year_target": 1781,
+      "bridge_lag_years": 114,
+      "shared_series": [
+        "stein_verwaltungslehre (3/1)"
+      ],
+      "shared_authors": [
+        "Dr. Lorenz Stein (3/1)",
+        "Friedrich Schiller (1/1)"
+      ],
+      "shared_persons": [
+        "Kant",
+        "Goethe",
+        "Cicero",
+        "Homer",
+        "Lessing",
+        "Luther",
+        "Fichte",
+        "Rousseau",
+        "Hegel",
+        "Schiller"
+      ],
+      "shared_topics": [
+        "kameralwissenschaften"
+      ],
+      "shared_categories": [
+        "philosophie",
+        "jurisprudenz",
+        "geschichte",
+        "philologie",
+        "physica",
+        "theologie"
+      ],
+      "shared_decades": [
+        1690,
+        1730,
+        1770,
+        1780,
+        1790,
+        1810,
+        1820,
+        1840,
+        1860,
+        1870,
+        1880,
+        1890
+      ],
+      "decade_overlap": 0.5269,
+      "co_peak_decades": [
+        1770,
+        1860,
+        1890
+      ],
+      "source_peak_decade": 1770,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 120,
+      "timeline_directed": true,
+      "timeline_source_year": 1805.0,
+      "timeline_target_year": 1846.7,
+      "timeline_lag_years": 41.7,
+      "category_overlap": 0.6434,
+      "shared_specific_topics": [
+        "gemeinschaft",
+        "kameralwissenschaften",
+        "verwaltungsrecht"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.64 and the specific topics Kameralwissenschaften, Verwaltungsrecht, Gemeinschaft: cameral and administrative science."
+    },
+    {
+      "pair_id": "education-and-governance|history-of-law",
+      "source": "education-and-governance",
+      "target": "history-of-law",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Administrative law and the science of the state belong to both definitions (legal frameworks of governmental systems vs the systematic organisation of legal institutions): Otto Mayer's 'Handbuch des deutschen Verwaltungsrechts' (1895) and Stein's 'Verwaltungslehre' co-cluster with 'Die Polizeirechtslehre' (1867) and the 'Allgemeine Staatslehre' (1875) in 6/6 runs; shared authors Stein and Mayer, shared topics Verwaltungsrecht, Polizeirecht, Naturrecht.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 11.0,
+      "hdbscan_co_frac": 0.1048,
+      "bridge_children": [
+        "education-and-governance__0_university-governance-and-pedagogy",
+        "history-of-law__3_science-of-state-and-constitution",
+        "history-of-law__4_history-of-german-law"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/jurisprudenz/mayer_verwaltungsrecht01_1895.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/schmeizel_staatswissenschafft_1732.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/stein_handbuch_1870.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre02_1866.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/jungstilling_versuch_1779.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre04_1867.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/bluntschli_staatslehre_1875.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/mohl_staatswissenschaften_1859.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/dahlmann_politik_1835.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/gerber_staatsrecht_1865.md",
+        "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre01_1865.md"
+      ],
+      "bridge_year_source": 1868,
+      "bridge_year_target": 1865,
+      "bridge_lag_years": -3,
+      "shared_series": [
+        "stein_verwaltungslehre (3/2)",
+        "mayer_verwaltungsrecht (1/1)"
+      ],
+      "shared_authors": [
+        "Dr. Lorenz Stein (3/2)",
+        "Otto Mayer (1/1)"
+      ],
+      "shared_persons": [
+        "Kant",
+        "Cicero",
+        "Homer",
+        "Luther",
+        "Goethe",
+        "Rousseau",
+        "Fichte",
+        "Hegel",
+        "Schiller",
+        "Lessing"
+      ],
+      "shared_topics": [
+        "verwaltungsrecht",
+        "polizeirecht",
+        "naturrecht",
+        "vertragsrecht"
+      ],
+      "shared_categories": [
+        "jurisprudenz",
+        "geschichte",
+        "philosophie"
+      ],
+      "shared_decades": [
+        1770,
+        1780,
+        1790,
+        1800,
+        1810,
+        1820,
+        1830,
+        1840,
+        1860,
+        1870,
+        1880,
+        1890
+      ],
+      "decade_overlap": 0.4274,
+      "co_peak_decades": [
+        1800,
+        1860,
+        1870
+      ],
+      "source_peak_decade": 1770,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 70,
+      "timeline_directed": true,
+      "timeline_source_year": 1805.0,
+      "timeline_target_year": 1820.0,
+      "timeline_lag_years": 15.0,
+      "category_overlap": 0.4056,
+      "shared_specific_topics": [
+        "naturrecht",
+        "polizeirecht",
+        "vertragsrecht",
+        "verwaltungsrecht"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Four specific legal topics (Naturrecht, Polizeirecht, Vertragsrecht, Verwaltungsrecht) but categories only 0.41: administrative law in both; standard under the stricter view."
+    },
+    {
+      "pair_id": "family-and-class-conflicts|human-longing-and-adversity",
+      "source": "family-and-class-conflicts",
+      "target": "human-longing-and-adversity",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both treat love, marriage and family under social constraint - intrigues over honour and marriage vs longing, loss and societal pressure - and share the topic Familienkonflikt; 'Minna von Barnhelm', 'Fuhrmann Henschel' and 'Wilhelmine' co-cluster with 'Virginia', 'Immensee' and 'Wilhelm Meisters Lehrjahre' (4/6 runs).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 4,
+      "hdbscan_co_members": 7.33,
+      "hdbscan_co_frac": 0.3333,
+      "bridge_children": [
+        "family-and-class-conflicts__1_inheritance-and-marriage-intrigues"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/erzaehlung/wallenrodt_fritz02_1800.md",
+        "dta_corpus/Belletristik/drama/gryphius_horribilicribrifax_1663.md",
+        "dta_corpus/Belletristik/drama/lessing_minna_1767.md",
+        "dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md",
+        "dta_corpus/Belletristik/erzaehlung/hauptmann_henschel_1899.md",
+        "dta_corpus/Belletristik/erzaehlung/thuemmel_wilhelmine_1764.md",
+        "dta_corpus/Belletristik/erzaehlung/froelich_virginia01_1820.md",
+        "dta_corpus/Belletristik/erzaehlung/goethe_lehrjahre04_1796.md",
+        "dta_corpus/Belletristik/erzaehlung/storm_immensee_1852.md"
+      ],
+      "bridge_year_source": 1776,
+      "bridge_year_target": 1820,
+      "bridge_lag_years": 44,
+      "shared_series": [],
+      "shared_authors": [
+        "Johann Wolfgang von Goethe (1/1)"
+      ],
+      "shared_persons": [
+        "Luther",
+        "Goethe",
+        "Grillparzer",
+        "Gryphius",
+        "Haller",
+        "Horaz",
+        "Johann Wolfgang von Goethe",
+        "Lavater",
+        "Lessing",
+        "Napoleon"
+      ],
+      "shared_topics": [
+        "familienkonflikt"
+      ],
+      "shared_categories": [
+        "erzaehlung"
+      ],
+      "shared_decades": [
+        1820,
+        1830,
+        1890
+      ],
+      "decade_overlap": 0.2143,
+      "co_peak_decades": [
+        1820,
+        1830,
+        1890
+      ],
+      "source_peak_decade": 1760,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 90,
+      "timeline_directed": true,
+      "timeline_source_year": 1780.0,
+      "timeline_target_year": 1840.0,
+      "timeline_lag_years": 60.0,
+      "category_overlap": 0.5,
+      "shared_specific_topics": [
+        "familienkonflikt",
+        "krankheit und tod"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.50 (narrative) and the specific topics Familienkonflikt and Krankheit und Tod: family conflict and adversity in fiction."
+    },
+    {
+      "pair_id": "family-and-class-conflicts|village-social-dynamics",
+      "source": "family-and-class-conflicts",
+      "target": "village-social-dynamics",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both are social dramas and novels of family conflict over honour, money, marriage and power - in aristocratic and bourgeois households vs village communities: 'Minna von Barnhelm', 'Die Kindermörderin', 'Fuhrmann Henschel' co-cluster with 'Die Jäger', 'Menschenhass und Reue', 'Der Biber', 'Vor Sonnenaufgang' (6/6 runs, co_frac 0.51).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 13.67,
+      "hdbscan_co_frac": 0.5062,
+      "bridge_children": [
+        "family-and-class-conflicts__0_noble-court-intrigues",
+        "family-and-class-conflicts__1_inheritance-and-marriage-intrigues",
+        "village-social-dynamics__0_pastoral-existentialism"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/erzaehlung/wallenrodt_fritz02_1800.md",
+        "dta_corpus/Belletristik/drama/lessing_minna_1767.md",
+        "dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md",
+        "dta_corpus/Belletristik/erzaehlung/hauptmann_henschel_1899.md",
+        "dta_corpus/Belletristik/satire/gotter_erbschleicher_1789.md",
+        "dta_corpus/Belletristik/drama/gryphius_horribilicribrifax_1663.md",
+        "dta_corpus/Belletristik/drama/iffland_jaeger_1785.md",
+        "dta_corpus/Belletristik/erzaehlung/kotzebue_menschenhass_1790.md",
+        "dta_corpus/Belletristik/drama/hauptmann_biberpelz_1893.md",
+        "dta_corpus/Belletristik/erzaehlung/hauptmann_sonnenaufgang_1889.md",
+        "dta_corpus/Belletristik/erzaehlung/polenz_buettnerbauer_1895.md",
+        "dta_corpus/Belletristik/erzaehlung/voss_luise_1795.md"
+      ],
+      "bridge_year_source": 1782,
+      "bridge_year_target": 1842,
+      "bridge_lag_years": 60,
+      "shared_series": [],
+      "shared_authors": [
+        "Gerhart Hauptmann (1/2)"
+      ],
+      "shared_persons": [
+        "Luther",
+        "Byron",
+        "Gerhart Hauptmann",
+        "Goethe",
+        "Kotzebue",
+        "Lavater",
+        "Lessing",
+        "Napoleon",
+        "Ovid",
+        "Voltaire"
+      ],
+      "shared_topics": [
+        "liebeskonflikt",
+        "familienkonflikte",
+        "ehre"
+      ],
+      "shared_categories": [
+        "erzaehlung",
+        "drama"
+      ],
+      "shared_decades": [
+        1780,
+        1800,
+        1830,
+        1890
+      ],
+      "decade_overlap": 0.2857,
+      "co_peak_decades": [
+        1780,
+        1800,
+        1830
+      ],
+      "source_peak_decade": 1760,
+      "target_peak_decade": 1790,
+      "peak_lag_years": 30,
+      "timeline_directed": true,
+      "timeline_source_year": 1780.0,
+      "timeline_target_year": 1835.0,
+      "timeline_lag_years": 55.0,
+      "category_overlap": 0.6538,
+      "shared_specific_topics": [
+        "ehre",
+        "familienkonflikte",
+        "liebeskonflikt",
+        "machtspiele"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.65 and the specific topics Ehre, Familienkonflikte, Liebeskonflikt, Machtspiele: family and class conflict in bourgeois and village drama."
+    },
+    {
+      "pair_id": "governmental-confrontation|political-newspaper",
+      "source": "governmental-confrontation",
+      "target": "political-newspaper",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "The democratic political newspaper was a party to the 1848 confrontation it reported: the governmental-confrontation files are Neue Rheinische Zeitung extra supplements on the Berlin cabinet crises (Ministerium Brandenburg, storming of the Auerswald hotel) and co-cluster with the NRZ report on Camphausen's resignation (6/6 runs; shared topics Nationalversammlung, Bürgerwehr, Verfassungsdebatte).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 14.0,
+      "hdbscan_co_frac": 0.0933,
+      "bridge_children": [
+        "governmental-confrontation__0_cabinet-crisis-and-confrontation",
+        "governmental-confrontation__1_berlin-historical-accounts",
+        "political-newspaper__1_democratic-political-newspaper"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/politik/nn_nrhz027b_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz139b3_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz140b_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz083b2_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz141b_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz143b_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz022b2_1848.md"
+      ],
+      "bridge_year_source": 1848,
+      "bridge_year_target": 1848,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_nrhz (14/123)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Napoleon",
+        "Sachs",
+        "Luther",
+        "Schiller",
+        "Wallenstein",
+        "Blücher",
+        "Cicero",
+        "Dürer",
+        "Freiligrath",
+        "Goethe"
+      ],
+      "shared_topics": [
+        "nationalversammlung",
+        "bürgerwehr",
+        "verfassungsdebatte"
+      ],
+      "shared_categories": [
+        "politik"
+      ],
+      "shared_decades": [
+        1730,
+        1840
+      ],
+      "decade_overlap": 0.568,
+      "co_peak_decades": [
+        1730,
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1843.2,
+      "timeline_target_year": 1844.9,
+      "timeline_lag_years": 1.7,
+      "category_overlap": 0.64,
+      "shared_specific_topics": [
+        "bürgerwehr"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.64 and the specific topic Bürgerwehr (the 1848 civic guard): the Berlin confrontation and the democratic paper; one specific topic, hence standard."
+    },
+    {
+      "pair_id": "historical-events-and-observations|travel-narrative",
+      "source": "historical-events-and-observations",
+      "target": "travel-narrative",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Travel observations are part of the historical-events definition and the whole of the travel-narrative one: Thunberg's travels to Japan (1792/94) and Sander's travel report (1783/84) on the events side co-cluster with 'Erinnerungen aus dem Jahre 1804', 'Beobachtungen über Holland' and 'Reise eines Livländers' (5/6 runs). Standard: travel is one facet of a broad compilation genre.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 5,
+      "hdbscan_co_members": 10.33,
+      "hdbscan_co_frac": 0.1542,
+      "bridge_children": [
+        "historical-events-and-observations__1_peace-treaty-summaries",
+        "travel-narrative__0_systematic-voyage-documentation",
+        "travel-narrative__1_municipal-affairs",
+        "travel-narrative__2_reflective-travelogue"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/physica/thunberg_reisen01_1792.md",
+        "dta_corpus/Gebrauchsliteratur/geographie/sander_beschreibung01_1783.md",
+        "dta_corpus/Gebrauchsliteratur/geographie/sander_beschreibung02_1784.md",
+        "dta_corpus/Wissenschaft/philologie/thunberg_reisen02_1794.md",
+        "dta_corpus/Belletristik/erzaehlung/staehlein_schneidergesell_1783.md",
+        "dta_corpus/Belletristik/erzaehlung/kotzebue_erinnerungen01_1804.md",
+        "dta_corpus/Belletristik/erzaehlung/huber_reisejournal_1811.md",
+        "dta_corpus/Belletristik/erzaehlung/schulz_reise03_1795.md",
+        "dta_corpus/Belletristik/satire/heine_reisebilder03_1830.md",
+        "dta_corpus/Belletristik/satire/paul_katzenberger01_1809.md",
+        "dta_corpus/Gebrauchsliteratur/geographie/sulzer_reise_1780.md"
+      ],
+      "bridge_year_source": 1787,
+      "bridge_year_target": 1799,
+      "bridge_lag_years": 12,
+      "shared_series": [
+        "nn_nrhz (3/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Lessing",
+        "Ludwig XIV.",
+        "Luther",
+        "Homer",
+        "Maria Theresia",
+        "Buffon",
+        "Cicero",
+        "Cäsar",
+        "Dürer",
+        "Herder"
+      ],
+      "shared_topics": [
+        "bildung",
+        "kunstsammlungen"
+      ],
+      "shared_categories": [
+        "erzaehlung",
+        "geographie",
+        "amtliches",
+        "geschichte",
+        "philologie",
+        "physica",
+        "recht",
+        "sammlung"
+      ],
+      "shared_decades": [
+        1640,
+        1660,
+        1730,
+        1780,
+        1790,
+        1820,
+        1830,
+        1840
+      ],
+      "decade_overlap": 0.3123,
+      "co_peak_decades": [
+        1660,
+        1780,
+        1830
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1800,
+      "peak_lag_years": 130,
+      "timeline_directed": true,
+      "timeline_source_year": 1695.0,
+      "timeline_target_year": 1804.0,
+      "timeline_lag_years": 109.0,
+      "category_overlap": 0.3223,
+      "shared_specific_topics": [
+        "bildung",
+        "kunstsammlungen"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.32 and the specific topics Bildung and Kunstsammlungen: travel observations in both; standard."
+    },
+    {
+      "pair_id": "comparative-biology|horticulture-and-agriculture",
+      "source": "horticulture-and-agriculture",
+      "target": "comparative-biology",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Botany and animal husbandry join the two: the horticulture definition includes botanical and agronomic knowledge (its 'Plant Science' facet), comparative biology the systematics of organisms; Krafft's 'Lehrbuch der Landwirtschaft' is split across both parents (shared author Guido Krafft, shared topic Tierhaltung). Standard: no HDBSCAN co-clustering.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [
+        "krafft_landwirthschaft (2/1)"
+      ],
+      "shared_authors": [
+        "Dr. Guido Kraft (2/1)"
+      ],
+      "shared_persons": [
+        "Haller",
+        "Linné",
+        "Homer",
+        "Humboldt",
+        "Cicero",
+        "Goethe",
+        "Sachs",
+        "Hagedorn",
+        "Luther",
+        "Newton"
+      ],
+      "shared_topics": [
+        "tierhaltung"
+      ],
+      "shared_categories": [
+        "physica",
+        "geschichte",
+        "philosophie"
+      ],
+      "shared_decades": [
+        1760,
+        1770,
+        1790,
+        1800,
+        1810,
+        1820,
+        1850,
+        1860,
+        1870,
+        1880,
+        1890
+      ],
+      "decade_overlap": 0.4397,
+      "co_peak_decades": [
+        1800,
+        1850,
+        1860
+      ],
+      "source_peak_decade": 1780,
+      "target_peak_decade": 1860,
+      "peak_lag_years": 80,
+      "timeline_directed": true,
+      "timeline_source_year": 1790.0,
+      "timeline_target_year": 1860.5,
+      "timeline_lag_years": 70.5,
+      "category_overlap": 0.5556,
+      "shared_specific_topics": [
+        "tierhaltung"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.56 (physica) and the specific topic Tierhaltung: botany and husbandry; one specific topic, standard."
+    },
+    {
+      "pair_id": "knowledge-systems|theoretical-psychology-of-mind-and-soul",
+      "source": "knowledge-systems",
+      "target": "theoretical-psychology-of-mind-and-soul",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "The 'Hierarchies of Cognition' facet of knowledge-systems (self-knowledge and the soul: 'Unterhaltungen über die Psyche und die Seele' 1791, 'Gnothi seauton' 1615) is the subject of theoretical psychology ('Psychosophia' 1683, Herbart 1824, Carus 'Psyche' 1846); 6/6 runs. Standard: one facet of a broad category.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 12.33,
+      "hdbscan_co_frac": 0.3627,
+      "bridge_children": [
+        "knowledge-systems__2_hierarchies-of-cognition",
+        "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+        "theoretical-psychology-of-mind-and-soul__2_developmental-psychology-of-the-soul"
+      ],
+      "bridge_files": [
+        "dta_corpus/Gebrauchsliteratur/philosophie/schaumann_psyche01_1791.md",
+        "dta_corpus/Gebrauchsliteratur/theologie/weigel_gnothi_1615.md",
+        "dta_corpus/Wissenschaft/medizin/pflueger_rueckenmark_1853.md",
+        "dta_corpus/Wissenschaft/philosophie/becher_psychosophia_1683.md",
+        "dta_corpus/Wissenschaft/philosophie/carus_psyche_1846.md",
+        "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md",
+        "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md",
+        "dta_corpus/Wissenschaft/philosophie/tetens_versuche01_1777.md"
+      ],
+      "bridge_year_source": 1791,
+      "bridge_year_target": 1824,
+      "bridge_lag_years": 33,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Kant",
+        "Cicero",
+        "Goethe",
+        "Homer",
+        "Horaz",
+        "Newton",
+        "Rousseau",
+        "Schiller",
+        "Fichte",
+        "Haller"
+      ],
+      "shared_topics": [
+        "seelenlehre"
+      ],
+      "shared_categories": [
+        "philosophie"
+      ],
+      "shared_decades": [
+        1770,
+        1790,
+        1810,
+        1870
+      ],
+      "decade_overlap": 0.2198,
+      "co_peak_decades": [
+        1770,
+        1790,
+        1810
+      ],
+      "source_peak_decade": 1610,
+      "target_peak_decade": 1820,
+      "peak_lag_years": 210,
+      "timeline_directed": true,
+      "timeline_source_year": 1775.0,
+      "timeline_target_year": 1826.2,
+      "timeline_lag_years": 51.2,
+      "category_overlap": 0.2015,
+      "shared_specific_topics": [
+        "seelenlehre"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.20 and the specific topic Seelenlehre: the cognition facet of knowledge-systems and the psychology of the soul; standard."
+    },
+    {
+      "pair_id": "family-and-class-conflicts|letter-based-forced-marriage-tale",
+      "source": "letter-based-forced-marriage-tale",
+      "target": "family-and-class-conflicts",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Marriage intrigue under family and class pressure is the core of both definitions (struggles over marriage and inheritance in aristocratic and bourgeois hierarchies vs a woman's resistance to forced marriage and manipulative suitors); the node properties share the topics Heiratsintrigen, Intrigen, Familienkonflikt: 'Die Kindermörderin' and 'Die Erbschleicher' vs 'Clarissa' and 'Kabale und Liebe'.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Horaz",
+        "Luther",
+        "Ovid",
+        "Vergil",
+        "Beethoven",
+        "Byron",
+        "Cicero",
+        "Goethe",
+        "Haller",
+        "Kotzebue"
+      ],
+      "shared_topics": [
+        "intrigen",
+        "heiratsintrigen",
+        "familienkonflikt"
+      ],
+      "shared_categories": [
+        "erzaehlung",
+        "drama"
+      ],
+      "shared_decades": [
+        1770,
+        1780,
+        1800,
+        1830,
+        1890
+      ],
+      "decade_overlap": 0.2941,
+      "co_peak_decades": [
+        1770,
+        1780,
+        1800
+      ],
+      "source_peak_decade": 1740,
+      "target_peak_decade": 1760,
+      "peak_lag_years": 20,
+      "timeline_directed": true,
+      "timeline_source_year": 1775.0,
+      "timeline_target_year": 1780.0,
+      "timeline_lag_years": 5.0,
+      "category_overlap": 0.6765,
+      "shared_specific_topics": [
+        "familienkonflikt",
+        "heiratsintrigen",
+        "intrigen"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.68 and the specific topics Heiratsintrigen, Intrigen, Familienkonflikt: marriage intrigue under family pressure in both."
+    },
+    {
+      "pair_id": "letter-based-forced-marriage-tale|women-in-society",
+      "source": "letter-based-forced-marriage-tale",
+      "target": "women-in-society",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "The forced-marriage epistolary novel ('Clarissa') depicts a young woman's subjection to family pressure, which is exactly the subject of women's roles and conditions; shared topics Geschlechterrollen, Selbstbestimmung, moralische Konflikte; Rahel Varnhagen's letters co-cluster with Hippel's 'Über die bürgerliche Verbesserung der Weiber' (1792) and 'Die Frauen in der großen Welt' (1826) in 5/6 runs.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 5,
+      "hdbscan_co_members": 24.0,
+      "hdbscan_co_frac": 0.3117,
+      "bridge_children": [
+        "letter-based-forced-marriage-tale__0_epistolary-literature",
+        "women-in-society__0_women-s-social-role",
+        "women-in-society__3_maternal-health-and-childbirth",
+        "women-in-society__4_women-s-social-and-personal-chronicles"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/erzaehlung/varnhagen_rahel01_1834.md",
+        "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1799.md",
+        "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/hippel_weiber_1792.md",
+        "dta_corpus/Gebrauchsliteratur/erziehung/fouque_frauen_1826.md",
+        "dta_corpus/Zeitung/vermischtes/nn_nrhz086b_1848.md",
+        "dta_corpus/Belletristik/lyrik/karsch_gedichte_1764.md",
+        "dta_corpus/Belletristik/erzaehlung/zachariae_schriften05_1764.md"
+      ],
+      "bridge_year_source": 1834,
+      "bridge_year_target": 1799,
+      "bridge_lag_years": -35,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Homer",
+        "Shakespeare",
+        "Horaz",
+        "Ovid",
+        "Vergil",
+        "Schiller",
+        "Beethoven",
+        "Cicero",
+        "Goethe",
+        "Humboldt"
+      ],
+      "shared_topics": [
+        "moralische konflikte",
+        "geschlechterrollen",
+        "selbstbestimmung"
+      ],
+      "shared_categories": [
+        "erzaehlung"
+      ],
+      "shared_decades": [
+        1740,
+        1770,
+        1790,
+        1800,
+        1810,
+        1830,
+        1890
+      ],
+      "decade_overlap": 0.3755,
+      "co_peak_decades": [
+        1740,
+        1790,
+        1800
+      ],
+      "source_peak_decade": 1740,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 100,
+      "timeline_directed": true,
+      "timeline_source_year": 1775.0,
+      "timeline_target_year": 1802.5,
+      "timeline_lag_years": 27.5,
+      "category_overlap": 0.3167,
+      "shared_specific_topics": [
+        "geschlechterrollen",
+        "selbstbestimmung"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.32 (narrative) and the specific topics Geschlechterrollen and Selbstbestimmung: the forced-marriage tale and the roles of women; standard under the stricter view."
+    },
+    {
+      "pair_id": "human-longing-and-adversity|life-narrative",
+      "source": "life-narrative",
+      "target": "human-longing-and-adversity",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both narrate an individual's struggles and development - longing, illness, love and social constraint vs a life and its personal growth; they share the topics Selbstfindung, Krankheit, Liebesbeziehungen, Familienkonflikt, gesellschaftliche Zwänge, Holtei's 'Die Vagabunden' is filed under both, and it co-clusters with 'Anton Reiser', 'Der grüne Heinrich', 'Siegwart' (6/6 runs).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 10.33,
+      "hdbscan_co_frac": 0.246,
+      "bridge_children": [
+        "life-narrative__0_developmental-biography"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/erzaehlung/holtei_vagabunden03_1852.md",
+        "dta_corpus/Belletristik/erzaehlung/moritz_reiser01_1785.md",
+        "dta_corpus/Belletristik/erzaehlung/moritz_reiser02_1786.md",
+        "dta_corpus/Belletristik/erzaehlung/moritz_reiser03_1786.md",
+        "dta_corpus/Belletristik/erzaehlung/keller_heinrich03_1854.md",
+        "dta_corpus/Belletristik/erzaehlung/miller_siegwart01_1776.md",
+        "dta_corpus/Belletristik/erzaehlung/holtei_vagabunden04_1852.md"
+      ],
+      "bridge_year_source": 1794,
+      "bridge_year_target": 1852,
+      "bridge_lag_years": 58,
+      "shared_series": [
+        "holtei_vagabunden (1/1)"
+      ],
+      "shared_authors": [
+        "Johann Wolfgang von Goethe (2/1)",
+        "Karl von Holtei (1/1)"
+      ],
+      "shared_persons": [
+        "Goethe",
+        "Homer",
+        "Kolumbus",
+        "Luther",
+        "Schiller",
+        "Tieck",
+        "Dante",
+        "Devrient",
+        "Haller",
+        "Horaz"
+      ],
+      "shared_topics": [
+        "selbstfindung",
+        "krankheit",
+        "liebesbeziehungen",
+        "französische revolution",
+        "familienkonflikt",
+        "gesellschaftliche zwänge"
+      ],
+      "shared_categories": [
+        "erzaehlung"
+      ],
+      "shared_decades": [
+        1790,
+        1820,
+        1830,
+        1850
+      ],
+      "decade_overlap": 0.5074,
+      "co_peak_decades": [
+        1790,
+        1830,
+        1850
+      ],
+      "source_peak_decade": 1790,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 60,
+      "timeline_directed": true,
+      "timeline_source_year": 1800.0,
+      "timeline_target_year": 1840.0,
+      "timeline_lag_years": 40.0,
+      "category_overlap": 0.8235,
+      "shared_specific_topics": [
+        "familienkonflikt",
+        "französische revolution",
+        "gesellschaftliche zwänge",
+        "krankheit",
+        "liebesbeziehungen",
+        "selbstfindung"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.82 (narrative) and six specific shared topics (Selbstfindung, Krankheit, Liebesbeziehungen, gesellschaftliche Zwänge, Familienkonflikt, Französische Revolution): life narratives and narratives of longing and adversity."
+    },
+    {
+      "pair_id": "local-news-and-advertising-digest|political-newspaper",
+      "source": "local-news-and-advertising-digest",
+      "target": "political-newspaper",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both parents are largely the Neue Rheinische Zeitung, Cologne 1848/49 (shared series 121/123, shared author Karl Marx) - its local news and supplements vs its democratic political content; shared topics Frankfurter Nationalversammlung, Revolution 1848/49, Grundrechte, europäische Demokratie; 6/6 runs.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 17.5,
+      "hdbscan_co_frac": 0.0678,
+      "bridge_children": [
+        "local-news-and-advertising-digest__0_local-political-newspaper",
+        "political-newspaper__1_democratic-political-newspaper"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/anzeige/nn_nrhz113b2_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz111_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz189i_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz026_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz178_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz083_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz179_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz279ii_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz263_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz261ii_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz213_1849.md"
+      ],
+      "bridge_year_source": 1848,
+      "bridge_year_target": 1849,
+      "bridge_lag_years": 1,
+      "shared_series": [
+        "nn_nrhz (121/123)"
+      ],
+      "shared_authors": [
+        "Karl Marx (2/1)"
+      ],
+      "shared_persons": [
+        "Napoleon",
+        "Metternich",
+        "Rousseau",
+        "Schlegel",
+        "Freiligrath",
+        "Sachs",
+        "Brentano",
+        "Dronke",
+        "Karl Marx",
+        "Luther"
+      ],
+      "shared_topics": [
+        "lokale anzeigen",
+        "internationale ereignisse",
+        "frankfurter nationalversammlung",
+        "revolution 1848",
+        "nationalversammlung",
+        "grundrechte",
+        "parlamentarische debatten",
+        "revolution 1848/49",
+        "aufstände",
+        "europäische demokratie"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes"
+      ],
+      "shared_decades": [
+        1840
+      ],
+      "decade_overlap": 0.9173,
+      "co_peak_decades": [
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1844.7,
+      "timeline_target_year": 1844.9,
+      "timeline_lag_years": 0.2,
+      "category_overlap": 0.7327,
+      "shared_specific_topics": [
+        "aufstände",
+        "europäische demokratie",
+        "frankfurter nationalversammlung",
+        "militärberichte",
+        "revolution 1848/49",
+        "werbeanzeigen"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.73 and six specific topics (Frankfurter Nationalversammlung, Revolution 1848/49, europäische Demokratie, Aufstände, Militärberichte, Werbeanzeigen): both are the Neue Rheinische Zeitung."
+    },
+    {
+      "pair_id": "german-poetry-collections|love-as-a-literary-theme",
+      "source": "love-as-a-literary-theme",
+      "target": "german-poetry-collections",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Love is a named theme of the German poetry collections and the love theme is carried largely by lyric anthologies: the Hoffmannswaldau anthologies (1695-1710) sit on both sides, with 'Liebeslyrik und mythologische Gedichte' (1771) and 'Des Knaben Wunderhorn'; 6/6 runs.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 25.83,
+      "hdbscan_co_frac": 0.4167,
+      "bridge_children": [
+        "german-poetry-collections__0_literary-motifs",
+        "german-poetry-collections__2_poetic-anthologies",
+        "love-as-a-literary-theme__0_evolution-of-love",
+        "love-as-a-literary-theme__1_anthological-love-poetry",
+        "love-as-a-literary-theme__2_mytho-moral-love-poetry"
+      ],
+      "bridge_files": [
+        "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte03_1703.md",
+        "dta_corpus/Belletristik/lyrik/scheffner_gedichte_1771.md",
+        "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte05_1710.md",
+        "dta_corpus/Gebrauchsliteratur/philosophie/boelsche_liebesleben01_1898.md",
+        "dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md",
+        "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte04_1708.md",
+        "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte02_1697.md",
+        "dta_corpus/Belletristik/sammlung/moerike_gedichte_1838.md",
+        "dta_corpus/Belletristik/lyrik/muehlpfort_gedichte01_1686.md",
+        "dta_corpus/Belletristik/lyrik/kerner_gedichte_1826.md",
+        "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte01_1695.md",
+        "dta_corpus/Belletristik/lyrik/arnim_wunderhorn02_1808.md"
+      ],
+      "bridge_year_source": 1716,
+      "bridge_year_target": 1761,
+      "bridge_lag_years": 45,
+      "shared_series": [
+        "hoffmannswaldau_gedichte (4/2)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Homer",
+        "Luther",
+        "Petrarca",
+        "Cicero",
+        "Horaz",
+        "Opitz",
+        "Goethe",
+        "Sachs",
+        "Vergil",
+        "Dante"
+      ],
+      "shared_topics": [
+        "liebe",
+        "tod",
+        "mythologische motive",
+        "vergänglichkeit",
+        "moralische reflexion",
+        "gesellschaftskritik"
+      ],
+      "shared_categories": [
+        "lyrik",
+        "satire"
+      ],
+      "shared_decades": [
+        1650,
+        1740,
+        1770,
+        1830
+      ],
+      "decade_overlap": 0.225,
+      "co_peak_decades": [
+        1650,
+        1740,
+        1770
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1800,
+      "peak_lag_years": 100,
+      "timeline_directed": true,
+      "timeline_source_year": 1750.0,
+      "timeline_target_year": 1770.0,
+      "timeline_lag_years": 20.0,
+      "category_overlap": 0.5455,
+      "shared_specific_topics": [
+        "gesellschaftskritik",
+        "moralische reflexion",
+        "mythologische motive",
+        "tod",
+        "vergänglichkeit"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.55 (lyric) and five specific topics (mythologische Motive, Vergänglichkeit, Tod, Gesellschaftskritik, moralische Reflexion): love poetry within the German poetry collections."
+    },
+    {
+      "pair_id": "human-longing-and-adversity|love-as-a-literary-theme",
+      "source": "love-as-a-literary-theme",
+      "target": "human-longing-and-adversity",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Love and longing are named in both definitions and shared as topic and keyphrases (Sehnsucht, Liebe): Storm's 'Immensee' (1852) and the novellas of love and loss vs 'Lucinde' (1799) and the love lyric. Standard: no HDBSCAN co-clustering.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Goethe",
+        "Homer",
+        "Kolumbus",
+        "Luther",
+        "Schiller",
+        "Dante",
+        "Gryphius",
+        "Haller",
+        "Horaz",
+        "Jean Paul"
+      ],
+      "shared_topics": [
+        "sehnsucht"
+      ],
+      "shared_categories": [
+        "erzaehlung"
+      ],
+      "shared_decades": [
+        1790,
+        1830,
+        1890
+      ],
+      "decade_overlap": 0.2273,
+      "co_peak_decades": [
+        1790,
+        1830,
+        1890
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 150,
+      "timeline_directed": true,
+      "timeline_source_year": 1750.0,
+      "timeline_target_year": 1840.0,
+      "timeline_lag_years": 90.0,
+      "category_overlap": 0.2273,
+      "shared_specific_topics": [
+        "sehnsucht"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.23 and the specific topic Sehnsucht, the core of both definitions (longing, love); standard."
+    },
+    {
+      "pair_id": "legislative-debate-documentation|news-digest",
+      "source": "news-digest",
+      "target": "legislative-debate-documentation",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both report parliamentary and governmental affairs, and they share specific coverage: the Allgemeine Zeitung issues of February-March 1871 (war's end, peace, the Reichstag election) co-cluster in 6/6 runs, and both hold Neue Rheinische Zeitung issues of 1848/49 (shared topics Justizreformen, Reichstagswahl 1871). Standard: two news genres.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 25.67,
+      "hdbscan_co_frac": 0.182,
+      "bridge_children": [
+        "legislative-debate-documentation__3_political-news-compilations",
+        "news-digest__0_military-conflict-reporting"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/politik/nn_augsburg47_1871.md",
+        "dta_corpus/Zeitung/politik/nn_augsburg61_1871.md",
+        "dta_corpus/Zeitung/politik/nn_augsburg74_1871.md",
+        "dta_corpus/Zeitung/politik/nn_augsburg75_1871.md",
+        "dta_corpus/Zeitung/politik/nn_augsburg68_1871.md",
+        "dta_corpus/Zeitung/politik/nn_augsburg49_1871.md",
+        "dta_corpus/Zeitung/politik/nn_augsburg62_1871.md",
+        "dta_corpus/Zeitung/vermischtes/nn_augsburg69_1871.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz031_1848.md"
+      ],
+      "bridge_year_source": 1871,
+      "bridge_year_target": 1871,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_nrhz (20/17)",
+        "augsburgerallgemeine (6/21)",
+        "nn_bayerische (3/3)",
+        "nn_augsburg (10/2)",
+        "nn_maerkische (5/2)",
+        "hc (11/1)",
+        "nn_mainzerjournal (2/1)",
+        "nn_reichspost (2/1)"
+      ],
+      "shared_authors": [
+        "Dr. J. v. Gosen (10/2)"
+      ],
+      "shared_persons": [
+        "Napoleon",
+        "Goethe",
+        "Friedrich der Große",
+        "Schiller",
+        "Voltaire",
+        "Ludwig XIV.",
+        "Metternich",
+        "Shakespeare",
+        "Byron",
+        "Cicero"
+      ],
+      "shared_topics": [
+        "justizreformen",
+        "reichstagswahl 1871"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes",
+        "erzaehlung",
+        "ausland",
+        "amtliches"
+      ],
+      "shared_decades": [
+        1690,
+        1750,
+        1770,
+        1780,
+        1810,
+        1840,
+        1850,
+        1870
+      ],
+      "decade_overlap": 0.5542,
+      "co_peak_decades": [
+        1840,
+        1850,
+        1870
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1843.3,
+      "timeline_target_year": 1845.1,
+      "timeline_lag_years": 1.8,
+      "category_overlap": 0.8147,
+      "shared_specific_topics": [
+        "justizreformen",
+        "reichstagswahl 1871"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.81 and the specific topics Justizreformen and Reichstagswahl 1871: shared parliamentary coverage of 1871; two news genres, hence standard."
+    },
+    {
+      "pair_id": "municipal-journalism-record|newspaper-issue-compilation",
+      "source": "newspaper-issue-compilation",
+      "target": "municipal-journalism-record",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both are defined as the contents of one local or regional newspaper documenting local, national and everyday life (the Marburger Zeitung vs the St. Galler Volksblatt) and share the local-news topics Gerichtsverfahren, lokale Ereignisse, lokale Unfälle and kulturelle Veranstaltungen. Standard: different papers, no HDBSCAN co-clustering.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 0,
+      "hdbscan_co_members": 0.0,
+      "hdbscan_co_frac": 0.0,
+      "bridge_children": [],
+      "bridge_files": [],
+      "bridge_year_source": null,
+      "bridge_year_target": null,
+      "bridge_lag_years": null,
+      "shared_series": [
+        "nn_nrhz (4/2)",
+        "hc (1/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Bismarck",
+        "Napoleon",
+        "Goethe",
+        "Schiller",
+        "Homer",
+        "Kolumbus",
+        "Shakespeare",
+        "Friedrich der Große",
+        "Kant",
+        "Luther"
+      ],
+      "shared_topics": [
+        "gerichtsverfahren",
+        "lokale ereignisse",
+        "kulturelle veranstaltungen",
+        "internationale ereignisse",
+        "lokale unfälle"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes",
+        "lokalnachrichten",
+        "amtliches",
+        "erzaehlung",
+        "geschichte"
+      ],
+      "shared_decades": [
+        1650,
+        1660,
+        1740,
+        1840,
+        1850,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.5463,
+      "co_peak_decades": [
+        1850,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1890,
+      "target_peak_decade": 1900,
+      "peak_lag_years": 10,
+      "timeline_directed": true,
+      "timeline_source_year": 1882.8,
+      "timeline_target_year": 1896.7,
+      "timeline_lag_years": 13.9,
+      "category_overlap": 0.671,
+      "shared_specific_topics": [
+        "lokale ereignisse",
+        "lokale unfälle",
+        "lokale veranstaltungen"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.67 and the specific local-news topics lokale Ereignisse, lokale Unfälle, lokale Veranstaltungen: two local newspapers; standard."
+    },
+    {
+      "pair_id": "diplomatic-military-chronicles|political-and-military-chronicle",
+      "source": "political-and-military-chronicle",
+      "target": "diplomatic-military-chronicles",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "The two definitions nearly coincide (current reports on diplomatic missions and military operations vs reports of troop movements, negotiations and battles) and they share the 17th-century news series (Wöchentliche Postzeitung, Ankommender Postillon, Mercurii Relation) and their topics; the 1673 reports on Hungary and the Turenne campaigns co-cluster in 1/6 runs, hence standard.",
+      "basis": "definition+files",
+      "symmetric": false,
+      "hdbscan_runs": 1,
+      "hdbscan_co_members": 0.67,
+      "hdbscan_co_frac": 0.0036,
+      "bridge_children": [
+        "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+        "political-and-military-chronicle__2_campaign-narratives"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/ausland/nn_nordischermercurius0040_1673.md",
+        "dta_corpus/Zeitung/ausland/nn_kriegscurier0006_1673.md",
+        "dta_corpus/Zeitung/politik/nn_kriegscurier0010_1673.md",
+        "dta_corpus/Zeitung/ausland/nn_nordischermercurius0046_1673.md"
+      ],
+      "bridge_year_source": 1673,
+      "bridge_year_target": 1673,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_wochentliche (5/19)",
+        "nn_ankommender (8/4)",
+        "nn_postzeitung (4/16)",
+        "nn_postzeitungen (3/7)",
+        "nn_nordischermercurius (2/3)",
+        "nn_rigische (2/3)",
+        "nn_koenigsbergische (1/1)",
+        "nn_mercurii (11/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Luther",
+        "Bräuner",
+        "Calvin",
+        "Grotius",
+        "Gutenberg",
+        "Horaz",
+        "Sachs",
+        "Vergil",
+        "Winkler"
+      ],
+      "shared_topics": [
+        "diplomatische missionen",
+        "truppenbewegungen",
+        "friedensverhandlungen",
+        "diplomatie",
+        "diplomatische verhandlungen",
+        "militärische bewegungen",
+        "militärische auseinandersetzungen",
+        "militärische operationen",
+        "diplomatische reisen"
+      ],
+      "shared_categories": [
+        "politik",
+        "ausland",
+        "amtliches",
+        "geschichte",
+        "chronik"
+      ],
+      "shared_decades": [
+        1600,
+        1660,
+        1670,
+        1680,
+        1690
+      ],
+      "decade_overlap": 0.4385,
+      "co_peak_decades": [
+        1660,
+        1670,
+        1690
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1670,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1676.0,
+      "timeline_target_year": 1698.2,
+      "timeline_lag_years": 22.2,
+      "category_overlap": 0.6964,
+      "shared_specific_topics": [
+        "belagerungen",
+        "diplomatische reisen"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.70 and the specific topics Belagerungen and diplomatische Reisen: two war-and-diplomacy chronicles with nearly identical definitions."
+    },
+    {
+      "pair_id": "historical-events-and-observations|political-and-military-chronicle",
+      "source": "political-and-military-chronicle",
+      "target": "historical-events-and-observations",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Military conflicts of the 17th century are a facet of the historical-events parent ('Seventeenth-Century Conflict Narratives': Deutschland und Ungarn 1673, the fights for Maastricht) and the whole of the chronicle (Kriegskurier reports on the Turenne campaigns 1673); co-clustered in 2/6 runs, hence standard.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 2,
+      "hdbscan_co_members": 7.67,
+      "hdbscan_co_frac": 0.0752,
+      "bridge_children": [
+        "historical-events-and-observations__0_slave-trade-and-colonial-exploitation",
+        "historical-events-and-observations__2_current-events",
+        "historical-events-and-observations__3_community-affairs-and-regulation",
+        "historical-events-and-observations__4_state-affairs",
+        "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+        "political-and-military-chronicle__2_campaign-narratives"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/ausland/nn_nordischermercurius0040_1673.md",
+        "dta_corpus/Zeitung/ausland/nn_kriegscurier0006_1673.md",
+        "dta_corpus/Zeitung/politik/nn_kriegscurier0010_1673.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz068_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz241b_1849.md",
+        "dta_corpus/Zeitung/ausland/nn_nordischermercurius0048_1673.md",
+        "dta_corpus/Zeitung/ausland/nn_nordischermercurius0050_1673.md",
+        "dta_corpus/Zeitung/vermischtes/nn_nrhz212b_1849.md",
+        "dta_corpus/Zeitung/politik/hc_1350806_1832.md"
+      ],
+      "bridge_year_source": 1673,
+      "bridge_year_target": 1673,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_postzeitung (4/5)",
+        "nn_mercurii (11/2)",
+        "nn_nordischermercurius (2/5)",
+        "nn_wochentliche (5/2)",
+        "nn_kriegscurier (19/1)",
+        "nn_postzeitungen (3/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Luther",
+        "Grotius",
+        "Büsch",
+        "Calvin",
+        "Gustav Adolf",
+        "Gutenberg",
+        "Horaz",
+        "Karl V.",
+        "Sachs",
+        "Vergil"
+      ],
+      "shared_topics": [
+        "truppenbewegungen",
+        "friedensverhandlungen",
+        "diplomatische verhandlungen"
+      ],
+      "shared_categories": [
+        "politik",
+        "ausland",
+        "geschichte",
+        "amtliches"
+      ],
+      "shared_decades": [
+        1660,
+        1670,
+        1680,
+        1690
+      ],
+      "decade_overlap": 0.4383,
+      "co_peak_decades": [
+        1660,
+        1670,
+        1690
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1670,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1676.0,
+      "timeline_target_year": 1695.0,
+      "timeline_lag_years": 19.0,
+      "category_overlap": 0.5702,
+      "shared_specific_topics": [
+        "französische truppenbewegungen",
+        "plünderungen"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.57 and the specific topics französische Truppenbewegungen and Plünderungen: the 17th-century war narratives in both."
+    },
+    {
+      "pair_id": "1848-49-revolutionary-reportage|political-newspaper",
+      "source": "political-newspaper",
+      "target": "1848-49-revolutionary-reportage",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "The 1848/49 revolution is the subject of the reportage and the cause the democratic newspaper fought for: both are largely the Neue Rheinische Zeitung (shared series 27/123), its 1849 issues on the Berlin unrest, barricades and the Hungarian war co-cluster (4/6 runs), and they share the topics Revolution 1848/49, Nationalversammlung, Grundrechte, Wahlmanipulation.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 4,
+      "hdbscan_co_members": 10.33,
+      "hdbscan_co_frac": 0.0658,
+      "bridge_children": [
+        "1848-49-revolutionary-reportage__0_political-chronicle",
+        "political-newspaper__0_historical-newspaper-compilation",
+        "political-newspaper__1_democratic-political-newspaper"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/politik/nn_nrhz228_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz293_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz295_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz212_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz279i_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz297i_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz237i_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz288b_1849.md"
+      ],
+      "bridge_year_source": 1849,
+      "bridge_year_target": 1849,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_nrhz (123/27)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Napoleon",
+        "Metternich",
+        "Rousseau",
+        "Freiligrath",
+        "Schapper",
+        "Uhland",
+        "Bismarck",
+        "Brentano",
+        "Kleist",
+        "Sachs"
+      ],
+      "shared_topics": [
+        "parlamentarische debatten",
+        "revolution 1848",
+        "nationalversammlung",
+        "grundrechte",
+        "revolution 1848/49",
+        "wahlmanipulation",
+        "internationale konflikte"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes"
+      ],
+      "shared_decades": [
+        1840
+      ],
+      "decade_overlap": 0.9375,
+      "co_peak_decades": [
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1844.9,
+      "timeline_target_year": 1845.3,
+      "timeline_lag_years": 0.4,
+      "category_overlap": 0.984,
+      "shared_specific_topics": [
+        "amnestiedebatte",
+        "europäische revolutionen",
+        "internationale konflikte",
+        "revolution 1848/49",
+        "wahlmanipulation"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Both gates pass with the strongest margins (categories 0.98; specific topics revolution 1848/49, Wahlmanipulation, Amnestiedebatte, europäische Revolutionen): the democratic newspaper and the revolution it reported."
+    },
+    {
+      "pair_id": "comparative-biology|public-health",
+      "source": "public-health",
+      "target": "comparative-biology",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Anatomy and physiology are the scientific basis of the healing arts: Haller's 'Anfangsgründe der Physiologie des menschlichen Körpers' is split across both parents (shared author Haller, shared topic Anatomie), and Hufeland's 'Die Kunst, das menschliche Leben zu verlängern' (1797) co-clusters with the health manuals and the 'Pest-Büchlein' (1714).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 4,
+      "hdbscan_co_members": 8.67,
+      "hdbscan_co_frac": 0.1171,
+      "bridge_children": [
+        "comparative-biology__0_empirical-biology-of-organisms",
+        "public-health__0_healing-arts-and-materia-medica"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre03_1867.md",
+        "dta_corpus/Wissenschaft/medizin/abel_leibmedicus_1699.md",
+        "dta_corpus/Wissenschaft/medizin/becker_arbeiter_1860.md",
+        "dta_corpus/Wissenschaft/medizin/braeuner_pest_1714.md",
+        "dta_corpus/Wissenschaft/medizin/burdach_propaedeutik_1800.md",
+        "dta_corpus/Wissenschaft/medizin/eiteritz_affe_1719.md",
+        "dta_corpus/Wissenschaft/medizin/hufeland_leben_1797.md",
+        "dta_corpus/Wissenschaft/medizin/pinter_pferdschatz_1688.md",
+        "dta_corpus/Wissenschaft/medizin/haller_anfangsgruende08_1776.md"
+      ],
+      "bridge_year_source": 1780,
+      "bridge_year_target": 1742,
+      "bridge_lag_years": -38,
+      "shared_series": [
+        "haller_anfangsgruende (5/3)"
+      ],
+      "shared_authors": [
+        "Albrecht von Haller (3/2)",
+        "Johann Samuel Halle (1/1)"
+      ],
+      "shared_persons": [
+        "Haller",
+        "Newton",
+        "Buffon",
+        "Kolumbus",
+        "Leibniz",
+        "Paracelsus",
+        "Sachs",
+        "Homer",
+        "Linné",
+        "Brunner"
+      ],
+      "shared_topics": [
+        "anatomie"
+      ],
+      "shared_categories": [
+        "medizin",
+        "philosophie",
+        "physica"
+      ],
+      "shared_decades": [
+        1680,
+        1760,
+        1770,
+        1790,
+        1800,
+        1810,
+        1850,
+        1860,
+        1870
+      ],
+      "decade_overlap": 0.5193,
+      "co_peak_decades": [
+        1770,
+        1850,
+        1860
+      ],
+      "source_peak_decade": 1860,
+      "target_peak_decade": 1860,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1777.5,
+      "timeline_target_year": 1860.5,
+      "timeline_lag_years": 83.0,
+      "category_overlap": 0.3507,
+      "shared_specific_topics": [
+        "anatomie"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.35 (medicine / physica) and the specific topic Anatomie: physiology underlying the healing arts; standard."
+    },
+    {
+      "pair_id": "bavarian-political-chronicle|state-affairs-compilation",
+      "source": "state-affairs-compilation",
+      "target": "bavarian-political-chronicle",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both document the politics of a German state around 1850 - Bavarian parliamentary debates and relations with Prussia and Austria vs compiled state records and proceedings; their files are issues of the same 'Die Bayerische Presse' of 1850 (Landtag debates, military credits).",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 4,
+      "hdbscan_co_members": 19.33,
+      "hdbscan_co_frac": 0.4496,
+      "bridge_children": [
+        "bavarian-political-chronicle__0_political-journalism-in-bavaria",
+        "bavarian-political-chronicle__1_bavarian-governmental-and-legislative-reports",
+        "state-affairs-compilation__0_state-proceedings-compilation"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/politik/nn_bayerische115_1850.md",
+        "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md",
+        "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md",
+        "dta_corpus/Zeitung/politik/nn_bayerische163_1850.md",
+        "dta_corpus/Zeitung/amtliches/nn_bayerische074_1850.md",
+        "dta_corpus/Zeitung/vermischtes/nn_bayerische156_1850.md",
+        "dta_corpus/Zeitung/politik/nn_bayerische076_1850.md",
+        "dta_corpus/Zeitung/politik/nn_bayerische142_1850.md",
+        "dta_corpus/Zeitung/politik/nn_bayerische211_1850.md",
+        "dta_corpus/Zeitung/vermischtes/nn_bayerische140_1850.md"
+      ],
+      "bridge_year_source": 1850,
+      "bridge_year_target": 1850,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_bayerische (7/24)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Napoleon",
+        "Blücher",
+        "Feuerbach",
+        "Metternich",
+        "Sachs",
+        "Savigny",
+        "Brentano",
+        "Börne",
+        "Gutenberg",
+        "Hegel"
+      ],
+      "shared_topics": [
+        "deutscher bund",
+        "landtagsdebatten",
+        "wahlrecht"
+      ],
+      "shared_categories": [
+        "politik",
+        "amtliches",
+        "vermischtes"
+      ],
+      "shared_decades": [
+        1840,
+        1850
+      ],
+      "decade_overlap": 0.6652,
+      "co_peak_decades": [
+        1840,
+        1850
+      ],
+      "source_peak_decade": 1850,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1853.5,
+      "timeline_target_year": 1854.6,
+      "timeline_lag_years": 1.1,
+      "category_overlap": 0.8213,
+      "shared_specific_topics": [
+        "deutscher bund",
+        "landtagsdebatten"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.82 and the specific topics Deutscher Bund and Landtagsdebatten: two records of the German states' politics around 1850."
+    },
+    {
+      "pair_id": "local-news-and-advertising-digest|state-and-warfare-coverage",
+      "source": "state-and-warfare-coverage",
+      "target": "local-news-and-advertising-digest",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Both carry the political and military reporting of the Neue Rheinische Zeitung 1848/49 (shared series 121/14): the Cologne supplements on army, judicial and cholera debates co-cluster with the NRZ supplements on Bonapartism and parliamentary debates and the royal speech of 27 February 1849 (6/6 runs). Standard: two news genres.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 25.33,
+      "hdbscan_co_frac": 0.1313,
+      "bridge_children": [
+        "local-news-and-advertising-digest__2_news-compilations",
+        "state-and-warfare-coverage__0_political-and-military-affairs"
+      ],
+      "bridge_files": [
+        "dta_corpus/Zeitung/politik/nn_nrhz233b2_1849.md",
+        "dta_corpus/Zeitung/politik/hc_1552809_1751.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz172b_1848.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz223b_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz274_1849.md",
+        "dta_corpus/Zeitung/vermischtes/nn_nrhz159b_1848.md",
+        "dta_corpus/Zeitung/vermischtes/nn_nrhz267b_1849.md",
+        "dta_corpus/Zeitung/politik/nn_nrhz148ii_1848.md"
+      ],
+      "bridge_year_source": 1848,
+      "bridge_year_target": 1848,
+      "bridge_lag_years": 0,
+      "shared_series": [
+        "nn_nrhz (14/121)",
+        "hc (4/2)",
+        "nn_nordischermercurius (3/2)",
+        "nn_maerkische (1/1)",
+        "nn_mainzerjournal (2/1)",
+        "nn_postzeitung (1/1)"
+      ],
+      "shared_authors": [],
+      "shared_persons": [
+        "Napoleon",
+        "Goethe",
+        "Luther",
+        "Schlegel",
+        "Mozart",
+        "Sachs",
+        "Schiller",
+        "Shakespeare",
+        "Herwegh",
+        "Karl der Große"
+      ],
+      "shared_topics": [
+        "lokale anzeigen",
+        "anzeigen"
+      ],
+      "shared_categories": [
+        "politik",
+        "vermischtes",
+        "ausland",
+        "erzaehlung"
+      ],
+      "shared_decades": [
+        1660,
+        1670,
+        1740,
+        1750,
+        1810,
+        1840,
+        1850
+      ],
+      "decade_overlap": 0.3677,
+      "co_peak_decades": [
+        1660,
+        1670,
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0,
+      "timeline_directed": true,
+      "timeline_source_year": 1806.7,
+      "timeline_target_year": 1844.7,
+      "timeline_lag_years": 38.0,
+      "category_overlap": 0.6075,
+      "shared_specific_topics": [
+        "geburten",
+        "italienischer krieg",
+        "militärberichte"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.61 and the specific topics Italienischer Krieg, Militärberichte, Geburten: shared NRZ war and local reporting; two news genres, standard."
+    },
+    {
+      "pair_id": "systematic-philosophy|theoretical-psychology-of-mind-and-soul",
+      "source": "systematic-philosophy",
+      "target": "theoretical-psychology-of-mind-and-soul",
+      "relation": "RELATES_TO",
+      "agreement_score": 1.0,
+      "edge_strength": "strong",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "The psychology of mind and soul is defined as theorised in dialogue with philosophy, and systematic philosophy grounds all sciences: Hegel's 'Phänomenologie des Geistes' and Fichte's 'Wissenschaftslehre' co-cluster with Oken's naturphilosophical system (6/6 runs), and Herbart's 'Psychologie als Wissenschaft' (1824) argues against Kant, Fichte and Schelling.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 12.67,
+      "hdbscan_co_frac": 0.3838,
+      "bridge_children": [],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/philosophie/fichte_wissenschaftslehre_1794.md",
+        "dta_corpus/Wissenschaft/philosophie/frege_sinn_1892.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_logik0102_1813.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_phaenomenologie_1807.md",
+        "dta_corpus/Wissenschaft/physica/oken_biologie_1805.md"
+      ],
+      "bridge_year_source": 1809,
+      "bridge_year_target": 1805,
+      "bridge_lag_years": -4,
+      "shared_series": [],
+      "shared_authors": [],
+      "shared_persons": [
+        "Leibniz",
+        "Kant",
+        "Cicero",
+        "Newton",
+        "Schelling",
+        "Fichte",
+        "Hegel",
+        "Kepler",
+        "Vergil",
+        "Alexander der Große"
+      ],
+      "shared_topics": [
+        "erkenntnistheorie"
+      ],
+      "shared_categories": [
+        "philosophie"
+      ],
+      "shared_decades": [
+        1770,
+        1790,
+        1800,
+        1810,
+        1870,
+        1890
+      ],
+      "decade_overlap": 0.3571,
+      "co_peak_decades": [
+        1770,
+        1790,
+        1890
+      ],
+      "source_peak_decade": 1810,
+      "target_peak_decade": 1820,
+      "peak_lag_years": 10,
+      "timeline_directed": true,
+      "timeline_source_year": 1810.0,
+      "timeline_target_year": 1826.2,
+      "timeline_lag_years": 16.2,
+      "category_overlap": 0.5238,
+      "shared_specific_topics": [
+        "erkenntnistheorie",
+        "moralphilosophie"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.52 (philosophy) and the specific topics Erkenntnistheorie and Moralphilosophie: systematic philosophy and the psychology of mind and soul."
+    },
+    {
+      "pair_id": "systematic-philosophy|theory-of-the-beautiful-in-art",
+      "source": "systematic-philosophy",
+      "target": "theory-of-the-beautiful-in-art",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Aesthetics is a part of systematic philosophy: Kant's 'Kritik der Urteilskraft' (1790) and 'Kritik der praktischen Vernunft' (aesthetics side) co-cluster with Hegel's Logik and Fichte's 'Wissenschaftslehre' in 6/6 runs; shared author Kant, shared topic Ästhetik, shared persons Kant, Hegel, Schelling, Leibniz.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 13.5,
+      "hdbscan_co_frac": 0.314,
+      "bridge_children": [
+        "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/philosophie/fichte_wissenschaftslehre_1794.md",
+        "dta_corpus/Wissenschaft/philosophie/frege_sinn_1892.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_logik0102_1813.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md",
+        "dta_corpus/Wissenschaft/philosophie/hegel_phaenomenologie_1807.md",
+        "dta_corpus/Wissenschaft/philosophie/kant_pvernunft_1788.md",
+        "dta_corpus/Wissenschaft/philosophie/kant_urtheilskraft_1790.md"
+      ],
+      "bridge_year_source": 1809,
+      "bridge_year_target": 1789,
+      "bridge_lag_years": -20,
+      "shared_series": [],
+      "shared_authors": [
+        "Immanuel Kant (1/2)"
+      ],
+      "shared_persons": [
+        "Leibniz",
+        "Kant",
+        "Hegel",
+        "Cicero",
+        "Newton",
+        "Ovid",
+        "Schelling",
+        "Vergil",
+        "Hartknoch",
+        "Kepler"
+      ],
+      "shared_topics": [
+        "ästhetik"
+      ],
+      "shared_categories": [
+        "philosophie"
+      ],
+      "shared_decades": [
+        1760,
+        1770,
+        1780,
+        1790,
+        1810,
+        1890
+      ],
+      "decade_overlap": 0.379,
+      "co_peak_decades": [
+        1760,
+        1770,
+        1780
+      ],
+      "source_peak_decade": 1810,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 40,
+      "timeline_directed": true,
+      "timeline_source_year": 1810.0,
+      "timeline_target_year": 1825.0,
+      "timeline_lag_years": 15.0,
+      "category_overlap": 0.5161,
+      "shared_specific_topics": [
+        "ästhetik"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.52 (philosophy) and the specific topic Ästhetik: aesthetics as part of systematic philosophy; one specific topic, standard."
+    },
+    {
+      "pair_id": "systematic-treatises|technical-handbooks",
+      "source": "technical-handbooks",
+      "target": "systematic-treatises",
+      "relation": "RELATES_TO",
+      "agreement_score": 0.833,
+      "edge_strength": "standard",
+      "judged_by": "claude-opus-5-5",
+      "review_verdict": "new",
+      "rationale": "Mathematics is the theoretical foundation of the applied disciplines the handbooks teach: Wolff's 'Anfangsgründe aller mathematischen Wissenschaften' is split across both parents (shared authors Wolff and Euler), and the 'Lehrbuch der statischen Baukunst und angewandten Mathematik' (1789) co-clusters with Gerstner's 'Handbuch der Mechanik' and the graphic statics works in 6/6 runs.",
+      "basis": "definition+hdbscan",
+      "symmetric": false,
+      "hdbscan_runs": 6,
+      "hdbscan_co_members": 11.33,
+      "hdbscan_co_frac": 0.1619,
+      "bridge_children": [
+        "systematic-treatises__1_systematic-mathematics-texts",
+        "technical-handbooks__0_applied-mechanics"
+      ],
+      "bridge_files": [
+        "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md",
+        "dta_corpus/Wissenschaft/physica/gerstner_mechanik03_1834.md",
+        "dta_corpus/Wissenschaft/physica/mach_mechanik_1883.md",
+        "dta_corpus/Wissenschaft/physica/mohr_eisenkonstruktionen_1868.md",
+        "dta_corpus/Wissenschaft/physica/mohr_fachwerk01_1874.md",
+        "dta_corpus/Wissenschaft/physica/mohr_fachwerk02_1875.md",
+        "dta_corpus/Wissenschaft/mathematik/gerstner_baukunst_1789.md",
+        "dta_corpus/Gebrauchsliteratur/freizeit/lange_schachspiel_1856.md"
+      ],
+      "bridge_year_source": 1874,
+      "bridge_year_target": 1789,
+      "bridge_lag_years": -85,
+      "shared_series": [
+        "wolff_anfangsgruende (1/2)"
+      ],
+      "shared_authors": [
+        "Christian Wolfen (1/1)",
+        "Leonhard Euler (1/1)"
+      ],
+      "shared_persons": [
+        "Leibniz",
+        "Homer",
+        "Kant",
+        "Luther",
+        "Cicero",
+        "Cäsar",
+        "Galilei",
+        "Horaz",
+        "Newton",
+        "Ovid"
+      ],
+      "shared_topics": [],
+      "shared_categories": [
+        "physica",
+        "mathematik",
+        "philosophie",
+        "theologie"
+      ],
+      "shared_decades": [
+        1600,
+        1700,
+        1710,
+        1720,
+        1740,
+        1770,
+        1830,
+        1850,
+        1860,
+        1870,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.4567,
+      "co_peak_decades": [
+        1710,
+        1870,
+        1890
+      ],
+      "source_peak_decade": 1710,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 130,
+      "timeline_directed": true,
+      "timeline_source_year": 1775.0,
+      "timeline_target_year": 1817.5,
+      "timeline_lag_years": 42.5,
+      "category_overlap": 0.2111,
+      "shared_specific_topics": [
+        "konstruktionsmethoden"
+      ],
+      "strict_verdict": "kept",
+      "strict_rationale": "Categories 0.21 (mathematics / physica) and the specific topic Konstruktionsmethoden: mathematics underlying applied mechanics; standard."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "items": 4,
+ "by_mode": {
+  "link": 4
+ },
+ "by_type": {
+  "Boolesche Logik": 1,
+  "Faktentreue": 1,
+  "Komplexes Schließen": 1,
+  "Zeitlicher Vergleich": 1
+ },
+ "by_path_kind": {
+  "causal-link": 2,
+  "relates-to": 2
+ },
+ "links": {
+  "technical-handbooks-ENABLES->construction-and-technology": 1,
+  "political-newspaper-RELATES_TO->1848-49-revolutionary-reportage": 1,
+  "christian-theology-INFLUENCES->church-state-relations": 1,
+  "systematic-philosophy-RELATES_TO->theoretical-psychology-of-mind-and-soul": 1
+ },
+ "gold_chunks": 11,
+ "answer_sentences": {
+  "6": 3,
+  "7": 1
+ }
+}

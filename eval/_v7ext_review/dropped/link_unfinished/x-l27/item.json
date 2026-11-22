@@ -1,0 +1,113 @@
+{
+ "slot_id": "x-l27",
+ "reasoning_type": "inference",
+ "question": "Wie kam es in Elberfeld dazu, dass ein Sicherheitsausschuss, dem der Beigeordnete alle Funktionen des Oberbürgermeisters übertrug, die städtische Gewalt übernahm, und welche Rolle spielte dabei der Kampf mit den Soldaten der 16er auf dem Marktplatz?",
+ "steps": [
+  {
+   "question": "Wie konstituierte sich laut dem Bericht einer politischen Tageszeitung, die in einem Band politische, soziale und wirtschaftliche Inhalte sammelt, in Elberfeld der Sicherheitsausschuss, und welche Befugnisse übertrugen ihm Gemeinderat und Beigeordneter?",
+   "answer": "Laut Plakat vom 9. Mai 1849 konstituierten sich die Unterzeichneten, da die Behörden aus ihren Funktionen getreten waren, auf Wunsch vieler Bürger als Sicherheitsausschuss; der Gemeinderat genehmigte ihn unter der Bedingung, dass vier Gemeinderatsmitglieder und ein Bürger beitraten, und der Beigeordnete übertrug alle Funktionen des Oberbürgermeisters auf ihn; die revolutionäre Landwehr begrub den gefallenen Offizier der 16er mit militärischen Ehren.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "da die Behörden unserer Stadt aus ihren Funktionen getreten sind, auf den Wunsch vieler Bürger sich als Sicherheitsausschuß konstituiert"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der Gemeinderat genehmigt den Sicherheitsausschuß unter der Bedingung, daß demselben vier Mitglieder aus dem Gemeinderat und ein Mitglied der Bürgerschaft beitrete."
+    },
+    {
+     "ctx": "K1b",
+     "quote": "indem er mit dem mitunterzeichneten Beigeordneten die Stelle des Oberbürgermeisters vertretend, alle ihre Funktionen an den Sicherheitsausschuß überträgt"
+    },
+    {
+     "ctx": "K1b",
+     "quote": "Gestern wurde der im Kampfe gebliebene Offizier der 16er mit allen militärischen Ehren von der revolutionären Landwehr zu Grabe gebracht."
+    }
+   ],
+   "constraints": [
+    [
+     "Sicherheitsausschu"
+    ],
+    [
+     "Beigeordnete"
+    ]
+   ]
+  },
+  {
+   "question": "Was geschah laut einem Werk, das aktuelle politische Vorgänge wie militärische Aktionen und soziale Konflikte sammelt und analysiert, nach den ersten Meldungen in Elberfeld, als die auf dem Marktplatz aufgestellten Soldaten der 16er das Volk angriffen, und wer trat an die Stelle des aufgelösten Gemeinderates?",
+   "answer": "Die Soldaten wurden nach zweimaligem Angriff mit mehreren Toten und Verwundeten zurückgeschlagen, der Oberst der 16er wurde verwundet; der größte Teil der Bürgerwehr schlug sich auf die Seite des Volkes; an die Stelle des aufgelösten Gemeinderates soll ein Sicherheitsausschuss getreten sein, dem vier frühere Gemeinderäte beitraten; das Haus des Oberbürgermeisters von Carnap wurde demoliert.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "daß die auf dem Marktplatze aufgestellte Soldateska nach zweimaligem Angriff auf das Volk, mit dem Verluste mehrerer Toten und Verwundeten zurückgeschlagen wurde"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Dem Obersten der 16er wurde das Pferd unterm Leibe erschossen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Der größte Teil der Bürgerwehr schlug sich auf die Seite des Volkes"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "An die Stelle des aufgelösten Gemeinderates soll ein Sicherheitsausschuß getreten sein, dem sich auch 4 Mitglieder des früheren Gemeinderats anschlossen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Das Haus des Oberbürgermeisters von Carnap wurde total demoliert"
+    }
+   ],
+   "constraints": [
+    [
+     "Marktplatz"
+    ],
+    [
+     "16er"
+    ],
+    [
+     "Sicherheitsausschu"
+    ]
+   ]
+  },
+  {
+   "question": "Wie erklären beide Berichte zusammen die Übernahme der städtischen Gewalt durch den Sicherheitsausschuss?",
+   "answer": "Nach dem zurückgeschlagenen Angriff der Soldaten und dem Übertritt der Bürgerwehr zum Volk traten die Behörden aus ihren Funktionen; der Gemeinderat gab dem Ausschuss vier Mitglieder bei, und der Beigeordnete übertrug ihm die Funktionen des Oberbürgermeisters, dessen Haus demoliert worden war.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "In Elberfeld wurden nach den ersten Meldungen die auf dem Marktplatz aufgestellten Soldaten nach zweimaligem Angriff auf das Volk mit mehreren Toten und Verwundeten zurückgeschlagen, und dem Obersten der 16er wurde das Pferd unter dem Leib erschossen [3]. Der größte Teil der Bürgerwehr schlug sich auf die Seite des Volkes, das Haus des Oberbürgermeisters von Carnap wurde demoliert, und an die Stelle des aufgelösten Gemeinderates trat ein Sicherheitsausschuss, dem sich vier frühere Gemeinderäte anschlossen [3]. Ein Plakat vom 9. Mai 1849 begründet die Bildung des Ausschusses damit, dass die Behörden der Stadt aus ihren Funktionen getreten seien und viele Bürger es wünschten [1]. Der Gemeinderat genehmigte ihn unter der Bedingung, dass vier Mitglieder des Gemeinderats und ein Mitglied der Bürgerschaft beiträten, und wies die Stadtkasse an, die nötigen Gelder auszuzahlen [1]. Der mitunterzeichnende Beigeordnete, der die Stelle des Oberbürgermeisters vertrat, übertrug alle Funktionen auf den Sicherheitsausschuss, und die revolutionäre Landwehr begrub den im Kampf gefallenen Offizier der 16er mit allen militärischen Ehren [2]. Der zurückgeschlagene Angriff der Soldaten und der Übertritt der Bürgerwehr ließen die Behörden aus ihren Funktionen treten, so dass der Ausschuss mit Billigung des Gemeinderats und des Beigeordneten die Gewalt des Oberbürgermeisters übernahm [1][2][3].",
+ "key_points": [
+  {
+   "point": "Die Soldaten auf dem Marktplatz wurden nach zweimaligem Angriff auf das Volk zurückgeschlagen; der Oberst der 16er verlor sein Pferd.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Der größte Teil der Bürgerwehr ging zum Volk über; ein Sicherheitsausschuss trat an die Stelle des aufgelösten Gemeinderates.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Laut Plakat konstituierte sich der Ausschuss, weil die Behörden aus ihren Funktionen getreten waren.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Gemeinderat genehmigte ihn mit vier Gemeinderatsmitgliedern; der Beigeordnete übertrug ihm die Funktionen des Oberbürgermeisters.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Der Elberfelder Maiaufstand 1849 und der Sicherheitsausschuss",
+ "person_names": [],
+ "rationale": "The source-side issue (13 May 1849) prints the poster constituting the Elberfeld security committee and the transfer of the mayor's functions to it; the target-side extra supplement (11 May 1849) reports the repulsed attack of the soldiers on the market place, the civic guard joining the people and the committee replacing the dissolved council; the question asks how the takeover followed from the fight."
+}

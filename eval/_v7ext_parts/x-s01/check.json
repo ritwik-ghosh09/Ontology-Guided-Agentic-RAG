@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+   "side": "sibling",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "earth-and-cosmos__1_earth-sciences",
+   "side": "sibling",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "265be2b441d6cbad506b2c515147da3b"
+}

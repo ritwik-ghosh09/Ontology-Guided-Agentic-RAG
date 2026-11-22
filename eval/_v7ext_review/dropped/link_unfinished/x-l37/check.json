@@ -1,0 +1,49 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "systematic-philosophy__0_logic-and-ontology",
+   "side": "source",
+   "seeds": [
+    "systematic-philosophy"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 7,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+   "side": "target",
+   "seeds": [
+    "systematic-philosophy"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 3,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.0254,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "Die Frage ist zu lang (max. ~330 Zeichen).",
+  "Die Gesamtfrage nennt die Brücke „prästabilierte Harmonie“ — beschreibe sie nur über die Angaben aus Schritt 1, sonst ist Schritt 1 überflüssig."
+ ],
+ "fingerprint": "c456d4ca8f8f8ad96ea28427d190d12e"
+}

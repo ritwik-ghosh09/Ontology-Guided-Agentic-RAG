@@ -1,0 +1,102 @@
+{
+ "slot_id": "x-l32",
+ "reasoning_type": "compositional",
+ "bridge": "Thermo-Elektrizität",
+ "bridge_description": "jene Kraft, mit deren Apparat Prof. Henry in Princeton die Wärme-Unterschiede zwischen dem Bild eines großen Sonnenfleckens und der fleckenlosen Sonnenscheibe maß",
+ "question": "Wozu wird nach einer Abhandlung über Elektrizität und Thermodynamik jene in Berlin entdeckte Kraft vielfach angewandt, mit deren Apparat Henry in Princeton die Wärme-Unterschiede am Bild eines Sonnenfleckens maß, und warum taugen größere Thermoketten nicht für starke Ströme?",
+ "steps": [
+  {
+   "question": "Welche Kraft wirkte in dem Apparat, mit dem Henry in Princeton nach dem Überblick über Astronomie und Naturphilosophie die Wärme-Unterschiede am Bild eines großen Sonnenfleckens maß, und was zeigten Seebecks Versuche mit Wismut und Kupfer?",
+   "answer": "Henry maß die Wärme-Unterschiede mittels eines Thermo-Elektrischen Apparats und erwies so, dass Sonnenflecken weniger Wärme ausstrahlen. Seebecks thermo-magnetische Versuche zeigten, dass Temperatur-Differenzen in den Verbindungsstellen eines Kreises aus Wismut und Kupfer eine Ableitung der Magnetnadel verursachen, und bestätigten Amperes Ansichten.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Henry"
+    ],
+    [
+     "Princeton"
+    ],
+    [
+     "Sonnenfleck"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Prof. Henry zu Princeton durch seine Versuche erwiesen worden"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "die Wärme-Unterschiede mittels eines Thermo-Elektrischen Apparats gemessen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Thermo-Magnetischen Versuche von Seebeck, in welchen Temperatur-Differenzen in den Verbindungsstellen eines Kreises (von Wismut und Kupfer oder anderen heterogenen Metallen) eine Ableitung der Magnetnadel verursachen, bestätigten Ampere's Ansichten."
+    }
+   ]
+  },
+  {
+   "question": "Wozu wird #1 in der Abhandlung über Elektrizität und Thermodynamik vielfach angewandt, und warum eignen sich größere Thermoketten nicht für starke Ströme?",
+   "answer": "Die von Seebeck in Berlin entdeckte Kraft wird vielfach zur Erzeugung schwacher Ströme angewandt, die zur Messung sehr kleiner Temperaturunterschiede dienen. Die Metalle guter Thermo-Elemente sind schlechte Leiter, sodass große Ketten ohne großen Querschnitt hohen Leitungswiderstand haben, bei großem Querschnitt aber viel Wärme von den erwärmten zu den kalten Lötstellen verlieren; für starke Ströme eingerichtete Ketten erwiesen sich bisher nicht als konstant.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Berlin"
+    ],
+    [
+     "Thermoketten"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Diese von Seebeck in Berlin entdeckte elektrische Kraft wird vielfach zur Erzeugung schwacher Ströme angewandt"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "die Metalle, die gute Thermo-Elemente bilden, leider auch sehr schlechte Leiter für die Elektrizität"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "haben sich größere, für starke Ströme eingerichtete Thermoketten bisher nicht als konstant erwiesen"
+    }
+   ]
+  }
+ ],
+ "answer": "Es ist die Thermo-Elektrizität: Prof. Henry in Princeton maß mit einem Thermo-Elektrischen Apparat die Wärme-Unterschiede zwischen dem Bild eines großen Sonnenfleckens und der fleckenlosen Sonnenscheibe und erwies so, dass Sonnenflecken weniger Wärme ausstrahlen [1]. Nach dem Kosmos bestätigten auch Seebecks Versuche, in denen Temperatur-Differenzen in den Verbindungsstellen eines Kreises aus Wismut und Kupfer die Magnetnadel ablenken, die Ansichten Amperes [1]. Eine spätere Abhandlung nennt diese von Seebeck in Berlin entdeckte Kraft eine Quelle elektrischer Ströme, die vielfach zur Erzeugung schwacher Ströme für die Messung sehr kleiner Temperaturunterschiede angewandt wird [2]. Für starke Ströme taugen die großen Ketten schlecht, weil die Metalle guter Thermo-Elemente schlechte Leiter sind und die Ketten daher großen Leitungswiderstand haben, sofern sie nicht sehr großen Querschnitt bekommen [2]. Bei großem Querschnitt geht dagegen viel Wärme von den erwärmten Lötstellen zu den kalten verloren, und größere Thermoketten für starke Ströme erwiesen sich bisher nicht als konstant [2].",
+ "key_points": [
+  {
+   "point": "Die Kraft ist die Thermo-Elektrizität, mit deren Apparat Henry die Wärme-Unterschiede am Sonnenfleck maß.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kosmos: Seebecks Versuche mit Wismut und Kupfer lenkten die Magnetnadel ab und bestätigten Amperes Ansichten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Später: Die von Seebeck in Berlin entdeckte Kraft dient zur Erzeugung schwacher Ströme für die Messung sehr kleiner Temperaturunterschiede.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Große Ketten taugen für starke Ströme schlecht: schlechte Leiter, großer Leitungswiderstand oder großer Wärmeverlust.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Größere Thermoketten für starke Ströme erwiesen sich bisher nicht als konstant.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Thermo-Elektrizität nach Seebeck: Henrys Sonnenfleckenmessung und die technische Verwendung der Thermoketten",
+ "person_names": [],
+ "rationale": "Astronomy and the physics of the earth (Humboldt's Kosmos: Henry's thermo-electric measurement of sunspot heat and Seebeck's thermo-magnetic experiments) rest on the physical sciences; the later electrical treatise reaches the same force, thermo-electricity, only as one source of current with its uses and limits (hidden bridge)."
+}

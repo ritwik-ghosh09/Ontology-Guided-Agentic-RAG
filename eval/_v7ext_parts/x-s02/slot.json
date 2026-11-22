@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s02",
+ "mode": "single-hop",
+ "parents": [
+  "public-health"
+ ],
+ "children": [
+  "public-health__0_healing-arts-and-materia-medica",
+  "public-health__1_life-sciences"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Historische Einteilung der Hernien nach Bruchinhalt und Lage sowie diagnostische Unterscheidung",
+ "anchor_terms": [
+  [
+   "Epiplocele"
+  ],
+  [
+   "Enterocele"
+  ],
+  [
+   "Sarcocele"
+  ]
+ ],
+ "linking_entity": "Klassifikation der Hernien",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "public-health__0_healing-arts-and-materia-medica": [
+   "dta_corpus/Wissenschaft/medizin/woyt_gazophylacium_1737.md"
+  ],
+  "public-health__1_life-sciences": [
+   "dta_corpus/Wissenschaft/medizin/buerger_candidatus_1692.md"
+  ]
+ },
+ "chunks": {
+  "public-health__0_healing-arts-and-materia-medica": [
+   "dta_corpus/Wissenschaft/medizin/woyt_gazophylacium_1737.md#243"
+  ],
+  "public-health__1_life-sciences": [
+   "dta_corpus/Wissenschaft/medizin/buerger_candidatus_1692.md#123"
+  ]
+ },
+ "max_chunks": 4
+}

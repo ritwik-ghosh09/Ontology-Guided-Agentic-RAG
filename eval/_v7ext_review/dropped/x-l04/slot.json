@@ -1,0 +1,52 @@
+{
+ "slot_id": "x-l04",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__0_applied-mechanics",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Telfords Kettenbrücke über die Menai-Meerenge nach Anglesey",
+ "anchor_terms": [
+  "Menai",
+  "Telford",
+  "Anglesey",
+  [
+   "Kettenbrücke",
+   "Kettenbrücken",
+   "Kette",
+   "Ketten"
+  ],
+  [
+   "Seeschiffe",
+   "Meeresspiegel",
+   "Wasserspiegel"
+  ]
+ ],
+ "min_anchors": 2,
+ "linking_entity": "Menai-Kettenbrücke",
+ "linking_entity_kind": "event",
+ "docs": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md#463",
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md#478"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#38"
+  ]
+ }
+}

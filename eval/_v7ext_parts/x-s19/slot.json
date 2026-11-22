@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-s19",
+ "mode": "single-hop",
+ "parents": [
+  "discourse-on-german-language-and-poetics"
+ ],
+ "children": [
+  "discourse-on-german-language-and-poetics__1_german-cultural-identity",
+  "discourse-on-german-language-and-poetics__3_linguistics"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Der deutsche Hexameter und der Mangel an Spondeen: Herders Fragmente über die neuere deutsche Literatur (1767) und Schlegels Gespräch über die Metrik im Athenaeum (1798)",
+ "anchor_terms": [
+  [
+   "Spondeen",
+   "Spondeus"
+  ],
+  [
+   "Trochäen",
+   "Trochäus"
+  ],
+  [
+   "Daktylen",
+   "Daktylus"
+  ],
+  [
+   "Hexameter"
+  ],
+  [
+   "Klopstock"
+  ]
+ ],
+ "linking_entity": "Mangel an Spondeen im deutschen Hexameter",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "discourse-on-german-language-and-poetics__1_german-cultural-identity": [
+   "dta_corpus/Wissenschaft/philologie/herder_litteratur01_1767.md"
+  ],
+  "discourse-on-german-language-and-poetics__3_linguistics": [
+   "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1798.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "discourse-on-german-language-and-poetics__1_german-cultural-identity": [
+   "dta_corpus/Wissenschaft/philologie/herder_litteratur01_1767.md#79"
+  ],
+  "discourse-on-german-language-and-poetics__3_linguistics": [
+   "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1798.md#49"
+  ]
+ }
+}

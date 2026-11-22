@@ -1,0 +1,111 @@
+{
+  "graph_version": "v2",
+  "description": "v2 meta-theme ontology snapshot — full reconstruction source for Neo4j AuraDB (Stage 15 load).",
+  "created_at": "2026-08-30T14:08:17+00:00",
+  "node_artifact": "meta_theme_nodes.json",
+  "edge_artifact": "causal_edges.json",
+  "n_nodes": 66,
+  "n_edges": 23,
+  "relation_histogram": {
+    "PRECONDITION_OF": 1,
+    "INFLUENCES": 22
+  },
+  "edge_strength_histogram": {
+    "strong": 3,
+    "standard": 10,
+    "weak": 10
+  },
+  "edge_properties": [
+    "agreement_score",
+    "arbitration",
+    "asserted_by",
+    "confidence",
+    "confirmed_by",
+    "corroborated",
+    "direction_stability",
+    "edge_strength",
+    "granger_p",
+    "n_samples",
+    "rationale",
+    "relation",
+    "source",
+    "target",
+    "temporal_check"
+  ],
+  "n_edge_touched_nodes": 30,
+  "provenance": {
+    "corpus_hash": "5547acee3962b857",
+    "embedding_variant": "description_v2",
+    "embed_model": "jinaai/jina-embeddings-v3",
+    "cluster_method": "whitened_cosine_agglomerative+split",
+    "label_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "nli_model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "pipeline_version": "2.0",
+    "generated_at": "2026-08-28T04:27:08+00:00"
+  },
+  "artifacts": {
+    "arbitration_raw.json": {
+      "sha256": "c0a114f00305e9bf06341f328341abecc0d7b38a7bc94e8974ed8d18d3d6c9ac",
+      "bytes": 390391
+    },
+    "candidate_pairs.json": {
+      "sha256": "f0193f5ee44d79f37e84df27e977bb84f777d87c50107fed99b6d348470c31ac",
+      "bytes": 113620
+    },
+    "causal_edges.json": {
+      "sha256": "1b2919bbfef9e91064f293ebaf446a4116fed6d486a143d09e1d521d56cd78fd",
+      "bytes": 17539
+    },
+    "concepts.json": {
+      "sha256": "13e1558664e197201b949f7d441369746a9c2eac17ee3d50c96b18168bf4c7ff",
+      "bytes": 2667399
+    },
+    "granger_report.json": {
+      "sha256": "93964d2574882d57edf5c9b910ec7297f97721d8841ed02afacbef047edebcb5",
+      "bytes": 22489
+    },
+    "labeled_concepts.json": {
+      "sha256": "85f1e8be71517020ebc2d0d2c840f144fd5c925af565d4b7e99a5857eaebb86e",
+      "bytes": 3087581
+    },
+    "merged_concepts.json": {
+      "sha256": "cf66f8833485ffdcbe7893858eecaea1021ff604a600350b27d24fcbf6066e5f",
+      "bytes": 557738
+    },
+    "meta_theme_nodes.json": {
+      "sha256": "1a7ef3d92a92e24b8a5d9e2f60c8d011af49e415cbb94c909e906010611dc379",
+      "bytes": 981676
+    },
+    "nli_report.json": {
+      "sha256": "d58804d26feeaeaca8fd8248b9919a528abfa77680ba6bd187bcbf321fadd2da",
+      "bytes": 408310
+    },
+    "rearbitration.json": {
+      "sha256": "5af0b78b174f4954f0cc9b537b609a74a9a55454c735932169e8ea6f7e979eb1",
+      "bytes": 12892
+    },
+    "temporal_veto.json": {
+      "sha256": "e24f1e4495393d607c154b44d8e7f9511c15689c28c18c189f2dba2bf981c3f5",
+      "bytes": 33345
+    },
+    "manifest.json": {
+      "sha256": "8475379523f1547fc1b2fe521f810cba2ebbd1236d44b34d258fa721a7274436",
+      "bytes": 3912
+    }
+  },
+  "lineage_artifacts": {
+    "candidate_pairs.json": "Stage 10: stratified candidate pairs (400)",
+    "arbitration_raw.json": "Stage 11: two-pass cascade audit trail (triage/decisions/crossmodel/shortlist)",
+    "rearbitration.json": "Stage 11b: direction-dispute re-arbitration audit (10 flips, 0 recovered)",
+    "temporal_veto.json": "Stage 12: temporal outcomes incl. 18 vetoed edges",
+    "granger_report.json": "Stage 13: Granger corroboration annotations",
+    "concepts.json": "Stage 4-5: cluster assignment + gate payload",
+    "labeled_concepts.json": "Stage 6/6b/7: labels, German equivalents, NLI enrichment",
+    "merged_concepts.json": "Stage 8: merge + hierarchy (66 clusters, 15 super-themes)",
+    "nli_report.json": "Stage 7: NLI verification (2026-08-30 re-run; annotated — see rerun_note)"
+  },
+  "reconstruction": {
+    "command": ".venv/bin/python -m visualization.concept_pipeline.load_neo4j --wipe --from out/v2",
+    "note": "Loads meta_theme_nodes.json + causal_edges.json from the snapshot dir; lineage artifacts are audit/provenance only (not read by the loader)."
+  }
+}

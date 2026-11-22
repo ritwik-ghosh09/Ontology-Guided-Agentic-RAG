@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres",
+   "side": "sibling",
+   "seeds": [
+    "discourse-on-german-language-and-poetics"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 2,
+   "n_sib": 6,
+   "pool_rank": 1,
+   "file_rank": 2,
+   "n_files": 19,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "discourse-on-german-language-and-poetics__6_development-of-print-culture",
+   "side": "sibling",
+   "seeds": [
+    "discourse-on-german-language-and-poetics"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 6,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 10,
+   "parent_mass": 0.15,
+   "vec_rank": 4
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "513704eca12da04dd7a356fadd9b3a8a"
+}

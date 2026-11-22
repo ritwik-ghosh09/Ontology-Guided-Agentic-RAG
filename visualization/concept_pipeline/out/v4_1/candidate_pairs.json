@@ -1,0 +1,5003 @@
+{
+  "generated_at": "2026-08-28T09:27:23+00:00",
+  "pipeline_version": "2.0",
+  "params": {
+    "within_parent_k": 4,
+    "cross_domain_k": 4,
+    "shared_categories_min": 2,
+    "global_cap": 400
+  },
+  "n_nodes": 66,
+  "n_pairs": 400,
+  "strata_counts": {
+    "within_parent": 162,
+    "category_cooccurrence": 245,
+    "cross_domain": 177
+  },
+  "pairs": [
+    {
+      "pair_id": "1x3",
+      "a": 1,
+      "b": 3,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "state-affairs-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1457,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x4",
+      "a": 1,
+      "b": 4,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "periodical-survey-of-events",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2424,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x13",
+      "a": 1,
+      "b": 13,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "topical-news-roundup",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1709,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x21",
+      "a": 1,
+      "b": 21,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "periodical-news-reporting",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1253,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x25",
+      "a": 1,
+      "b": 25,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "systematic-treatises",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1525,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "1x29",
+      "a": 1,
+      "b": 29,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0724,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x31",
+      "a": 1,
+      "b": 31,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "theater-and-society",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0901,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "1x33",
+      "a": 1,
+      "b": 33,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "emigration-information-resources",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1982,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x40",
+      "a": 1,
+      "b": 40,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.164,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x44",
+      "a": 1,
+      "b": 44,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1451,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "1x58",
+      "a": 1,
+      "b": 58,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1164,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "1x64",
+      "a": 1,
+      "b": 64,
+      "concept_a": "1848-49-revolutionary-reportage",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1087,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "2x3",
+      "a": 2,
+      "b": 3,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "state-affairs-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3495,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "2x11",
+      "a": 2,
+      "b": 11,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "letter-based-forced-marriage-tale",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1413,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "2x12",
+      "a": 2,
+      "b": 12,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "legislative-debate-documentation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1573,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "2x13",
+      "a": 2,
+      "b": 13,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "topical-news-roundup",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1277,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "2x16",
+      "a": 2,
+      "b": 16,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "diplomatic-military-chronicles",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1513,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "2x35",
+      "a": 2,
+      "b": 35,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1444,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "2x48",
+      "a": 2,
+      "b": 48,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0488,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "2x50",
+      "a": 2,
+      "b": 50,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1459,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "2x59",
+      "a": 2,
+      "b": 59,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1433,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "2x67",
+      "a": 2,
+      "b": 67,
+      "concept_a": "bavarian-political-chronicle",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1927,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "3x4",
+      "a": 3,
+      "b": 4,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "periodical-survey-of-events",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1614,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "3x10",
+      "a": 3,
+      "b": 10,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "human-longing-and-adversity",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1114,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "3x22",
+      "a": 3,
+      "b": 22,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "news-digest",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1003,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "3x33",
+      "a": 3,
+      "b": 33,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "emigration-information-resources",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1666,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "3x49",
+      "a": 3,
+      "b": 49,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1415,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "3x50",
+      "a": 3,
+      "b": 50,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1388,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "3x54",
+      "a": 3,
+      "b": 54,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1349,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "3x59",
+      "a": 3,
+      "b": 59,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1878,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "3x63",
+      "a": 3,
+      "b": 63,
+      "concept_a": "state-affairs-compilation",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1044,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "4x7",
+      "a": 4,
+      "b": 7,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "women-in-society",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.137,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "4x16",
+      "a": 4,
+      "b": 16,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "diplomatic-military-chronicles",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.2061,
+      "shared_categories": 10
+    },
+    {
+      "pair_id": "4x19",
+      "a": 4,
+      "b": 19,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0874,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x20",
+      "a": 4,
+      "b": 20,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "governmental-confrontation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1143,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "4x21",
+      "a": 4,
+      "b": 21,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "periodical-news-reporting",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0396,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "4x22",
+      "a": 4,
+      "b": 22,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "news-digest",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.323,
+      "shared_categories": 10
+    },
+    {
+      "pair_id": "4x28",
+      "a": 4,
+      "b": 28,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "divine-revelation-in-nature",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0275,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "4x29",
+      "a": 4,
+      "b": 29,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0461,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x32",
+      "a": 4,
+      "b": 32,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1935,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x33",
+      "a": 4,
+      "b": 33,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "emigration-information-resources",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.048,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x35",
+      "a": 4,
+      "b": 35,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0572,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "4x38",
+      "a": 4,
+      "b": 38,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "discourse-on-german-language-and-poetics",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2035,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x39",
+      "a": 4,
+      "b": 39,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0396,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "4x40",
+      "a": 4,
+      "b": 40,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1574,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "4x42",
+      "a": 4,
+      "b": 42,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.075,
+      "shared_categories": 11
+    },
+    {
+      "pair_id": "4x44",
+      "a": 4,
+      "b": 44,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.025,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x46",
+      "a": 4,
+      "b": 46,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1397,
+      "shared_categories": 10
+    },
+    {
+      "pair_id": "4x47",
+      "a": 4,
+      "b": 47,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1054,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "4x48",
+      "a": 4,
+      "b": 48,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0599,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "4x49",
+      "a": 4,
+      "b": 49,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0205,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "4x50",
+      "a": 4,
+      "b": 50,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0593,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "4x53",
+      "a": 4,
+      "b": 53,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "patriotic-physical-training",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1714,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "4x64",
+      "a": 4,
+      "b": 64,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1287,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "4x66",
+      "a": 4,
+      "b": 66,
+      "concept_a": "periodical-survey-of-events",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1365,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "7x11",
+      "a": 7,
+      "b": 11,
+      "concept_a": "women-in-society",
+      "concept_b": "letter-based-forced-marriage-tale",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.3085,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "7x16",
+      "a": 7,
+      "b": 16,
+      "concept_a": "women-in-society",
+      "concept_b": "diplomatic-military-chronicles",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0501,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "7x19",
+      "a": 7,
+      "b": 19,
+      "concept_a": "women-in-society",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": -0.0021,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "7x21",
+      "a": 7,
+      "b": 21,
+      "concept_a": "women-in-society",
+      "concept_b": "periodical-news-reporting",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0141,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "7x22",
+      "a": 7,
+      "b": 22,
+      "concept_a": "women-in-society",
+      "concept_b": "news-digest",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1429,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "7x25",
+      "a": 7,
+      "b": 25,
+      "concept_a": "women-in-society",
+      "concept_b": "systematic-treatises",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2037,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "7x26",
+      "a": 7,
+      "b": 26,
+      "concept_a": "women-in-society",
+      "concept_b": "german-poetry-collections",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0962,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "7x27",
+      "a": 7,
+      "b": 27,
+      "concept_a": "women-in-society",
+      "concept_b": "love-as-a-literary-theme",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2128,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "7x29",
+      "a": 7,
+      "b": 29,
+      "concept_a": "women-in-society",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0909,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "7x32",
+      "a": 7,
+      "b": 32,
+      "concept_a": "women-in-society",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0558,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "7x33",
+      "a": 7,
+      "b": 33,
+      "concept_a": "women-in-society",
+      "concept_b": "emigration-information-resources",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.219,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "7x34",
+      "a": 7,
+      "b": 34,
+      "concept_a": "women-in-society",
+      "concept_b": "royal-and-state-activities",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2149,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "7x38",
+      "a": 7,
+      "b": 38,
+      "concept_a": "women-in-society",
+      "concept_b": "discourse-on-german-language-and-poetics",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1007,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "7x40",
+      "a": 7,
+      "b": 40,
+      "concept_a": "women-in-society",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0229,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "7x42",
+      "a": 7,
+      "b": 42,
+      "concept_a": "women-in-society",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.096,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "7x58",
+      "a": 7,
+      "b": 58,
+      "concept_a": "women-in-society",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1233,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "8x9",
+      "a": 8,
+      "b": 9,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "village-social-dynamics",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3181,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "8x10",
+      "a": 8,
+      "b": 10,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "human-longing-and-adversity",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1499,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "8x11",
+      "a": 8,
+      "b": 11,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "letter-based-forced-marriage-tale",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2648,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "8x15",
+      "a": 8,
+      "b": 15,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "political-newspaper",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.108,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "8x18",
+      "a": 8,
+      "b": 18,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "life-narrative",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.118,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "8x23",
+      "a": 8,
+      "b": 23,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "earth-and-cosmos",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1377,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "8x50",
+      "a": 8,
+      "b": 50,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0961,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "8x54",
+      "a": 8,
+      "b": 54,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1324,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "8x63",
+      "a": 8,
+      "b": 63,
+      "concept_a": "family-and-class-conflicts",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1142,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "9x10",
+      "a": 9,
+      "b": 10,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "human-longing-and-adversity",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1938,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "9x18",
+      "a": 9,
+      "b": 18,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "life-narrative",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1626,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "9x23",
+      "a": 9,
+      "b": 23,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "earth-and-cosmos",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1442,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "9x26",
+      "a": 9,
+      "b": 26,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "german-poetry-collections",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0355,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "9x28",
+      "a": 9,
+      "b": 28,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "divine-revelation-in-nature",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0951,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "9x31",
+      "a": 9,
+      "b": 31,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "theater-and-society",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1367,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "9x32",
+      "a": 9,
+      "b": 32,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1033,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "9x39",
+      "a": 9,
+      "b": 39,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2284,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "9x47",
+      "a": 9,
+      "b": 47,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1501,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "9x61",
+      "a": 9,
+      "b": 61,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1154,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "9x62",
+      "a": 9,
+      "b": 62,
+      "concept_a": "village-social-dynamics",
+      "concept_b": "economic-history",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.158,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "10x11",
+      "a": 10,
+      "b": 11,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "letter-based-forced-marriage-tale",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1729,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x18",
+      "a": 10,
+      "b": 18,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "life-narrative",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1999,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x19",
+      "a": 10,
+      "b": 19,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0988,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x28",
+      "a": 10,
+      "b": 28,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "divine-revelation-in-nature",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0343,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x31",
+      "a": 10,
+      "b": 31,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "theater-and-society",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0653,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x39",
+      "a": 10,
+      "b": 39,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "history-of-law",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1557,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x40",
+      "a": 10,
+      "b": 40,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.112,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "10x54",
+      "a": 10,
+      "b": 54,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.188,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "10x57",
+      "a": 10,
+      "b": 57,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1583,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "10x63",
+      "a": 10,
+      "b": 63,
+      "concept_a": "human-longing-and-adversity",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1163,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "11x19",
+      "a": 11,
+      "b": 19,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0049,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "11x24",
+      "a": 11,
+      "b": 24,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "physical-sciences",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1974,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "11x27",
+      "a": 11,
+      "b": 27,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "love-as-a-literary-theme",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.3262,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "11x40",
+      "a": 11,
+      "b": 40,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.0983,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "11x50",
+      "a": 11,
+      "b": 50,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0749,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "11x54",
+      "a": 11,
+      "b": 54,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1756,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "11x57",
+      "a": 11,
+      "b": 57,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.196,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "11x66",
+      "a": 11,
+      "b": 66,
+      "concept_a": "letter-based-forced-marriage-tale",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2402,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "12x13",
+      "a": 12,
+      "b": 13,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "topical-news-roundup",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3228,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "12x14",
+      "a": 12,
+      "b": 14,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "political-news-compilations",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3746,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "12x29",
+      "a": 12,
+      "b": 29,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0436,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "12x31",
+      "a": 12,
+      "b": 31,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "theater-and-society",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1557,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "12x32",
+      "a": 12,
+      "b": 32,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1983,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "12x40",
+      "a": 12,
+      "b": 40,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1492,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "12x55",
+      "a": 12,
+      "b": 55,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3241,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "12x65",
+      "a": 12,
+      "b": 65,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2664,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "12x67",
+      "a": 12,
+      "b": 67,
+      "concept_a": "legislative-debate-documentation",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.171,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "13x14",
+      "a": 13,
+      "b": 14,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "political-news-compilations",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3377,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "13x20",
+      "a": 13,
+      "b": 20,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "governmental-confrontation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1149,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "13x43",
+      "a": 13,
+      "b": 43,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "political-and-military-chronicle",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0851,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "13x55",
+      "a": 13,
+      "b": 55,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1457,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "13x60",
+      "a": 13,
+      "b": 60,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1351,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "13x64",
+      "a": 13,
+      "b": 64,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2151,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "13x65",
+      "a": 13,
+      "b": 65,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2758,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "13x67",
+      "a": 13,
+      "b": 67,
+      "concept_a": "topical-news-roundup",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.172,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "14x40",
+      "a": 14,
+      "b": 40,
+      "concept_a": "political-news-compilations",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1635,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "14x43",
+      "a": 14,
+      "b": 43,
+      "concept_a": "political-news-compilations",
+      "concept_b": "political-and-military-chronicle",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0747,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "14x55",
+      "a": 14,
+      "b": 55,
+      "concept_a": "political-news-compilations",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1512,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "14x58",
+      "a": 14,
+      "b": 58,
+      "concept_a": "political-news-compilations",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1802,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "14x65",
+      "a": 14,
+      "b": 65,
+      "concept_a": "political-news-compilations",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2184,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "14x69",
+      "a": 14,
+      "b": 69,
+      "concept_a": "political-news-compilations",
+      "concept_b": "public-health",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.164,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "15x19",
+      "a": 15,
+      "b": 19,
+      "concept_a": "political-newspaper",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1294,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "15x34",
+      "a": 15,
+      "b": 34,
+      "concept_a": "political-newspaper",
+      "concept_b": "royal-and-state-activities",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.16,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "15x39",
+      "a": 15,
+      "b": 39,
+      "concept_a": "political-newspaper",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1523,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "15x42",
+      "a": 15,
+      "b": 42,
+      "concept_a": "political-newspaper",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2452,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "15x43",
+      "a": 15,
+      "b": 43,
+      "concept_a": "political-newspaper",
+      "concept_b": "political-and-military-chronicle",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1384,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "15x46",
+      "a": 15,
+      "b": 46,
+      "concept_a": "political-newspaper",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.138,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "15x59",
+      "a": 15,
+      "b": 59,
+      "concept_a": "political-newspaper",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1229,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "15x68",
+      "a": 15,
+      "b": 68,
+      "concept_a": "political-newspaper",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1095,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "16x20",
+      "a": 16,
+      "b": 20,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "governmental-confrontation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.097,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "16x21",
+      "a": 16,
+      "b": 21,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "periodical-news-reporting",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1808,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "16x22",
+      "a": 16,
+      "b": 22,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "news-digest",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0928,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "16x29",
+      "a": 16,
+      "b": 29,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0061,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "16x32",
+      "a": 16,
+      "b": 32,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0658,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "16x33",
+      "a": 16,
+      "b": 33,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "emigration-information-resources",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1623,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "16x35",
+      "a": 16,
+      "b": 35,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1607,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "16x42",
+      "a": 16,
+      "b": 42,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.3453,
+      "shared_categories": 10
+    },
+    {
+      "pair_id": "16x44",
+      "a": 16,
+      "b": 44,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0027,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "16x45",
+      "a": 16,
+      "b": 45,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "legal-and-administrative-regulations",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1388,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "16x46",
+      "a": 16,
+      "b": 46,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0817,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "16x47",
+      "a": 16,
+      "b": 47,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.1199,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "16x48",
+      "a": 16,
+      "b": 48,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0694,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "16x50",
+      "a": 16,
+      "b": 50,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0826,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "16x51",
+      "a": 16,
+      "b": 51,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "knowledge-systems",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.175,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "16x56",
+      "a": 16,
+      "b": 56,
+      "concept_a": "diplomatic-military-chronicles",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1227,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "17x19",
+      "a": 17,
+      "b": 19,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2267,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "17x25",
+      "a": 17,
+      "b": 25,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "systematic-treatises",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1089,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "17x34",
+      "a": 17,
+      "b": 34,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "royal-and-state-activities",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1883,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "17x37",
+      "a": 17,
+      "b": 37,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "current-affairs-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0995,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "17x42",
+      "a": 17,
+      "b": 42,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.179,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "17x46",
+      "a": 17,
+      "b": 46,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1185,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "17x47",
+      "a": 17,
+      "b": 47,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.101,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "17x56",
+      "a": 17,
+      "b": 56,
+      "concept_a": "local-news-and-advertising-digest",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1292,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "18x19",
+      "a": 18,
+      "b": 19,
+      "concept_a": "life-narrative",
+      "concept_b": "travel-narrative",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.302,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "18x23",
+      "a": 18,
+      "b": 23,
+      "concept_a": "life-narrative",
+      "concept_b": "earth-and-cosmos",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1402,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "18x31",
+      "a": 18,
+      "b": 31,
+      "concept_a": "life-narrative",
+      "concept_b": "theater-and-society",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0526,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "18x32",
+      "a": 18,
+      "b": 32,
+      "concept_a": "life-narrative",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0383,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "18x39",
+      "a": 18,
+      "b": 39,
+      "concept_a": "life-narrative",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.197,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "18x57",
+      "a": 18,
+      "b": 57,
+      "concept_a": "life-narrative",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1414,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "18x69",
+      "a": 18,
+      "b": 69,
+      "concept_a": "life-narrative",
+      "concept_b": "public-health",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1857,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "19x20",
+      "a": 19,
+      "b": 20,
+      "concept_a": "travel-narrative",
+      "concept_b": "governmental-confrontation",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2037,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "19x22",
+      "a": 19,
+      "b": 22,
+      "concept_a": "travel-narrative",
+      "concept_b": "news-digest",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0595,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "19x23",
+      "a": 19,
+      "b": 23,
+      "concept_a": "travel-narrative",
+      "concept_b": "earth-and-cosmos",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2097,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "19x34",
+      "a": 19,
+      "b": 34,
+      "concept_a": "travel-narrative",
+      "concept_b": "royal-and-state-activities",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1958,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "19x39",
+      "a": 19,
+      "b": 39,
+      "concept_a": "travel-narrative",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2302,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "19x46",
+      "a": 19,
+      "b": 46,
+      "concept_a": "travel-narrative",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1884,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "19x69",
+      "a": 19,
+      "b": 69,
+      "concept_a": "travel-narrative",
+      "concept_b": "public-health",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1674,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "20x34",
+      "a": 20,
+      "b": 34,
+      "concept_a": "governmental-confrontation",
+      "concept_b": "royal-and-state-activities",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1272,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "20x35",
+      "a": 20,
+      "b": 35,
+      "concept_a": "governmental-confrontation",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1708,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "20x44",
+      "a": 20,
+      "b": 44,
+      "concept_a": "governmental-confrontation",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2619,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "20x47",
+      "a": 20,
+      "b": 47,
+      "concept_a": "governmental-confrontation",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1881,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "20x58",
+      "a": 20,
+      "b": 58,
+      "concept_a": "governmental-confrontation",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1232,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "21x29",
+      "a": 21,
+      "b": 29,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0458,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "21x30",
+      "a": 21,
+      "b": 30,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "theory-of-the-beautiful-in-art",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1343,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "21x32",
+      "a": 21,
+      "b": 32,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1222,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "21x35",
+      "a": 21,
+      "b": 35,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1069,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "21x39",
+      "a": 21,
+      "b": 39,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1581,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "21x40",
+      "a": 21,
+      "b": 40,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.375,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "21x42",
+      "a": 21,
+      "b": 42,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.09,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "21x44",
+      "a": 21,
+      "b": 44,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.085,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "21x46",
+      "a": 21,
+      "b": 46,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2079,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "21x48",
+      "a": 21,
+      "b": 48,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0853,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "21x58",
+      "a": 21,
+      "b": 58,
+      "concept_a": "periodical-news-reporting",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1309,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "22x23",
+      "a": 22,
+      "b": 23,
+      "concept_a": "news-digest",
+      "concept_b": "earth-and-cosmos",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1448,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "22x29",
+      "a": 22,
+      "b": 29,
+      "concept_a": "news-digest",
+      "concept_b": "municipal-journalism-record",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1639,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "22x32",
+      "a": 22,
+      "b": 32,
+      "concept_a": "news-digest",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2591,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "22x35",
+      "a": 22,
+      "b": 35,
+      "concept_a": "news-digest",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0643,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "22x38",
+      "a": 22,
+      "b": 38,
+      "concept_a": "news-digest",
+      "concept_b": "discourse-on-german-language-and-poetics",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1847,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "22x39",
+      "a": 22,
+      "b": 39,
+      "concept_a": "news-digest",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0721,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "22x42",
+      "a": 22,
+      "b": 42,
+      "concept_a": "news-digest",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2369,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "22x44",
+      "a": 22,
+      "b": 44,
+      "concept_a": "news-digest",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0687,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "22x46",
+      "a": 22,
+      "b": 46,
+      "concept_a": "news-digest",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0818,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "22x47",
+      "a": 22,
+      "b": 47,
+      "concept_a": "news-digest",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0601,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "22x48",
+      "a": 22,
+      "b": 48,
+      "concept_a": "news-digest",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0147,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "22x55",
+      "a": 22,
+      "b": 55,
+      "concept_a": "news-digest",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1734,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "22x62",
+      "a": 22,
+      "b": 62,
+      "concept_a": "news-digest",
+      "concept_b": "economic-history",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2303,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "23x24",
+      "a": 23,
+      "b": 24,
+      "concept_a": "earth-and-cosmos",
+      "concept_b": "physical-sciences",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2185,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "23x25",
+      "a": 23,
+      "b": 25,
+      "concept_a": "earth-and-cosmos",
+      "concept_b": "systematic-treatises",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.09,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "23x39",
+      "a": 23,
+      "b": 39,
+      "concept_a": "earth-and-cosmos",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2753,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "23x47",
+      "a": 23,
+      "b": 47,
+      "concept_a": "earth-and-cosmos",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1468,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "23x60",
+      "a": 23,
+      "b": 60,
+      "concept_a": "earth-and-cosmos",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2312,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "24x26",
+      "a": 24,
+      "b": 26,
+      "concept_a": "physical-sciences",
+      "concept_b": "german-poetry-collections",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2071,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "24x27",
+      "a": 24,
+      "b": 27,
+      "concept_a": "physical-sciences",
+      "concept_b": "love-as-a-literary-theme",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.106,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "24x39",
+      "a": 24,
+      "b": 39,
+      "concept_a": "physical-sciences",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2029,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "24x40",
+      "a": 24,
+      "b": 40,
+      "concept_a": "physical-sciences",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1614,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "24x57",
+      "a": 24,
+      "b": 57,
+      "concept_a": "physical-sciences",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1666,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "24x64",
+      "a": 24,
+      "b": 64,
+      "concept_a": "physical-sciences",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0421,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "24x65",
+      "a": 24,
+      "b": 65,
+      "concept_a": "physical-sciences",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2372,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "24x66",
+      "a": 24,
+      "b": 66,
+      "concept_a": "physical-sciences",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1245,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "25x33",
+      "a": 25,
+      "b": 33,
+      "concept_a": "systematic-treatises",
+      "concept_b": "emigration-information-resources",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.162,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "25x39",
+      "a": 25,
+      "b": 39,
+      "concept_a": "systematic-treatises",
+      "concept_b": "history-of-law",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0079,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "25x58",
+      "a": 25,
+      "b": 58,
+      "concept_a": "systematic-treatises",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1561,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "25x61",
+      "a": 25,
+      "b": 61,
+      "concept_a": "systematic-treatises",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1729,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "25x64",
+      "a": 25,
+      "b": 64,
+      "concept_a": "systematic-treatises",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": -0.0054,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "26x27",
+      "a": 26,
+      "b": 27,
+      "concept_a": "german-poetry-collections",
+      "concept_b": "love-as-a-literary-theme",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3221,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "26x28",
+      "a": 26,
+      "b": 28,
+      "concept_a": "german-poetry-collections",
+      "concept_b": "divine-revelation-in-nature",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1877,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "26x50",
+      "a": 26,
+      "b": 50,
+      "concept_a": "german-poetry-collections",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0655,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "26x65",
+      "a": 26,
+      "b": 65,
+      "concept_a": "german-poetry-collections",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1678,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "26x66",
+      "a": 26,
+      "b": 66,
+      "concept_a": "german-poetry-collections",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1513,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "26x69",
+      "a": 26,
+      "b": 69,
+      "concept_a": "german-poetry-collections",
+      "concept_b": "public-health",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2547,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "27x28",
+      "a": 27,
+      "b": 28,
+      "concept_a": "love-as-a-literary-theme",
+      "concept_b": "divine-revelation-in-nature",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1693,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "27x40",
+      "a": 27,
+      "b": 40,
+      "concept_a": "love-as-a-literary-theme",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.0833,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "27x47",
+      "a": 27,
+      "b": 47,
+      "concept_a": "love-as-a-literary-theme",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1247,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "27x52",
+      "a": 27,
+      "b": 52,
+      "concept_a": "love-as-a-literary-theme",
+      "concept_b": "construction-and-technology",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1205,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "27x63",
+      "a": 27,
+      "b": 63,
+      "concept_a": "love-as-a-literary-theme",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1029,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "28x30",
+      "a": 28,
+      "b": 30,
+      "concept_a": "divine-revelation-in-nature",
+      "concept_b": "theory-of-the-beautiful-in-art",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2588,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "28x39",
+      "a": 28,
+      "b": 39,
+      "concept_a": "divine-revelation-in-nature",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.305,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "28x45",
+      "a": 28,
+      "b": 45,
+      "concept_a": "divine-revelation-in-nature",
+      "concept_b": "legal-and-administrative-regulations",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1873,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "28x46",
+      "a": 28,
+      "b": 46,
+      "concept_a": "divine-revelation-in-nature",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1105,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "28x47",
+      "a": 28,
+      "b": 47,
+      "concept_a": "divine-revelation-in-nature",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2549,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "28x63",
+      "a": 28,
+      "b": 63,
+      "concept_a": "divine-revelation-in-nature",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1608,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "29x32",
+      "a": 29,
+      "b": 32,
+      "concept_a": "municipal-journalism-record",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1626,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "29x42",
+      "a": 29,
+      "b": 42,
+      "concept_a": "municipal-journalism-record",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0541,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "29x51",
+      "a": 29,
+      "b": 51,
+      "concept_a": "municipal-journalism-record",
+      "concept_b": "knowledge-systems",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1026,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "29x55",
+      "a": 29,
+      "b": 55,
+      "concept_a": "municipal-journalism-record",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.118,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "29x62",
+      "a": 29,
+      "b": 62,
+      "concept_a": "municipal-journalism-record",
+      "concept_b": "economic-history",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1504,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "30x35",
+      "a": 30,
+      "b": 35,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1767,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "30x45",
+      "a": 30,
+      "b": 45,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "legal-and-administrative-regulations",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2315,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "30x47",
+      "a": 30,
+      "b": 47,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0457,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "30x55",
+      "a": 30,
+      "b": 55,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1179,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "30x59",
+      "a": 30,
+      "b": 59,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1591,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "30x60",
+      "a": 30,
+      "b": 60,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1516,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "30x63",
+      "a": 30,
+      "b": 63,
+      "concept_a": "theory-of-the-beautiful-in-art",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2392,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "31x32",
+      "a": 31,
+      "b": 32,
+      "concept_a": "theater-and-society",
+      "concept_b": "classical-heritage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1174,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "31x41",
+      "a": 31,
+      "b": 41,
+      "concept_a": "theater-and-society",
+      "concept_b": "periodical-event-documentation",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1031,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "31x49",
+      "a": 31,
+      "b": 49,
+      "concept_a": "theater-and-society",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1297,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "31x54",
+      "a": 31,
+      "b": 54,
+      "concept_a": "theater-and-society",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2708,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "31x57",
+      "a": 31,
+      "b": 57,
+      "concept_a": "theater-and-society",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.194,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "31x63",
+      "a": 31,
+      "b": 63,
+      "concept_a": "theater-and-society",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1962,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "32x39",
+      "a": 32,
+      "b": 39,
+      "concept_a": "classical-heritage",
+      "concept_b": "history-of-law",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0518,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "32x40",
+      "a": 32,
+      "b": 40,
+      "concept_a": "classical-heritage",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1466,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "32x46",
+      "a": 32,
+      "b": 46,
+      "concept_a": "classical-heritage",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0807,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "32x56",
+      "a": 32,
+      "b": 56,
+      "concept_a": "classical-heritage",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1777,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "32x68",
+      "a": 32,
+      "b": 68,
+      "concept_a": "classical-heritage",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1226,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "33x34",
+      "a": 33,
+      "b": 34,
+      "concept_a": "emigration-information-resources",
+      "concept_b": "royal-and-state-activities",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2565,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "33x42",
+      "a": 33,
+      "b": 42,
+      "concept_a": "emigration-information-resources",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1587,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "33x49",
+      "a": 33,
+      "b": 49,
+      "concept_a": "emigration-information-resources",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.146,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "33x53",
+      "a": 33,
+      "b": 53,
+      "concept_a": "emigration-information-resources",
+      "concept_b": "patriotic-physical-training",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1807,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "33x54",
+      "a": 33,
+      "b": 54,
+      "concept_a": "emigration-information-resources",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1428,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "34x35",
+      "a": 34,
+      "b": 35,
+      "concept_a": "royal-and-state-activities",
+      "concept_b": "asian-area-studies",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2833,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "34x41",
+      "a": 34,
+      "b": 41,
+      "concept_a": "royal-and-state-activities",
+      "concept_b": "periodical-event-documentation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.24,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "34x50",
+      "a": 34,
+      "b": 50,
+      "concept_a": "royal-and-state-activities",
+      "concept_b": "mainzer-journal-reportage",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0961,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "34x52",
+      "a": 34,
+      "b": 52,
+      "concept_a": "royal-and-state-activities",
+      "concept_b": "construction-and-technology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2181,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "35x41",
+      "a": 35,
+      "b": 41,
+      "concept_a": "asian-area-studies",
+      "concept_b": "periodical-event-documentation",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.136,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "35x44",
+      "a": 35,
+      "b": 44,
+      "concept_a": "asian-area-studies",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0274,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "35x46",
+      "a": 35,
+      "b": 46,
+      "concept_a": "asian-area-studies",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0514,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "35x47",
+      "a": 35,
+      "b": 47,
+      "concept_a": "asian-area-studies",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.049,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "35x48",
+      "a": 35,
+      "b": 48,
+      "concept_a": "asian-area-studies",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.001,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "35x49",
+      "a": 35,
+      "b": 49,
+      "concept_a": "asian-area-studies",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.0929,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "35x59",
+      "a": 35,
+      "b": 59,
+      "concept_a": "asian-area-studies",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1828,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "35x63",
+      "a": 35,
+      "b": 63,
+      "concept_a": "asian-area-studies",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0183,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "35x68",
+      "a": 35,
+      "b": 68,
+      "concept_a": "asian-area-studies",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0374,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "35x69",
+      "a": 35,
+      "b": 69,
+      "concept_a": "asian-area-studies",
+      "concept_b": "public-health",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0544,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "37x38",
+      "a": 37,
+      "b": 38,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "discourse-on-german-language-and-poetics",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1966,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "37x41",
+      "a": 37,
+      "b": 41,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "periodical-event-documentation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.167,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "37x43",
+      "a": 37,
+      "b": 43,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "political-and-military-chronicle",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0812,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "37x46",
+      "a": 37,
+      "b": 46,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0974,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "37x51",
+      "a": 37,
+      "b": 51,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "knowledge-systems",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.115,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "37x60",
+      "a": 37,
+      "b": 60,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0785,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "37x61",
+      "a": 37,
+      "b": 61,
+      "concept_a": "current-affairs-compilation",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1173,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "38x54",
+      "a": 38,
+      "b": 54,
+      "concept_a": "discourse-on-german-language-and-poetics",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1558,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "38x64",
+      "a": 38,
+      "b": 64,
+      "concept_a": "discourse-on-german-language-and-poetics",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0509,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "38x65",
+      "a": 38,
+      "b": 65,
+      "concept_a": "discourse-on-german-language-and-poetics",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0482,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "38x66",
+      "a": 38,
+      "b": 66,
+      "concept_a": "discourse-on-german-language-and-poetics",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1429,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "38x67",
+      "a": 38,
+      "b": 67,
+      "concept_a": "discourse-on-german-language-and-poetics",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0501,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "38x68",
+      "a": 38,
+      "b": 68,
+      "concept_a": "discourse-on-german-language-and-poetics",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0216,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "39x40",
+      "a": 39,
+      "b": 40,
+      "concept_a": "history-of-law",
+      "concept_b": "state-and-warfare-coverage",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0008,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "39x42",
+      "a": 39,
+      "b": 42,
+      "concept_a": "history-of-law",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.196,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "39x46",
+      "a": 39,
+      "b": 46,
+      "concept_a": "history-of-law",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2786,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "39x47",
+      "a": 39,
+      "b": 47,
+      "concept_a": "history-of-law",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0799,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "39x48",
+      "a": 39,
+      "b": 48,
+      "concept_a": "history-of-law",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1887,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "39x64",
+      "a": 39,
+      "b": 64,
+      "concept_a": "history-of-law",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.038,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "40x42",
+      "a": 40,
+      "b": 42,
+      "concept_a": "state-and-warfare-coverage",
+      "concept_b": "regional-historical-accounts",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.195,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "40x44",
+      "a": 40,
+      "b": 44,
+      "concept_a": "state-and-warfare-coverage",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.255,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "41x48",
+      "a": 41,
+      "b": 48,
+      "concept_a": "periodical-event-documentation",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1312,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "41x49",
+      "a": 41,
+      "b": 49,
+      "concept_a": "periodical-event-documentation",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1269,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "41x52",
+      "a": 41,
+      "b": 52,
+      "concept_a": "periodical-event-documentation",
+      "concept_b": "construction-and-technology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.107,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "41x64",
+      "a": 41,
+      "b": 64,
+      "concept_a": "periodical-event-documentation",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1679,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "42x43",
+      "a": 42,
+      "b": 43,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "political-and-military-chronicle",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0927,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "42x44",
+      "a": 42,
+      "b": 44,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "urban-gazette-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0121,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "42x46",
+      "a": 42,
+      "b": 46,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0662,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "42x47",
+      "a": 42,
+      "b": 47,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1558,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "42x54",
+      "a": 42,
+      "b": 54,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1444,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "42x61",
+      "a": 42,
+      "b": 61,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1081,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "42x66",
+      "a": 42,
+      "b": 66,
+      "concept_a": "regional-historical-accounts",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1588,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "43x49",
+      "a": 43,
+      "b": 49,
+      "concept_a": "political-and-military-chronicle",
+      "concept_b": "periodical-report-collection",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0925,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "43x59",
+      "a": 43,
+      "b": 59,
+      "concept_a": "political-and-military-chronicle",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1241,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "43x61",
+      "a": 43,
+      "b": 61,
+      "concept_a": "political-and-military-chronicle",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1042,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "43x62",
+      "a": 43,
+      "b": 62,
+      "concept_a": "political-and-military-chronicle",
+      "concept_b": "economic-history",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1756,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "43x67",
+      "a": 43,
+      "b": 67,
+      "concept_a": "political-and-military-chronicle",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0768,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "44x46",
+      "a": 44,
+      "b": 46,
+      "concept_a": "urban-gazette-compilation",
+      "concept_b": "historical-events-and-observations",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.2458,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "44x47",
+      "a": 44,
+      "b": 47,
+      "concept_a": "urban-gazette-compilation",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1735,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "44x48",
+      "a": 44,
+      "b": 48,
+      "concept_a": "urban-gazette-compilation",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.016,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "44x54",
+      "a": 44,
+      "b": 54,
+      "concept_a": "urban-gazette-compilation",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1323,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "44x58",
+      "a": 44,
+      "b": 58,
+      "concept_a": "urban-gazette-compilation",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1028,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "44x63",
+      "a": 44,
+      "b": 63,
+      "concept_a": "urban-gazette-compilation",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.103,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "45x51",
+      "a": 45,
+      "b": 51,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "knowledge-systems",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1093,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "45x52",
+      "a": 45,
+      "b": 52,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "construction-and-technology",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0745,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "45x53",
+      "a": 45,
+      "b": 53,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "patriotic-physical-training",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0573,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "45x55",
+      "a": 45,
+      "b": 55,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0105,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "45x56",
+      "a": 45,
+      "b": 56,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0855,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "45x58",
+      "a": 45,
+      "b": 58,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0316,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "45x60",
+      "a": 45,
+      "b": 60,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1978,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "45x64",
+      "a": 45,
+      "b": 64,
+      "concept_a": "legal-and-administrative-regulations",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2074,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "46x47",
+      "a": 46,
+      "b": 47,
+      "concept_a": "historical-events-and-observations",
+      "concept_b": "horticulture-and-agriculture",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1339,
+      "shared_categories": 9
+    },
+    {
+      "pair_id": "46x48",
+      "a": 46,
+      "b": 48,
+      "concept_a": "historical-events-and-observations",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0607,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "47x48",
+      "a": 47,
+      "b": 48,
+      "concept_a": "horticulture-and-agriculture",
+      "concept_b": "newspaper-issue-compilation",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.2793,
+      "shared_categories": 8
+    },
+    {
+      "pair_id": "47x61",
+      "a": 47,
+      "b": 61,
+      "concept_a": "horticulture-and-agriculture",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": -0.0022,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "47x64",
+      "a": 47,
+      "b": 64,
+      "concept_a": "horticulture-and-agriculture",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0875,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "47x68",
+      "a": 47,
+      "b": 68,
+      "concept_a": "horticulture-and-agriculture",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0941,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "48x60",
+      "a": 48,
+      "b": 60,
+      "concept_a": "newspaper-issue-compilation",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2173,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "48x62",
+      "a": 48,
+      "b": 62,
+      "concept_a": "newspaper-issue-compilation",
+      "concept_b": "economic-history",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1472,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "48x64",
+      "a": 48,
+      "b": 64,
+      "concept_a": "newspaper-issue-compilation",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1526,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "49x54",
+      "a": 49,
+      "b": 54,
+      "concept_a": "periodical-report-collection",
+      "concept_b": "christian-theology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.0986,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "49x59",
+      "a": 49,
+      "b": 59,
+      "concept_a": "periodical-report-collection",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1173,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "50x67",
+      "a": 50,
+      "b": 67,
+      "concept_a": "mainzer-journal-reportage",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1165,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "51x52",
+      "a": 51,
+      "b": 52,
+      "concept_a": "knowledge-systems",
+      "concept_b": "construction-and-technology",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.01,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "51x53",
+      "a": 51,
+      "b": 53,
+      "concept_a": "knowledge-systems",
+      "concept_b": "patriotic-physical-training",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1911,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "51x54",
+      "a": 51,
+      "b": 54,
+      "concept_a": "knowledge-systems",
+      "concept_b": "christian-theology",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": -0.0133,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "51x56",
+      "a": 51,
+      "b": 56,
+      "concept_a": "knowledge-systems",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.2654,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "51x57",
+      "a": 51,
+      "b": 57,
+      "concept_a": "knowledge-systems",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": -0.0168,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "51x59",
+      "a": 51,
+      "b": 59,
+      "concept_a": "knowledge-systems",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2935,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "51x61",
+      "a": 51,
+      "b": 61,
+      "concept_a": "knowledge-systems",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.186,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "51x62",
+      "a": 51,
+      "b": 62,
+      "concept_a": "knowledge-systems",
+      "concept_b": "economic-history",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.316,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "51x63",
+      "a": 51,
+      "b": 63,
+      "concept_a": "knowledge-systems",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1882,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "51x68",
+      "a": 51,
+      "b": 68,
+      "concept_a": "knowledge-systems",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2408,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "52x53",
+      "a": 52,
+      "b": 53,
+      "concept_a": "construction-and-technology",
+      "concept_b": "patriotic-physical-training",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1181,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "52x54",
+      "a": 52,
+      "b": 54,
+      "concept_a": "construction-and-technology",
+      "concept_b": "christian-theology",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0265,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "52x55",
+      "a": 52,
+      "b": 55,
+      "concept_a": "construction-and-technology",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0412,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "52x56",
+      "a": 52,
+      "b": 56,
+      "concept_a": "construction-and-technology",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0088,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "52x58",
+      "a": 52,
+      "b": 58,
+      "concept_a": "construction-and-technology",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": -0.0506,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "52x64",
+      "a": 52,
+      "b": 64,
+      "concept_a": "construction-and-technology",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.4004,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "52x65",
+      "a": 52,
+      "b": 65,
+      "concept_a": "construction-and-technology",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1973,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "53x56",
+      "a": 53,
+      "b": 56,
+      "concept_a": "patriotic-physical-training",
+      "concept_b": "moral-instruction-works",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.3003,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "53x64",
+      "a": 53,
+      "b": 64,
+      "concept_a": "patriotic-physical-training",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2648,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "53x68",
+      "a": 53,
+      "b": 68,
+      "concept_a": "patriotic-physical-training",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2102,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "54x55",
+      "a": 54,
+      "b": 55,
+      "concept_a": "christian-theology",
+      "concept_b": "moral-and-religious-instruction",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1436,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "54x57",
+      "a": 54,
+      "b": 57,
+      "concept_a": "christian-theology",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1945,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "54x63",
+      "a": 54,
+      "b": 63,
+      "concept_a": "christian-theology",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.359,
+      "shared_categories": 0
+    },
+    {
+      "pair_id": "54x66",
+      "a": 54,
+      "b": 66,
+      "concept_a": "christian-theology",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3678,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "54x67",
+      "a": 54,
+      "b": 67,
+      "concept_a": "christian-theology",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2003,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "55x57",
+      "a": 55,
+      "b": 57,
+      "concept_a": "moral-and-religious-instruction",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.014,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "55x60",
+      "a": 55,
+      "b": 60,
+      "concept_a": "moral-and-religious-instruction",
+      "concept_b": "criminality-and-legal-systems",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1344,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "55x67",
+      "a": 55,
+      "b": 67,
+      "concept_a": "moral-and-religious-instruction",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1654,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "56x57",
+      "a": 56,
+      "b": 57,
+      "concept_a": "moral-instruction-works",
+      "concept_b": "biographical-reference-works",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": -0.028,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "56x58",
+      "a": 56,
+      "b": 58,
+      "concept_a": "moral-instruction-works",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": -0.0299,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "56x59",
+      "a": 56,
+      "b": 59,
+      "concept_a": "moral-instruction-works",
+      "concept_b": "theoretical-psychology-of-mind-and-soul",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1577,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "56x68",
+      "a": 56,
+      "b": 68,
+      "concept_a": "moral-instruction-works",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.5539,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "57x58",
+      "a": 57,
+      "b": 58,
+      "concept_a": "biographical-reference-works",
+      "concept_b": "domestic-economy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": -0.05,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "58x65",
+      "a": 58,
+      "b": 65,
+      "concept_a": "domestic-economy",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.301,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "58x69",
+      "a": 58,
+      "b": 69,
+      "concept_a": "domestic-economy",
+      "concept_b": "public-health",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3269,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "59x61",
+      "a": 59,
+      "b": 61,
+      "concept_a": "theoretical-psychology-of-mind-and-soul",
+      "concept_b": "systematic-philosophy",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.334,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "59x62",
+      "a": 59,
+      "b": 62,
+      "concept_a": "theoretical-psychology-of-mind-and-soul",
+      "concept_b": "economic-history",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1365,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "59x68",
+      "a": 59,
+      "b": 68,
+      "concept_a": "theoretical-psychology-of-mind-and-soul",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.115,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "59x69",
+      "a": 59,
+      "b": 69,
+      "concept_a": "theoretical-psychology-of-mind-and-soul",
+      "concept_b": "public-health",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0566,
+      "shared_categories": 4
+    },
+    {
+      "pair_id": "60x64",
+      "a": 60,
+      "b": 64,
+      "concept_a": "criminality-and-legal-systems",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1917,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "60x65",
+      "a": 60,
+      "b": 65,
+      "concept_a": "criminality-and-legal-systems",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1751,
+      "shared_categories": 5
+    },
+    {
+      "pair_id": "61x62",
+      "a": 61,
+      "b": 62,
+      "concept_a": "systematic-philosophy",
+      "concept_b": "economic-history",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1612,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "61x68",
+      "a": 61,
+      "b": 68,
+      "concept_a": "systematic-philosophy",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1296,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "62x63",
+      "a": 62,
+      "b": 63,
+      "concept_a": "economic-history",
+      "concept_b": "comparative-biology",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0137,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "62x64",
+      "a": 62,
+      "b": 64,
+      "concept_a": "economic-history",
+      "concept_b": "technical-handbooks",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0832,
+      "shared_categories": 7
+    },
+    {
+      "pair_id": "62x68",
+      "a": 62,
+      "b": 68,
+      "concept_a": "economic-history",
+      "concept_b": "education-and-governance",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1256,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "63x66",
+      "a": 63,
+      "b": 66,
+      "concept_a": "comparative-biology",
+      "concept_b": "church-state-relations",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.2457,
+      "shared_categories": 1
+    },
+    {
+      "pair_id": "63x67",
+      "a": 63,
+      "b": 67,
+      "concept_a": "comparative-biology",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1288,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "64x65",
+      "a": 64,
+      "b": 65,
+      "concept_a": "technical-handbooks",
+      "concept_b": "metallurgy-and-technical-processes",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0675,
+      "shared_categories": 6
+    },
+    {
+      "pair_id": "64x67",
+      "a": 64,
+      "b": 67,
+      "concept_a": "technical-handbooks",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1099,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "65x69",
+      "a": 65,
+      "b": 69,
+      "concept_a": "metallurgy-and-technical-processes",
+      "concept_b": "public-health",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2313,
+      "shared_categories": 3
+    },
+    {
+      "pair_id": "66x67",
+      "a": 66,
+      "b": 67,
+      "concept_a": "church-state-relations",
+      "concept_b": "doctrinal-critique",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0626,
+      "shared_categories": 2
+    },
+    {
+      "pair_id": "66x69",
+      "a": 66,
+      "b": 69,
+      "concept_a": "church-state-relations",
+      "concept_b": "public-health",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.0694,
+      "shared_categories": 0
+    }
+  ]
+}

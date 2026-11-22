@@ -1,0 +1,2433 @@
+{
+  "generated_at": "2026-10-18T16:04:21+00:00",
+  "pipeline_version": "4.1",
+  "params": {
+    "timeline": "interpolated median year of decades / decade_counts; ties: weighted mean, concept_id",
+    "gate_category_min": 0.2,
+    "gate_topic_df_max": 4,
+    "gate_specific_topics_min": 1,
+    "category_synonyms": {
+      "recht": "jurisprudenz",
+      "naturkunde": "physica",
+      "andachtsbuch": "theologie",
+      "agrarwissenschaft": "landwirtschaft",
+      "gedichte": "lyrik",
+      "militaerwissenschaft": "militaer"
+    }
+  },
+  "links": [
+    {
+      "id": "E01",
+      "pair": "diplomatic-military-chronicles|regional-historical-accounts",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "diplomatic-military-chronicles",
+      "later": "regional-historical-accounts",
+      "earlier_year": [
+        1698.2,
+        1743.6
+      ],
+      "later_year": [
+        1843.6,
+        1808.0
+      ],
+      "category_overlap": 0.7092,
+      "shared_specific_topics": [
+        "diplomatische gesandtschaften",
+        "militärische aktionen",
+        "osmanisches reich"
+      ],
+      "shared_generic_topics": [
+        "diplomatische missionen",
+        "diplomatische verhandlungen",
+        "grenzkonflikte",
+        "militärische auseinandersetzungen",
+        "militärische bewegungen",
+        "militärische ereignisse",
+        "nationalversammlung",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "E03",
+      "pair": "christian-theology|moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "strength_round1": "strong",
+      "earlier": "christian-theology",
+      "later": "moral-and-religious-instruction",
+      "earlier_year": [
+        1703.8,
+        1710.2
+      ],
+      "later_year": [
+        1733.3,
+        1735.4
+      ],
+      "category_overlap": 0.6059,
+      "shared_specific_topics": [
+        "busse",
+        "kirchenordnung"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "causal_source": "christian-theology",
+      "causal_target": "moral-and-religious-instruction",
+      "timeline_ok": true
+    },
+    {
+      "id": "E04",
+      "pair": "christian-theology|church-state-relations",
+      "relation": "INFLUENCES",
+      "strength_round1": "strong",
+      "earlier": "christian-theology",
+      "later": "church-state-relations",
+      "earlier_year": [
+        1703.8,
+        1710.2
+      ],
+      "later_year": [
+        1833.8,
+        1797.7
+      ],
+      "category_overlap": 0.3333,
+      "shared_specific_topics": [
+        "reformation"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "causal_source": "christian-theology",
+      "causal_target": "church-state-relations",
+      "timeline_ok": true
+    },
+    {
+      "id": "E09",
+      "pair": "economic-history|systematic-philosophy",
+      "relation": "INFLUENCES",
+      "strength_round1": "standard",
+      "earlier": "systematic-philosophy",
+      "later": "economic-history",
+      "earlier_year": [
+        1810.0,
+        1808.3
+      ],
+      "later_year": [
+        1846.7,
+        1826.6
+      ],
+      "category_overlap": 0.4,
+      "shared_specific_topics": [
+        "moralphilosophie"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "causal_source": "systematic-philosophy",
+      "causal_target": "economic-history",
+      "timeline_ok": true
+    },
+    {
+      "id": "E14",
+      "pair": "construction-and-technology|technical-handbooks",
+      "relation": "ENABLES",
+      "strength_round1": "strong",
+      "earlier": "technical-handbooks",
+      "later": "construction-and-technology",
+      "earlier_year": [
+        1775.0,
+        1773.0
+      ],
+      "later_year": [
+        1845.0,
+        1805.8
+      ],
+      "category_overlap": 0.0488,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "causal_source": "technical-handbooks",
+      "causal_target": "construction-and-technology",
+      "timeline_ok": true
+    },
+    {
+      "id": "E15",
+      "pair": "construction-and-technology|metallurgy-and-technical-processes",
+      "relation": "ENABLES",
+      "strength_round1": "strong",
+      "earlier": "metallurgy-and-technical-processes",
+      "later": "construction-and-technology",
+      "earlier_year": [
+        1680.0,
+        1733.3
+      ],
+      "later_year": [
+        1845.0,
+        1805.8
+      ],
+      "category_overlap": 0,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "causal_source": "metallurgy-and-technical-processes",
+      "causal_target": "construction-and-technology",
+      "timeline_ok": true
+    },
+    {
+      "id": "E16",
+      "pair": "metallurgy-and-technical-processes|public-health",
+      "relation": "ENABLES",
+      "strength_round1": "standard",
+      "earlier": "metallurgy-and-technical-processes",
+      "later": "public-health",
+      "earlier_year": [
+        1680.0,
+        1733.3
+      ],
+      "later_year": [
+        1777.5,
+        1782.0
+      ],
+      "category_overlap": 0.2037,
+      "shared_specific_topics": [
+        "alchemie"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "causal_source": "metallurgy-and-technical-processes",
+      "causal_target": "public-health",
+      "timeline_ok": true
+    },
+    {
+      "id": "E18",
+      "pair": "theoretical-psychology-of-mind-and-soul|theory-of-the-beautiful-in-art",
+      "relation": "INFLUENCES",
+      "strength_round1": "standard",
+      "earlier": "theory-of-the-beautiful-in-art",
+      "later": "theoretical-psychology-of-mind-and-soul",
+      "earlier_year": [
+        1825.0,
+        1819.8
+      ],
+      "later_year": [
+        1826.2,
+        1823.6
+      ],
+      "category_overlap": 0.5484,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "causal_source": "theoretical-psychology-of-mind-and-soul",
+      "causal_target": "theory-of-the-beautiful-in-art",
+      "timeline_ok": false
+    },
+    {
+      "id": "H019",
+      "pair": "family-and-class-conflicts|village-social-dynamics",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "family-and-class-conflicts",
+      "later": "village-social-dynamics",
+      "earlier_year": [
+        1780.0,
+        1787.1
+      ],
+      "later_year": [
+        1835.0,
+        1838.1
+      ],
+      "category_overlap": 0.6538,
+      "shared_specific_topics": [
+        "ehre",
+        "familienkonflikte",
+        "liebeskonflikt",
+        "machtspiele"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H021",
+      "pair": "bavarian-political-chronicle|state-affairs-compilation",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "state-affairs-compilation",
+      "later": "bavarian-political-chronicle",
+      "earlier_year": [
+        1853.5,
+        1856.2
+      ],
+      "later_year": [
+        1854.6,
+        1854.2
+      ],
+      "category_overlap": 0.8213,
+      "shared_specific_topics": [
+        "deutscher bund",
+        "landtagsdebatten"
+      ],
+      "shared_generic_topics": [
+        "parlamentarische debatten",
+        "wahlrecht"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H022",
+      "pair": "education-and-governance|moral-instruction-works",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "moral-instruction-works",
+      "later": "education-and-governance",
+      "earlier_year": [
+        1781.9,
+        1761.4
+      ],
+      "later_year": [
+        1805.0,
+        1794.3
+      ],
+      "category_overlap": 0.08,
+      "shared_specific_topics": [
+        "fürstenbildung",
+        "gesundheit",
+        "moralische erziehung",
+        "religionsunterricht"
+      ],
+      "shared_generic_topics": [
+        "moral"
+      ],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "H023",
+      "pair": "domestic-economy|public-health",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "domestic-economy",
+      "later": "public-health",
+      "earlier_year": [
+        1710.0,
+        1722.5
+      ],
+      "later_year": [
+        1777.5,
+        1782.0
+      ],
+      "category_overlap": 0.125,
+      "shared_specific_topics": [
+        "alchemie",
+        "heilmittel"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "H024",
+      "pair": "german-poetry-collections|love-as-a-literary-theme",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "love-as-a-literary-theme",
+      "later": "german-poetry-collections",
+      "earlier_year": [
+        1750.0,
+        1770.9
+      ],
+      "later_year": [
+        1770.0,
+        1758.8
+      ],
+      "category_overlap": 0.5455,
+      "shared_specific_topics": [
+        "gesellschaftskritik",
+        "moralische reflexion",
+        "mythologische motive",
+        "tod",
+        "vergänglichkeit"
+      ],
+      "shared_generic_topics": [
+        "liebe",
+        "satire"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H026",
+      "pair": "human-longing-and-adversity|village-social-dynamics",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "village-social-dynamics",
+      "later": "human-longing-and-adversity",
+      "earlier_year": [
+        1835.0,
+        1838.1
+      ],
+      "later_year": [
+        1840.0,
+        1838.8
+      ],
+      "category_overlap": 0.8462,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "moralische konflikte",
+        "philosophische reflexionen"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H027",
+      "pair": "economic-history|knowledge-systems",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "knowledge-systems",
+      "later": "economic-history",
+      "earlier_year": [
+        1775.0,
+        1738.1
+      ],
+      "later_year": [
+        1846.7,
+        1826.6
+      ],
+      "category_overlap": 0.3508,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H028",
+      "pair": "systematic-philosophy|theoretical-psychology-of-mind-and-soul",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "systematic-philosophy",
+      "later": "theoretical-psychology-of-mind-and-soul",
+      "earlier_year": [
+        1810.0,
+        1808.3
+      ],
+      "later_year": [
+        1826.2,
+        1823.6
+      ],
+      "category_overlap": 0.5238,
+      "shared_specific_topics": [
+        "erkenntnistheorie",
+        "moralphilosophie"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H030",
+      "pair": "knowledge-systems|theoretical-psychology-of-mind-and-soul",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "knowledge-systems",
+      "later": "theoretical-psychology-of-mind-and-soul",
+      "earlier_year": [
+        1775.0,
+        1738.1
+      ],
+      "later_year": [
+        1826.2,
+        1823.6
+      ],
+      "category_overlap": 0.2015,
+      "shared_specific_topics": [
+        "seelenlehre"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H032",
+      "pair": "comparative-biology|knowledge-systems",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "knowledge-systems",
+      "later": "comparative-biology",
+      "earlier_year": [
+        1775.0,
+        1738.1
+      ],
+      "later_year": [
+        1860.5,
+        1839.0
+      ],
+      "category_overlap": 0.1538,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H033",
+      "pair": "family-and-class-conflicts|human-longing-and-adversity",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "family-and-class-conflicts",
+      "later": "human-longing-and-adversity",
+      "earlier_year": [
+        1780.0,
+        1787.1
+      ],
+      "later_year": [
+        1840.0,
+        1838.8
+      ],
+      "category_overlap": 0.5,
+      "shared_specific_topics": [
+        "familienkonflikt",
+        "krankheit und tod"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H035",
+      "pair": "systematic-philosophy|theory-of-the-beautiful-in-art",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "systematic-philosophy",
+      "later": "theory-of-the-beautiful-in-art",
+      "earlier_year": [
+        1810.0,
+        1808.3
+      ],
+      "later_year": [
+        1825.0,
+        1819.8
+      ],
+      "category_overlap": 0.5161,
+      "shared_specific_topics": [
+        "ästhetik"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H036",
+      "pair": "letter-based-forced-marriage-tale|women-in-society",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "letter-based-forced-marriage-tale",
+      "later": "women-in-society",
+      "earlier_year": [
+        1775.0,
+        1787.4
+      ],
+      "later_year": [
+        1802.5,
+        1789.7
+      ],
+      "category_overlap": 0.3167,
+      "shared_specific_topics": [
+        "geschlechterrollen",
+        "selbstbestimmung"
+      ],
+      "shared_generic_topics": [
+        "moralische konflikte"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H041",
+      "pair": "christian-theology|doctrinal-critique",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "christian-theology",
+      "later": "doctrinal-critique",
+      "earlier_year": [
+        1703.8,
+        1710.2
+      ],
+      "later_year": [
+        1750.0,
+        1783.6
+      ],
+      "category_overlap": 0.5714,
+      "shared_specific_topics": [
+        "trinitätslehre"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H044",
+      "pair": "education-and-governance|patriotic-physical-training",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "education-and-governance",
+      "later": "patriotic-physical-training",
+      "earlier_year": [
+        1805.0,
+        1794.3
+      ],
+      "later_year": [
+        1842.5,
+        1798.6
+      ],
+      "category_overlap": 0,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H046",
+      "pair": "human-longing-and-adversity|life-narrative",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "life-narrative",
+      "later": "human-longing-and-adversity",
+      "earlier_year": [
+        1800.0,
+        1811.8
+      ],
+      "later_year": [
+        1840.0,
+        1838.8
+      ],
+      "category_overlap": 0.8235,
+      "shared_specific_topics": [
+        "familienkonflikt",
+        "französische revolution",
+        "gesellschaftliche zwänge",
+        "krankheit",
+        "liebesbeziehungen",
+        "selbstfindung"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H052",
+      "pair": "doctrinal-critique|moral-and-religious-instruction",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "moral-and-religious-instruction",
+      "later": "doctrinal-critique",
+      "earlier_year": [
+        1733.3,
+        1735.4
+      ],
+      "later_year": [
+        1750.0,
+        1783.6
+      ],
+      "category_overlap": 0.6071,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H054",
+      "pair": "metallurgy-and-technical-processes|technical-handbooks",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "metallurgy-and-technical-processes",
+      "later": "technical-handbooks",
+      "earlier_year": [
+        1680.0,
+        1733.3
+      ],
+      "later_year": [
+        1775.0,
+        1773.0
+      ],
+      "category_overlap": 0.765,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H056",
+      "pair": "earth-and-cosmos|physical-sciences",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "earth-and-cosmos",
+      "later": "physical-sciences",
+      "earlier_year": [
+        1772.5,
+        1772.0
+      ],
+      "later_year": [
+        1861.7,
+        1848.3
+      ],
+      "category_overlap": 0.6061,
+      "shared_specific_topics": [
+        "magnetismus",
+        "thermodynamik"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H057",
+      "pair": "divine-revelation-in-nature|earth-and-cosmos",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "divine-revelation-in-nature",
+      "later": "earth-and-cosmos",
+      "earlier_year": [
+        1745.6,
+        1773.2
+      ],
+      "later_year": [
+        1772.5,
+        1772.0
+      ],
+      "category_overlap": 0.1497,
+      "shared_specific_topics": [
+        "theologie"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "H058",
+      "pair": "classical-heritage|theory-of-the-beautiful-in-art",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "classical-heritage",
+      "later": "theory-of-the-beautiful-in-art",
+      "earlier_year": [
+        1820.0,
+        1815.4
+      ],
+      "later_year": [
+        1825.0,
+        1819.8
+      ],
+      "category_overlap": 0.4169,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H060",
+      "pair": "legislative-debate-documentation|news-digest",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "news-digest",
+      "later": "legislative-debate-documentation",
+      "earlier_year": [
+        1843.3,
+        1817.0
+      ],
+      "later_year": [
+        1845.1,
+        1832.9
+      ],
+      "category_overlap": 0.8147,
+      "shared_specific_topics": [
+        "justizreformen",
+        "reichstagswahl 1871"
+      ],
+      "shared_generic_topics": [
+        "parlamentsdebatten",
+        "reichstagsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H069",
+      "pair": "systematic-treatises|technical-handbooks",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "technical-handbooks",
+      "later": "systematic-treatises",
+      "earlier_year": [
+        1775.0,
+        1773.0
+      ],
+      "later_year": [
+        1817.5,
+        1791.6
+      ],
+      "category_overlap": 0.2111,
+      "shared_specific_topics": [
+        "konstruktionsmethoden"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H071",
+      "pair": "political-news-compilations|topical-news-roundup",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "topical-news-roundup",
+      "later": "political-news-compilations",
+      "earlier_year": [
+        1846.1,
+        1840.6
+      ],
+      "later_year": [
+        1846.5,
+        1853.2
+      ],
+      "category_overlap": 0.7764,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "anzeigen",
+        "internationale ereignisse",
+        "internationale politik",
+        "wahlrecht"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H075",
+      "pair": "governmental-confrontation|legislative-debate-documentation",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "governmental-confrontation",
+      "later": "legislative-debate-documentation",
+      "earlier_year": [
+        1843.2,
+        1816.6
+      ],
+      "later_year": [
+        1845.1,
+        1832.9
+      ],
+      "category_overlap": 0.7829,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "nationalversammlung"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H076",
+      "pair": "historical-events-and-observations|travel-narrative",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "historical-events-and-observations",
+      "later": "travel-narrative",
+      "earlier_year": [
+        1695.0,
+        1741.2
+      ],
+      "later_year": [
+        1804.0,
+        1795.0
+      ],
+      "category_overlap": 0.3223,
+      "shared_specific_topics": [
+        "bildung",
+        "kunstsammlungen"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H077",
+      "pair": "periodical-news-reporting|periodical-survey-of-events",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "periodical-news-reporting",
+      "later": "periodical-survey-of-events",
+      "earlier_year": [
+        1785.0,
+        1789.0
+      ],
+      "later_year": [
+        1843.7,
+        1817.7
+      ],
+      "category_overlap": 0.85,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "diplomatische beziehungen",
+        "diplomatische korrespondenz",
+        "friedensverhandlungen",
+        "gerichtsverfahren",
+        "militärische operationen",
+        "militärische vorgänge",
+        "nationalversammlung",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H082",
+      "pair": "discourse-on-german-language-and-poetics|theory-of-the-beautiful-in-art",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "discourse-on-german-language-and-poetics",
+      "later": "theory-of-the-beautiful-in-art",
+      "earlier_year": [
+        1770.0,
+        1774.1
+      ],
+      "later_year": [
+        1825.0,
+        1819.8
+      ],
+      "category_overlap": 0.331,
+      "shared_specific_topics": [
+        "rhetorik",
+        "ästhetik"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H084",
+      "pair": "patriotic-physical-training|technical-handbooks",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "technical-handbooks",
+      "later": "patriotic-physical-training",
+      "earlier_year": [
+        1775.0,
+        1773.0
+      ],
+      "later_year": [
+        1842.5,
+        1798.6
+      ],
+      "category_overlap": 0,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H085",
+      "pair": "life-narrative|travel-narrative",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "life-narrative",
+      "later": "travel-narrative",
+      "earlier_year": [
+        1800.0,
+        1811.8
+      ],
+      "later_year": [
+        1804.0,
+        1795.0
+      ],
+      "category_overlap": 0.4937,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H089",
+      "pair": "local-news-and-advertising-digest|state-and-warfare-coverage",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "state-and-warfare-coverage",
+      "later": "local-news-and-advertising-digest",
+      "earlier_year": [
+        1806.7,
+        1794.7
+      ],
+      "later_year": [
+        1844.7,
+        1836.1
+      ],
+      "category_overlap": 0.6075,
+      "shared_specific_topics": [
+        "geburten",
+        "italienischer krieg",
+        "militärberichte"
+      ],
+      "shared_generic_topics": [
+        "anzeigen",
+        "grundrechte",
+        "lokale anzeigen",
+        "parlamentarische debatten",
+        "parlamentsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H090",
+      "pair": "periodical-news-reporting|urban-gazette-compilation",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "periodical-news-reporting",
+      "later": "urban-gazette-compilation",
+      "earlier_year": [
+        1785.0,
+        1789.0
+      ],
+      "later_year": [
+        1807.5,
+        1798.9
+      ],
+      "category_overlap": 0.5748,
+      "shared_specific_topics": [
+        "militärische mobilisierung"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H093",
+      "pair": "economic-history|education-and-governance",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "education-and-governance",
+      "later": "economic-history",
+      "earlier_year": [
+        1805.0,
+        1794.3
+      ],
+      "later_year": [
+        1846.7,
+        1826.6
+      ],
+      "category_overlap": 0.6434,
+      "shared_specific_topics": [
+        "gemeinschaft",
+        "kameralwissenschaften",
+        "verwaltungsrecht"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H099",
+      "pair": "comparative-biology|public-health",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "public-health",
+      "later": "comparative-biology",
+      "earlier_year": [
+        1777.5,
+        1782.0
+      ],
+      "later_year": [
+        1860.5,
+        1839.0
+      ],
+      "category_overlap": 0.3507,
+      "shared_specific_topics": [
+        "anatomie"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H100",
+      "pair": "1848-49-revolutionary-reportage|periodical-survey-of-events",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "periodical-survey-of-events",
+      "later": "1848-49-revolutionary-reportage",
+      "earlier_year": [
+        1843.7,
+        1817.7
+      ],
+      "later_year": [
+        1845.3,
+        1845.6
+      ],
+      "category_overlap": 0.5625,
+      "shared_specific_topics": [
+        "internationale konflikte"
+      ],
+      "shared_generic_topics": [
+        "militärische operationen",
+        "militärische vorgänge",
+        "nationalversammlung",
+        "parlamentarische debatten",
+        "parlamentsdebatten",
+        "revolution 1848",
+        "truppenbewegungen",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H105",
+      "pair": "education-and-governance|history-of-law",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "education-and-governance",
+      "later": "history-of-law",
+      "earlier_year": [
+        1805.0,
+        1794.3
+      ],
+      "later_year": [
+        1820.0,
+        1808.8
+      ],
+      "category_overlap": 0.4056,
+      "shared_specific_topics": [
+        "naturrecht",
+        "polizeirecht",
+        "vertragsrecht",
+        "verwaltungsrecht"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H109",
+      "pair": "legislative-debate-documentation|topical-news-roundup",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "legislative-debate-documentation",
+      "later": "topical-news-roundup",
+      "earlier_year": [
+        1845.1,
+        1832.9
+      ],
+      "later_year": [
+        1846.1,
+        1840.6
+      ],
+      "category_overlap": 0.8721,
+      "shared_specific_topics": [
+        "marktberichte"
+      ],
+      "shared_generic_topics": [
+        "parlamentarische debatten",
+        "parlamentsdebatten",
+        "reichstagsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H110",
+      "pair": "periodical-event-documentation|periodical-survey-of-events",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "periodical-survey-of-events",
+      "later": "periodical-event-documentation",
+      "earlier_year": [
+        1843.7,
+        1817.7
+      ],
+      "later_year": [
+        1846.8,
+        1833.7
+      ],
+      "category_overlap": 0.7535,
+      "shared_specific_topics": [
+        "militärische aktionen"
+      ],
+      "shared_generic_topics": [
+        "diplomatische verhandlungen",
+        "kulturelle veranstaltungen",
+        "kulturveranstaltungen",
+        "militärische ereignisse",
+        "reichstagsdebatten",
+        "revolution 1848",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H111",
+      "pair": "governmental-confrontation|political-newspaper",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "governmental-confrontation",
+      "later": "political-newspaper",
+      "earlier_year": [
+        1843.2,
+        1816.6
+      ],
+      "later_year": [
+        1844.9,
+        1843.7
+      ],
+      "category_overlap": 0.64,
+      "shared_specific_topics": [
+        "bürgerwehr"
+      ],
+      "shared_generic_topics": [
+        "nationalversammlung",
+        "verfassungsdebatte"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H115",
+      "pair": "legislative-debate-documentation|political-news-compilations",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "legislative-debate-documentation",
+      "later": "political-news-compilations",
+      "earlier_year": [
+        1845.1,
+        1832.9
+      ],
+      "later_year": [
+        1846.5,
+        1853.2
+      ],
+      "category_overlap": 0.7792,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "H116",
+      "pair": "local-news-and-advertising-digest|periodical-survey-of-events",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "periodical-survey-of-events",
+      "later": "local-news-and-advertising-digest",
+      "earlier_year": [
+        1843.7,
+        1817.7
+      ],
+      "later_year": [
+        1844.7,
+        1836.1
+      ],
+      "category_overlap": 0.7891,
+      "shared_specific_topics": [
+        "politische entwicklungen"
+      ],
+      "shared_generic_topics": [
+        "anzeigen",
+        "diplomatie",
+        "lokale anzeigen",
+        "nationalversammlung",
+        "parlamentarische debatten",
+        "parlamentsdebatten",
+        "revolution 1848",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H120",
+      "pair": "local-news-and-advertising-digest|political-newspaper",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "local-news-and-advertising-digest",
+      "later": "political-newspaper",
+      "earlier_year": [
+        1844.7,
+        1836.1
+      ],
+      "later_year": [
+        1844.9,
+        1843.7
+      ],
+      "category_overlap": 0.7327,
+      "shared_specific_topics": [
+        "aufstände",
+        "europäische demokratie",
+        "frankfurter nationalversammlung",
+        "militärberichte",
+        "revolution 1848/49",
+        "werbeanzeigen"
+      ],
+      "shared_generic_topics": [
+        "grundrechte",
+        "internationale ereignisse",
+        "internationale politik",
+        "lokale anzeigen",
+        "militärische einsätze",
+        "nationalversammlung",
+        "parlamentarische debatten",
+        "revolution 1848",
+        "verfassungsdebatte"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H122",
+      "pair": "1848-49-revolutionary-reportage|political-newspaper",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "political-newspaper",
+      "later": "1848-49-revolutionary-reportage",
+      "earlier_year": [
+        1844.9,
+        1843.7
+      ],
+      "later_year": [
+        1845.3,
+        1845.6
+      ],
+      "category_overlap": 0.984,
+      "shared_specific_topics": [
+        "amnestiedebatte",
+        "europäische revolutionen",
+        "internationale konflikte",
+        "revolution 1848/49",
+        "wahlmanipulation"
+      ],
+      "shared_generic_topics": [
+        "grundrechte",
+        "internationale meldungen",
+        "militärische einsätze",
+        "militärische vorgänge",
+        "nationalversammlung",
+        "parlamentarische debatten",
+        "revolution 1848",
+        "satire",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "H134",
+      "pair": "diplomatic-military-chronicles|periodical-news-reporting",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "diplomatic-military-chronicles",
+      "later": "periodical-news-reporting",
+      "earlier_year": [
+        1698.2,
+        1743.6
+      ],
+      "later_year": [
+        1785.0,
+        1789.0
+      ],
+      "category_overlap": 0.8035,
+      "shared_specific_topics": [
+        "belagerung candia",
+        "papstliche zeremonien"
+      ],
+      "shared_generic_topics": [
+        "diplomatische beziehungen",
+        "diplomatische korrespondenz",
+        "friedensverhandlungen",
+        "militärische operationen",
+        "nationalversammlung"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D02",
+      "pair": "christian-theology|divine-revelation-in-nature",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "christian-theology",
+      "later": "divine-revelation-in-nature",
+      "earlier_year": [
+        1703.8,
+        1710.2
+      ],
+      "later_year": [
+        1745.6,
+        1773.2
+      ],
+      "category_overlap": 0.0345,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D03",
+      "pair": "christian-theology|knowledge-systems",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "christian-theology",
+      "later": "knowledge-systems",
+      "earlier_year": [
+        1703.8,
+        1710.2
+      ],
+      "later_year": [
+        1775.0,
+        1738.1
+      ],
+      "category_overlap": 0.3422,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D04",
+      "pair": "church-state-relations|doctrinal-critique",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "doctrinal-critique",
+      "later": "church-state-relations",
+      "earlier_year": [
+        1750.0,
+        1783.6
+      ],
+      "later_year": [
+        1833.8,
+        1797.7
+      ],
+      "category_overlap": 0.4048,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D05",
+      "pair": "moral-and-religious-instruction|moral-instruction-works",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "moral-and-religious-instruction",
+      "later": "moral-instruction-works",
+      "earlier_year": [
+        1733.3,
+        1735.4
+      ],
+      "later_year": [
+        1781.9,
+        1761.4
+      ],
+      "category_overlap": 0.1471,
+      "shared_specific_topics": [
+        "aberglaube"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "D09",
+      "pair": "divine-revelation-in-nature|german-poetry-collections",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "divine-revelation-in-nature",
+      "later": "german-poetry-collections",
+      "earlier_year": [
+        1745.6,
+        1773.2
+      ],
+      "later_year": [
+        1770.0,
+        1758.8
+      ],
+      "category_overlap": 0.6382,
+      "shared_specific_topics": [
+        "moralische reflexion"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D10",
+      "pair": "criminality-and-legal-systems|history-of-law",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "criminality-and-legal-systems",
+      "later": "history-of-law",
+      "earlier_year": [
+        1805.0,
+        1779.3
+      ],
+      "later_year": [
+        1820.0,
+        1808.8
+      ],
+      "category_overlap": 0.5025,
+      "shared_specific_topics": [
+        "rechtsgeschichte",
+        "rechtsphilosophie"
+      ],
+      "shared_generic_topics": [
+        "quellenkritik"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D11",
+      "pair": "history-of-law|legal-and-administrative-regulations",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "legal-and-administrative-regulations",
+      "later": "history-of-law",
+      "earlier_year": [
+        1698.8,
+        1742.4
+      ],
+      "later_year": [
+        1820.0,
+        1808.8
+      ],
+      "category_overlap": 0.5858,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D12",
+      "pair": "criminality-and-legal-systems|legal-and-administrative-regulations",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "legal-and-administrative-regulations",
+      "later": "criminality-and-legal-systems",
+      "earlier_year": [
+        1698.8,
+        1742.4
+      ],
+      "later_year": [
+        1805.0,
+        1779.3
+      ],
+      "category_overlap": 0.381,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D15",
+      "pair": "church-state-relations|history-of-law",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "history-of-law",
+      "later": "church-state-relations",
+      "earlier_year": [
+        1820.0,
+        1808.8
+      ],
+      "later_year": [
+        1833.8,
+        1797.7
+      ],
+      "category_overlap": 0.1053,
+      "shared_specific_topics": [
+        "reformation"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "D16",
+      "pair": "legal-and-administrative-regulations|state-affairs-compilation",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "legal-and-administrative-regulations",
+      "later": "state-affairs-compilation",
+      "earlier_year": [
+        1698.8,
+        1742.4
+      ],
+      "later_year": [
+        1853.5,
+        1856.2
+      ],
+      "category_overlap": 0.32,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D23",
+      "pair": "discourse-on-german-language-and-poetics|german-poetry-collections",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "german-poetry-collections",
+      "later": "discourse-on-german-language-and-poetics",
+      "earlier_year": [
+        1770.0,
+        1758.8
+      ],
+      "later_year": [
+        1770.0,
+        1774.1
+      ],
+      "category_overlap": 0.1125,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D24",
+      "pair": "letter-based-forced-marriage-tale|love-as-a-literary-theme",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "love-as-a-literary-theme",
+      "later": "letter-based-forced-marriage-tale",
+      "earlier_year": [
+        1750.0,
+        1770.9
+      ],
+      "later_year": [
+        1775.0,
+        1787.4
+      ],
+      "category_overlap": 0.2273,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D26",
+      "pair": "family-and-class-conflicts|letter-based-forced-marriage-tale",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "letter-based-forced-marriage-tale",
+      "later": "family-and-class-conflicts",
+      "earlier_year": [
+        1775.0,
+        1787.4
+      ],
+      "later_year": [
+        1780.0,
+        1787.1
+      ],
+      "category_overlap": 0.6765,
+      "shared_specific_topics": [
+        "familienkonflikt",
+        "heiratsintrigen",
+        "intrigen"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D28",
+      "pair": "human-longing-and-adversity|love-as-a-literary-theme",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "love-as-a-literary-theme",
+      "later": "human-longing-and-adversity",
+      "earlier_year": [
+        1750.0,
+        1770.9
+      ],
+      "later_year": [
+        1840.0,
+        1838.8
+      ],
+      "category_overlap": 0.2273,
+      "shared_specific_topics": [
+        "sehnsucht"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D32",
+      "pair": "biographical-reference-works|life-narrative",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "life-narrative",
+      "later": "biographical-reference-works",
+      "earlier_year": [
+        1800.0,
+        1811.8
+      ],
+      "later_year": [
+        1910.8,
+        1849.5
+      ],
+      "category_overlap": 0.0294,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D34",
+      "pair": "classical-heritage|theater-and-society",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "theater-and-society",
+      "later": "classical-heritage",
+      "earlier_year": [
+        1801.2,
+        1791.7
+      ],
+      "later_year": [
+        1820.0,
+        1815.4
+      ],
+      "category_overlap": 0.4573,
+      "shared_specific_topics": [
+        "liebesbeziehungen"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D35",
+      "pair": "theater-and-society|theory-of-the-beautiful-in-art",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "theater-and-society",
+      "later": "theory-of-the-beautiful-in-art",
+      "earlier_year": [
+        1801.2,
+        1791.7
+      ],
+      "later_year": [
+        1825.0,
+        1819.8
+      ],
+      "category_overlap": 0.1063,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "kunstkritik"
+      ],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D36",
+      "pair": "family-and-class-conflicts|theater-and-society",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "family-and-class-conflicts",
+      "later": "theater-and-society",
+      "earlier_year": [
+        1780.0,
+        1787.1
+      ],
+      "later_year": [
+        1801.2,
+        1791.7
+      ],
+      "category_overlap": 0.7593,
+      "shared_specific_topics": [
+        "finanzielle not"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D39",
+      "pair": "biographical-reference-works|discourse-on-german-language-and-poetics",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "discourse-on-german-language-and-poetics",
+      "later": "biographical-reference-works",
+      "earlier_year": [
+        1770.0,
+        1774.1
+      ],
+      "later_year": [
+        1910.8,
+        1849.5
+      ],
+      "category_overlap": 0.0875,
+      "shared_specific_topics": [
+        "kulturgeschichte"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "D41",
+      "pair": "earth-and-cosmos|metallurgy-and-technical-processes",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "metallurgy-and-technical-processes",
+      "later": "earth-and-cosmos",
+      "earlier_year": [
+        1680.0,
+        1733.3
+      ],
+      "later_year": [
+        1772.5,
+        1772.0
+      ],
+      "category_overlap": 0.6,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D42",
+      "pair": "physical-sciences|technical-handbooks",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "technical-handbooks",
+      "later": "physical-sciences",
+      "earlier_year": [
+        1775.0,
+        1773.0
+      ],
+      "later_year": [
+        1861.7,
+        1848.3
+      ],
+      "category_overlap": 0.6851,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D43",
+      "pair": "construction-and-technology|physical-sciences",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "construction-and-technology",
+      "later": "physical-sciences",
+      "earlier_year": [
+        1845.0,
+        1805.8
+      ],
+      "later_year": [
+        1861.7,
+        1848.3
+      ],
+      "category_overlap": 0.0606,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D47",
+      "pair": "physical-sciences|systematic-treatises",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "systematic-treatises",
+      "later": "physical-sciences",
+      "earlier_year": [
+        1817.5,
+        1791.6
+      ],
+      "later_year": [
+        1861.7,
+        1848.3
+      ],
+      "category_overlap": 0.1034,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D48",
+      "pair": "systematic-philosophy|systematic-treatises",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "systematic-philosophy",
+      "later": "systematic-treatises",
+      "earlier_year": [
+        1810.0,
+        1808.3
+      ],
+      "later_year": [
+        1817.5,
+        1791.6
+      ],
+      "category_overlap": 0.1034,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D50",
+      "pair": "comparative-biology|horticulture-and-agriculture",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "horticulture-and-agriculture",
+      "later": "comparative-biology",
+      "earlier_year": [
+        1790.0,
+        1785.9
+      ],
+      "later_year": [
+        1860.5,
+        1839.0
+      ],
+      "category_overlap": 0.5556,
+      "shared_specific_topics": [
+        "tierhaltung"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D51",
+      "pair": "domestic-economy|horticulture-and-agriculture",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "domestic-economy",
+      "later": "horticulture-and-agriculture",
+      "earlier_year": [
+        1710.0,
+        1722.5
+      ],
+      "later_year": [
+        1790.0,
+        1785.9
+      ],
+      "category_overlap": 0,
+      "shared_specific_topics": [
+        "bodenbearbeitung",
+        "gartenbau"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "D54",
+      "pair": "public-health|theoretical-psychology-of-mind-and-soul",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "public-health",
+      "later": "theoretical-psychology-of-mind-and-soul",
+      "earlier_year": [
+        1777.5,
+        1782.0
+      ],
+      "later_year": [
+        1826.2,
+        1823.6
+      ],
+      "category_overlap": 0.3492,
+      "shared_specific_topics": [
+        "alchemie"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D55",
+      "pair": "public-health|women-in-society",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "public-health",
+      "later": "women-in-society",
+      "earlier_year": [
+        1777.5,
+        1782.0
+      ],
+      "later_year": [
+        1802.5,
+        1789.7
+      ],
+      "category_overlap": 0.05,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D59",
+      "pair": "knowledge-systems|systematic-philosophy",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "knowledge-systems",
+      "later": "systematic-philosophy",
+      "earlier_year": [
+        1775.0,
+        1738.1
+      ],
+      "later_year": [
+        1810.0,
+        1808.3
+      ],
+      "category_overlap": 0.0769,
+      "shared_specific_topics": [
+        "bewusstsein"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": true,
+      "gates_pass": false
+    },
+    {
+      "id": "D61",
+      "pair": "asian-area-studies|travel-narrative",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "travel-narrative",
+      "later": "asian-area-studies",
+      "earlier_year": [
+        1804.0,
+        1795.0
+      ],
+      "later_year": [
+        1845.0,
+        1831.4
+      ],
+      "category_overlap": 0.2532,
+      "shared_specific_topics": [
+        "geografie"
+      ],
+      "shared_generic_topics": [
+        "wirtschaft"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D62",
+      "pair": "emigration-information-resources|travel-narrative",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "travel-narrative",
+      "later": "emigration-information-resources",
+      "earlier_year": [
+        1804.0,
+        1795.0
+      ],
+      "later_year": [
+        1848.4,
+        1848.1
+      ],
+      "category_overlap": 0.0732,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [],
+      "gate_categories": false,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D65",
+      "pair": "1848-49-revolutionary-reportage|governmental-confrontation",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "governmental-confrontation",
+      "later": "1848-49-revolutionary-reportage",
+      "earlier_year": [
+        1843.2,
+        1816.6
+      ],
+      "later_year": [
+        1845.3,
+        1845.6
+      ],
+      "category_overlap": 0.64,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "nationalversammlung"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D67",
+      "pair": "1848-49-revolutionary-reportage|mainzer-journal-reportage",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "mainzer-journal-reportage",
+      "later": "1848-49-revolutionary-reportage",
+      "earlier_year": [
+        1844.9,
+        1837.3
+      ],
+      "later_year": [
+        1845.3,
+        1845.6
+      ],
+      "category_overlap": 0.8317,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "militärische einsätze",
+        "militärische vorgänge",
+        "nationalversammlung",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D68",
+      "pair": "1848-49-revolutionary-reportage|political-news-compilations",
+      "relation": "RELATES_TO",
+      "strength_round1": "strong",
+      "earlier": "1848-49-revolutionary-reportage",
+      "later": "political-news-compilations",
+      "earlier_year": [
+        1845.3,
+        1845.6
+      ],
+      "later_year": [
+        1846.5,
+        1853.2
+      ],
+      "category_overlap": 0.9261,
+      "shared_specific_topics": [
+        "demokratische erfolge",
+        "wahlberichte",
+        "wahlmanipulation"
+      ],
+      "shared_generic_topics": [
+        "grundrechte",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D69",
+      "pair": "1848-49-revolutionary-reportage|legislative-debate-documentation",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "legislative-debate-documentation",
+      "later": "1848-49-revolutionary-reportage",
+      "earlier_year": [
+        1845.1,
+        1832.9
+      ],
+      "later_year": [
+        1845.3,
+        1845.6
+      ],
+      "category_overlap": 0.7054,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "nationalversammlung",
+        "parlamentarische debatten",
+        "parlamentsdebatten",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D72",
+      "pair": "political-news-compilations|political-newspaper",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "political-newspaper",
+      "later": "political-news-compilations",
+      "earlier_year": [
+        1844.9,
+        1843.7
+      ],
+      "later_year": [
+        1846.5,
+        1853.2
+      ],
+      "category_overlap": 0.9196,
+      "shared_specific_topics": [
+        "wahlmanipulation"
+      ],
+      "shared_generic_topics": [
+        "grundrechte",
+        "internationale ereignisse",
+        "internationale politik",
+        "militärische entwicklungen",
+        "verfassungsdebatten"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D75",
+      "pair": "diplomatic-military-chronicles|political-and-military-chronicle",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "political-and-military-chronicle",
+      "later": "diplomatic-military-chronicles",
+      "earlier_year": [
+        1676.0,
+        1675.8
+      ],
+      "later_year": [
+        1698.2,
+        1743.6
+      ],
+      "category_overlap": 0.6964,
+      "shared_specific_topics": [
+        "belagerungen",
+        "diplomatische reisen"
+      ],
+      "shared_generic_topics": [
+        "diplomatie",
+        "diplomatische missionen",
+        "diplomatische verhandlungen",
+        "friedensverhandlungen",
+        "militärische auseinandersetzungen",
+        "militärische bewegungen",
+        "militärische operationen",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D76",
+      "pair": "historical-events-and-observations|political-and-military-chronicle",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "political-and-military-chronicle",
+      "later": "historical-events-and-observations",
+      "earlier_year": [
+        1676.0,
+        1675.8
+      ],
+      "later_year": [
+        1695.0,
+        1741.2
+      ],
+      "category_overlap": 0.5702,
+      "shared_specific_topics": [
+        "französische truppenbewegungen",
+        "plünderungen"
+      ],
+      "shared_generic_topics": [
+        "diplomatische verhandlungen",
+        "friedensverhandlungen",
+        "militärische auseinandersetzungen",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D77",
+      "pair": "periodical-report-collection|royal-and-state-activities",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "royal-and-state-activities",
+      "later": "periodical-report-collection",
+      "earlier_year": [
+        1737.0,
+        1760.3
+      ],
+      "later_year": [
+        1744.0,
+        1743.2
+      ],
+      "category_overlap": 0.6888,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "diplomatie",
+        "diplomatische missionen",
+        "diplomatische verhandlungen",
+        "friedensverhandlungen",
+        "königliche reisen",
+        "königliche zeremonien",
+        "militärische operationen",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D78",
+      "pair": "current-affairs-compilation|periodical-event-documentation",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "periodical-event-documentation",
+      "later": "current-affairs-compilation",
+      "earlier_year": [
+        1846.8,
+        1833.7
+      ],
+      "later_year": [
+        1885.0,
+        1814.7
+      ],
+      "category_overlap": 0.6544,
+      "shared_specific_topics": [],
+      "shared_generic_topics": [
+        "kulturveranstaltungen",
+        "truppenbewegungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": false,
+      "gates_pass": false
+    },
+    {
+      "id": "D81",
+      "pair": "municipal-journalism-record|newspaper-issue-compilation",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "newspaper-issue-compilation",
+      "later": "municipal-journalism-record",
+      "earlier_year": [
+        1882.8,
+        1838.3
+      ],
+      "later_year": [
+        1896.7,
+        1879.9
+      ],
+      "category_overlap": 0.671,
+      "shared_specific_topics": [
+        "lokale ereignisse",
+        "lokale unfälle",
+        "lokale veranstaltungen"
+      ],
+      "shared_generic_topics": [
+        "gerichtsverfahren",
+        "internationale ereignisse",
+        "kulturelle veranstaltungen"
+      ],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    },
+    {
+      "id": "D82",
+      "pair": "municipal-journalism-record|urban-gazette-compilation",
+      "relation": "RELATES_TO",
+      "strength_round1": "standard",
+      "earlier": "urban-gazette-compilation",
+      "later": "municipal-journalism-record",
+      "earlier_year": [
+        1807.5,
+        1798.9
+      ],
+      "later_year": [
+        1896.7,
+        1879.9
+      ],
+      "category_overlap": 0.7812,
+      "shared_specific_topics": [
+        "kriegsberichterstattung"
+      ],
+      "shared_generic_topics": [],
+      "gate_categories": true,
+      "gate_topics": true,
+      "gates_pass": true
+    }
+  ]
+}

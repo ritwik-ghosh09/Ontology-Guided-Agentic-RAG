@@ -1,0 +1,100 @@
+{
+ "slot_id": "x-s21",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich die Geschichte der Kunst des Altertums in den 1760er Jahren und die Ästhetik des Häßlichen in den 1850er Jahren bei Ajax' Verzweiflung nach der Raserei und bei Medeas innerem Kampf vor dem Kindermord mit Dolch beziehungsweise Schwert?",
+ "steps": [
+  {
+   "question": "Wie beschreibt Winckelmanns Geschichte der Kunst des Altertums Timomachos Darstellung des Ajax und der Medea und die kunstgeschichtlichen Prinzipien des Ausdrucks?",
+   "answer": "Die Kunstgeschichte der 1760er Jahre beschreibt den Ajax nach der Tat, wieder bei sich und voller Verzweiflung über sein Vergehen. Bei Medea verbindet sie die Wut der Mutter mit Mitleid über die Unschuld ihrer unter dem Dolch lächelnden Kinder.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Ajax"
+    ],
+    [
+     "Verzweifelung",
+     "Verzweiflung"
+    ],
+    [
+     "Dolch"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Der rasende Ajax des berühmten Malers Timomachos war nicht im Schlachten der Widder vorgestellt, die er für Heerführer der Griechen ansah, sondern nach geschehener Tat , und da er zu sich selbst kam, und voller Verzweifelung und niedergeschlagen sitzend, sein Vergehen überdachte; und so ist er auf dem Trojanischen Marmor im Campidoglio gebildet."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Die Kinder der Medea in dem Gemälde gedachten Künstlers lächelten unter dem Dolche ihrer Mutter, deren Wut mit Mitleiden über ihre Unschuld vermischet war."
+    }
+   ]
+  },
+  {
+   "question": "Wie deutet Rosenkranz in der Ästhetik des Häßlichen die Darstellung von Ajax und Medea durch Timomachos im Spannungsfeld von Schönheit, Hässlichkeit und Komik in der Kunst?",
+   "answer": "Die Ästhetik der 1850er Jahre hebt ebenfalls hervor, dass Ajax nach seiner Raserei und Medea vor dem Kindermord dargestellt wird. Sie erläutert den inneren Kampf der abseits stehenden Medea mit dem Schwert und ergänzt die spielenden Kinder unter Aufsicht eines Pädagogen.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Medea"
+    ],
+    [
+     "Schwert"
+    ],
+    [
+     "Kampfe",
+     "Kampf"
+    ],
+    [
+     "Ajax"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Die Alten haben den Maler Timomachos gelobt, daß er den Ajax gemalt hat nach der blutigen Raserei seines Wahnsinns und die Medea vor der Vollbringung des Mordes ihrer Kinder, wie auch eines der Herculanischen Gemälde sie uns darstellt."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Kinder sitzen unter der Aufsicht des Pädagogen Würfel spielend an einem Tisch, während sie finsterblickend, im Kampfe mit sich, seitwärts steht, das verhängnisvolle Schwert in den Händen zuckend."
+    }
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die Geschichte der Kunst des Altertums in den 1760er Jahren und die Ästhetik des Häßlichen in den 1850er Jahren bei Ajax' Verzweiflung nach der Raserei und bei Medeas innerem Kampf vor dem Kindermord mit Dolch beziehungsweise Schwert?",
+   "answer": "Die Darstellungen stimmen in der Verlagerung vom vollzogenen Gewaltakt auf einen seelischen Zustand überein, setzen aber unterschiedliche Akzente auf Verzweiflung, Mitleid und inneren Konflikt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Kunstgeschichte der 1760er Jahre beschreibt den Ajax nach der Tat, wieder bei sich und voller Verzweiflung über sein Vergehen [1]. Bei Medea verbindet sie die Wut der Mutter mit Mitleid über die Unschuld ihrer unter dem Dolch lächelnden Kinder [1]. Die Ästhetik der 1850er Jahre hebt ebenfalls hervor, dass Ajax nach seiner Raserei und Medea vor dem Kindermord dargestellt wird [2]. Sie erläutert den inneren Kampf der abseits stehenden Medea mit dem Schwert und ergänzt die spielenden Kinder unter Aufsicht eines Pädagogen [2]. Die Darstellungen stimmen in der Verlagerung vom vollzogenen Gewaltakt auf einen seelischen Zustand überein, setzen aber unterschiedliche Akzente auf Verzweiflung, Mitleid und inneren Konflikt [1][2].",
+ "key_points": [
+  {
+   "point": "Die Kunstgeschichte zeigt Ajax nach der Tat in Verzweiflung.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Medeas Wut ist dort mit Mitleid für ihre Kinder vermischt.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die spätere Ästhetik betont Ajax nach und Medea vor der Gewalttat.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Schwert und spielende Kinder verdeutlichen Medeas inneren Kampf.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Timomachos' Gemälde des rasenden Ajax und der Medea vor dem Kindermord",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

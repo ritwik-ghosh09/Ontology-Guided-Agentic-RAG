@@ -1,0 +1,974 @@
+{
+  "generated_at": "2026-10-09T22:44:04+00:00",
+  "pipeline_version": "3.3",
+  "params": {
+    "order": "descending agreement_score",
+    "gate": 0.55,
+    "timeline": "shared_decades / decade_overlap / peak decades from the endpoint themes' decade histograms",
+    "edge_strength_rule": {
+      "strong": "agreement=1.0 AND direction=1.0 AND n_samples>=3, OR granger corroborated (p<0.05)",
+      "standard": "direction_stability=1.0 AND n_samples>=3 AND no arbitration dispute flag",
+      "weak": "everything else (single-sample Stage 11b recoveries forced here; direction-unstable edges)"
+    }
+  },
+  "n_input": 18,
+  "n_dropped_cyclic": 0,
+  "relation_histogram": {
+    "ENABLES": 12,
+    "INFLUENCES": 6
+  },
+  "edge_strength_histogram": {
+    "strong": 8,
+    "weak": 2,
+    "standard": 8
+  },
+  "dropped_cyclic": [],
+  "edges": [
+    {
+      "pair_id": "16x42",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "confidence": 0.68,
+      "rationale": "Collected diplomatic and military reports provided the source material that regional histories could compile.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.351086,
+      "corroborated": false,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1640,
+        1660,
+        1670,
+        1680,
+        1690,
+        1720,
+        1770,
+        1780,
+        1790,
+        1840,
+        1850,
+        1860,
+        1870,
+        1890,
+        1900,
+        1910
+      ],
+      "decade_overlap": 0.475,
+      "co_peak_decades": [
+        1660,
+        1690,
+        1840
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 170
+    },
+    {
+      "pair_id": "22x62",
+      "source": "news-digest",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.664,
+      "rationale": "News digests compile contemporary economic and political reports that later serve as primary sources for economic history research.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.017197,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1770,
+        1780,
+        1790,
+        1810,
+        1840,
+        1850,
+        1860,
+        1870,
+        1880
+      ],
+      "decade_overlap": 0.3294,
+      "co_peak_decades": [
+        1740,
+        1840,
+        1870
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 50
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.732,
+      "rationale": "Moral and religious instruction works repeatedly cite biblical narratives and theological doctrines, showing that Christian theology provides the doctrinal content that shapes these instructional texts.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.000503,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1610,
+        1650,
+        1660,
+        1670,
+        1680,
+        1700,
+        1720,
+        1730,
+        1750
+      ],
+      "decade_overlap": 0.4212,
+      "co_peak_decades": [
+        1670,
+        1680,
+        1730
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1680,
+      "peak_lag_years": -20
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.738,
+      "rationale": "Systematic Christian doctrines define the theological claims that underlie the political conflicts and power negotiations between church and secular authorities.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.207002,
+      "corroborated": false,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1650,
+        1670,
+        1700,
+        1850,
+        1890
+      ],
+      "decade_overlap": 0.269,
+      "co_peak_decades": [
+        1650,
+        1670,
+        1700
+      ],
+      "source_peak_decade": 1700,
+      "target_peak_decade": 1830,
+      "peak_lag_years": 130
+    },
+    {
+      "pair_id": "15x34",
+      "source": "royal-and-state-activities",
+      "target": "political-newspaper",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 0.9167,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.72,
+      "rationale": "Reports on royal and state affairs constitute a primary source of content for political newspapers covering current events.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.821054,
+      "corroborated": false,
+      "edge_strength": "weak",
+      "shared_decades": [
+        1730,
+        1790,
+        1840
+      ],
+      "decade_overlap": 0.1793,
+      "co_peak_decades": [
+        1730,
+        1790,
+        1840
+      ],
+      "source_peak_decade": 1690,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 150
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.674,
+      "rationale": "The compiled political and military reports in news digests supplied the factual material that later regional historical accounts drew upon for their comprehensive narratives.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.104107,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1660,
+        1670,
+        1690,
+        1770,
+        1780,
+        1790,
+        1830,
+        1840,
+        1850,
+        1860,
+        1870,
+        1880,
+        1910
+      ],
+      "decade_overlap": 0.4625,
+      "co_peak_decades": [
+        1670,
+        1830,
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.735,
+      "rationale": "State‑driven diplomatic missions and expeditions, such as the Prussian East‑Asian expedition, make the production of Asian area studies possible.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.149001,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1780,
+        1830,
+        1840,
+        1890
+      ],
+      "decade_overlap": 0.3562,
+      "co_peak_decades": [
+        1690,
+        1740,
+        1840
+      ],
+      "source_peak_decade": 1690,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 150
+    },
+    {
+      "pair_id": "48x62",
+      "source": "newspaper-issue-compilation",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.703,
+      "rationale": "Compiled newspaper issues provide primary data on prices, trade, and fiscal policies that economic historians rely on.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.10036,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1840,
+        1850,
+        1870,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.4812,
+      "co_peak_decades": [
+        1840,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1890,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 0
+    },
+    {
+      "pair_id": "61x62",
+      "source": "systematic-philosophy",
+      "target": "economic-history",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.663,
+      "rationale": "Systematic philosophical frameworks shape economic thought, as seen in Marx’s Das Kapital, indicating an influence on economic history.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.709415,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1690,
+        1760,
+        1770,
+        1780,
+        1790,
+        1810,
+        1860,
+        1870,
+        1890
+      ],
+      "decade_overlap": 0.51,
+      "co_peak_decades": [
+        1780,
+        1860,
+        1890
+      ],
+      "source_peak_decade": 1810,
+      "target_peak_decade": 1890,
+      "peak_lag_years": 80
+    },
+    {
+      "pair_id": "8x18",
+      "source": "family-and-class-conflicts",
+      "target": "life-narrative",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.678,
+      "rationale": "Works on family and class conflicts supply thematic content that authors incorporate into autobiographical life narratives.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 7.7e-05,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1770,
+        1780,
+        1800,
+        1820,
+        1830,
+        1860
+      ],
+      "decade_overlap": 0.3487,
+      "co_peak_decades": [
+        1770,
+        1780,
+        1830
+      ],
+      "source_peak_decade": 1760,
+      "target_peak_decade": 1790,
+      "peak_lag_years": 30
+    },
+    {
+      "pair_id": "16x35",
+      "source": "diplomatic-military-chronicles",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.714,
+      "rationale": "Diplomatic‑military chronicles supply the primary diplomatic and travel information that scholars of Asian area studies draw upon for their systematic descriptions.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.219959,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1690,
+        1740,
+        1750,
+        1770,
+        1780,
+        1840,
+        1860,
+        1870,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.3326,
+      "co_peak_decades": [
+        1690,
+        1740,
+        1840
+      ],
+      "source_peak_decade": 1670,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 170
+    },
+    {
+      "pair_id": "29x62",
+      "source": "municipal-journalism-record",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.67,
+      "rationale": "Local newspaper reports on economic, industrial and financial matters, providing primary data that economic historians draw upon.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.003778,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1730,
+        1740,
+        1840,
+        1850,
+        1860,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.3804,
+      "co_peak_decades": [
+        1880,
+        1890,
+        1900
+      ],
+      "source_peak_decade": 1900,
+      "target_peak_decade": 1890,
+      "peak_lag_years": -10
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.671,
+      "rationale": "Contemporary periodical surveys supplied material that later regional historical accounts drew upon for their narratives.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.081447,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1640,
+        1660,
+        1670,
+        1680,
+        1690,
+        1720,
+        1770,
+        1780,
+        1790,
+        1830,
+        1840,
+        1850,
+        1870,
+        1880,
+        1890,
+        1900,
+        1910
+      ],
+      "decade_overlap": 0.4139,
+      "co_peak_decades": [
+        1660,
+        1670,
+        1840
+      ],
+      "source_peak_decade": 1840,
+      "target_peak_decade": 1840,
+      "peak_lag_years": 0
+    },
+    {
+      "pair_id": "52x64",
+      "source": "technical-handbooks",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 6,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.745,
+      "rationale": "Handbooks offering practical engineering and artillery instructions supply the technical knowledge essential for construction and technology projects.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.025085,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1740,
+        1770,
+        1870,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.2785,
+      "co_peak_decades": [
+        1870,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1710,
+      "target_peak_decade": 1670,
+      "peak_lag_years": -40
+    },
+    {
+      "pair_id": "52x65",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.701,
+      "rationale": "Descriptions of metal extraction and processing provide the material base that makes advanced construction and engineering projects possible.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.153872,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1650,
+        1670,
+        1880,
+        1890,
+        1900
+      ],
+      "decade_overlap": 0.3667,
+      "co_peak_decades": [
+        1650,
+        1880,
+        1890
+      ],
+      "source_peak_decade": 1640,
+      "target_peak_decade": 1670,
+      "peak_lag_years": 30
+    },
+    {
+      "pair_id": "65x69",
+      "source": "metallurgy-and-technical-processes",
+      "target": "public-health",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 4,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.645,
+      "rationale": "The metallurgical handbooks provide detailed methods for producing chemical preparations used in medicine, which underlie the practices described in public‑health texts, thus enabling them.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.327779,
+      "corroborated": false,
+      "edge_strength": "standard",
+      "shared_decades": [
+        1680,
+        1710,
+        1760,
+        1790,
+        1860
+      ],
+      "decade_overlap": 0.2667,
+      "co_peak_decades": [
+        1680,
+        1710,
+        1860
+      ],
+      "source_peak_decade": 1640,
+      "target_peak_decade": 1860,
+      "peak_lag_years": 220
+    },
+    {
+      "pair_id": "9x47",
+      "source": "horticulture-and-agriculture",
+      "target": "village-social-dynamics",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.708,
+      "rationale": "Texts on horticulture and agriculture provide the knowledge and practices that make rural village economies and social relations possible, as reflected in the village social dynamics passages.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.001968,
+      "corroborated": true,
+      "edge_strength": "strong",
+      "shared_decades": [
+        1780,
+        1790,
+        1800,
+        1850,
+        1880,
+        1890
+      ],
+      "decade_overlap": 0.3362,
+      "co_peak_decades": [
+        1780,
+        1790,
+        1850
+      ],
+      "source_peak_decade": 1780,
+      "target_peak_decade": 1790,
+      "peak_lag_years": 10
+    },
+    {
+      "pair_id": "30x59",
+      "source": "theoretical-psychology-of-mind-and-soul",
+      "target": "theory-of-the-beautiful-in-art",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.75,
+      "direction_stability": 0.9,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 5,
+      "judges": [
+        "gpt-oss-120b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        0.6667
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "confidence": 0.65,
+      "rationale": "The 18th‑19th‑century works on mind and consciousness provide concepts of perception and affect that shape aesthetic theories of beauty.",
+      "asserted_by": "fau:gpt-oss-120b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "arbitration": "",
+      "temporal_check": "passed",
+      "granger_p": 0.104719,
+      "corroborated": false,
+      "edge_strength": "weak",
+      "shared_decades": [
+        1770,
+        1790,
+        1810,
+        1820,
+        1840,
+        1850,
+        1880,
+        1890
+      ],
+      "decade_overlap": 0.5791,
+      "co_peak_decades": [
+        1770,
+        1820,
+        1840
+      ],
+      "source_peak_decade": 1820,
+      "target_peak_decade": 1850,
+      "peak_lag_years": 30
+    }
+  ]
+}

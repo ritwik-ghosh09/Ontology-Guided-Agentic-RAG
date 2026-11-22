@@ -1,0 +1,108 @@
+{
+ "slot_id": "x-l48",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich in einem Roman über die Metamorphose des liebenden Geistes aus den 1790er Jahren die Rolle des Narcissus und des Amor von der Rolle, die Narcissus, die liebende Echo und Psyche in einer Trauerdichtung aus den 1800er Jahren spielen, die zur Insel der Uranionen führt?",
+ "steps": [
+  {
+   "question": "In einem Roman aus den 1790er Jahren über Liebe als Entwicklungs- und Bildungskraft, die Anmut zur Gegenliebe vollendet: Welche Rolle spielen Narcissus, Amor und Psyche in der Metamorphose des liebenden Geistes?",
+   "answer": "Der Geist, der sich an seinem Schatten, der Gestalt im Spiegel, berauscht, verliert sich in seiner klaren Tiefe und findet sich wie Narcissus als Blume wieder; die Anmut ist nur eine Stufe, denn Liebe ist höher und braucht die Gegenliebe. Der Kuss des Amor und der Psyche ist die Rose des Lebens.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Der Geist verliert sich in seiner klaren Tiefe und findet sich wie Narcissus als Blume wieder."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Liebe ist höher als Anmut und wie bald würde die Blüte der Schönheit fruchtlos welken ohne die ergänzende Bildung der Gegenliebe!"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Dieser Augenblick, der Kuß des Amor und der Psyche ist die Rose des Lebens."
+    }
+   ],
+   "constraints": [
+    [
+     "Narcissus"
+    ],
+    [
+     "Amor"
+    ],
+    [
+     "Psyche"
+    ]
+   ]
+  },
+  {
+   "question": "In einer Gedichtsammlung der 1800er Jahre mit Liebes- und Trauerdialogen und mythologischer Bildsprache: Welche Rolle spielen Narcissus, die liebende Echo und Psyche in einem Epicedion, das die Verstorbenen zur Insel der Uranionen ziehen lässt?",
+   "answer": "Im Epicedion ziehen die Verstorbenen zur Insel der Uranionen, wo nicht mehr die liebende Echo um Narcissus verschmachtet; Psyche wird als edlere Psyche von der elysischen Insel empfangen, und die Erinnerung an das irdische Leben verblasst. Was Eros durch seine Berührung schenkte, bleibt nur als Ahnung erhabeneren Daseins.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Wo um Narcissus nicht mehr die liebende Echo verschmachtet"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Schönere Psyche, auch uns empfängt die elysische Insel."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Du nur schimmerst beglaubigt, o Ahnung erhabeneren Daseins, Die uns durchblitzte, wenn uns Eros berührte, der Gott."
+    }
+   ],
+   "constraints": [
+    [
+     "Narcissus"
+    ],
+    [
+     "Echo"
+    ],
+    [
+     "Uranion"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheidet sich die Rolle des Narcissus und seiner mythischen Gefährten in Roman und Trauerdichtung?",
+   "answer": "Im Roman der 1790er Jahre ist Narcissus eine Stufe der Selbstliebe im Entwicklungsweg des liebenden Geistes, der erst durch Gegenliebe, den Kuss des Amor und der Psyche, zur Rose des Lebens wird. In der Trauerdichtung der 1800er Jahre ist Narcissus ein Bild irdischer Liebesqual, die Echo leiden ließ und die im Jenseits endet, wo Psyche in die elysische Insel eingeht und von Eros nur die Ahnung bleibt. Der frühere Text deutet die Mythen also als Stufen der Liebe im Leben, der spätere als Leiden, das der Tod beendet."
+  }
+ ],
+ "answer": "Im Roman der 1790er Jahre findet sich der liebende Geist, der sich in seiner klaren Tiefe verliert, wie Narcissus als Blume wieder [1]. Dort ist Liebe höher als Anmut, denn die Blüte der Schönheit würde ohne die ergänzende Gegenliebe fruchtlos welken [1]. Erst der Kuss des Amor und der Psyche ist die Rose des Lebens, Narcissus ist also eine Stufe auf dem Weg dorthin [1]. In der Trauerdichtung der 1800er Jahre ziehen die Verstorbenen dagegen zur Insel der Uranionen, wo um Narcissus nicht mehr die liebende Echo verschmachtet [2]. Dort empfängt die elysische Insel auch die Psyche, und die Erinnerung an das irdische Leben verblasst [2]. Von Eros bleibt nur die Ahnung erhabeneren Daseins, die seine Berührung hinterließ [2]. Der frühere Text deutet die Mythen somit als Stufen der Liebe im Leben, der spätere als Leiden, das erst der Übergang ins Jenseits beendet [1][2].",
+ "key_points": [
+  {
+   "point": "Im Roman findet sich der Geist wie Narcissus als Blume wieder; Narcissus ist eine Stufe der Selbstliebe.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Liebe ist höher als Anmut und braucht die Gegenliebe; der Kuss des Amor und der Psyche ist die Rose des Lebens.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Im Epicedion verschmachtet auf der Insel der Uranionen Echo nicht mehr um Narcissus; Psyche wird von der elysischen Insel empfangen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Von Eros bleibt im Gedicht nur die Ahnung erhabeneren Daseins.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Unterschied: Stufen der Liebe im Leben (1790er) gegenüber Liebesleid, das im Jenseits endet (1800er).",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Narcissus, Amor und Psyche als mythische Gestalten der Liebe in einem Roman der 1790er und einer Trauerdichtung der 1800er Jahre",
+ "person_names": [],
+ "rationale": "The Romantic novel (source: evolution of love) reads Narcissus and the kiss of Amor and Psyche as stages of love's development; the later poem collection (target: poetic anthology) places Narcissus, Echo and Psyche in a funeral poem whose afterlife island ends earthly love's pain. The target is reached through the shared mythological figures, not by title or author."
+}

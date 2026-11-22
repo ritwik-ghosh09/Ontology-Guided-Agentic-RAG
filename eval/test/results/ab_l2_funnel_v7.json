@@ -1,0 +1,537 @@
+{
+ "capture": "gpt-oss-120b_v7",
+ "prefetch": 100,
+ "fused": 100,
+ "deep": 3000,
+ "consistency_top20_in_rrf100": 0.999,
+ "arms": {
+  "v2-walk-own-links": {
+   "label": "v2 walk, own 23 links (the v2 arm)",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 11,
+    "lanes": 10,
+    "rrf": 6,
+    "top20": 12,
+    "tier2": 0,
+    "merge": 8,
+    "selected": 29
+   },
+   "lanes": {
+    "reachable": 65,
+    "dense": 16,
+    "bm25": 7,
+    "both": 32,
+    "neither": 10,
+    "dense_deep_rank_median": 23,
+    "bm25_deep_rank_median": 51,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 6
+   },
+   "rerank": {
+    "rrf_top20": 32,
+    "live_top20": 37,
+    "rescued": 8,
+    "pushed_out": 3
+   },
+   "budget": {
+    "rrf_top50": 44,
+    "rrf_top100": 49,
+    "union_top20": 37
+   },
+   "selection": {
+    "gold": 29,
+    "context": 0,
+    "near_gold": 26,
+    "gold_file": 153,
+    "other_file": 272,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v2-walk-v34-links": {
+   "label": "v2 walk, v3.4 links",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 11,
+    "lanes": 10,
+    "rrf": 6,
+    "top20": 12,
+    "tier2": 0,
+    "merge": 7,
+    "selected": 30
+   },
+   "lanes": {
+    "reachable": 65,
+    "dense": 16,
+    "bm25": 7,
+    "both": 32,
+    "neither": 10,
+    "dense_deep_rank_median": 23,
+    "bm25_deep_rank_median": 51,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 6
+   },
+   "rerank": {
+    "rrf_top20": 32,
+    "live_top20": 37,
+    "rescued": 8,
+    "pushed_out": 3
+   },
+   "budget": {
+    "rrf_top50": 44,
+    "rrf_top100": 49,
+    "union_top20": 37
+   },
+   "selection": {
+    "gold": 30,
+    "context": 0,
+    "near_gold": 26,
+    "gold_file": 154,
+    "other_file": 270,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v2-walk-v43-links": {
+   "label": "v2 walk, v4.3 links",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 11,
+    "lanes": 10,
+    "rrf": 6,
+    "top20": 12,
+    "tier2": 0,
+    "merge": 7,
+    "selected": 30
+   },
+   "lanes": {
+    "reachable": 65,
+    "dense": 15,
+    "bm25": 7,
+    "both": 33,
+    "neither": 10,
+    "dense_deep_rank_median": 23,
+    "bm25_deep_rank_median": 51,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 6
+   },
+   "rerank": {
+    "rrf_top20": 34,
+    "live_top20": 37,
+    "rescued": 7,
+    "pushed_out": 4
+   },
+   "budget": {
+    "rrf_top50": 44,
+    "rrf_top100": 49,
+    "union_top20": 37
+   },
+   "selection": {
+    "gold": 30,
+    "context": 0,
+    "near_gold": 27,
+    "gold_file": 155,
+    "other_file": 268,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v2-walk-cut": {
+   "label": "v2 walk, cut to v4.3's prior size",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 34,
+    "lanes": 5,
+    "rrf": 3,
+    "top20": 8,
+    "tier2": 0,
+    "merge": 3,
+    "selected": 23
+   },
+   "lanes": {
+    "reachable": 42,
+    "dense": 5,
+    "bm25": 6,
+    "both": 26,
+    "neither": 5,
+    "dense_deep_rank_median": 28.0,
+    "bm25_deep_rank_median": 16,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 3
+   },
+   "rerank": {
+    "rrf_top20": 24,
+    "live_top20": 26,
+    "rescued": 2,
+    "pushed_out": 0
+   },
+   "budget": {
+    "rrf_top50": 29,
+    "rrf_top100": 34,
+    "union_top20": 26
+   },
+   "selection": {
+    "gold": 23,
+    "context": 0,
+    "near_gold": 21,
+    "gold_file": 165,
+    "other_file": 271,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v2-walk+L1-rrf": {
+   "label": "v2 walk + Layer 1, RRF fusion",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 2,
+    "lanes": 15,
+    "rrf": 4,
+    "top20": 12,
+    "tier2": 0,
+    "merge": 6,
+    "selected": 37
+   },
+   "lanes": {
+    "reachable": 74,
+    "dense": 16,
+    "bm25": 5,
+    "both": 38,
+    "neither": 15,
+    "dense_deep_rank_median": 24.0,
+    "bm25_deep_rank_median": 51.0,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 6
+   },
+   "rerank": {
+    "rrf_top20": 37,
+    "live_top20": 43,
+    "rescued": 9,
+    "pushed_out": 3
+   },
+   "budget": {
+    "rrf_top50": 50,
+    "rrf_top100": 55,
+    "union_top20": 43
+   },
+   "selection": {
+    "gold": 37,
+    "context": 0,
+    "near_gold": 31,
+    "gold_file": 169,
+    "other_file": 243,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v2-walk+L1-z": {
+   "label": "v2 walk + Layer 1, z-fusion",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 2,
+    "lanes": 15,
+    "rrf": 4,
+    "top20": 12,
+    "tier2": 0,
+    "merge": 8,
+    "selected": 35
+   },
+   "lanes": {
+    "reachable": 74,
+    "dense": 15,
+    "bm25": 6,
+    "both": 38,
+    "neither": 15,
+    "dense_deep_rank_median": 25.5,
+    "bm25_deep_rank_median": 52.5,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 6
+   },
+   "rerank": {
+    "rrf_top20": 34,
+    "live_top20": 43,
+    "rescued": 10,
+    "pushed_out": 1
+   },
+   "budget": {
+    "rrf_top50": 50,
+    "rrf_top100": 55,
+    "union_top20": 43
+   },
+   "selection": {
+    "gold": 35,
+    "context": 0,
+    "near_gold": 28,
+    "gold_file": 161,
+    "other_file": 256,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v43-walk": {
+   "label": "v4.3 walk only (before child selection)",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 9,
+    "lanes": 12,
+    "rrf": 6,
+    "top20": 10,
+    "tier2": 0,
+    "merge": 7,
+    "selected": 32
+   },
+   "lanes": {
+    "reachable": 67,
+    "dense": 15,
+    "bm25": 7,
+    "both": 33,
+    "neither": 12,
+    "dense_deep_rank_median": 25,
+    "bm25_deep_rank_median": 52,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 6
+   },
+   "rerank": {
+    "rrf_top20": 32,
+    "live_top20": 39,
+    "rescued": 8,
+    "pushed_out": 1
+   },
+   "budget": {
+    "rrf_top50": 44,
+    "rrf_top100": 49,
+    "union_top20": 39
+   },
+   "selection": {
+    "gold": 32,
+    "context": 0,
+    "near_gold": 27,
+    "gold_file": 162,
+    "other_file": 259,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v43-walk-cut": {
+   "label": "v4.3 walk only, cut to its prior size",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 33,
+    "lanes": 5,
+    "rrf": 3,
+    "top20": 8,
+    "tier2": 0,
+    "merge": 3,
+    "selected": 24
+   },
+   "lanes": {
+    "reachable": 43,
+    "dense": 5,
+    "bm25": 6,
+    "both": 27,
+    "neither": 5,
+    "dense_deep_rank_median": 26,
+    "bm25_deep_rank_median": 16.0,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 3
+   },
+   "rerank": {
+    "rrf_top20": 25,
+    "live_top20": 27,
+    "rescued": 2,
+    "pushed_out": 0
+   },
+   "budget": {
+    "rrf_top50": 30,
+    "rrf_top100": 35,
+    "union_top20": 27
+   },
+   "selection": {
+    "gold": 24,
+    "context": 0,
+    "near_gold": 21,
+    "gold_file": 155,
+    "other_file": 280,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v43-graph-lane": {
+   "label": "v4.3 graph lane (child selection)",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 8,
+    "lanes": 5,
+    "rrf": 2,
+    "top20": 6,
+    "tier2": 0,
+    "merge": 11,
+    "selected": 44
+   },
+   "lanes": {
+    "reachable": 68,
+    "dense": 10,
+    "bm25": 5,
+    "both": 48,
+    "neither": 5,
+    "dense_deep_rank_median": 8.0,
+    "bm25_deep_rank_median": 9,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 5
+   },
+   "rerank": {
+    "rrf_top20": 52,
+    "live_top20": 55,
+    "rescued": 3,
+    "pushed_out": 0
+   },
+   "budget": {
+    "rrf_top50": 57,
+    "rrf_top100": 61,
+    "union_top20": 55
+   },
+   "selection": {
+    "gold": 44,
+    "context": 0,
+    "near_gold": 36,
+    "gold_file": 277,
+    "other_file": 123,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "v43-graph-lane+T2": {
+   "label": "v4.3 graph lane + Tier 2 (live run)",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 8,
+    "lanes": 5,
+    "rrf": 2,
+    "top20": 6,
+    "tier2": 3,
+    "merge": 1,
+    "selected": 51
+   },
+   "lanes": {
+    "reachable": 68,
+    "dense": 10,
+    "bm25": 5,
+    "both": 48,
+    "neither": 5,
+    "dense_deep_rank_median": 8.0,
+    "bm25_deep_rank_median": 9,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 5
+   },
+   "rerank": {
+    "rrf_top20": 52,
+    "live_top20": 55,
+    "rescued": 3,
+    "pushed_out": 0
+   },
+   "budget": {
+    "rrf_top50": 57,
+    "rrf_top100": 61,
+    "union_top20": 55
+   },
+   "selection": {
+    "gold": 51,
+    "context": 0,
+    "near_gold": 36,
+    "gold_file": 255,
+    "other_file": 73,
+    "n": 415,
+    "precision_ceiling": 0.199
+   }
+  },
+  "vector-only": {
+   "label": "Vector only (Layer 1 → Layer 2)",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 6,
+    "lanes": 6,
+    "rrf": 2,
+    "top20": 8,
+    "tier2": 0,
+    "merge": 9,
+    "selected": 45
+   },
+   "lanes": {
+    "reachable": 70,
+    "dense": 13,
+    "bm25": 5,
+    "both": 46,
+    "neither": 6,
+    "dense_deep_rank_median": 7.5,
+    "bm25_deep_rank_median": 24,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 5
+   },
+   "rerank": {
+    "rrf_top20": 50,
+    "live_top20": 54,
+    "rescued": 6,
+    "pushed_out": 2
+   },
+   "budget": {
+    "rrf_top50": 55,
+    "rrf_top100": 62,
+    "union_top20": 54
+   },
+   "selection": {
+    "gold": 45,
+    "context": 0,
+    "near_gold": 35,
+    "gold_file": 230,
+    "other_file": 170,
+    "n": 480,
+    "precision_ceiling": 0.158
+   }
+  },
+  "vector-only+T2": {
+   "label": "Vector only + Tier 2",
+   "n_gold": 76,
+   "first_loss": {
+    "prior": 6,
+    "lanes": 6,
+    "rrf": 2,
+    "top20": 8,
+    "tier2": 3,
+    "merge": 0,
+    "selected": 51
+   },
+   "lanes": {
+    "reachable": 70,
+    "dense": 13,
+    "bm25": 5,
+    "both": 46,
+    "neither": 6,
+    "dense_deep_rank_median": 7.5,
+    "bm25_deep_rank_median": 24,
+    "dense_not_in_top3000": 0,
+    "bm25_not_in_top3000": 5
+   },
+   "rerank": {
+    "rrf_top20": 50,
+    "live_top20": 54,
+    "rescued": 6,
+    "pushed_out": 2
+   },
+   "budget": {
+    "rrf_top50": 55,
+    "rrf_top100": 62,
+    "union_top20": 54
+   },
+   "selection": {
+    "gold": 51,
+    "context": 0,
+    "near_gold": 37,
+    "gold_file": 213,
+    "other_file": 109,
+    "n": 410,
+    "precision_ceiling": 0.198
+   }
+  }
+ }
+}

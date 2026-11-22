@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-s12",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich Deutsches Volkstum der 1810er Jahre mit seinem Vergleich von Spitzbergen und Tahiti und die Natürliche Schöpfungsgeschichte der 1860er Jahre bei menschlicher Verschiedenheit: Ablehnung eines Mustervolks oder Einteilung in wollhaarige und schlichthaarige Menschenarten?",
+ "steps": [
+  {
+   "question": "Wie ordnet Jahns Deutsches Volkstum die sozialen und kulturellen Systeme verschiedener Völker und das individuelle Handeln im kollektiven Leben, wenn er ein allgemeines Mustervolk ablehnt?",
+   "answer": "Deutsches Volkstum weist ein allgemeines Mustervolk zurück. Spitzbergen und Tahiti veranschaulichen verschiedene Umweltbedingungen.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Nur wer Spitzbergen zu einem Tahiti erwärmt, die Sahara zu einem Ägypten gewässert, das Mohrenland zu einem Ionien gekühlt, und die Firnen aller Hochgebürge zu Wonnegärten befruchtet hätte -- möchte denken, ein Mustervolk für alle übrigen zur Nachahmung zu verordnen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "ein Mustervolk für alle übrigen zur Nachahmung zu verordnen."
+    }
+   ],
+   "constraints": [
+    [
+     "Mustervolk"
+    ],
+    [
+     "Spitzbergen"
+    ],
+    [
+     "Tahiti"
+    ]
+   ]
+  },
+  {
+   "question": "Welches hierarchische Ordnungssystem der naturkundlichen Erkenntnis entwickelt Haeckels Natürliche Schöpfungsgeschichte bei der Klassifikation von Menschenarten und Menschengruppen?",
+   "answer": "Die Schöpfungsgeschichte unterscheidet Gruppen unter anderem nach Haarbildung. Sie behauptet eine Hierarchie unterschiedlicher Entwicklungsstufen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "nach der Haarbildung als zwei große Hauptgruppen Wollhaarige (Ulotriches) und Schlichthaarige (Lissotriches) unterscheiden."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Im Allgemeinen stehen die wollhaarigen und die schiefzähnigen Menschen auf einer viel tieferen Entwickelungsstufe, und den Affen viel näher, als die schlichthaarigen und die geradzähnigen Menschen."
+    }
+   ],
+   "constraints": [
+    [
+     "Menschenarten"
+    ],
+    [
+     "wollhaarig"
+    ],
+    [
+     "schlichthaarig"
+    ]
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich Deutsches Volkstum der 1810er Jahre mit seinem Vergleich von Spitzbergen und Tahiti und die Natürliche Schöpfungsgeschichte der 1860er Jahre bei menschlicher Verschiedenheit: Ablehnung eines Mustervolks oder Einteilung in wollhaarige und schlichthaarige Menschenarten?",
+   "answer": "Die Schriften entwickeln damit verschiedene Ordnungsvorstellungen: die Zurückweisung eines überall passenden gesellschaftlichen Musters und eine naturkundlich beanspruchte Rangordnung von Menschengruppen.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Deutsches Volkstum der 1810er Jahre lehnt es ab, ein einziges Mustervolk für alle anderen zur Nachahmung zu verordnen [1]. Der Vergleich von Spitzbergen und Tahiti begründet dies mit unterschiedlichen Umweltbedingungen und der Verschiedenheit menschlicher Lebensformen [1]. Die Natürliche Schöpfungsgeschichte der 1860er Jahre teilt Menschen dagegen nach körperlichen Merkmalen ein, unter anderem in wollhaarige und schlichthaarige Gruppen [2]. Ihre Darstellung verbindet diese Kategorien ausdrücklich mit behaupteten unterschiedlichen Entwicklungsstufen und einer hierarchischen Einordnung [2]. Die Schriften entwickeln damit verschiedene Ordnungsvorstellungen: die Zurückweisung eines überall passenden gesellschaftlichen Musters und eine naturkundlich beanspruchte Rangordnung von Menschengruppen [1][2].",
+ "key_points": [
+  {
+   "point": "Deutsches Volkstum weist ein allgemeines Mustervolk zurück.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spitzbergen und Tahiti veranschaulichen verschiedene Umweltbedingungen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Schöpfungsgeschichte unterscheidet Gruppen unter anderem nach Haarbildung.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Sie behauptet eine Hierarchie unterschiedlicher Entwicklungsstufen.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Ordnung menschlicher Verschiedenheit: Ablehnung eines Mustervolks und hierarchische naturkundliche Klassifikation",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

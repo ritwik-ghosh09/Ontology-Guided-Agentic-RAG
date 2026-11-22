@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "criminality-and-legal-systems__1_criminal-law-principles",
+   "side": "sibling",
+   "seeds": [
+    "criminality-and-legal-systems"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 4,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "criminality-and-legal-systems__2_historical-criminology-of-secret-languages",
+   "side": "sibling",
+   "seeds": [
+    "criminality-and-legal-systems"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "780fdce8eaf461168d8133cae89acf7b"
+}

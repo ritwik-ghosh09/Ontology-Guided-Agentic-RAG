@@ -1,0 +1,52 @@
+{
+ "slot_id": "x-l44",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "christian-theology__1_lutheran-theology",
+  "moral-and-religious-instruction__3_christian-theology"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Christi Wehe über Chorazin und Bethsaida und sein Wort, es werde Tyrus und Sidon erträglicher ergehen (Matthäus 11)",
+ "anchor_terms": [
+  [
+   "Tyro",
+   "Tyri",
+   "Tyrus"
+  ],
+  [
+   "Sidon",
+   "Sydon"
+  ],
+  [
+   "Chorazin",
+   "Chorazim"
+  ],
+  [
+   "Bethsaida"
+  ]
+ ],
+ "linking_entity": "Matthäus 11: Tyrus und Sidon, Chorazin und Bethsaida",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "christian-theology__1_lutheran-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/schottel_hoelle_1676.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__1_lutheran-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md#38"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/schottel_hoelle_1676.md#398"
+  ]
+ }
+}

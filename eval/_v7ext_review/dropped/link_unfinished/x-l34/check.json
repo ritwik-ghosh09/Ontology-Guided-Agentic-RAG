@@ -1,0 +1,54 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+   "side": "source",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "physical-sciences__0_electrical-phenomena-and-technology",
+   "side": "target",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 3,
+   "file_rank": 8,
+   "n_files": 9,
+   "parent_mass": 0.0431,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": [
+   "dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#376"
+  ]
+ },
+ "problems": [
+  "Der letzte Schritt führt die Teilantworten zusammen ('doc': null, ohne Evidenz).",
+  "step 1: constraint ['Silber'] is not stated in the question",
+  "step 2: constraint ['Spektrum'] is not stated in the question",
+  "step 2 (target): document rank 8/9 in its sub-theme (shortlist 5)",
+  "step 2: 1 other chunks carry all its constraints: ['dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#376']"
+ ],
+ "fingerprint": "cc127fc0ec64c65b63b358168b722ddf"
+}

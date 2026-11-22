@@ -1,0 +1,103 @@
+{
+ "slot_id": "x-s02",
+ "reasoning_type": "fan-in",
+ "question": "Wie verbinden die Meldungen zum spanischen Bürgerkrieg die Vorbereitung der Belagerung Morellas durch Spital, Backöfen und Straßenbau in Monroyo mit dem Belagerungspark samt Wurfgeschütz und der Gefährdung durch Typhus?",
+ "steps": [
+  {
+   "question": "Welche politischen, militärischen und kulturellen Ereignisse schildert die periodische Jahresübersicht der Augsburger Allgemeinen Zeitung bei den Vorbereitungen auf die Belagerung Morellas und den Versorgungsarbeiten in Monroyo?",
+   "answer": "Vor Morella wird noch der Fall Cantaviejas abgewartet. Spital, Backöfen und Straßenbau bereiten die Operation in Monroyo vor.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Man möchte zuvor noch den Fall von Cantavieja abwarten, den man für nahe bevorstehend hält."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Ein Spital für Verwundete wird hergerichtet; im Inneren der in Trümmern liegenden Kirche hat man Backöfen gebaut und an Herstellung der Straße nach Morella wird gearbeitet."
+    }
+   ],
+   "constraints": [
+    [
+     "Monroyo"
+    ],
+    [
+     "Spital"
+    ],
+    [
+     "Backöfen"
+    ],
+    [
+     "Straße",
+     "Straßenbau"
+    ]
+   ]
+  },
+  {
+   "question": "Wie fasst die spanienbezogene periodische Übersicht militärische Vorgänge, politische Debatten und diplomatische Vermittlungen in Europa zusammen, darunter die Belagerungsanstalten und den Typhus im spanischen Bürgerkrieg?",
+   "answer": "Geschütz, Wurfgeschütz, Munition und Lebensmittel sollen zur Armee gelangen. Typhus setzt einen Brigadier außer Gefecht und bedroht weitere Soldaten.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Espartero fährt in seinen Belagerungsanstalten fort."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Der brave Brigadier Zurbano liegt am Typhus danieder, und soll wie es heißt nach Alcaniz, wo nicht nach Saragossa gebracht werden."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Dasselbe Übel hatte in den letzten Tagen mehrere Soldaten weggerafft, und man fürchtete sein weiteres Umsichgreifen."
+    }
+   ],
+   "constraints": [
+    [
+     "Belagerungspark"
+    ],
+    [
+     "Wurfgeschütz"
+    ],
+    [
+     "Typhus"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verbinden die Meldungen zum spanischen Bürgerkrieg die Vorbereitung der Belagerung Morellas durch Spital, Backöfen und Straßenbau in Monroyo mit dem Belagerungspark samt Wurfgeschütz und der Gefährdung durch Typhus?",
+   "answer": "Die Verbindung von Infrastrukturbau, Materialtransport und Krankheitsmeldungen macht die logistischen und gesundheitlichen Voraussetzungen der Belagerungsoperation deutlich.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die erste Meldung erklärt, vor der Belagerung Morellas solle noch der erwartete Fall von Cantavieja abgewartet werden [1]. In Monroyo würden inzwischen ein Spital für Verwundete eingerichtet, Backöfen in einer zerstörten Kirche gebaut und die Straße nach Morella hergestellt [1]. Die andere Meldung beschreibt den Belagerungspark mit Geschützen, Wurfgeschütz, Munition und Lebensmitteln sowie den vorgesehenen Transport von Vorräten nach Monroyo [2]. Gleichzeitig meldet sie die Typhuserkrankung des Brigadiers Zurbano, Todesfälle unter Soldaten und die Furcht vor weiterer Ausbreitung [2]. Die Verbindung von Infrastrukturbau, Materialtransport und Krankheitsmeldungen macht die logistischen und gesundheitlichen Voraussetzungen der Belagerungsoperation deutlich [1][2].",
+ "key_points": [
+  {
+   "point": "Vor Morella wird noch der Fall Cantaviejas abgewartet.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spital, Backöfen und Straßenbau bereiten die Operation in Monroyo vor.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Geschütz, Wurfgeschütz, Munition und Lebensmittel sollen zur Armee gelangen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Typhus setzt einen Brigadier außer Gefecht und bedroht weitere Soldaten.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Vorbereitung der Belagerung Morellas: Infrastruktur in Monroyo, Geschütztransport und Typhus in der Armee",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

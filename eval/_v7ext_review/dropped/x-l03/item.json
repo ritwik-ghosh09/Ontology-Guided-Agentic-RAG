@@ -1,0 +1,115 @@
+{
+ "slot_id": "x-l03",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich Kants Kritik aus den 1780er Jahren am ersten Paralogismus der rationalen Psychologie, der vom Ich als dem logischen Subjekt des Denkens auf die Seele als Substanz schließt, von der Bewertung dieses Paralogismus in den 1820er Jahren, die Kants Begriff des Ich für verfehlt hält und sich auf Fichte beruft?",
+ "answer": "Kant gibt den ersten Paralogismus der reinen Psychologie als Schluss wieder, nach dem ich als denkendes Wesen das Subjekt aller meiner möglichen Urteile und folglich als Seele Substanz sei [1]. Dagegen wendet er ein, dass reine Kategorien wie die der Substanz ohne untergelegte Anschauung an sich selbst keine objektive Bedeutung haben [1]. Der Schluss gebe deshalb das beständige logische Subjekt des Denkens für die Erkenntnis des realen Subjekts der Inhärenz aus, von dem wir außer der logischen Bedeutung des Ich keine Kenntnis haben [1]. Die «Psychologie als Wissenschaft, gegründet auf Erfahrung, Metaphysik und Mathematik» von 1824 hält Kant dagegen vor, er schiebe die Schuld des Irrtums der rationalen Psychologie auf einen Paralogismus, der schwerlich einen der sorgfältigeren Denker täuschen könne [2]. Mit der Angabe eines Paralogismus, dessen sich niemand schuldig mache, sei nichts gewonnen, zumal Kant den Begriff des Ich nicht richtig gefasst habe [3]. Für die Untersuchung dieses Begriffs würdigt die Schrift ausdrücklich das Verdienst Fichtes, der ihr den Weg gewiesen habe [3]. Während Kant im Paralogismus also den Fehlschluss sieht, der eine vermeintliche Einsicht in die Seele als Substanz erzeugt, gilt er in den 1820er Jahren als ein Fehlschluss, den kein sorgfältiger Denker begeht, und der Mangel wird in Kants eigenem Begriff des Ich gesucht [1][2][3].",
+ "steps": [
+  {
+   "question": "Wie kritisiert Kant in den 1780er Jahren den ersten Paralogismus der rationalen Psychologie, der vom Ich als dem logischen Subjekt des Denkens auf die Seele als Substanz schließt?",
+   "answer": "Der Schluss lautet: Ich bin als denkendes Wesen das absolute Subjekt aller meiner Urteile, also Substanz. Kant hält dagegen, dass reine Kategorien wie die der Substanz ohne untergelegte Anschauung keine objektive Bedeutung haben und dass der Schluss das beständige logische Subjekt des Denkens für die Erkenntnis des realen Subjekts der Inhärenz ausgibt.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Also bin ich, als denkend Wesen (Seele), Substanz."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "daß reine Kategorien (und unter diesen auch die der Substanz) an sich selbst gar keine objektive Bedeutung haben, wo ihnen nicht eine Anschauung untergelegt ist"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "indem er das beständige logische Subjekt des Denkens, vor die Erkenntnis des realen Subjekts der Inhärenz ausgibt"
+    }
+   ],
+   "constraints": [
+    "Paralogism",
+    [
+     "rationale Psychologie",
+     "rationalen Psychologie"
+    ],
+    [
+     "logische Subjekt",
+     "logischen Subjekt"
+    ]
+   ]
+  },
+  {
+   "question": "Wie bewertet eine Schrift der 1820er Jahre, die sich auf Fichte beruft, Kants Rückführung des Irrtums der rationalen Psychologie auf einen Paralogismus, und was hält sie Kants Begriff des Ich vor?",
+   "answer": "Kant schiebe die Schuld des Irrtums der rationalen Psychologie auf einen Paralogismus, der schwerlich einen sorgfältigen Denker täuschen könne und dessen sich niemand schuldig mache, so dass mit seiner Angabe nichts gewonnen sei; Kant habe den Begriff des Ich nicht richtig gefasst, und Fichte habe auf den Weg seiner Untersuchung geholfen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "So nun auch schiebt er die Schuld des Irrtums in der rationalen Psychologie auf einen Paralogismus, der wohl schwerlich fähig sein oder gewesen sein möchte, irgend Jemanden unter den besseren und sorgfältigeren Denkern zu täuschen."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Mit der Angabe eines Paralogismus aber, dessen sich Niemand schuldig macht, ist hier gar nichts gewonnen"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Es kann gar nicht zugegeben werden, dass Kant den Begriff des Ich richtig gefaßt habe."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Dieser Begriff ist der Anfangspunkt einer weitläufigen Untersuchung, auf deren Bahn uns Fichte geholfen hat"
+    }
+   ],
+   "constraints": [
+    "Paralogism",
+    "Fichte",
+    [
+     "Begriff des Ich"
+    ]
+   ]
+  },
+  {
+   "question": "Worin unterscheiden sich die Bewertungen des Paralogismus aus den 1780er und aus den 1820er Jahren?",
+   "answer": "In den 1780er Jahren ist der Paralogismus der Fehlschluss der rationalen Psychologie, der das logische Subjekt des Denkens für eine erkannte Substanz ausgibt; in den 1820er Jahren gilt er als ein Fehlschluss, den kein sorgfältiger Denker begeht, so dass Kants Kritik nichts gewinnt und der Fehler bei Kants eigenem Begriff des Ich liegt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "common_topic": "Kants Paralogismus der rationalen Psychologie und seine spätere Kritik",
+ "person_names": [
+  "Kant",
+  "Fichte"
+ ],
+ "rationale": "The strong RELATES_TO link from systematic philosophy to the theoretical psychology of mind and soul is crossed by one concept-event: Kant's Paralogism of substantiality (Ich as logical subject → soul as substance), which the later psychology takes up and rejects, invoking Fichte; the target side is reached only through the Paralogism, Fichte and the Ich concept, never by its title or author.",
+ "key_points": [
+  {
+   "point": "Erster Paralogismus bei Kant: Ich als Subjekt aller meiner Urteile, also die Seele als Substanz",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Kant: die reine Kategorie der Substanz hat ohne Anschauung keine objektive Bedeutung; der Schluss gibt das logische Subjekt des Denkens für die Erkenntnis eines realen Subjekts aus",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "1820er Jahre: der Paralogismus täuscht keinen sorgfältigen Denker, niemand macht sich seiner schuldig, seine Angabe gewinnt nichts",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "1820er Jahre: Kant habe den Begriff des Ich nicht richtig gefasst; Fichte habe die Untersuchung dieses Begriffs vorangebracht",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Gegensatz: Kant verortet den Fehler im Schluss der rationalen Psychologie, die spätere Kritik in Kants eigenem Ich-Begriff",
+   "cites": [
+    1,
+    2,
+    3
+   ]
+  }
+ ]
+}

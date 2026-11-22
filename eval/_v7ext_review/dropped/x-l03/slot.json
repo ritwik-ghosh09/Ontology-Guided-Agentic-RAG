@@ -1,0 +1,49 @@
+{
+ "slot_id": "x-l03",
+ "mode": "link",
+ "parents": [
+  "systematic-philosophy",
+  "theoretical-psychology-of-mind-and-soul"
+ ],
+ "children": [
+  "systematic-philosophy__1_theory-of-knowledge",
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Kants Rückführung des Irrtums der rationalen Psychologie auf einen Paralogismus (Ich als Subjekt → Seele als Substanz) und dessen spätere Kritik",
+ "anchor_terms": [
+  "Paralogism",
+  [
+   "rationale Psychologie",
+   "rationalen Psychologie"
+  ],
+  "Substanz",
+  [
+   "Ich denke",
+   "Begriff des Ich"
+  ]
+ ],
+ "min_anchors": 2,
+ "linking_entity": "Paralogismus der rationalen Psychologie",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "systematic-philosophy__1_theory-of-knowledge": [
+   "dta_corpus/Wissenschaft/philosophie/kant_rvernunft_1781.md"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md",
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "systematic-philosophy__1_theory-of-knowledge": [
+   "dta_corpus/Wissenschaft/philosophie/kant_rvernunft_1781.md#29"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#111",
+   "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#114"
+  ]
+ }
+}

@@ -1,0 +1,139 @@
+{
+  "graph_version": "v3_2",
+  "description": "v3_2 meta-theme ontology snapshot — full reconstruction source for Neo4j AuraDB (Stage 15 load).",
+  "created_at": "2026-10-04T22:39:39+00:00",
+  "node_artifact": "v3_nodes.json",
+  "edge_artifact": "causal_edges.json",
+  "n_nodes": 243,
+  "n_edges": 14,
+  "n_hierarchy_edges": 177,
+  "relation_histogram": {
+    "INFLUENCES": 4,
+    "ENABLES": 8,
+    "PRECONDITION_OF": 2
+  },
+  "edge_strength_histogram": {
+    "strong": 8,
+    "standard": 3,
+    "weak": 3
+  },
+  "edge_properties": [
+    "agreement_score",
+    "arbitration",
+    "asserted_by",
+    "co_peak_decades",
+    "confidence",
+    "confirmed_by",
+    "corroborated",
+    "decade_overlap",
+    "direction_stability",
+    "edge_strength",
+    "granger_p",
+    "judge_agreements",
+    "judge_relations",
+    "judges",
+    "n_samples",
+    "pair_id",
+    "peak_lag_years",
+    "rationale",
+    "relation",
+    "relation_agreed",
+    "shared_decades",
+    "source",
+    "source_peak_decade",
+    "support_ab",
+    "support_ba",
+    "target",
+    "target_peak_decade",
+    "temporal_check"
+  ],
+  "n_edge_touched_nodes": 19,
+  "provenance": {
+    "corpus_hash": "5547acee3962b857",
+    "embedding_variant": "description_v2",
+    "embed_model": "jinaai/jina-embeddings-v3",
+    "cluster_method": "hdbscan-intra-mesh",
+    "label_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "nli_model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "pipeline_version": "3.0",
+    "generated_at": "2026-08-31T04:45:23+00:00"
+  },
+  "artifacts": {
+    "arbitration_raw.json": {
+      "sha256": "e5395caabddfe27979e6ac175a12a35862c914b3e5384fb5abdb830623758b07",
+      "bytes": 85974
+    },
+    "candidate_pairs.json": {
+      "sha256": "f0193f5ee44d79f37e84df27e977bb84f777d87c50107fed99b6d348470c31ac",
+      "bytes": 113620
+    },
+    "causal_edges.json": {
+      "sha256": "919067a6bdba092b07ac2a8ba00407d2b0452b2b492db60e72e7543425f35bcb",
+      "bytes": 19954
+    },
+    "child_meshes.json": {
+      "sha256": "789fcb1f468ac753b3673266ce1f4abc2731bf8492ca233675ddcf17c33f3c7d",
+      "bytes": 339424
+    },
+    "child_report.json": {
+      "sha256": "fed82f264cc30ffa129047a3267a26c2bb0bc23006691ce2a3263f1dbec158e1",
+      "bytes": 2305
+    },
+    "child_themes.json": {
+      "sha256": "136652674eee6e8ca83dfcd90dcb0250d2fefd33a3a14e3aad6cd6ac98b7dfca",
+      "bytes": 1957731
+    },
+    "concepts.json": {
+      "sha256": "13e1558664e197201b949f7d441369746a9c2eac17ee3d50c96b18168bf4c7ff",
+      "bytes": 2667399
+    },
+    "granger_report.json": {
+      "sha256": "f967616f3f93e27d914a292d5372c40b89ae16ed1d46d2c2d35da586ea5203e5",
+      "bytes": 30543
+    },
+    "judges/muse-glimmer-30b/arbitration_raw.json": {
+      "sha256": "c01192255e8396b75aaf36f5c9dffa4be51d751e608df1983d24d58e5bb8438b",
+      "bytes": 802073
+    },
+    "judges/nemotron-3-super-120b-a12b/arbitration_raw.json": {
+      "sha256": "cd0f054076e608d27975a9a3542199cc689bfd5e64feecd28482461f98038f1e",
+      "bytes": 1037030
+    },
+    "labeled_concepts.json": {
+      "sha256": "85f1e8be71517020ebc2d0d2c840f144fd5c925af565d4b7e99a5857eaebb86e",
+      "bytes": 3087581
+    },
+    "merged_concepts.json": {
+      "sha256": "cf66f8833485ffdcbe7893858eecaea1021ff604a600350b27d24fcbf6066e5f",
+      "bytes": 557738
+    },
+    "meta_theme_nodes.json": {
+      "sha256": "1a7ef3d92a92e24b8a5d9e2f60c8d011af49e415cbb94c909e906010611dc379",
+      "bytes": 981676
+    },
+    "nli_report.json": {
+      "sha256": "d58804d26feeaeaca8fd8248b9919a528abfa77680ba6bd187bcbf321fadd2da",
+      "bytes": 408310
+    },
+    "rearbitration.json": {
+      "sha256": "dc00269ed6cb1cc8a0ba1893de2c9c10c71e157f3926d5445bf72e90ebc707d2",
+      "bytes": 373
+    },
+    "temporal_veto.json": {
+      "sha256": "c54c41164220f0a6f6782acc83e6e50ad21e9b8a16b58ecfe9823b555d475973",
+      "bytes": 46039
+    },
+    "v3_nodes.json": {
+      "sha256": "880cf029021f42fbdb50ebfdf535b580ce6827adbefd83c7da6671ca6cd75574",
+      "bytes": 2899512
+    },
+    "manifest.json": {
+      "sha256": "f496b9da08e8c41962c676f1d605cd179ede9a57e483ee53f19d1d7fcee87c8c",
+      "bytes": 4355
+    }
+  },
+  "reconstruction": {
+    "command": ".venv/bin/python -m visualization.concept_pipeline.load_neo4j --wipe --from out/v3_2 --nodes v3_nodes.json",
+    "note": "Loads the snapshot's nodes artifact (v3+: v3_nodes.json = parents + granular children; v2: meta_theme_nodes.json) + causal_edges.json; all other files are audit/provenance only."
+  }
+}

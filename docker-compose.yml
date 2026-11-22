@@ -8,6 +8,18 @@ services:
       - ./qdrant_storage:/qdrant/storage
     restart: unless-stopped
 
+  # Layer-2 raw-chunk index (2026-10-18): `chunks_raw`, built by
+  # ingestion/ingest_raw_chunks.py; the pipeline reads it via L2_QDRANT_URL
+  # (default http://127.0.0.1:6343). Layer 1 / ontology stay on Qdrant Cloud.
+  qdrant-l2:
+    image: qdrant/qdrant:v1.19.0
+    ports:
+      - "127.0.0.1:6343:6333"
+      - "127.0.0.1:6344:6334"
+    volumes:
+      - ./qdrant_l2_storage:/qdrant/storage
+    restart: unless-stopped
+
   app:
     build: .
     ports:

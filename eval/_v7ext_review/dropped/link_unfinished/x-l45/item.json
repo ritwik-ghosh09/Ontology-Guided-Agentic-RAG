@@ -1,0 +1,131 @@
+{
+ "slot_id": "x-l45",
+ "reasoning_type": "inference",
+ "question": "Wie begründen die Bedenken über die Ehe der Livia mit Verres trotz Scheidebrief aus Christi Worten und 1. Korinther 7, dass Verres' Heirat das Eheband brach, und wie folgert eine spätere Betrachtung aus Paulus' Verbot der Scheidung wegen des Unglaubens und aus Selden, was das als Hurerei übersetzte Wort meint?",
+ "steps": [
+  {
+   "question": "Wie begründen die Bedenken, ein theologisches Gutachten zu kirchlicher Praxis und moralischen Normen der Ehe, über Livia und Verres trotz Scheidebrief aus Christi Worten und 1. Korinther 7, dass Verres' anderweitige Heirat das Eheband brach, Livia aber nicht ohne Weiteres wieder heiraten durfte?",
+   "answer": "Nach rechtmäßiger Ehescheidung ist nach der Schrift eine andere Heirat vergönnt; Paulus sagt 1. Kor. 7, 15, der Bruder oder die Schwester sei in solchen Fällen nicht gefangen. Weder die üble Behandlung noch der Betrug, der Verdacht des Ehebruchs, der Scheidebrief oder das Auseinanderziehen lösten das Band, sondern Verres' anderweitige Heirat, die einen freventlichen Ehebruch enthielt, denn der Ehebruch scheidet nach Christi Worten. Wieder heiraten durfte Livia dennoch nicht, weil die Ehe vor dem Gesetz erst nach dem richterlichen Ausspruch als geschieden gilt.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Livia"
+    ],
+    [
+     "Verre"
+    ],
+    [
+     "Scheidebrief"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Daß aber nach rechtmäßiger Ehescheidung wieder ander wertliche Heirat vergönnet worden/ ist aus der Schrift bekanntlich."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Wie sagte er denn 1. Cor. 7/ 15. Es sei der Bruder oder Schwester nicht gefangen in solchen fällen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Sondern das eheliche band/ zwischen Verre und Livia ist gebrochen worden/ durch Verris ander wertlichen Heirat/ welcher einen freventlichen Ehebruch in sich gefasst"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Weil wir im vorigen gesehen/ daß der Ehebruch nach Christi Worten scheide"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Ob Livia dadurch wiederum macht bekommen zu heiraten? Hierauf antworte ich mit nein."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so wird die ehe nicht vor geschieden geachtet/ bis der richterliche Ausbruch drüber geschehen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Noch 4. wägendes gegebenen Scheidebriefs/ welcher allerdings wichtig"
+    }
+   ]
+  },
+  {
+   "question": "Wie folgert eine Betrachtung über die weise Absicht Gottes bei der Ehe aus Paulus' Verbot der Scheidung wegen des Unglaubens und aus Seldens Einräumung, was Christus mit dem als Hurerei übersetzten Wort meinte?",
+   "answer": "Da Paulus 1. Kor. 7, 12–13 nicht will, dass sich ein Ehegatte vom anderen wegen des Unglaubens scheidet, und Paulus nichts lehrt, was die Lehre Christi aufhebt, hat Christus das als Hurerei übersetzte Wort im engeren Verstand genommen: Nur die Unzucht mit einem Fremden ist eine rechtmäßige Ursache der Ehescheidung, nicht andere schändliche Dinge wie die Abgötterei.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Selden"
+    ],
+    [
+     "Hurerei"
+    ],
+    [
+     "Unglauben"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Niemand solle seine Frau von sich stoßen, es sei denn, daß sie des Ehebruchs schuldig."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Wir glauben daher, daß auch der Heiland nur die Unzucht mit einem Fremden hier als eine rechtmässige Ursache einer Ehescheidung angeben wollen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Selden muß selber eingestehen, daß, wenn die Juden das hier befindliche griechische Wort, oder dessen gleichgeltende Hebräische und Syrische Worte in weitläuftigem Verstande nehmen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Nun aber will ja Paulus nicht haben, daß sich ein Ehegatte von dem anderen wegen des Unglaubens scheiden soll, 1 Cor. Cap. 7. v. 12. 13."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "so erhellet daraus, daß Christus dasjenige Wort, so im obigen Spruche durch Hurerei übersetzt ist, in engeren Verstande genommen, und darunter bloß Unzucht verstanden haben."
+    }
+   ]
+  },
+  {
+   "question": "Wie verhalten sich beide Auslegungen von 1. Korinther 7 zu Christi Ausnahme des Ehebruchs?",
+   "answer": "Beide halten an Christi Wort fest, dass der Ehebruch die Ehe scheidet, und lesen 1. Korinther 7 als Bestätigung, dass Paulus Christi Lehre nicht aufhebt: Die Bedenken folgern aus Vers 15, dass menschliche Bosheit das Band so brechen kann, dass der unschuldige Teil nicht mehr gebunden ist, die spätere Betrachtung aus den Versen 12–13, dass der Scheidungsgrund eng auf die Unzucht begrenzt bleibt."
+  }
+ ],
+ "answer": "Die Bedenken stützen sich darauf, dass nach rechtmäßiger Ehescheidung nach der Schrift eine andere Heirat vergönnt ist, und auf Paulus, der 1. Kor. 7, 15 sagt, der Bruder oder die Schwester sei in solchen Fällen nicht gefangen [1]. Weder die üble Behandlung, der Betrug, der unbewiesene Verdacht des Ehebruchs noch der Scheidebrief hätten das Band zwischen Livia und Verres gelöst, sondern Verres' anderweitige Heirat, die einen freventlichen Ehebruch enthielt, weil der Ehebruch nach Christi Worten scheidet [1]. Wieder heiraten durfte Livia dennoch nicht ohne Weiteres, denn vor dem Gesetz gilt die Ehe erst nach dem richterlichen Ausspruch als geschieden [1]. Die spätere Betrachtung folgert aus 1. Kor. 7, 12–13, wo Paulus nicht will, dass sich ein Ehegatte vom anderen wegen des Unglaubens scheidet, dass Christus das als Hurerei übersetzte Wort im engeren Verstand gebraucht habe, zumal Selden selbst einräume, dass das Wort im weiten Verstand der Juden vor allem die Abgötterei bezeichnen würde [2]. Da Paulus nichts lehre, was die Lehre Christi aufhebe, sei nur die Unzucht mit einem Fremden eine rechtmäßige Ursache der Ehescheidung, so wie niemand seine Frau verstoßen solle, es sei denn, sie sei des Ehebruchs schuldig [2]. Beide Auslegungen halten so an Christi Ausnahme des Ehebruchs fest und lesen 1. Korinther 7 als Bestätigung, nicht als Erweiterung dieser Ausnahme [1][2].",
+ "key_points": [
+  {
+   "point": "Bedenken: Nach rechtmäßiger Scheidung ist eine andere Heirat vergönnt; 1. Kor. 7, 15: Bruder oder Schwester sind nicht gefangen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Das Band zwischen Livia und Verres brach erst Verres' anderweitige Heirat als Ehebruch, denn der Ehebruch scheidet nach Christi Worten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Livia durfte nicht ohne Weiteres wieder heiraten: Vor dem Gesetz gilt die Ehe erst nach richterlichem Ausspruch als geschieden.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Betrachtung: Paulus verbietet die Scheidung wegen des Unglaubens (1. Kor. 7, 12–13).",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Daher meinte Christus mit „Hurerei“ bloß die Unzucht mit einem Fremden als rechtmäßigen Scheidungsgrund.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Ehescheidung wegen Ehebruchs nach Christi Worten und 1. Korinther 7",
+ "rationale": "The Lutheran theological opinion (source side) applies Christ's word that adultery dissolves marriage and 1 Corinthians 7 to the case of Livia and Verres; the later systematic reflection on God's purposes (target side) argues from 1 Corinthians 7 that Christ's exception means only adultery, so the doctrine on divorce passes into moral instruction along the INFLUENCES link; the target is reached only through the doctrine.",
+ "person_names": []
+}

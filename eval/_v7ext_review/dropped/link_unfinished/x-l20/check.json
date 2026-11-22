@@ -1,0 +1,52 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "state-affairs-compilation__0_state-proceedings-compilation",
+   "side": "source",
+   "seeds": [
+    "state-affairs-compilation"
+   ],
+   "direction": "none",
+   "def_rank": 74,
+   "sib_rank": 3,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 19
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "bavarian-political-chronicle__0_political-journalism-in-bavaria",
+   "side": "target",
+   "seeds": [
+    "state-affairs-compilation"
+   ],
+   "direction": "none",
+   "def_rank": 14,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 4,
+   "file_rank": 7,
+   "n_files": 20,
+   "parent_mass": 0.0376,
+   "vec_rank": 43
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "Die Gesamtfrage nennt die Brücke „Haftung der Gefangenen“ — beschreibe sie nur über die Angaben aus Schritt 1, sonst ist Schritt 1 überflüssig.",
+  "step 1 (source): sub-theme definition rank 74/191 (> 25)",
+  "step 1 (source): sub-theme rank 3/3 among its siblings",
+  "step 1 (source): parent vector rank 19 (> 10)",
+  "step 2 (target): document rank 7/20 in its sub-theme (shortlist 5)"
+ ],
+ "fingerprint": "9911301b777612fb0b55f0482043cc95"
+}

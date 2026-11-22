@@ -1,0 +1,645 @@
+{
+  "generated_at": "2026-10-18T17:36:40+00:00",
+  "pipeline_version": "4.2",
+  "judge": "claude-opus-5-5",
+  "stage": "K2-assemble",
+  "rules": {
+    "child_min_members": 3,
+    "noise_ceiling": 0.4,
+    "largest_child_share_v3_guard": "<= 0.6 (reported, not enforced)",
+    "bases": [
+      "hdbscan+content",
+      "content+cosine"
+    ],
+    "hdbscan_separation_min": 0.5,
+    "nli": "mDeBERTa C4 gate: share of members with p_ent > 0.5 >= 0.8 -> accepted, else kept_flagged",
+    "permutation_test": "statistic = mean within-child cosine of the assigned members, child sizes kept; exact over every split when there are at most 200,000 labelled splits, else 5000 random relabelings (seed 0); rank = place of the chosen split among all distinct splits"
+  },
+  "summary": {
+    "parents": 7,
+    "new_children": 14,
+    "statuses": {
+      "accepted": 14
+    },
+    "members_in_new_children": 72,
+    "unassigned": 12,
+    "n_parent_nodes": 66,
+    "n_child_nodes": 191,
+    "n_members_in_children": 2412,
+    "leaf_parents": 0,
+    "single_theme_parents": 0,
+    "split_parents": 59,
+    "claude_split_parents": 7,
+    "parents_without_children": 0
+  },
+  "parents": {
+    "systematic-philosophy": {
+      "concept": "Systematic Philosophy",
+      "v3_status": "single_theme",
+      "n_members": 12,
+      "n_children": 2,
+      "n_unassigned": 0,
+      "unassigned_share": 0.0,
+      "largest_child_share": 0.5833,
+      "largest_child_guard_v3": true,
+      "mean_cosine": 0.3777,
+      "within_child_cosine": 0.4086,
+      "permutation_p": 0.0379,
+      "permutation_test": "exact",
+      "rank": 30,
+      "n_partitions": 792,
+      "rationale": "The six L1 runs keep all twelve works in one cluster (co-association 0.67-1.0 between every two members), so HDBSCAN offers no sub-structure. The parent definition names knowledge, logic and metaphysics, and the works divide along that line: treatises on logic and the first concepts, and inquiries into the conditions and limits of knowledge. The split is checked against the whitened cosine structure with the exact test over all 7 + 5 splits.",
+      "children": [
+        {
+          "concept_id": "systematic-philosophy__0_logic-and-ontology",
+          "concept": "Logic and Ontology",
+          "concept_de": "Logik und Ontologie",
+          "basis": "content+cosine",
+          "n_members": 7,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Wissenschaft/philosophie/frege_sinn_1892.md": 0.9043,
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md": 0.9714,
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik0102_1813.md": 0.8667,
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md": 0.9862,
+            "dta_corpus/Wissenschaft/philosophie/lambert_architectonic01_1771.md": 0.9979,
+            "dta_corpus/Wissenschaft/philosophie/lambert_organon01_1764.md": 0.9885,
+            "dta_corpus/Wissenschaft/philosophie/thomasius_ausuebungvernunfftlehre_1691.md": 0.981
+          },
+          "coherence": 0.7146,
+          "subsumption_mean": 0.5854,
+          "cosine_inside": 0.4291,
+          "cosine_to_rest": 0.3503,
+          "hdbscan_coassociation": 0.9523,
+          "hdbscan_coassociation_to_rest": 0.9428,
+          "hdbscan_separation": 0.0095,
+          "silhouette": 0.1149,
+          "members": [
+            "dta_corpus/Wissenschaft/philosophie/frege_sinn_1892.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik0102_1813.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md",
+            "dta_corpus/Wissenschaft/philosophie/lambert_architectonic01_1771.md",
+            "dta_corpus/Wissenschaft/philosophie/lambert_organon01_1764.md",
+            "dta_corpus/Wissenschaft/philosophie/thomasius_ausuebungvernunfftlehre_1691.md"
+          ],
+          "rationale": "Seven works whose subject is logic itself or the doctrine of first concepts: the Ausübung der Vernunftlehre (1691), Lambert's Neues Organon (1764) and Anlage zur Architektonik (1771), the three parts of Hegel's Wissenschaft der Logik (1812, 1813, 1816) and the 1892 Zeitschrift für Philosophie und philosophische Kritik volume with Frege's 'Über Sinn und Bedeutung'. The two Lambert works are each other's nearest members (0.62); next to them both is Hegel's subjective logic (0.57, 0.59), which is also the nearest member to the Zeitschrift volume (0.53)."
+        },
+        {
+          "concept_id": "systematic-philosophy__1_theory-of-knowledge",
+          "concept": "Theory of Knowledge",
+          "concept_de": "Erkenntnistheorie",
+          "basis": "content+cosine",
+          "n_members": 5,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Wissenschaft/philosophie/dubois_naturerkennen_1872.md": 0.9977,
+            "dta_corpus/Wissenschaft/philosophie/fichte_wissenschaftslehre_1794.md": 0.9435,
+            "dta_corpus/Wissenschaft/philosophie/hegel_phaenomenologie_1807.md": 0.8289,
+            "dta_corpus/Wissenschaft/philosophie/kant_rvernunft_1781.md": 0.9418,
+            "dta_corpus/Wissenschaft/philosophie/zeller_erkenntnistheorie_1862.md": 0.9989
+          },
+          "coherence": 0.7018,
+          "subsumption_mean": 0.4143,
+          "cosine_inside": 0.3657,
+          "cosine_to_rest": 0.3503,
+          "hdbscan_coassociation": 0.9332,
+          "hdbscan_coassociation_to_rest": 0.9428,
+          "hdbscan_separation": -0.0096,
+          "silhouette": 0.0221,
+          "members": [
+            "dta_corpus/Wissenschaft/philosophie/dubois_naturerkennen_1872.md",
+            "dta_corpus/Wissenschaft/philosophie/fichte_wissenschaftslehre_1794.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_phaenomenologie_1807.md",
+            "dta_corpus/Wissenschaft/philosophie/kant_rvernunft_1781.md",
+            "dta_corpus/Wissenschaft/philosophie/zeller_erkenntnistheorie_1862.md"
+          ],
+          "rationale": "Five works that ask how knowledge is possible and where it ends: the Kritik der reinen Vernunft, Fichte's Begriff der Wissenschaftslehre (the first principle of all knowledge), the Phänomenologie des Geistes (consciousness on its way to knowledge), Zeller's 1862 lecture that called for a return to Kant as Erkenntnistheorie, and Du Bois-Reymond's Grenzen des Naturerkennens. Kant and Du Bois-Reymond (0.47) and Fichte and Zeller (0.56) are the strongest links of their members outside Hegel's Logic."
+        }
+      ],
+      "unassigned": {}
+    },
+    "construction-and-technology": {
+      "concept": "Construction and Technology",
+      "v3_status": "single_theme",
+      "n_members": 12,
+      "n_children": 2,
+      "n_unassigned": 4,
+      "unassigned_share": 0.3333,
+      "largest_child_share": 0.3333,
+      "largest_child_guard_v3": true,
+      "mean_cosine": 0.0918,
+      "within_child_cosine": 0.2203,
+      "permutation_p": 0.0571,
+      "permutation_test": "exact",
+      "rank": 2,
+      "n_partitions": 35,
+      "rationale": "A mixed parent (mean member cosine 0.09) whose members the L1 runs leave as noise or spread over technical-handbooks, metallurgy and education clusters, so HDBSCAN offers no sub-structure. Eight works are about building or engineering and split along that line; four belong to other subjects and stay with the parent alone (4 of 12, below the 40 % ceiling).",
+      "children": [
+        {
+          "concept_id": "construction-and-technology__0_architecture-and-building",
+          "concept": "Architecture and Building",
+          "concept_de": "Architektur und Bauwesen",
+          "basis": "content+cosine",
+          "n_members": 4,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md": 0.9685,
+            "dta_corpus/Gebrauchsliteratur/architektur/rapsilber_reichstagsgebaeude_1895.md": 0.9947,
+            "dta_corpus/Gebrauchsliteratur/architektur/raschdorff_hochbau_1880.md": 0.9645,
+            "dta_corpus/Gebrauchsliteratur/erziehung/hobrecht_polytechnikum_1878.md": 0.6508
+          },
+          "coherence": 0.6645,
+          "subsumption_mean": 0.4918,
+          "cosine_inside": 0.2553,
+          "cosine_to_rest": 0.0776,
+          "hdbscan_coassociation": 0.0,
+          "hdbscan_coassociation_to_rest": 0.0312,
+          "hdbscan_separation": -0.0312,
+          "silhouette": 0.157,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md",
+            "dta_corpus/Gebrauchsliteratur/architektur/rapsilber_reichstagsgebaeude_1895.md",
+            "dta_corpus/Gebrauchsliteratur/architektur/raschdorff_hochbau_1880.md",
+            "dta_corpus/Gebrauchsliteratur/erziehung/hobrecht_polytechnikum_1878.md"
+          ],
+          "rationale": "Der praktische Maurer (1847), the history of the Reichstag building (1895), the critique of Prussian state building (1880) and the Architekten-Verein lecture on the training of architects (1878) are all about building and the building profession. Their mutual cosines (0.17-0.34) include the parent's strongest links among building works; the L1 runs never put two of them in one cluster."
+        },
+        {
+          "concept_id": "construction-and-technology__1_engineering-and-technical-inventions",
+          "concept": "Engineering and Technical Inventions",
+          "concept_de": "Ingenieurtechnik und technische Erfindungen",
+          "basis": "content+cosine",
+          "n_members": 4,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md": 0.8348,
+            "dta_corpus/Gebrauchsliteratur/technik/bachstrom_schwimmen_1742.md": 0.978,
+            "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md": 0.9097,
+            "dta_corpus/Gebrauchsliteratur/technik/weigel_wasserkunst_1672.md": 0.9931
+          },
+          "coherence": 0.6237,
+          "subsumption_mean": 0.282,
+          "cosine_inside": 0.1853,
+          "cosine_to_rest": 0.0679,
+          "hdbscan_coassociation": 0.0,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 0.0,
+          "silhouette": 0.0812,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md",
+            "dta_corpus/Gebrauchsliteratur/technik/bachstrom_schwimmen_1742.md",
+            "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md",
+            "dta_corpus/Gebrauchsliteratur/technik/weigel_wasserkunst_1672.md"
+          ],
+          "rationale": "Two pairs that share the engineering subject: Beckmann's Technologie (1777) and the survey of iron and steel technology (1900) (cosine 0.36; both join technical-handbooks or metallurgy clusters in the L1 runs), and the Wasserkunst for fire-fighting (1672) and the cork swimming apparatus for rescue (1742) (0.41, the parent's strongest pair). The cosine ranks a mixed split (Maurer, Polytechnikum, Technologie, iron and steel vs. Reichstag, Hochbau, swimming apparatus, Wasserkunst) marginally higher (0.227 vs 0.220 within-child cosine); it joins no common subject, so the subject split is kept."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Gebrauchsliteratur/chronik/birken_friedensvergleich_1652.md": "A 1652 festival chronicle of the peace celebrations (the Teutonie allegory): neither building nor technology. HDBSCAN noise in all six runs; cosine at most 0.20 to every member.",
+        "dta_corpus/Gebrauchsliteratur/chronik/herbart_goettingen_1842.md": "Herbart on the Göttingen protest of 1837 and academic freedom: university politics. It shares a cluster with the polytechnic lecture in 6 of 6 runs, but always inside education-and-governance clusters; its cosine to the building works is at most 0.19.",
+        "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/poersch_gewerkschaftsbewegung_1897.md": "On the weakness of the German trade-union movement: labour economics. The L1 runs put it with economic-history files; cosine at most 0.20 to every member.",
+        "dta_corpus/Gebrauchsliteratur/kunstlehre/nn_cartel_1678.md": "The announcement of a 1678 court masquerade in Dresden: court festivity. The one run that clusters it puts it with royal-and-state-activities; cosine at most 0.17 to every member."
+      }
+    },
+    "political-news-compilations": {
+      "concept": "Political news compilations",
+      "v3_status": "single_theme",
+      "n_members": 22,
+      "n_children": 3,
+      "n_unassigned": 0,
+      "unassigned_share": 0.0,
+      "largest_child_share": 0.5,
+      "largest_child_guard_v3": true,
+      "mean_cosine": 0.2372,
+      "within_child_cosine": 0.3179,
+      "permutation_p": 0.0,
+      "permutation_test": "monte-carlo (5000)",
+      "rank": null,
+      "n_partitions": 116396280,
+      "rationale": "Twenty-two newspaper issues, seventeen of them from the Neue Rheinische Zeitung 1848/49. The L1 runs separate an election core (co-clustered in 6 of 6 runs) from a legislation and party group (5-6 of 6 runs, with legislative-debate files); the remaining issues are HDBSCAN noise and join by content. Every issue is assigned.",
+      "children": [
+        {
+          "concept_id": "political-news-compilations__0_election-reports",
+          "concept": "Election Reports",
+          "concept_de": "Wahlberichte",
+          "basis": "hdbscan+content",
+          "n_members": 11,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Zeitung/politik/nn_nrhz206_1849.md": 0.9925,
+            "dta_corpus/Zeitung/politik/nn_nrhz204b_1849.md": 0.9974,
+            "dta_corpus/Zeitung/politik/nn_nrhz207i_1849.md": 0.9949,
+            "dta_corpus/Zeitung/politik/nn_nrhz218_1849.md": 0.9568,
+            "dta_corpus/Zeitung/vermischtes/nn_czernowitzer933_1907.md": 0.9829,
+            "dta_corpus/Zeitung/politik/nn_nrhz175_1848.md": 0.9475,
+            "dta_corpus/Zeitung/politik/nn_nrhz205_1849.md": 0.975,
+            "dta_corpus/Zeitung/politik/nn_nrhz209_1849.md": 0.9858,
+            "dta_corpus/Zeitung/politik/nn_nrhz215_1849.md": 0.892,
+            "dta_corpus/Zeitung/politik/nn_nrhz222_1849.md": 0.9706,
+            "dta_corpus/Zeitung/vermischtes/nn_nrhz213b_1849.md": 0.9911
+          },
+          "coherence": 0.6413,
+          "subsumption_mean": 0.4785,
+          "cosine_inside": 0.3523,
+          "cosine_to_rest": 0.1981,
+          "hdbscan_coassociation": 0.6847,
+          "hdbscan_coassociation_to_rest": 0.0179,
+          "hdbscan_separation": 0.6668,
+          "silhouette": 0.1442,
+          "members": [
+            "dta_corpus/Zeitung/politik/nn_nrhz206_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz204b_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz207i_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz218_1849.md",
+            "dta_corpus/Zeitung/vermischtes/nn_czernowitzer933_1907.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz175_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz205_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz209_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz215_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz222_1849.md",
+            "dta_corpus/Zeitung/vermischtes/nn_nrhz213b_1849.md"
+          ],
+          "rationale": "The HDBSCAN core of the parent: nrhz204b, 206, 207i, 215, 218, 222 and the Czernowitzer 1907 issue share a cluster in 6 of 6 runs, nrhz175 in 5; nrhz205, 209 and 213b join them in 2-3 runs. All eleven descriptions lead with election results, election manipulation or franchise debates (NLI 'Wahlberichte' at least 0.89 on every member)."
+        },
+        {
+          "concept_id": "political-news-compilations__1_legislation-and-party-politics",
+          "concept": "Legislation and Party Politics",
+          "concept_de": "Gesetzgebung und Parteien",
+          "basis": "content+cosine",
+          "n_members": 8,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Zeitung/politik/nn_nrhz099b_1848.md": 0.9417,
+            "dta_corpus/Zeitung/politik/nn_nrhz207ii_1849.md": 0.5568,
+            "dta_corpus/Zeitung/politik/nn_nrhz221b_1849.md": 0.931,
+            "dta_corpus/Zeitung/politik/nn_nrhz245_1849.md": 0.9438,
+            "dta_corpus/Zeitung/politik/nn_bayerische121_1850.md": 0.936,
+            "dta_corpus/Zeitung/politik/nn_bayerische275_1850.md": 0.96,
+            "dta_corpus/Zeitung/vermischtes/nn_maehrisches266_1892.md": 0.8801,
+            "dta_corpus/Zeitung/politik/nn_reichspost280_1894.md": 0.9935
+          },
+          "coherence": 0.5834,
+          "subsumption_mean": 0.2039,
+          "cosine_inside": 0.2461,
+          "cosine_to_rest": 0.1905,
+          "hdbscan_coassociation": 0.1726,
+          "hdbscan_coassociation_to_rest": 0.0194,
+          "hdbscan_separation": 0.1533,
+          "silhouette": 0.042,
+          "members": [
+            "dta_corpus/Zeitung/politik/nn_nrhz099b_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz207ii_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz221b_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz245_1849.md",
+            "dta_corpus/Zeitung/politik/nn_bayerische121_1850.md",
+            "dta_corpus/Zeitung/politik/nn_bayerische275_1850.md",
+            "dta_corpus/Zeitung/vermischtes/nn_maehrisches266_1892.md",
+            "dta_corpus/Zeitung/politik/nn_reichspost280_1894.md"
+          ],
+          "rationale": "nrhz207ii, nrhz221b and the Reichspost 1894 issue share a cluster in 5-6 of 6 runs, with legislative-debate and topical-news files rather than with the election core; nrhz245 joins them in 3 runs and the first Bayerische Presse issue in 1. The second Bayerische Presse issue (cosine 0.40 to the first) and nrhz099b (constitutional articles, the new electoral law) are HDBSCAN noise in all six runs, the Mährisches Tagblatt 1892 in five (in the sixth it joins legislative-debate files); they join by content. Every description leads with laws, parliamentary sessions or party conflict (NLI 'Gesetzgebung und Parteien' at least 0.88 on seven of eight members)."
+        },
+        {
+          "concept_id": "political-news-compilations__2_democracy-and-revolution",
+          "concept": "Democracy and Revolution",
+          "concept_de": "Demokratie und Revolution",
+          "basis": "content+cosine",
+          "n_members": 3,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Zeitung/politik/nn_nrhz050_1848.md": 0.9614,
+            "dta_corpus/Zeitung/politik/nn_nrhz116b_1848.md": 0.9661,
+            "dta_corpus/Zeitung/politik/nn_nrhz226_1849.md": 0.7845
+          },
+          "coherence": 0.7558,
+          "subsumption_mean": 0.2243,
+          "cosine_inside": 0.3567,
+          "cosine_to_rest": 0.1686,
+          "hdbscan_coassociation": 0.0,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 0.0,
+          "silhouette": 0.2013,
+          "members": [
+            "dta_corpus/Zeitung/politik/nn_nrhz050_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz116b_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz226_1849.md"
+          ],
+          "rationale": "Three NRZ issues that the L1 runs leave as noise (nrhz050 and nrhz226 in all six, nrhz116b in four; twice it joins local-news files) and that centre on the movement rather than on votes or laws: nrhz050 (censorship, trials, dissolved student associations), nrhz116b (protests of Düsseldorf democrats and workers, calls for revolutionary action) and the carnival issue nrhz226 (the trial against Marx, workers' risings against the electoral law). nrhz116b's nearest member is nrhz050 (0.47); NLI 'Demokratie und Revolution' at least 0.78 on all three."
+        }
+      ],
+      "unassigned": {}
+    },
+    "patriotic-physical-training": {
+      "concept": "Patriotic physical training",
+      "v3_status": "leaf",
+      "n_members": 11,
+      "n_children": 2,
+      "n_unassigned": 3,
+      "unassigned_share": 0.2727,
+      "largest_child_share": 0.3636,
+      "largest_child_guard_v3": true,
+      "mean_cosine": 0.2539,
+      "within_child_cosine": 0.5208,
+      "permutation_p": 0.0286,
+      "permutation_test": "exact",
+      "rank": 1,
+      "n_partitions": 35,
+      "rationale": "Two sub-themes: the gymnastics movement (an HDBSCAN core) and the education of the young nobleman in courtly conduct, the knightly exercises and riding. Falke's two costume volumes form a coherent pair but are too few for a child, and Pfleiderer's political pamphlet is unrelated; the three stay with the parent alone (3 of 11).",
+      "children": [
+        {
+          "concept_id": "patriotic-physical-training__0_gymnastics-and-physical-exercise",
+          "concept": "Gymnastics and Physical Exercise",
+          "concept_de": "Turnen und Leibesübungen",
+          "basis": "hdbscan+content",
+          "n_members": 4,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/freizeit/jahn_turnkunst_1816.md": 0.997,
+            "dta_corpus/Gebrauchsliteratur/freizeit/nn_turnkunst01_1843.md": 0.9953,
+            "dta_corpus/Gebrauchsliteratur/freizeit/nn_turnkunst02_1844.md": 0.9863,
+            "dta_corpus/Gebrauchsliteratur/freizeit/pasch_voltesiren_1660.md": 0.9973
+          },
+          "coherence": 0.8355,
+          "subsumption_mean": 0.5187,
+          "cosine_inside": 0.5973,
+          "cosine_to_rest": 0.1708,
+          "hdbscan_coassociation": 0.833,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 0.833,
+          "silhouette": 0.4936,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/freizeit/jahn_turnkunst_1816.md",
+            "dta_corpus/Gebrauchsliteratur/freizeit/nn_turnkunst01_1843.md",
+            "dta_corpus/Gebrauchsliteratur/freizeit/nn_turnkunst02_1844.md",
+            "dta_corpus/Gebrauchsliteratur/freizeit/pasch_voltesiren_1660.md"
+          ],
+          "rationale": "The four share a cluster in 5 of 6 L1 runs and never with another member of the parent; Jahn and the two Jahrbücher are close in content (cosine 0.82-0.88). The 1660 Voltesire manual joins them in the same runs: vaulting on the horse is the forerunner of Jahn's apparatus exercises."
+        },
+        {
+          "concept_id": "patriotic-physical-training__1_cavalier-education",
+          "concept": "Cavalier Education",
+          "concept_de": "Kavaliersbildung",
+          "basis": "content+cosine",
+          "n_members": 4,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/ethik/rohr_einleitung_1728.md": 0.9984,
+            "dta_corpus/Gebrauchsliteratur/handbuch/trichter_ritterexercitienlexikon_1742.md": 0.9697,
+            "dta_corpus/Gebrauchsliteratur/landwirtschaft/krane_reitpferd_1856.md": 0.9964,
+            "dta_corpus/Gebrauchsliteratur/landwirtschaft/schiller_reitstall_1700.md": 0.9224
+          },
+          "coherence": 0.7638,
+          "subsumption_mean": 0.0824,
+          "cosine_inside": 0.4442,
+          "cosine_to_rest": 0.1927,
+          "hdbscan_coassociation": 0.25,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 0.25,
+          "silhouette": 0.2886,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/ethik/rohr_einleitung_1728.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/trichter_ritterexercitienlexikon_1742.md",
+            "dta_corpus/Gebrauchsliteratur/landwirtschaft/krane_reitpferd_1856.md",
+            "dta_corpus/Gebrauchsliteratur/landwirtschaft/schiller_reitstall_1700.md"
+          ],
+          "rationale": "The Ceremonial-Wissenschaft for the young cavalier (1728), the Lexikon der Ritter-Exercitien (1742) and the two riding manuals (1700, 1856) are about forming the noble horseman. The three equestrian works share a cluster in 3 of 6 runs and the two riding manuals pair at 0.76; Rohr is HDBSCAN noise but nearest to the lexicon and the dressage manual (0.38 each), not to the costume volumes (0.30, 0.21), and average linkage puts him here. NLI 'Kavaliersbildung' at least 0.92 on all four."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/pfleiderer_kosmopolitismus_1874.md": "Pfleiderer's pamphlet on patriotism and cosmopolitanism (1874): political ideology, neither bodily exercise nor courtly education. HDBSCAN noise in all six runs; cosine at most 0.28 to every member.",
+        "dta_corpus/Gebrauchsliteratur/kulturgeschichte/falke_trachten01_1858.md": "Falke's history of German costume, first volume: cultural history of dress. HDBSCAN noise in all six runs; it pairs only with its second volume (0.69), two works are below the three-member minimum of a child, and its closest other member is Rohr (0.30).",
+        "dta_corpus/Gebrauchsliteratur/kulturgeschichte/falke_trachten02_1858.md": "Falke's history of German costume, second volume: as the first volume (0.69 to it); its cosine to every other member is at most 0.22."
+      }
+    },
+    "biographical-reference-works": {
+      "concept": "Biographical reference works",
+      "v3_status": "leaf",
+      "n_members": 11,
+      "n_children": 1,
+      "n_unassigned": 3,
+      "unassigned_share": 0.2727,
+      "largest_child_share": 0.7273,
+      "largest_child_guard_v3": false,
+      "mean_cosine": 0.4568,
+      "within_child_cosine": 0.7375,
+      "permutation_p": null,
+      "permutation_test": null,
+      "rank": null,
+      "n_partitions": null,
+      "rationale": "Only one sub-theme is supported: the Brümmer lexicon (8 of 11 works). The three early modern works are unrelated to it and to one another (cosine 0.01-0.12 among them) and each belongs to another subject, so they stay with the parent alone. One child is the structure the evidence supports; two v3 parents also have a single child.",
+      "children": [
+        {
+          "concept_id": "biographical-reference-works__0_lives-and-works-of-german-writers",
+          "concept": "Lives and Works of German Writers",
+          "concept_de": "Leben und Werk deutscher Schriftsteller",
+          "basis": "hdbscan+content",
+          "n_members": 8,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon01_1913.md": 0.9986,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon02_1913.md": 0.9976,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon03_1913.md": 0.9954,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon04_1913.md": 0.9981,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon05_1913.md": 0.9863,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon06_1913.md": 0.9978,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon07_1913.md": 0.9958,
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon08_1913.md": 0.9986
+          },
+          "coherence": 0.8777,
+          "subsumption_mean": 0.4013,
+          "cosine_inside": 0.7375,
+          "cosine_to_rest": 0.1792,
+          "hdbscan_coassociation": 1.0,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 1.0,
+          "silhouette": null,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon01_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon02_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon03_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon04_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon05_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon06_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon07_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon08_1913.md"
+          ],
+          "rationale": "The eight Brümmer volumes share a cluster in 6 of 6 L1 runs, in clusters of their own, with cosines 0.52-0.87 among them; NLI 'Leben und Werk deutscher Schriftsteller' at least 0.99 on every volume."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Gebrauchsliteratur/andachtsbuch/arends_exter_1708.md": "The life, letters and hymns of the pious child Christlieb Leberecht von Exter (1708): devotional life writing, not a reference work. HDBSCAN noise in all six runs; cosine at most 0.20 to every member, and no second member shares its subject.",
+        "dta_corpus/Gebrauchsliteratur/gedichte/hoffmannswaldau_grabschriften_1662.md": "A hundred verse epitaphs (1662): commemorative poetry. HDBSCAN noise in all six runs; cosine at most 0.24 to every member and 0.01 to the Exter life, so the two form no sub-theme.",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus11_1678.md": "The index volume to a collection of catechism sermons (1678): a theological register. Three L1 runs put it with christian-theology files; cosine at most 0.28 to every member."
+      }
+    },
+    "domestic-economy": {
+      "concept": "Domestic Economy",
+      "v3_status": "leaf",
+      "n_members": 8,
+      "n_children": 2,
+      "n_unassigned": 0,
+      "unassigned_share": 0.0,
+      "largest_child_share": 0.625,
+      "largest_child_guard_v3": false,
+      "mean_cosine": 0.3976,
+      "within_child_cosine": 0.5711,
+      "permutation_p": 0.0179,
+      "permutation_test": "exact",
+      "rank": 1,
+      "n_partitions": 56,
+      "rationale": "The L1 runs join the cookbooks and two of the household manuals in one cluster (5-6 of 6 runs), so HDBSCAN does not separate them; the whitened cosine does: average linkage gives exactly the split into cookery and the manuals of the whole house, and it has the highest within-child cosine of all 56 splits into 5 + 3.",
+      "children": [
+        {
+          "concept_id": "domestic-economy__0_cookery-and-nutrition",
+          "concept": "Cookery and Nutrition",
+          "concept_de": "Küche und Ernährung",
+          "basis": "content+cosine",
+          "n_members": 5,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/gastronomie/anthus_esskunst_1838.md": 0.9484,
+            "dta_corpus/Gebrauchsliteratur/gastronomie/davidis_kochbuch_1849.md": 0.9987,
+            "dta_corpus/Gebrauchsliteratur/gastronomie/oa_artzneybuch_1688.md": 0.9951,
+            "dta_corpus/Gebrauchsliteratur/gastronomie/oa_koechin_1706.md": 0.9982,
+            "dta_corpus/Gebrauchsliteratur/gastronomie/wecker_kochbuch_1598.md": 0.9993
+          },
+          "coherence": 0.8217,
+          "subsumption_mean": 0.6915,
+          "cosine_inside": 0.5939,
+          "cosine_to_rest": 0.2472,
+          "hdbscan_coassociation": 0.7332,
+          "hdbscan_coassociation_to_rest": 0.4887,
+          "hdbscan_separation": 0.2445,
+          "silhouette": 0.4633,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/gastronomie/anthus_esskunst_1838.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/davidis_kochbuch_1849.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/oa_artzneybuch_1688.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/oa_koechin_1706.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/wecker_kochbuch_1598.md"
+          ],
+          "rationale": "The health cookbook of 1598, the Koch- und Arzneibuch (1688), Die Curieuse (1706) and Davidis' Praktisches Kochbuch (1849) share a cluster in 6 of 6 runs (cosine 0.58-0.88); the lectures on the art of eating (1838) join them in 2 runs and are closer to them (0.38-0.47) than to the household manuals (at most 0.12). NLI 'Küche und Ernährung' at least 0.95 on all five."
+        },
+        {
+          "concept_id": "domestic-economy__1_household-and-herbal-manuals",
+          "concept": "Household and Herbal Manuals",
+          "concept_de": "Hausväterliteratur und Kräuterbücher",
+          "basis": "content+cosine",
+          "n_members": 3,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Gebrauchsliteratur/handbuch/hellwig_haussverwalter_1712.md": 0.9894,
+            "dta_corpus/Gebrauchsliteratur/handbuch/hohberg_georgica01_1682.md": 0.997,
+            "dta_corpus/Gebrauchsliteratur/medizin/zwinger_theatrum_1690.md": 0.992
+          },
+          "coherence": 0.8144,
+          "subsumption_mean": 0.5757,
+          "cosine_inside": 0.495,
+          "cosine_to_rest": 0.2472,
+          "hdbscan_coassociation": 0.3333,
+          "hdbscan_coassociation_to_rest": 0.4887,
+          "hdbscan_separation": -0.1553,
+          "silhouette": 0.3299,
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/handbuch/hellwig_haussverwalter_1712.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/hohberg_georgica01_1682.md",
+            "dta_corpus/Gebrauchsliteratur/medizin/zwinger_theatrum_1690.md"
+          ],
+          "rationale": "The Allzeitfertiger Haus-Verwalter and the Georgica Curiosa are the parent's closest pair outside the cookbooks (0.63); the Theatrum Botanicum shares a cluster with the Georgica in 6 of 6 runs and is as close to the two manuals (0.41, 0.43) as to the nearest cookbook (0.42). NLI 'Hausväterliteratur und Kräuterbücher' at least 0.99 on all three."
+        }
+      ],
+      "unassigned": {}
+    },
+    "human-longing-and-adversity": {
+      "concept": "Human Longing and Adversity",
+      "v3_status": "leaf",
+      "n_members": 8,
+      "n_children": 2,
+      "n_unassigned": 2,
+      "unassigned_share": 0.25,
+      "largest_child_share": 0.375,
+      "largest_child_guard_v3": true,
+      "mean_cosine": 0.1045,
+      "within_child_cosine": 0.2327,
+      "permutation_p": 0.1,
+      "permutation_test": "exact",
+      "rank": 1,
+      "n_partitions": 10,
+      "rationale": "The most heterogeneous parent (mean member cosine 0.10): the L1 runs put its novels into theater, life-narrative and family clusters or leave them as noise, and no two of its members share a cluster in more than one run. The split follows the whitened cosine: average linkage separates exactly these two groups, and the split is the best of the 10 possible splits of the six works into 3 + 3. The Vagabunden and Münchhausen join neither child.",
+      "children": [
+        {
+          "concept_id": "human-longing-and-adversity__0_memory-and-longing",
+          "concept": "Memory and Longing",
+          "concept_de": "Erinnerung und Sehnsucht",
+          "basis": "content+cosine",
+          "n_members": 3,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Belletristik/erzaehlung/goethe_lehrjahre04_1796.md": 0.6596,
+            "dta_corpus/Belletristik/erzaehlung/froelich_virginia01_1820.md": 0.9182,
+            "dta_corpus/Belletristik/erzaehlung/storm_immensee_1852.md": 0.995
+          },
+          "coherence": 0.7071,
+          "subsumption_mean": 0.1667,
+          "cosine_inside": 0.25,
+          "cosine_to_rest": 0.0853,
+          "hdbscan_coassociation": 0.0557,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 0.0557,
+          "silhouette": 0.1699,
+          "members": [
+            "dta_corpus/Belletristik/erzaehlung/goethe_lehrjahre04_1796.md",
+            "dta_corpus/Belletristik/erzaehlung/froelich_virginia01_1820.md",
+            "dta_corpus/Belletristik/erzaehlung/storm_immensee_1852.md"
+          ],
+          "rationale": "Immensee's nearest members are Virginia (0.32) and Wilhelm Meisters Lehrjahre (0.25); Wilhelm Meister's nearest is Immensee. All three tell love through memory and longing: Wilhelm's memories of Aurelie and his choice between duty and love, the Eden-longing of the emigrants in Virginia, Reinhardt's remembered youth love (NLI 'Erinnerung und Sehnsucht' at least 0.66 on all three)."
+        },
+        {
+          "concept_id": "human-longing-and-adversity__1_artistic-self-discovery",
+          "concept": "Artistic Self-Discovery",
+          "concept_de": "Künstlerische Selbstfindung",
+          "basis": "content+cosine",
+          "n_members": 3,
+          "status": "accepted",
+          "nli_entailment_rate": 1.0,
+          "nli_member_p_ent": {
+            "dta_corpus/Belletristik/erzaehlung/paul_loge02_1793.md": 0.6337,
+            "dta_corpus/Belletristik/erzaehlung/frapan_bittersuess_1891.md": 0.9848,
+            "dta_corpus/Belletristik/erzaehlung/heyse_novellen_1855.md": 0.8797
+          },
+          "coherence": 0.6904,
+          "subsumption_mean": 0.1828,
+          "cosine_inside": 0.2153,
+          "cosine_to_rest": 0.0751,
+          "hdbscan_coassociation": 0.0,
+          "hdbscan_coassociation_to_rest": 0.0,
+          "hdbscan_separation": 0.0,
+          "silhouette": 0.1286,
+          "members": [
+            "dta_corpus/Belletristik/erzaehlung/paul_loge02_1793.md",
+            "dta_corpus/Belletristik/erzaehlung/frapan_bittersuess_1891.md",
+            "dta_corpus/Belletristik/erzaehlung/heyse_novellen_1855.md"
+          ],
+          "rationale": "Alfred Heuvels and Heyse's Novellen are the parent's strongest pair (0.35): both turn on failing eyesight and an eye operation in an artist's life. Jean Paul's Unsichtbare Loge, the life of the artistically ambitious Gustav between unrequited love, illness and death, is closest to Alfred Heuvels (0.22). NLI 'Künstlerische Selbstfindung' at least 0.63 on all three."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Belletristik/erzaehlung/holtei_vagabunden04_1852.md": "Die Vagabunden: a picaresque life between vagabondage and the landed gentry. All six L1 runs put it with life-narrative files, and its cosine to every member is at most 0.15.",
+        "dta_corpus/Belletristik/erzaehlung/immermann_muenchhausen04_1839.md": "Münchhausen (the Oberhof part): village crime, a lawsuit and a love idyll. HDBSCAN noise in all six runs and cosine at most 0.17 to every member, so it joins neither child."
+      }
+    }
+  }
+}

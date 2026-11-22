@@ -1,0 +1,163 @@
+{
+ "lanes": {
+  "qwencloud": {
+   "requests": 195,
+   "ok": 193,
+   "failed": 2,
+   "prompt_tokens": 559519,
+   "completion_tokens": 393842,
+   "total_tokens": 953361,
+   "days": {
+    "2026-11-11": {
+     "requests": 195,
+     "tokens": 953361
+    }
+   },
+   "truncated": 2
+  },
+  "tokenharbor1": {
+   "requests": 186,
+   "ok": 179,
+   "failed": 7,
+   "prompt_tokens": 543951,
+   "completion_tokens": 693013,
+   "total_tokens": 1236964,
+   "days": {
+    "2026-11-11": {
+     "requests": 186,
+     "tokens": 1236964
+    }
+   },
+   "truncated": 3
+  },
+  "tokenharbor2": {
+   "requests": 198,
+   "ok": 192,
+   "failed": 6,
+   "prompt_tokens": 750220,
+   "completion_tokens": 678336,
+   "total_tokens": 1428556,
+   "days": {
+    "2026-11-11": {
+     "requests": 198,
+     "tokens": 1428556
+    }
+   },
+   "truncated": 30
+  },
+  "nvidia1": {
+   "requests": 3,
+   "ok": 0,
+   "failed": 3,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "total_tokens": 0,
+   "days": {
+    "2026-11-11": {
+     "requests": 3,
+     "tokens": 0
+    }
+   }
+  },
+  "nvidia2": {
+   "requests": 3,
+   "ok": 0,
+   "failed": 3,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "total_tokens": 0,
+   "days": {
+    "2026-11-11": {
+     "requests": 3,
+     "tokens": 0
+    }
+   }
+  },
+  "nvidia3": {
+   "requests": 2,
+   "ok": 0,
+   "failed": 2,
+   "prompt_tokens": 2415,
+   "completion_tokens": 8192,
+   "total_tokens": 10607,
+   "days": {
+    "2026-11-11": {
+     "requests": 2,
+     "tokens": 10607
+    }
+   }
+  },
+  "nvidia4": {
+   "requests": 3,
+   "ok": 1,
+   "failed": 2,
+   "prompt_tokens": 2869,
+   "completion_tokens": 7450,
+   "total_tokens": 10319,
+   "days": {
+    "2026-11-11": {
+     "requests": 3,
+     "tokens": 10319
+    }
+   }
+  },
+  "tokenharbor3": {
+   "requests": 283,
+   "ok": 278,
+   "failed": 5,
+   "prompt_tokens": 724832,
+   "completion_tokens": 873447,
+   "total_tokens": 1598279,
+   "days": {
+    "2026-11-11": {
+     "requests": 283,
+     "tokens": 1598279
+    }
+   },
+   "truncated": 30
+  },
+  "tokenharbor4": {
+   "requests": 273,
+   "ok": 269,
+   "failed": 4,
+   "prompt_tokens": 797769,
+   "completion_tokens": 804577,
+   "total_tokens": 1602346,
+   "days": {
+    "2026-11-11": {
+     "requests": 273,
+     "tokens": 1602346
+    }
+   },
+   "truncated": 18
+  },
+  "zenmux1": {
+   "requests": 1,
+   "ok": 0,
+   "failed": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "total_tokens": 0,
+   "days": {
+    "2026-11-11": {
+     "requests": 1,
+     "tokens": 0
+    }
+   }
+  },
+  "zenmux2": {
+   "requests": 64,
+   "ok": 10,
+   "failed": 54,
+   "prompt_tokens": 43485,
+   "completion_tokens": 24422,
+   "total_tokens": 67907,
+   "days": {
+    "2026-11-11": {
+     "requests": 64,
+     "tokens": 67907
+    }
+   }
+  }
+ }
+}

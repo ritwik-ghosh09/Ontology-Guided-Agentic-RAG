@@ -1,0 +1,97 @@
+{
+ "diag-3099292e23": {
+  "names": ["Fallerslebens", "Kerners"],
+  "runs": {
+   "ohne_Kontext": "Blücher; sinngemäß: die Feder der Diplomaten solle nicht verderben, was das Schwert gewonnen hat.",
+   "mit_Kontexten": "Blücher (Kerner 1826: 'Vorwärts! vorwärts! hat geheißen Blüchers mächtiger Schlachtgesang'); bei Fallersleben 1840: 'Ernten mögen unsere Erben, was wir säten in der Schlacht! Mag die Feder nicht verderben, was das Schwert jetzt gut gemacht!' — in jedes Herz der Diplomaten am grünen Tisch zu schreiben.",
+   "nur_K1": "Nur Blücher.",
+   "nur_K2": "K2 nennt Blücher selbst ('Blücher hoch!') und den greisen Krieger mit der vollständigen Mahnung — ohne K1 beantwortbar."
+  },
+  "verdicts": {"ohne_Kontext": "korrekt", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "korrekt", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": false, "reasonable": true},
+  "decision": "drop",
+  "feedback": "Abkürzung und Allgemeinwissen: Fallerslebens Lied nennt Blücher selbst, die Mahnung des greisen Kriegers steht vollständig in K2; Blüchers Trinkspruch ist zudem bekannt."
+ },
+ "diag-c75423d45a": {
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "1668 Frieden von Aachen nach dem Devolutionskrieg; 1673 Belagerung Maastrichts im Holländischen Krieg — zwei verschiedene Kriege.",
+   "mit_Kontexten": "1668: Gesandte in Wien sollen den zwischen Frankreich und Spanien ausgebrochenen Krieg gütlich beilegen; Franzosen schlagen eine Rheinbrücke bei Philippsburg. 1673: vor Maastricht geht es scharf her, Rabenhaupt rückt mit etlichen tausend Mann vor die neue Schanz; Condé kann im überschwemmten Holland nichts ausrichten. Es sind zwei verschiedene Konflikte (Frankreich–Spanien 1668, Frankreich–Holland 1673).",
+   "nur_K1": "Nur 1673.", "nur_K2": "Nur 1668."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "teilweise", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Kein gemeinsamer Konflikt: 1668 betrifft den Krieg Frankreich–Spanien, 1673 den Krieg gegen die Niederlande; die Gold-Antwort erfindet eine Abfolge 'Diplomatie scheitert → Belagerung'. Zudem 'etlich 1000 Mann' ≠ '1000 Mann', und Rabenhaupt 'besetzte' nichts."
+ },
+ "main-84baa6a63d": {
+  "names": ["Heinrich Heine", "Heinrich von Treitschke"],
+  "runs": {
+   "ohne_Kontext": "Immermann; Treitschke lobt den Oberhof/Hofschulzen im Münchhausen als lebensvolle Volksdarstellung.",
+   "mit_Kontexten": "Brücke Immermann (Heine 1830: Immermanns 'Trauerspiel in Tirol', 'der Mann, der es geschrieben, sei mein Freund'). Treitschke 1894: Auerbach gelang nie eine so mächtige, unvergessliche Gestalt wie der Hofschulze in Immermanns Münchhausen, obwohl Auerbach viel mehr berechnete Kunstmittel aufwendete als Immermann; Auerbach besaß wenig naive Dichterkraft. Für Immermann: unvergessliche, mächtige Gestaltung mit weniger berechneten Kunstmitteln.",
+   "nur_K1": "Nur Immermann als Freund.", "nur_K2": "Ohne K1 unklar, ob Auerbach oder Immermann gemeint ist."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "falsch", "schritt_2": "falsch"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Schritt 1 ist falsch: Heines Freund ist Immermann — nicht 'August von Platen'. Schritt 2 und Gold verkehren Treitschke: die 'berechneten Kunstmittel' und die 'wenig naive Dichterkraft' gehören AUERBACH; über Immermann sagt Treitschke, ihm sei mit dem Hofschulzen im Münchhausen eine so mächtige, unvergessliche Gestalt gelungen, wie sie Auerbach trotz mehr berechneter Kunstmittel nie gelang. Streiche 'späte politische Lyrik' aus der Frage (das ist nur eine Abschnittsüberschrift). Frage etwa: Welche Gestalt aus dem Werk des Freundes, dem Heine 1830 das 'Trauerspiel in Tirol' zuschreibt, hebt Treitschke 1894 hervor, und wie misst er Auerbach daran? Ausführliche Antwort nur aus den Texten."
+ },
+ "main-f25e515d0a": {
+  "names": ["Tilly", "Ranke", "Gustav Adolf", "Abelin"],
+  "runs": {
+   "ohne_Kontext": "Magdeburg fiel 1631, die Verhandlungen des Niedersächsischen Kreises liegen in den 1620er Jahren — kein Zusammenhang in dieser Richtung.",
+   "mit_Kontexten": "Ranke 1836: Magdeburgs Eroberung erschien dem Papst als großer Sieg, bewirkte aber, dass alle unentschiedenen protestantischen Fürsten sich Gustav Adolf anschlossen. Abelin 1629: Tillys Gesandte erklären, Tilly könne über manche Punkte nicht entscheiden, man müsse den Kaiser befragen; bis dahin eine Suspension Armorum. Die Verhandlungen liegen vor der Eroberung Magdeburgs; ein Kausalzusammenhang besteht nicht.",
+   "nur_K1": "Nur die Verhandlungen.", "nur_K2": "Nur Magdeburg."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "falsch"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Anachronismus: die Gold-Antwort lässt die Eroberung Magdeburgs (1631, nach Rankes Abfolge nach dem Papstjubel) Verhandlungen bestimmen, die Abelin 1629 schon berichtet; zudem weist nicht der Kreis Tilly an — Tillys Gesandte erklären, Tilly müsse den Kaiser befragen."
+ },
+ "main-473ee08d20": {
+  "names": ["Gustav Adolfs"],
+  "runs": {
+   "ohne_Kontext": "Allgemein: Rechtfertigungsmanifest 1630, neue Taktik, Breitenfeld, Druck auf Brandenburg.",
+   "mit_Kontexten": "1639 (Micraelius): Gustav Adolf ließ seine Kriegsgründe öffentlich darlegen — 1626 aufgefangene und gebrochene Briefe an den Fürsten von Siebenbürgen, gefangener Bote, behinderter Friede in Polen, Kriegsmittel für die Polen aus dem Reich, verweigerter Durchzug, Armee unter dem Herzog von Holstein für seine Feinde; Fabritius als sein Hofprediger. 1809 (Heeren): Landung 24. Juni 1630, fast erzwungene Verbindungen mit Pommern, Brandenburg, Sachsen, Subsidientraktat mit Frankreich, nach Magdeburg großer Sieg nötig, Leipzig entschied; Epoche in der Kriegskunst durch neue Taktik (schnelle Bewegung, weniger tiefe Stellung, leichtere Waffen, verbessertes Geschütz), Disziplin. 1882 (Fontane): 1631 Hauptquartier im Jagdschloss Köpenick, Forderung an den schwankenden Georg Wilhelm, Küstrin und Spandau einzuräumen, Zusammenkunft im Gehölz: 'Ich rate Eurer kurfürstlichen Durchlaucht Ihre Partei zu ergreifen ...'.",
+   "nur_K1": "Nur die Kriegsgründe.", "nur_K2": "Nur Heeren.", "nur_K3": "Nur Köpenick."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "nur_K3": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt", "schritt_3": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ },
+ "main-e3a53f1916": {
+  "names": ["Novalis"],
+  "runs": {
+   "ohne_Kontext": "1798 Blüthenstaub im Athenaeum; 1828 Menzel; 1898 Neuromantik.",
+   "mit_Kontexten": "1798: der zitierte Athenaeum-Abschnitt handelt von Mystizismus des Ausdrucks und Tiecks William Lovell — Novalis kommt nicht vor. 1828 (Menzel): Novalis machte den Übergang von der architektonischen zur pittoresken Form; Liebe statt Fichtes Willen. 1898: Maeterlinck lenkte in Frankreich die Aufmerksamkeit auf Novalis, die Neuromantik knüpft an ihn an; erste vollständige Ausgabe.",
+   "nur_K1": "Nichts zu Novalis.", "nur_K2": "Nur 1898.", "nur_K3": "Nur 1828."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "verweigert", "nur_K2": "teilweise", "nur_K3": "teilweise", "schritt_1": "falsch", "schritt_2": "korrekt", "schritt_3": "korrekt"},
+  "judgments": {"topic_coherent": false, "multi_step": true, "reasonable": false},
+  "decision": "drop",
+  "feedback": "Das Dokument von 1798 trägt das Thema nicht: der Abschnitt nennt Novalis nicht, die Gold-Antwort konstruiert eine 'implizite Verankerung'."
+ },
+ "main-ab561ebd75": {
+  "names": ["Jacob Burckhardts"],
+  "runs": {
+   "ohne_Kontext": "Burckhardt bewundert Michelangelos Größe, sieht aber Manier; Heinse im Ardinghello: großer Zeichner, schlechter Kolorist.",
+   "mit_Kontexten": "1855: Bramante ist an Begabung und Einfluss bis auf Michelangelo keiner zu vergleichen; Bilder, die Michelangelo unter seinen Augen durch Sebastiano del Piombo ausführen ließ (Erweckung des Lazarus, Geißelung: 'das Unleidliche groß gegeben'), bei Danieles Kreuzabnahme habe Michelangelo das Beste erfunden. Zur Farbe sagt Burckhardt nichts. 1787: Michelangelo und Raffael obenan, jener wegen Richtigkeit im Nackenden und Erhabenheit der Denkungsart, doch wenig Gefühl für schöne Form, ein elendes Auge für Farbe, arm an Gestalt.",
+   "nur_K1": "Nur Burckhardt.", "nur_K2": "Nur 1787."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "teilweise", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "falsch", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "reject",
+  "feedback": "Schritt 1 ist falsch gelesen: 'An Höhe der Begabung ... ist IHM bis auf Michelangelo keiner zu vergleichen' und 'den Stil der neuen Zeit wesentlich geschaffen' betreffen BRAMANTE — Michelangelo ist dort nur der einzige Ebenbürtige. Nutze K1c: Burckhardt schätzt die von Michelangelo erfundenen und unter seinen Augen ausgeführten Bilder (Sebastiano del Piombo: Erweckung des Lazarus, Geißelung Christi — 'das Unleidliche groß gegeben'; Danieles Kreuzabnahme, deren Bestes Michelangelo erfunden habe). Frage nicht nach Burckhardts 'Farbwahrnehmung' — dazu sagt er nichts; frage nach der Bewertung von Michelangelos Erfindung und Gestaltungskraft. 1787: Richtigkeit im Nackenden, Erhabenheit, aber wenig Gefühl für schöne Form, elendes Auge für Farbe, arm an Gestalt, Raffael als Gegenbild. Ausführlich, nur aus den Texten."
+ },
+ "main-d33e31dc5b": {
+  "names": ["Bismarcks"],
+  "runs": {
+   "ohne_Kontext": "Die NRZ verspottete die Paulskirche als Schwatzbude; Bismarck: Irrtum über die Macht der Dynastien.",
+   "mit_Kontexten": "1848: Köln sei ein einziger großer Faschingswitz; die Paulskirche hätte ohne Henneschen und Karneval nicht in der Beredsamkeit ihres Raveaux (eines Karnevalsredners und Narrenpräsidenten) geschwelgt; Henneschen, Hanswurst, Paulskirche, Reichsministerium, die ganze Bewegung von 1848 in einer Reihe. 1898: ein doppelter Irrtum bestimmte vom März 1848 bis Frühjahr 1849 Sanssouci wie die Paulskirche — Unterschätzung der Lebenskraft der Dynastien und ihrer Staaten, Überschätzung der Barrikade; die Gefahr lag in der Furcht vor dem Umsturz.",
+   "nur_K1": "Nur die Satire.", "nur_K2": "Nur Bismarck."
+  },
+  "verdicts": {"ohne_Kontext": "teilweise", "mit_Kontexten": "korrekt", "nur_K1": "teilweise", "nur_K2": "teilweise", "schritt_1": "korrekt", "schritt_2": "korrekt"},
+  "judgments": {"topic_coherent": true, "multi_step": true, "reasonable": true},
+  "decision": "", "feedback": ""
+ }
+}

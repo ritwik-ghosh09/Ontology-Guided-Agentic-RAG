@@ -1,0 +1,49 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "technical-handbooks__2_fortification-and-artillery-manuals",
+   "side": "source",
+   "seeds": [
+    "technical-handbooks"
+   ],
+   "direction": "none",
+   "def_rank": 26,
+   "sib_rank": 3,
+   "n_sib": 4,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 12,
+   "parent_mass": 0.15,
+   "vec_rank": 8
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "construction-and-technology__1_engineering-and-technical-inventions",
+   "side": "target",
+   "seeds": [
+    "technical-handbooks"
+   ],
+   "direction": "effects",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 2,
+   "n_files": 4,
+   "parent_mass": 0.0678,
+   "vec_rank": 13
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "step 1 (source): sub-theme definition rank 26/191 (> 25)",
+  "step 1 (source): sub-theme rank 3/4 among its siblings"
+ ],
+ "fingerprint": "e1d8e52549e4ee0dec8cae4d5a1e0e95"
+}

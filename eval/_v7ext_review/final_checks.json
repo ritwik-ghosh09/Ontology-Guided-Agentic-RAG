@@ -1,0 +1,2302 @@
+{
+ "x-l01": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "christian-theology__0_catechism-commentary",
+    "side": "source",
+    "seeds": [
+     "christian-theology"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 5,
+    "pool_rank": 2,
+    "file_rank": 3,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "church-state-relations__0_religious-history",
+    "side": "target",
+    "seeds": [
+     "christian-theology"
+    ],
+    "direction": "effects",
+    "def_rank": 11,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 8,
+    "parent_mass": 0.0326,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "9e7d8f9273d18b72e555bbda713f8d04"
+ },
+ "x-l02": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "political-newspaper__1_democratic-political-newspaper",
+    "side": "source",
+    "seeds": [
+     "political-newspaper"
+    ],
+    "direction": "none",
+    "def_rank": 13,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 69,
+    "parent_mass": 0.15,
+    "vec_rank": 8
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "1848-49-revolutionary-reportage__1_insurrectionary-news-collection",
+    "side": "target",
+    "seeds": [
+     "political-newspaper"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 3,
+    "file_rank": 2,
+    "n_files": 16,
+    "parent_mass": 0.0439,
+    "vec_rank": 5
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "9a7868b062d650515046c39d049ddf85"
+ },
+ "x-l06": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "christian-theology__0_catechism-commentary",
+    "side": "source",
+    "seeds": [
+     "christian-theology"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 2,
+    "file_rank": 2,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "church-state-relations__1_imperial-governance",
+    "side": "target",
+    "seeds": [
+     "christian-theology"
+    ],
+    "direction": "effects",
+    "def_rank": 19,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 3,
+    "n_files": 3,
+    "parent_mass": 0.0359,
+    "vec_rank": 16
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "04a74b96fe125952765675678a3fb179"
+ },
+ "x-l08": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "technical-handbooks__1_technical-and-applied-knowledge",
+    "side": "source",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 3,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "construction-and-technology__1_engineering-and-technical-inventions",
+    "side": "target",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "effects",
+    "def_rank": 8,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 3,
+    "n_files": 4,
+    "parent_mass": 0.0551,
+    "vec_rank": 33
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "5a98ad6ee0f33b52b327d97cc8935162"
+ },
+ "x-l09": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "technical-handbooks__0_applied-mechanics",
+    "side": "source",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 2,
+    "file_rank": 3,
+    "n_files": 13,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "construction-and-technology__0_architecture-and-building",
+    "side": "target",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "effects",
+    "def_rank": 6,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 3,
+    "file_rank": 1,
+    "n_files": 4,
+    "parent_mass": 0.0582,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "a93ac5ad16460986d67d476609a754e3"
+ },
+ "x-l10": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "technical-handbooks__0_applied-mechanics",
+    "side": "source",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 13,
+    "parent_mass": 0.15,
+    "vec_rank": 7
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "construction-and-technology__1_engineering-and-technical-inventions",
+    "side": "target",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "effects",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 3,
+    "n_files": 4,
+    "parent_mass": 0.0878,
+    "vec_rank": 51
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "1b84ab6120facb289cee328479de8d10"
+ },
+ "x-l11": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "technical-handbooks__3_systematic-instruction",
+    "side": "source",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 4,
+    "file_rank": 1,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "construction-and-technology__0_architecture-and-building",
+    "side": "target",
+    "seeds": [
+     "technical-handbooks"
+    ],
+    "direction": "effects",
+    "def_rank": 5,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 4,
+    "parent_mass": 0.0614,
+    "vec_rank": 4
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "e15ebf4e876e4d62487d6a2b54567fab"
+ },
+ "x-l15": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+    "side": "source",
+    "seeds": [
+     "metallurgy-and-technical-processes"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 3,
+    "file_rank": 3,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "construction-and-technology__1_engineering-and-technical-inventions",
+    "side": "target",
+    "seeds": [
+     "metallurgy-and-technical-processes"
+    ],
+    "direction": "effects",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 3,
+    "n_files": 4,
+    "parent_mass": 0.0459,
+    "vec_rank": 7
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "1fb1664f62f9a4bc061e2670c06eac4f"
+ },
+ "x-l16": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+    "side": "source",
+    "seeds": [
+     "metallurgy-and-technical-processes"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 6
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "construction-and-technology__1_engineering-and-technical-inventions",
+    "side": "target",
+    "seeds": [
+     "metallurgy-and-technical-processes"
+    ],
+    "direction": "effects",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 4,
+    "parent_mass": 0.0536,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "145399443c26a2b8c8ad9de627445d86"
+ },
+ "x-l29": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+    "side": "source",
+    "seeds": [
+     "earth-and-cosmos"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 16,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "physical-sciences__0_electrical-phenomena-and-technology",
+    "side": "target",
+    "seeds": [
+     "earth-and-cosmos"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 3,
+    "n_files": 9,
+    "parent_mass": 0.0649,
+    "vec_rank": 5
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "45275bd375516c73d9869283da3256a6"
+ },
+ "x-l36": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "systematic-philosophy__1_theory-of-knowledge",
+    "side": "source",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 5,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+    "side": "target",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 5,
+    "file_rank": 2,
+    "n_files": 6,
+    "parent_mass": 0.0205,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "a759c1452eddd58e7a171c88f91c4a46"
+ },
+ "x-l38": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "systematic-philosophy__0_logic-and-ontology",
+    "side": "source",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 2,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+    "side": "target",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 4,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.0237,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "20fe7213b29b9e91d72a17a54eedc808"
+ },
+ "x-l39": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "systematic-philosophy__0_logic-and-ontology",
+    "side": "source",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+    "side": "target",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 5,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.0224,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "19b77c3b4bb35b22dd6de09bd6e92627"
+ },
+ "x-l40": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "systematic-philosophy__0_logic-and-ontology",
+    "side": "source",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+    "side": "target",
+    "seeds": [
+     "systematic-philosophy"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 3,
+    "file_rank": 2,
+    "n_files": 6,
+    "parent_mass": 0.0238,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "fc5f5a02fbcaac6dc33cb21fa03cefe2"
+ },
+ "x-l47": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "love-as-a-literary-theme__0_evolution-of-love",
+    "side": "source",
+    "seeds": [
+     "love-as-a-literary-theme"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 3,
+    "file_rank": 2,
+    "n_files": 8,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "german-poetry-collections__2_poetic-anthologies",
+    "side": "target",
+    "seeds": [
+     "love-as-a-literary-theme"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 3,
+    "pool_rank": 4,
+    "file_rank": 1,
+    "n_files": 8,
+    "parent_mass": 0.0279,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "f8e62ed9a34ec5add90d313285c96d73"
+ },
+ "x-l49": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "family-and-class-conflicts__1_inheritance-and-marriage-intrigues",
+    "side": "source",
+    "seeds": [
+     "family-and-class-conflicts"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "village-social-dynamics__0_pastoral-existentialism",
+    "side": "target",
+    "seeds": [
+     "family-and-class-conflicts"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 1,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 10,
+    "parent_mass": 0.0412,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "2adacd0114661c96c8babb14c6e21daa"
+ },
+ "x-l50": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "letter-based-forced-marriage-tale__0_epistolary-literature",
+    "side": "source",
+    "seeds": [
+     "letter-based-forced-marriage-tale"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 1,
+    "pool_rank": 1,
+    "file_rank": 5,
+    "n_files": 13,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "family-and-class-conflicts__1_inheritance-and-marriage-intrigues",
+    "side": "target",
+    "seeds": [
+     "letter-based-forced-marriage-tale"
+    ],
+    "direction": "none",
+    "def_rank": 9,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 3,
+    "file_rank": 1,
+    "n_files": 7,
+    "parent_mass": 0.0382,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "f7cdf6e9625375c518167d04f9d42603"
+ },
+ "x-s01": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+    "side": "sibling",
+    "seeds": [
+     "earth-and-cosmos"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 4,
+    "n_files": 16,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "earth-and-cosmos__1_earth-sciences",
+    "side": "sibling",
+    "seeds": [
+     "earth-and-cosmos"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 16,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "265be2b441d6cbad506b2c515147da3b"
+ },
+ "x-s02": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "public-health__0_healing-arts-and-materia-medica",
+    "side": "sibling",
+    "seeds": [
+     "public-health"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 15,
+    "parent_mass": 0.15,
+    "vec_rank": 5
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "public-health__1_life-sciences",
+    "side": "sibling",
+    "seeds": [
+     "public-health"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 10,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "4b400a48afb53d5f90bade56c7680f85"
+ },
+ "x-s03": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "historical-events-and-observations__2_current-events",
+    "side": "sibling",
+    "seeds": [
+     "historical-events-and-observations"
+    ],
+    "direction": "none",
+    "def_rank": 12,
+    "sib_rank": 2,
+    "n_sib": 6,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 4,
+    "parent_mass": 0.15,
+    "vec_rank": 10
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+    "side": "sibling",
+    "seeds": [
+     "historical-events-and-observations"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 6,
+    "pool_rank": 1,
+    "file_rank": 4,
+    "n_files": 8,
+    "parent_mass": 0.15,
+    "vec_rank": 9
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "4648966e5940451ba502ad18c869a1fd"
+ },
+ "x-s04": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "comparative-biology__1_systematic-description",
+    "side": "sibling",
+    "seeds": [
+     "comparative-biology"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 16,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "comparative-biology__4_cellular-heredity",
+    "side": "sibling",
+    "seeds": [
+     "comparative-biology"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 2,
+    "file_rank": 4,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "f3fc84d8a5d4d795006db076bd662ca6"
+ },
+ "x-s05": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "economic-history__2_marxist-analysis-of-capital-and-finance",
+    "side": "sibling",
+    "seeds": [
+     "economic-history"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "economic-history__3_foundations-of-economic-theory",
+    "side": "sibling",
+    "seeds": [
+     "economic-history"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 8,
+    "parent_mass": 0.15,
+    "vec_rank": 3
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "6b30bd230e48889fc63a2b5db0d931fa"
+ },
+ "x-s06": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "horticulture-and-agriculture__0_plant-science",
+    "side": "sibling",
+    "seeds": [
+     "horticulture-and-agriculture"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 11,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "horticulture-and-agriculture__1_garden-literature",
+    "side": "sibling",
+    "seeds": [
+     "horticulture-and-agriculture"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 13,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "4c941d22b7b07ee6c65143a8472985b4"
+ },
+ "x-s07": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "local-news-and-advertising-digest__0_local-political-newspaper",
+    "side": "sibling",
+    "seeds": [
+     "local-news-and-advertising-digest"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 5,
+    "n_files": 34,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "local-news-and-advertising-digest__2_news-compilations",
+    "side": "sibling",
+    "seeds": [
+     "local-news-and-advertising-digest"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 58,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "fe035723e7cf773469b76bb1face3b8c"
+ },
+ "x-s08": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "legislative-debate-documentation__0_historical-political-and-social-chronicles",
+    "side": "sibling",
+    "seeds": [
+     "legislative-debate-documentation"
+    ],
+    "direction": "none",
+    "def_rank": 5,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 2,
+    "file_rank": 3,
+    "n_files": 10,
+    "parent_mass": 0.15,
+    "vec_rank": 5
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "legislative-debate-documentation__1_international-political-reporting",
+    "side": "sibling",
+    "seeds": [
+     "legislative-debate-documentation"
+    ],
+    "direction": "none",
+    "def_rank": 12,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 2,
+    "file_rank": 5,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "a4fbb73b198d7923547038795846901e"
+ },
+ "x-s09": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "periodical-news-reporting__0_global-events-summary",
+    "side": "sibling",
+    "seeds": [
+     "periodical-news-reporting"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 3,
+    "file_rank": 1,
+    "n_files": 10,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "periodical-news-reporting__1_european-political-affairs",
+    "side": "sibling",
+    "seeds": [
+     "periodical-news-reporting"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 31,
+    "parent_mass": 0.15,
+    "vec_rank": 10
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "f53a8d3e33623bf115162df833408f20"
+ },
+ "x-s10": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "diplomatic-military-chronicles__0_political-and-cultural-affairs",
+    "side": "sibling",
+    "seeds": [
+     "diplomatic-military-chronicles"
+    ],
+    "direction": "none",
+    "def_rank": 14,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 3,
+    "file_rank": 1,
+    "n_files": 18,
+    "parent_mass": 0.15,
+    "vec_rank": 6
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle",
+    "side": "sibling",
+    "seeds": [
+     "diplomatic-military-chronicles"
+    ],
+    "direction": "none",
+    "def_rank": 5,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 5,
+    "parent_mass": 0.15,
+    "vec_rank": 10
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "dc88bb8e8c8709f9c74fc25edd522959"
+ },
+ "x-s11": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "periodical-report-collection__0_courtly-military-news-digest",
+    "side": "sibling",
+    "seeds": [
+     "periodical-report-collection"
+    ],
+    "direction": "none",
+    "def_rank": 9,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 9,
+    "parent_mass": 0.15,
+    "vec_rank": 7
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "periodical-report-collection__2_yearbook-of-political-and-military-affairs",
+    "side": "sibling",
+    "seeds": [
+     "periodical-report-collection"
+    ],
+    "direction": "none",
+    "def_rank": 17,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 5,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 7
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "912f2c74efb19c0c51da5820f0f42313"
+ },
+ "x-s12": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "knowledge-systems__1_structural-organization",
+    "side": "sibling",
+    "seeds": [
+     "knowledge-systems"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 8
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "knowledge-systems__2_hierarchies-of-cognition",
+    "side": "sibling",
+    "seeds": [
+     "knowledge-systems"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 3
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "5f8217976977b8e6625259f6110090e5"
+ },
+ "x-s13": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "history-of-law__2_law-of-nations",
+    "side": "sibling",
+    "seeds": [
+     "history-of-law"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 12,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "history-of-law__3_science-of-state-and-constitution",
+    "side": "sibling",
+    "seeds": [
+     "history-of-law"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 2,
+    "file_rank": 2,
+    "n_files": 10,
+    "parent_mass": 0.15,
+    "vec_rank": 3
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "f3e3d69e95fb491ec9dbd0a54410c0e5"
+ },
+ "x-s14": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "history-of-law__0_roman-history-and-culture",
+    "side": "sibling",
+    "seeds": [
+     "history-of-law"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 1,
+    "file_rank": 4,
+    "n_files": 14,
+    "parent_mass": 0.15,
+    "vec_rank": 6
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "history-of-law__2_law-of-nations",
+    "side": "sibling",
+    "seeds": [
+     "history-of-law"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 2,
+    "n_sib": 5,
+    "pool_rank": 1,
+    "file_rank": 3,
+    "n_files": 12,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "46a51185e65a4cacdfb28b2c696e83ad"
+ },
+ "x-s15": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "christian-theology__0_catechism-commentary",
+    "side": "sibling",
+    "seeds": [
+     "christian-theology"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "christian-theology__2_repentance-and-transformation",
+    "side": "sibling",
+    "seeds": [
+     "christian-theology"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 5,
+    "pool_rank": 2,
+    "file_rank": 3,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 3
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "96af99eb3213f16b5b943bb96b5a5165"
+ },
+ "x-s16": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "moral-and-religious-instruction__1_moral-theology",
+    "side": "sibling",
+    "seeds": [
+     "moral-and-religious-instruction"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 4,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "moral-and-religious-instruction__3_christian-theology",
+    "side": "sibling",
+    "seeds": [
+     "moral-and-religious-instruction"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 8,
+    "parent_mass": 0.15,
+    "vec_rank": 6
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "f626d6757f48536b7472946a00d6f612"
+ },
+ "x-s17": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "church-state-relations__0_religious-history",
+    "side": "sibling",
+    "seeds": [
+     "church-state-relations"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 8,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "church-state-relations__1_imperial-governance",
+    "side": "sibling",
+    "seeds": [
+     "church-state-relations"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "d73c4caf2852d38c2bf0dc796adc0eeb"
+ },
+ "x-s18": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "emigration-information-resources__0_california-gold-rush-reporting",
+    "side": "sibling",
+    "seeds": [
+     "emigration-information-resources"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 3,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "emigration-information-resources__2_emigration-information",
+    "side": "sibling",
+    "seeds": [
+     "emigration-information-resources"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 4,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 43,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "65373d2401539481f73eaa8004b74550"
+ },
+ "x-s19": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "discourse-on-german-language-and-poetics__1_german-cultural-identity",
+    "side": "sibling",
+    "seeds": [
+     "discourse-on-german-language-and-poetics"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 6,
+    "pool_rank": 2,
+    "file_rank": 2,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "discourse-on-german-language-and-poetics__3_linguistics",
+    "side": "sibling",
+    "seeds": [
+     "discourse-on-german-language-and-poetics"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 6,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 13,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "3766a3b260642c376cf8c66ed556c988"
+ },
+ "x-s20": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres",
+    "side": "sibling",
+    "seeds": [
+     "discourse-on-german-language-and-poetics"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 6,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 19,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "discourse-on-german-language-and-poetics__6_development-of-print-culture",
+    "side": "sibling",
+    "seeds": [
+     "discourse-on-german-language-and-poetics"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 6,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 10,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "513704eca12da04dd7a356fadd9b3a8a"
+ },
+ "x-s21": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "theory-of-the-beautiful-in-art__0_art-historical-studies",
+    "side": "sibling",
+    "seeds": [
+     "theory-of-the-beautiful-in-art"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 3,
+    "n_files": 13,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics",
+    "side": "sibling",
+    "seeds": [
+     "theory-of-the-beautiful-in-art"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 10,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "a64ed4d40c44438abbcb4f8b74e05bd8"
+ },
+ "x-s22": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "classical-heritage__0_greek-myth-dramatizations",
+    "side": "sibling",
+    "seeds": [
+     "classical-heritage"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 9,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "classical-heritage__1_greek-history-and-culture",
+    "side": "sibling",
+    "seeds": [
+     "classical-heritage"
+    ],
+    "direction": "none",
+    "def_rank": 8,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 14,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "78e0de5ce14b9aa0c64ca2292fe549a9"
+ },
+ "x-s23": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "systematic-treatises__0_algebraic-logic-expositions",
+    "side": "sibling",
+    "seeds": [
+     "systematic-treatises"
+    ],
+    "direction": "none",
+    "def_rank": 5,
+    "sib_rank": 2,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 9
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "systematic-treatises__1_systematic-mathematics-texts",
+    "side": "sibling",
+    "seeds": [
+     "systematic-treatises"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 2,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 17,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "8a492a9c99bca478839913ce5697951a"
+ },
+ "x-s24": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine",
+    "side": "sibling",
+    "seeds": [
+     "theoretical-psychology-of-mind-and-soul"
+    ],
+    "direction": "none",
+    "def_rank": 13,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 7
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+    "side": "sibling",
+    "seeds": [
+     "theoretical-psychology-of-mind-and-soul"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "fc8c3b2af7a4fd0ce4c1b04dadb1c244"
+ },
+ "x-s25": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "periodical-event-documentation__0_revolutionary-period-reporting",
+    "side": "sibling",
+    "seeds": [
+     "periodical-event-documentation"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 3,
+    "n_files": 40,
+    "parent_mass": 0.15,
+    "vec_rank": 5
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "periodical-event-documentation__2_austrian-political-military-chronicle",
+    "side": "sibling",
+    "seeds": [
+     "periodical-event-documentation"
+    ],
+    "direction": "none",
+    "def_rank": 3,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 12,
+    "parent_mass": 0.15,
+    "vec_rank": 5
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "7dd66506471906014521cbf19f08919b"
+ },
+ "x-s26": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "current-affairs-compilation__0_municipal-news-chronicle",
+    "side": "sibling",
+    "seeds": [
+     "current-affairs-compilation"
+    ],
+    "direction": "none",
+    "def_rank": 22,
+    "sib_rank": 2,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 20,
+    "parent_mass": 0.15,
+    "vec_rank": 6
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "current-affairs-compilation__1_public-life-in-austria-hungary",
+    "side": "sibling",
+    "seeds": [
+     "current-affairs-compilation"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 4,
+    "n_files": 12,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "cffe7060800a0743f2bb20c8049b0f39"
+ },
+ "x-s27": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances",
+    "side": "sibling",
+    "seeds": [
+     "legal-and-administrative-regulations"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 16,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "legal-and-administrative-regulations__2_anti-vagrancy-ordinances",
+    "side": "sibling",
+    "seeds": [
+     "legal-and-administrative-regulations"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 12,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "6601c0eb7ce81869b12503a310e1f913"
+ },
+ "x-s28": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "political-and-military-chronicle__1_european-military-and-diplomatic-chronicle",
+    "side": "sibling",
+    "seeds": [
+     "political-and-military-chronicle"
+    ],
+    "direction": "none",
+    "def_rank": 6,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 16,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "political-and-military-chronicle__2_campaign-narratives",
+    "side": "sibling",
+    "seeds": [
+     "political-and-military-chronicle"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 4,
+    "n_files": 21,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "cd92327876f7a0567342a211e44832f9"
+ },
+ "x-s29": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "regional-historical-accounts__0_regional-newspaper-edition",
+    "side": "sibling",
+    "seeds": [
+     "regional-historical-accounts"
+    ],
+    "direction": "none",
+    "def_rank": 7,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 21,
+    "parent_mass": 0.15,
+    "vec_rank": 2
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "regional-historical-accounts__2_european-political-and-military-affairs",
+    "side": "sibling",
+    "seeds": [
+     "regional-historical-accounts"
+    ],
+    "direction": "none",
+    "def_rank": 14,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 30,
+    "parent_mass": 0.15,
+    "vec_rank": 10
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "13cd9843fd3166b3859e09e15f4190b6"
+ },
+ "x-s30": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "political-news-compilations__0_election-reports",
+    "side": "sibling",
+    "seeds": [
+     "political-news-compilations"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 4,
+    "n_files": 11,
+    "parent_mass": 0.15,
+    "vec_rank": 3
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "political-news-compilations__2_democracy-and-revolution",
+    "side": "sibling",
+    "seeds": [
+     "political-news-compilations"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 3,
+    "file_rank": 3,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 10
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "e8a7643a3ad216d06e7bf5c56eff6359"
+ },
+ "x-s31": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "state-affairs-compilation__0_state-proceedings-compilation",
+    "side": "sibling",
+    "seeds": [
+     "state-affairs-compilation"
+    ],
+    "direction": "none",
+    "def_rank": 22,
+    "sib_rank": 2,
+    "n_sib": 3,
+    "pool_rank": 2,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 8
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "state-affairs-compilation__1_political-affairs",
+    "side": "sibling",
+    "seeds": [
+     "state-affairs-compilation"
+    ],
+    "direction": "none",
+    "def_rank": 14,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 3,
+    "parent_mass": 0.15,
+    "vec_rank": 6
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "eb66f00d54fb11b55be896bc56e08205"
+ },
+ "x-s32": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "travel-narrative__0_systematic-voyage-documentation",
+    "side": "sibling",
+    "seeds": [
+     "travel-narrative"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 2,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 7,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "travel-narrative__2_reflective-travelogue",
+    "side": "sibling",
+    "seeds": [
+     "travel-narrative"
+    ],
+    "direction": "none",
+    "def_rank": 2,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 2,
+    "n_files": 11,
+    "parent_mass": 0.15,
+    "vec_rank": 4
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "79aad3d694c8e2739faaa4116a1452a0"
+ },
+ "x-s33": {
+  "reach": [
+   {
+    "step": 1,
+    "doc": "K1",
+    "child": "criminality-and-legal-systems__1_criminal-law-principles",
+    "side": "sibling",
+    "seeds": [
+     "criminality-and-legal-systems"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 4,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   },
+   {
+    "step": 2,
+    "doc": "K2",
+    "child": "criminality-and-legal-systems__2_historical-criminology-of-secret-languages",
+    "side": "sibling",
+    "seeds": [
+     "criminality-and-legal-systems"
+    ],
+    "direction": "none",
+    "def_rank": 1,
+    "sib_rank": 1,
+    "n_sib": 3,
+    "pool_rank": 1,
+    "file_rank": 1,
+    "n_files": 6,
+    "parent_mass": 0.15,
+    "vec_rank": 1
+   }
+  ],
+  "competitors": {
+   "1": [],
+   "2": []
+  },
+  "problems": [],
+  "fingerprint": "780fdce8eaf461168d8133cae89acf7b"
+ }
+}

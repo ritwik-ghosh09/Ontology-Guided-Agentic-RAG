@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz118_1848.md#10",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz118_1848.md",
+  "title": "Neue Rheinische Zeitung – Ausgabe Nr. 118 vom 17. Oktober 1848: Politische, militärische und parlamentarische Ereignisse",
+  "author": null,
+  "year": 1848,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "periodical-event-documentation__0_revolutionary-period-reporting",
+  "chunk_summary": "Beurteilung der Truppenstärke, Lage und Disziplin im Schwarzenbergischen Garten",
+  "text": "1 Division Mineurs und Sappeurs; 2 volle Regimenter Kavallerie; 6 Batterien Kanonen (kleine Haubitzen und gröberes Geschütz); 1 Bataillon Jäger, welches erst heute Nacht von der Begleitung des Kaisers zurück über Schönbrunn hinzugerückt ist. Die Stellung dieser Truppenmacht, welche sich auf 15-20,000 Mann belaufen mag, ist eine für den Angriff vollkommen sichere, weshalb alle hitzigen Pläne eines augenblicklichen Angriffes durch Artillerie aus dem Zeughause, durch Studenten und Nationalgarde nur die Mißbilligung jedes Kriegskundigen erfahren wird. Jedoch ist die Stellung andererseits auf die Dauer eine ganz unhaltbare. Das Militär liegt eingepfercht zwischen den hohen Mauern des Schwarzenbergischen Gartens und der Umgebung des Belvedere, ist abgeschnitten von der Stadt und umgeben von feindlichen Vorstädten, und muß bei dem nächsten eintretenden Regenwetter, (wie solches jetzt, 4 Uhr Nachmittags, wirklich eingetreten ist) desorganisiert werden. Die Vorposten des Lagers erstrecken sich schon bis zur Karlskirche und auf der anderen Seite bis zur Matzleinsdorfer Linie. Auf der Wieten sind von Seiten dieser Vorposten und einzelner Patrouillen die schändlichsten Exzesse begangen; schon gestern Abend waren sechs Fälle angemeldet, daß ruhig vorübergehende, teils bewaffnete, teils unbewaffnete Bürger und Studenten von den Wachtposten und einzelnen Soldaten erschossen waren. Heute Morgen zog man aus dem Kanal an der Wieten mehrere Leichen, welche vielfach verwundet, verstümmelt und großenteils nackt, also rein ausgeplündert waren. Der Reichstag schickte Parlamentäre über Parlamentäre zum General Auersperg, welcher jedoch stets ausweichende Antworten gab und behauptete, teils die Tatsachen nicht zu kennen, teils unmöglich für die Handlungen einzelner Soldaten unter den obwaltenden Umständen verantwortlich sein zu können. Man sieht hieraus schon, daß eine gewisse Demoralisation einzutreten begonnen hat. Auch hören wir, daß die Soldaten - Offiziere sowohl als Gemeine - mit dem General Auersperg und seinem Benehmen unzufrieden und aller Blicke auf den Fürsten Felix Schwarzenberg gerichtet sind. Was nun in Bezug auf diese Truppenmacht die öffentliche Meinung in der Stadt betrifft, so wollen die Entschlossenen einen Angriff à tout prix, damit dieselbe nicht durch stets wachsenden Zuzug vermehrt werde; die Mäßigeren dagegen wollen bloß eine defensive Haltung, militärisch Gebildete eine Besetzung des Wiener Berges im Rücken des Lagers - der Reichstag und der Sicherheitsausschuß desselben Unterhandlung."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_mainzerjournal115_1848.md#24",
+  "file": "dta_corpus/Zeitung/politik/nn_mainzerjournal115_1848.md",
+  "title": "Mainzer Journal: Politische Unruhen 1848 – Reichstagsdebatten, Militäraktionen und ökonomische Übersicht",
+  "author": null,
+  "year": 1848,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "periodical-event-documentation__2_austrian-political-military-chronicle",
+  "chunk_summary": "Graf Auerspergs Rückzug und strategische Veränderungen rund um Wien",
+  "text": "Es wäre wohl eine zu schwere Aufgabe, wollte man die Unzahl Lügen, womit man Leichtgläubige auf allerlei Wegen betört, und endlich unglücklich macht, widerlegen, welche wir aber mit einigen Wahrheiten trösten wollen. -- Es ist wahr, daß der Kommandierende, Graf Auersperg, sich gestern aus seiner Stellung am Belvedere und im Schwarzenbergischen Garten in die Position am Wienerberg zurückgezogen hat, und zwar aus zwei Gründen: erstens aus Menschlichkeit gegen die Helden der Wiener Aula, um dieselben durch die größere Entfernung von den Truppen der Gefahr zu entziehen, von den braven Soldaten wegen Verführungsversuchen auf kurzem Wege gerichtet zu werden, wie dies in der Nacht vom 9. auf den 10. an zwei dieser hoffnungsvollen Jungen geschehen ist, welche auch am Morgen des 10. im Hofe des Schwarzenbergischen Gartens in einiger Erhöhung vom Erdboden zu sehen waren; zweitens um bei der bevorstehenden Einschließung der Stadt nach militärischen Grundsätzen, von der Möglichkeit eines Straßenkampfes in der Vorstadt Wieten entfernt, deren Nationalgarde größtenteils verführt ist, ganz außerhalb der Linien sich frei bewegen zu können."
+ }
+]

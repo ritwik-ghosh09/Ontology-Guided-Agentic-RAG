@@ -1,0 +1,48 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "political-newspaper__1_democratic-political-newspaper",
+   "side": "source",
+   "seeds": [
+    "political-newspaper"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 3,
+   "n_files": 69,
+   "parent_mass": 0.15,
+   "vec_rank": 3
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "1848-49-revolutionary-reportage__0_political-chronicle",
+   "side": "target",
+   "seeds": [
+    "political-newspaper"
+   ],
+   "direction": "none",
+   "def_rank": 16,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 4,
+   "file_rank": 3,
+   "n_files": 11,
+   "parent_mass": 0.0481,
+   "vec_rank": 11
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "the Generator prompt is stale (question, steps or chunks changed): run --prompt and re-check the answer's [n]"
+ ],
+ "fingerprint": "f250c281c22f6001c134bd52214e427c"
+}

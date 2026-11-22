@@ -1,0 +1,746 @@
+{
+ "_comment": "v1 dataset fingerprints (from the former eval/samples.py, removed 2026-09-06). Consumed by generate_dataset_v2.py as the freshness baseline: v2 must not reuse any v1 question text, Medium/Hard (difficulty, seeds, children) signature, and prefers gold files unused by v1. Kept as data so the v2 builder is self-contained.",
+ "signatures": [
+  [
+   "Easy",
+   [
+    "systematic-treatises",
+    "technical-handbooks"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "asian-area-studies",
+    "royal-and-state-activities"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "earth-and-cosmos",
+    "physical-sciences"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "christian-theology",
+    "church-state-relations"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "criminality-and-legal-systems",
+    "moral-and-religious-instruction"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "love-as-a-literary-theme",
+    "women-in-society"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "family-and-class-conflicts",
+    "letter-based-forced-marriage-tale"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "historical-events-and-observations",
+    "travel-narrative"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "legislative-debate-documentation",
+    "state-and-warfare-coverage"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "news-digest",
+    "regional-historical-accounts"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "knowledge-systems",
+    "moral-instruction-works"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "knowledge-systems",
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "diplomatic-military-chronicles",
+    "urban-gazette-compilation"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "periodical-survey-of-events",
+    "state-and-warfare-coverage"
+   ],
+   []
+  ],
+  [
+   "Medium",
+   [
+    "history-of-law"
+   ],
+   [
+    "history-of-law__1_roman-legal-doctrine",
+    "history-of-law__4_history-of-german-law"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "women-in-society"
+   ],
+   [
+    "women-in-society__0_women-s-social-role",
+    "women-in-society__3_maternal-health-and-childbirth"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "christian-theology"
+   ],
+   [
+    "christian-theology__1_lutheran-theology",
+    "christian-theology__3_religious-controversy"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "german-poetry-collections"
+   ],
+   [
+    "german-poetry-collections__1_patriotic-poetry",
+    "german-poetry-collections__2_poetic-anthologies"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   [
+    "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology",
+    "theoretical-psychology-of-mind-and-soul__2_developmental-psychology-of-the-soul"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "horticulture-and-agriculture"
+   ],
+   [
+    "horticulture-and-agriculture__0_plant-science",
+    "horticulture-and-agriculture__1_garden-literature"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "periodical-survey-of-events"
+   ],
+   [
+    "periodical-survey-of-events__6_chronological-events-digest",
+    "periodical-survey-of-events__7_december-1848-news-compendium"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "emigration-information-resources"
+   ],
+   [
+    "emigration-information-resources__1_colonization-scheme-documentation",
+    "emigration-information-resources__2_emigration-information"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "legislative-debate-documentation"
+   ],
+   [
+    "legislative-debate-documentation__1_international-political-reporting",
+    "legislative-debate-documentation__2_parliamentary-proceedings"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "horticulture-and-agriculture"
+   ],
+   [
+    "horticulture-and-agriculture__0_plant-science",
+    "horticulture-and-agriculture__1_garden-literature"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "horticulture-and-agriculture"
+   ],
+   [
+    "horticulture-and-agriculture__0_plant-science",
+    "horticulture-and-agriculture__2_soil-fertility-management"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "comparative-biology"
+   ],
+   [
+    "comparative-biology__2_physiognomic-analysis",
+    "comparative-biology__3_comparative-anatomy-and-physiology"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "education-and-governance"
+   ],
+   [
+    "education-and-governance__0_university-governance-and-pedagogy",
+    "education-and-governance__2_educational-theory"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "economic-history"
+   ],
+   [
+    "economic-history__1_moral-economic-thought",
+    "economic-history__3_foundations-of-economic-theory"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "public-health"
+   ],
+   [
+    "public-health__0_healing-arts-and-materia-medica",
+    "public-health__1_life-sciences"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "newspaper-issue-compilation"
+   ],
+   [
+    "newspaper-issue-compilation__0_swiss-national-character",
+    "newspaper-issue-compilation__1_regional-newspaper-content"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "systematic-treatises",
+    "technical-handbooks"
+   ],
+   [
+    "systematic-treatises__1_systematic-mathematics-texts",
+    "technical-handbooks__0_applied-mechanics"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "earth-and-cosmos",
+    "physical-sciences"
+   ],
+   [
+    "earth-and-cosmos__0_celestial-mechanics-and-observation",
+    "physical-sciences__0_electrical-phenomena-and-technology"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "christian-theology",
+    "doctrinal-critique"
+   ],
+   [
+    "christian-theology__1_lutheran-theology",
+    "doctrinal-critique__2_polemical-attacks-on-zinzendorf"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "criminality-and-legal-systems",
+    "moral-and-religious-instruction"
+   ],
+   [
+    "criminality-and-legal-systems__2_historical-criminology-of-secret-languages",
+    "moral-and-religious-instruction__2_pest-control-and-supernatural-beliefs"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "asian-area-studies",
+    "royal-and-state-activities"
+   ],
+   [
+    "asian-area-studies__1_comprehensive-country-monographs",
+    "royal-and-state-activities__1_political-and-ceremonial-events"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "historical-events-and-observations",
+    "news-digest"
+   ],
+   [
+    "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+    "news-digest__3_political-reporting"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "periodical-news-reporting",
+    "state-and-warfare-coverage"
+   ],
+   [
+    "periodical-news-reporting__2_schleswig-holstein-crisis-coverage",
+    "state-and-warfare-coverage__0_political-and-military-affairs"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "diplomatic-military-chronicles",
+    "mainzer-journal-reportage"
+   ],
+   [
+    "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+    "mainzer-journal-reportage__0_local-political-journalism",
+    "mainzer-journal-reportage__1_political-reporting"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "diplomatic-military-chronicles",
+    "urban-gazette-compilation"
+   ],
+   [
+    "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+    "urban-gazette-compilation__0_multifaceted-urban-periodical",
+    "urban-gazette-compilation__1_russian-affairs-reporting"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "historical-events-and-observations",
+    "travel-narrative"
+   ],
+   [
+    "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+    "travel-narrative__2_reflective-travelogue"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "legislative-debate-documentation",
+    "state-and-warfare-coverage"
+   ],
+   [
+    "legislative-debate-documentation__1_international-political-reporting",
+    "state-and-warfare-coverage__0_political-and-military-affairs"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "news-digest",
+    "regional-historical-accounts"
+   ],
+   [
+    "news-digest__3_political-reporting",
+    "regional-historical-accounts__1_regional-history"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "knowledge-systems",
+    "theoretical-psychology-of-mind-and-soul"
+   ],
+   [
+    "knowledge-systems__2_hierarchies-of-cognition",
+    "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "knowledge-systems",
+    "moral-instruction-works"
+   ],
+   [
+    "knowledge-systems__2_hierarchies-of-cognition",
+    "moral-instruction-works__0_social-conduct-manuals",
+    "moral-instruction-works__1_child-education-handbooks"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "criminality-and-legal-systems",
+    "moral-and-religious-instruction"
+   ],
+   [
+    "criminality-and-legal-systems__2_historical-criminology-of-secret-languages",
+    "moral-and-religious-instruction__1_moral-theology"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "family-and-class-conflicts",
+    "letter-based-forced-marriage-tale"
+   ],
+   [
+    "family-and-class-conflicts__1_inheritance-and-marriage-intrigues",
+    "letter-based-forced-marriage-tale__0_epistolary-literature"
+   ]
+  ],
+  [
+   "Hard",
+   [
+    "love-as-a-literary-theme",
+    "women-in-society"
+   ],
+   [
+    "love-as-a-literary-theme__0_evolution-of-love",
+    "women-in-society__0_women-s-social-role"
+   ]
+  ],
+  [
+   "Easy",
+   [
+    "periodical-news-reporting",
+    "urban-gazette-compilation"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "diplomatic-military-chronicles",
+    "newspaper-issue-compilation"
+   ],
+   []
+  ],
+  [
+   "Medium",
+   [
+    "women-in-society"
+   ],
+   [
+    "women-in-society__1_journalistic-coverage",
+    "women-in-society__4_women-s-social-and-personal-chronicles"
+   ]
+  ],
+  [
+   "Easy",
+   [
+    "historical-events-and-observations",
+    "travel-narrative"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "family-and-class-conflicts",
+    "letter-based-forced-marriage-tale"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "love-as-a-literary-theme",
+    "women-in-society"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "earth-and-cosmos",
+    "physical-sciences"
+   ],
+   []
+  ],
+  [
+   "Easy",
+   [
+    "periodical-survey-of-events",
+    "state-and-warfare-coverage"
+   ],
+   []
+  ],
+  [
+   "Medium",
+   [
+    "german-poetry-collections"
+   ],
+   [
+    "german-poetry-collections__0_literary-motifs",
+    "german-poetry-collections__1_patriotic-poetry"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "german-poetry-collections"
+   ],
+   [
+    "german-poetry-collections__0_literary-motifs",
+    "german-poetry-collections__2_poetic-anthologies"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "theory-of-the-beautiful-in-art"
+   ],
+   [
+    "theory-of-the-beautiful-in-art__0_art-historical-studies",
+    "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "discourse-on-german-language-and-poetics"
+   ],
+   [
+    "discourse-on-german-language-and-poetics__1_german-cultural-identity",
+    "discourse-on-german-language-and-poetics__3_linguistics"
+   ]
+  ],
+  [
+   "Medium",
+   [
+    "comparative-biology"
+   ],
+   [
+    "comparative-biology__2_physiognomic-analysis",
+    "comparative-biology__3_comparative-anatomy-and-physiology"
+   ]
+  ]
+ ],
+ "questions_norm": [
+  "was verdanken die praxisanleitungen für ingenieure den methodisch aufgebauten wissenschaftlichen lehrwerken?",
+  "welchen einfluss hatten die berichte über fürstenhöfe und staatsgeschäfte auf die wissenschaftliche landeskunde ostasiens?",
+  "stammt die abhandlung über die eigenschaften, wirkungen und ursachen der elektrizität aus dem 19. jahrhundert?",
+  "wie wirkte sich die evangelische glaubenslehre auf das verhältnis von kirche und weltlicher macht aus?",
+  "auf welche weise begünstigte die religiös sittliche belehrung des 17. jahrhunderts die spätere erforschung von verbrechertum und gaunersprache?",
+  "wie flossen aus den debatten über die gesellschaftliche stellung der frauen anregungen in die dichtung über die liebe ein?",
+  "wie hängen die standes und erbfolgestreitigkeiten des 17. und 18. jahrhunderts mit dem briefroman über die erzwungene ehe zusammen?",
+  "wozu trugen die reiseschilderungen des späten 18. und frühen 19. jahrhunderts in der geschichtlichen ereignis und konfliktberichterstattung bei?",
+  "wie gelangten die protokolle und debatten der parlamente in die kriegs und staatsberichterstattung?",
+  "wie verwandelten die laufend erscheinenden übersichtslätter das politische tagesgeschehen der landeshistoriographie in primärquellen?",
+  "wie beeinflusste die ordnung des wissens die ratgeberliteratur für sittliches verhalten?",
+  "inwieweit verdankt die wissenschaftliche seelenlehre des 19. jahrhunderts ihr fundament der ordnung des wissens?",
+  "wie fanden die diplomatisch militärischen chroniken des 17. jahrhunderts eingang in die städtischen korrespondenten blätter?",
+  "wie schlugen sich die periodischen ereignisübersichten von 1848 in der staatlich kriegerischen berichterstattung nieder?",
+  "welches verhältnis bestimmt im juristischen schrifttum die klassischen römischen rechtslehren und die deutschen gewohnheitsrechte des mittelalters?",
+  "welche zwei seiten des frauenlebens verbindet das medizinische schrifttum in der stellungsdebatte und der geburtshilfe?",
+  "welche stellung bezog die lutherische orthodoxie gegenüber den erwecklichen bewegungen des 18. jahrhunderts?",
+  "welche tradition zitiert das nationale befreiungslied in den deutschen lyrikbänden des 19. jahrhunderts?",
+  "worauf gründete die seelenkunde des frühen 19. jahrhunderts ihren anspruch, eine exakte wissenschaft zu sein?",
+  "wie entwickelte sich die pflanzenkunde von den kräuterbüchern des 16. jahrhunderts zur experimentellen botanik des 19. jahrhunderts?",
+  "wie dokumentiert die revolutionspresse den weg von den mai kämpfen bis zur reichsverfassungskampagne 1849?",
+  "welche rolle spielte die auswandererpresse zwischen den kolonisationsplänen von 1852 und den texas berichten von 1847?",
+  "behandelte die parlamentsberichterstattung vom 14. märz 1840 die kinderarbeitsgesetze und die fortschritte beim themse tunnel in derselben debatte?",
+  "was vermittelt das gartenbauliche schrifttum des späten 18. jahrhunderts zwischen ästhetischer theorie und praktischer gärtneranleitung?",
+  "welche inhalte der ackerbau und wasserwirtschaft systematisierte die rationalisierte landwirtschaftslehre um 1810?",
+  "wozu nutzte die vergleichende naturkunde des 18. jahrhunderts die systematik des körperbaus?",
+  "wie diskutierte das bildungsschrifttum des frühen 19. jahrhunderts die krise der universitäten zwischen staatlicher aufsicht und akademischer freiheit?",
+  "wie begründete die ökonomische literatur des 18. und 19. jahrhunderts den übergang von der kameralistischen polizeiwissenschaft zur reinen volkswirtschaftslehre?",
+  "welche rolle spielte die experimentelle physiologie in der ärztlichen grundausbildung des 19. jahrhunderts?",
+  "erschloss die naturforschung des frühen 18. jahrhunderts die schweizer alpen zugleich wissenschaftlich und legendenhaft?",
+  "welche konkreten rechenverfahren aus mayers lehrbüchern der höheren analysis fanden in gerstners mechanik handbuch und müllers festigkeitslehre ihre technische anwendung?",
+  "welche himmelskundlich physikalische methodik setzte die elektrische forschung vom 18. bis zum 19. jahrhundert fort?",
+  "an welchen lehrkategorien des zinzendorfschen katechismus setzte benhers polemischer traktat von 1746 seine kritik an?",
+  "wie deuteten die moralischen schriften des 17. jahrhunderts und die kriminologie des 19. jahrhunderts dieselben randgruppen — etwa zigeuner und 'gauner' — unterschiedlich?",
+  "wie mündeten die diplomatischen expeditionsberichte der 1860er jahre in die wissenschaftliche japan monographie reins?",
+  "an welche berichtstradition knüpften die revolutionsblätter von 1848 mit ihrer junirevolutions dokumentation an?",
+  "welche zwei sichtweisen der schleswig holstein krise von 1850 boten parlamentarische kompilationen und kriegspresse?",
+  "welche tradition der kriegsberichterstattung übertrug das mainzer journal der revolutionsjahre in die lokale revolutionspresse?",
+  "welche kriegsberichte der diplomatischen chroniken übernahmen die hamburger korrespondenten blätter in ihre städtische rubrik?",
+  "wie verwandelte seumes spaziergang nach syrakus die kriegs und konfliktberichterstattung seiner zeit in eine moralische reisekritik?",
+  "verbanden die parlamentarischen korrespondenzen von 1840 die spanischen unruhen und die themse tunnel berichte in einer staatlich kriegerischen ereignisübersicht?",
+  "stützte sich micraelius' landeskunde pommerns auf dieselben periodischen nachrichtensendungen, aus denen die postzeitungen ihre spanien berichte schöpften?",
+  "übertrug herbarts mathematische seelenlehre die ordnungsideale der gelehrten klassifikationssysteme auf die psyche?",
+  "übernahmen knigges umgangsregeln und die pädagogischen handbücher dieselben ordnungsschemata, die die naturkunde systematisiert hatten?",
+  "bediente sich der judas traktat von 1686 derselben lexikographischen und kryptographischen methoden wie die gaunersprachforschung des 19. jahrhunderts?",
+  "wie verwendeten richardsons clarissa und die familienchronik 'fritz' dieselben motive der erbschafts und eheintrige in verschiedenen gattungen?",
+  "wie verarbeiteten der gesellschaftsroman und die liebesdichtung die debatte um die weibliche selbstbestimmung?",
+  "übernahmen die städtischen korrespondenten blätter die kriegsberichte der überregionalen politischen journale in ihre lokale rubrik?",
+  "wie stellte das st. galler volksblatt der 1890er jahre das verhältnis von schweizer lokalpolitik und internationaler berichterstattung dar?",
+  "wie sammelten die biographischen schriften des späten 18. jahrhunderts die lebensgeschichten von frauen zwischen liebeskonflikt und wahnsinn?",
+  "welche reiseeindrücke verarbeitete der dichter seume in seinem spaziergang nach syrakus, und worüber reflektierte er dabei?",
+  "welche ehren und heiratsverwicklungen stellten lessing und gryphius in ihren lustspielen dar?",
+  "woran zeigt sich in goethes schriftstellerischer arbeit um 1809 das spannungsfeld zwischen pflicht und neigung?",
+  "worauf stützte der philosoph herder seinen entwurf einer philosophie der menschheitsgeschichte, und welche praktische kunde griff er dabei auf?",
+  "welche konflikte des dichters tasso arbeitete goethe in seinem drama heraus, und wie spiegelte fontane ein jahrhundert später ehre und pflicht im preußischen staat?",
+  "wie riefen die dichter körner und herwegh in ihren gedichtbänden zum kampf für die deutsche sache auf?",
+  "welche märchenhaften und naturlyrischen stoffe verarbeiteten storm und mörike in ihren sammlungen?",
+  "wodurch unterschied winckelmanns kunstgeschichtliche methode die völker des altertums, und welches system des schönen entwarf vischer dagegen?",
+  "wie entwarf herder eine nationale literaturgeschichte der deutschen sprache, und welchen ursprung leitete er der menschlichen sprache ab?",
+  "wonach las lavater in den gesichtern, händen und körpern seiner mitmenschen, und welche moralische wissenschaft wollte er daraus machen?"
+ ],
+ "files_used": {
+  "dta_corpus/Wissenschaft/mathematik/wolff_anfangsgruende01_1710.md": 1,
+  "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md": 2,
+  "dta_corpus/Zeitung/politik/nn_ankommender2777a_1698.md": 2,
+  "dta_corpus/Wissenschaft/physica/rein_japan02_1886.md": 2,
+  "dta_corpus/Wissenschaft/physica/humboldt_kosmos03_1850.md": 2,
+  "dta_corpus/Gebrauchsliteratur/naturkunde/littrow_weltsystem01_1834.md": 1,
+  "dta_corpus/Wissenschaft/physica/winkler_gedanken_1744.md": 2,
+  "dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum02_1610.md": 1,
+  "dta_corpus/Gebrauchsliteratur/theologie/zinzendorf_christlichelehre_1725.md": 3,
+  "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md": 1,
+  "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/reinkingk_policey_1653.md": 1,
+  "dta_corpus/Wissenschaft/geschichte/avelallemant_gaunerthum01_1858.md": 3,
+  "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/hippel_weiber_1792.md": 3,
+  "dta_corpus/Gebrauchsliteratur/philosophie/boelsche_liebesleben01_1898.md": 2,
+  "dta_corpus/Belletristik/drama/reuter_femme_1695.md": 1,
+  "dta_corpus/Belletristik/erzaehlung/richardson_clarissa02_1748.md": 3,
+  "dta_corpus/Belletristik/erzaehlung/kotzebue_erinnerungen01_1804.md": 2,
+  "dta_corpus/Belletristik/erzaehlung/seume_syrakus_1803.md": 3,
+  "dta_corpus/Zeitung/politik/nn_postzeitung0027_1673.md": 3,
+  "dta_corpus/Zeitung/politik/augsburgerallgemeine_074_18400314.md": 2,
+  "dta_corpus/Zeitung/politik/hc_1552809_1751.md": 3,
+  "dta_corpus/Zeitung/politik/nn_nrhz223b_1849.md": 2,
+  "dta_corpus/Zeitung/politik/nn_nrhz031b_1848.md": 2,
+  "dta_corpus/Gebrauchsliteratur/chronik/micraelius_pommernland04_1639.md": 2,
+  "dta_corpus/Gebrauchsliteratur/kulturgeschichte/carus_zoologie_1872.md": 3,
+  "dta_corpus/Gebrauchsliteratur/ethik/knigge_umgang01_1788.md": 2,
+  "dta_corpus/Gebrauchsliteratur/ethik/campe_theophron02_1783.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md": 3,
+  "dta_corpus/Wissenschaft/philosophie/carus_psyche_1846.md": 1,
+  "dta_corpus/Zeitung/ausland/nn_wochentliche0011_1672.md": 4,
+  "dta_corpus/Zeitung/vermischtes/hc_1651410_1812.md": 3,
+  "dta_corpus/Zeitung/vermischtes/hc_1202707_1771.md": 2,
+  "dta_corpus/Zeitung/politik/nn_nrhz156_1848.md": 2,
+  "dta_corpus/Wissenschaft/jurisprudenz/jhering_recht0202_1858.md": 1,
+  "dta_corpus/Wissenschaft/jurisprudenz/estor_rechtsgelehrsamkeit03_1767.md": 1,
+  "dta_corpus/Wissenschaft/medizin/carus_gynaekologie01_1820.md": 1,
+  "dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken01_1700.md": 1,
+  "dta_corpus/Belletristik/lyrik/koerner_leyer_1814.md": 2,
+  "dta_corpus/Belletristik/lyrik/opitz_poemata_1624.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/tetens_versuche02_1777.md": 1,
+  "dta_corpus/Gebrauchsliteratur/chronik/sachs_botanik_1875.md": 2,
+  "dta_corpus/Gebrauchsliteratur/naturkunde/schleiden_pflanze_1848.md": 2,
+  "dta_corpus/Wissenschaft/architektur/hirschfeld_gartenkunst3_1780.md": 2,
+  "dta_corpus/Zeitung/politik/nn_nrhz165i_1848.md": 2,
+  "dta_corpus/Zeitung/ausland/nn_auswandererzeitung050_1852.md": 1,
+  "dta_corpus/Zeitung/ausland/nn_auswanderer56_1847.md": 1,
+  "dta_corpus/Zeitung/vermischtes/augsburgerallgemeine_124_18400503.md": 2,
+  "dta_corpus/Wissenschaft/physica/thaer_landwirthschaft03_1810.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/lavater_fragmente03_1777.md": 2,
+  "dta_corpus/Wissenschaft/medizin/blumenbach_anatomie_1805.md": 2,
+  "dta_corpus/Wissenschaft/philosophie/diesterweg_universitaeten_1836.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/niethammer_philantropinismus_1808.md": 1,
+  "dta_corpus/Wissenschaft/wirtschaft/menger_volkswirtschaftslehre_1871.md": 1,
+  "dta_corpus/Wissenschaft/geschichte/roessig_oekonomie01_1781.md": 1,
+  "dta_corpus/Wissenschaft/medizin/ludwig_physiologie02_1856.md": 1,
+  "dta_corpus/Wissenschaft/medizin/burdach_propaedeutik_1800.md": 1,
+  "dta_corpus/Wissenschaft/physica/scheuchzer_naturgeschichten01_1706.md": 1,
+  "dta_corpus/Zeitung/vermischtes/nn_stgaller45_1896.md": 2,
+  "dta_corpus/Wissenschaft/mathematik/mayer_analysis01_1818.md": 1,
+  "dta_corpus/Wissenschaft/mathematik/mayer_analysis02_1818.md": 1,
+  "dta_corpus/Wissenschaft/physica/mueller_festigkeitslehre_1886.md": 1,
+  "dta_corpus/Gebrauchsliteratur/technik/urbanitzky_electricitaet_1885.md": 1,
+  "dta_corpus/Wissenschaft/theologie/benner_herrnhuterey01_1746.md": 1,
+  "dta_corpus/Gebrauchsliteratur/landwirtschaft/jungelius_maulwurff_1616.md": 1,
+  "dta_corpus/Wissenschaft/philologie/avelallemant_gaunerthum04_1862.md": 2,
+  "dta_corpus/Wissenschaft/geschichte/berg_ostasien01_1864.md": 1,
+  "dta_corpus/Wissenschaft/geschichte/rein_japan01_1881.md": 1,
+  "dta_corpus/Zeitung/politik/nn_bayerische243_1850.md": 2,
+  "dta_corpus/Zeitung/amtliches/nn_bayerische184_1850.md": 1,
+  "dta_corpus/Zeitung/politik/nn_mainzerjournal172_1848.md": 1,
+  "dta_corpus/Zeitung/politik/nn_mainzerjournal096_1848.md": 1,
+  "dta_corpus/Zeitung/ausland/nn_nordischermercurius0050_1673.md": 1,
+  "dta_corpus/Zeitung/politik/hc_1220108_1789.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/herbart_psychologie02_1825.md": 1,
+  "dta_corpus/Gebrauchsliteratur/erziehung/hartwig_erziehung_1847.md": 1,
+  "dta_corpus/Gebrauchsliteratur/theologie/santa_judas01_1686.md": 1,
+  "dta_corpus/Belletristik/erzaehlung/wallenrodt_fritz02_1800.md": 1,
+  "dta_corpus/Gebrauchsliteratur/erziehung/fouque_frauen_1826.md": 1,
+  "dta_corpus/Belletristik/erzaehlung/spiess_biographien02_1796.md": 1,
+  "dta_corpus/Zeitung/vermischtes/hc_730805_1725.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/herder_humanitaet10_1797.md": 1,
+  "dta_corpus/Belletristik/drama/lessing_minna_1767.md": 1,
+  "dta_corpus/Belletristik/drama/gryphius_horribilicribrifax_1663.md": 1,
+  "dta_corpus/Belletristik/erzaehlung/goethe_wahlverw02_1809.md": 1,
+  "dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/herder_geschichte01_1784.md": 1,
+  "dta_corpus/Gebrauchsliteratur/postwesen/raabe_postgeheimnisse_1803.md": 1,
+  "dta_corpus/Belletristik/drama/goethe_torquato_1790.md": 1,
+  "dta_corpus/Belletristik/erzaehlung/fontane_wuthenow_1883.md": 1,
+  "dta_corpus/Belletristik/lyrik/herwegh_gedichte02_1843.md": 1,
+  "dta_corpus/Belletristik/lyrik/storm_gedichte_1852.md": 1,
+  "dta_corpus/Belletristik/sammlung/moerike_gedichte_1838.md": 1,
+  "dta_corpus/Belletristik/lyrik/platen_gedichte_1828.md": 1,
+  "dta_corpus/Wissenschaft/philologie/winckelmann_kunstgeschichte01_1764.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/vischer_aesthetik01_1846.md": 1,
+  "dta_corpus/Wissenschaft/philosophie/herder_plastik_1778.md": 1,
+  "dta_corpus/Wissenschaft/philologie/herder_litteratur01_1767.md": 1,
+  "dta_corpus/Wissenschaft/philologie/herder_abhandlung_1772.md": 1,
+  "dta_corpus/Belletristik/aufsatz/schlegel_athenaeum_1798.md": 1
+ }
+}

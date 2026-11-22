@@ -1,0 +1,60 @@
+{
+ "slot_id": "x-l10",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__0_applied-mechanics",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Faktentreue",
+ "event": "Die Anfänge der Dampfschiffahrt: Dampfschiffe auf dem Forth-und-Clyde-Kanal mit hinten angebrachten Rädern nach amerikanischem Vorbild und Fitchs amerikanisches Dampfboot mit Schaufeln am Hinterteil",
+ "anchor_terms": [
+  [
+   "Dampfschiff",
+   "Dampfboot",
+   "Dampfer"
+  ],
+  [
+   "Clyde"
+  ],
+  [
+   "Glasgow"
+  ],
+  [
+   "Watt"
+  ],
+  [
+   "Amerika",
+   "Nordamerika",
+   "Amerikaner"
+  ],
+  [
+   "Hinterteil",
+   "hinten",
+   "hinter demselben"
+  ]
+ ],
+ "linking_entity": "Dampfschiffahrt",
+ "linking_entity_kind": "event",
+ "docs": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik02_1832.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md"
+  ]
+ },
+ "max_chunks": 6,
+ "boolean_negative": false,
+ "chunks": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik02_1832.md#705"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#48"
+  ]
+ }
+}

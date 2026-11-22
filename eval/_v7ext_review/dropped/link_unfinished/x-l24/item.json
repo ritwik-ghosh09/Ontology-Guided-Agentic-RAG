@@ -1,0 +1,128 @@
+{
+ "slot_id": "x-l24",
+ "reasoning_type": "comparison",
+ "question": "Hatten Abgeordnete der Linken wie Heinrich Simon und Löwe aus Kalbe, die bei der Kaiserwahl in der Frankfurter Nationalversammlung für Friedrich Wilhelm IV. stimmten, zuvor in namentlicher Abstimmung auch dafür gestimmt, dass die Würde des Reichsoberhauptes im Mannsstamm nach dem Recht der Erstgeburt vererbt wird?",
+ "steps": [
+  {
+   "question": "Welche Abgeordneten, darunter Mitglieder der Linken, stimmten laut einer Ausgabe einer historischen Zeitung vom März 1849, die parlamentarische Debatten, Kaiserwahl, militärische und finanzielle Krisen, Verwaltungsangelegenheiten und kulturelle Hinweise zusammenfasst, bei der Kaiserwahl in der Frankfurter Nationalversammlung für Friedrich Wilhelm IV., und wer verweigerte die Wahl?",
+   "answer": "Für Friedrich Wilhelm IV., König von Preußen, stimmten unter anderen Arndt, Bassermann, Dahlmann, Löwe aus Kalbe, Minkus, Mittermaier, von Rappard, Max Simon und Heinrich Simon sowie andere der Linken und der sogenannten äußersten Linken; Mohr rief „ich wähle keinen Erblichen!“, Raveaux und andere „keinen Fürsten!“.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Hierauf erfolgte die Kaiserwahl"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Für Friedrich Wilhelm IV. König von Preußen unter anderen:"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Löwe aus Kalbe, Merke, Mewissen, Meyer aus Liegnitz, Minkus!"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Mittermaier, Mollig, Pauer aus Augsburg und aus Neisse, Binder, Radowitz, von Rappard, Reh!"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Schwetschke, Max Simon, Heinrich Simon! beide Simsons"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "und andere der Linken und sogenannten äußersten Linken"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "ich wähle keinen Erblichen!"
+    }
+   ],
+   "constraints": [
+    [
+     "Kaiserwahl"
+    ],
+    [
+     "Friedrich Wilhelm"
+    ],
+    [
+     "Heinrich Simon"
+    ]
+   ]
+  },
+  {
+   "question": "Wie stimmten Abgeordnete der Linken laut einer Sammlung von Berichten über aktuelle politische Vorgänge der Revolutionszeit, etwa Wahlen und Parlamentsdebatten, in der namentlichen Abstimmung über den Paragraphen, nach dem die Würde des Reichsoberhauptes im Mannsstamm nach dem Recht der Erstgeburt vererbt wird?",
+   "answer": "Der Paragraph wurde mit 267 gegen 263 Stimmen, also mit nur vier Stimmen Mehrheit, angenommen; von der Linken stimmten unter anderen Hildebrand, Hasler aus Ulm, Löwe aus Kalbe, Minkus, Mittermaier, von Rappard, Graf Reichenbach, Max Simon und Heinrich Simon aus Breslau dafür.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Sie vererbt im Mannsstamme nach dem Rechte der Erstgeburt"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Von der Linken stimmten für diesen Schande-Paragraphen:"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Hildebrand. Hasler aus Ulm. Drechsler aus Rostock. Klausen (ein Mehrumschlungener). Fresse. Jucho. Löwe aus Kalbe!"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Max Simon, und vor Allen notieren Sie mir Heinrich Simon aus Breslau"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Trotz aller dieser Verräter an der Partei nur eine Majorität von Vier Stimmen."
+    }
+   ],
+   "constraints": [
+    [
+     "Erstgeburt"
+    ],
+    [
+     "Mannsstamm"
+    ],
+    [
+     "Heinrich Simon"
+    ]
+   ]
+  },
+  {
+   "question": "Stimmten dieselben Abgeordneten der Linken vor der Kaiserwahl auch für die Erblichkeit der Würde des Reichsoberhauptes?",
+   "answer": "Ja: Löwe aus Kalbe, Minkus, Mittermaier, von Rappard, Max Simon und Heinrich Simon stimmten sowohl für den Erblichkeitsparagraphen, der nur mit vier Stimmen Mehrheit angenommen wurde, als auch bei der Kaiserwahl für Friedrich Wilhelm IV.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ja. Bei der Kaiserwahl in der Frankfurter Nationalversammlung stimmten für Friedrich Wilhelm IV., König von Preußen, neben Abgeordneten wie Arndt, Bassermann und Dahlmann auch Mitglieder der Linken und der sogenannten äußersten Linken, darunter Löwe aus Kalbe, Minkus, Mittermaier, von Rappard, Max Simon und Heinrich Simon [1]. Andere verweigerten die Wahl ausdrücklich, etwa Mohr mit dem Ruf „ich wähle keinen Erblichen!“ oder Raveaux aus Köln mit „keinen Fürsten!“ [1]. Zuvor war in namentlicher Abstimmung der Paragraph angenommen worden, nach dem die Würde des Reichsoberhauptes im Mannsstamm nach dem Recht der Erstgeburt vererbt wird, und zwar mit 267 gegen 263 Stimmen, also mit nur vier Stimmen Mehrheit [2]. Für diesen Paragraphen stimmten von der Linken unter anderen Hildebrand, Hasler aus Ulm, Löwe aus Kalbe, Minkus, Mittermaier, von Rappard, Graf Reichenbach, Max Simon und Heinrich Simon aus Breslau [2]. Der Bericht macht gerade diese Abgeordneten der Linken dafür verantwortlich, dass der Paragraph trotz der knappen Mehrheit angenommen wurde [2]. Dieselben Abgeordneten der Linken, die bei der Kaiserwahl für Friedrich Wilhelm IV. stimmten, hatten also zuvor auch die Erblichkeit der Würde des Reichsoberhauptes mitgetragen [1][2].",
+ "key_points": [
+  {
+   "point": "Ja: Abgeordnete der Linken stimmten sowohl für die erbliche Würde des Reichsoberhauptes als auch bei der Kaiserwahl für Friedrich Wilhelm IV.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Kaiserwahl: Löwe aus Kalbe, Minkus, Mittermaier, von Rappard, Max und Heinrich Simon stimmten für Friedrich Wilhelm IV.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Erblichkeitsparagraph (Mannsstamm, Recht der Erstgeburt) wurde mit 267 gegen 263 Stimmen angenommen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Von der Linken stimmten u. a. Hildebrand, Hasler, Löwe aus Kalbe, Mittermaier, Max und Heinrich Simon für die Erblichkeit.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Erbkaisertum und Kaiserwahl in der Frankfurter Nationalversammlung im März 1849",
+ "person_names": [],
+ "rationale": "The source-side issue (31 March 1849) reports the emperor election in Frankfurt and the left deputies who voted for Friedrich Wilhelm IV; the target-side issue reports the preceding roll-call vote on the hereditary dignity of the head of the Reich (§ 70) and names the same left deputies, so the second document is reached only through the vote."
+}

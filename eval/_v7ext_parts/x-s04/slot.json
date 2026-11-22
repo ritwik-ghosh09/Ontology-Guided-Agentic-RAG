@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s04",
+ "mode": "single-hop",
+ "parents": [
+  "comparative-biology"
+ ],
+ "children": [
+  "comparative-biology__1_systematic-description",
+  "comparative-biology__4_cellular-heredity"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Vergleich der Struktur und zellulären Entwicklung willkürlicher und unwillkürlicher Muskelfasern",
+ "anchor_terms": [
+  [
+   "Längsfasern"
+  ],
+  [
+   "Längsstreifung"
+  ],
+  [
+   "Primitivfasern"
+  ]
+ ],
+ "linking_entity": "Muskelfasern und zelluläre Entwicklung",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "comparative-biology__1_systematic-description": [
+   "dta_corpus/Wissenschaft/physica/krafft_landwirthschaft03_1876.md"
+  ],
+  "comparative-biology__4_cellular-heredity": [
+   "dta_corpus/Wissenschaft/physica/schwann_mikroskopische_1839.md"
+  ]
+ },
+ "chunks": {
+  "comparative-biology__1_systematic-description": [
+   "dta_corpus/Wissenschaft/physica/krafft_landwirthschaft03_1876.md#20"
+  ],
+  "comparative-biology__4_cellular-heredity": [
+   "dta_corpus/Wissenschaft/physica/schwann_mikroskopische_1839.md#233"
+  ]
+ },
+ "max_chunks": 4
+}

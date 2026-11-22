@@ -1,0 +1,50 @@
+{
+ "slot_id": "x-l28",
+ "mode": "link",
+ "parents": [
+  "political-newspaper",
+  "1848-49-revolutionary-reportage"
+ ],
+ "children": [
+  "political-newspaper__1_democratic-political-newspaper",
+  "1848-49-revolutionary-reportage__0_political-chronicle"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Die Vereinbarung zwischen Krone und Volksvertretung über die preußische Verfassung: die Vereinbarungstheorie des Ministeriums Camphausen (1848) und die Ablehnung der Camphausenschen Propositionen durch den König (Januar 1850)",
+ "anchor_terms": [
+  [
+   "Camphausen"
+  ],
+  [
+   "Vereinbar"
+  ],
+  [
+   "König",
+   "Krone"
+  ],
+  [
+   "Verfassung",
+   "Verf."
+  ]
+ ],
+ "linking_entity": "Vereinbarung über die preußische Verfassung",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "political-newspaper__1_democratic-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz170_1848.md"
+  ],
+  "1848-49-revolutionary-reportage__0_political-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_maerkische007_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "political-newspaper__1_democratic-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz170_1848.md#1"
+  ],
+  "1848-49-revolutionary-reportage__0_political-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_maerkische007_1850.md#6"
+  ]
+ }
+}

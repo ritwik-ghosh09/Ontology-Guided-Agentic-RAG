@@ -1,0 +1,102 @@
+{
+ "slot_id": "x-s31",
+ "reasoning_type": "fan-in",
+ "question": "Wie verbinden die Meldungen über den Staatsgerichtshof die Verantwortung bei von allen Ministern des Gesamtministeriums unterzeichneten Akten mit dem Verzicht auf Reisekostenersatz, den Kosten und dem noch unvollendeten Druck der Verhandlungen in der Anklagesache?",
+ "steps": [
+  {
+   "question": "Welche offiziellen Ministerialakte, staatlichen Verwaltungsangelegenheiten und politischen Ereignisse dokumentiert die Bayerische Presse in ihrem Bericht zum Prozess gegen Wächter-Spittler?",
+   "answer": "Ministerialakte sind von allen Ministern unterzeichnet. Der erste Bericht leitet daraus eine gemeinsame Verantwortung ab.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "alle wichtigen Akte des jetzigen Ministeriums sind stets von allen Ministern unterzeichnet, so daß ein Prozeß, wie gegen v."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so daß ein Prozeß, wie gegen v."
+    }
+   ],
+   "constraints": [
+    [
+     "Gesamtministerium"
+    ],
+    [
+     "Minister",
+     "Ministern"
+    ],
+    [
+     "unterzeichnet"
+    ],
+    [
+     "Staatsgerichtshof"
+    ]
+   ]
+  },
+  {
+   "question": "Welche staatlichen Verwaltungsangelegenheiten und offiziellen rechtlichen Aufzeichnungen behandelt die politische Übersicht der Bayerischen Presse zu den Kosten des Staatsgerichtshofs im Prozess gegen Wächter-Spittler?",
+   "answer": "Die bisherigen Kosten betragen 2457 Gulden und 38 Kreuzer. Verzichtete Reisekosten und noch ausstehende Druckkosten werden gesondert genannt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "die Verhandlungen des Staatsgerichtshofs in der Anklagesache der Landesversammlung gegen den Staatsrat Freiherrn v."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Auch sind in obige Summe die Kosten des noch nicht vollendeten Drucks der Verhandlungen, welche voraussichtlich auf etwa 300 fl."
+    }
+   ],
+   "constraints": [
+    [
+     "Staatsgerichtshof"
+    ],
+    [
+     "Kosten"
+    ],
+    [
+     "Druck"
+    ],
+    [
+     "Reisekostenersatz"
+    ]
+   ]
+  },
+  {
+   "question": "Wie verbinden die Meldungen über den Staatsgerichtshof die Verantwortung bei von allen Ministern des Gesamtministeriums unterzeichneten Akten mit dem Verzicht auf Reisekostenersatz, den Kosten und dem noch unvollendeten Druck der Verhandlungen in der Anklagesache?",
+   "answer": "Die beiden Meldungen erschließen denselben Prozess somit über die Frage kollektiver Ministerverantwortung und über seine dokumentierten administrativen Kosten.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die frühere Meldung bemerkt, wichtige Akte des Gesamtministeriums seien von allen Ministern unterzeichnet [1]. Daraus folgert sie, ein Verfahren wie das gegen Wächter-Spittler könne eigentlich nur gegen alle Verantwortlichen geführt werden [1]. Der spätere Bericht beziffert die bisherigen Kosten der Anklagesache auf 2457 Gulden und 38 Kreuzer [2]. Sie wären ohne den Verzicht eines Gerichtsmitglieds auf Diäten und Reisekosten höher; außerdem fehlen noch die auf etwa 300 Gulden geschätzten Druckkosten der Verhandlungen [2]. Die beiden Meldungen erschließen denselben Prozess somit über die Frage kollektiver Ministerverantwortung und über seine dokumentierten administrativen Kosten [1][2].",
+ "key_points": [
+  {
+   "point": "Ministerialakte sind von allen Ministern unterzeichnet.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der erste Bericht leitet daraus eine gemeinsame Verantwortung ab.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die bisherigen Kosten betragen 2457 Gulden und 38 Kreuzer.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Verzichtete Reisekosten und noch ausstehende Druckkosten werden gesondert genannt.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Anklagesache Wächter-Spittler vor dem Staatsgerichtshof: Ministerverantwortung und Verfahrenskosten",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

@@ -1,0 +1,308 @@
+{
+ "diag-390d4773b3": {
+  "question": "Welche historische Bedeutung schreibt die Neue Rheinische Zeitung von 1849 der die Wunde, die in der Augsburger Allgemeinen Zeitung von 1840 durch die Leichenfeier Napoleons als nachträgliches Pflaster erscheint zu, die in der Augsburger Allgemeinen Zeitung von 1840 als Wunde bezeichnet wird?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Waterloo: 1840 nennt die Leichenfeier ein 'nachträgliches Pflaster für die Wunde von Waterloo'; 1849 fragt Ledru-Rollin, welches französische Herz nicht gewähnt habe, die Februar-Revolution habe die Traktate von Wien und Waterloo ausgemerzt.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "falsch"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Unverständliche Frage (doppelter Relativsatz) und Fehldeutung: Ledru-Rollin sagt nicht, die Februar-Revolution HABE Waterloo ausgemerzt, sondern dass jedes französische Herz es GEWÄHNT habe — die Gold-Antwort macht daraus eine Tatsache."
+ },
+ "diag-beaab2fb1f": {
+  "question": "Wie lässt sich das unterschiedliche Bild des Soldatenverhaltens im Siebenjährigen Krieg erklären, wenn man die Darstellung des Leutnants in der Erzählung von 1800 mit den Anekdoten über die schwäbischen Truppen in der Schrift von 1792 vergleicht?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1800: Schlupflochs 'Heldentat' im Siebenjährigen Krieg war ein Überfall seiner Kompanie auf die Gänse eines Dorfs — ironisch erzählt ('Glaubwürdige Personen wollen gesehen ... haben', 'zwei Mann Gefangene unter den Armen'); nach dem Krieg unbelohnt. 1792 (Laukhard): die Hallenser erinnerten sich der schwäbischen Truppen — Galgen anzünden, Leute necken, Stallvieh fortschleppen, Pflüge verbrennen; der Herzog tadelte ihr Benehmen öffentlich.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "falsch",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Schritt 1 und Gold lesen die Erzählung von 1800 falsch: sie verklärt Schlupfloch nicht, sondern verspottet ihn — seine 'Heldentat' war ein Überfall auf die Gänse eines Dorfs ('seine zwei Mann Gefangene unter den Armen'), bezeugt von 'glaubwürdigen Personen, die gehört haben wollen'. Richtiger Schluss: beide Texte zeigen Übergriffe von Soldaten auf die Landbevölkerung — 1800 in ironischer Heldenpose, 1792 offen als Unrecht ('nicht die Sache eines wahren Soldaten'), das selbst der Herzog öffentlich tadelte. Ausführlich, nur aus den Texten."
+ },
+ "diag-c2c2b4e27a": {
+  "question": "Wie wurde die rechtliche Behandlung der Zigeuner unter Kaiser Karl V. in der juristischen Kommentarliteratur von 1851 und der historischen Gaunersprachforschung von 1858 dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1851 (Beseler): die Strafen der Halsgerichtsordnung Karls V. haben sich nicht allgemein in Geltung erhalten, Juristenrecht wandelte sie um. 1858 (Ave-Lallemant): Reichsabschiede gegen die Zigeuner (Augsburg 1500, 1530, Speyer 1544); del Rio lobt Karl V., der sie in der Reform guter Polizei 1548 aus Deutschland auswies.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Falsche Prämisse: der Kommentar von 1851 sagt nichts über Zigeuner — nur über die Strafen der Halsgerichtsordnung Karls V. Frage stattdessen nach Karls V. Gesetzgebung in beiden Facetten, etwa: Wie stellen Beselers Strafrechtskommentar von 1851 und Ave-Lallemants Gaunertum von 1858 die Gesetzgebung Karls V. dar — das Schicksal der Strafen seiner Halsgerichtsordnung und seine Maßnahmen gegen die Zigeuner? Gold mit den Reichsabschieden (1500, 1530, 1544) und del Rios Lob, Schluss ohne Wertung 'als Bedrohung wahrgenommen' über den Text hinaus."
+ },
+ "main-022ef29ed4": {
+  "question": "Welche konkrete Begründung liefert die Feuilleton-Skizze von W. Conrady in der Ausgabe des Unabhängigen Tagblatts vom 26. Juni 1900 dafür, warum die 500-Jahr-Feier für den Mann, den die Schrift von 1740 als den ersten Erfinder der Buchdruckerkunst aus Mainz bezeichnet, als nationales Ereignis hingenommen wurde, obwohl sein Geburtstag nicht sicher ist?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Gutenberg; Conrady 1900: eine Halbjahrtausendfeier lässt man sich gefallen, zumal wenn sie nicht so sehr dem Manne als seiner Großtat gilt, die Allgemeinnutzen schuf.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: das Feuilleton nennt Gutenberg selbst; zudem spricht der Text nicht von einem 'nationalen Ereignis'."
+ },
+ "main-428718d0e7": {
+  "question": "Behauptete Christian Wolfen in seiner Schrift von 1723, dass Swedenborg die in Schweden gefundenen Befunde als Ergebnis mehrerer älterer Überschwemmungen deutete, während Dr. Ludwig Bek in seiner Abhandlung von 1897 angab, dass Swedenborg in 'De Ferro' die schwedischen Hüttenprozesse mit ausländischen verglich?",
+  "names": [
+   "Christian Wolfen",
+   "Dr. Ludwig Bek"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein: die Mehrfach-Überschwemmungen sind Wolffs eigene Folgerung; Swedenborg sagt nur, die schwedischen Befunde könnten nicht im einen Jahr der Sündflut entstanden sein, und nennt Schiffsholz und eiserne Haken auf Gebirgen. Beks Teil trifft zu (De Ferro vergleicht schwedische mit ausländischen Prozessen).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-b509857747": {
+  "question": "Wollen die Schlegel-Brüder in ihrem Beitrag von 1799 die Schriften Kants durch eine bessere Ordnung verständlich machen, und sieht Chamberlain in seiner Schrift von 1899 den Mittelpunkt von Kants Wirken in der Frage nach dem sittlichen Kern der Individualität?",
+  "names": [
+   "Chamberlain"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: Schlegel 1799 möchte Kants Schriften durch bessere Ordnung (Periodenbau, Episoden, Wiederholungen) verständlich machen, ohne ihren Reichtum zu schmälern; Chamberlain 1899: Mittelpunkt von Kants Wirken ist die Frage nach dem sittlichen Kern der Individualität.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f5e3473793": {
+  "question": "Erteilte Johann George Sulzer in seiner Schrift von 1774 Ramler das Lob eines Vorbilds für die Sprachpflege, und verleiht die Wanderung durch die Mark Brandenburg von 1882 dem Friedrichsfelder Aufenthalt durch den Umgang mit Ramler seinen spezifischen Charakter?",
+  "names": [
+   "Johann George Sulzer"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein: Sulzer 1774 lobt Ramler, der allen folgenden Dichtern mit dem Austausch schlecht klingender Wörter vorangegangen sei; die Wanderungen 1882 sagen, der Verkehr mit Nicolai, Ramler, Engel, Mendelssohn ging nur nebenher, der Friedrichsfelder Aufenthalt empfing von dieser Seite nicht seinen Charakter.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-39c4bc4dfe": {
+  "question": "Inwiefern lässt sich die von Ernst Haeckel in seiner Schrift von 1866 geforderte mechanisch-kausale Neuausrichtung der Morphologie nach Darwinscher Selektionstheorie durch das in W. Bölsches Werk von 1900 beschriebene Konzept der geschlechtlichen Zuchtwahl bei Paradiesvögeln als eine spezifische Ausprägung dieser monistischen Erklärungsmethode verstehen?",
+  "names": [
+   "Ernst Haeckel",
+   "W. Bölsche"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Haeckel 1866: Morphologie durch mechanisch-kausale Begründung zum Monismus erheben, gegen vitalistische Zweckerklärungen. Bölsche 1900: Darwin erklärt die Farbpracht des Paradiesvogelmännchens als Werk der Liebe — durch die Wahl des Weibchens nach seinem Schönheitssinn; Bölsche betont, die Frage sei damit ins seelische Gebiet übergespielt und das Tier seelisch dem Menschen nahegerückt.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Die Frage nimmt ihre Antwort vorweg ('als eine spezifische Ausprägung dieser monistischen Erklärungsmethode verstehen'), und die Gold-Antwort übergeht, was Bölsche selbst betont: Darwins Erklärung spielt die Frage ins SEELISCHE Gebiet hinüber (ein 'Schönfinden' im Gehirn des Weibchens) — sie ist keine rein mechanische. Frage neutral, etwa: Welche Erklärungsweise fordert Haeckel 1866 für die Morphologie, und wie weit entspricht ihr die Erklärung der Paradiesvogel-Pracht, die Bölsche 1900 nach Darwin wiedergibt? Gold: natürliche Ursache statt Zweck (passt zu Haeckel), aber über ein seelisches Schönheitsempfinden (Bölsches eigene Betonung)."
+ },
+ "main-ce087714cf": {
+  "question": "Wie erklärt sich der Unterschied zwischen der theologischen Kritik an Homers Götterbildern in der Schrift von 1730 und der archäologischen Bestätigung seiner technischen Angaben in der Arbeit von 1884?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1730: Homers Götter unwahrscheinlich und verächtlich (geboren, verwundet, zanken), damals dem Volk wahrscheinlich, da die Lehre von Gott in Finsternis lag. 1884: Homers technische Mitteilungen klar, selbst erlebt, durch Schliemann bestätigt; Metalle; Eisen 'mit großer Mühe zubereitet'. Auflösung: Unwahrscheinlichkeit theologisch, nicht technisch.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-80255682d2": {
+  "question": "Wie wurde Linnés Systema Naturae von 1735 in der zeitgenössischen Verteidigung von 1741, in der zoologischen Kulturgeschichte von 1872 und in der naturphilosophischen Studie von 1899 dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1741: Gleditsch widerlegt Siegesbecks ungegründete Beschuldigungen gegen Linnés (botanische) Sätze; 1872 (Carus): Linnés Richtung im 18. Jh. weitaus die breiteste, doch zur Verbesserung der Gesamtanordnung des Tierreichs wenig Durchgreifendes; Klein in bitterer, unbeantworteter Opposition gegen Linné; 1899 (Haeckel): Systema Naturae 1735 als erster Versuch systematischer Ordnung, binäre Nomenklatur, noch auf die mosaische Schöpfungsgeschichte gestützt.",
+   "nur_K1": "",
+   "nur_K2": "",
+   "nur_K3": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt",
+   "schritt_3": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-ab561ebd75": {
+  "question": "Wie unterschied sich die kunsthistorische Würdigung der Erfindungskraft und der dramatischen Wirkung Michelangelos in Jacob Burckhardts Schrift von 1855 von der ästhetischen Kritik an seiner Farb- und Formensprache in der Erzählung von 1787?",
+  "names": [
+   "Jacob Burckhardts"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1855: Michelangelos Erfindung in fremd ausgeführten Bildern (Sebastiano: Lazarus, Geißelung — das Unleidliche groß gegeben; Danieles Kreuzabnahme, deren Bestes er erfunden habe). 1787: Richtigkeit im Nackenden, Erhabenheit, aber wenig Gefühl für schöne Form, elendes Auge für Farbe, arm an Gestalt; Raffael als Gegenbild.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-31574159b4": {
+  "question": "In welchem Jahr setzte die Kirche laut Houston Stewart Chamberlain in seiner Schrift von 1899 die politische Schrift 'De monarchia universalis' jenes Dichters auf den Index, dessen Hölle-Beschreibung in dem Drama 'Papinian, ein Trauerspiel' von A. Gryphii aus dem Jahr 1659 zitiert wird?",
+  "names": [
+   "Houston Stewart Chamberlain",
+   "A. Gryphii"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar: Chamberlain nennt kein Indexjahr und keinen Titel 'De monarchia universalis'; er sagt, Dantes Ansichten über das rein geistige, der weltlichen Macht untergeordnete Amt der Kirche seien durch §§ 75 und 76 des Syllabus von 1864 einem zweifachen Anathema verfallen."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert",
+   "schritt_1": "korrekt",
+   "schritt_2": "verweigert"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

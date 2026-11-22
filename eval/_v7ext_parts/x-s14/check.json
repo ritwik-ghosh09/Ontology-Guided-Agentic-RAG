@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "history-of-law__0_roman-history-and-culture",
+   "side": "sibling",
+   "seeds": [
+    "history-of-law"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 5,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 14,
+   "parent_mass": 0.15,
+   "vec_rank": 6
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "history-of-law__2_law-of-nations",
+   "side": "sibling",
+   "seeds": [
+    "history-of-law"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 2,
+   "n_sib": 5,
+   "pool_rank": 1,
+   "file_rank": 3,
+   "n_files": 12,
+   "parent_mass": 0.15,
+   "vec_rank": 4
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "46a51185e65a4cacdfb28b2c696e83ad"
+}

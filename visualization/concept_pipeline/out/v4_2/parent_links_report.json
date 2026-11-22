@@ -1,0 +1,1728 @@
+{
+  "generated_at": "2026-10-18T17:40:23+00:00",
+  "pipeline_version": "4.1",
+  "strict_round": {
+    "n_round1_links": 94,
+    "kept": 39,
+    "dropped": 55
+  },
+  "n_reviewed": 199,
+  "n_links": 39,
+  "relation_histogram": {
+    "INFLUENCES": 3,
+    "ENABLES": 3,
+    "RELATES_TO": 33
+  },
+  "existing_verdicts": {
+    "converted": 1,
+    "dropped": 10,
+    "kept": 6,
+    "dropped (v4.1)": 1
+  },
+  "existing": [
+    {
+      "id": "E01",
+      "pair": "diplomatic-military-chronicles|regional-historical-accounts",
+      "v33": "diplomatic-military-chronicles -ENABLES-> regional-historical-accounts",
+      "v33_agreement": 1.0,
+      "v4": "diplomatic-military-chronicles -RELATES_TO-> regional-historical-accounts",
+      "verdict": "converted",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Both document the political and military affairs of specific regions (chronicles of diplomacy and war incl. the Ottoman sphere vs. regional political histories); their files meet in the Czernowitzer Allgemeine Zeitung issues 1904-1913 on Balkan and Ottoman politics. The bridge files are contemporaneous issues of one newspaper, not sources and later histories, so no ENABLES mechanism holds."
+    },
+    {
+      "id": "E02",
+      "pair": "economic-history|news-digest",
+      "v33": "news-digest -ENABLES-> economic-history",
+      "v33_agreement": 1.0,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 5,
+      "rationale": "A digest of political news does not bring about or make possible the study of economic phenomena, and the definitions share no subject; the few co-clustered files (Dohm 'Über die bürgerliche Verbesserung der Juden', Börne 'Briefe aus Paris', 'Belphegor') are not economic."
+    },
+    {
+      "id": "E03",
+      "pair": "christian-theology|moral-and-religious-instruction",
+      "v33": "christian-theology -INFLUENCES-> moral-and-religious-instruction",
+      "v33_agreement": 1.0,
+      "v4": "christian-theology -INFLUENCES-> moral-and-religious-instruction",
+      "verdict": "kept",
+      "strength": "strong",
+      "hdbscan_runs": 4,
+      "rationale": "The systematic doctrine of Christianity (sin, grace, repentance) supplies the theological content that moral and religious instruction works teach; Arndt's 'Wahres Christentum' (1610) co-clusters with 'Gottes weise Absichten' (1741) and 'Judas der Erz-Schelm' (1686), and the doctrine side precedes (bridge medians 1610 vs 1715)."
+    },
+    {
+      "id": "E04",
+      "pair": "christian-theology|church-state-relations",
+      "v33": "christian-theology -INFLUENCES-> church-state-relations",
+      "v33_agreement": 1.0,
+      "v4": "christian-theology -INFLUENCES-> church-state-relations",
+      "verdict": "kept",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Church-state relations are defined through doctrinal disputes and reform movements and their political consequences; the Lutheran controversies of the theology side (Dippel, Brüdergemeine, Pietism debates) shape the confessional conflicts that the Reformation and Counter-Reformation histories (Ranke 1839/40, 'Kirche, Kaiser und Reich') describe; 6/6 runs, co_frac 0.57."
+    },
+    {
+      "id": "E05",
+      "pair": "political-newspaper|royal-and-state-activities",
+      "v33": "royal-and-state-activities -INFLUENCES-> political-newspaper",
+      "v33_agreement": 0.9167,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 0,
+      "rationale": "An organ of democratic and revolutionary opinion (Neue Rheinische Zeitung 1848/49) and court and state news of the 18th century share only the newspaper form; no influence between the themes as defined, and no file co-clusters in any run."
+    },
+    {
+      "id": "E06",
+      "pair": "news-digest|regional-historical-accounts",
+      "v33": "news-digest -ENABLES-> regional-historical-accounts",
+      "v33_agreement": 0.9167,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 2,
+      "rationale": "Only the newspaper form is shared (Ordinari Postzeitung 1673 vs Holsteinische Zeitung 1721); a news digest does not enable regional histories as defined, and the files co-cluster in 2/6 runs only."
+    },
+    {
+      "id": "E07",
+      "pair": "asian-area-studies|royal-and-state-activities",
+      "v33": "royal-and-state-activities -ENABLES-> asian-area-studies",
+      "v33_agreement": 0.9167,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 1,
+      "rationale": "State diplomatic expeditions do underlie Asian area studies, but royal-and-state-activities holds court-news gazettes, not the expeditions; the only co-clustering (1/6 runs) is between an Augsburger Allgemeine Zeitung issue filed under Asian studies and court gazettes - shared form, not a link between the themes."
+    },
+    {
+      "id": "E08",
+      "pair": "economic-history|newspaper-issue-compilation",
+      "v33": "newspaper-issue-compilation -ENABLES-> economic-history",
+      "v33_agreement": 0.9167,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 3,
+      "rationale": "The St. Galler Volksblatt issues do not make economic history possible; the definitions share no subject and the weak bridge (cameral science histories vs Lavater's 'Kriegs-Büchlein' 1659) is unrelated."
+    },
+    {
+      "id": "E09",
+      "pair": "economic-history|systematic-philosophy",
+      "v33": "systematic-philosophy -INFLUENCES-> economic-history",
+      "v33_agreement": 0.9167,
+      "v4": "systematic-philosophy -INFLUENCES-> economic-history",
+      "verdict": "kept",
+      "strength": "standard",
+      "hdbscan_runs": 0,
+      "rationale": "Systematic philosophy claims the foundational principles of all sciences, and economic history includes economic thought: Hegel's 'Wissenschaft der Logik' (1812/13) and 'Phänomenologie des Geistes' (1807) shaped the Young Hegelian and Marxian critique filed under economic history - Feuerbach 'Das Wesen des Christentums' (1841), Stirner 'Der Einzige und sein Eigentum' (1845), Marx 'Das Kapital' (1867-94); the node properties share Kant, Hegel, Fichte, Schelling, the author Thomasius and the topic Moralphilosophie. Not co-clustered by HDBSCAN, hence standard."
+    },
+    {
+      "id": "E10",
+      "pair": "family-and-class-conflicts|life-narrative",
+      "v33": "family-and-class-conflicts -INFLUENCES-> life-narrative",
+      "v33_agreement": 0.9167,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 0,
+      "rationale": "Comedies, tragedies and novels of family and class intrigue (Minna von Barnhelm, Die Kindermörderin, Problematische Naturen) do not cause or shape the life-narrative genre (Anton Reiser, Dichtung und Wahrheit, Der grüne Heinrich). The node properties share one split novel series (Spielhagen's 'Problematische Naturen') and the topics Familienkonflikt and Armut, but a conflict theme and a life-story form are not strongly related concepts, and no file co-clusters."
+    },
+    {
+      "id": "E11",
+      "pair": "asian-area-studies|diplomatic-military-chronicles",
+      "v33": "diplomatic-military-chronicles -ENABLES-> asian-area-studies",
+      "v33_agreement": 0.8333,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 0,
+      "rationale": "News chronicles of European and Ottoman diplomacy and war do not enable scholarly descriptions of Asian countries; no file co-clusters in any run."
+    },
+    {
+      "id": "E12",
+      "pair": "economic-history|municipal-journalism-record",
+      "v33": "municipal-journalism-record -ENABLES-> economic-history",
+      "v33_agreement": 0.8333,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 0,
+      "rationale": "A local newspaper (Marburger Zeitung) does not enable the study of economic phenomena; the definitions share no subject and no file co-clusters in any run."
+    },
+    {
+      "id": "E13",
+      "pair": "periodical-survey-of-events|regional-historical-accounts",
+      "v33": "periodical-survey-of-events -ENABLES-> regional-historical-accounts",
+      "v33_agreement": 0.8333,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 5,
+      "rationale": "The periodical survey is defined by the breadth of press coverage, with no specific subject; the overlap with regional histories is the newspaper form (one Czernowitzer Allgemeine Zeitung issue, a 1673 war report), not a shared subject or a mechanism."
+    },
+    {
+      "id": "E14",
+      "pair": "construction-and-technology|technical-handbooks",
+      "v33": "technical-handbooks -ENABLES-> construction-and-technology",
+      "v33_agreement": 0.8333,
+      "v4": "technical-handbooks -ENABLES-> construction-and-technology",
+      "verdict": "kept",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Technical handbooks provide the theoretical foundations that construction applies: Gerstner's 'Handbuch der Mechanik' (1808/1831) and the graphic statics of beams and trusses (1868-1875) co-cluster with 'Der praktische Maurer' (1847) and the 'Handwerks- und Technologielehre' (1777) in 6/6 runs; knowledge precedes application (bridge medians 1776 vs 1812)."
+    },
+    {
+      "id": "E15",
+      "pair": "construction-and-technology|metallurgy-and-technical-processes",
+      "v33": "metallurgy-and-technical-processes -ENABLES-> construction-and-technology",
+      "v33_agreement": 0.8333,
+      "v4": "metallurgy-and-technical-processes -ENABLES-> construction-and-technology",
+      "verdict": "kept",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Iron and steel production made iron construction possible: Beck's 'Geschichte des Eisens' volumes (1884-1903) and the 'Handbuch der Eisenhüttenkunde' co-cluster with 'Im Reich der Eisen- und Stahltechnik' (1900) on bridges, machines and ship-building in 6/6 runs."
+    },
+    {
+      "id": "E16",
+      "pair": "metallurgy-and-technical-processes|public-health",
+      "v33": "metallurgy-and-technical-processes -ENABLES-> public-health",
+      "v33_agreement": 0.8333,
+      "v4": "metallurgy-and-technical-processes -ENABLES-> public-health",
+      "verdict": "kept",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "The alchemical-distillation facet of metallurgy (mineral and chemical preparations, 'Der aufrichtige Materialist und Spezerei-Händler' 1717, mineral-spa analyses of Hirschberg 1619 and Pyrmont 1717) supplied the materia medica of the healing arts ('Gazophylacium medico-physicum' 1737, 'Die Feldapotheke' 1688); 6/6 runs, preparation precedes use (bridge medians 1716 vs 1737). Standard: the mechanism holds for the medical-chemical facet only, not for iron."
+    },
+    {
+      "id": "E17",
+      "pair": "horticulture-and-agriculture|village-social-dynamics",
+      "v33": "horticulture-and-agriculture -ENABLES-> village-social-dynamics",
+      "v33_agreement": 0.8333,
+      "v4": "NONE",
+      "verdict": "dropped",
+      "strength": null,
+      "hdbscan_runs": 0,
+      "rationale": "The village theme consists of dramas and novels of rural community life (Hauptmann 'Vor Sonnenaufgang', 'Der Biber', Iffland 'Die Jäger'), the horticulture theme of gardening and soil-science treatises; agriculture as the economic basis of village life is not what either corpus theme is about, and no file co-clusters in any run."
+    },
+    {
+      "id": "E18",
+      "pair": "theoretical-psychology-of-mind-and-soul|theory-of-the-beautiful-in-art",
+      "v33": "theoretical-psychology-of-mind-and-soul -INFLUENCES-> theory-of-the-beautiful-in-art",
+      "v33_agreement": 0.75,
+      "v4": "theoretical-psychology-of-mind-and-soul -INFLUENCES-> theory-of-the-beautiful-in-art",
+      "v4_1": "NONE",
+      "verdict": "dropped (v4.1)",
+      "strength": null,
+      "hdbscan_runs": 5,
+      "rationale": "Against the timeline: theoretical-psychology (median 1826.2) would point to theory-of-the-beautiful-in-art (median 1825.0); the timeline-permitted direction (aesthetics → psychology) is not the defensible mechanism (Tetens' faculty psychology 1777 → Kant's 'Kritik der Urteilskraft' 1790), so the causal link is dropped; as RELATES_TO the pair fails G2 (no specific shared topic)."
+    }
+  ],
+  "relates_to": [
+    {
+      "pair": "diplomatic-military-chronicles|regional-historical-accounts",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Both document the political and military affairs of specific regions (chronicles of diplomacy and war incl. the Ottoman sphere vs. regional political histories); their files meet in the Czernowitzer Allgemeine Zeitung issues 1904-1913 on Balkan and Ottoman politics. The bridge files are contemporaneous issues of one newspaper, not sources and later histories, so no ENABLES mechanism holds."
+    },
+    {
+      "pair": "family-and-class-conflicts|village-social-dynamics",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Both are social dramas and novels of family conflict over honour, money, marriage and power - in aristocratic and bourgeois households vs village communities: 'Minna von Barnhelm', 'Die Kindermörderin', 'Fuhrmann Henschel' co-cluster with 'Die Jäger', 'Menschenhass und Reue', 'Der Biber', 'Vor Sonnenaufgang' (6/6 runs, co_frac 0.51)."
+    },
+    {
+      "pair": "bavarian-political-chronicle|state-affairs-compilation",
+      "strength": "strong",
+      "hdbscan_runs": 4,
+      "rationale": "Both document the politics of a German state around 1850 - Bavarian parliamentary debates and relations with Prussia and Austria vs compiled state records and proceedings; their files are issues of the same 'Die Bayerische Presse' of 1850 (Landtag debates, military credits)."
+    },
+    {
+      "pair": "german-poetry-collections|love-as-a-literary-theme",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Love is a named theme of the German poetry collections and the love theme is carried largely by lyric anthologies: the Hoffmannswaldau anthologies (1695-1710) sit on both sides, with 'Liebeslyrik und mythologische Gedichte' (1771) and 'Des Knaben Wunderhorn'; 6/6 runs."
+    },
+    {
+      "pair": "systematic-philosophy|theoretical-psychology-of-mind-and-soul",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "The psychology of mind and soul is defined as theorised in dialogue with philosophy, and systematic philosophy grounds all sciences: Hegel's 'Phänomenologie des Geistes' and Fichte's 'Wissenschaftslehre' co-cluster with Oken's naturphilosophical system (6/6 runs), and Herbart's 'Psychologie als Wissenschaft' (1824) argues against Kant, Fichte and Schelling."
+    },
+    {
+      "pair": "knowledge-systems|theoretical-psychology-of-mind-and-soul",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "The 'Hierarchies of Cognition' facet of knowledge-systems (self-knowledge and the soul: 'Unterhaltungen über die Psyche und die Seele' 1791, 'Gnothi seauton' 1615) is the subject of theoretical psychology ('Psychosophia' 1683, Herbart 1824, Carus 'Psyche' 1846); 6/6 runs. Standard: one facet of a broad category."
+    },
+    {
+      "pair": "family-and-class-conflicts|human-longing-and-adversity",
+      "strength": "standard",
+      "hdbscan_runs": 4,
+      "rationale": "Both treat love, marriage and family under social constraint - intrigues over honour and marriage vs longing, loss and societal pressure - and share the topic Familienkonflikt; 'Minna von Barnhelm', 'Fuhrmann Henschel' and 'Wilhelmine' co-cluster with 'Virginia', 'Immensee' and 'Wilhelm Meisters Lehrjahre' (4/6 runs)."
+    },
+    {
+      "pair": "systematic-philosophy|theory-of-the-beautiful-in-art",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Aesthetics is a part of systematic philosophy: Kant's 'Kritik der Urteilskraft' (1790) and 'Kritik der praktischen Vernunft' (aesthetics side) co-cluster with Hegel's Logik and Fichte's 'Wissenschaftslehre' in 6/6 runs; shared author Kant, shared topic Ästhetik, shared persons Kant, Hegel, Schelling, Leibniz."
+    },
+    {
+      "pair": "letter-based-forced-marriage-tale|women-in-society",
+      "strength": "standard",
+      "hdbscan_runs": 5,
+      "rationale": "The forced-marriage epistolary novel ('Clarissa') depicts a young woman's subjection to family pressure, which is exactly the subject of women's roles and conditions; shared topics Geschlechterrollen, Selbstbestimmung, moralische Konflikte; Rahel Varnhagen's letters co-cluster with Hippel's 'Über die bürgerliche Verbesserung der Weiber' (1792) and 'Die Frauen in der großen Welt' (1826) in 5/6 runs."
+    },
+    {
+      "pair": "christian-theology|doctrinal-critique",
+      "strength": "standard",
+      "hdbscan_runs": 5,
+      "rationale": "Doctrinal critique is polemic about Christian doctrine - attacks on or defences against movements and teachings - and the theology side holds the same controversies: the defence of Lutheran doctrine against Dippel (1731) and the 'Abriss der Brüdergemeine' (1751) co-cluster with Strauss' 'Das Leben Jesu' (1835/36) and Schleiermacher's hermeneutics (5/6 runs); shared persons Luther, Calvin, Grotius."
+    },
+    {
+      "pair": "human-longing-and-adversity|life-narrative",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Both narrate an individual's struggles and development - longing, illness, love and social constraint vs a life and its personal growth; they share the topics Selbstfindung, Krankheit, Liebesbeziehungen, Familienkonflikt, gesellschaftliche Zwänge, Holtei's 'Die Vagabunden' is filed under both, and it co-clusters with 'Anton Reiser', 'Der grüne Heinrich', 'Siegwart' (6/6 runs)."
+    },
+    {
+      "pair": "earth-and-cosmos|physical-sciences",
+      "strength": "strong",
+      "hdbscan_runs": 4,
+      "rationale": "Astronomy and the physics of the earth rest on the physical sciences: the cosmology works (Kant's 'Allgemeine Naturgeschichte und Theorie des Himmels' 1755, 'Die Wunder des Himmels' 1834) co-cluster with the physics side (4/6 runs), and the parents share the authors Brandes (Naturlehre), Treviranus, Laßwitz and Stifter and the persons Newton, Galilei, Humboldt."
+    },
+    {
+      "pair": "legislative-debate-documentation|news-digest",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Both report parliamentary and governmental affairs, and they share specific coverage: the Allgemeine Zeitung issues of February-March 1871 (war's end, peace, the Reichstag election) co-cluster in 6/6 runs, and both hold Neue Rheinische Zeitung issues of 1848/49 (shared topics Justizreformen, Reichstagswahl 1871). Standard: two news genres."
+    },
+    {
+      "pair": "systematic-treatises|technical-handbooks",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Mathematics is the theoretical foundation of the applied disciplines the handbooks teach: Wolff's 'Anfangsgründe aller mathematischen Wissenschaften' is split across both parents (shared authors Wolff and Euler), and the 'Lehrbuch der statischen Baukunst und angewandten Mathematik' (1789) co-clusters with Gerstner's 'Handbuch der Mechanik' and the graphic statics works in 6/6 runs."
+    },
+    {
+      "pair": "historical-events-and-observations|travel-narrative",
+      "strength": "standard",
+      "hdbscan_runs": 5,
+      "rationale": "Travel observations are part of the historical-events definition and the whole of the travel-narrative one: Thunberg's travels to Japan (1792/94) and Sander's travel report (1783/84) on the events side co-cluster with 'Erinnerungen aus dem Jahre 1804', 'Beobachtungen über Holland' and 'Reise eines Livländers' (5/6 runs). Standard: travel is one facet of a broad compilation genre."
+    },
+    {
+      "pair": "discourse-on-german-language-and-poetics|theory-of-the-beautiful-in-art",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Poetics and music theory are branches of aesthetics: Vischer's 'Ästhetik' has its music volume under the language-and-poetics parent ('Music theory') and its Dichtkunst, Phantasie and Naturschönes volumes under aesthetics (shared author Vischer, shared topic Ästhetik; 6/6 runs). Standard: the file overlap is one work."
+    },
+    {
+      "pair": "local-news-and-advertising-digest|state-and-warfare-coverage",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Both carry the political and military reporting of the Neue Rheinische Zeitung 1848/49 (shared series 121/14): the Cologne supplements on army, judicial and cholera debates co-cluster with the NRZ supplements on Bonapartism and parliamentary debates and the royal speech of 27 February 1849 (6/6 runs). Standard: two news genres."
+    },
+    {
+      "pair": "economic-history|education-and-governance",
+      "strength": "standard",
+      "hdbscan_runs": 5,
+      "rationale": "Cameral and administrative science joins the two: the histories of 'Ökonomie-, Polizei- und Kameralwissenschaften' (1781/82) co-cluster with the 'Grundlehre aller Kameralwissenschaften' for the Kameral-Hochschule (1779), and Lorenz Stein's 'Verwaltungslehre' is split across both parents (shared topic Kameralwissenschaften; 5/6 runs). Standard: one facet of each."
+    },
+    {
+      "pair": "comparative-biology|public-health",
+      "strength": "standard",
+      "hdbscan_runs": 4,
+      "rationale": "Anatomy and physiology are the scientific basis of the healing arts: Haller's 'Anfangsgründe der Physiologie des menschlichen Körpers' is split across both parents (shared author Haller, shared topic Anatomie), and Hufeland's 'Die Kunst, das menschliche Leben zu verlängern' (1797) co-clusters with the health manuals and the 'Pest-Büchlein' (1714)."
+    },
+    {
+      "pair": "education-and-governance|history-of-law",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Administrative law and the science of the state belong to both definitions (legal frameworks of governmental systems vs the systematic organisation of legal institutions): Otto Mayer's 'Handbuch des deutschen Verwaltungsrechts' (1895) and Stein's 'Verwaltungslehre' co-cluster with 'Die Polizeirechtslehre' (1867) and the 'Allgemeine Staatslehre' (1875) in 6/6 runs; shared authors Stein and Mayer, shared topics Verwaltungsrecht, Polizeirecht, Naturrecht."
+    },
+    {
+      "pair": "governmental-confrontation|political-newspaper",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "The democratic political newspaper was a party to the 1848 confrontation it reported: the governmental-confrontation files are Neue Rheinische Zeitung extra supplements on the Berlin cabinet crises (Ministerium Brandenburg, storming of the Auerswald hotel) and co-cluster with the NRZ report on Camphausen's resignation (6/6 runs; shared topics Nationalversammlung, Bürgerwehr, Verfassungsdebatte)."
+    },
+    {
+      "pair": "local-news-and-advertising-digest|political-newspaper",
+      "strength": "strong",
+      "hdbscan_runs": 6,
+      "rationale": "Both parents are largely the Neue Rheinische Zeitung, Cologne 1848/49 (shared series 121/123, shared author Karl Marx) - its local news and supplements vs its democratic political content; shared topics Frankfurter Nationalversammlung, Revolution 1848/49, Grundrechte, europäische Demokratie; 6/6 runs."
+    },
+    {
+      "pair": "1848-49-revolutionary-reportage|political-newspaper",
+      "strength": "strong",
+      "hdbscan_runs": 4,
+      "rationale": "The 1848/49 revolution is the subject of the reportage and the cause the democratic newspaper fought for: both are largely the Neue Rheinische Zeitung (shared series 27/123), its 1849 issues on the Berlin unrest, barricades and the Hungarian war co-cluster (4/6 runs), and they share the topics Revolution 1848/49, Nationalversammlung, Grundrechte, Wahlmanipulation."
+    },
+    {
+      "pair": "diplomatic-military-chronicles|periodical-news-reporting",
+      "strength": "standard",
+      "hdbscan_runs": 6,
+      "rationale": "Both report European diplomacy and war in the Ottoman sphere, and the Ordinari Postzeitung coverage of the Ottoman siege of Candia (1668/69) is split across them (shared topic Belagerung Candia, shared series Postzeitung 16/7 and Hamburgischer Correspondent; 6/6 runs). Standard: two news genres."
+    },
+    {
+      "pair": "divine-revelation-in-nature|german-poetry-collections",
+      "strength": "standard",
+      "hdbscan_runs": 1,
+      "rationale": "Divine revelation in nature is carried by German religious nature poetry - Brockes' 'Irdisches Vergnügen in Gott, bestehend aus physikalischen und moralischen Gedichten', Kleist's 'Der Frühling' (1749) - and the German poetry collections name religion and nature as their themes; shared author Ebeling (3/1), shared topic moralische Reflexion, shared keyphrase Natur; co-clustered in 1/6 runs only, hence standard."
+    },
+    {
+      "pair": "criminality-and-legal-systems|history-of-law",
+      "strength": "standard",
+      "hdbscan_runs": 0,
+      "rationale": "Penal law is part of the legal systems whose doctrine and history the other parent studies: Feuerbach's 'Lehrbuch des gemeinen peinlichen Rechts' (1801), the Prussian penal-code commentary (1851) and 'Systematischer Überblick über das Deutsche Reichsstrafrecht' (1881) vs Savigny's 'System des heutigen römischen Rechts' and 'Vom Beruf unserer Zeit für Gesetzgebung' (1814); shared topics Rechtsgeschichte, Quellenkritik. Standard: HDBSCAN separates them."
+    },
+    {
+      "pair": "family-and-class-conflicts|letter-based-forced-marriage-tale",
+      "strength": "strong",
+      "hdbscan_runs": 0,
+      "rationale": "Marriage intrigue under family and class pressure is the core of both definitions (struggles over marriage and inheritance in aristocratic and bourgeois hierarchies vs a woman's resistance to forced marriage and manipulative suitors); the node properties share the topics Heiratsintrigen, Intrigen, Familienkonflikt: 'Die Kindermörderin' and 'Die Erbschleicher' vs 'Clarissa' and 'Kabale und Liebe'."
+    },
+    {
+      "pair": "human-longing-and-adversity|love-as-a-literary-theme",
+      "strength": "standard",
+      "hdbscan_runs": 0,
+      "rationale": "Love and longing are named in both definitions and shared as topic and keyphrases (Sehnsucht, Liebe): Storm's 'Immensee' (1852) and the novellas of love and loss vs 'Lucinde' (1799) and the love lyric. Standard: no HDBSCAN co-clustering."
+    },
+    {
+      "pair": "comparative-biology|horticulture-and-agriculture",
+      "strength": "standard",
+      "hdbscan_runs": 0,
+      "rationale": "Botany and animal husbandry join the two: the horticulture definition includes botanical and agronomic knowledge (its 'Plant Science' facet), comparative biology the systematics of organisms; Krafft's 'Lehrbuch der Landwirtschaft' is split across both parents (shared author Guido Krafft, shared topic Tierhaltung). Standard: no HDBSCAN co-clustering."
+    },
+    {
+      "pair": "1848-49-revolutionary-reportage|political-news-compilations",
+      "strength": "strong",
+      "hdbscan_runs": 0,
+      "rationale": "Revolutionary activities and the 1848/49 elections are in both definitions and node properties (shared topics Wahlmanipulation, Wahlberichte, demokratische Erfolge): both draw on the Neue Rheinische Zeitung 1848/49 (shared series 27/17) - the revolutionary reportage vs the NRZ election reports and Reichstag debates."
+    },
+    {
+      "pair": "diplomatic-military-chronicles|political-and-military-chronicle",
+      "strength": "standard",
+      "hdbscan_runs": 1,
+      "rationale": "The two definitions nearly coincide (current reports on diplomatic missions and military operations vs reports of troop movements, negotiations and battles) and they share the 17th-century news series (Wöchentliche Postzeitung, Ankommender Postillon, Mercurii Relation) and their topics; the 1673 reports on Hungary and the Turenne campaigns co-cluster in 1/6 runs, hence standard."
+    },
+    {
+      "pair": "historical-events-and-observations|political-and-military-chronicle",
+      "strength": "standard",
+      "hdbscan_runs": 2,
+      "rationale": "Military conflicts of the 17th century are a facet of the historical-events parent ('Seventeenth-Century Conflict Narratives': Deutschland und Ungarn 1673, the fights for Maastricht) and the whole of the chronicle (Kriegskurier reports on the Turenne campaigns 1673); co-clustered in 2/6 runs, hence standard."
+    },
+    {
+      "pair": "municipal-journalism-record|newspaper-issue-compilation",
+      "strength": "standard",
+      "hdbscan_runs": 0,
+      "rationale": "Both are defined as the contents of one local or regional newspaper documenting local, national and everyday life (the Marburger Zeitung vs the St. Galler Volksblatt) and share the local-news topics Gerichtsverfahren, lokale Ereignisse, lokale Unfälle and kulturelle Veranstaltungen. Standard: different papers, no HDBSCAN co-clustering."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "E02",
+      "pair": "economic-history|news-digest",
+      "existing": true,
+      "hdbscan_runs": 5,
+      "rationale": "A digest of political news does not bring about or make possible the study of economic phenomena, and the definitions share no subject; the few co-clustered files (Dohm 'Über die bürgerliche Verbesserung der Juden', Börne 'Briefe aus Paris', 'Belphegor') are not economic."
+    },
+    {
+      "id": "E05",
+      "pair": "political-newspaper|royal-and-state-activities",
+      "existing": true,
+      "hdbscan_runs": 0,
+      "rationale": "An organ of democratic and revolutionary opinion (Neue Rheinische Zeitung 1848/49) and court and state news of the 18th century share only the newspaper form; no influence between the themes as defined, and no file co-clusters in any run."
+    },
+    {
+      "id": "E06",
+      "pair": "news-digest|regional-historical-accounts",
+      "existing": true,
+      "hdbscan_runs": 2,
+      "rationale": "Only the newspaper form is shared (Ordinari Postzeitung 1673 vs Holsteinische Zeitung 1721); a news digest does not enable regional histories as defined, and the files co-cluster in 2/6 runs only."
+    },
+    {
+      "id": "E07",
+      "pair": "asian-area-studies|royal-and-state-activities",
+      "existing": true,
+      "hdbscan_runs": 1,
+      "rationale": "State diplomatic expeditions do underlie Asian area studies, but royal-and-state-activities holds court-news gazettes, not the expeditions; the only co-clustering (1/6 runs) is between an Augsburger Allgemeine Zeitung issue filed under Asian studies and court gazettes - shared form, not a link between the themes."
+    },
+    {
+      "id": "E08",
+      "pair": "economic-history|newspaper-issue-compilation",
+      "existing": true,
+      "hdbscan_runs": 3,
+      "rationale": "The St. Galler Volksblatt issues do not make economic history possible; the definitions share no subject and the weak bridge (cameral science histories vs Lavater's 'Kriegs-Büchlein' 1659) is unrelated."
+    },
+    {
+      "id": "E10",
+      "pair": "family-and-class-conflicts|life-narrative",
+      "existing": true,
+      "hdbscan_runs": 0,
+      "rationale": "Comedies, tragedies and novels of family and class intrigue (Minna von Barnhelm, Die Kindermörderin, Problematische Naturen) do not cause or shape the life-narrative genre (Anton Reiser, Dichtung und Wahrheit, Der grüne Heinrich). The node properties share one split novel series (Spielhagen's 'Problematische Naturen') and the topics Familienkonflikt and Armut, but a conflict theme and a life-story form are not strongly related concepts, and no file co-clusters."
+    },
+    {
+      "id": "E11",
+      "pair": "asian-area-studies|diplomatic-military-chronicles",
+      "existing": true,
+      "hdbscan_runs": 0,
+      "rationale": "News chronicles of European and Ottoman diplomacy and war do not enable scholarly descriptions of Asian countries; no file co-clusters in any run."
+    },
+    {
+      "id": "E12",
+      "pair": "economic-history|municipal-journalism-record",
+      "existing": true,
+      "hdbscan_runs": 0,
+      "rationale": "A local newspaper (Marburger Zeitung) does not enable the study of economic phenomena; the definitions share no subject and no file co-clusters in any run."
+    },
+    {
+      "id": "E13",
+      "pair": "periodical-survey-of-events|regional-historical-accounts",
+      "existing": true,
+      "hdbscan_runs": 5,
+      "rationale": "The periodical survey is defined by the breadth of press coverage, with no specific subject; the overlap with regional histories is the newspaper form (one Czernowitzer Allgemeine Zeitung issue, a 1673 war report), not a shared subject or a mechanism."
+    },
+    {
+      "id": "E17",
+      "pair": "horticulture-and-agriculture|village-social-dynamics",
+      "existing": true,
+      "hdbscan_runs": 0,
+      "rationale": "The village theme consists of dramas and novels of rural community life (Hauptmann 'Vor Sonnenaufgang', 'Der Biber', Iffland 'Die Jäger'), the horticulture theme of gardening and soil-science treatises; agriculture as the economic basis of village life is not what either corpus theme is about, and no file co-clusters in any run."
+    },
+    {
+      "id": "E18",
+      "pair": "theoretical-psychology-of-mind-and-soul|theory-of-the-beautiful-in-art",
+      "stage": "strict",
+      "existing": true,
+      "relation_round1": "INFLUENCES",
+      "hdbscan_runs": 5,
+      "rationale": "Against the timeline: theoretical-psychology (median 1826.2) would point to theory-of-the-beautiful-in-art (median 1825.0); the timeline-permitted direction (aesthetics → psychology) is not the defensible mechanism (Tetens' faculty psychology 1777 → Kant's 'Kritik der Urteilskraft' 1790), so the causal link is dropped; as RELATES_TO the pair fails G2 (no specific shared topic)."
+    },
+    {
+      "id": "H020",
+      "pair": "earth-and-cosmos|knowledge-systems",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Knowledge-systems is a generic category of knowledge organisation; the co-clustering rests on a single astro-theological file ('Astrologia Theologizata' 1618) next to the astronomy works, not on a subject the two definitions share."
+    },
+    {
+      "id": "H022",
+      "pair": "education-and-governance|moral-instruction-works",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "Fails the strict node-property gates: category overlap 0.08 < 0.20."
+    },
+    {
+      "id": "H023",
+      "pair": "domestic-economy|public-health",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "Fails the strict node-property gates: category overlap 0.12 < 0.20."
+    },
+    {
+      "id": "H025",
+      "pair": "human-longing-and-adversity|theater-and-society",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "The overlap is one novel filed under both parents ('Wilhelm Meisters Lehrjahre'); emotional longing and personal adversity vs the social role of theatre do not share a subject strongly enough for a link."
+    },
+    {
+      "id": "H026",
+      "pair": "human-longing-and-adversity|village-social-dynamics",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: moralische konflikte, philosophische reflexionen)."
+    },
+    {
+      "id": "H027",
+      "pair": "economic-history|knowledge-systems",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "H029",
+      "pair": "doctrinal-critique|legal-and-administrative-regulations",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Nietzsche's 'Also sprach Zarathustra' and 17th-century ordinances against 'Zigeuner' and vagrants share no subject; polemics against religious doctrine and administrative edicts are unrelated by definition despite the HDBSCAN co-clustering."
+    },
+    {
+      "id": "H031",
+      "pair": "classical-heritage|moral-and-religious-instruction",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The reception of Greek antiquity and moral-religious guidance are different subjects; the co-clustering rests on one file of the instruction side (Hamann's 'Sokratische Denkwürdigkeiten' 1759) next to 'Agathon' and the Iphigenie dramas, and the node properties share only ubiquitous classical names."
+    },
+    {
+      "id": "H032",
+      "pair": "comparative-biology|knowledge-systems",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "Fails the strict node-property gates: category overlap 0.15 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "H034",
+      "pair": "periodical-report-collection|systematic-philosophy",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "A periodical news compilation is not related to systematic philosophy by definition; the co-clustering is one file (Kant's 'Was ist Aufklärung?' in the Berlinische Monatsschrift 1784) next to Hegel and Fichte."
+    },
+    {
+      "id": "H037",
+      "pair": "construction-and-technology|education-and-governance",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Engineering and building vs the organisation of education share no subject by definition; the co-clustering rests on two construction-side files about university matters (the Göttingen Seven 1837/1842, a lecture on polytechnic entry standards 1878), not on construction."
+    },
+    {
+      "id": "H038",
+      "pair": "doctrinal-critique|periodical-report-collection",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "The co-clustering is one political-history file filed under doctrinal critique ('De statu perturbato Franciae et Germaniae' 1653) next to 17th-century news compendia; religious polemic and news collections are unrelated by definition."
+    },
+    {
+      "id": "H039",
+      "pair": "domestic-economy|metallurgy-and-technical-processes",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Household management and metallurgy are not strongly related concepts; their files meet only through medical preparations (remedy books vs 'Der aufrichtige Materialist', mineral baths; shared category Medizin), a facet already linked through public-health on both sides."
+    },
+    {
+      "id": "H040",
+      "pair": "construction-and-technology|economic-history",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Engineering and economic history meet only in two loosely filed construction-side files (trade-union weaknesses 1897, 'Handwerks- und Technologielehre' 1777) next to small-trade statistics; no strong relevance of the definitions."
+    },
+    {
+      "id": "H042",
+      "pair": "asian-area-studies|historical-events-and-observations",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The co-clustering rests on one file of the historical-events side (Thunberg's travels to Japan, 1794) next to the Japan monographs; a broad compilation genre of events and observations is not strongly related to Asian area studies as a concept."
+    },
+    {
+      "id": "H043",
+      "pair": "royal-and-state-activities|women-in-society",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "The overlap is newspaper issues filed under women-in-society ('Journalistic Coverage': Hamburg correspondent issues on a royal couple, 1731) next to court gazettes; court and state news and the roles of women are not strongly related by definition."
+    },
+    {
+      "id": "H044",
+      "pair": "education-and-governance|patriotic-physical-training",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "Fails the strict node-property gates: category overlap 0.00 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "H045",
+      "pair": "historical-events-and-observations|periodical-news-reporting",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Both are broad event-reporting genres; they share newspaper series (Postzeitung, Hamburgischer Correspondent) and the generic subject of political-military events that all periodical parents share, but no specific subject, region or era - a shared form is not strong relevance."
+    },
+    {
+      "id": "H047",
+      "pair": "life-narrative|village-social-dynamics",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "A life-story form and the dynamics of a village community are different concepts; the overlap is two works split across both parents ('Die Vagabunden', 'Die Jobsiade') rather than a shared subject."
+    },
+    {
+      "id": "H048",
+      "pair": "moral-and-religious-instruction|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The co-clustering is one misplaced file of the instruction side (a 1616 guide to mole control) next to military handbooks; moral-religious guidance and technical instruction share no subject."
+    },
+    {
+      "id": "H049",
+      "pair": "technical-handbooks|theory-of-the-beautiful-in-art",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The overlap is one volume of Vischer's 'Ästhetik' (on architecture) filed under technical handbooks next to the other Vischer volumes; engineering instruction and the theory of beauty are not strongly related concepts."
+    },
+    {
+      "id": "H050",
+      "pair": "classical-heritage|urban-gazette-compilation",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One Hamburgischer Correspondent issue (1771, on the Greek uprising) filed under classical heritage co-clusters with the gazette's other issues - a shared newspaper series, not a shared subject."
+    },
+    {
+      "id": "H051",
+      "pair": "economic-history|metallurgy-and-technical-processes",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The bridge files on the metallurgy side are a merchants' lexicon (1765) and a gauging-rod geometry (1616), not metal working; the definitions share no subject strongly enough for a link."
+    },
+    {
+      "id": "H052",
+      "pair": "doctrinal-critique|moral-and-religious-instruction",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "H053",
+      "pair": "mainzer-journal-reportage|periodical-report-collection",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The co-clustering is one 1673 war report misfiled under the Mainzer Journal (a 1848/49 newspaper) next to 17th-century news compendia; no shared subject, era or region."
+    },
+    {
+      "id": "H054",
+      "pair": "metallurgy-and-technical-processes|technical-handbooks",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "H055",
+      "pair": "church-state-relations|periodical-report-collection",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "The overlap is Pütter's history of the imperial constitution split across both parents (1558-1740 vs 1740-1786); a periodical news collection is not related to church-state relations by definition."
+    },
+    {
+      "id": "H057",
+      "pair": "divine-revelation-in-nature|earth-and-cosmos",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 4,
+      "rationale": "Fails the strict node-property gates: category overlap 0.15 < 0.20."
+    },
+    {
+      "id": "H058",
+      "pair": "classical-heritage|theory-of-the-beautiful-in-art",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 4,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "H059",
+      "pair": "economic-history|legislative-debate-documentation",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The bridge files on the legislative side are two misfiled merchants' manuals (Handelskorrespondent 1717, Sperander 1706); parliamentary reporting and economic history are not strongly related by definition."
+    },
+    {
+      "id": "H061",
+      "pair": "newspaper-issue-compilation|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One file misfiled under the St. Galler Volksblatt (Lavater's 'Kriegs-Büchlein', 1659) co-clusters with the military handbooks; a regional newspaper and technical instruction share no subject."
+    },
+    {
+      "id": "H062",
+      "pair": "local-news-and-advertising-digest|royal-and-state-activities",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The Cologne newspaper supplement (Neue Rheinische Zeitung 1848/49) and 18th-century court gazettes share only the news form and a few early Post-Zeitung issues; the shared topics (troop movements, diplomacy) are generic to all periodical parents."
+    },
+    {
+      "id": "H063",
+      "pair": "periodical-report-collection|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "The overlap is Treitschke's 'Deutsche Geschichte im neunzehnten Jahrhundert' split across both parents; 17th/18th-century news compendia and compiled 19th-century state records are not strongly related concepts."
+    },
+    {
+      "id": "H064",
+      "pair": "newspaper-issue-compilation|periodical-news-reporting",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Shared newspaper series (Bayerische Presse 1850 issues misfiled under the St. Galler Volksblatt) and generic political reporting; no specific shared subject."
+    },
+    {
+      "id": "H065",
+      "pair": "education-and-governance|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "School gymnastics and a military seminar vs a fencing treatise, a sermon against gambling and a cameral encyclopaedia - scattered files, no shared subject of the two definitions."
+    },
+    {
+      "id": "H066",
+      "pair": "historical-events-and-observations|news-digest",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Both are broad event-reporting genres; the shared 1673 war reports and troop movements are the generic matter of every periodical parent, and the 17th-century war theme has its own parent (political-and-military-chronicle)."
+    },
+    {
+      "id": "H067",
+      "pair": "construction-and-technology|knowledge-systems",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Political economy of manufactures and guilds vs two loosely filed construction-side files (trade unions 1897, 'Technologielehre' 1777); the definitions share no subject."
+    },
+    {
+      "id": "H068",
+      "pair": "bavarian-political-chronicle|news-digest",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Three Bayerische Presse issues of 1850 filed under the generic news digest; Bavarian politics around 1850 is already linked through state-affairs-compilation, and the news digest itself has no Bavarian subject."
+    },
+    {
+      "id": "H070",
+      "pair": "asian-area-studies|discourse-on-german-language-and-poetics",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One file of the language side ('Orientalistik und Sprachwissenschaft', 1881) co-clusters with the Japan monographs; German language and poetics and Asian area studies are not strongly related concepts."
+    },
+    {
+      "id": "H071",
+      "pair": "political-news-compilations|topical-news-roundup",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: anzeigen, internationale ereignisse, internationale politik)."
+    },
+    {
+      "id": "H072",
+      "pair": "asian-area-studies|comparative-biology",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "The overlap is the Prussian East Asia expedition, whose zoological and botanical volumes sit under comparative biology and whose travel volumes sit under Asian area studies; the two concepts (descriptions of Asian countries vs the comparative study of organisms) are not strongly related."
+    },
+    {
+      "id": "H073",
+      "pair": "local-news-and-advertising-digest|regional-historical-accounts",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "The overlap is Neue Rheinische Zeitung issues filed under both parents and the co-clustering is unstable (3/0/67/64/0/62 members per run); a local newspaper supplement and comprehensive regional histories are different concepts."
+    },
+    {
+      "id": "H074",
+      "pair": "governmental-confrontation|women-in-society",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "One Neue Rheinische Zeitung issue (October 1848) misfiled under women-in-society co-clusters with the Berlin cabinet-crisis reports; the concepts are unrelated."
+    },
+    {
+      "id": "H075",
+      "pair": "governmental-confrontation|legislative-debate-documentation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 4,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: nationalversammlung)."
+    },
+    {
+      "id": "H077",
+      "pair": "periodical-news-reporting|periodical-survey-of-events",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: diplomatische beziehungen, diplomatische korrespondenz, friedensverhandlungen)."
+    },
+    {
+      "id": "H078",
+      "pair": "historical-events-and-observations|royal-and-state-activities",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One court-side file (the 1673 'Kriegskurier') co-clusters with the 17th-century conflict narratives; the shared topics (peace negotiations, troop movements) are generic to the periodical parents."
+    },
+    {
+      "id": "H079",
+      "pair": "current-affairs-compilation|periodical-report-collection",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Two stray files of the current-affairs side (mortality statistics 1744, a Treitschke volume) co-cluster with 17th/18th-century news compendia; no specific shared subject, region or era."
+    },
+    {
+      "id": "H080",
+      "pair": "historical-events-and-observations|regional-historical-accounts",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "The overlap rests on one Holsteinische Zeitung issue (1721) of the regional side next to 17th-century war narratives and Neue Rheinische Zeitung issues; two broad history genres without a specific shared subject."
+    },
+    {
+      "id": "H081",
+      "pair": "comparative-biology|theory-of-the-beautiful-in-art",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One volume of Vischer's 'Ästhetik' (on painting) misfiled under comparative biology co-clusters with the other Vischer volumes; biology and aesthetics are not strongly related concepts."
+    },
+    {
+      "id": "H083",
+      "pair": "criminality-and-legal-systems|economic-history",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The overlap is the guild-statute facet of the criminality parent ('Der güldene Handwerksboden' 1629, 'Die Verfassung des deutschen Gesellenwesens' 1844) next to Schmoller's small-trade statistics; crime and penal law are not strongly related to economic history by definition."
+    },
+    {
+      "id": "H084",
+      "pair": "patriotic-physical-training|technical-handbooks",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "Fails the strict node-property gates: category overlap 0.00 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "H085",
+      "pair": "life-narrative|travel-narrative",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 4,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "H086",
+      "pair": "political-and-military-chronicle|state-and-warfare-coverage",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One 1668 Postzeitung issue of the state-and-warfare side co-clusters with the 17th-century war reports; the Italy-centred state-and-warfare theme shares no specific subject with the 17th-century chronicle."
+    },
+    {
+      "id": "H087",
+      "pair": "discourse-on-german-language-and-poetics|education-and-governance",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One file of the language side (Thomasius' 1690 address to the Leipzig students on French manners) co-clusters with the moral-pedagogy works; the study of German language and poetics and the organisation of education are not strongly related."
+    },
+    {
+      "id": "H088",
+      "pair": "current-affairs-compilation|regional-historical-accounts",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One Czernowitzer Allgemeine Zeitung issue (1909) on the current-affairs side co-clusters with the regional newspaper editions; the shared topics are generic, and one file is too little for a parent link."
+    },
+    {
+      "id": "H090",
+      "pair": "periodical-news-reporting|urban-gazette-compilation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "The only shared specific topic is 'militärische Mobilisierung', generic in substance; a shared newspaper series (Hamburgischer Correspondent) is not enough under the stricter view."
+    },
+    {
+      "id": "H091",
+      "pair": "economic-history|moral-and-religious-instruction",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The overlap is the 'Jewish question' facet - Dohm's 'Über die bürgerliche Verbesserung der Juden' (1783) next to the anti-Jewish 'Judenschule' polemics (1822/23) and 'Judenfrage' (1880); economic history and moral-religious instruction are not strongly related concepts beyond that facet."
+    },
+    {
+      "id": "H092",
+      "pair": "criminality-and-legal-systems|knowledge-systems",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Guild statutes filed under criminality meet the guild and manufacture treatises of knowledge-systems; a shared facet (crafts and guilds) that neither definition is about."
+    },
+    {
+      "id": "H094",
+      "pair": "criminality-and-legal-systems|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Scattered files (a description of the Fichtelgebirge, the 'Gaunertum' studies vs a hunting manual and a tract against novels) with no subject the two definitions share."
+    },
+    {
+      "id": "H095",
+      "pair": "economic-history|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "A cameral encyclopaedia misfiled under technical handbooks meets the cameral-science histories; economic history and engineering/military instruction are not strongly related."
+    },
+    {
+      "id": "H096",
+      "pair": "current-affairs-compilation|state-and-warfare-coverage",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "One Badener Zeitung issue (1916) on the state-and-warfare side co-clusters with the Badener Zeitung issues of the current-affairs side; one file is too little for a parent link."
+    },
+    {
+      "id": "H097",
+      "pair": "bavarian-political-chronicle|diplomatic-military-chronicles",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One Bayerische Presse issue (1850) filed under the diplomatic-military chronicles; Bavarian politics around 1850 is linked through state-affairs-compilation instead."
+    },
+    {
+      "id": "H098",
+      "pair": "discourse-on-german-language-and-poetics|physical-sciences",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Music instruction (C.P.E. Bach on the clavier, the flute manual, 'Musica Figuralis') co-clusters with acoustics papers on sound in pipes; a shared theme of sound, but language and poetics and the physical sciences are not strongly related concepts."
+    },
+    {
+      "id": "H100",
+      "pair": "1848-49-revolutionary-reportage|periodical-survey-of-events",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 4,
+      "rationale": "The only shared specific topic is 'internationale Konflikte', generic in substance; the periodical survey is a broad hub and the 1848 reportage keeps its specific links."
+    },
+    {
+      "id": "H101",
+      "pair": "divine-revelation-in-nature|municipal-journalism-record",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Two Brockes volumes misfiled under the local newspaper record co-cluster with the rest of 'Irdisches Vergnügen in Gott'; physico-theology and local journalism are unrelated by definition."
+    },
+    {
+      "id": "H102",
+      "pair": "comparative-biology|moral-and-religious-instruction",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One file of the instruction side (the bird-protection law of 1871) co-clusters with Brehm's 'Tierleben'; the concepts are unrelated."
+    },
+    {
+      "id": "H103",
+      "pair": "emigration-information-resources|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The emigration side contributes newspaper issues (Mainzer Journal 1848, Märkische Blätter 1850) that co-cluster with the 1848 compendia; emigration guidance and a generic press survey share no subject."
+    },
+    {
+      "id": "H104",
+      "pair": "current-affairs-compilation|women-in-society",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One Morgenblatt issue (1896) filed under women-in-society co-clusters with the Austro-Hungarian Tagblatt issues; unrelated concepts."
+    },
+    {
+      "id": "H106",
+      "pair": "discourse-on-german-language-and-poetics|moral-instruction-works",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One file of the language side (Thomasius' 1690 address to the Leipzig students) co-clusters with the children's moral-education books; the study of language and poetics and moral instruction are not strongly related."
+    },
+    {
+      "id": "H107",
+      "pair": "criminality-and-legal-systems|earth-and-cosmos",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "A description of the Fichtelgebirge misfiled under criminality co-clusters with the mining and mountain works of earth-and-cosmos; crime and law vs earth sciences share no subject."
+    },
+    {
+      "id": "H108",
+      "pair": "life-narrative|physical-sciences",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One memoir (Bollmann's 'Denkwürdigkeiten', 1837) co-clusters with Boltzmann, Helmholtz and van 't Hoff; life narratives and physics are unrelated concepts."
+    },
+    {
+      "id": "H109",
+      "pair": "legislative-debate-documentation|topical-news-roundup",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "The only shared specific topic is Marktberichte (market reports), incidental to the parliamentary subject of both parents; the shared topics that matter (parlamentarische Debatten) are generic."
+    },
+    {
+      "id": "H110",
+      "pair": "periodical-event-documentation|periodical-survey-of-events",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "The only shared specific topic is 'militärische Aktionen', generic in substance; the periodical survey hub is linked through stronger, specific pairs."
+    },
+    {
+      "id": "H112",
+      "pair": "comparative-biology|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "A Treitschke volume misfiled under comparative biology co-clusters with the other Treitschke volumes; the concepts are unrelated."
+    },
+    {
+      "id": "H113",
+      "pair": "political-news-compilations|urban-gazette-compilation",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One Neue Rheinische Zeitung issue filed under the urban gazettes co-clusters with the NRZ election reports; one file is too little, and the Hamburg-centred urban gazette shares no specific subject."
+    },
+    {
+      "id": "H114",
+      "pair": "construction-and-technology|criminality-and-legal-systems",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Guild statutes vs loosely filed construction-side files on trade unions and 'Technologielehre'; no subject of the two definitions."
+    },
+    {
+      "id": "H115",
+      "pair": "legislative-debate-documentation|political-news-compilations",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 5,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: verfassungsdebatten)."
+    },
+    {
+      "id": "H116",
+      "pair": "local-news-and-advertising-digest|periodical-survey-of-events",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 6,
+      "rationale": "The only shared specific topic is 'politische Entwicklungen', generic in substance; a hub-to-news-genre link without a specific shared subject."
+    },
+    {
+      "id": "H117",
+      "pair": "current-affairs-compilation|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "A Treitschke volume misfiled under current affairs co-clusters with the Treitschke volumes of the state-affairs side; one split work, no shared subject of the definitions."
+    },
+    {
+      "id": "H118",
+      "pair": "periodical-survey-of-events|political-and-military-chronicle",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The bridge pairs Augsburger Allgemeine issues of 1840 with war reports of 1673; the shared diplomacy and war topics are generic to all periodical parents, and the eras differ."
+    },
+    {
+      "id": "H119",
+      "pair": "earth-and-cosmos|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "One technical-handbook file (a hunting and forestry compendium with a mining section, 1724) co-clusters with the mining works; one file is too little for a parent link."
+    },
+    {
+      "id": "H121",
+      "pair": "historical-events-and-observations|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Two broad event genres meeting in 17th-century war reports (1668/1673); the shared topics (peace negotiations, troop movements) are generic to every periodical parent."
+    },
+    {
+      "id": "H123",
+      "pair": "economic-history|theoretical-psychology-of-mind-and-soul",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Moral-philosophical tracts on the economic side (Thomasius 1696, Stirner 1845) co-cluster with Spalding's 'Bestimmung des Menschen' (1749); economic history and the psychology of the soul are not strongly related."
+    },
+    {
+      "id": "H124",
+      "pair": "political-newspaper|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "One political-newspaper file (an NRZ collection on the Reich question, 1848) co-clusters with the compiled Prussian state records of 1848-1851; one file is too little for a parent link."
+    },
+    {
+      "id": "H125",
+      "pair": "bavarian-political-chronicle|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One Bayerische Presse issue filed under the periodical survey; Bavaria is not a subject of the survey."
+    },
+    {
+      "id": "H126",
+      "pair": "periodical-survey-of-events|urban-gazette-compilation",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "A single 1668 Postzeitung issue of the survey co-clusters with Hamburgischer Correspondent issues of 1771-1813; no shared era or specific subject."
+    },
+    {
+      "id": "H127",
+      "pair": "moral-and-religious-instruction|news-digest",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Anti-Jewish polemics co-cluster with Börne's 'Briefe aus Paris' and the novel 'Belphegor' filed under the news digest; no shared subject of the definitions."
+    },
+    {
+      "id": "H128",
+      "pair": "diplomatic-military-chronicles|news-digest",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Scattered bridge files of different eras (Bayerische Presse 1850, Hamburgischer Correspondent 1813, a misfiled 'Nathan der Weise') and generic shared topics; no specific shared subject."
+    },
+    {
+      "id": "H129",
+      "pair": "moral-instruction-works|political-newspaper",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One misfiled political-newspaper file (dialogues on church and religion, 1737) co-clusters with the conduct manuals; the concepts are unrelated."
+    },
+    {
+      "id": "H130",
+      "pair": "news-digest|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Two generic news hubs whose bridge files scatter over 1673, 1744, 1840 and 1851; the shared topics are the generic matter of all periodical parents, with no specific shared subject."
+    },
+    {
+      "id": "H131",
+      "pair": "knowledge-systems|legislative-debate-documentation",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Two merchants' manuals misfiled under legislative reporting co-cluster with Büsch's commercial science; no subject of the two definitions."
+    },
+    {
+      "id": "H132",
+      "pair": "periodical-report-collection|theory-of-the-beautiful-in-art",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Kant's 'Was ist Aufklärung?' (Berlinische Monatsschrift 1784) next to Kant's Critiques filed under aesthetics; one file, no shared subject of the definitions."
+    },
+    {
+      "id": "H133",
+      "pair": "current-affairs-compilation|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "The survey contributes two files (a 1901 Tagblatt issue, a 1910 Czernowitzer issue) to the Austro-Hungarian coverage of the current-affairs side; too little for a parent link."
+    },
+    {
+      "id": "H135",
+      "pair": "horticulture-and-agriculture|knowledge-systems",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Misfiled tracts on the horticulture side ('Das geistliche Kanaan', 'Gnothi seauton', Seckendorff's 'Fürstenstaat') co-cluster with political-economy treatises; agriculture and knowledge organisation share no subject."
+    },
+    {
+      "id": "H136",
+      "pair": "legislative-debate-documentation|royal-and-state-activities",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Generic overlap of newspaper issues (Hamburgischer Correspondent 1789/90, Augsburger Allgemeine 1840) plus two misfiled works (a novel, a song collection) on the legislative side; no specific shared subject."
+    },
+    {
+      "id": "H137",
+      "pair": "news-digest|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One Bayerische Presse issue (1850) filed under the generic news digest; the Bavarian state records are linked through bavarian-political-chronicle instead."
+    },
+    {
+      "id": "H138",
+      "pair": "comparative-biology|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Misfiled Vischer volumes and horse handbooks (breeding vs trotter training) on both sides; biology and technical instruction are not strongly related by definition."
+    },
+    {
+      "id": "H139",
+      "pair": "emigration-information-resources|physical-sciences",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "An emigrants' paper on the US postal system co-clusters with histories of the post filed under physical sciences; no shared subject of the definitions."
+    },
+    {
+      "id": "H140",
+      "pair": "construction-and-technology|legislative-debate-documentation",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Loosely filed files on both sides (trade unions 1897 vs merchants' manuals 1706/1717); unrelated concepts."
+    },
+    {
+      "id": "H141",
+      "pair": "legislative-debate-documentation|metallurgy-and-technical-processes",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Merchants' manuals and a merchants' lexicon misfiled on both sides; unrelated concepts."
+    },
+    {
+      "id": "H142",
+      "pair": "discourse-on-german-language-and-poetics|technical-handbooks",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Two Vischer 'Ästhetik' volumes filed under both parents and scattered further files; poetics and technical instruction are not strongly related."
+    },
+    {
+      "id": "H143",
+      "pair": "diplomatic-military-chronicles|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One Bayerische Presse issue (1850) filed under the diplomatic-military chronicles; one file is too little for a parent link."
+    },
+    {
+      "id": "H144",
+      "pair": "classical-heritage|periodical-news-reporting",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "One Hamburgischer Correspondent issue (1771) filed under classical heritage; a shared newspaper, not a shared subject."
+    },
+    {
+      "id": "H145",
+      "pair": "local-news-and-advertising-digest|women-in-society",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Court-news issues filed under both parents (Post-Zeitung 1698, Hamburgischer Correspondent 1731/1751); unrelated concepts."
+    },
+    {
+      "id": "H146",
+      "pair": "earth-and-cosmos|municipal-journalism-record",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "Two Brockes volumes misfiled under the local newspaper record co-cluster with natural-wonder works; unrelated concepts."
+    },
+    {
+      "id": "H147",
+      "pair": "current-affairs-compilation|diplomatic-military-chronicles",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "One Czernowitzer Allgemeine Zeitung issue on the current-affairs side meets three on the diplomatic-military side; too little for a parent link."
+    },
+    {
+      "id": "H148",
+      "pair": "history-of-law|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "Adam Müller's 'Elemente der Staatskunst' (1809) misfiled under the periodical survey co-clusters with the state-science works; one file, no shared subject."
+    },
+    {
+      "id": "H149",
+      "pair": "diplomatic-military-chronicles|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 6,
+      "rationale": "Generic shared reporting topics with scattered bridge files (Czernowitzer 1907-1913, Bayerische Presse 1850, 1668/1673 reports) and a very small overlap (co_frac 0.014)."
+    },
+    {
+      "id": "H150",
+      "pair": "education-and-governance|periodical-survey-of-events",
+      "existing": false,
+      "hdbscan_runs": 5,
+      "rationale": "One misfiled state-science work on the survey side ('Die Elemente der Staatskunst') next to the administrative-law handbooks; no shared subject."
+    },
+    {
+      "id": "H151",
+      "pair": "periodical-survey-of-events|state-affairs-compilation",
+      "existing": false,
+      "hdbscan_runs": 4,
+      "rationale": "One Bayerische Presse issue filed under the periodical survey co-clusters with the Bavarian state records; one file is too little for a parent link."
+    },
+    {
+      "id": "D02",
+      "pair": "christian-theology|divine-revelation-in-nature",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.03 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D03",
+      "pair": "christian-theology|knowledge-systems",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D04",
+      "pair": "church-state-relations|doctrinal-critique",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 2,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D05",
+      "pair": "moral-and-religious-instruction|moral-instruction-works",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.15 < 0.20."
+    },
+    {
+      "id": "D08",
+      "pair": "comparative-biology|divine-revelation-in-nature",
+      "existing": false,
+      "hdbscan_runs": 0,
+      "rationale": "Devotional nature poetry and the comparative science of organisms share the natural world but not a discourse; no file co-clusters, and physico-theology is linked to earth-and-cosmos and christian-theology instead."
+    },
+    {
+      "id": "D11",
+      "pair": "history-of-law|legal-and-administrative-regulations",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 3,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D12",
+      "pair": "criminality-and-legal-systems|legal-and-administrative-regulations",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 3,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D14",
+      "pair": "classical-heritage|history-of-law",
+      "existing": false,
+      "hdbscan_runs": 0,
+      "rationale": "Roman history and Roman law (Mommsen, Niebuhr, Savigny) vs the legacy of ancient Greece - a shared antiquity, but different subjects; no file co-clusters."
+    },
+    {
+      "id": "D15",
+      "pair": "church-state-relations|history-of-law",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.11 < 0.20."
+    },
+    {
+      "id": "D16",
+      "pair": "legal-and-administrative-regulations|state-affairs-compilation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D19",
+      "pair": "discourse-on-german-language-and-poetics|patriotic-physical-training",
+      "existing": false,
+      "hdbscan_runs": 2,
+      "rationale": "Jahn's 'Deutsche Turnkunst' includes language purism (Sprachreinigung), but the study of German language and poetics and the gymnastics movement share only national identity as a motive; co-clustered in 2/6 runs only."
+    },
+    {
+      "id": "D20",
+      "pair": "moral-instruction-works|women-in-society",
+      "existing": false,
+      "hdbscan_runs": 0,
+      "rationale": "The conduct manuals (Knigge 'Über den Umgang mit Menschen', 'Theophron', 'Hofzimmer der Klugen') address youth and estates in general, not women; no file co-clusters."
+    },
+    {
+      "id": "D21",
+      "pair": "domestic-economy|women-in-society",
+      "existing": false,
+      "hdbscan_runs": 0,
+      "rationale": "The household was historically a women's domain (Davidis' cookbook for housewives, the 'Frauenzimmer-Lexikon' 1715), but household management and the roles and representations of women are different concepts; no file co-clusters in any run."
+    },
+    {
+      "id": "D23",
+      "pair": "discourse-on-german-language-and-poetics|german-poetry-collections",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.11 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D24",
+      "pair": "letter-based-forced-marriage-tale|love-as-a-literary-theme",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D32",
+      "pair": "biographical-reference-works|life-narrative",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.03 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D34",
+      "pair": "classical-heritage|theater-and-society",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 2,
+      "rationale": "The only shared specific topic is Liebesbeziehungen, incidental to classical heritage and theatre; HDBSCAN support was weak (2/6)."
+    },
+    {
+      "id": "D35",
+      "pair": "theater-and-society|theory-of-the-beautiful-in-art",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.11 < 0.20; no shared specific topic (only generic: kunstkritik)."
+    },
+    {
+      "id": "D36",
+      "pair": "family-and-class-conflicts|theater-and-society",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 2,
+      "rationale": "The only shared specific topic is 'finanzielle Not', incidental; family-and-class conflict keeps its stronger links (H019, D26, H033)."
+    },
+    {
+      "id": "D39",
+      "pair": "biographical-reference-works|discourse-on-german-language-and-poetics",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.09 < 0.20."
+    },
+    {
+      "id": "D41",
+      "pair": "earth-and-cosmos|metallurgy-and-technical-processes",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D42",
+      "pair": "physical-sciences|technical-handbooks",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 1,
+      "rationale": "Fails the strict node-property gates: no shared specific topic."
+    },
+    {
+      "id": "D43",
+      "pair": "construction-and-technology|physical-sciences",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.06 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D47",
+      "pair": "physical-sciences|systematic-treatises",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 1,
+      "rationale": "Fails the strict node-property gates: category overlap 0.10 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D48",
+      "pair": "systematic-philosophy|systematic-treatises",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.10 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D51",
+      "pair": "domestic-economy|horticulture-and-agriculture",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 2,
+      "rationale": "Fails the strict node-property gates: category overlap 0.00 < 0.20."
+    },
+    {
+      "id": "D54",
+      "pair": "public-health|theoretical-psychology-of-mind-and-soul",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "The only shared specific topic is Alchemie, unrelated to the mind-body medicine the round-1 rationale rested on; no HDBSCAN support."
+    },
+    {
+      "id": "D55",
+      "pair": "public-health|women-in-society",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.05 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D59",
+      "pair": "knowledge-systems|systematic-philosophy",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.08 < 0.20."
+    },
+    {
+      "id": "D61",
+      "pair": "asian-area-studies|travel-narrative",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 2,
+      "rationale": "Categories 0.25 and only the broad topic Geografie; travel narratives and Asian area studies stay unlinked under the stricter view."
+    },
+    {
+      "id": "D62",
+      "pair": "emigration-information-resources|travel-narrative",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: category overlap 0.07 < 0.20; no shared specific topic."
+    },
+    {
+      "id": "D65",
+      "pair": "1848-49-revolutionary-reportage|governmental-confrontation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 3,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: nationalversammlung)."
+    },
+    {
+      "id": "D67",
+      "pair": "1848-49-revolutionary-reportage|mainzer-journal-reportage",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: militärische einsätze, militärische vorgänge, nationalversammlung)."
+    },
+    {
+      "id": "D69",
+      "pair": "1848-49-revolutionary-reportage|legislative-debate-documentation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 3,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: nationalversammlung, parlamentarische debatten, parlamentsdebatten)."
+    },
+    {
+      "id": "D72",
+      "pair": "political-news-compilations|political-newspaper",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Gates pass only on one shared specific topic (Wahlmanipulation); both parents are already joined through the 1848/49 reportage (H122, D68), so this third news-to-news link adds no relevance."
+    },
+    {
+      "id": "D77",
+      "pair": "periodical-report-collection|royal-and-state-activities",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: diplomatie, diplomatische missionen, diplomatische verhandlungen)."
+    },
+    {
+      "id": "D78",
+      "pair": "current-affairs-compilation|periodical-event-documentation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 0,
+      "rationale": "Fails the strict node-property gates: no shared specific topic (only generic: kulturveranstaltungen, truppenbewegungen)."
+    },
+    {
+      "id": "D80",
+      "pair": "periodical-news-reporting|periodical-report-collection",
+      "existing": false,
+      "hdbscan_runs": 0,
+      "rationale": "The shared Hamburgischer Correspondent is spread over a dozen periodical parents, and the shared topics (European diplomacy, military operations) are generic; no file co-clusters, so no specific shared subject supports a link."
+    },
+    {
+      "id": "D82",
+      "pair": "municipal-journalism-record|urban-gazette-compilation",
+      "stage": "strict",
+      "existing": false,
+      "relation_round1": "RELATES_TO",
+      "hdbscan_runs": 1,
+      "rationale": "The only shared specific topic is Kriegsberichterstattung (war reporting), generic in substance for newspapers; the Märkische Blätter overlap alone does not meet the stricter standard."
+    }
+  ],
+  "parents_touched": 49,
+  "parents_untouched": [
+    "asian-area-studies",
+    "biographical-reference-works",
+    "classical-heritage",
+    "current-affairs-compilation",
+    "domestic-economy",
+    "emigration-information-resources",
+    "legal-and-administrative-regulations",
+    "mainzer-journal-reportage",
+    "moral-instruction-works",
+    "patriotic-physical-training",
+    "periodical-event-documentation",
+    "periodical-report-collection",
+    "periodical-survey-of-events",
+    "royal-and-state-activities",
+    "theater-and-society",
+    "topical-news-roundup",
+    "urban-gazette-compilation"
+  ],
+  "relates_to_degree": {
+    "1848-49-revolutionary-reportage": 2,
+    "bavarian-political-chronicle": 1,
+    "christian-theology": 1,
+    "comparative-biology": 2,
+    "criminality-and-legal-systems": 1,
+    "diplomatic-military-chronicles": 3,
+    "discourse-on-german-language-and-poetics": 1,
+    "divine-revelation-in-nature": 1,
+    "doctrinal-critique": 1,
+    "earth-and-cosmos": 1,
+    "economic-history": 1,
+    "education-and-governance": 2,
+    "family-and-class-conflicts": 3,
+    "german-poetry-collections": 2,
+    "governmental-confrontation": 1,
+    "historical-events-and-observations": 2,
+    "history-of-law": 2,
+    "horticulture-and-agriculture": 1,
+    "human-longing-and-adversity": 3,
+    "knowledge-systems": 1,
+    "legislative-debate-documentation": 1,
+    "letter-based-forced-marriage-tale": 2,
+    "life-narrative": 1,
+    "local-news-and-advertising-digest": 2,
+    "love-as-a-literary-theme": 2,
+    "municipal-journalism-record": 1,
+    "news-digest": 1,
+    "newspaper-issue-compilation": 1,
+    "periodical-news-reporting": 1,
+    "physical-sciences": 1,
+    "political-and-military-chronicle": 2,
+    "political-news-compilations": 1,
+    "political-newspaper": 3,
+    "public-health": 1,
+    "regional-historical-accounts": 1,
+    "state-affairs-compilation": 1,
+    "state-and-warfare-coverage": 1,
+    "systematic-philosophy": 2,
+    "systematic-treatises": 1,
+    "technical-handbooks": 1,
+    "theoretical-psychology-of-mind-and-soul": 2,
+    "theory-of-the-beautiful-in-art": 2,
+    "travel-narrative": 1,
+    "village-social-dynamics": 1,
+    "women-in-society": 1
+  },
+  "relates_to_degree_histogram": {
+    "0": 21,
+    "1": 28,
+    "2": 13,
+    "3": 4
+  }
+}

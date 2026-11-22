@@ -1,0 +1,64 @@
+{
+ "slot_id": "x-l03",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "church-state-relations"
+ ],
+ "children": [
+  "christian-theology__1_lutheran-theology",
+  "church-state-relations__0_religious-history"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Täuferreich zu Münster 1534/35: Johann von Leidens Krone und Knipperdollings Anblasen der Gemeinde mit dem Geist",
+ "anchor_terms": [
+  [
+   "Knipperdolling",
+   "Knie dollich"
+  ],
+  [
+   "Joh. von Leiden",
+   "Johann von Leiden",
+   "Johann v. Leiden",
+   "Bockelsohn",
+   "Bockelson"
+  ],
+  [
+   "Krone",
+   "gekrönt"
+  ],
+  [
+   "Geist"
+  ],
+  [
+   "angeblas",
+   "anzublas",
+   "anblas"
+  ],
+  [
+   "König",
+   "Konink"
+  ]
+ ],
+ "linking_entity": "Täuferreich zu Münster",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__1_lutheran-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/hanssen_grundfragen_1731.md"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__1_lutheran-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/hanssen_grundfragen_1731.md#18"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#630",
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#631"
+  ]
+ }
+}

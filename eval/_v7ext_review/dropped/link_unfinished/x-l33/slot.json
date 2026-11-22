@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l33",
+ "mode": "link",
+ "parents": ["earth-and-cosmos", "physical-sciences"],
+ "children": ["earth-and-cosmos__0_celestial-mechanics-and-observation", "physical-sciences__0_electrical-phenomena-and-technology"],
+ "question_type": "Komplexes Schließen",
+
+ "event": "Kant's mechanical origin of the world from universally scattered matter (atoms, Epicurus comparison, 1755) versus the electrical engineer's appeal to the Kant-Laplace theory of world formation to argue that the magma contains water and hydrogen",
+ "anchor_terms": [["Zerstreuung","zerstreut"], ["Atom","Atome","Körperatome"], ["Materie","Urstoff","Stoff"], ["Weltbau","Weltbildung","Weltsystem","Welt"]],
+ "linking_entity": "Kant-Laplacesche Weltbildungstheorie",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/kant_naturgeschichte_1755.md"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md"]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/kant_naturgeschichte_1755.md#4"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#408"]
+ }
+}

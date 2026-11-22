@@ -1,0 +1,97 @@
+{
+ "slot_id": "x-s15",
+ "reasoning_type": "compositional",
+ "question": "Welche Haltung bußfertiger Herzen zeigt Arndts wahres Christentum am toten Hund, mit dem sich jener hinkende Sohn Jonathans vergleicht, dessen stinkendes Herkommen und Rückgabe des Ackers Sauls Dannhawerns Katechismus-Erklärung beim Abendmahl anführt?",
+ "steps": [
+  {
+   "question": "Welchen hinkenden Sohn Jonathans nennt Dannhauers systematische Katechismus-Unterweisung über die Sakramente und christliche Praxis als Beispiel für die Selbsterkenntnis der Unwürdigkeit vor dem heiligen Abendmahl?",
+   "answer": "Mephiboseth",
+   "doc": "K1",
+   "constraints": [
+    [
+     "stinkendes Herkommen",
+     "stinkendem Herkommen"
+    ],
+    [
+     "Acker",
+     "Ackers"
+    ],
+    [
+     "Sauls"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Ein schönes Exempel haben wir an dem Hinkenden Mephiboseth/ dem Sohn Jonathan/ 2."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "an sein zwar Königliches/ aber nunmehr stinkendes Herkommen/ betet an/ und sagt: Wer bin ich dein Knecht/ daß du dich wendest zu einem toten Hund/ wie ich bin?"
+    }
+   ]
+  },
+  {
+   "question": "Als Bild welcher demütigen bußfertigen Herzen deutet Arndts Lehre von Buße, Gnade und wahrem Christentum die Selbsterniedrigung von #1 vor dem Tisch des Königs?",
+   "answer": "Das wahre Christentum deutet seine Antwort als Bild aller demütigen, bußfertigen Herzen, die sich der Wohltaten Gottes nicht wert achten. Diese Haltung überträgt die Bußlehre auf den Menschen, den Gott mit seinen Wohltaten sättigt und im Abendmahl mit Leib und Blut speist.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "bußfertig"
+    ],
+    [
+     "toter Hund",
+     "toten Hund"
+    ],
+    [
+     "Mephiboseth"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Das ist ein Bilde aller demütigen bußfertigen Herzen/ die sich nicht wert achten der Wohltaten Gottes."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "So möchten wir auch wohl sagen zu GOTT dem Herren/ wann er uns mit seinen Wohltaten sättiget als von seinem Tisch/ und im heiligen Abendmahl mit seinem Leib und Blut speist und trecket."
+    }
+   ]
+  }
+ ],
+ "answer": "Gemeint ist Mephiboseth, der hinkende Sohn Jonathans, dem David den Acker Sauls zurückgibt und täglich Brot an seinem Tisch zusagt [1]. Die Katechismus-Erklärung hebt hervor, dass er dabei seine körperliche Schwäche und sein nunmehr stinkendes königliches Herkommen bedenkt und sich einen toten Hund nennt [1]. Das wahre Christentum deutet seine Antwort als Bild aller demütigen, bußfertigen Herzen, die sich der Wohltaten Gottes nicht wert achten [2]. Diese Haltung überträgt die Bußlehre auf den Menschen, den Gott mit seinen Wohltaten sättigt und im Abendmahl mit Leib und Blut speist [2]. Die Selbsterkenntnis der Unwürdigkeit führt somit von der Tischgemeinschaft bei David zur demütigen Annahme göttlicher Gnade [1][2].",
+ "key_points": [
+  {
+   "point": "Der hinkende Sohn Jonathans ist Mephiboseth.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Er bedenkt sein stinkendes Herkommen und vergleicht sich mit einem toten Hund.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Arndts Bußlehre sieht darin demütige, bußfertige Herzen.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Deutung bezieht sich auch auf Gottes Wohltaten und das Abendmahl.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "David und Mephiboseth (2. Sam. 9)",
+ "person_names": [
+  "Arndt",
+  "Dannhawern",
+  "Jonathan"
+ ],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question.",
+ "bridge": "Mephiboseth"
+}

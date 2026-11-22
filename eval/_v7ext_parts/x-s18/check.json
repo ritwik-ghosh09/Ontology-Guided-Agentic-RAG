@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "emigration-information-resources__0_california-gold-rush-reporting",
+   "side": "sibling",
+   "seeds": [
+    "emigration-information-resources"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 2,
+   "n_sib": 4,
+   "pool_rank": 3,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "emigration-information-resources__2_emigration-information",
+   "side": "sibling",
+   "seeds": [
+    "emigration-information-resources"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 2,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 43,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "65373d2401539481f73eaa8004b74550"
+}

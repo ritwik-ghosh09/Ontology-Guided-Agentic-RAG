@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s29",
+ "mode": "single-hop",
+ "parents": [
+  "regional-historical-accounts"
+ ],
+ "children": [
+  "regional-historical-accounts__0_regional-newspaper-edition",
+  "regional-historical-accounts__2_european-political-and-military-affairs"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Posener Parlamentsdebatte über Demarkationslinie, Nationalitäten und die Alternative einer vollständigen Einverleibung",
+ "anchor_terms": [
+  [
+   "Ausschußanträge"
+  ],
+  [
+   "Demarkationslinie"
+  ],
+  [
+   "Posener"
+  ]
+ ],
+ "linking_entity": "Posener Demarkations- und Teilungsdebatte",
+ "linking_entity_kind": "event",
+ "docs": {
+  "regional-historical-accounts__0_regional-newspaper-edition": [
+   "dta_corpus/Zeitung/vermischtes/nn_nrhz060_1848.md"
+  ],
+  "regional-historical-accounts__2_european-political-and-military-affairs": [
+   "dta_corpus/Zeitung/politik/nn_nrhz059_1848.md"
+  ]
+ },
+ "chunks": {
+  "regional-historical-accounts__0_regional-newspaper-edition": [
+   "dta_corpus/Zeitung/vermischtes/nn_nrhz060_1848.md#17"
+  ],
+  "regional-historical-accounts__2_european-political-and-military-affairs": [
+   "dta_corpus/Zeitung/politik/nn_nrhz059_1848.md#11"
+  ]
+ },
+ "max_chunks": 4
+}

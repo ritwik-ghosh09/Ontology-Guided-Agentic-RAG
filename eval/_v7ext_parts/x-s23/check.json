@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "systematic-treatises__0_algebraic-logic-expositions",
+   "side": "sibling",
+   "seeds": [
+    "systematic-treatises"
+   ],
+   "direction": "none",
+   "def_rank": 5,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 9
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "systematic-treatises__1_systematic-mathematics-texts",
+   "side": "sibling",
+   "seeds": [
+    "systematic-treatises"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 17,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "8a492a9c99bca478839913ce5697951a"
+}

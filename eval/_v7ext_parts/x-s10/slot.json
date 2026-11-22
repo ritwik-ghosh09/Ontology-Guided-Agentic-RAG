@@ -1,0 +1,47 @@
+{
+ "slot_id": "x-s10",
+ "mode": "single-hop",
+ "parents": [
+  "diplomatic-military-chronicles"
+ ],
+ "children": [
+  "diplomatic-military-chronicles__0_political-and-cultural-affairs",
+  "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Kurhessische Krise: Diversion der Bundestruppen nach Fulda und Verbindung mit dem österreichischen Korps",
+ "anchor_terms": [
+  [
+   "Brückenau"
+  ],
+  [
+   "Schlüchtern"
+  ],
+  [
+   "Neuhof"
+  ],
+  [
+   "Taxis"
+  ]
+ ],
+ "linking_entity": "Kurhessische Krise und Vorstoß nach Fulda",
+ "linking_entity_kind": "event",
+ "docs": {
+  "diplomatic-military-chronicles__0_political-and-cultural-affairs": [
+   "dta_corpus/Zeitung/politik/nn_bayerische279_1850.md"
+  ],
+  "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_bayerische270_1850.md"
+  ]
+ },
+ "chunks": {
+  "diplomatic-military-chronicles__0_political-and-cultural-affairs": [
+   "dta_corpus/Zeitung/politik/nn_bayerische279_1850.md#3"
+  ],
+  "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_bayerische270_1850.md#6"
+  ]
+ },
+ "max_chunks": 4
+}

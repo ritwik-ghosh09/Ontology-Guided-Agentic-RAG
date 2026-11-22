@@ -1,0 +1,2737 @@
+{
+  "generated_at": "2026-10-04T19:52:14+00:00",
+  "pipeline_version": "3.2",
+  "params": {
+    "protocol": "two_judge_consensus",
+    "per_judge_protocol": "order_balanced_single_judge_batched",
+    "judges": [
+      "nim:nvidia/nemotron-3-super-120b-a12b",
+      "nim:meta/muse-glimmer-30b"
+    ],
+    "agreement_gate": 0.6,
+    "rule": "keep a pair only when every judge gates it (agreement >= gate AND order-robust) in the same direction",
+    "pooled_scoring": "agreement = samples of all judges asserting the agreed direction / all samples",
+    "relation_rule": "majority type among the agreeing samples; an even split goes to the less committal type INFLUENCES < ENABLES < PRECONDITION_OF < CAUSES"
+  },
+  "per_judge": {
+    "nemotron-3-super-120b-a12b": {
+      "judge_models": [
+        "nim:nvidia/nemotron-3-super-120b-a12b",
+        "exp:glm-5.3-flash-abliterated",
+        "nim:meta/muse-glimmer-30b"
+      ],
+      "samples_by_model": {
+        "nim:nvidia/nemotron-3-super-120b-a12b": 2382
+      },
+      "n_plausible": 397,
+      "n_failed_samples": 0,
+      "n_gated": 82,
+      "n_after_checks": 50,
+      "first_listed_share": 0.588,
+      "wall_clock_seconds": 460.2
+    },
+    "muse-glimmer-30b": {
+      "judge_models": [
+        "nim:meta/muse-glimmer-30b"
+      ],
+      "samples_by_model": {
+        "nim:meta/muse-glimmer-30b": 2028
+      },
+      "n_plausible": 338,
+      "n_failed_samples": 0,
+      "n_gated": 35,
+      "n_after_checks": 19,
+      "first_listed_share": 0.5373,
+      "wall_clock_seconds": 1025.2
+    }
+  },
+  "n_edges": 23,
+  "n_direction_conflicts": 0,
+  "n_relation_agreed": 18,
+  "single_judge_counts": {
+    "nemotron-3-super-120b-a12b": 59,
+    "muse-glimmer-30b": 12
+  },
+  "final_check": {
+    "n_consensus_after_checks": 14,
+    "n_common_to_judge_finals": 14,
+    "identical": true
+  },
+  "edges": [
+    {
+      "pair_id": "15x34",
+      "source": "royal-and-state-activities",
+      "target": "political-newspaper",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.715,
+      "rationale": "Reports of royal and state activities furnished the core political content that political newspapers disseminated and commented upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.727,
+          "n_hits": 6,
+          "rationale": "Reports of royal and state activities furnished the core political content that political newspapers disseminated and commented upon."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.703,
+          "n_hits": 6,
+          "rationale": "The Neue Rheinische Zeitung’s political reporting on diplomatic negotiations, military movements and royal houses shows its content is shaped by the court and state activities it documents."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.16
+    },
+    {
+      "pair_id": "16x42",
+      "source": "diplomatic-military-chronicles",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.675,
+      "rationale": "The chronicles supply diplomatic and military reports that regional histories draw upon as source material.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.742,
+          "n_hits": 6,
+          "rationale": "The chronicles supply diplomatic and military reports that regional histories draw upon as source material."
+        },
+        "muse-glimmer-30b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.608,
+          "n_hits": 6,
+          "rationale": "Contemporary diplomatic-military periodicals collecting reports on missions, wars and finance provide the source material on which later comprehensive regional historical accounts of Poland and 1848 are built."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.3453
+    },
+    {
+      "pair_id": "18x57",
+      "source": "life-narrative",
+      "target": "biographical-reference-works",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.719,
+      "rationale": "Life narratives such as autobiographies supply personal detail that biographical reference works draw upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.75,
+          "n_hits": 6,
+          "rationale": "Life narratives such as autobiographies supply personal detail that biographical reference works draw upon."
+        },
+        "muse-glimmer-30b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.688,
+          "n_hits": 6,
+          "rationale": "Autobiographical life narratives such as Aus meinem Leben must exist before biographical reference lexicons can compile and summarize the lives of writers and cultural figures."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1414
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.688,
+      "rationale": "Contemporary news digests supply the reports and data that historians later compile into regional historical accounts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.755,
+          "n_hits": 6,
+          "rationale": "Contemporary news digests supply the reports and data that historians later compile into regional historical accounts."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.62,
+          "n_hits": 6,
+          "rationale": "Beilagen and Staats- und Gelehrte Zeitung digests compile parliamentary, military and social reports, supplying the contemporary raw reports that enable later comprehensive regional historical accounts of 1848 Poland and similar periods."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2369
+    },
+    {
+      "pair_id": "22x62",
+      "source": "news-digest",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.662,
+      "rationale": "Contemporary news digests provide the primary source material (market, trade, policy reports) that later economic historians analyze.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.725,
+          "n_hits": 6,
+          "rationale": "Contemporary news digests provide the primary source material (market, trade, policy reports) that later economic historians analyze."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.6,
+          "n_hits": 6,
+          "rationale": "Periodical digests containing parliamentary finance debates, social statistics and gold reports supply contemporary economic data that can enable later historical studies of capital and markets."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2303
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "ENABLES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.745,
+      "rationale": "Prussian state diplomatic and military expeditions to Ostasien produced travel accounts that formed the empirical basis for Asian area studies.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.767,
+          "n_hits": 6,
+          "rationale": "Prussian state diplomatic and military expeditions to Ostasien produced travel accounts that formed the empirical basis for Asian area studies."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.723,
+          "n_hits": 6,
+          "rationale": "State-sponsored royal expeditions and court reporting provide diplomatic access and documentation that make systematic Asian area studies possible, as shown by the Prussian Ostasien Expedition."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2833
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.744,
+      "rationale": "The Judas moral tracts explicitly use theological discussions, biblical wonders and divine justice, showing Christian theological content shaping the moral instruction works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.8,
+          "n_hits": 6,
+          "rationale": "Christian theological doctrines provide the necessary framework for moral and religious instruction works that teach sin, virtue, and divine punishment."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.688,
+          "n_hits": 6,
+          "rationale": "The Judas moral tracts explicitly use theological discussions, biblical wonders and divine justice, showing Christian theological content shaping the moral instruction works."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1436
+    },
+    {
+      "pair_id": "59x61",
+      "source": "systematic-philosophy",
+      "target": "theoretical-psychology-of-mind-and-soul",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 6,
+      "confidence": 0.708,
+      "rationale": "Systematic philosophical frameworks provided the metaphysical and logical tools that enabled 18th‑19th century theorists to systematize the mind and soul.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.733,
+          "n_hits": 6,
+          "rationale": "Systematic philosophical frameworks provided the metaphysical and logical tools that enabled 18th‑19th century theorists to systematize the mind and soul."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.683,
+          "n_hits": 6,
+          "rationale": "Systematic philosophical works on logic and epistemology shape the conceptual framework of 18th-19th century theoretical psychology of mind and soul."
+        }
+      },
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.334
+    },
+    {
+      "pair_id": "42x44",
+      "source": "urban-gazette-compilation",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.704,
+      "rationale": "Contemporary urban gazettes supplied the reportage and data that historians later used to compose regional historical accounts.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.758,
+          "n_hits": 6,
+          "rationale": "Contemporary urban gazettes supplied the reportage and data that historians later used to compose regional historical accounts."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.64,
+          "n_hits": 5,
+          "rationale": "Hamburg Staats- und Gelehrte Zeitung passages aggregate international war news with local municipal notices, providing contemporary material that can be synthesized into later comprehensive regional historical accounts."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0121
+    },
+    {
+      "pair_id": "48x62",
+      "source": "newspaper-issue-compilation",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 6,
+      "confidence": 0.725,
+      "rationale": "The compilation of newspaper issues supplies contemporary economic data and reporting that historians of economics draw upon.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.783,
+          "n_hits": 6,
+          "rationale": "The compilation of newspaper issues supplies contemporary economic data and reporting that historians of economics draw upon."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.656,
+          "n_hits": 5,
+          "rationale": "St. Galler Volksblatt issues contain price indications, grain and bread price analyses and railway finance reports that provide contemporary economic data usable for economic history scholarship."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1472
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 0.9167,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.73,
+      "rationale": "Lutheran theological reforms reshaped the political arrangement between religious authorities and secular powers, as seen in Reformation-era conflicts documented in the church-state sources.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.77,
+          "n_hits": 5,
+          "rationale": "Lutheran theological reforms reshaped the political arrangement between religious authorities and secular powers, as seen in Reformation-era conflicts documented in the church-state sources."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.697,
+          "n_hits": 6,
+          "rationale": "Catechetical and sacramental theology and Lutheran critiques of papal power provide the doctrinal content that fuels the reform and Counter-Reformation disputes central to church-state relations."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3678
+    },
+    {
+      "pair_id": "59x68",
+      "source": "theoretical-psychology-of-mind-and-soul",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.664,
+      "rationale": "Emerging psychological theories of mind and consciousness informed debates on educational methods and state governance, as seen in 19th-century works linking psychology to school reform.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.69,
+          "n_hits": 5,
+          "rationale": "Emerging psychological theories of mind and consciousness informed debates on educational methods and state governance, as seen in 19th-century works linking psychology to school reform."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.642,
+          "n_hits": 6,
+          "rationale": "Psychology texts explicitly link mind and soul to ethics and state philosophy, shaping educational and governmental theory."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.115
+    },
+    {
+      "pair_id": "61x68",
+      "source": "systematic-philosophy",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.9167,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 5,
+      "confidence": 0.67,
+      "rationale": "Systematic philosophical frameworks shaped the conceptual foundations of modern educational administration and governance approaches.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.683,
+          "n_hits": 6,
+          "rationale": "Systematic philosophical frameworks shaped the conceptual foundations of modern educational administration and governance approaches."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.654,
+          "n_hits": 5,
+          "rationale": "Systematic philosophy's Logik, Erkenntnistheorie and dialektische Begriffslehre supply the philosophical foundations referenced in education governance debates on Humanismus, Philanthropismus and Erziehungsreform."
+        }
+      },
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1296
+    },
+    {
+      "pair_id": "24x64",
+      "source": "physical-sciences",
+      "target": "technical-handbooks",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 4,
+      "confidence": 0.739,
+      "rationale": "Physical sciences provide the theoretical principles of electricity, mechanics, and thermodynamics that technical handbooks subsequently apply to practical engineering, construction, and military science instructions.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        0.8333
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.792,
+          "n_hits": 5,
+          "rationale": "Physical sciences provide the theoretical principles of electricity, mechanics, and thermodynamics that technical handbooks subsequently apply to practical engineering, construction, and military science instructions."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.686,
+          "n_hits": 5,
+          "rationale": "Physical Sciences works on electricity, mechanics and thermodynamics provide the fundamental principles that make systematic technical handbooks on artillery, fortification and mechanics possible."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0421
+    },
+    {
+      "pair_id": "29x62",
+      "source": "municipal-journalism-record",
+      "target": "economic-history",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.66,
+      "rationale": "Municipal journalism records supply financial, industrial, and administrative reports that provide the empirical data enabling regional economic history research.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.683,
+          "n_hits": 6,
+          "rationale": "Municipal journalism records supply financial, industrial, and administrative reports that provide the empirical data enabling regional economic history research."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.625,
+          "n_hits": 4,
+          "rationale": "Local newspaper records provide administrative, financial, railway and industrial reports that supply primary source material for economic historical study."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1504
+    },
+    {
+      "pair_id": "30x47",
+      "source": "theory-of-the-beautiful-in-art",
+      "target": "horticulture-and-agriculture",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 4,
+      "confidence": 0.669,
+      "rationale": "Aesthetic principles from art theory shape garden design practices documented in horticulture works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.71,
+          "n_hits": 5,
+          "rationale": "Aesthetic principles from art theory shape garden design practices documented in horticulture works."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.628,
+          "n_hits": 5,
+          "rationale": "Aesthetic theory of the beautiful and Bildnerkunst principles shape the design principles and historical criticism of European garden art documented in the horticulture works."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0457
+    },
+    {
+      "pair_id": "31x32",
+      "source": "classical-heritage",
+      "target": "theater-and-society",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.685,
+      "rationale": "Engagement with Greek classical heritage supplied thematic and dramatic models that influenced later theater works and their societal roles.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.71,
+          "n_hits": 5,
+          "rationale": "Engagement with Greek classical heritage supplied thematic and dramatic models that influenced later theater works and their societal roles."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 3,
+          "confidence": 0.66,
+          "n_hits": 5,
+          "rationale": "Classical Greek drama, mythology and constitutional models are repeatedly referenced and adapted in German theatrical criticism and practice, as shown by Hamburgische Dramaturgie and Nationaltheater reform discussions."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1174
+    },
+    {
+      "pair_id": "4x20",
+      "source": "governmental-confrontation",
+      "target": "periodical-survey-of-events",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.9091,
+      "n_samples": 12,
+      "support_ab": 6,
+      "support_ba": 4,
+      "confidence": 0.675,
+      "rationale": "Revolutionary confrontations in Berlin generated the political reports that were compiled in periodical surveys of events.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.8333,
+        0.8333
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 0.8333,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.68,
+          "n_hits": 5,
+          "rationale": "Revolutionary confrontations in Berlin generated the political reports that were compiled in periodical surveys of events."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.8333,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 2,
+          "confidence": 0.67,
+          "n_hits": 5,
+          "rationale": "Ministerial conflicts and Berlin uprisings supply the political-military content that periodical surveys of events compile and report."
+        }
+      },
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1143
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "ENABLES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.712,
+      "rationale": "Periodic surveys of events supply the contemporaneous reporting that later regional historical accounts draw upon for their analysis.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.758,
+          "n_hits": 6,
+          "rationale": "Periodic surveys of events supply the contemporaneous reporting that later regional historical accounts draw upon for their analysis."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.643,
+          "n_hits": 4,
+          "rationale": "Regional historical accounts explicitly summarize Mitteilungen der Neuen Rheinischen Zeitung, showing contemporary periodical surveys provide source material for later historical compilations."
+        }
+      },
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.075
+    },
+    {
+      "pair_id": "54x67",
+      "source": "christian-theology",
+      "target": "doctrinal-critique",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.8333,
+      "direction_stability": 0.8333,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.762,
+      "rationale": "Doctrinal critique presupposes an existing body of Christian doctrine, catechisms and sacramental teaching to attack or defend.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        1.0
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "PRECONDITION_OF"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.6667,
+          "direction_stability": 0.6667,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.762,
+          "n_hits": 4,
+          "rationale": "Christian theological writings provide the doctrinal content that doctrinal critiques engage with and criticize, influencing the critiques' focus."
+        },
+        "muse-glimmer-30b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.762,
+          "n_hits": 6,
+          "rationale": "Doctrinal critique presupposes an existing body of Christian doctrine, catechisms and sacramental teaching to attack or defend."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2003
+    },
+    {
+      "pair_id": "9x10",
+      "source": "village-social-dynamics",
+      "target": "human-longing-and-adversity",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.8333,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 5,
+      "support_ba": 5,
+      "confidence": 0.65,
+      "rationale": "Village social dynamics depict interpersonal relationships and moral conflicts that shape narratives of personal longing and adversity.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        1.0,
+        0.6667
+      ],
+      "judge_relations": [
+        "INFLUENCES",
+        "INFLUENCES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 1.0,
+          "direction_stability": 1.0,
+          "support_ab": 3,
+          "support_ba": 3,
+          "confidence": 0.675,
+          "n_hits": 6,
+          "rationale": "Village social dynamics depict interpersonal relationships and moral conflicts that shape narratives of personal longing and adversity."
+        },
+        "muse-glimmer-30b": {
+          "relation": "INFLUENCES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.613,
+          "n_hits": 4,
+          "rationale": "Village social dynamics provide the ländliche Milieu and interpersonal conflicts in which personal Sehnsucht, Schuld, Krankheit and Liebesverwicklungen are enacted."
+        }
+      },
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1938
+    },
+    {
+      "pair_id": "52x65",
+      "source": "metallurgy-and-technical-processes",
+      "target": "construction-and-technology",
+      "relation": "ENABLES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.8889,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 4,
+      "confidence": 0.688,
+      "rationale": "Metallurgical processing supplied the metals essential for building structures, enabling advances in construction technology.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        0.6667
+      ],
+      "judge_relations": [
+        "ENABLES",
+        "ENABLES"
+      ],
+      "relation_agreed": true,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 0.8,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.75,
+          "n_hits": 4,
+          "rationale": "Metallurgical processing supplied the metals essential for building structures, enabling advances in construction technology."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.625,
+          "n_hits": 4,
+          "rationale": "Furni Philosophici handbooks on furnaces, distillation and metal separation provide the metallurgical processing knowledge that historically enables the building, engineering and construction debates in the evidence."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1973
+    },
+    {
+      "pair_id": "9x47",
+      "source": "horticulture-and-agriculture",
+      "target": "village-social-dynamics",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 12,
+      "support_ab": 4,
+      "support_ba": 4,
+      "confidence": 0.707,
+      "rationale": "Agricultural practices and land use underpin the economic base of village life, shaping social relationships, conflicts, and moral debates documented in village social dynamics works.",
+      "asserted_by": "nim:nvidia/nemotron-3-super-120b-a12b,nim:meta/muse-glimmer-30b",
+      "confirmed_by": "",
+      "judges": [
+        "nemotron-3-super-120b-a12b",
+        "muse-glimmer-30b"
+      ],
+      "judge_agreements": [
+        0.6667,
+        0.6667
+      ],
+      "judge_relations": [
+        "PRECONDITION_OF",
+        "ENABLES"
+      ],
+      "relation_agreed": false,
+      "judge_detail": {
+        "nemotron-3-super-120b-a12b": {
+          "relation": "PRECONDITION_OF",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.738,
+          "n_hits": 4,
+          "rationale": "Agricultural practices and land use underpin the economic base of village life, shaping social relationships, conflicts, and moral debates documented in village social dynamics works."
+        },
+        "muse-glimmer-30b": {
+          "relation": "ENABLES",
+          "agreement_score": 0.6667,
+          "direction_stability": 1.0,
+          "support_ab": 2,
+          "support_ba": 2,
+          "confidence": 0.675,
+          "n_hits": 4,
+          "rationale": "Village social dynamics texts describe agrarian milieu and land use conflicts, indicating agricultural practice underpins village community life."
+        }
+      },
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.1501
+    }
+  ],
+  "direction_conflicts": [],
+  "single_judge": {
+    "nemotron-3-super-120b-a12b": [
+      {
+        "pair_id": "10x11",
+        "source": "human-longing-and-adversity",
+        "target": "letter-based-forced-marriage-tale",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "10x31",
+        "source": "theater-and-society",
+        "target": "human-longing-and-adversity",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "11x27",
+        "source": "love-as-a-literary-theme",
+        "target": "letter-based-forced-marriage-tale",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "love-as-a-literary-theme",
+            "target": "letter-based-forced-marriage-tale",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "11x54",
+        "source": "christian-theology",
+        "target": "letter-based-forced-marriage-tale",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "christian-theology",
+            "target": "letter-based-forced-marriage-tale",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "12x29",
+        "source": "legislative-debate-documentation",
+        "target": "municipal-journalism-record",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "municipal-journalism-record",
+            "target": "legislative-debate-documentation",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "12x31",
+        "source": "legislative-debate-documentation",
+        "target": "theater-and-society",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "12x40",
+        "source": "legislative-debate-documentation",
+        "target": "state-and-warfare-coverage",
+        "relation": "ENABLES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "13x20",
+        "source": "governmental-confrontation",
+        "target": "topical-news-roundup",
+        "relation": "INFLUENCES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "governmental-confrontation",
+            "target": "topical-news-roundup",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "15x42",
+        "source": "political-newspaper",
+        "target": "regional-historical-accounts",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "one_order_only",
+            "source": "political-newspaper",
+            "target": "regional-historical-accounts",
+            "relation": "ENABLES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "15x46",
+        "source": "political-newspaper",
+        "target": "historical-events-and-observations",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "political-newspaper",
+            "target": "historical-events-and-observations",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "16x20",
+        "source": "governmental-confrontation",
+        "target": "diplomatic-military-chronicles",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "governmental-confrontation",
+            "target": "diplomatic-military-chronicles",
+            "relation": "CAUSES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "16x44",
+        "source": "diplomatic-military-chronicles",
+        "target": "urban-gazette-compilation",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "diplomatic-military-chronicles",
+            "target": "urban-gazette-compilation",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "17x42",
+        "source": "local-news-and-advertising-digest",
+        "target": "regional-historical-accounts",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "triaged_out",
+            "reason": "A Cologne local news and advertising digest and regional historical accounts focused on Czernowitz/Warsaw are geographically and editorially distinct with no evident causal or influence relation."
+          }
+        }
+      },
+      {
+        "pair_id": "18x31",
+        "source": "theater-and-society",
+        "target": "life-narrative",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "1x13",
+        "source": "topical-news-roundup",
+        "target": "1848-49-revolutionary-reportage",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "1x29",
+        "source": "municipal-journalism-record",
+        "target": "1848-49-revolutionary-reportage",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "1x33",
+        "source": "1848-49-revolutionary-reportage",
+        "target": "emigration-information-resources",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "1848-49-revolutionary-reportage",
+            "target": "emigration-information-resources",
+            "relation": "CAUSES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "1x4",
+        "source": "periodical-survey-of-events",
+        "target": "1848-49-revolutionary-reportage",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "periodical-survey-of-events",
+            "target": "1848-49-revolutionary-reportage",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "1x44",
+        "source": "urban-gazette-compilation",
+        "target": "1848-49-revolutionary-reportage",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "urban-gazette-compilation",
+            "target": "1848-49-revolutionary-reportage",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "1x64",
+        "source": "technical-handbooks",
+        "target": "1848-49-revolutionary-reportage",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "21x42",
+        "source": "periodical-news-reporting",
+        "target": "regional-historical-accounts",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "periodical-news-reporting",
+            "target": "regional-historical-accounts",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "21x46",
+        "source": "periodical-news-reporting",
+        "target": "historical-events-and-observations",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "periodical-news-reporting",
+            "target": "historical-events-and-observations",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "22x29",
+        "source": "municipal-journalism-record",
+        "target": "news-digest",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "23x24",
+        "source": "physical-sciences",
+        "target": "earth-and-cosmos",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "physical-sciences",
+            "target": "earth-and-cosmos",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "26x28",
+        "source": "divine-revelation-in-nature",
+        "target": "german-poetry-collections",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "26x66",
+        "source": "church-state-relations",
+        "target": "german-poetry-collections",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "church-state-relations",
+            "target": "german-poetry-collections",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "29x42",
+        "source": "municipal-journalism-record",
+        "target": "regional-historical-accounts",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "municipal-journalism-record",
+            "target": "regional-historical-accounts",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "31x57",
+        "source": "biographical-reference-works",
+        "target": "theater-and-society",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "32x39",
+        "source": "classical-heritage",
+        "target": "history-of-law",
+        "relation": "INFLUENCES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "classical-heritage",
+            "target": "history-of-law",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "32x56",
+        "source": "classical-heritage",
+        "target": "moral-instruction-works",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "classical-heritage",
+            "target": "moral-instruction-works",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "33x34",
+        "source": "royal-and-state-activities",
+        "target": "emigration-information-resources",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "royal-and-state-activities",
+            "target": "emigration-information-resources",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "35x46",
+        "source": "historical-events-and-observations",
+        "target": "asian-area-studies",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "historical-events-and-observations",
+            "target": "asian-area-studies",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "35x49",
+        "source": "periodical-report-collection",
+        "target": "asian-area-studies",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "periodical-report-collection",
+            "target": "asian-area-studies",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "38x66",
+        "source": "church-state-relations",
+        "target": "discourse-on-german-language-and-poetics",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "one_order_only",
+            "source": "church-state-relations",
+            "target": "discourse-on-german-language-and-poetics",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 3
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "39x46",
+        "source": "historical-events-and-observations",
+        "target": "history-of-law",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "historical-events-and-observations",
+            "target": "history-of-law",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "3x22",
+        "source": "state-affairs-compilation",
+        "target": "news-digest",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "state-affairs-compilation",
+            "target": "news-digest",
+            "relation": "ENABLES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "3x4",
+        "source": "state-affairs-compilation",
+        "target": "periodical-survey-of-events",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "state-affairs-compilation",
+            "target": "periodical-survey-of-events",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "3x49",
+        "source": "state-affairs-compilation",
+        "target": "periodical-report-collection",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "42x43",
+        "source": "political-and-military-chronicle",
+        "target": "regional-historical-accounts",
+        "relation": "PRECONDITION_OF",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "political-and-military-chronicle",
+            "target": "regional-historical-accounts",
+            "relation": "ENABLES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "43x62",
+        "source": "political-and-military-chronicle",
+        "target": "economic-history",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "political-and-military-chronicle",
+            "target": "economic-history",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "45x60",
+        "source": "legal-and-administrative-regulations",
+        "target": "criminality-and-legal-systems",
+        "relation": "PRECONDITION_OF",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "legal-and-administrative-regulations",
+            "target": "criminality-and-legal-systems",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "4x29",
+        "source": "municipal-journalism-record",
+        "target": "periodical-survey-of-events",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "4x33",
+        "source": "periodical-survey-of-events",
+        "target": "emigration-information-resources",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "periodical-survey-of-events",
+            "target": "emigration-information-resources",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "4x46",
+        "source": "periodical-survey-of-events",
+        "target": "historical-events-and-observations",
+        "relation": "ENABLES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "4x7",
+        "source": "periodical-survey-of-events",
+        "target": "women-in-society",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "51x52",
+        "source": "knowledge-systems",
+        "target": "construction-and-technology",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "knowledge-systems",
+            "target": "construction-and-technology",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "52x58",
+        "source": "construction-and-technology",
+        "target": "domestic-economy",
+        "relation": "ENABLES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "construction-and-technology",
+            "target": "domestic-economy",
+            "relation": "ENABLES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "52x64",
+        "source": "technical-handbooks",
+        "target": "construction-and-technology",
+        "relation": "ENABLES",
+        "agreement_score": 1.0,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "one_order_only",
+            "source": "technical-handbooks",
+            "target": "construction-and-technology",
+            "relation": "ENABLES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 3
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "53x68",
+        "source": "education-and-governance",
+        "target": "patriotic-physical-training",
+        "relation": "ENABLES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "one_order_only",
+            "source": "patriotic-physical-training",
+            "target": "education-and-governance",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "56x68",
+        "source": "education-and-governance",
+        "target": "moral-instruction-works",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "education-and-governance",
+            "target": "moral-instruction-works",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "62x68",
+        "source": "economic-history",
+        "target": "education-and-governance",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "7x27",
+        "source": "women-in-society",
+        "target": "love-as-a-literary-theme",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "women-in-society",
+            "target": "love-as-a-literary-theme",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "7x29",
+        "source": "municipal-journalism-record",
+        "target": "women-in-society",
+        "relation": "ENABLES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "7x34",
+        "source": "royal-and-state-activities",
+        "target": "women-in-society",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "royal-and-state-activities",
+            "target": "women-in-society",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "7x58",
+        "source": "domestic-economy",
+        "target": "women-in-society",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "women-in-society",
+            "target": "domestic-economy",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "8x10",
+        "source": "family-and-class-conflicts",
+        "target": "human-longing-and-adversity",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "one_order_only",
+            "source": "family-and-class-conflicts",
+            "target": "human-longing-and-adversity",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 3
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "9x18",
+        "source": "village-social-dynamics",
+        "target": "life-narrative",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "village-social-dynamics",
+            "target": "life-narrative",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "9x28",
+        "source": "divine-revelation-in-nature",
+        "target": "village-social-dynamics",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "",
+            "target": "",
+            "relation": "",
+            "agreement_score": 0.0,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "9x62",
+        "source": "economic-history",
+        "target": "village-social-dynamics",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "muse-glimmer-30b": {
+            "outcome": "below_gate",
+            "source": "village-social-dynamics",
+            "target": "economic-history",
+            "relation": "ENABLES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      }
+    ],
+    "muse-glimmer-30b": [
+      {
+        "pair_id": "15x43",
+        "source": "political-and-military-chronicle",
+        "target": "political-newspaper",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "one_order_only",
+            "source": "political-newspaper",
+            "target": "political-and-military-chronicle",
+            "relation": "ENABLES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "17x34",
+        "source": "royal-and-state-activities",
+        "target": "local-news-and-advertising-digest",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "royal-and-state-activities",
+            "target": "local-news-and-advertising-digest",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 2
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "19x23",
+        "source": "travel-narrative",
+        "target": "earth-and-cosmos",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "travel-narrative",
+            "target": "earth-and-cosmos",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "19x69",
+        "source": "public-health",
+        "target": "travel-narrative",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "public-health",
+            "target": "travel-narrative",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "30x59",
+        "source": "theoretical-psychology-of-mind-and-soul",
+        "target": "theory-of-the-beautiful-in-art",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "theory-of-the-beautiful-in-art",
+            "target": "theoretical-psychology-of-mind-and-soul",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 0
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "32x68",
+        "source": "classical-heritage",
+        "target": "education-and-governance",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "one_order_only",
+            "source": "classical-heritage",
+            "target": "education-and-governance",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "34x41",
+        "source": "royal-and-state-activities",
+        "target": "periodical-event-documentation",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "royal-and-state-activities",
+            "target": "periodical-event-documentation",
+            "relation": "CAUSES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "38x68",
+        "source": "discourse-on-german-language-and-poetics",
+        "target": "education-and-governance",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.6667,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "education-and-governance",
+            "target": "discourse-on-german-language-and-poetics",
+            "relation": "ENABLES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "59x69",
+        "source": "theoretical-psychology-of-mind-and-soul",
+        "target": "public-health",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "theoretical-psychology-of-mind-and-soul",
+            "target": "public-health",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.3333,
+            "support_by_order": {
+              "AB": 1,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "61x62",
+        "source": "systematic-philosophy",
+        "target": "economic-history",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "one_order_only",
+            "source": "systematic-philosophy",
+            "target": "economic-history",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.6667,
+            "support_by_order": {
+              "AB": 3,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "7x32",
+        "source": "classical-heritage",
+        "target": "women-in-society",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "classical-heritage",
+            "target": "women-in-society",
+            "relation": "INFLUENCES",
+            "agreement_score": 0.1667,
+            "support_by_order": {
+              "AB": 0,
+              "BA": 1
+            }
+          }
+        }
+      },
+      {
+        "pair_id": "8x18",
+        "source": "family-and-class-conflicts",
+        "target": "life-narrative",
+        "relation": "INFLUENCES",
+        "agreement_score": 0.8333,
+        "others": {
+          "nemotron-3-super-120b-a12b": {
+            "outcome": "below_gate",
+            "source": "life-narrative",
+            "target": "family-and-class-conflicts",
+            "relation": "ENABLES",
+            "agreement_score": 0.5,
+            "support_by_order": {
+              "AB": 2,
+              "BA": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "wall_clock_seconds": 0.0
+}

@@ -1,0 +1,123 @@
+{
+ "reasoning_type": "inference",
+ "question": "Warum rät die spätere Anleitung zur Untersuchung des Grundes, vor dem Einsatz des Erdbohrers mit Hohlbohrer so tief wie möglich zu graben, und wie erklärt sich das aus dem Aufbau des Erd- oder Bergbohrers, den die kameralistische Enzyklopädie für Bohrversuche beschreibt?",
+ "common_topic": "Der Erdbohrer und sein verlängerbares Gestänge",
+ "rationale": "The cameral encyclopaedia (technical-handbook side) describes the earth borer for boring trials with a rod string lengthened piece by piece; the later masons' handbook (construction side) uses the same instrument to examine the ground and warns about long rod strings. The device links the passages along the ENABLES link; the later work is reached only through the earth borer.",
+ "steps": [
+  {
+   "question": "Aus welchen Teilen besteht der Erd- oder Bergbohrer mit offenem Hohlbohrer, den eine systematisch aufgebaute Unterweisung, die kameralistische Enzyklopädie, für Bohrversuche methodisch darstellt, und wie wird sein Gestänge verlängert?",
+   "answer": "Er besteht aus einem eisernen Anfangsstück mit Drehstange und Ring für das Seil, dem Gestänge aus 4 Fuß langen eisernen Stangen, die immerfort angesetzt werden, je tiefer der Bohrer geht, und dem Endstück, etwa dem Hohlbohrer. Die Stangen werden durch Schraubenmutter und Schraubenspindel, durch Muffen oder durch Gabeln verbunden.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Bergbohrer"
+    ],
+    [
+     "Bohrversuch"
+    ],
+    [
+     "Hohlbohrer"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Der Erd- oder Bergbohrer 1) besteht aus dreierlei Bestandteilen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Das Gestänge, d. h. eine wechselnde Anzahl von eisernen 4 Fuß langen Stangen (Verlängerungsstücken), welche, je tiefer der Bohrer in die Erde geht, immerfort angesetzt werden."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "durch Schrauben so, daß am einen Ende des Verlängerungsstückes eine Schraubenmutter, am anderen aber eine Schraubenspindel steht"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "den Hohlbohrer, d. h. einen wie der vorige zylindrisch geformten, aber von ihm dadurch unterschiedenen Bohrer, daß er nicht geschlossen ist"
+    }
+   ]
+  },
+  {
+   "question": "Wozu dient nach einem Handbuch des Maurerhandwerks zur Baupraxis der Erdbohrer mit Hohlbohrer, wie werden seine Stangen verbunden, und weshalb soll man vor seinem Einsatz zur Untersuchung des Grundes so tief wie möglich graben?",
+   "answer": "Der Erdbohrer dient zur Untersuchung des Bodens, der Hohlbohrer für tieferen harten Boden. Die Stangen stecken mit rechteckigen Zapfen ineinander und werden durch eiserne Stifte gehalten, deren Kopf und Schraubenmutter versenkt sein müssen, damit sie die Umdrehung des Gestänges nicht hindern. Je länger das Gestänge wird, desto schwerer ist es zu handhaben, desto langsamer geht die Arbeit und desto leichter bricht etwas; deshalb soll man so tief wie möglich graben und erst dann bohren.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Hohlbohrer"
+    ],
+    [
+     "graben"
+    ],
+    [
+     "Untersuchung"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Der Erdbohrer dient ebenfalls zur Untersuchung des Bodens."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "in tieferem harten Boden der Hohlbohrer D."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Kopf und Schraubenmutter müssen aber versenkt sein, damit sie nicht die Umdrehung des Gestänges hindern."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "nur ist zu merken, daß je länger das Gestänge wird, um so schwerer ist es zu handhaben, um so langsamer geht die Arbeit und um so leichter bricht etwas an dem Gestänge"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "man wird deshalb bei Untersuchung des Grundes, wie früher, immer am besten tun, so tief wie möglich zu graben und dann erst den Erdbohrer zur weiteren Untersuchung zu verwenden"
+    }
+   ]
+  },
+  {
+   "question": "Was folgt aus beiden Darstellungen für die Empfehlung, vor dem Bohren so tief wie möglich zu graben?",
+   "answer": "Da das Gestänge mit jeder Tiefe um weitere Stangen verlängert werden muss, wird es mit der Bohrtiefe länger und damit schwerer, langsamer und bruchanfälliger; wer erst gräbt, braucht weniger Stangen und vermeidet diese Nachteile.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "slot_id": "x-l11",
+ "person_names": [],
+ "answer": "Die Kameralistische Enzyklopädie beschreibt den Erd- oder Bergbohrer für Bohrversuche als Gerät aus drei Bestandteilen: Anfangsstück, Gestänge und Endstück, etwa dem offenen Hohlbohrer [1]. Das Gestänge besteht aus eisernen, 4 Fuß langen Verlängerungsstücken, die immerfort angesetzt werden, je tiefer der Bohrer in die Erde geht, und die durch Schraubenmutter und Schraubenspindel, durch Muffen oder durch Gabeln verbunden werden [1]. Der praktische Maurer setzt den Erdbohrer zur Untersuchung des Bodens ein, den Hohlbohrer im tieferen harten Boden [2]. Seine Stangen werden durch eiserne Stifte gehalten, deren Kopf und Schraubenmutter versenkt sein müssen, damit sie die Umdrehung des Gestänges nicht hindern [3]. Je länger das Gestänge wird, desto schwerer ist es zu handhaben, desto langsamer geht die Arbeit und desto leichter bricht etwas daran [3]. Deshalb empfiehlt die Anleitung, bei der Untersuchung des Grundes zuerst so tief wie möglich zu graben und erst dann den Erdbohrer zu verwenden [3]. Weil das Gestänge mit jeder weiteren Tiefe um Stangen verlängert werden muss, erspart das Graben gerade die langen, schweren und bruchanfälligen Gestänge [1][3].",
+ "key_points": [
+  {
+   "point": "Erd- oder Bergbohrer: Anfangsstück, Gestänge aus angesetzten 4-Fuß-Stangen und Endstück wie der Hohlbohrer.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Das Gestänge wird verlängert, je tiefer der Bohrer geht.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Anleitung: Erdbohrer zur Untersuchung des Bodens; versenkte Schraubenmutter, damit die Umdrehung nicht gehindert wird.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Je länger das Gestänge, desto schwerer, langsamer und bruchanfälliger die Arbeit.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Daher erst so tief wie möglich graben, dann bohren.",
+   "cites": [
+    1,
+    3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/krafft_landwirthschaft03_1876.md#20",
+  "file": "dta_corpus/Wissenschaft/physica/krafft_landwirthschaft03_1876.md",
+  "title": "Lehrbuch der Landwirtschaft – Wissenschaftliche Grundlagen, Tierzucht, Fütterungslehre und Verarbeitung tierischer Erzeugnisse",
+  "author": "Dr. Guido Kraft",
+  "year": 1876,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "comparative-biology__1_systematic-description",
+  "chunk_summary": "Muskelfasertypen: quergestreift, glatt und Herzmuskel",
+  "text": "Die Muskelfasern, Fig. 8, S. 9, zeigen eine deutliche Quer- und eine weniger hervortretende Längsstreifung. Nach dem Kochen in Alkohol zerfallen die Muskelfasern, entsprechend der Längsstreifung, in Längsfasern, Primitivfasern, und nach dem Kochen in verdünnten Säuren, entsprechend der Querstreifung, in Querscheiben. Die quergestreiften Muskelfasern bilden die Hauptmasse der dem Willenseinflusse unterworfenen, willkürlichen oder animalischen Muskeln, des Fleisches, welches dem Gewichte nach z. B. beim Rinde 44--46 % des gesamten Körpergewichtes ausmacht. Von den willkürlichen Muskeln sind die unwillkürlichen, organischen Muskeln und das kontraktile Gewebe zu unterscheiden. Erstere bilden die Hauptsubstanz des Herzmuskels, dessen Bewegung unabhängig von dem Willenseinflusse erfolgt. Letzteres besteht aus glatten Muskelfasern (kontraktile Faserzellen), Fig. 9, welche von langgestreckten, beiderseits spitzzulaufenden, mit einem stäbchenförmigen Kerne versehenen Zellen zusammengesetzt werden."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/schwann_mikroskopische_1839.md#233",
+  "file": "dta_corpus/Wissenschaft/physica/schwann_mikroskopische_1839.md",
+  "title": "Mikroskopische Untersuchungen über die Übereinstimmung in der Struktur und im Wachstum der Tiere und Pflanzen",
+  "author": "Th. Schwann",
+  "year": 1839,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "comparative-biology__4_cellular-heredity",
+  "chunk_summary": "Unwillkürliche Muskeln als weniger entwickelte Primitivbündel",
+  "text": "betragen mochte. Zellenkerne haben die unwillkürlichen Muskeln ebenfalls, und diese beweisen, dass die Fasern, welche die unwillkürlichen Muskeln zusammensetzen, nicht etwa den Primitivfasern der willkürlichen Muskeln, sondern den Primitivbündeln entsprechen. Zu der entgegengesetzten Ansicht könnte man dadurch kommen, dass sie oft keine Spur von Längsstreifung zeigen und vielleicht meistens gar keine feineren Primitivfasern oder nur unvollkommen ausgebildete enthalten. Sie bleiben in diesem Punkte auf einer tieferen Entwicklungsstufe stehen, als die willkürlichen Muskelfasern. Für die Kontraktion der Muskeln ist vielleicht nur die eigentümliche sekundäre Ablagerung auf der Zellenmembran der sekundären Muskelzelle wesentlich, nicht der Umstand, dass diese Substanz noch aus feinen Längsfasern besteht. Um die Untersuchung über die Entstehung der Muskeln kurz zu wiederholen, so lässt sich der Prozess in Folgendem zusammenfassen: Es sind zuerst runde, mit einem platten Kern versehene Zellen da, die primären Muskelzellen."
+ }
+]

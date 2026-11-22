@@ -1,0 +1,114 @@
+{
+ "slot_id": "x-l43",
+ "reasoning_type": "compositional",
+ "bridge": "Martin",
+ "bridge_description": "jener Heilige, dem nach der Catechismus-Milch der Teufel als gekrönter König in Purpur erschien",
+ "question": "Was entgegnete jener Heilige, dem nach der Catechismus-Milch der Teufel als Purpur-König erschien, der nur einen blutrünstigen Christus kannte und einen Gestank wie im Schwefel-Pfuhl hinterließ, dem falschen Christus in der Darstellung, die den Sturz der Schweine mit Petrus Chrysologus erklärt?",
+ "steps": [
+  {
+   "question": "Welchem Heiligen erschien nach der Catechismus-Milch der Teufel in Gestalt eines gekrönten, mit Purpur bekleideten Königs, der sich für Christus ausgab, und was ließ der Satan nach seiner Abweisung zurück?",
+   "answer": "Dem heiligen Martin, wie Severus Sulpitius schreibt: Er wies ihn ab, er wisse von einem dorngekrönten und blutrünstigen Christus, kenne aber keinen goldgekrönten Purpur-Christus; der Satan verschwand, hinterließ aber einen so unerträglichen Gestank, dass Martin meinte, mitten im höllischen Schwefel-Pfuhl zu sein, und folgerte, wie viel übler die Sünde selbst vor Gott stinken müsse.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Purpur"
+    ],
+    [
+     "blutrünstig"
+    ],
+    [
+     "Schwefel"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Severus Sulpitius schreibt von dem H. Martino, daß als ihm einsmals der Teufel in Gestalt eines gekrönten und mit köstlichem Purpur bekleideten Königs erschienen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Von einem Dorn-gekrönten und blutrünstigen Christo weiß ich wohl/ aber kenne keinen gold-gekrönten und purpur-Christum"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so sei zwar der Satan verschwunden/ aber ein solchen unerträglichen Gestank hinter sich zu rücke gelassen/ daß Martino nicht anders zu mute gewesen/ als wann er mitten in der Höllen/ in dem höllischen Schwefel-Pfuhl begriffen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so der Teufel um der Sünde Willen so übel stinket/ wie viel übler wird dann die Sünde selbst für Gott stinken?"
+    }
+   ]
+  },
+  {
+   "question": "Was entgegnete #1 dem falschen Christus nach der Darstellung, die den Sturz der Schweine mit Petrus Chrysologus aus dem Gestank der Teufel erklärt?",
+   "answer": "Er erkannte die Arglist des Teufels, der ihm als majestätischer König mit Purpur, goldener Krone und Zepter erschienen war und sich für Christus ausgab, erwies ihm keine Reverenz, zeigte ihm den Rücken und sagte, er habe noch nie einen so hoffärtigen Christus gesehen; Christus sei ihm mehrmals mit dem Kreuz und einer dornenen Krone erschienen.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Chrysologus"
+    ],
+    [
+     "Schwein"
+    ],
+    [
+     "Purpur"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Der H. Petrus Chrysologus gibt dessen Ursache/ und sagt: daß die Schwein/ ob sie schon die unflätigiste Tier sein/ und sich nur mit Kot und Gestank erlustigen/ gleichwohl aber den größten Gestank dieser verdammten Inwohner nicht leiden können"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Daß ein böser Feind dem Heil. Bischof Martino erschienen/ und zwar in Gestalt eines Majestättischen Königs mit herrlichen Purpur/ goldenen Krone und Zepter"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Martinus erkannte bald den Arglist des Teufels/ machte weiter nicht viel Reverenz/ ja zeigte ihm noch den Rucken/ und sagte/ er habe noch nie einen so hoffärtigen Christus gesehen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "sondern derselbe sei ihm mehrmals erschienen mit dem Kreuz/ mit einer dörneren Krone"
+    }
+   ]
+  }
+ ],
+ "answer": "Nach der Catechismus-Milch erschien dem heiligen Martin, wie Severus Sulpitius schreibt, der Teufel in Gestalt eines gekrönten, mit köstlichem Purpur bekleideten Königs und gab sich für Christus aus [1]. Martin wies ihn ab, er wisse von einem dorngekrönten und blutrünstigen Christus, kenne aber keinen goldgekrönten Purpur-Christus; der Satan verschwand und hinterließ einen Gestank, als befinde sich Martin mitten im höllischen Schwefel-Pfuhl [1]. Daraus folgert die Catechismus-Milch, dass die Sünde selbst vor Gott noch viel übler stinke als der Teufel [1]. Die spätere Darstellung erzählt dieselbe Erscheinung nach Severus Sulpitius im Anschluss an die Austreibung der Teufel in die Schweineherde, deren Sturz ins Meer Petrus Chrysologus mit dem unerträglichen Gestank der Teufel erklärt [2]. Dort erkennt Martin die Arglist des Teufels, der als majestätischer König mit Purpur, goldener Krone und Zepter auftritt, erweist ihm keine Reverenz und zeigt ihm den Rücken [2]. Er entgegnet, er habe noch nie einen so hoffärtigen Christus gesehen, denn Christus sei ihm mehrmals mit dem Kreuz und einer dornenen Krone erschienen [2].",
+ "key_points": [
+  {
+   "point": "Der Teufel erschien Martin als gekrönter König in Purpur und gab sich für Christus aus (nach Severus Sulpitius).",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Catechismus-Milch: Martin kannte nur einen dorngekrönten, blutrünstigen Christus; der Satan hinterließ höllischen Gestank.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Catechismus-Milch: Die Sünde stinkt vor Gott noch übler als der Teufel.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Darstellung: Martin zeigte dem Teufel den Rücken und nannte ihn einen hoffärtigen Christus.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Christus war ihm mehrmals mit dem Kreuz und einer dornenen Krone erschienen.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Erscheinung des Teufels als falscher Christus vor dem heiligen Martin",
+ "rationale": "The Lutheran catechism explanation (source side) tells Sulpicius Severus' story of the devil appearing to St Martin as a crowned king in purple to illustrate the stench of sin; the later Catholic moral work (target side) tells the same apparition next to the Gadarene swine to illustrate the stench of devils, so the doctrine of sin is carried into moral instruction along the INFLUENCES link; the target is reached only through the event (the saint is the hidden bridge).",
+ "person_names": []
+}

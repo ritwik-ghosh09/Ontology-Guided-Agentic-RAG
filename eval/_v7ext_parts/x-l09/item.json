@@ -1,0 +1,116 @@
+{
+ "reasoning_type": "comparison",
+ "question": "Empfiehlt nicht nur das Handbuch der Mechanik die archimedische Wasserschnecke beim Grundbau für unreines, schlammiges Wasser, sondern auch die spätere Anleitung, die sie mit der unbekleideten Wasserschraube vergleicht und durch eine Kurbel oder durch Wasserräder antreiben lässt?",
+ "common_topic": "Die archimedische Wasserschnecke als Schöpfwerk beim Grundbau",
+ "rationale": "The mechanics handbook (technical-handbook side) presents the Archimedean screw as the water-lifting machine of foundation works because it lifts muddy water; the later masons' handbook (construction side) applies the same device to drain building pits. The handbook knowledge enables the building practice along the ENABLES link; the question reaches the later account through the device and its use, not by title or author.",
+ "steps": [
+  {
+   "question": "Wozu und weshalb wird die archimedische Wasserschnecke nach dem Handbuch der Mechanik beim Grundbau verwendet?",
+   "answer": "Die von Archimedes erfundene Wasserschnecke wird vorzüglich bei Grundbauten zum Ausschöpfen des Wassers verwendet und wegen ihrer einfachen Bauart und weil sie auch unreines oder schlammiges Wasser fördert, anderen Wasserhebmaschinen oft vorgezogen, obwohl diese mehr leisten.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Archimed"
+    ],
+    [
+     "Grundbau"
+    ],
+    [
+     "schlammig"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "wurde von Archimedes (geboren im Jahre 287 vor Christo) erfunden"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Sie wird vorzüglich bei Grundbauten zu dem Ausschöpfen des Wassers verwendet, und wegen ihrer einfachen Bauart und weil man mit derselben auch jedes noch so unreine oder schlammige Wasser zu fördern vermag, häufig anderen Wasserhebmaschinen vorgezogen, wenn auch die Leistgunen der letzteren größer sind."
+    }
+   ]
+  },
+  {
+   "question": "Wofür hält ein Handbuch des Maurerhandwerks zur Baupraxis die Wasserschnecke besonders brauchbar, wie unterscheidet es sie von der Wasserschraube und wie wird sie angetrieben?",
+   "answer": "Die archimedische Wasserschnecke gilt als ungleich besseres Werkzeug zum Wasserheben; die Wasserschraube hat dieselbe Konstruktion, ist aber äußerlich nicht bekleidet. Die Schnecken sind besonders brauchbar, wo unreines, schlammiges Wasser auszuschöpfen ist, und die Wasserschnecke ist wegen ihrer Bekleidung vorzuziehen; bei Wasserbauten werden sie durch Menschen mit einer Kurbel oder vorteilhafter durch Wasserräder bewegt.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Wasserschraube"
+    ],
+    [
+     "Kurbel"
+    ],
+    [
+     "Wasserräder",
+     "Wasserrad"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Ein ungleich besseres Werkzeug, wenn Wasser gehoben werden soll, ist die archimedische Wasserschnecke"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Wasserschraube hat mit der Wasserschnecke gleiche Konstruktion, nur daß erstere äußerlich nicht bekleidet ist"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Die Schnecken sind besonders dann brauchbar, wo unreines, schlammiges Wasser auszuschöpfen ist."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Die Wasserschnecke ist der Wasserschraube vorzuziehen, weil man vermöge der Bekleidung der orsteren mehr Wasser damit fassen kann."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "so werden sie entweder durch Menschen vermittels einer Kurbel, wenn aber die Gelegenheit dazu vorhanden ist, vorteilhafter durch Wasserräder, bewegt"
+    }
+   ]
+  },
+  {
+   "question": "Empfehlen beide Darstellungen die Wasserschnecke für unreines, schlammiges Wasser?",
+   "answer": "Ja: Beide heben hervor, dass die Schnecke auch unreines, schlammiges Wasser fördert, und setzen sie beim Grund- und Wasserbau zum Ausschöpfen ein.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "slot_id": "x-l09",
+ "person_names": [],
+ "answer": "Ja. Nach dem Handbuch der Mechanik wurde die Wasserschnecke von Archimedes erfunden und wird vorzüglich bei Grundbauten zum Ausschöpfen des Wassers verwendet [1]. Wegen ihrer einfachen Bauart und weil sie auch jedes noch so unreine oder schlammige Wasser fördert, wird sie dort anderen Wasserhebmaschinen häufig vorgezogen, obwohl diese mehr leisten [1]. Der praktische Maurer nennt die archimedische Wasserschnecke zum Heben des Wassers aus der Baugrube ein ungleich besseres Werkzeug als die Wurfschaufel und unterscheidet sie von der gleich gebauten, aber äußerlich nicht bekleideten Wasserschraube [2]. Die Schnecken seien besonders brauchbar, wo unreines, schlammiges Wasser auszuschöpfen ist, und die Wasserschnecke sei der Wasserschraube vorzuziehen, weil sie dank ihrer Bekleidung mehr Wasser fasst [3]. Bei Wasserbauten werden sie durch Menschen mit einer Kurbel oder, wo es möglich ist, vorteilhafter durch Wasserräder bewegt [3]. Beide Werke empfehlen die Schnecke also gerade für schlammiges Wasser beim Grund- und Wasserbau [1][3].",
+ "key_points": [
+  {
+   "point": "Ja: Beide empfehlen die Wasserschnecke für unreines, schlammiges Wasser.",
+   "cites": [
+    1,
+    3
+   ]
+  },
+  {
+   "point": "Handbuch der Mechanik: von Archimedes erfunden, vorzüglich bei Grundbauten zum Ausschöpfen verwendet.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Sie wird trotz geringerer Leistung wegen einfacher Bauart und Förderung schlammigen Wassers vorgezogen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Anleitung: Wasserschraube gleich gebaut, aber unbekleidet; die bekleidete Schnecke fasst mehr Wasser.",
+   "cites": [
+    2,
+    3
+   ]
+  },
+  {
+   "point": "Antrieb durch Menschen mit Kurbel oder vorteilhafter durch Wasserräder.",
+   "cites": [
+    3
+   ]
+  }
+ ]
+}

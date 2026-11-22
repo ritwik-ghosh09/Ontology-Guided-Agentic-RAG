@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "economic-history__2_marxist-analysis-of-capital-and-finance",
+   "side": "sibling",
+   "seeds": [
+    "economic-history"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 7,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "economic-history__3_foundations-of-economic-theory",
+   "side": "sibling",
+   "seeds": [
+    "economic-history"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 8,
+   "parent_mass": 0.15,
+   "vec_rank": 3
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "6b30bd230e48889fc63a2b5db0d931fa"
+}

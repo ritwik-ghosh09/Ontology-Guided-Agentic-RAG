@@ -1,0 +1,134 @@
+{
+ "packet": "packet_01.md",
+ "judged_by": "claude-opus-5-5",
+ "date": "2026-10-18",
+ "judgments": [
+  {
+   "id": "E01",
+   "a": "diplomatic-military-chronicles",
+   "b": "regional-historical-accounts",
+   "verdict": "RELATES_TO",
+   "strength": "standard",
+   "basis": "definition+hdbscan",
+   "rationale": "Both document the political and military affairs of specific regions (chronicles of diplomacy and war incl. the Ottoman sphere vs. regional political histories); their files meet in the Czernowitzer Allgemeine Zeitung issues 1904-1913 on Balkan and Ottoman politics. The bridge files are contemporaneous issues of one newspaper, not sources and later histories, so no ENABLES mechanism holds."
+  },
+  {
+   "id": "E02",
+   "a": "economic-history",
+   "b": "news-digest",
+   "verdict": "NONE",
+   "rationale": "A digest of political news does not bring about or make possible the study of economic phenomena, and the definitions share no subject; the few co-clustered files (Dohm 'Über die bürgerliche Verbesserung der Juden', Börne 'Briefe aus Paris', 'Belphegor') are not economic."
+  },
+  {
+   "id": "E03",
+   "a": "christian-theology",
+   "b": "moral-and-religious-instruction",
+   "verdict": "INFLUENCES",
+   "source": "christian-theology",
+   "target": "moral-and-religious-instruction",
+   "strength": "strong",
+   "basis": "definition+hdbscan",
+   "rationale": "The systematic doctrine of Christianity (sin, grace, repentance) supplies the theological content that moral and religious instruction works teach; Arndt's 'Wahres Christentum' (1610) co-clusters with 'Gottes weise Absichten' (1741) and 'Judas der Erz-Schelm' (1686), and the doctrine side precedes (bridge medians 1610 vs 1715)."
+  },
+  {
+   "id": "E04",
+   "a": "christian-theology",
+   "b": "church-state-relations",
+   "verdict": "INFLUENCES",
+   "source": "christian-theology",
+   "target": "church-state-relations",
+   "strength": "strong",
+   "basis": "definition+hdbscan",
+   "rationale": "Church-state relations are defined through doctrinal disputes and reform movements and their political consequences; the Lutheran controversies of the theology side (Dippel, Brüdergemeine, Pietism debates) shape the confessional conflicts that the Reformation and Counter-Reformation histories (Ranke 1839/40, 'Kirche, Kaiser und Reich') describe; 6/6 runs, co_frac 0.57."
+  },
+  {
+   "id": "E05",
+   "a": "political-newspaper",
+   "b": "royal-and-state-activities",
+   "verdict": "NONE",
+   "rationale": "An organ of democratic and revolutionary opinion (Neue Rheinische Zeitung 1848/49) and court and state news of the 18th century share only the newspaper form; no influence between the themes as defined, and no file co-clusters in any run."
+  },
+  {
+   "id": "E06",
+   "a": "news-digest",
+   "b": "regional-historical-accounts",
+   "verdict": "NONE",
+   "rationale": "Only the newspaper form is shared (Ordinari Postzeitung 1673 vs Holsteinische Zeitung 1721); a news digest does not enable regional histories as defined, and the files co-cluster in 2/6 runs only."
+  },
+  {
+   "id": "E07",
+   "a": "asian-area-studies",
+   "b": "royal-and-state-activities",
+   "verdict": "NONE",
+   "rationale": "State diplomatic expeditions do underlie Asian area studies, but royal-and-state-activities holds court-news gazettes, not the expeditions; the only co-clustering (1/6 runs) is between an Augsburger Allgemeine Zeitung issue filed under Asian studies and court gazettes - shared form, not a link between the themes."
+  },
+  {
+   "id": "E08",
+   "a": "economic-history",
+   "b": "newspaper-issue-compilation",
+   "verdict": "NONE",
+   "rationale": "The St. Galler Volksblatt issues do not make economic history possible; the definitions share no subject and the weak bridge (cameral science histories vs Lavater's 'Kriegs-Büchlein' 1659) is unrelated."
+  },
+  {
+   "id": "E09",
+   "a": "economic-history",
+   "b": "systematic-philosophy",
+   "verdict": "INFLUENCES",
+   "source": "systematic-philosophy",
+   "target": "economic-history",
+   "strength": "standard",
+   "basis": "definition+files",
+   "rationale": "Systematic philosophy claims the foundational principles of all sciences, and economic history includes economic thought: Hegel's 'Wissenschaft der Logik' (1812/13) and 'Phänomenologie des Geistes' (1807) shaped the Young Hegelian and Marxian critique filed under economic history - Feuerbach 'Das Wesen des Christentums' (1841), Stirner 'Der Einzige und sein Eigentum' (1845), Marx 'Das Kapital' (1867-94); the node properties share Kant, Hegel, Fichte, Schelling, the author Thomasius and the topic Moralphilosophie. Not co-clustered by HDBSCAN, hence standard."
+  },
+  {
+   "id": "E10",
+   "a": "family-and-class-conflicts",
+   "b": "life-narrative",
+   "verdict": "NONE",
+   "rationale": "Comedies, tragedies and novels of family and class intrigue (Minna von Barnhelm, Die Kindermörderin, Problematische Naturen) do not cause or shape the life-narrative genre (Anton Reiser, Dichtung und Wahrheit, Der grüne Heinrich). The node properties share one split novel series (Spielhagen's 'Problematische Naturen') and the topics Familienkonflikt and Armut, but a conflict theme and a life-story form are not strongly related concepts, and no file co-clusters."
+  },
+  {
+   "id": "E11",
+   "a": "asian-area-studies",
+   "b": "diplomatic-military-chronicles",
+   "verdict": "NONE",
+   "rationale": "News chronicles of European and Ottoman diplomacy and war do not enable scholarly descriptions of Asian countries; no file co-clusters in any run."
+  },
+  {
+   "id": "E12",
+   "a": "economic-history",
+   "b": "municipal-journalism-record",
+   "verdict": "NONE",
+   "rationale": "A local newspaper (Marburger Zeitung) does not enable the study of economic phenomena; the definitions share no subject and no file co-clusters in any run."
+  },
+  {
+   "id": "E13",
+   "a": "periodical-survey-of-events",
+   "b": "regional-historical-accounts",
+   "verdict": "NONE",
+   "rationale": "The periodical survey is defined by the breadth of press coverage, with no specific subject; the overlap with regional histories is the newspaper form (one Czernowitzer Allgemeine Zeitung issue, a 1673 war report), not a shared subject or a mechanism."
+  },
+  {
+   "id": "E14",
+   "a": "construction-and-technology",
+   "b": "technical-handbooks",
+   "verdict": "ENABLES",
+   "source": "technical-handbooks",
+   "target": "construction-and-technology",
+   "strength": "strong",
+   "basis": "definition+hdbscan",
+   "rationale": "Technical handbooks provide the theoretical foundations that construction applies: Gerstner's 'Handbuch der Mechanik' (1808/1831) and the graphic statics of beams and trusses (1868-1875) co-cluster with 'Der praktische Maurer' (1847) and the 'Handwerks- und Technologielehre' (1777) in 6/6 runs; knowledge precedes application (bridge medians 1776 vs 1812)."
+  },
+  {
+   "id": "E15",
+   "a": "construction-and-technology",
+   "b": "metallurgy-and-technical-processes",
+   "verdict": "ENABLES",
+   "source": "metallurgy-and-technical-processes",
+   "target": "construction-and-technology",
+   "strength": "strong",
+   "basis": "definition+hdbscan",
+   "rationale": "Iron and steel production made iron construction possible: Beck's 'Geschichte des Eisens' volumes (1884-1903) and the 'Handbuch der Eisenhüttenkunde' co-cluster with 'Im Reich der Eisen- und Stahltechnik' (1900) on bridges, machines and ship-building in 6/6 runs."
+  }
+ ]
+}

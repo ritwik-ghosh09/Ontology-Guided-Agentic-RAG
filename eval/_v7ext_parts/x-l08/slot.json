@@ -1,0 +1,54 @@
+{
+ "slot_id": "x-l08",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__1_technical-and-applied-knowledge",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Die Erfindung des Schießpulvers durch den Franziskanermönch Berthold Schwarz: die Erzählung vom Mörser mit Salpeter und Schwefel und ihre spätere Zurückweisung als grundlose Sage",
+ "anchor_terms": [
+  [
+   "Berthold",
+   "Bartold",
+   "Bertholdum"
+  ],
+  [
+   "Schwarz"
+  ],
+  [
+   "Salpeter"
+  ],
+  [
+   "Schwefel"
+  ],
+  [
+   "Erfind",
+   "erfunden"
+  ]
+ ],
+ "linking_entity": "Erfindung des Schießpulvers",
+ "linking_entity_kind": "event",
+ "docs": {
+  "technical-handbooks__1_technical-and-applied-knowledge": [
+   "dta_corpus/Wissenschaft/physica/furttenbach_buechsenmeister_1643.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "technical-handbooks__1_technical-and-applied-knowledge": [
+   "dta_corpus/Wissenschaft/physica/furttenbach_buechsenmeister_1643.md#34"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#365"
+  ]
+ }
+}

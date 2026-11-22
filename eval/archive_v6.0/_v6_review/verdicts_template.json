@@ -1,0 +1,74 @@
+{
+ "main-9ab2fb48c6": {
+  "question": "Welche Maßnahme bezüglich des Urteils über Jakob Böhme empfiehlt Philipp Jacob Spener in den 'Theologischen Bedenken' von 1702, und welche Konsequenz für die Christenheit stellt Novalis in der Schrift von 1826 fest?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-e0beebb547": {
+  "question": "Zu welchem Subskriptionspreis bot ein Verlag 1840 die Ouvertüre zur Zauberflöte in Partitur an, und womit vergleicht der Arzt in Fontanes 'Der Stechlin' (1899), den ein Fluss in Pfäffers an die Zauberflöte erinnert, das Bad?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-fe6b8cd4a2": {
+  "question": "Welche Person wird in Goethes Drama 'Götz von Berlichingen' (1773) als 'des Bischofs rechte Hand' bezeichnet, und welche Schach-Travestie eines Gedichts von Schiller erwähnt M. Lange im Lehrbuch des Schachspiels (1856) neben dem Götz?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-4d162bef89": {
+  "question": "Inwiefern korrespondiert die zeitgenössische Beschreibung von Molières Tod und seinem Ruf als berühmtester Poet im Pariser Bericht einer Zeitung von 1673 mit der späteren Einschätzung in den Denkwürdigkeiten von 1837, die seine künstlerische Vollkommenheit begründet?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

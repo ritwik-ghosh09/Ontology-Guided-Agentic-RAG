@@ -1,0 +1,109 @@
+{
+ "slot_id": "x-l25",
+ "reasoning_type": "comparison",
+ "question": "Wurde Robert Blum, dessen Bild nach einem Bericht in Leipzig an die Kanzel einer Kirche gehängt wurde, wo der Pastor eine Predigt halten musste, mit Kenntnis und Zustimmung der Reichsversammlung verhaftet und in Wien nach den Proklamationen des Fürsten Windischgrätz zum Tode verurteilt?",
+ "steps": [
+  {
+   "question": "Was geschah laut einem satirischen und propagandistischen Beitrag eines demokratischen Organs in Leipzig mit dem Bild Robert Blums an der Kanzel, wo der Pastor eine Predigt halten musste, und was wird über sein Ende in Wien gesagt?",
+   "answer": "Die Feinde des Königs trugen das Bild Robert Blums, eines Demokraten, der in Wien als Anführer der Empörer erschossen worden war, in eine Kirche und hängten es an die Kanzel; der Pastor musste predigen, und man sang Luthers „Eine feste Burg ist unser Gott“.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "dort haben die Feinde des Königs das Bild eines gewissen Robert Blum, der auch Demokrat war und in Wien als Anführer der Empörer erschossen wurde, in eine Kirche getragen, haben es an die Kanzel gehängt und der Pastor hat müssen eine Predigt halten"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Eine feste Burg ist unser Gott etc. gesungen."
+    }
+   ],
+   "constraints": [
+    [
+     "Blum"
+    ],
+    [
+     "Leipzig"
+    ],
+    [
+     "Kanzel"
+    ],
+    [
+     "Pastor"
+    ]
+   ]
+  },
+  {
+   "question": "Weshalb wurde Robert Blum in Wien nach den Proklamationen des Fürsten Windischgrätz zum Tode verurteilt, und geschahen laut einer juristischen Erörterung in einem Bericht über Aufstände und staatliche Repressionen seine Verhaftung und Tötung mit Kenntnis und Zustimmung der Reichsversammlung?",
+   "answer": "Er wurde wegen aufrührerischer Reden und bewaffneten Widerstands gegen die kaiserlichen Truppen nach den Proklamationen des Fürsten Windischgrätz zum Tode verurteilt und am 9. November 1848 in der Brigittenau erschossen; obwohl seine Stellung als Mitglied der verfassunggebenden Reichsversammlung bekannt war, geschahen Verhaftung, Untersuchung und Tötung ohne Kenntnisgabe an die Reichsversammlung und ohne deren Zustimmung.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "wegen aufrührerischen Reden und bewaffnetem Widerstande gegen die kaiserlichen Truppen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "das Urteil am 9. November 1848 Morgens um halb acht Uhr in der Brigittenau mit Pulver und Blei vollzogen worden"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Es kann nicht bezweifelt werden, daß die Stellung des Buchhändlers Robert Blum aus Leipzig als eines Mitgliedes der verfassunggebenden Reichsversammlung bei seiner Verhaftname in Wien bekannt war"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß ohne Kenntnisgabe an die Reichsversammlung, noch weniger aber mit deren Zustimmung dessen Verhaftung, Untersuchung und Tötung geschah"
+    }
+   ],
+   "constraints": [
+    [
+     "Blum"
+    ],
+    [
+     "Reichsversammlung"
+    ],
+    [
+     "Zustimmung"
+    ],
+    [
+     "Windischgr"
+    ]
+   ]
+  },
+  {
+   "question": "Geschahen Verhaftung und Verurteilung des in Leipzig geehrten Abgeordneten mit Kenntnis und Zustimmung der Reichsversammlung?",
+   "answer": "Nein: Blums Verhaftung, Untersuchung und Tötung geschahen ohne Kenntnisgabe an die Reichsversammlung und ohne deren Zustimmung, obwohl seine Eigenschaft als Abgeordneter bekannt war.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nein. Nach einem Bericht trugen in Leipzig die Feinde des Königs das Bild Robert Blums, der als Demokrat in Wien als Anführer der Empörer erschossen worden war, in eine Kirche, hängten es an die Kanzel und ließen den Pastor predigen [1]. Dazu sang man Luthers Lied „Eine feste Burg ist unser Gott“ [1]. Nach der amtlichen Bekanntmachung wurde Blum, Buchhändler aus Leipzig, wegen aufrührerischer Reden und bewaffneten Widerstands gegen die kaiserlichen Truppen auf Grund der Proklamationen des Fürsten Windischgrätz zum Tode verurteilt und am 9. November 1848 in der Brigittenau erschossen [2]. Seine Stellung als Mitglied der verfassunggebenden Reichsversammlung war bei seiner Verhaftung in Wien bekannt, zumal Wiener Blätter ihn als Abgeordneten bezeichneten und er sich selbst darauf berufen hatte [2]. Dennoch geschahen Verhaftung, Untersuchung und Tötung ohne Kenntnisgabe an die Reichsversammlung und erst recht ohne deren Zustimmung [2]. Die Hinrichtung des Abgeordneten, dessen Bild man in Leipzig an die Kanzel hängte, erfolgte also gerade nicht mit Kenntnis und Zustimmung der Reichsversammlung [1][2].",
+ "key_points": [
+  {
+   "point": "Nein: Blums Verhaftung, Untersuchung und Tötung geschahen ohne Kenntnisgabe an die Reichsversammlung und ohne deren Zustimmung.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "In Leipzig wurde Blums Bild in eine Kirche getragen und an die Kanzel gehängt; man sang „Eine feste Burg ist unser Gott“.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Blum wurde wegen aufrührerischer Reden und bewaffneten Widerstands nach den Proklamationen Windischgrätz' zum Tode verurteilt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Das Urteil wurde am 9. November 1848 in der Brigittenau vollstreckt, obwohl seine Abgeordneteneigenschaft bekannt war.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Hinrichtung Robert Blums in Wien im November 1848",
+ "person_names": [],
+ "rationale": "The source-side issue (December 1848) mentions the Leipzig honours for Robert Blum, the democrat shot in Vienna; the target-side issue (November 1848) prints the Frankfurt committee report on his execution, which states that the arrest and killing of the deputy happened without the knowledge and consent of the national assembly; the second document is reached only through the execution."
+}

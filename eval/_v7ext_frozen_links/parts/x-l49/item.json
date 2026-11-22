@@ -1,0 +1,103 @@
+{
+ "slot_id": "x-l49",
+ "reasoning_type": "comparison",
+ "question": "Weist die Kindermörderin, für die ihr Verführer, ein Leutnant, in Versailles Gnade erwirken will, diese Gnade zurück, und schlägt auch die junge Kindsmörderin, der man Pardon anbot, wenn sie den Vater des Kindes nenne, das Angebot aus, obwohl ihr das Schwert droht?",
+ "steps": [
+  {
+   "question": "In einem Trauerspiel um Familienkonflikt, Schwangerschaft und Kindermord, in dem ein Leutnant die Familie Humbrecht bedrängt: Wie reagiert die verurteilte Kindermörderin darauf, dass der Leutnant in Versailles Gnade für sie erwirken will, und welches Gesetz droht ihr?",
+   "answer": "Das Gesetz verdammt die Kindermörderinnen zum Schwert und hat seit vielen Jahren keine Ausnahme gelitten; der Leutnant will sich trotzdem auf den Weg nach Versailles machen, um bei der gesetzgebenden Macht Gnade zu erwirken. Sie weist das zurück: Gnade für sie, lieber wolle sie heute als morgen sterben.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Das Gesetz, welches die Kindermörderinnen zum Schwert verdammt, ist deutlich, und hat seit vielen Jahren keine Exception gelitten"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "will ich mich heute noch auf den Weg nach Versailles machen, bei der gesetzgebenden Macht selbst Gnade für sie auszuwirken"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Gnade für mich! Gröningseck! wo denken sie hin?"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "lieber heute als morgen."
+    }
+   ],
+   "constraints": [
+    [
+     "Versailles"
+    ],
+    [
+     "Kindermörderin"
+    ]
+   ]
+  },
+  {
+   "question": "In einer Erzählung über eine Dorfgemeinschaft, in der ein Gerichtsverfahren und ein moralisches Dilemma Ehre und Schuld prüfen: Unter welcher Bedingung bot man der jungen Kindsmörderin Pardon an, und wie entschied sie sich, als ihr das Schwert drohte?",
+   "answer": "Man bot ihr Pardon an, wenn sie den Vater des Kindes nennen wolle; sie wollte keinen Pardon, weil sie ihn nicht unglücklich machen, sondern ihre Strafe leiden wollte, um zu ihrem Kind zu kommen. Darüber wurde ihr das Schwert zuerkannt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Seht, sie will keinen Pardon, man hat ihn ihr angeboten, wenn sie den Vater des Kindes nennen wolle"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Ich habe sein Kind ermordet und will sterben, und ihn nicht unglücklich machen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Darüber wurde ihr das Schwert zuerkannt."
+    }
+   ],
+   "constraints": [
+    [
+     "Pardon"
+    ],
+    [
+     "Vater des Kindes"
+    ],
+    [
+     "Schwert"
+    ]
+   ]
+  },
+  {
+   "question": "Weisen beide verurteilten Kindsmörderinnen die Gnade zurück?",
+   "answer": "Ja: Die eine will lieber heute als morgen sterben, als Gnade aus Versailles anzunehmen; die andere schlägt den Pardon aus, um den Vater des Kindes nicht zu nennen."
+  }
+ ],
+ "answer": "Ja. Im Trauerspiel droht der Kindermörderin ein Gesetz, das die Kindermörderinnen zum Schwert verdammt und seit vielen Jahren keine Ausnahme gelitten hat [1]. Der Leutnant Gröningseck will sich dennoch noch am selben Tag nach Versailles aufmachen, um bei der gesetzgebenden Macht selbst Gnade für sie zu erwirken [1]. Sie weist das empört zurück: Gnade für sie, wo er hindenke, lieber wolle sie heute als morgen sterben [1]. In der späteren Erzählung bot man der jungen Kindsmörderin Pardon an, wenn sie den Vater des Kindes nennen wolle, doch sie will keinen Pardon [2]. Sie habe sein Kind ermordet, wolle sterben und ihn nicht unglücklich machen, sondern ihre Strafe leiden, um zu ihrem Kind zu kommen; darüber wurde ihr das Schwert zuerkannt [2]. Beide verurteilten Frauen schlagen also die Gnade aus und nehmen den Tod durch das Schwert in Kauf, die eine aus Verzweiflung, die andere, um den Vater ihres Kindes zu schonen [1][2].",
+ "key_points": [
+  {
+   "point": "Ja: Beide verurteilten Kindsmörderinnen weisen die Gnade zurück.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Das Gesetz verdammt Kindermörderinnen zum Schwert; der Leutnant will in Versailles Gnade erwirken, sie will lieber sterben.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der jungen Kindsmörderin wird Pardon angeboten, wenn sie den Vater des Kindes nennt; sie lehnt ab.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Sie will den Vater nicht unglücklich machen und ihre Strafe leiden; ihr wird das Schwert zuerkannt.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die verführte Kindsmörderin vor dem Schwert und die zurückgewiesene Gnade",
+ "person_names": [],
+ "rationale": "The bourgeois tragedy of family and class conflict (source side) ends with the convicted infanticide rejecting the pardon her seducer wants to obtain in Versailles; the later village story (target side) has a seduced infanticide refuse the pardon offered for naming the child's father and receive the sword; the target is reached only through the event, never by its title or author."
+}

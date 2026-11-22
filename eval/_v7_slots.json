@@ -1,0 +1,2345 @@
+[
+ {
+  "slot_id": "v7-s01",
+  "mode": "single-hop",
+  "parents": [
+   "love-as-a-literary-theme"
+  ],
+  "children": [
+   "love-as-a-literary-theme__2_mytho-moral-love-poetry",
+   "love-as-a-literary-theme__1_anthological-love-poetry"
+  ],
+  "question_type": "Komplexes Schließen",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Hoffmannswaldau",
+   "Opitz",
+   "Lohenstein"
+  ],
+  "linking_entity": "Hoffmannswaldau",
+  "linking_entity_kind": "person",
+  "chunks": {
+   "love-as-a-literary-theme__2_mytho-moral-love-poetry": [
+    "dta_corpus/Belletristik/lyrik/gressel_grabgedichte_1716.md#0"
+   ],
+   "love-as-a-literary-theme__1_anthological-love-poetry": [
+    "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte06_1709.md#1",
+    "dta_corpus/Belletristik/lyrik/hoffmannswaldau_gedichte06_1709.md#10"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "liebe",
+     "liebe",
+     1.0
+    ],
+    [
+     "mythologische motive",
+     "mythologische motive",
+     1.0
+    ],
+    [
+     "tod",
+     "tod",
+     1.0
+    ],
+    [
+     "liebeslyrik",
+     "liebeslyrik",
+     1.0
+    ],
+    [
+     "moralische reflexion",
+     "moralische reflexion",
+     1.0
+    ],
+    [
+     "satirischegesellschaftskritik",
+     "satire ueber gesellschaft",
+     0.925
+    ],
+    [
+     "mythologische szenen",
+     "mythologische anspielungen",
+     0.863
+    ]
+   ],
+   "persons": [
+    [
+     "Hofmannswaldau",
+     3,
+     2,
+     2.54
+    ],
+    [
+     "Christian Heinrich von Hoffmannswaldau",
+     2,
+     1,
+     4.56
+    ],
+    [
+     "Opitz",
+     3,
+     3,
+     1.49
+    ],
+    [
+     "Gryphius",
+     2,
+     1,
+     2.26
+    ],
+    [
+     "Lohenstein",
+     1,
+     2,
+     2.21
+    ],
+    [
+     "Gleim",
+     1,
+     1,
+     1.67
+    ]
+   ],
+   "decades": [
+    1700,
+    1710,
+    1740
+   ],
+   "def_cos": 0.835,
+   "score": 4.802
+  }
+ },
+ {
+  "slot_id": "v7-s02",
+  "mode": "single-hop",
+  "parents": [
+   "history-of-law"
+  ],
+  "children": [
+   "history-of-law__1_roman-legal-doctrine",
+   "history-of-law__4_history-of-german-law"
+  ],
+  "question_type": "Boolesche Logik",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Gewohnheitsrecht",
+   "Rezeption",
+   "Savigny"
+  ],
+  "linking_entity": "Savigny",
+  "linking_entity_kind": "person",
+  "chunks": {
+   "history-of-law__1_roman-legal-doctrine": [
+    "dta_corpus/Wissenschaft/jurisprudenz/savigny_system01_1840.md#120"
+   ],
+   "history-of-law__4_history-of-german-law": [
+    "dta_corpus/Wissenschaft/jurisprudenz/beseler_volksrecht_1843.md#67"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "roemisches recht",
+     "roemisches recht",
+     1.0
+    ],
+    [
+     "erbrecht",
+     "erbrecht",
+     1.0
+    ],
+    [
+     "gewohnheitsrecht",
+     "gewohnheitsrecht",
+     1.0
+    ],
+    [
+     "deutsche rechtsgeschichte",
+     "deutsche rechtsgeschichte",
+     1.0
+    ],
+    [
+     "juristische methodik",
+     "rechtswissenschaftliche methodik",
+     0.936
+    ],
+    [
+     "roemisch-deutsches rechtsystem",
+     "roemisches recht in deutschland",
+     0.896
+    ]
+   ],
+   "persons": [
+    [
+     "Savigny",
+     12,
+     7,
+     1.73
+    ],
+    [
+     "Pufendorf",
+     9,
+     7,
+     1.64
+    ],
+    [
+     "Thomasius",
+     6,
+     6,
+     1.47
+    ],
+    [
+     "Mommsen",
+     3,
+     2,
+     2.31
+    ],
+    [
+     "Gotthelf",
+     2,
+     3,
+     2.26
+    ],
+    [
+     "Möser",
+     2,
+     4,
+     2.07
+    ],
+    [
+     "Feuerbach",
+     2,
+     3,
+     1.76
+    ],
+    [
+     "Weckherlin",
+     1,
+     1,
+     3.06
+    ],
+    [
+     "Moses Mendelssohn",
+     1,
+     1,
+     2.07
+    ],
+    [
+     "Wedekind",
+     1,
+     2,
+     1.79
+    ]
+   ],
+   "decades": [
+    1840,
+    1860
+   ],
+   "def_cos": 0.776,
+   "score": 4.3
+  }
+ },
+ {
+  "slot_id": "v7-s03",
+  "mode": "single-hop",
+  "parents": [
+   "life-narrative"
+  ],
+  "children": [
+   "life-narrative__0_developmental-biography",
+   "life-narrative__1_experiential-autobiography"
+  ],
+  "question_type": "Faktentreue",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Gellert"
+  ],
+  "linking_entity": "Gellert",
+  "linking_entity_kind": "person",
+  "chunks": {
+   "life-narrative__0_developmental-biography": [
+    "dta_corpus/Belletristik/erzaehlung/miller_siegwart01_1776.md#150",
+    "dta_corpus/Belletristik/erzaehlung/miller_siegwart01_1776.md#236"
+   ],
+   "life-narrative__1_experiential-autobiography": [
+    "dta_corpus/Belletristik/erzaehlung/goethe_leben02_1812.md#21",
+    "dta_corpus/Belletristik/erzaehlung/goethe_leben02_1812.md#12"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "selbsterkenntnis",
+     "selbsterkenntnis",
+     1.0
+    ],
+    [
+     "armut",
+     "armut",
+     1.0
+    ],
+    [
+     "religionskritik",
+     "religionskritik",
+     1.0
+    ],
+    [
+     "bildungsweg",
+     "bildungsweg",
+     1.0
+    ],
+    [
+     "moralische reflexion",
+     "moralische reflexion",
+     1.0
+    ],
+    [
+     "rechtsstreitigkeiten",
+     "rechtliche streitigkeiten",
+     0.973
+    ]
+   ],
+   "persons": [
+    [
+     "Gellert",
+     5,
+     5,
+     1.49
+    ],
+    [
+     "Gottsched",
+     3,
+     4,
+     1.92
+    ],
+    [
+     "K. A. Varnhagen von Ense",
+     1,
+     1,
+     4.56
+    ],
+    [
+     "Pestalozzi",
+     2,
+     2,
+     2.21
+    ],
+    [
+     "Möser",
+     2,
+     2,
+     2.07
+    ],
+    [
+     "Ossian",
+     2,
+     2,
+     1.96
+    ],
+    [
+     "Fichte",
+     2,
+     5,
+     1.7
+    ],
+    [
+     "Tieck",
+     2,
+     3,
+     1.67
+    ],
+    [
+     "Börne",
+     2,
+     2,
+     1.67
+    ],
+    [
+     "Lavater",
+     2,
+     3,
+     1.59
+    ]
+   ],
+   "decades": [
+    1780,
+    1790,
+    1830
+   ],
+   "def_cos": 0.678,
+   "score": 4.516
+  }
+ },
+ {
+  "slot_id": "v7-s04",
+  "mode": "single-hop",
+  "parents": [
+   "church-state-relations"
+  ],
+  "children": [
+   "church-state-relations__1_imperial-governance",
+   "church-state-relations__0_religious-history"
+  ],
+  "question_type": "Faktentreue",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Restitution",
+   "Tilly"
+  ],
+  "linking_entity": "Restitutionsedikt",
+  "linking_entity_kind": "event",
+  "chunks": {
+   "church-state-relations__1_imperial-governance": [
+    "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md#99"
+   ],
+   "church-state-relations__0_religious-history": [
+    "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md#640",
+    "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md#663"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "osmanische bedrohung",
+     "osmanische bedrohung",
+     1.0
+    ],
+    [
+     "reformation",
+     "reformation",
+     1.0
+    ],
+    [
+     "kirchliche reform",
+     "kirchliche reform",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Leopold Ranke",
+     4,
+     2,
+     4.15
+    ],
+    [
+     "Leopold von Ranke",
+     4,
+     2,
+     2.95
+    ],
+    [
+     "Calvin",
+     3,
+     2,
+     1.54
+    ],
+    [
+     "Prinz Eugen",
+     1,
+     1,
+     1.96
+    ],
+    [
+     "Tilly",
+     1,
+     1,
+     1.85
+    ],
+    [
+     "Erasmus",
+     1,
+     1,
+     1.73
+    ],
+    [
+     "Beckmann",
+     2,
+     1,
+     1.54
+    ]
+   ],
+   "decades": [
+    1830,
+    1840
+   ],
+   "def_cos": 0.659,
+   "score": 3.741
+  }
+ },
+ {
+  "slot_id": "v7-s05",
+  "mode": "single-hop",
+  "parents": [
+   "economic-history"
+  ],
+  "children": [
+   "economic-history__2_marxist-analysis-of-capital-and-finance",
+   "economic-history__3_foundations-of-economic-theory"
+  ],
+  "question_type": "Zeitlicher Vergleich",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Arbeitsteilung",
+   "Teilung der Arbeit",
+   "Smith"
+  ],
+  "linking_entity": "Adam Smith",
+  "linking_entity_kind": "person",
+  "chunks": {
+   "economic-history__2_marxist-analysis-of-capital-and-finance": [
+    "dta_corpus/Wissenschaft/philosophie/marx_kapital01_1867.md#133"
+   ],
+   "economic-history__3_foundations-of-economic-theory": [
+    "dta_corpus/Wissenschaft/wirtschaft/menger_volkswirtschaftslehre_1871.md#35"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "arbeitsteilung",
+     "arbeitsteilung",
+     1.0
+    ],
+    [
+     "historische nationaloekonomie",
+     "historisch-empirische nationaloekonomie",
+     0.939
+    ],
+    [
+     "geldkapital",
+     "kapital",
+     0.876
+    ]
+   ],
+   "persons": [
+    [
+     "Karl Marx",
+     5,
+     3,
+     2.16
+    ],
+    [
+     "Mommsen",
+     4,
+     2,
+     2.31
+    ],
+    [
+     "Kautsky",
+     1,
+     1,
+     3.87
+    ],
+    [
+     "Niebuhr",
+     2,
+     2,
+     1.67
+    ],
+    [
+     "Christian Wolff",
+     1,
+     4,
+     2.07
+    ],
+    [
+     "Gottsched",
+     1,
+     1,
+     1.92
+    ],
+    [
+     "Darwin",
+     1,
+     1,
+     1.88
+    ],
+    [
+     "Basedow",
+     1,
+     1,
+     1.88
+    ],
+    [
+     "Liebig",
+     2,
+     1,
+     1.76
+    ],
+    [
+     "Fichte",
+     1,
+     2,
+     1.7
+    ]
+   ],
+   "decades": [
+    1860,
+    1890
+   ],
+   "def_cos": 0.703,
+   "score": 3.738
+  }
+ },
+ {
+  "slot_id": "v7-s06",
+  "mode": "single-hop",
+  "parents": [
+   "discourse-on-german-language-and-poetics"
+  ],
+  "children": [
+   "discourse-on-german-language-and-poetics__2_german-rhetorical-and-grammatical-study",
+   "discourse-on-german-language-and-poetics__1_german-cultural-identity"
+  ],
+  "question_type": "Zeitlicher Vergleich",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Muttersprache"
+  ],
+  "linking_entity": "Muttersprache",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "discourse-on-german-language-and-poetics__2_german-rhetorical-and-grammatical-study": [
+    "dta_corpus/Gebrauchsliteratur/philosophie/harsdoerffer_trichter03_1653.md#19"
+   ],
+   "discourse-on-german-language-and-poetics__1_german-cultural-identity": [
+    "dta_corpus/Wissenschaft/philologie/herder_litteratur03_1767.md#46",
+    "dta_corpus/Wissenschaft/philologie/herder_litteratur03_1767.md#18"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "dichtkunst",
+     "dichtkunst",
+     1.0
+    ],
+    [
+     "fremdwoerter",
+     "fremdwoerter",
+     1.0
+    ],
+    [
+     "deutsche sprache",
+     "deutsche sprache",
+     1.0
+    ],
+    [
+     "rhetorik",
+     "rhetorik",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Uhsen",
+     1,
+     1,
+     4.15
+    ],
+    [
+     "Opitz",
+     4,
+     2,
+     1.49
+    ],
+    [
+     "Hofmannswaldau",
+     1,
+     1,
+     2.54
+    ],
+    [
+     "Gryphius",
+     1,
+     1,
+     2.26
+    ],
+    [
+     "Lohenstein",
+     2,
+     1,
+     2.21
+    ],
+    [
+     "Pufendorf",
+     2,
+     1,
+     1.64
+    ],
+    [
+     "Kopernikus",
+     1,
+     1,
+     1.51
+    ],
+    [
+     "Gustav Adolf",
+     1,
+     1,
+     1.47
+    ],
+    [
+     "Thomasius",
+     1,
+     1,
+     1.47
+    ]
+   ],
+   "decades": [],
+   "def_cos": 0.584,
+   "score": 3.591
+  }
+ },
+ {
+  "slot_id": "v7-s07",
+  "mode": "single-hop",
+  "parents": [
+   "earth-and-cosmos"
+  ],
+  "children": [
+   "earth-and-cosmos__1_earth-sciences",
+   "earth-and-cosmos__0_celestial-mechanics-and-observation"
+  ],
+  "question_type": "Komplexes Schließen",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Komet",
+   "Comet"
+  ],
+  "linking_entity": "Komet von 1680",
+  "linking_entity_kind": "event",
+  "chunks": {
+   "earth-and-cosmos__1_earth-sciences": [
+    "dta_corpus/Wissenschaft/physica/krueger_weltweisheit_1746.md#43",
+    "dta_corpus/Wissenschaft/physica/krueger_weltweisheit_1746.md#61"
+   ],
+   "earth-and-cosmos__0_celestial-mechanics-and-observation": [
+    "dta_corpus/Wissenschaft/physica/lambert_einrichtung_1761.md#29"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "geologie",
+     "geologie",
+     1.0
+    ],
+    [
+     "kometen",
+     "kometen",
+     1.0
+    ],
+    [
+     "kosmologie",
+     "kosmologie",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Kepler",
+     10,
+     6,
+     1.4
+    ],
+    [
+     "Kopernikus",
+     9,
+     5,
+     1.51
+    ],
+    [
+     "Buffon",
+     5,
+     5,
+     1.45
+    ],
+    [
+     "Galilei",
+     9,
+     4,
+     1.64
+    ],
+    [
+     "Scheuchzer",
+     2,
+     5,
+     2.54
+    ],
+    [
+     "Christian Wolfen",
+     1,
+     1,
+     3.87
+    ],
+    [
+     "Linné",
+     2,
+     6,
+     1.61
+    ],
+    [
+     "Liebig",
+     2,
+     1,
+     1.76
+    ],
+    [
+     "Paracelsus",
+     1,
+     2,
+     1.64
+    ],
+    [
+     "Calvin",
+     1,
+     1,
+     1.54
+    ]
+   ],
+   "decades": [
+    1670,
+    1740,
+    1750,
+    1760,
+    1800,
+    1850
+   ],
+   "def_cos": 0.523,
+   "score": 3.324
+  }
+ },
+ {
+  "slot_id": "v7-s08",
+  "mode": "single-hop",
+  "parents": [
+   "technical-handbooks"
+  ],
+  "children": [
+   "technical-handbooks__3_systematic-instruction",
+   "technical-handbooks__2_fortification-and-artillery-manuals"
+  ],
+  "question_type": "Kontextuelle Zusammenfassung",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Belagerung"
+  ],
+  "linking_entity": "Belagerung",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "technical-handbooks__3_systematic-instruction": [
+    "dta_corpus/Wissenschaft/militaerwissenschaft/dilich_kriegsbuch_1607.md#400"
+   ],
+   "technical-handbooks__2_fortification-and-artillery-manuals": [
+    "dta_corpus/Wissenschaft/militaerwissenschaft/gruber_examen_1703.md#519",
+    "dta_corpus/Wissenschaft/militaerwissenschaft/gruber_examen_1703.md#536"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "festungsbau",
+     "festungsbau",
+     1.0
+    ],
+    [
+     "militaerorganisation",
+     "militaerorganisation",
+     1.0
+    ],
+    [
+     "belagerungstechnik",
+     "belagerungstechnik",
+     1.0
+    ],
+    [
+     "artillerie und pulverherstellung",
+     "pulver- und munitionsherstellung",
+     0.937
+    ]
+   ],
+   "persons": [
+    [
+     "Furtenbach",
+     2,
+     1,
+     3.06
+    ],
+    [
+     "Bräuner",
+     1,
+     2,
+     2.36
+    ],
+    [
+     "Brunner",
+     1,
+     1,
+     1.67
+    ],
+    [
+     "Büsch",
+     1,
+     2,
+     1.64
+    ]
+   ],
+   "decades": [
+    1710,
+    1830
+   ],
+   "def_cos": 0.661,
+   "score": 3.323
+  }
+ },
+ {
+  "slot_id": "v7-s09",
+  "mode": "single-hop",
+  "parents": [
+   "periodical-news-reporting"
+  ],
+  "children": [
+   "periodical-news-reporting__2_schleswig-holstein-crisis-coverage",
+   "periodical-news-reporting__3_interstate-rivalries-and-unification"
+  ],
+  "question_type": "Zeitlicher Vergleich",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Schleswig",
+   "Holstein"
+  ],
+  "linking_entity": "Schleswig-Holstein",
+  "linking_entity_kind": "event",
+  "chunks": {
+   "periodical-news-reporting__2_schleswig-holstein-crisis-coverage": [
+    "dta_corpus/Zeitung/politik/hc_1080505_1848.md#8",
+    "dta_corpus/Zeitung/politik/hc_1080505_1848.md#5"
+   ],
+   "periodical-news-reporting__3_interstate-rivalries-and-unification": [
+    "dta_corpus/Belletristik/erzaehlung/bismarck_erinnerungen02_1898.md#34"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "verfassungsdebatten",
+     "verfassungsdebatten",
+     1.0
+    ],
+    [
+     "schleswig-holstein-frage",
+     "schleswig-holstein-frage",
+     1.0
+    ],
+    [
+     "schleswig-holstein-krise",
+     "schleswig-holstein-krise",
+     1.0
+    ],
+    [
+     "schleswig-holstein-konflikt",
+     "schleswig-holstein-konflikt",
+     1.0
+    ],
+    [
+     "verfassungsdiskussion",
+     "verfassungsdebatte",
+     0.979
+    ],
+    [
+     "deutsche union",
+     "deutsche einheit",
+     0.875
+    ],
+    [
+     "militaerische aktionen",
+     "militaerische mobilisierung",
+     0.865
+    ]
+   ],
+   "persons": [
+    [
+     "Pfizer",
+     1,
+     1,
+     2.54
+    ],
+    [
+     "Blücher",
+     3,
+     1,
+     1.51
+    ]
+   ],
+   "decades": [
+    1840,
+    1850
+   ],
+   "def_cos": 0.594,
+   "score": 3.141
+  }
+ },
+ {
+  "slot_id": "v7-s10",
+  "mode": "single-hop",
+  "parents": [
+   "emigration-information-resources"
+  ],
+  "children": [
+   "emigration-information-resources__7_german-americana",
+   "emigration-information-resources__2_emigration-information"
+  ],
+  "question_type": "Kontextuelle Zusammenfassung",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Missouri"
+  ],
+  "linking_entity": "Missouri",
+  "linking_entity_kind": "place",
+  "chunks": {
+   "emigration-information-resources__7_german-americana": [
+    "dta_corpus/Gebrauchsliteratur/geographie/ernst_nordamerika_1820.md#85"
+   ],
+   "emigration-information-resources__2_emigration-information": [
+    "dta_corpus/Belletristik/erzaehlung/kuernberger_amerikamuede_1855.md#34",
+    "dta_corpus/Belletristik/erzaehlung/kuernberger_amerikamuede_1855.md#36",
+    "dta_corpus/Belletristik/erzaehlung/kuernberger_amerikamuede_1855.md#46"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "auswanderung",
+     "auswanderung",
+     1.0
+    ],
+    [
+     "auswanderungsorganisation",
+     "auswanderungsorganisation",
+     1.0
+    ],
+    [
+     "landwirtschaft",
+     "landwirtschaft",
+     1.0
+    ],
+    [
+     "schiffsverbindungen und reisekosten",
+     "reisekosten und schiffsvertraege",
+     0.949
+    ],
+    [
+     "kolonisationsvorhaben",
+     "kolonisation",
+     0.907
+    ]
+   ],
+   "persons": [
+    [
+     "G. Froebel",
+     27,
+     1,
+     4.56
+    ],
+    [
+     "Froebel",
+     30,
+     1,
+     3.46
+    ],
+    [
+     "Ossian",
+     1,
+     1,
+     1.96
+    ],
+    [
+     "Beethoven",
+     1,
+     1,
+     1.59
+    ],
+    [
+     "Blücher",
+     1,
+     1,
+     1.51
+    ]
+   ],
+   "decades": [
+    1840,
+    1850
+   ],
+   "def_cos": 0.554,
+   "score": 3.915
+  }
+ },
+ {
+  "slot_id": "v7-s11",
+  "mode": "single-hop",
+  "parents": [
+   "horticulture-and-agriculture"
+  ],
+  "children": [
+   "horticulture-and-agriculture__2_soil-fertility-management",
+   "horticulture-and-agriculture__0_plant-science"
+  ],
+  "question_type": "Komplexes Schließen",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Humus",
+   "Liebig"
+  ],
+  "linking_entity": "Humus",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "horticulture-and-agriculture__2_soil-fertility-management": [
+    "dta_corpus/Wissenschaft/agrarwissenschaft/thaer_landwirthschaft02_1810.md#230"
+   ],
+   "horticulture-and-agriculture__0_plant-science": [
+    "dta_corpus/Gebrauchsliteratur/naturkunde/schleiden_pflanze_1848.md#149",
+    "dta_corpus/Gebrauchsliteratur/naturkunde/schleiden_pflanze_1848.md#151"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "schaedlingsbekaempfung",
+     "schaedlingsbekaempfung",
+     1.0
+    ],
+    [
+     "pflanzenphysiologie",
+     "pflanzenphysiologie",
+     1.0
+    ],
+    [
+     "bodenbearbeitung",
+     "bodenbearbeitung",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Christian Reicharts, E. Hochedel",
+     1,
+     1,
+     4.56
+    ],
+    [
+     "Bräuner",
+     1,
+     2,
+     2.36
+    ],
+    [
+     "Büchner",
+     1,
+     2,
+     2.16
+    ],
+    [
+     "Darwin",
+     2,
+     1,
+     1.88
+    ],
+    [
+     "Liebig",
+     4,
+     1,
+     1.76
+    ],
+    [
+     "Linné",
+     8,
+     1,
+     1.61
+    ],
+    [
+     "Hagedorn",
+     1,
+     1,
+     1.49
+    ],
+    [
+     "Kepler",
+     2,
+     1,
+     1.4
+    ]
+   ],
+   "decades": [
+    1750,
+    1860,
+    1870
+   ],
+   "def_cos": 0.457,
+   "score": 3.456
+  }
+ },
+ {
+  "slot_id": "v7-s12",
+  "mode": "single-hop",
+  "parents": [
+   "moral-instruction-works"
+  ],
+  "children": [
+   "moral-instruction-works__0_social-conduct-manuals",
+   "moral-instruction-works__1_child-education-handbooks"
+  ],
+  "question_type": "Boolesche Logik",
+  "boolean_negative": true,
+  "anchor_terms": [
+   "Eigensinn",
+   "Erziehung"
+  ],
+  "linking_entity": "Eigensinn",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "moral-instruction-works__0_social-conduct-manuals": [
+    "dta_corpus/Gebrauchsliteratur/ethik/knigge_umgang01_1788.md#65",
+    "dta_corpus/Gebrauchsliteratur/ethik/knigge_umgang01_1788.md#172"
+   ],
+   "moral-instruction-works__1_child-education-handbooks": [
+    "dta_corpus/Gebrauchsliteratur/erziehung/gutsmuths_spiele_1796.md#50"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "kindererziehung",
+     "kindererziehung",
+     1.0
+    ],
+    [
+     "gesundheit",
+     "gesundheit",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Pufendorf",
+     4,
+     2,
+     1.64
+    ],
+    [
+     "Gotthelf",
+     1,
+     1,
+     2.26
+    ],
+    [
+     "Basedow",
+     1,
+     1,
+     1.88
+    ],
+    [
+     "Tilly",
+     2,
+     1,
+     1.85
+    ],
+    [
+     "Erasmus",
+     1,
+     1,
+     1.73
+    ],
+    [
+     "Calvin",
+     1,
+     1,
+     1.54
+    ],
+    [
+     "Gellert",
+     1,
+     2,
+     1.49
+    ],
+    [
+     "Gustav Adolf",
+     1,
+     2,
+     1.47
+    ],
+    [
+     "Thomasius",
+     1,
+     1,
+     1.47
+    ]
+   ],
+   "decades": [
+    1730,
+    1780,
+    1790
+   ],
+   "def_cos": 0.673,
+   "score": 3.118
+  }
+ },
+ {
+  "slot_id": "v7-m01",
+  "mode": "multi-hop",
+  "parents": [
+   "christian-theology",
+   "church-state-relations"
+  ],
+  "children": [
+   "christian-theology__1_lutheran-theology",
+   "church-state-relations__0_religious-history"
+  ],
+  "question_type": "Komplexes Schließen",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Melanchthon"
+  ],
+  "linking_entity": "Melanchthon",
+  "linking_entity_kind": "person",
+  "chunks": {
+   "christian-theology__1_lutheran-theology": [
+    "dta_corpus/Gebrauchsliteratur/chronik/diefenbach_reformation_1897.md#59",
+    "dta_corpus/Gebrauchsliteratur/chronik/diefenbach_reformation_1897.md#12"
+   ],
+   "church-state-relations__0_religious-history": [
+    "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#198"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "reformation",
+     "reformation",
+     1.0
+    ],
+    [
+     "pietismus",
+     "pietismus",
+     1.0
+    ],
+    [
+     "sakramente",
+     "sakramente",
+     1.0
+    ],
+    [
+     "kirchenreform",
+     "kirchliche reform",
+     0.961
+    ]
+   ],
+   "persons": [
+    [
+     "Calvin",
+     2,
+     3,
+     1.54
+    ],
+    [
+     "Erasmus",
+     2,
+     1,
+     1.73
+    ]
+   ],
+   "decades": [],
+   "def_cos": 0.735,
+   "score": 2.886
+  }
+ },
+ {
+  "slot_id": "v7-m02",
+  "mode": "multi-hop",
+  "parents": [
+   "metallurgy-and-technical-processes",
+   "public-health"
+  ],
+  "children": [
+   "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations",
+   "public-health__0_healing-arts-and-materia-medica"
+  ],
+  "question_type": "Faktentreue",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Magister"
+  ],
+  "linking_entity": "Magisterium",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations": [
+    "dta_corpus/Wissenschaft/physica/glauber_opera02_1659.md#87"
+   ],
+   "public-health__0_healing-arts-and-materia-medica": [
+    "dta_corpus/Wissenschaft/medizin/woyt_gazophylacium_1737.md#306",
+    "dta_corpus/Wissenschaft/medizin/woyt_gazophylacium_1737.md#307"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "alchemie",
+     "alchemie",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Paracelsus",
+     6,
+     5,
+     1.64
+    ],
+    [
+     "Bräuner",
+     3,
+     1,
+     2.36
+    ],
+    [
+     "Unzer",
+     1,
+     2,
+     2.12
+    ],
+    [
+     "Thomasius",
+     1,
+     1,
+     1.47
+    ],
+    [
+     "Buffon",
+     1,
+     2,
+     1.45
+    ],
+    [
+     "Kepler",
+     2,
+     1,
+     1.4
+    ]
+   ],
+   "decades": [
+    1710,
+    1790,
+    1860
+   ],
+   "def_cos": 0.596,
+   "score": 3.097
+  }
+ },
+ {
+  "slot_id": "v7-m03",
+  "mode": "multi-hop",
+  "parents": [
+   "metallurgy-and-technical-processes",
+   "construction-and-technology"
+  ],
+  "children": [
+   "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+   "construction-and-technology__1_engineering-and-technical-inventions"
+  ],
+  "question_type": "Boolesche Logik",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Bessemer",
+   "Konverter"
+  ],
+  "linking_entity": "Bessemerverfahren",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": [
+    "dta_corpus/Wissenschaft/geschichte/beck_eisen05_1903.md#29"
+   ],
+   "construction-and-technology__1_engineering-and-technical-inventions": [
+    "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#6"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "eisen- und stahlproduktion",
+     "eisen- und stahlproduktion",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Brunner",
+     4,
+     1,
+     1.67
+    ],
+    [
+     "Paracelsus",
+     1,
+     1,
+     1.64
+    ],
+    [
+     "Linné",
+     1,
+     1,
+     1.61
+    ],
+    [
+     "Peter der Große",
+     2,
+     1,
+     1.56
+    ],
+    [
+     "Beckmann",
+     3,
+     1,
+     1.54
+    ],
+    [
+     "Buffon",
+     2,
+     1,
+     1.45
+    ]
+   ],
+   "decades": [
+    1900
+   ],
+   "def_cos": 0.6,
+   "score": 2.9859999999999998
+  }
+ },
+ {
+  "slot_id": "v7-m04",
+  "mode": "multi-hop",
+  "parents": [
+   "christian-theology",
+   "moral-and-religious-instruction"
+  ],
+  "children": [
+   "christian-theology__1_lutheran-theology",
+   "moral-and-religious-instruction__3_christian-theology"
+  ],
+  "question_type": "Kontextuelle Zusammenfassung",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Catechism",
+   "Katechism"
+  ],
+  "linking_entity": "Katechismus",
+  "linking_entity_kind": "work",
+  "chunks": {
+   "christian-theology__1_lutheran-theology": [
+    "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md#54",
+    "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus08_1666.md#55"
+   ],
+   "moral-and-religious-instruction__3_christian-theology": [
+    "dta_corpus/Gebrauchsliteratur/theologie/bauller_lasterspiegel_1681.md#22",
+    "dta_corpus/Gebrauchsliteratur/theologie/bauller_lasterspiegel_1681.md#55"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "kirchliche ordnung",
+     "kirchenordnung",
+     0.961
+    ]
+   ],
+   "persons": [
+    [
+     "Dannhawer",
+     1,
+     1,
+     4.15
+    ],
+    [
+     "Erasmus",
+     2,
+     2,
+     1.73
+    ],
+    [
+     "Calvin",
+     2,
+     2,
+     1.54
+    ],
+    [
+     "Gustav Adolf",
+     1,
+     1,
+     1.47
+    ]
+   ],
+   "decades": [
+    1730
+   ],
+   "def_cos": 0.614,
+   "score": 2.728
+  }
+ },
+ {
+  "slot_id": "v7-m05",
+  "mode": "multi-hop",
+  "parents": [
+   "public-health",
+   "comparative-biology"
+  ],
+  "children": [
+   "public-health__1_life-sciences",
+   "comparative-biology__3_comparative-anatomy-and-physiology"
+  ],
+  "question_type": "Zeitlicher Vergleich",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Haller",
+   "Reizbarkeit"
+  ],
+  "linking_entity": "Haller",
+  "linking_entity_kind": "person",
+  "chunks": {
+   "public-health__1_life-sciences": [
+    "dta_corpus/Wissenschaft/medizin/haller_anfangsgruende01_1759.md#586",
+    "dta_corpus/Wissenschaft/medizin/haller_anfangsgruende01_1759.md#610"
+   ],
+   "comparative-biology__3_comparative-anatomy-and-physiology": [
+    "dta_corpus/Wissenschaft/medizin/blumenbach_anatomie_1805.md#0",
+    "dta_corpus/Wissenschaft/medizin/blumenbach_anatomie_1805.md#7"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "nervenphysiologie",
+     "nervenphysiologie",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Albrecht von Haller",
+     3,
+     2,
+     4.56
+    ],
+    [
+     "Buffon",
+     5,
+     4,
+     1.45
+    ],
+    [
+     "Johann Samuel Halle",
+     1,
+     1,
+     4.56
+    ],
+    [
+     "Hagedorn",
+     4,
+     3,
+     1.49
+    ],
+    [
+     "Brunner",
+     3,
+     2,
+     1.67
+    ],
+    [
+     "Linné",
+     2,
+     4,
+     1.61
+    ],
+    [
+     "Fleming",
+     1,
+     1,
+     2.61
+    ],
+    [
+     "Spindler",
+     2,
+     1,
+     2.54
+    ],
+    [
+     "Scheuchzer",
+     1,
+     3,
+     2.54
+    ],
+    [
+     "Virchow",
+     2,
+     1,
+     2.26
+    ]
+   ],
+   "decades": [
+    1760,
+    1770,
+    1860
+   ],
+   "def_cos": 0.692,
+   "score": 3.428
+  }
+ },
+ {
+  "slot_id": "v7-m06",
+  "mode": "multi-hop",
+  "parents": [
+   "earth-and-cosmos",
+   "physical-sciences"
+  ],
+  "children": [
+   "earth-and-cosmos__0_celestial-mechanics-and-observation",
+   "physical-sciences__0_electrical-phenomena-and-technology"
+  ],
+  "question_type": "Komplexes Schließen",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Nordlicht"
+  ],
+  "linking_entity": "Nordlicht",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "earth-and-cosmos__0_celestial-mechanics-and-observation": [
+    "dta_corpus/Wissenschaft/physica/humboldt_kosmos01_1845.md#90",
+    "dta_corpus/Wissenschaft/physica/humboldt_kosmos01_1845.md#91"
+   ],
+   "physical-sciences__0_electrical-phenomena-and-technology": [
+    "dta_corpus/Gebrauchsliteratur/naturkunde/brandes_naturlehre03_1832.md#138",
+    "dta_corpus/Gebrauchsliteratur/naturkunde/brandes_naturlehre03_1832.md#141"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "messmethoden",
+     "messverfahren",
+     0.931
+    ],
+    [
+     "erdmagnetismus",
+     "geomagnetismus",
+     0.904
+    ]
+   ],
+   "persons": [
+    [
+     "Heinrich Wilhelm Brandes",
+     1,
+     1,
+     4.56
+    ],
+    [
+     "Galilei",
+     9,
+     2,
+     1.64
+    ],
+    [
+     "Gottsched",
+     1,
+     1,
+     1.92
+    ],
+    [
+     "Darwin",
+     3,
+     1,
+     1.88
+    ],
+    [
+     "Linné",
+     2,
+     1,
+     1.61
+    ],
+    [
+     "Buffon",
+     5,
+     1,
+     1.45
+    ]
+   ],
+   "decades": [
+    1740,
+    1760,
+    1830,
+    1890
+   ],
+   "def_cos": 0.49,
+   "score": 3.261
+  }
+ },
+ {
+  "slot_id": "v7-m07",
+  "mode": "multi-hop",
+  "parents": [
+   "letter-based-forced-marriage-tale",
+   "women-in-society"
+  ],
+  "children": [
+   "letter-based-forced-marriage-tale__0_epistolary-literature",
+   "women-in-society__0_women-s-social-role"
+  ],
+  "question_type": "Komplexes Schließen",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Gehorsam"
+  ],
+  "linking_entity": "Gehorsam",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "letter-based-forced-marriage-tale__0_epistolary-literature": [
+    "dta_corpus/Belletristik/erzaehlung/richardson_clarissa02_1748.md#168",
+    "dta_corpus/Belletristik/erzaehlung/richardson_clarissa02_1748.md#290"
+   ],
+   "women-in-society__0_women-s-social-role": [
+    "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/hippel_weiber_1792.md#14",
+    "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/hippel_weiber_1792.md#46"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "selbstbestimmung",
+     "selbstbestimmung",
+     1.0
+    ],
+    [
+     "geschlechterrollen",
+     "geschlechterrollen",
+     1.0
+    ],
+    [
+     "frauenrollen",
+     "frauenrolle",
+     0.916
+    ]
+   ],
+   "persons": [
+    [
+     "Schopenhauer",
+     1,
+     1,
+     1.99
+    ],
+    [
+     "Fichte",
+     1,
+     1,
+     1.7
+    ],
+    [
+     "Tieck",
+     1,
+     1,
+     1.67
+    ],
+    [
+     "Cervantes",
+     1,
+     1,
+     1.67
+    ],
+    [
+     "Rubens",
+     1,
+     1,
+     1.61
+    ],
+    [
+     "Lavater",
+     1,
+     1,
+     1.59
+    ],
+    [
+     "Hagedorn",
+     1,
+     2,
+     1.49
+    ],
+    [
+     "Opitz",
+     1,
+     1,
+     1.49
+    ]
+   ],
+   "decades": [
+    1740,
+    1770,
+    1800
+   ],
+   "def_cos": 0.479,
+   "score": 3.375
+  }
+ },
+ {
+  "slot_id": "v7-m08",
+  "mode": "multi-hop",
+  "parents": [
+   "diplomatic-military-chronicles",
+   "regional-historical-accounts"
+  ],
+  "children": [
+   "diplomatic-military-chronicles__1_european-diplomacy-and-warfare",
+   "regional-historical-accounts__2_european-political-and-military-affairs"
+  ],
+  "question_type": "Faktentreue",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Wien"
+  ],
+  "linking_entity": "Wien",
+  "linking_entity_kind": "place",
+  "chunks": {
+   "diplomatic-military-chronicles__1_european-diplomacy-and-warfare": [
+    "dta_corpus/Wissenschaft/geschichte/cantemir_geschichte_1745.md#25"
+   ],
+   "regional-historical-accounts__2_european-political-and-military-affairs": [
+    "dta_corpus/Wissenschaft/geschichte/roepell_polen_1876.md#1"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "militaerische auseinandersetzungen",
+     "militaerische auseinandersetzungen",
+     1.0
+    ],
+    [
+     "diplomatische gesandtschaften",
+     "diplomatische gesandtschaften",
+     1.0
+    ],
+    [
+     "truppenbewegungen",
+     "truppenbewegungen",
+     1.0
+    ],
+    [
+     "koenigliche zeremonien",
+     "koenigliche zeremonien",
+     1.0
+    ],
+    [
+     "militaerische reformen",
+     "militaerreformen",
+     0.986
+    ],
+    [
+     "militaerische aktionen",
+     "militaerische interventionen",
+     0.958
+    ],
+    [
+     "diplomatische verhandlungen",
+     "diplomatische auseinandersetzungen",
+     0.903
+    ]
+   ],
+   "persons": [
+    [
+     "Weckherlin",
+     1,
+     1,
+     3.06
+    ],
+    [
+     "Prinz Eugen",
+     1,
+     1,
+     1.96
+    ],
+    [
+     "Peter der Große",
+     1,
+     1,
+     1.56
+    ],
+    [
+     "Beckmann",
+     1,
+     1,
+     1.54
+    ]
+   ],
+   "decades": [
+    1660,
+    1670,
+    1690,
+    1840,
+    1870
+   ],
+   "def_cos": 0.711,
+   "score": 4.027
+  }
+ },
+ {
+  "slot_id": "v7-m09",
+  "mode": "multi-hop",
+  "parents": [
+   "education-and-governance",
+   "history-of-law"
+  ],
+  "children": [
+   "education-and-governance__0_university-governance-and-pedagogy",
+   "history-of-law__3_science-of-state-and-constitution"
+  ],
+  "question_type": "Kontextuelle Zusammenfassung",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Polizei"
+  ],
+  "linking_entity": "Polizei",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "education-and-governance__0_university-governance-and-pedagogy": [
+    "dta_corpus/Wissenschaft/jurisprudenz/stein_handbuch_1870.md#98",
+    "dta_corpus/Wissenschaft/jurisprudenz/stein_handbuch_1870.md#113"
+   ],
+   "history-of-law__3_science-of-state-and-constitution": [
+    "dta_corpus/Wissenschaft/jurisprudenz/mohl_staatswissenschaften_1859.md#148",
+    "dta_corpus/Wissenschaft/jurisprudenz/mohl_staatswissenschaften_1859.md#149"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "staatsgewalt",
+     "staatsgewalt",
+     1.0
+    ],
+    [
+     "staatslehre",
+     "staatslehre",
+     1.0
+    ],
+    [
+     "staatsphilosophie",
+     "staatsphilosophie",
+     1.0
+    ],
+    [
+     "staatsfinanzen",
+     "staatsfinanzierung",
+     0.928
+    ]
+   ],
+   "persons": [
+    [
+     "Möser",
+     3,
+     3,
+     2.07
+    ],
+    [
+     "Savigny",
+     2,
+     3,
+     1.73
+    ],
+    [
+     "Fichte",
+     5,
+     2,
+     1.7
+    ],
+    [
+     "Niebuhr",
+     2,
+     3,
+     1.67
+    ],
+    [
+     "Pufendorf",
+     4,
+     2,
+     1.64
+    ],
+    [
+     "Joseph II.",
+     2,
+     4,
+     1.54
+    ],
+    [
+     "Pfizer",
+     1,
+     2,
+     2.54
+    ],
+    [
+     "Mommsen",
+     1,
+     2,
+     2.31
+    ],
+    [
+     "Bodmer",
+     1,
+     1,
+     2.31
+    ],
+    [
+     "Christian Wolff",
+     2,
+     1,
+     2.07
+    ]
+   ],
+   "decades": [
+    1800,
+    1830,
+    1860,
+    1870,
+    1880
+   ],
+   "def_cos": 0.595,
+   "score": 3.8169999999999997
+  }
+ },
+ {
+  "slot_id": "v7-m10",
+  "mode": "multi-hop",
+  "parents": [
+   "knowledge-systems",
+   "theoretical-psychology-of-mind-and-soul"
+  ],
+  "children": [
+   "knowledge-systems__2_hierarchies-of-cognition",
+   "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+  ],
+  "question_type": "Zeitlicher Vergleich",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Seelenvermögen",
+   "Vermögen"
+  ],
+  "linking_entity": "Seelenvermögen",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "knowledge-systems__2_hierarchies-of-cognition": [
+    "dta_corpus/Gebrauchsliteratur/philosophie/schaumann_psyche01_1791.md#114",
+    "dta_corpus/Gebrauchsliteratur/philosophie/schaumann_psyche01_1791.md#115"
+   ],
+   "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#47",
+    "dta_corpus/Wissenschaft/philosophie/herbart_psychologie01_1824.md#107"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "seelenlehre",
+     "seelenlehre",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Schaumann",
+     1,
+     1,
+     2.42
+    ],
+    [
+     "Mommsen",
+     1,
+     1,
+     2.31
+    ],
+    [
+     "Virchow",
+     1,
+     1,
+     2.26
+    ],
+    [
+     "Fichte",
+     1,
+     2,
+     1.7
+    ],
+    [
+     "Paracelsus",
+     3,
+     1,
+     1.64
+    ],
+    [
+     "Galilei",
+     2,
+     1,
+     1.64
+    ]
+   ],
+   "decades": [
+    1790
+   ],
+   "def_cos": 0.482,
+   "score": 3.109
+  }
+ },
+ {
+  "slot_id": "v7-m11",
+  "mode": "multi-hop",
+  "parents": [
+   "technical-handbooks",
+   "construction-and-technology"
+  ],
+  "children": [
+   "technical-handbooks__0_applied-mechanics",
+   "construction-and-technology__1_engineering-and-technical-inventions"
+  ],
+  "question_type": "Zeitlicher Vergleich",
+  "boolean_negative": false,
+  "anchor_terms": [
+   "Wasserrad",
+   "schlächtig"
+  ],
+  "linking_entity": "Wasserrad",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "technical-handbooks__0_applied-mechanics": [
+    "dta_corpus/Wissenschaft/physica/gerstner_mechanik02_1832.md#576"
+   ],
+   "construction-and-technology__1_engineering-and-technical-inventions": [
+    "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#109",
+    "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#368"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "maschinentechnik",
+     "maschinen- und anlagentechnik",
+     0.891
+    ]
+   ],
+   "persons": [
+    [
+     "Gleditsch",
+     1,
+     1,
+     2.12
+    ],
+    [
+     "Brunner",
+     2,
+     1,
+     1.67
+    ],
+    [
+     "Linné",
+     1,
+     1,
+     1.61
+    ],
+    [
+     "Peter der Große",
+     1,
+     1,
+     1.56
+    ],
+    [
+     "Beckmann",
+     1,
+     1,
+     1.54
+    ],
+    [
+     "Buffon",
+     1,
+     1,
+     1.45
+    ]
+   ],
+   "decades": [
+    1770,
+    1900
+   ],
+   "def_cos": 0.559,
+   "score": 2.956
+  }
+ },
+ {
+  "slot_id": "v7-m12",
+  "mode": "multi-hop",
+  "parents": [
+   "family-and-class-conflicts",
+   "village-social-dynamics"
+  ],
+  "children": [
+   "family-and-class-conflicts__1_inheritance-and-marriage-intrigues",
+   "village-social-dynamics__0_pastoral-existentialism"
+  ],
+  "question_type": "Boolesche Logik",
+  "boolean_negative": true,
+  "anchor_terms": [
+   "Testament"
+  ],
+  "linking_entity": "Testament",
+  "linking_entity_kind": "topic",
+  "chunks": {
+   "family-and-class-conflicts__1_inheritance-and-marriage-intrigues": [
+    "dta_corpus/Belletristik/satire/gotter_erbschleicher_1789.md#0",
+    "dta_corpus/Belletristik/satire/gotter_erbschleicher_1789.md#123"
+   ],
+   "village-social-dynamics__0_pastoral-existentialism": [
+    "dta_corpus/Belletristik/erzaehlung/paul_flegeljahre03_1804.md#30"
+   ]
+  },
+  "shared": {
+   "topics": [
+    [
+     "ehre",
+     "ehre",
+     1.0
+    ],
+    [
+     "familienkonflikte",
+     "familienkonflikte",
+     1.0
+    ],
+    [
+     "machtspiele",
+     "machtspiele",
+     1.0
+    ]
+   ],
+   "persons": [
+    [
+     "Gerhart Hauptmann",
+     1,
+     2,
+     4.56
+    ]
+   ],
+   "decades": [
+    1780,
+    1800,
+    1890
+   ],
+   "def_cos": 0.678,
+   "score": 3.014
+  }
+ }
+]

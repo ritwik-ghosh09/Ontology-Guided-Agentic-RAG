@@ -1,0 +1,241 @@
+{
+ "diag-392f392c8b": {
+  "question": "Wie würdigt Julius Sachs in seiner botanischen Chronik von 1875 die systematische Stellung jenes Forschers, dessen Nomenklatur C. C. L. Hirschfeld in seinem Gartenwerk von 1780 als Grundlage für die Benennung der Pflanzen in Bücks Hamburger Verzeichnis angibt?",
+  "names": [
+   "Sachs",
+   "Hirschfeld"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Hirschfeld 1780: Bücks Hamburger Verzeichnis (1779) gibt Benennungen und Charaktere größtenteils nach Linné an. Sachs 1875: Linné ist nicht der Reformator, mit dem wie bei Copernicus oder Galilei eine neue Entwicklungsreihe beginnt, sondern vorwiegend das letzte Glied der Reihe Caesalpin, Jungius, Ray, Rivin; er teilt deren Grundirrtümer und pflanzte sie bis ins 19. Jahrhundert fort, ohne daß seine Wirksamkeit für die spätere Zeit verloren wäre.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": "Akzeptiert. Kleinigkeit: 'fortpflanzte' statt 'fortzupflanzte'."
+ },
+ "diag-c2e12d4b2c": {
+  "question": "Wie entschied die Frankfurter Nationalversammlung 1848 und 1849 über die Wahl ihres Sitzungslokals, und aus welchem Anlaß jeweils?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1848 (Sitzung 9. Oktober): Für den Fall rauher Witterung vor Fertigstellung der Heizung der Paulskirche schlägt das Büro (Jucho) den Saal des Weidenbusches vor (480 Plätze, zwei Galerien à 70); Venedey will kein Wirtshauslokal und schlägt die Deutschreformierte Kirche vor; die Versammlung nimmt den Vorschlag des Büros an. 1849: Mit großer Majorität wird das Präsidium ermächtigt, zu jeder Zeit und an jedem Ort Sitzungen anzuberaumen — damit im außerordentlichen Fall außerordentliche Maßregeln möglich sind; der Zusatz (50 Mitglieder) fällt 216:162, Zells Verbesserung (Pflicht zur Einberufung auf Antrag von 100 Mitgliedern) wird angenommen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": "Akzeptiert. Kleinigkeit: '100 Mitglieder' meint die Pflicht zur Einberufung auf Antrag von hundert Mitgliedern (Zell), nicht einen Antrag von 100 Mitgliedern."
+ },
+ "diag-8d102d479f": {
+  "question": "Welche Verfassung wird in dem Wiener Privatbrief vom 14. März 1849 als Fortsetzung der gescheiterten Politik jenes Mannes verurteilt, den die Neue Rheinische Zeitung im Januar 1849 als Vorbild für das wahnsinnige Vorhaben des Ministeriums nennt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Die am 7. März 1849 oktroyierte Verfassung; der Brief nennt sie eine 'neue Metternich'sche Association mit der Kamarilla'. Die NRZ (7. Januar 1849) wirft dem Ministerium vor, mit dem Terrorismus der brutalsten Gewalt vollbringen zu wollen, was Metternich mißlungen ist.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Abkürzung: Der Wiener Privatbrief vom 14. März erwähnt nur eine Verfassung — K2 allein beantwortet die Frage, Schritt 1 (Metternich) ist überflüssig. Frage so stellen, daß beide Texte nötig sind, wörtlich: 'Mit welchem Staatsmann verknüpfen der Wiener Bericht der Neuen Rheinischen Zeitung vom 7. Januar 1849 und der Wiener Privatbrief vom 14. März 1849 jeweils die Politik der österreichischen Regierung, und was werfen sie ihr dabei konkret vor?' Gold: Metternich; NRZ: das Ministerium wolle mit dem Terrorismus der brutalsten Gewalt zustande bringen, was Metternich mißlungen ist (ein 'wahnsinniger Gedanke'); Privatbrief: die am 7. März 'von Gottes Gnaden aufgedrungene' Verfassung sei eine 'neue Metternich'sche Association mit der Kamarilla', man sei schlechter dran als vor dem März 1848, jeder Paragraph habe zehn Hintertüren."
+ },
+ "diag-5e3304395b": {
+  "question": "Wie veränderte sich die kunsthistorische Bewertung des vatikanischen Heraklestorso von Winckelmanns ursprünglicher Begeisterung in der Schrift von 1771 zu Brunns kritischer Herabstimmung in der Abhandlung von 1853?",
+  "names": [
+   "Sulzer",
+   "Brunn"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Die Schrift von 1771 ist Sulzers 'Allgemeine Theorie der schönen Künste', nicht Winckelmanns; sie sagt nichts über den Torso. Brunn 1853 will die durch Michelangelos Bewunderung und Winckelmanns Lobrede geweihte Bewunderung des vatikanischen Heraklestorso des Apollonius wesentlich herabstimmen (Vergleich mit den Parthenongiebeln und dem Laokoon).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "falsch",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Fehlzuschreibung: Das Werk von 1771 stammt von Johann Georg Sulzer, nicht von Winckelmann, und erwähnt den Torso nicht — die Frage ist nur aus K2 beantwortbar. Gemeinsames Thema ist Winckelmanns Autorität. Frage wörtlich: 'Welche Autorität schreibt Sulzer 1771 Winckelmanns Geschichte der Kunst zu, und wie geht Brunn 1853 mit Winckelmanns Lobrede auf den vatikanischen Heraklestorso um?' Gold: Sulzer: Winckelmanns Geschichte der Kunst sei 'in jedes Liebhabers Händen' und enthalte die richtigsten Nachrichten über Ursprung, Flor und Verfall der Bildkunst; Brunn: der Torso des Apollonius habe durch Michelangelos Bewunderung und Winckelmanns begeisterte Lobrede eine 'besondere Weihe' empfangen, er müsse sich gegen den Vorwurf böswilliger Verkleinerungssucht verwahren, wenn er diese Bewunderung wesentlich herabstimme, und vergleiche dazu die Parthenongiebel und den Laokoon."
+ },
+ "diag-e2e74c9279": {
+  "question": "Welche Dicke des Wasserstrahles bestimmte der Gelehrte, der in Eulers Schrift von 1745 als Beobachter einer Fallzeit von 8,2 Sekunden genannt wird, für einen Strahl aus einer 5/8 Zoll weiten vertikalen Öffnung auf ½ Zoll Entfernung, wie Gerstner 1832 berichtet?",
+  "names": [
+   "Euler",
+   "Gerstner"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Newton; der Zahlenwert steht im Korpus nur als '[Formel]' — nicht beantwortbar.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Die gesuchte Strahldicke ist im Text nur ein Platzhalter '[Formel]'; zudem nennt Gerstner Newton selbst (Abkürzung über K2)."
+ },
+ "diag-16bd942eb7": {
+  "question": "Vertrat Gustav Pfizer in seiner Schrift von 1849 die Auffassung, dass Preußen die Führung Deutschlands übernehmen solle, während die Zeitung von 1848 ihn bereits als gewählten Vertreter in Stuttgart nannte?",
+  "names": [
+   "Pfizer"
+  ],
+  "runs": {
+   "mit_Kontexten": "Gustav Pfizer plädiert 1849 trotz aller Kritik für einen engeren Bund mit Preußen an der Spitze ('Die deutsche Einheit und der Preußenhaß'); die Zeitung von 1848 nennt Paul Pfizer als in Stuttgart gewählt — eine andere Person.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "falsch",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Zwei verschiedene Personen (Paul vs. Gustav Pfizer) nur über den Namen verknüpft; das Gold liest die Schrift falsch: die Fragen nach Preußens Verdiensten sind rhetorische Zugeständnisse, Pfizer tritt für preußische Führung ein."
+ },
+ "diag-4ef9ec80cc": {
+  "question": "Beschreibt Brockes in seinem Werk von 1727 die Natur als ein 'Buch der Welt', das man zu Gottes Ehre lesen soll, und tut dies Stefan George in seinem Werk von 1897 in derselben expliziten metaphorischen Weise?",
+  "names": [
+   "Brockes",
+   "George"
+  ],
+  "runs": {
+   "mit_Kontexten": "Brockes: ja, 'das Buch der Welt zu Gottes Ehre lesen'; in den George-Auszügen kommt die Metapher nicht vor.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Kein gemeinsames Thema außer 'Natur'; die Antwort beruht auf dem Fehlen einer Metapher in drei Auszügen aus einem ganzen Gedichtband — nicht belegbar."
+ },
+ "diag-776cd498c3": {
+  "question": "Wie wird der Apparat, den Liebig in seinem 1842 datierten Werk zur Erforschung der Respiration und Ernährung als Grundlage für die quantitative Bestimmung von Kohlensäure angibt, in der Schrift von 1903 zur Analyse der Verbrennung von Kohlenstoff in Eisen und Stahl eingesetzt?",
+  "names": [
+   "Liebig"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Liebig 1842 (Vorrede und Analysen-Noten) nennt keinen Kaliapparat; Bek 1903: die Kohlensäure aus der Verbrennung des Kohlenstoffs wird im Liebigschen Kaliapparat gewogen.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K2": "teilweise",
+   "nur_K1": "korrekt",
+   "schritt_1": "falsch",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Schritt 1 ist durch K2 nicht belegt (das Werk von 1842 nennt den Apparat nicht); K1 allein beantwortet die Frage."
+ },
+ "diag-4b84479333": {
+  "question": "Inwiefern verfehlte die 1888 im Mährischen Tagblatt besprochene Faust-Aufführung den von Gustav Schmoller 1900 betonten ganzheitlichen Aspekt des Werkes?",
+  "names": [
+   "Schmoller"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Die Aufführung von 1888 endete mit den Gretchenszenen; Schmoller 1900 stützt sich auf Fausts Ende als Dämme bauender Landwirt als Beleg, daß maßvolle Arbeitsteilung das Individuelle im Menschen ausbildet.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Dritter Entwurf mit demselben Lesefehler: Schmoller deutet Fausts Ende nicht als 'Überwindung einseitiger Spezialisierung durch Ganzheit', sondern als Beleg für maßvolle Arbeitsteilung; vorgegebene Frageformulierung nicht übernommen."
+ }
+}

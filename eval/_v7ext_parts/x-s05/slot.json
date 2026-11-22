@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s05",
+ "mode": "single-hop",
+ "parents": [
+  "economic-history"
+ ],
+ "children": [
+  "economic-history__2_marxist-analysis-of-capital-and-finance",
+  "economic-history__3_foundations-of-economic-theory"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Quesnays Physiokratie als Verwaltungswissenschaft und Turgots Kapitalbegriff der Avance",
+ "anchor_terms": [
+  [
+   "Physiokraten"
+  ],
+  [
+   "Quesnay"
+  ],
+  [
+   "Turgot"
+  ]
+ ],
+ "linking_entity": "Quesnays Physiokratie und Kapitalbegriff",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "economic-history__2_marxist-analysis-of-capital-and-finance": [
+   "dta_corpus/Wissenschaft/philosophie/marx_kapital02_1885.md"
+  ],
+  "economic-history__3_foundations-of-economic-theory": [
+   "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre07_1868.md"
+  ]
+ },
+ "chunks": {
+  "economic-history__2_marxist-analysis-of-capital-and-finance": [
+   "dta_corpus/Wissenschaft/philosophie/marx_kapital02_1885.md#193"
+  ],
+  "economic-history__3_foundations-of-economic-theory": [
+   "dta_corpus/Wissenschaft/jurisprudenz/stein_verwaltungslehre07_1868.md#69"
+  ]
+ },
+ "max_chunks": 4
+}

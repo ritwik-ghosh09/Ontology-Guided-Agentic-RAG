@@ -1,0 +1,48 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "technical-handbooks__0_applied-mechanics",
+   "side": "source",
+   "seeds": [
+    "technical-handbooks"
+   ],
+   "direction": "none",
+   "def_rank": 11,
+   "sib_rank": 2,
+   "n_sib": 4,
+   "pool_rank": 2,
+   "file_rank": 4,
+   "n_files": 13,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "construction-and-technology__1_engineering-and-technical-inventions",
+   "side": "target",
+   "seeds": [
+    "technical-handbooks"
+   ],
+   "direction": "effects",
+   "def_rank": 7,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 4,
+   "parent_mass": 0.0683,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "step 2: constraint ['Budapest'] is not stated in the question"
+ ],
+ "fingerprint": "2c893d4c9b76a70d10a9ff3b3b1eb5f3"
+}

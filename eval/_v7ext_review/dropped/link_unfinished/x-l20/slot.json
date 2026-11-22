@@ -1,0 +1,51 @@
+{
+ "slot_id": "x-l20",
+ "mode": "link",
+ "parents": [
+  "state-affairs-compilation",
+  "bavarian-political-chronicle"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Willisens Erklärung zur Haftung der 500 dänischen Gefangenen gegen den dänischen Kriegsministerialerlass vom 1. August 1850",
+ "anchor_terms": [
+  [
+   "Willisen"
+  ],
+  [
+   "Gefangene",
+   "Kriegsgefangene"
+  ],
+  [
+   "500"
+  ],
+  [
+   "Rendsburg",
+   "Hamburg"
+  ]
+ ],
+ "linking_entity": "Haftung der 500 dänischen Gefangenen",
+ "linking_entity_kind": "event",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#6"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#12",
+   "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#13"
+  ]
+ }
+}

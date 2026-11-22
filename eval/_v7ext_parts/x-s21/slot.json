@@ -1,0 +1,48 @@
+{
+ "slot_id": "x-s21",
+ "mode": "single-hop",
+ "parents": [
+  "theory-of-the-beautiful-in-art"
+ ],
+ "children": [
+  "theory-of-the-beautiful-in-art__0_art-historical-studies",
+  "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Timomachos' Gemälde des rasenden Ajax und der Medea vor dem Kindermord: Deutung in einer kunstgeschichtlichen Darstellung (1764) und in der Ästhetik (1853)",
+ "anchor_terms": [
+  [
+   "Timomachos"
+  ],
+  [
+   "Ajax"
+  ],
+  [
+   "Medea"
+  ],
+  [
+   "Dolch",
+   "Schwert"
+  ]
+ ],
+ "linking_entity": "Timomachos' Gemälde Ajax und Medea",
+ "linking_entity_kind": "work",
+ "docs": {
+  "theory-of-the-beautiful-in-art__0_art-historical-studies": [
+   "dta_corpus/Wissenschaft/philologie/winckelmann_kunstgeschichte01_1764.md"
+  ],
+  "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": [
+   "dta_corpus/Wissenschaft/philosophie/rosenkranz_aesthetik_1853.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "theory-of-the-beautiful-in-art__0_art-historical-studies": [
+   "dta_corpus/Wissenschaft/philologie/winckelmann_kunstgeschichte01_1764.md#273"
+  ],
+  "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": [
+   "dta_corpus/Wissenschaft/philosophie/rosenkranz_aesthetik_1853.md#388"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "political-news-compilations__0_election-reports",
+   "side": "sibling",
+   "seeds": [
+    "political-news-compilations"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 4,
+   "n_files": 11,
+   "parent_mass": 0.15,
+   "vec_rank": 3
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "political-news-compilations__2_democracy-and-revolution",
+   "side": "sibling",
+   "seeds": [
+    "political-news-compilations"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 3,
+   "file_rank": 3,
+   "n_files": 3,
+   "parent_mass": 0.15,
+   "vec_rank": 10
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "e8a7643a3ad216d06e7bf5c56eff6359"
+}

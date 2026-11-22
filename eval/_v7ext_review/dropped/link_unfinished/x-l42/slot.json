@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-l42",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "moral-and-religious-instruction__3_christian-theology"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Die schlaflose Nacht des Königs Ahasverus, der sich seine Chronik vorlesen lässt und von Mardachais Anzeige der Verschwörung Bigthanas und Theres' erfährt (Esther 6)",
+ "anchor_terms": [
+  [
+   "Ahasver"
+  ],
+  [
+   "Mardachai",
+   "Mardochai",
+   "Mardachat"
+  ],
+  [
+   "Bigthana"
+  ],
+  [
+   "Theres"
+  ],
+  [
+   "schlafen"
+  ]
+ ],
+ "linking_entity": "Ahasverus' schlaflose Nacht (Esther 6)",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus04_1653.md"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/reinkingk_policey_1653.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus04_1653.md#700"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/reinkingk_policey_1653.md#259"
+  ]
+ }
+}

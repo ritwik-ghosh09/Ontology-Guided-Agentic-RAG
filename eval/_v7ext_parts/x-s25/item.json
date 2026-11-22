@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-s25",
+ "reasoning_type": "fan-in",
+ "question": "Wie beurteilen zwei Berichte die Stellung im Schwarzenbergischen Garten und beim Belvedere sowie den Rückzug zum Wienerberg: mit Blick auf Regenwetter und feindliche Vorstädte oder auf angeführte Menschlichkeit gegenüber den Studenten der Aula?",
+ "steps": [
+  {
+   "question": "Wie berichtet das Organ der Demokratie über die politischen und militärischen Vorgänge im Herbst, die Wiener Unruhen und die Kritik am Reichstag anhand der Stellung von Auerspergs Truppen beim Belvedere?",
+   "answer": "Die erste Meldung unterscheidet Angriffssicherheit von langfristiger Unhaltbarkeit. Enge, feindliche Vorstädte und Regen belasten die Stellung.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Stellung dieser Truppenmacht, welche sich auf 15-20,000 Mann belaufen mag, ist eine für den Angriff vollkommen sichere, weshalb alle hitzigen Pläne eines augenblicklichen Angriffes durch Artillerie aus dem Zeughause, durch Studenten und Nationalgarde nur die Mißbilligung jedes Kriegskundigen erfahren wird."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Das Militär liegt eingepfercht zwischen den hohen Mauern des Schwarzenbergischen Gartens und der Umgebung des Belvedere, ist abgeschnitten von der Stadt und umgeben von feindlichen Vorstädten, und muß bei dem nächsten eintretenden Regenwetter, (wie solches jetzt, 4 Uhr Nachmittags, wirklich eingetreten ist) desorganisiert werden."
+    }
+   ],
+   "constraints": [
+    [
+     "Schwarzenbergischen"
+    ],
+    [
+     "Regenwetter"
+    ],
+    [
+     "Vorstädte"
+    ]
+   ]
+  },
+  {
+   "question": "Wie analysiert das Mainzer Journal in seinen Berichten über politische Unruhen, Reichstagsdiskussionen und österreichisch-ungarische Militäraktionen Auerspergs Rückzug vom Belvedere zum Wienerberg?",
+   "answer": "Die zweite Meldung bestätigt den Rückzug zum Wienerberg. Sie führt Menschlichkeit gegenüber Studenten und militärische Bewegungsfreiheit an.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Es ist wahr, daß der Kommandierende, Graf Auersperg, sich gestern aus seiner Stellung am Belvedere und im Schwarzenbergischen Garten in die Position am Wienerberg zurückgezogen hat, und zwar aus zwei Gründen: erstens aus Menschlichkeit gegen die Helden der Wiener Aula, um dieselben durch die größere Entfernung von den Truppen der Gefahr zu entziehen, von den braven Soldaten wegen Verführungsversuchen auf kurzem Wege gerichtet zu werden, wie dies in der Nacht vom 9."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "zweitens um bei der bevorstehenden Einschließung der Stadt nach militärischen Grundsätzen, von der Möglichkeit eines Straßenkampfes in der Vorstadt Wieten entfernt, deren Nationalgarde größtenteils verführt ist, ganz außerhalb der Linien sich frei bewegen zu können."
+    }
+   ],
+   "constraints": [
+    [
+     "Wienerberg"
+    ],
+    [
+     "Menschlichkeit"
+    ],
+    [
+     "Aula"
+    ]
+   ]
+  },
+  {
+   "question": "Wie beurteilen zwei Berichte die Stellung im Schwarzenbergischen Garten und beim Belvedere sowie den Rückzug zum Wienerberg: mit Blick auf Regenwetter und feindliche Vorstädte oder auf angeführte Menschlichkeit gegenüber den Studenten der Aula?",
+   "answer": "Die Berichte verbinden den Stellungswechsel damit mit unterschiedlichen Wertungen: militärischer Dauerhaftigkeit und Bedrängnis einerseits, politisch zugespitzter Rechtfertigung und Bewegungsfreiheit andererseits.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der erste Bericht hält die Stellung gegen einen unmittelbaren Angriff für sicher, auf Dauer aber für unhaltbar [1]. Er verweist auf die Einengung zwischen Gartenmauern und Belvedere, die Abtrennung von der Stadt, feindliche Vorstädte und das einsetzende Regenwetter [1]. Der zweite Bericht bestätigt Auerspergs Rückzug zum Wienerberg und nennt dafür zwei Rechtfertigungen [2]. Zum einen werde dadurch im Namen der Menschlichkeit die Gefahr für Studenten der Aula vermindert, zum anderen solle die Truppe bei einer Einschließung außerhalb der Linien frei von drohendem Straßenkampf beweglich bleiben [2]. Die Berichte verbinden den Stellungswechsel damit mit unterschiedlichen Wertungen: militärischer Dauerhaftigkeit und Bedrängnis einerseits, politisch zugespitzter Rechtfertigung und Bewegungsfreiheit andererseits [1][2].",
+ "key_points": [
+  {
+   "point": "Die erste Meldung unterscheidet Angriffssicherheit von langfristiger Unhaltbarkeit.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Enge, feindliche Vorstädte und Regen belasten die Stellung.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die zweite Meldung bestätigt den Rückzug zum Wienerberg.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Sie führt Menschlichkeit gegenüber Studenten und militärische Bewegungsfreiheit an.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Wiener Oktoberaufstand: Stellung im Schwarzenbergischen Garten und Auerspergs Rückzug zum Wienerberg",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

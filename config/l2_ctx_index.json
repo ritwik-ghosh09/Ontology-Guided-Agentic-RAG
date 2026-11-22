@@ -1,0 +1,30 @@
+{
+  "collection": "chunks_ctx",
+  "dense_model": "Qwen/Qwen3-Embedding-4B",
+  "dense_dim": 1024,
+  "dense_vector": "dense",
+  "dense_multivector": "max_sim",
+  "summary_vector": "summary",
+  "window_chars": 4000,
+  "window_overlap": 400,
+  "max_windows": 24,
+  "sparse_model": "Qdrant/bm25",
+  "sparse_language": "german",
+  "sparse_vector": "bm25",
+  "bm25_avg_len": 178.72,
+  "bm25_k": 1.2,
+  "bm25_b": 0.75,
+  "bm25_max_chars": 400000,
+  "ner_model": "de_core_news_md",
+  "ner_labels": [
+    "PER",
+    "LOC",
+    "ORG"
+  ],
+  "prev_names": 6,
+  "n_points": 471594,
+  "light_built_at": "2026-11-09T21:57:24+00:00",
+  "bm25_built_at": "2026-11-09T22:35:53+00:00",
+  "bm25_header": "context header (work, summary, previous names)",
+  "dense_built_at": "2026-11-10T00:00:01+00:00"
+}

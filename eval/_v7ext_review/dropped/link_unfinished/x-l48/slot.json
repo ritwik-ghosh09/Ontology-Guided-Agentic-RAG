@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l48",
+ "mode": "link",
+ "parents": ["love-as-a-literary-theme", "german-poetry-collections"],
+ "children": ["love-as-a-literary-theme__0_evolution-of-love", "german-poetry-collections__2_poetic-anthologies"],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Narcissus, Amor und Psyche als Gestalten der Liebe: in der Metamorphosen-Betrachtung des Romans (1790er) und im Epicedion der Gedichte (1800er)",
+ "anchor_terms": [["Narcissus"], ["Psyche"], ["Amor", "Eros"]],
+ "linking_entity": "Narcissus und Psyche",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "love-as-a-literary-theme__0_evolution-of-love": ["dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md"],
+  "german-poetry-collections__2_poetic-anthologies": ["dta_corpus/Belletristik/lyrik/kosegarten_poesieen03_1802.md"]
+ },
+ "max_chunks": 8,
+ "chunks": {
+  "love-as-a-literary-theme__0_evolution-of-love": ["dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md#48"],
+  "german-poetry-collections__2_poetic-anthologies": ["dta_corpus/Belletristik/lyrik/kosegarten_poesieen03_1802.md#89"]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "slot_id": "x-l22",
+ "mode": "link",
+ "parents": [
+  "state-affairs-compilation",
+  "bavarian-political-chronicle"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Wechselordnung 1850: Schutz der erst jetzt wechselfähig werdenden Personen (Ausnahme vom Wechselarrest im Einführungsgesetz; Gerichtsstand für Wechselklagen gegen sie)",
+ "anchor_terms": [
+  [
+   "wechselfähig"
+  ],
+  [
+   "Einführungsgesetz"
+  ],
+  [
+   "Wechselordnung"
+  ],
+  [
+   "Breitenbach"
+  ],
+  [
+   "Arnheim"
+  ]
+ ],
+ "linking_entity": "neu wechselfähige Personen im Einführungsgesetz",
+ "linking_entity_kind": "event",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische088_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md#6",
+   "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md#7"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische088_1850.md#12"
+  ]
+ }
+}

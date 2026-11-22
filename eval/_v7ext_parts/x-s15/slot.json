@@ -1,0 +1,56 @@
+{
+ "slot_id": "x-s15",
+ "mode": "single-hop",
+ "parents": [
+  "christian-theology"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "christian-theology__2_repentance-and-transformation"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "David und Mephiboseth (2. Sam. 9): David lässt den gelähmten Sohn Jonathans, Enkel Sauls, an seinen Tisch holen und gibt ihm den Acker Sauls zurück",
+ "anchor_terms": [
+  [
+   "Mephiboseth",
+   "Mephibosheth",
+   "Mephiboseths"
+  ],
+  [
+   "Jonathan"
+  ],
+  [
+   "David"
+  ],
+  [
+   "Sauls",
+   "Saul"
+  ],
+  [
+   "Tisch"
+  ],
+  [
+   "Acker"
+  ]
+ ],
+ "linking_entity": "Mephiboseth",
+ "linking_entity_kind": "person",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md"
+  ],
+  "christian-theology__2_repentance-and-transformation": [
+   "dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum02_1610.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#640"
+  ],
+  "christian-theology__2_repentance-and-transformation": [
+   "dta_corpus/Gebrauchsliteratur/theologie/arndt_christentum02_1610.md#133"
+  ]
+ }
+}

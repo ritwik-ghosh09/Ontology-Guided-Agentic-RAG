@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md#639",
+  "file": "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md",
+  "title": "Fürsten, Völker und die Gegenreformation in Süd‑Europa im 16. und 17. Jahrhundert",
+  "author": "Leopold Ranke",
+  "year": 1836,
+  "category": "Wissenschaft/geschichte",
+  "role": "evidence",
+  "node": "church-state-relations__0_religious-history",
+  "chunk_summary": "Kaiser Ferdinand II.s Restitutionsedikt von 1629",
+  "text": "Die Macht Kaiser Ferdinands II. im Jahre 1629. Es war dem Kaiser eben als wäre nichts geschehen. Zwar konnte er sich unter den obwaltenden Umständen keinerlei Gunst von dem Papst versprechen: in den kleinsten Dingen, z. B. einer Sache der Abtei S. Maximian, ja in den devotesten Anträgen -- wenn er unter anderen wünscht, S. Stephan und S. Wenceslaus, weil man dem einen in Ungarn, dem anderen in Böhmen eine so große Verehrung widmet, in den römischen Kalender aufgenommen zu sehen -- fand er Widerstand, und er bekam nichts als abschlägliche Antworten. Nichts desto minder ließ er am 6. März 1629 das Restitutionsedikt ins Reich ergehen. Es ist als das Endurteil in einem nunmehr über ein Jahrhundert geführten großen Prozeß zu betrachten. Die Evangelischen werden durchaus kondemniert: den Katholischen wird vollkommen Recht gegeben: \"es bleibt uns nichts übrig\", sagt der Kaiser, \"als dem beleidigten Teil beizustehen und unsere Kommissarien abzuordnen, um alle seit dem Passauer Vertrag eingezogenen Erzbistüme, Bistümer, Prälaturen, Klöster und andere geistliche Güter von ihren unbefugten Inhabern zurückzufordern."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md#99",
+  "file": "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md",
+  "title": "Entwicklung der Reichsverfassung 1558–1740: Wahlkapitulation, Westfälischer Frieden und nachfolgende Reformen",
+  "author": "Geheimer Justizrat Pütter",
+  "year": 1786,
+  "category": "Wissenschaft/geschichte",
+  "role": "evidence",
+  "node": "church-state-relations__1_imperial-governance",
+  "chunk_summary": "General Tillys Durchsetzung der Gegenreformation und Restitutionsedikt 1629",
+  "text": "Hauptsächlich aber wurde der General Tilly, wie sonst kein Feind mehr gegen ihn unter Waffen stand, noch dazu bestimmt, nunmehr die katholische Gegenreformation mit Zwangsmitteln, wo man sie nötig fand, gegen evangelische Untertanen katholischer Landesherren zu unterstützen, und sowohl Bistümer und Erzbistüme oder Abteien und Domherrenstellen, die schon in evangelischen Händen waren, als andere von evangelischen Landesherren oder Reichsstädten eingezogene oder mit evangelischen Personen besetzte Stifter und Klöster wieder in katholische Hände zurückzubringen. IV. Da vollends auch der König in Dänemark, dem sich der Niedersächsische Kreis noch mit neuen Kriegsrüstungen in die Hände geworfen hatte, am 27. Aug. 1626. bei Lutter am Barenberge von Tilly geschlagen war; erging endlich am 6. März 1629. ein schon geraume Zeit in Bereitschaft gehaltenes förmliches Restitutionsedikt, vermöge dessen alles, was von Stiftern oder Klöstern und Kirchen, nach der katholischen Meinung widerrechtlich, in evangelische Hände gekommen war, auf katholischen Fuß wieder hergestellt werden sollte."
+ }
+]

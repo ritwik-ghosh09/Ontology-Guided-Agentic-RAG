@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-l45",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "moral-and-religious-instruction"
+ ],
+ "children": [
+  "christian-theology__3_religious-controversy",
+  "moral-and-religious-instruction__3_christian-theology"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Christi Ausnahmewort, nach dem der Ehebruch die Ehe scheidet, und Paulus' Lehre in 1. Korinther 7 über die Scheidung",
+ "anchor_terms": [
+  [
+   "Ehebruch"
+  ],
+  [
+   "Ehescheidung",
+   "Scheidung"
+  ],
+  [
+   "Ehegatte"
+  ],
+  [
+   "Paulus"
+  ],
+  [
+   "Cor. 7",
+   "Cor. Cap. 7"
+  ]
+ ],
+ "linking_entity": "Ehescheidung wegen Ehebruchs nach Christi Worten und 1. Korinther 7",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "christian-theology__3_religious-controversy": [
+   "dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken02_1701.md"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen04_1766.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__3_religious-controversy": [
+   "dta_corpus/Gebrauchsliteratur/theologie/spener_bedencken02_1701.md#41"
+  ],
+  "moral-and-religious-instruction__3_christian-theology": [
+   "dta_corpus/Gebrauchsliteratur/theologie/jacobi_betrachtungen04_1766.md#223"
+  ]
+ }
+}

@@ -1,0 +1,869 @@
+{
+  "generated_at": "2026-08-30T01:59:30+00:00",
+  "pipeline_version": "2.0",
+  "params": {
+    "rule": "veto when year_min(target) < year_min(source)",
+    "margin_years": 0,
+    "rearbitration_merge": true
+  },
+  "n_input": 41,
+  "n_rearbitrated_merged": 0,
+  "n_vetoed": 18,
+  "n_kept": 23,
+  "outcomes": {
+    "passed": 23,
+    "vetoed": 18
+  },
+  "vetoed": [
+    {
+      "pair_id": "10x18",
+      "source": "human-longing-and-adversity",
+      "target": "life-narrative",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Themes of longing and adversity commonly shape the emotional and episodic content of life narratives, as seen in works like 'Immensee' and 'Aus meinem Leben', but this is a general thematic influence rather than a strict causal or enabling link.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1999,
+      "temporal_check": "vetoed",
+      "year_min_source": 1793,
+      "year_min_target": 1738
+    },
+    {
+      "pair_id": "15x42",
+      "source": "political-newspaper",
+      "target": "regional-historical-accounts",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.7,
+      "rationale": "The Neue Rheinische Zeitung, as a political newspaper, provides primary source material that shapes the analysis and narrative in regional historical accounts of the 1848 revolutions.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2452,
+      "temporal_check": "vetoed",
+      "year_min_source": 1737,
+      "year_min_target": 1639
+    },
+    {
+      "pair_id": "18x31",
+      "source": "life-narrative",
+      "target": "theater-and-society",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Life narratives like Wilhelm Meisters Lehrjahre incorporate and shape theatrical themes and societal commentary, but the influence is thematic rather than strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0526,
+      "temporal_check": "vetoed",
+      "year_min_source": 1738,
+      "year_min_target": 1659
+    },
+    {
+      "pair_id": "21x29",
+      "source": "periodical-news-reporting",
+      "target": "municipal-journalism-record",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The established practice and conventions of periodical news reporting shaped the format and content of local municipal journalism, as seen in the Marburger Zeitung's coverage of politics, culture, and society.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0458,
+      "temporal_check": "vetoed",
+      "year_min_source": 1668,
+      "year_min_target": 1597
+    },
+    {
+      "pair_id": "21x46",
+      "source": "periodical-news-reporting",
+      "target": "historical-events-and-observations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.7,
+      "rationale": "The comprehensive reporting in periodicals provided structured, timely accounts of events that shaped the compilation and narrative style of later historical works, as seen in the overlap of military and diplomatic content.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2079,
+      "temporal_check": "vetoed",
+      "year_min_source": 1668,
+      "year_min_target": 1631
+    },
+    {
+      "pair_id": "21x48",
+      "source": "periodical-news-reporting",
+      "target": "newspaper-issue-compilation",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.625,
+      "rationale": "The comprehensive reporting style of periodical news reporting, as seen in the Hamburgischer unparteiischer Korrespondent, shaped the content and structure of later regional compilations like the St. Galler Volksblatt, which similarly cover politics, economy, and society.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0853,
+      "temporal_check": "vetoed",
+      "year_min_source": 1668,
+      "year_min_target": 1659
+    },
+    {
+      "pair_id": "31x32",
+      "source": "classical-heritage",
+      "target": "theater-and-society",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Classical Greek themes and models (e.g., Iphigenia, Aristotle's Athens) provided dramatic material and intellectual frameworks that shaped the development and debates of modern theater, as seen in works like the Hamburgische Dramaturgie and Wilhelm Meister.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1174,
+      "temporal_check": "vetoed",
+      "year_min_source": 1697,
+      "year_min_target": 1659
+    },
+    {
+      "pair_id": "32x68",
+      "source": "classical-heritage",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The humanistic educational tradition, rooted in classical heritage, directly informed debates on educational reform and governance structures in the 19th century, as seen in the comparison of humanism and philanthropy in the Education and Governance theme.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1226,
+      "temporal_check": "vetoed",
+      "year_min_source": 1697,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "38x68",
+      "source": "discourse-on-german-language-and-poetics",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "The discourse on German language and poetics, particularly its emphasis on national identity and cultural cultivation, provided ideological and intellectual foundations that shaped later educational and governmental reforms, though the link is indirect and thematic rather than strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0216,
+      "temporal_check": "vetoed",
+      "year_min_source": 1619,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "40x42",
+      "source": "state-and-warfare-coverage",
+      "target": "regional-historical-accounts",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.65,
+      "rationale": "The state and warfare coverage provides detailed political and military reporting that shapes and informs the broader regional historical accounts, as seen in the shared focus on political and military events in Italy and Poland.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.195,
+      "temporal_check": "vetoed",
+      "year_min_source": 1668,
+      "year_min_target": 1639
+    },
+    {
+      "pair_id": "51x54",
+      "source": "knowledge-systems",
+      "target": "christian-theology",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The knowledge-system works integrate astronomical and introspective knowledge into theological frameworks, shaping how Christian theology was presented and understood, though without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": -0.0133,
+      "temporal_check": "vetoed",
+      "year_min_source": 1610,
+      "year_min_target": 1600
+    },
+    {
+      "pair_id": "51x68",
+      "source": "knowledge-systems",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "Theological and self-knowledge frameworks in knowledge-systems shaped the philosophical foundations of educational thought, but the link is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2408,
+      "temporal_check": "vetoed",
+      "year_min_source": 1610,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "53x68",
+      "source": "patriotic-physical-training",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The organized gymnastics movement contributed pedagogical arguments and institutional models that shaped broader debates on education and state administration, without strictly causing them.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2102,
+      "temporal_check": "vetoed",
+      "year_min_source": 1660,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "56x68",
+      "source": "moral-instruction-works",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "Moral instruction works provided practical ethical content and pedagogical approaches that shaped later systematic educational theory and administration, though they are distinct genres with different scopes.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.5539,
+      "temporal_check": "vetoed",
+      "year_min_source": 1634,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "59x68",
+      "source": "theoretical-psychology-of-mind-and-soul",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Theoretical psychology's systematic account of mental faculties and development shaped pedagogical and administrative thinking about education, as seen in works linking psychological principles to educational reform and governance.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.115,
+      "temporal_check": "vetoed",
+      "year_min_source": 1683,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "61x68",
+      "source": "systematic-philosophy",
+      "target": "education-and-governance",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "Systematic philosophical frameworks, especially logic and epistemology, shaped the theoretical foundations and reform debates of educational systems, as seen in the critique of Hegel's logic informing educational theory and the call for systematic approaches in education administration.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.1296,
+      "temporal_check": "vetoed",
+      "year_min_source": 1691,
+      "year_min_target": 1556
+    },
+    {
+      "pair_id": "64x65",
+      "source": "technical-handbooks",
+      "target": "metallurgy-and-technical-processes",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Technical handbooks on artillery and fortification include practical instructions for metalworking and chemical processes (e.g., saltpeter, powder, projectile production) that overlap with and inform metallurgical and technical procedures, though the handbooks are not the sole cause of those processes.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0675,
+      "temporal_check": "vetoed",
+      "year_min_source": 1605,
+      "year_min_target": 1603
+    },
+    {
+      "pair_id": "66x67",
+      "source": "church-state-relations",
+      "target": "doctrinal-critique",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Church-state conflicts and the Reformation created a context of religious polemic, but doctrinal critiques like those against Zinzendorf are shaped by but not strictly caused by those broader political-religious dynamics.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0626,
+      "temporal_check": "vetoed",
+      "year_min_source": 1652,
+      "year_min_target": 1620
+    }
+  ],
+  "edges": [
+    {
+      "pair_id": "4x40",
+      "source": "periodical-survey-of-events",
+      "target": "state-and-warfare-coverage",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The periodical survey's broad compilation of political and military reports provides raw material and framing that shapes the thematic cluster of state and warfare coverage, without strictly causing it.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.1574,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1668
+    },
+    {
+      "pair_id": "4x42",
+      "source": "periodical-survey-of-events",
+      "target": "regional-historical-accounts",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The broad contemporary reporting in periodical surveys provided raw material and a model for later regional historical accounts, which synthesize and analyze such events.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.075,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1639
+    },
+    {
+      "pair_id": "7x27",
+      "source": "women-in-society",
+      "target": "love-as-a-literary-theme",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "The works on women's societal roles, such as the Frauenzimmer-Lexikon and the analysis of moral challenges, provide a social context that shapes the literary exploration of love, as seen in the love poetry collections, without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2128,
+      "temporal_check": "passed",
+      "year_min_source": 1616,
+      "year_min_target": 1650
+    },
+    {
+      "pair_id": "8x11",
+      "source": "family-and-class-conflicts",
+      "target": "letter-based-forced-marriage-tale",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The theme of family and class conflicts, as seen in aristocratic power struggles and marriage intrigues in works like 'Problematische Naturen' and 'Die Erbschleicher', provides a thematic backdrop that shapes the narrative of forced marriage and familial pressure in the epistolary 'Clarissa' novels, though no direct causal link is evidenced.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2648,
+      "temporal_check": "passed",
+      "year_min_source": 1665,
+      "year_min_target": 1748
+    },
+    {
+      "pair_id": "12x40",
+      "source": "legislative-debate-documentation",
+      "target": "state-and-warfare-coverage",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The documentation of parliamentary debates provided a foundational source of political and military reporting that shaped the thematic coverage of state and warfare in periodicals, as seen in the shared inclusion of parliamentary proceedings and military reports in representative passages.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1492,
+      "temporal_check": "passed",
+      "year_min_source": 1652,
+      "year_min_target": 1668
+    },
+    {
+      "pair_id": "16x35",
+      "source": "diplomatic-military-chronicles",
+      "target": "asian-area-studies",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "Diplomatic-military chronicles provided systematic reports on foreign regions and missions, which served as an informational foundation for the development of scholarly Asian area studies built on travel accounts and diplomatic expeditions.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1607,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1696
+    },
+    {
+      "pair_id": "16x44",
+      "source": "diplomatic-military-chronicles",
+      "target": "urban-gazette-compilation",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.65,
+      "rationale": "The diplomatic-military chronicles provided international news content that was incorporated into urban gazettes alongside local announcements, influencing the genre's scope.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": -0.0027,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1669
+    },
+    {
+      "pair_id": "16x48",
+      "source": "diplomatic-military-chronicles",
+      "target": "newspaper-issue-compilation",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The early diplomatic-military chronicles, as exemplified by the Post-Zeitungen, represent a foundational genre of periodical news reporting that shaped the later practice of compiling regional newspaper issues like the St. Galler Volksblatt.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0694,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1659
+    },
+    {
+      "pair_id": "16x50",
+      "source": "diplomatic-military-chronicles",
+      "target": "mainzer-journal-reportage",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.675,
+      "rationale": "The established genre of diplomatic-military chronicles provided a model and framework for the Mainzer Journal's reporting on political and military events during 1848/49, though the latter's revolutionary context and newspaper format mark a distinct development rather than a direct causal product.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.0826,
+      "temporal_check": "passed",
+      "year_min_source": 1601,
+      "year_min_target": 1673
+    },
+    {
+      "pair_id": "19x46",
+      "source": "travel-narrative",
+      "target": "historical-events-and-observations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Travel narratives provide firsthand observations of places and events that feed into broader historical compilations, shaping how historical events and social conditions are recorded and interpreted.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1884,
+      "temporal_check": "passed",
+      "year_min_source": 1609,
+      "year_min_target": 1631
+    },
+    {
+      "pair_id": "21x40",
+      "source": "periodical-news-reporting",
+      "target": "state-and-warfare-coverage",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Periodical news reporting provided the format and audience for detailed state and warfare coverage, shaping its presentation without strictly causing it.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.375,
+      "temporal_check": "passed",
+      "year_min_source": 1668,
+      "year_min_target": 1668
+    },
+    {
+      "pair_id": "21x44",
+      "source": "periodical-news-reporting",
+      "target": "urban-gazette-compilation",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.7,
+      "rationale": "The general practice of periodical news reporting shaped the format and content of urban gazettes, which combined international news with local announcements, as seen in the Hamburgischer Korrespondent titles.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.085,
+      "temporal_check": "passed",
+      "year_min_source": 1668,
+      "year_min_target": 1669
+    },
+    {
+      "pair_id": "22x42",
+      "source": "news-digest",
+      "target": "regional-historical-accounts",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.7,
+      "rationale": "The Neue Rheinische Zeitung news digest is explicitly used as a primary source for compiling regional historical accounts, as shown in the passage that summarizes its contents for historical analysis.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2369,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1639
+    },
+    {
+      "pair_id": "22x46",
+      "source": "news-digest",
+      "target": "historical-events-and-observations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The news digest compiles current political and military reports, which provides raw material that shapes later historical compilations and observations without strict causation.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence"
+      ],
+      "cosine": 0.0818,
+      "temporal_check": "passed",
+      "year_min_source": 1627,
+      "year_min_target": 1631
+    },
+    {
+      "pair_id": "23x24",
+      "source": "earth-and-cosmos",
+      "target": "physical-sciences",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.55,
+      "rationale": "Early cosmological and geological investigations provided observational and conceptual foundations that shaped later systematic physical science, but the link is indirect and not strictly causal.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.2185,
+      "temporal_check": "passed",
+      "year_min_source": 1631,
+      "year_min_target": 1744
+    },
+    {
+      "pair_id": "25x64",
+      "source": "systematic-treatises",
+      "target": "technical-handbooks",
+      "relation": "PRECONDITION_OF",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.717,
+      "rationale": "Systematic mathematical treatises provided the structured theoretical foundations and algebraic/geometric methods that technical handbooks on artillery, fortification, and mechanics then applied to practical engineering and military problems.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": -0.0054,
+      "temporal_check": "passed",
+      "year_min_source": 1603,
+      "year_min_target": 1605
+    },
+    {
+      "pair_id": "34x35",
+      "source": "royal-and-state-activities",
+      "target": "asian-area-studies",
+      "relation": "INFLUENCES",
+      "agreement_score": 1.0,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Royal and state diplomatic and military expeditions, such as the Prussian East Asia expedition, generated the official reports and travel accounts that formed the basis of Asian area studies scholarship.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.2833,
+      "temporal_check": "passed",
+      "year_min_source": 1673,
+      "year_min_target": 1696
+    },
+    {
+      "pair_id": "51x56",
+      "source": "knowledge-systems",
+      "target": "moral-instruction-works",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.55,
+      "rationale": "Theological and self-knowledge frameworks in knowledge-systems works provide conceptual foundations that shape the ethical and practical guidance in moral instruction works, though the link is indirect and genre-specific.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "within_parent"
+      ],
+      "cosine": 0.2654,
+      "temporal_check": "passed",
+      "year_min_source": 1610,
+      "year_min_target": 1634
+    },
+    {
+      "pair_id": "51x59",
+      "source": "knowledge-systems",
+      "target": "theoretical-psychology-of-mind-and-soul",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "The theological and introspective knowledge systems of the earlier corpus, emphasizing self-knowledge and the distinction between natural and supernatural wisdom, provided conceptual frameworks that shaped the later systematic theorizing of the mind and soul in German psychology.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2935,
+      "temporal_check": "passed",
+      "year_min_source": 1610,
+      "year_min_target": 1683
+    },
+    {
+      "pair_id": "54x55",
+      "source": "christian-theology",
+      "target": "moral-and-religious-instruction",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.75,
+      "rationale": "Christian theological doctrines and catechetical teachings provide the doctrinal framework and biblical content that shape and inform the moral and religious instruction found in works like the Judas tracts.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "within_parent"
+      ],
+      "cosine": 0.1436,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1616
+    },
+    {
+      "pair_id": "54x66",
+      "source": "christian-theology",
+      "target": "church-state-relations",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.6,
+      "rationale": "Christian theological doctrines and disputes, as seen in catechetical and exegetical works, shaped the religious and political conflicts between church and state during the Reformation era.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.3678,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1652
+    },
+    {
+      "pair_id": "54x67",
+      "source": "christian-theology",
+      "target": "doctrinal-critique",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 0.6667,
+      "n_samples": 3,
+      "confidence": 0.65,
+      "rationale": "Christian theological orthodoxy, especially Lutheran doctrine, provides the normative framework that doctrinal critique defends, shaping its arguments and targets without strictly causing the critique.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "cross_domain"
+      ],
+      "cosine": 0.2003,
+      "temporal_check": "passed",
+      "year_min_source": 1600,
+      "year_min_target": 1620
+    },
+    {
+      "pair_id": "55x60",
+      "source": "moral-and-religious-instruction",
+      "target": "criminality-and-legal-systems",
+      "relation": "INFLUENCES",
+      "agreement_score": 0.6667,
+      "direction_stability": 1.0,
+      "n_samples": 3,
+      "confidence": 0.575,
+      "rationale": "Moral-religious works like Judas der Erz-Schelm frame sin, divine punishment, and moral failings in ways that shaped societal perceptions of crime and deviance, influencing how criminality was understood and represented in legal and social discourse.",
+      "asserted_by": "deepseek-ai/DeepSeek-V4-Flash",
+      "confirmed_by": "gptoss",
+      "strata": [
+        "category_cooccurrence",
+        "cross_domain"
+      ],
+      "cosine": 0.1344,
+      "temporal_check": "passed",
+      "year_min_source": 1616,
+      "year_min_target": 1616
+    }
+  ]
+}

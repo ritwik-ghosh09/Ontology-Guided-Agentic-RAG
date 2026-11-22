@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nordischermercurius0022_1673.md#1",
+  "file": "dta_corpus/Zeitung/politik/nn_nordischermercurius0022_1673.md",
+  "title": "Deutschland und Ungarn: Militärische und politische Ereignisse im mitteleuropäischen Raum",
+  "author": null,
+  "year": 1673,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "historical-events-and-observations__2_current-events",
+  "chunk_summary": "Turenne marschiert nach Kassel, während kaiserlicher Resident von der osmanischen Pforte zurückkehrt",
+  "text": "Hofe für eine Traurigkeit errege/ können alle Christliche Herzen leichtlich gedenken. Es klopft der bloße Tod auch an der Kaiser Häuser/ Fällt auch die Stämme' und Reiser. Für wenig Tagen ist der Herr Caßa Nova gewesener Käyserl. Resident an der Ottomannisschen Pforten allhier wider angekommen/ was er von dem türkischen Zustande mitgebracht hat/ ist noch nicht zuvernehmen. Aus Ungarn ist über das vorige nichts eingekommen. Vom Unter Reyne vom 19. März. Der Frantz. Herr Feld-Marschall de Turenne hat sich/ wie man von Soest vernimmt/ mit einer starken Svite zu der Frauen Land-Gräfin nach Kassel begeben/ indessen steht seine Armee noch auf wenig Stunden von Soest/ und macht eine Mine neben den Chur-Cöllen- und Münsterrischen Lippstadt zu belagern/ weilen die darin Liegende Chur-Brandenb. Gvarnison denen Chur-Cöllnischen offenen Plätzen und Dörfern große Feindseligkeiten erweiset. Der Herr General Major Rabenhaupt/ welcher sich auch sehr verstärkt/ lässt seine Tropen aus Coverten auch weit in die Münsterische Grenzen auslaufen/"
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_postzeitung0027_1673.md#4",
+  "file": "dta_corpus/Zeitung/politik/nn_postzeitung0027_1673.md",
+  "title": "Ordinari Postzeitung – Kriegsberichte zu Feldzügen, Seeschlachten und Belagerungen im 17. Jahrhundert",
+  "author": null,
+  "year": 1673,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "historical-events-and-observations__5_seventeenth-century-conflict-narratives",
+  "chunk_summary": "Seetreffen: Niederländischer Sieg, französische Rückzüge und königliche Beschwerden",
+  "text": "Francken/ vom 22. Juni. Man hat vermeint bei heutiger Post von jüngstegedachtem See- Treffen sonderliche Particularia zu vernehmen/ so beschichte jedoch dessen keine andere Meldung/ als daß die Holländer/ wie mit voriger ordinari berichtet/ victorisiret/ hingegen sich die Engel. und Frantzös. Schiff gegen ihren Grenzen retirieret haben Der König in Frankreich/ welcher vor seine Person das Quartier zu Tongern/ braucht vor Mostrich/ woselbst unterschiedliche Verräter entdecket/ und wie man schreibt/ bereits auf die Wälle gehenkt worden/ großen Ernst/ solle doch bis dato mehr davor verlieren als gewinnen/ Maßen unter anderen der Gouvernator von Charleroy, so der König sehr beklagt/ neben schienen hohen Offizieren mehr geblieben/ desgleichen sollen die Franzosen vor Neuen- Schließe/ in ihren darauf gehabten Anschlag/ abermals ziemlich eingebüßt haben; Der Touraine/ so jüngsten zu Korbach erwartet worden/ ist von Ham und Soest/ welche beide Orte von Lippstadt aus mit Chur- Brandenb. Völkern besetzt werden sollen/ aufgebrochen/"
+ }
+]

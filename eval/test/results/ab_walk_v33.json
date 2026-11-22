@@ -1,0 +1,201 @@
+{
+ "summary": {
+  "n": 12,
+  "mean_jaccard_v32_v33": 0.382,
+  "mean_jaccard_v32_weights_only": 0.375,
+  "neighbour_files_top30_v32": 1.5,
+  "neighbour_files_top30_v33": 0.08,
+  "parents_reached_v32": 1.58,
+  "parents_reached_v33": 1.33,
+  "beta_branch_files_top30_v33": 0
+ },
+ "rows": [
+  {
+   "id": "causes:political-newspaper",
+   "dir": "causes",
+   "jacc_32_33": 0.22448979591836735,
+   "jacc_32_w": 0.22448979591836735,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "royal-and-state-activities"
+   ],
+   "reached_33": [
+    "royal-and-state-activities"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "causes:church-state-relations",
+   "dir": "causes",
+   "jacc_32_33": 0.36363636363636365,
+   "jacc_32_w": 0.36363636363636365,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "christian-theology"
+   ],
+   "reached_33": [
+    "christian-theology"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "causes:human-longing-and-adversity",
+   "dir": "causes",
+   "jacc_32_33": 0.30434782608695654,
+   "jacc_32_w": 0.2765957446808511,
+   "nbr_32": 5,
+   "nbr_33": 0,
+   "reached_32": [
+    "horticulture-and-agriculture",
+    "village-social-dynamics"
+   ],
+   "reached_33": [],
+   "beta_33": 0
+  },
+  {
+   "id": "causes:regional-historical-accounts",
+   "dir": "causes",
+   "jacc_32_33": 0.09090909090909091,
+   "jacc_32_w": 0.09090909090909091,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "diplomatic-military-chronicles",
+    "news-digest",
+    "periodical-survey-of-events"
+   ],
+   "reached_33": [
+    "diplomatic-military-chronicles",
+    "news-digest",
+    "periodical-survey-of-events"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "preconditions:village-social-dynamics",
+   "dir": "preconditions",
+   "jacc_32_33": 0.2765957446808511,
+   "jacc_32_w": 0.25,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [],
+   "reached_33": [],
+   "beta_33": 0
+  },
+  {
+   "id": "preconditions:doctrinal-critique",
+   "dir": "preconditions",
+   "jacc_32_33": 0.9666666666666667,
+   "jacc_32_w": 1.0,
+   "nbr_32": 1,
+   "nbr_33": 0,
+   "reached_32": [
+    "christian-theology"
+   ],
+   "reached_33": [],
+   "beta_33": 0
+  },
+  {
+   "id": "preconditions:construction-and-technology",
+   "dir": "preconditions",
+   "jacc_32_33": 0.2765957446808511,
+   "jacc_32_w": 0.30434782608695654,
+   "nbr_32": 12,
+   "nbr_33": 1,
+   "reached_32": [
+    "metallurgy-and-technical-processes"
+   ],
+   "reached_33": [
+    "metallurgy-and-technical-processes",
+    "technical-handbooks"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "preconditions:economic-history",
+   "dir": "preconditions",
+   "jacc_32_33": 0.36363636363636365,
+   "jacc_32_w": 0.36363636363636365,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "municipal-journalism-record",
+    "news-digest",
+    "newspaper-issue-compilation"
+   ],
+   "reached_33": [
+    "municipal-journalism-record",
+    "news-digest",
+    "newspaper-issue-compilation"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "effects:christian-theology",
+   "dir": "effects",
+   "jacc_32_33": 0.6216216216216216,
+   "jacc_32_w": 0.5384615384615384,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "doctrinal-critique",
+    "moral-and-religious-instruction"
+   ],
+   "reached_33": [
+    "moral-and-religious-instruction"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "effects:horticulture-and-agriculture",
+   "dir": "effects",
+   "jacc_32_33": 0.3333333333333333,
+   "jacc_32_w": 0.3333333333333333,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "human-longing-and-adversity",
+    "village-social-dynamics"
+   ],
+   "reached_33": [
+    "village-social-dynamics"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "effects:royal-and-state-activities",
+   "dir": "effects",
+   "jacc_32_33": 0.3953488372093023,
+   "jacc_32_w": 0.3953488372093023,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "asian-area-studies",
+    "political-newspaper"
+   ],
+   "reached_33": [
+    "asian-area-studies",
+    "political-newspaper"
+   ],
+   "beta_33": 0
+  },
+  {
+   "id": "effects:metallurgy-and-technical-processes",
+   "dir": "effects",
+   "jacc_32_33": 0.36363636363636365,
+   "jacc_32_w": 0.36363636363636365,
+   "nbr_32": 0,
+   "nbr_33": 0,
+   "reached_32": [
+    "construction-and-technology"
+   ],
+   "reached_33": [
+    "construction-and-technology",
+    "public-health"
+   ],
+   "beta_33": 0
+  }
+ ]
+}

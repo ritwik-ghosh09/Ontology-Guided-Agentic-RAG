@@ -1,0 +1,306 @@
+{
+  "judge": "claude-opus-5-5",
+  "written": "2026-10-18",
+  "directive": "Some parent nodes like \"Systematic Philosophy\" does not show its subsumed child nodes. Inspect on other existing parent nodes with no has_subtheme children and fix them",
+  "method": "Claude read review.md (every member's description, topics and L1 HDBSCAN placement, the co-association and whitened cosine matrices), proposed sub-themes from the definitions and the members, checked them against the cosine structure (average linkage, silhouette, the split's rank among all splits of the same sizes) and chose each German label with the mDeBERTa entailment of the members in view (the C4 gate). No external LLM call.",
+  "parents": {
+    "systematic-philosophy": {
+      "rationale": "The six L1 runs keep all twelve works in one cluster (co-association 0.67-1.0 between every two members), so HDBSCAN offers no sub-structure. The parent definition names knowledge, logic and metaphysics, and the works divide along that line: treatises on logic and the first concepts, and inquiries into the conditions and limits of knowledge. The split is checked against the whitened cosine structure with the exact test over all 7 + 5 splits.",
+      "children": [
+        {
+          "concept": "Logic and Ontology",
+          "definition": "Systematic treatises on the forms and laws of thought and on the first concepts of being, from the early Enlightenment doctrine of reason and Lambert's organon and architectonic through Hegel's Science of Logic to the late-nineteenth-century logic of sense and reference.",
+          "alternatives": ["Doctrine of Reason", "Science of Logic", "Logic and Metaphysics"],
+          "concept_de": "Logik und Ontologie",
+          "definition_de": "Systematische Abhandlungen über die Formen und Gesetze des Denkens und über die ersten Begriffe des Seienden – von der Vernunftlehre der Frühaufklärung und Lamberts Organon und Architektonik über Hegels Wissenschaft der Logik bis zur Logik von Sinn und Bedeutung am Ende des 19. Jahrhunderts.",
+          "alternatives_de": ["Vernunftlehre", "Wissenschaft der Logik", "Logik und Metaphysik"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Wissenschaft/philosophie/frege_sinn_1892.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik0101_1812.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik0102_1813.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_logik02_1816.md",
+            "dta_corpus/Wissenschaft/philosophie/lambert_architectonic01_1771.md",
+            "dta_corpus/Wissenschaft/philosophie/lambert_organon01_1764.md",
+            "dta_corpus/Wissenschaft/philosophie/thomasius_ausuebungvernunfftlehre_1691.md"
+          ],
+          "rationale": "Seven works whose subject is logic itself or the doctrine of first concepts: the Ausübung der Vernunftlehre (1691), Lambert's Neues Organon (1764) and Anlage zur Architektonik (1771), the three parts of Hegel's Wissenschaft der Logik (1812, 1813, 1816) and the 1892 Zeitschrift für Philosophie und philosophische Kritik volume with Frege's 'Über Sinn und Bedeutung'. The two Lambert works are each other's nearest members (0.62); next to them both is Hegel's subjective logic (0.57, 0.59), which is also the nearest member to the Zeitschrift volume (0.53)."
+        },
+        {
+          "concept": "Theory of Knowledge",
+          "definition": "Inquiries into the conditions, origin and limits of knowledge: Kant's critique of pure reason, Fichte's doctrine of science, Hegel's phenomenology of consciousness, and the nineteenth-century return to epistemology and its limits.",
+          "alternatives": ["Critique of Knowledge", "Epistemology", "Critical Philosophy"],
+          "concept_de": "Erkenntnistheorie",
+          "definition_de": "Untersuchungen über die Bedingungen, den Ursprung und die Grenzen der Erkenntnis: Kants Kritik der reinen Vernunft, Fichtes Wissenschaftslehre, Hegels Phänomenologie des Bewusstseins und die Rückkehr zur Erkenntnistheorie und zu ihren Grenzen im 19. Jahrhundert.",
+          "alternatives_de": ["Erkenntniskritik", "Theorie der Erkenntnis", "Kritische Philosophie"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Wissenschaft/philosophie/dubois_naturerkennen_1872.md",
+            "dta_corpus/Wissenschaft/philosophie/fichte_wissenschaftslehre_1794.md",
+            "dta_corpus/Wissenschaft/philosophie/hegel_phaenomenologie_1807.md",
+            "dta_corpus/Wissenschaft/philosophie/kant_rvernunft_1781.md",
+            "dta_corpus/Wissenschaft/philosophie/zeller_erkenntnistheorie_1862.md"
+          ],
+          "rationale": "Five works that ask how knowledge is possible and where it ends: the Kritik der reinen Vernunft, Fichte's Begriff der Wissenschaftslehre (the first principle of all knowledge), the Phänomenologie des Geistes (consciousness on its way to knowledge), Zeller's 1862 lecture that called for a return to Kant as Erkenntnistheorie, and Du Bois-Reymond's Grenzen des Naturerkennens. Kant and Du Bois-Reymond (0.47) and Fichte and Zeller (0.56) are the strongest links of their members outside Hegel's Logic."
+        }
+      ],
+      "unassigned": {}
+    },
+    "construction-and-technology": {
+      "rationale": "A mixed parent (mean member cosine 0.09) whose members the L1 runs leave as noise or spread over technical-handbooks, metallurgy and education clusters, so HDBSCAN offers no sub-structure. Eight works are about building or engineering and split along that line; four belong to other subjects and stay with the parent alone (4 of 12, below the 40 % ceiling).",
+      "children": [
+        {
+          "concept": "Architecture and Building",
+          "definition": "Building practice and the architectural profession in nineteenth-century Prussia and the German Empire: masonry handbooks, the construction of the Reichstag building, the reform of state building administration and the training of architects at the polytechnic.",
+          "alternatives": ["Building Construction", "Architectural Profession", "Public Building"],
+          "concept_de": "Architektur und Bauwesen",
+          "definition_de": "Baupraxis und Architektenstand in Preußen und im Kaiserreich des 19. Jahrhunderts: Handbücher des Maurerhandwerks, der Bau des Reichstagsgebäudes, die Reform der staatlichen Bauverwaltung und die Ausbildung der Architekten am Polytechnikum.",
+          "alternatives_de": ["Hochbau", "Architektenstand", "Öffentliches Bauwesen"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md",
+            "dta_corpus/Gebrauchsliteratur/architektur/rapsilber_reichstagsgebaeude_1895.md",
+            "dta_corpus/Gebrauchsliteratur/architektur/raschdorff_hochbau_1880.md",
+            "dta_corpus/Gebrauchsliteratur/erziehung/hobrecht_polytechnikum_1878.md"
+          ],
+          "rationale": "Der praktische Maurer (1847), the history of the Reichstag building (1895), the critique of Prussian state building (1880) and the Architekten-Verein lecture on the training of architects (1878) are all about building and the building profession. Their mutual cosines (0.17-0.34) include the parent's strongest links among building works; the L1 runs never put two of them in one cluster."
+        },
+        {
+          "concept": "Engineering and Technical Inventions",
+          "definition": "Mechanical technology and engineering from the seventeenth to the nineteenth century: the systematic technology of crafts and manufactures, hydraulic devices for fire-fighting and rescue, and the iron and steel technology of the industrial age.",
+          "alternatives": ["Technology", "Mechanical Inventions", "Industrial Technology"],
+          "concept_de": "Ingenieurtechnik und technische Erfindungen",
+          "definition_de": "Mechanische Technologie und Ingenieurwesen vom 17. bis zum 19. Jahrhundert: die systematische Technologie der Handwerke und Manufakturen, hydraulische Vorrichtungen für Brandbekämpfung und Rettung sowie die Eisen- und Stahltechnik des Industriezeitalters.",
+          "alternatives_de": ["Technologie", "Mechanische Erfindungen", "Industrietechnik"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md",
+            "dta_corpus/Gebrauchsliteratur/technik/bachstrom_schwimmen_1742.md",
+            "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md",
+            "dta_corpus/Gebrauchsliteratur/technik/weigel_wasserkunst_1672.md"
+          ],
+          "rationale": "Two pairs that share the engineering subject: Beckmann's Technologie (1777) and the survey of iron and steel technology (1900) (cosine 0.36; both join technical-handbooks or metallurgy clusters in the L1 runs), and the Wasserkunst for fire-fighting (1672) and the cork swimming apparatus for rescue (1742) (0.41, the parent's strongest pair). The cosine ranks a mixed split (Maurer, Polytechnikum, Technologie, iron and steel vs. Reichstag, Hochbau, swimming apparatus, Wasserkunst) marginally higher (0.227 vs 0.220 within-child cosine); it joins no common subject, so the subject split is kept."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Gebrauchsliteratur/chronik/birken_friedensvergleich_1652.md": "A 1652 festival chronicle of the peace celebrations (the Teutonie allegory): neither building nor technology. HDBSCAN noise in all six runs; cosine at most 0.20 to every member.",
+        "dta_corpus/Gebrauchsliteratur/chronik/herbart_goettingen_1842.md": "Herbart on the Göttingen protest of 1837 and academic freedom: university politics. It shares a cluster with the polytechnic lecture in 6 of 6 runs, but always inside education-and-governance clusters; its cosine to the building works is at most 0.19.",
+        "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/poersch_gewerkschaftsbewegung_1897.md": "On the weakness of the German trade-union movement: labour economics. The L1 runs put it with economic-history files; cosine at most 0.20 to every member.",
+        "dta_corpus/Gebrauchsliteratur/kunstlehre/nn_cartel_1678.md": "The announcement of a 1678 court masquerade in Dresden: court festivity. The one run that clusters it puts it with royal-and-state-activities; cosine at most 0.17 to every member."
+      }
+    },
+    "political-news-compilations": {
+      "rationale": "Twenty-two newspaper issues, seventeen of them from the Neue Rheinische Zeitung 1848/49. The L1 runs separate an election core (co-clustered in 6 of 6 runs) from a legislation and party group (5-6 of 6 runs, with legislative-debate files); the remaining issues are HDBSCAN noise and join by content. Every issue is assigned.",
+      "children": [
+        {
+          "concept": "Election Reports",
+          "definition": "Newspaper reporting of elections: results by district, the conduct and manipulation of the polls and the controversies over the franchise, chiefly the Prussian and German elections of January and February 1849 in the Neue Rheinische Zeitung, and the Austrian elections of 1907.",
+          "alternatives": ["Election Results", "Electoral Reporting", "Franchise Debates"],
+          "concept_de": "Wahlberichte",
+          "definition_de": "Zeitungsberichterstattung über Wahlen: Ergebnisse nach Bezirken, Ablauf und Manipulation der Wahlen und die Auseinandersetzungen um das Wahlrecht, vor allem die preußischen und deutschen Wahlen vom Januar und Februar 1849 in der Neuen Rheinischen Zeitung sowie die österreichischen Wahlen von 1907.",
+          "alternatives_de": ["Wahlergebnisse", "Wahlberichterstattung", "Wahlrechtsdebatten"],
+          "basis": "hdbscan+content",
+          "members": [
+            "dta_corpus/Zeitung/politik/nn_nrhz206_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz204b_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz207i_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz218_1849.md",
+            "dta_corpus/Zeitung/vermischtes/nn_czernowitzer933_1907.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz175_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz205_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz209_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz215_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz222_1849.md",
+            "dta_corpus/Zeitung/vermischtes/nn_nrhz213b_1849.md"
+          ],
+          "rationale": "The HDBSCAN core of the parent: nrhz204b, 206, 207i, 215, 218, 222 and the Czernowitzer 1907 issue share a cluster in 6 of 6 runs, nrhz175 in 5; nrhz205, 209 and 213b join them in 2-3 runs. All eleven descriptions lead with election results, election manipulation or franchise debates (NLI 'Wahlberichte' at least 0.89 on every member)."
+        },
+        {
+          "concept": "Legislation and Party Politics",
+          "definition": "Reporting on parliaments, laws and parties: constitutional articles and amendments, debates on press, assembly and electoral law and on taxation, and the conflicts between democratic, liberal, conservative and Christian parties, from the assemblies of 1848/49 to the Austrian parliament of the 1890s.",
+          "alternatives": ["Parliamentary Debates", "Party Conflicts", "Constitutional Legislation"],
+          "concept_de": "Gesetzgebung und Parteien",
+          "definition_de": "Berichterstattung über Parlamente, Gesetze und Parteien: Verfassungsartikel und Amendements, Debatten über Presse-, Versammlungs- und Wahlrecht und über Steuern sowie die Konflikte zwischen demokratischen, liberalen, konservativen und christlichen Parteien, von den Versammlungen 1848/49 bis zum österreichischen Parlament der 1890er-Jahre.",
+          "alternatives_de": ["Parlamentsdebatten", "Parteienstreit", "Verfassungsgesetzgebung"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Zeitung/politik/nn_nrhz099b_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz207ii_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz221b_1849.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz245_1849.md",
+            "dta_corpus/Zeitung/politik/nn_bayerische121_1850.md",
+            "dta_corpus/Zeitung/politik/nn_bayerische275_1850.md",
+            "dta_corpus/Zeitung/vermischtes/nn_maehrisches266_1892.md",
+            "dta_corpus/Zeitung/politik/nn_reichspost280_1894.md"
+          ],
+          "rationale": "nrhz207ii, nrhz221b and the Reichspost 1894 issue share a cluster in 5-6 of 6 runs, with legislative-debate and topical-news files rather than with the election core; nrhz245 joins them in 3 runs and the first Bayerische Presse issue in 1. The second Bayerische Presse issue (cosine 0.40 to the first) and nrhz099b (constitutional articles, the new electoral law) are HDBSCAN noise in all six runs, the Mährisches Tagblatt 1892 in five (in the sixth it joins legislative-debate files); they join by content. Every description leads with laws, parliamentary sessions or party conflict (NLI 'Gesetzgebung und Parteien' at least 0.88 on seven of eight members)."
+        },
+        {
+          "concept": "Democracy and Revolution",
+          "definition": "The democratic movement of 1848/49 in the Neue Rheinische Zeitung: press censorship and political trials, democratic and workers' protests, calls for revolutionary action and for a permanent pre-parliament.",
+          "alternatives": ["Democratic Movement", "Revolutionary Agitation", "Political Persecution"],
+          "concept_de": "Demokratie und Revolution",
+          "definition_de": "Die demokratische Bewegung von 1848/49 in der Neuen Rheinischen Zeitung: Pressezensur und politische Prozesse, Proteste von Demokraten und Arbeitern, Aufrufe zur revolutionären Tat und zu einem dauernden Vorparlament.",
+          "alternatives_de": ["Demokratische Bewegung", "Revolutionäre Agitation", "Politische Verfolgung"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Zeitung/politik/nn_nrhz050_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz116b_1848.md",
+            "dta_corpus/Zeitung/politik/nn_nrhz226_1849.md"
+          ],
+          "rationale": "Three NRZ issues that the L1 runs leave as noise (nrhz050 and nrhz226 in all six, nrhz116b in four; twice it joins local-news files) and that centre on the movement rather than on votes or laws: nrhz050 (censorship, trials, dissolved student associations), nrhz116b (protests of Düsseldorf democrats and workers, calls for revolutionary action) and the carnival issue nrhz226 (the trial against Marx, workers' risings against the electoral law). nrhz116b's nearest member is nrhz050 (0.47); NLI 'Demokratie und Revolution' at least 0.78 on all three."
+        }
+      ],
+      "unassigned": {}
+    },
+    "patriotic-physical-training": {
+      "rationale": "Two sub-themes: the gymnastics movement (an HDBSCAN core) and the education of the young nobleman in courtly conduct, the knightly exercises and riding. Falke's two costume volumes form a coherent pair but are too few for a child, and Pfleiderer's political pamphlet is unrelated; the three stay with the parent alone (3 of 11).",
+      "children": [
+        {
+          "concept": "Gymnastics and Physical Exercise",
+          "definition": "The practice and organisation of gymnastic exercise: Jahn's Deutsche Turnkunst and the Jahrbücher der deutschen Turnkunst on exercises, apparatus, gymnastics clubs and their national-educational purpose, with a seventeenth-century vaulting manual as an early form of apparatus exercise.",
+          "alternatives": ["German Turnkunst", "Gymnastics Movement", "Apparatus Gymnastics"],
+          "concept_de": "Turnen und Leibesübungen",
+          "definition_de": "Praxis und Organisation des Turnens: Jahns Deutsche Turnkunst und die Jahrbücher der deutschen Turnkunst über Übungen, Geräte, Turnvereine und ihren nationalerzieherischen Zweck, dazu ein Voltigierhandbuch des 17. Jahrhunderts als frühe Form der Geräteübung.",
+          "alternatives_de": ["Deutsche Turnkunst", "Turnbewegung", "Geräteturnen"],
+          "basis": "hdbscan+content",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/freizeit/jahn_turnkunst_1816.md",
+            "dta_corpus/Gebrauchsliteratur/freizeit/nn_turnkunst01_1843.md",
+            "dta_corpus/Gebrauchsliteratur/freizeit/nn_turnkunst02_1844.md",
+            "dta_corpus/Gebrauchsliteratur/freizeit/pasch_voltesiren_1660.md"
+          ],
+          "rationale": "The four share a cluster in 5 of 6 L1 runs and never with another member of the parent; Jahn and the two Jahrbücher are close in content (cosine 0.82-0.88). The 1660 Voltesire manual joins them in the same runs: vaulting on the horse is the forerunner of Jahn's apparatus exercises."
+        },
+        {
+          "concept": "Cavalier Education",
+          "definition": "The education of the young nobleman as a courtier and horseman: the ceremonial science of court ritual, rank, titles and dress, the lexicon of the knightly exercises (riding, fencing, hunting, dance), and the art of judging, riding and training horses.",
+          "alternatives": ["Knightly Exercises", "Noble Education", "Horsemanship"],
+          "concept_de": "Kavaliersbildung",
+          "definition_de": "Die Erziehung des jungen Adligen zum Hofmann und Reiter: die Ceremonialwissenschaft von Hofritualen, Rang, Titulaturen und Kleidung, das Lexikon der ritterlichen Exerzitien (Reiten, Fechten, Jagen, Tanzen) und die Kunst, Pferde zu beurteilen, zu reiten und auszubilden.",
+          "alternatives_de": ["Ritterliche Exerzitien", "Adelige Erziehung", "Reitkunst"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/ethik/rohr_einleitung_1728.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/trichter_ritterexercitienlexikon_1742.md",
+            "dta_corpus/Gebrauchsliteratur/landwirtschaft/krane_reitpferd_1856.md",
+            "dta_corpus/Gebrauchsliteratur/landwirtschaft/schiller_reitstall_1700.md"
+          ],
+          "rationale": "The Ceremonial-Wissenschaft for the young cavalier (1728), the Lexikon der Ritter-Exercitien (1742) and the two riding manuals (1700, 1856) are about forming the noble horseman. The three equestrian works share a cluster in 3 of 6 runs and the two riding manuals pair at 0.76; Rohr is HDBSCAN noise but nearest to the lexicon and the dressage manual (0.38 each), not to the costume volumes (0.30, 0.21), and average linkage puts him here. NLI 'Kavaliersbildung' at least 0.92 on all four."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Gebrauchsliteratur/gesellschaftslehre/pfleiderer_kosmopolitismus_1874.md": "Pfleiderer's pamphlet on patriotism and cosmopolitanism (1874): political ideology, neither bodily exercise nor courtly education. HDBSCAN noise in all six runs; cosine at most 0.28 to every member.",
+        "dta_corpus/Gebrauchsliteratur/kulturgeschichte/falke_trachten01_1858.md": "Falke's history of German costume, first volume: cultural history of dress. HDBSCAN noise in all six runs; it pairs only with its second volume (0.69), two works are below the three-member minimum of a child, and its closest other member is Rohr (0.30).",
+        "dta_corpus/Gebrauchsliteratur/kulturgeschichte/falke_trachten02_1858.md": "Falke's history of German costume, second volume: as the first volume (0.69 to it); its cosine to every other member is at most 0.22."
+      }
+    },
+    "biographical-reference-works": {
+      "rationale": "Only one sub-theme is supported: the Brümmer lexicon (8 of 11 works). The three early modern works are unrelated to it and to one another (cosine 0.01-0.12 among them) and each belongs to another subject, so they stay with the parent alone. One child is the structure the evidence supports; two v3 parents also have a single child.",
+      "children": [
+        {
+          "concept": "Lives and Works of German Writers",
+          "definition": "Franz Brümmer's biographical lexicon of German poets and prose writers from the beginning of the nineteenth century to the present (1905-1913): short lives, careers and lists of works of writers, journalists, translators and other cultural figures, in alphabetical order.",
+          "alternatives": ["Lexicon of German Poets and Prose Writers", "Biographical Dictionary of Writers", "Writers' Biographies"],
+          "concept_de": "Leben und Werk deutscher Schriftsteller",
+          "definition_de": "Franz Brümmers biographisches Lexikon der deutschen Dichter und Prosaisten vom Beginn des 19. Jahrhunderts bis zur Gegenwart (1905-1913): Kurzbiografien, Lebensläufe und Werkverzeichnisse von Schriftstellern, Journalisten, Übersetzern und anderen Kulturschaffenden in alphabetischer Ordnung.",
+          "alternatives_de": ["Lexikon der deutschen Dichter und Prosaisten", "Schriftstellerlexikon", "Biografien deutscher Schriftsteller"],
+          "basis": "hdbscan+content",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon01_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon02_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon03_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon04_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon05_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon06_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon07_1913.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/bruemmer_lexikon08_1913.md"
+          ],
+          "rationale": "The eight Brümmer volumes share a cluster in 6 of 6 L1 runs, in clusters of their own, with cosines 0.52-0.87 among them; NLI 'Leben und Werk deutscher Schriftsteller' at least 0.99 on every volume."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Gebrauchsliteratur/andachtsbuch/arends_exter_1708.md": "The life, letters and hymns of the pious child Christlieb Leberecht von Exter (1708): devotional life writing, not a reference work. HDBSCAN noise in all six runs; cosine at most 0.20 to every member, and no second member shares its subject.",
+        "dta_corpus/Gebrauchsliteratur/gedichte/hoffmannswaldau_grabschriften_1662.md": "A hundred verse epitaphs (1662): commemorative poetry. HDBSCAN noise in all six runs; cosine at most 0.24 to every member and 0.01 to the Exter life, so the two form no sub-theme.",
+        "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus11_1678.md": "The index volume to a collection of catechism sermons (1678): a theological register. Three L1 runs put it with christian-theology files; cosine at most 0.28 to every member."
+      }
+    },
+    "domestic-economy": {
+      "rationale": "The L1 runs join the cookbooks and two of the household manuals in one cluster (5-6 of 6 runs), so HDBSCAN does not separate them; the whitened cosine does: average linkage gives exactly the split into cookery and the manuals of the whole house, and it has the highest within-child cosine of all 56 splits into 5 + 3.",
+      "children": [
+        {
+          "concept": "Cookery and Nutrition",
+          "definition": "Cookbooks and the art of eating from the sixteenth to the nineteenth century: recipes for soups, meat, fish, pastries and preserves, cooking as diet and remedy for the sick, and the aesthetics and etiquette of the table.",
+          "alternatives": ["Cookbooks", "Culinary Art", "Kitchen Remedies"],
+          "concept_de": "Küche und Ernährung",
+          "definition_de": "Kochbücher und Esskunst vom 16. bis zum 19. Jahrhundert: Rezepte für Suppen, Fleisch, Fisch, Backwerk und Eingemachtes, Kochen als Diät und Heilmittel für Kranke sowie Ästhetik und Etikette der Tafel.",
+          "alternatives_de": ["Kochbücher", "Kochkunst", "Küchenarznei"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/gastronomie/anthus_esskunst_1838.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/davidis_kochbuch_1849.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/oa_artzneybuch_1688.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/oa_koechin_1706.md",
+            "dta_corpus/Gebrauchsliteratur/gastronomie/wecker_kochbuch_1598.md"
+          ],
+          "rationale": "The health cookbook of 1598, the Koch- und Arzneibuch (1688), Die Curieuse (1706) and Davidis' Praktisches Kochbuch (1849) share a cluster in 6 of 6 runs (cosine 0.58-0.88); the lectures on the art of eating (1838) join them in 2 runs and are closer to them (0.38-0.47) than to the household manuals (at most 0.12). NLI 'Küche und Ernährung' at least 0.95 on all five."
+        },
+        {
+          "concept": "Household and Herbal Manuals",
+          "definition": "Early modern manuals of the whole house and its garden: the Hausväter literature on managing house, garden and estate, on grafting, soil and pests, with household medicine and the herbal that describes plants and their remedies.",
+          "alternatives": ["Hausväter Literature", "Household Management", "Herbals"],
+          "concept_de": "Hausväterliteratur und Kräuterbücher",
+          "definition_de": "Frühneuzeitliche Handbücher des ganzen Hauses und seines Gartens: die Hausväterliteratur über Haus-, Garten- und Hofwirtschaft, über Pfropfen, Boden und Schädlinge, dazu Hausarznei und das Kräuterbuch mit den Pflanzen und ihren Heilmitteln.",
+          "alternatives_de": ["Hausväterliteratur", "Haushaltsführung", "Kräuterbücher"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Gebrauchsliteratur/handbuch/hellwig_haussverwalter_1712.md",
+            "dta_corpus/Gebrauchsliteratur/handbuch/hohberg_georgica01_1682.md",
+            "dta_corpus/Gebrauchsliteratur/medizin/zwinger_theatrum_1690.md"
+          ],
+          "rationale": "The Allzeitfertiger Haus-Verwalter and the Georgica Curiosa are the parent's closest pair outside the cookbooks (0.63); the Theatrum Botanicum shares a cluster with the Georgica in 6 of 6 runs and is as close to the two manuals (0.41, 0.43) as to the nearest cookbook (0.42). NLI 'Hausväterliteratur und Kräuterbücher' at least 0.99 on all three."
+        }
+      ],
+      "unassigned": {}
+    },
+    "human-longing-and-adversity": {
+      "rationale": "The most heterogeneous parent (mean member cosine 0.10): the L1 runs put its novels into theater, life-narrative and family clusters or leave them as noise, and no two of its members share a cluster in more than one run. The split follows the whitened cosine: average linkage separates exactly these two groups, and the split is the best of the 10 possible splits of the six works into 3 + 3. The Vagabunden and Münchhausen join neither child.",
+      "children": [
+        {
+          "concept": "Memory and Longing",
+          "definition": "Narratives of remembered love and of longing for a lost place or time: a hero torn between memory, duty and love, an emigrant family longing for a lost Eden, and a youth love recalled in old age.",
+          "alternatives": ["Remembered Love", "Love and Renunciation", "Nostalgia"],
+          "concept_de": "Erinnerung und Sehnsucht",
+          "definition_de": "Erzählungen erinnerter Liebe und der Sehnsucht nach einem verlorenen Ort oder einer verlorenen Zeit: ein Held zwischen Erinnerung, Pflicht und Liebe, eine Auswandererfamilie mit ihrer Sehnsucht nach einem verlorenen Eden und eine im Alter erinnerte Jugendliebe.",
+          "alternatives_de": ["Erinnerte Liebe", "Liebe und Entsagung", "Heimweh"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Belletristik/erzaehlung/goethe_lehrjahre04_1796.md",
+            "dta_corpus/Belletristik/erzaehlung/froelich_virginia01_1820.md",
+            "dta_corpus/Belletristik/erzaehlung/storm_immensee_1852.md"
+          ],
+          "rationale": "Immensee's nearest members are Virginia (0.32) and Wilhelm Meisters Lehrjahre (0.25); Wilhelm Meister's nearest is Immensee. All three tell love through memory and longing: Wilhelm's memories of Aurelie and his choice between duty and love, the Eden-longing of the emigrants in Virginia, Reinhardt's remembered youth love (NLI 'Erinnerung und Sehnsucht' at least 0.66 on all three)."
+        },
+        {
+          "concept": "Artistic Self-Discovery",
+          "definition": "Narratives of young artists and art-devoted protagonists whose self-discovery is tested by unrequited love, illness, blindness and death.",
+          "alternatives": ["Artist Narratives", "Art, Illness and Death", "Artist's Novel"],
+          "concept_de": "Künstlerische Selbstfindung",
+          "definition_de": "Erzählungen junger Künstler und kunstbegeisterter Figuren, deren Selbstfindung durch unerwiderte Liebe, Krankheit, Blindheit und Tod geprüft wird.",
+          "alternatives_de": ["Künstlererzählung", "Kunst, Krankheit und Tod", "Künstlerroman"],
+          "basis": "content+cosine",
+          "members": [
+            "dta_corpus/Belletristik/erzaehlung/paul_loge02_1793.md",
+            "dta_corpus/Belletristik/erzaehlung/frapan_bittersuess_1891.md",
+            "dta_corpus/Belletristik/erzaehlung/heyse_novellen_1855.md"
+          ],
+          "rationale": "Alfred Heuvels and Heyse's Novellen are the parent's strongest pair (0.35): both turn on failing eyesight and an eye operation in an artist's life. Jean Paul's Unsichtbare Loge, the life of the artistically ambitious Gustav between unrequited love, illness and death, is closest to Alfred Heuvels (0.22). NLI 'Künstlerische Selbstfindung' at least 0.63 on all three."
+        }
+      ],
+      "unassigned": {
+        "dta_corpus/Belletristik/erzaehlung/holtei_vagabunden04_1852.md": "Die Vagabunden: a picaresque life between vagabondage and the landed gentry. All six L1 runs put it with life-narrative files, and its cosine to every member is at most 0.15.",
+        "dta_corpus/Belletristik/erzaehlung/immermann_muenchhausen04_1839.md": "Münchhausen (the Oberhof part): village crime, a lawsuit and a love idyll. HDBSCAN noise in all six runs and cosine at most 0.17 to every member, so it joins neither child."
+      }
+    }
+  }
+}

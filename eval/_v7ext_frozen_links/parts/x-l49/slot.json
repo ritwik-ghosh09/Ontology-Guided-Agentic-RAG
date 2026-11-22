@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l49",
+ "mode": "link",
+ "parents": ["family-and-class-conflicts", "village-social-dynamics"],
+ "children": ["family-and-class-conflicts__1_inheritance-and-marriage-intrigues", "village-social-dynamics__0_pastoral-existentialism"],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Eine verführte Kindsmörderin, der das Schwert droht, weist die angebotene Gnade (Pardon) zurück",
+ "anchor_terms": [["Gnade", "Pardon", "begnad"], ["Schwert"], ["Kindermörderin", "Kind ermordet", "Kind erstickt"], ["Leutnant", "Fähndrich", "Offizier"]],
+ "linking_entity": "Gnade für die Kindsmörderin",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "family-and-class-conflicts__1_inheritance-and-marriage-intrigues": ["dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md"],
+  "village-social-dynamics__0_pastoral-existentialism": ["dta_corpus/Belletristik/erzaehlung/brentano_kasperl_1838.md"]
+ },
+ "max_chunks": 8,
+ "chunks": {
+  "family-and-class-conflicts__1_inheritance-and-marriage-intrigues": ["dta_corpus/Belletristik/drama/wagner_kindermoerderin_1776.md#115"],
+  "village-social-dynamics__0_pastoral-existentialism": ["dta_corpus/Belletristik/erzaehlung/brentano_kasperl_1838.md#24"]
+ }
+}

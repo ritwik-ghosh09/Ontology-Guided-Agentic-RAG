@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances",
+   "side": "sibling",
+   "seeds": [
+    "legal-and-administrative-regulations"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "legal-and-administrative-regulations__2_anti-vagrancy-ordinances",
+   "side": "sibling",
+   "seeds": [
+    "legal-and-administrative-regulations"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 12,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "6601c0eb7ce81869b12503a310e1f913"
+}

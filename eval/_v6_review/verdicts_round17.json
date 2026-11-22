@@ -1,0 +1,215 @@
+{
+ "diag-c4d9c6260a": {
+  "question": "Wie unterscheidet sich die Funktion des Don Quijoten in Eichendorffs Gedicht von 1837 von der in Prutz' Gedicht von 1843, und was impliziert dieser Unterschied über die Wahrnehmung des deutschen Idealismus?",
+  "names": [
+   "Eichendorff",
+   "Prutz"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Eichendorff ('An die Meisten. 1810', in den Gedichten 1837): das 'Ritterbild des alten Lebens' — Freiheit, Ruhm, treue Sitte — zog im Lied 'hohnverlacht als Don Quijote' durch die Zeitgenossen; Eichendorff steht auf der Seite dieses Ideals und klagt die schläfrige, selbstsüchtige Mehrheit und die wohlfeil dichtenden Poeten an. Prutz ('Sanssouci. Arie', 1843): 'Deutschland ist nun außer Not: Windmühle hat den Don Quijote' — der Angeredete erscheint als 'bekanntes Hauptkapitel aus Cervantes'; Don Quijote ist hier Spottbild.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "falsch",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Lesefehler im Gold: Eichendorff kritisiert nicht das Ideal als veraltet, sondern verteidigt das verlachte Ritterbild gegen die Spötter; bei Prutz 'kämpft' nicht Deutschland 'wie eine Windmühle', sondern die Windmühle 'hat' den Don Quijote, und das Epigramm heißt 'Sanssouci'. 'Deutscher Idealismus' (Philosophie Kant–Hegel) kommt in keinem Text vor — streichen. Frage wörtlich: 'Wofür steht Don Quijote in Eichendorffs Gedicht An die Meisten (Gedichte, 1837) und in Prutz' Epigramm Sanssouci (Gedichte eines Lebendigen, 1843), und wie unterscheidet sich die Wertung der Figur?' Gold: Eichendorff: Ritterbild des alten Lebens (Freiheit, Ruhm, treue Sitte), hohnverlacht — der Dichter nimmt es gegen die Mehrheit in Schutz (Sympathie); Prutz: Spottbild in einer Satire auf Sanssouci ('Windmühle hat den Don Quijote', 'Hauptkapitel aus Cervantes') — von der Verteidigung des verlachten Ideals zur Verspottung."
+ },
+ "diag-eb74505752": {
+  "question": "Warum ordnet Vischer in seiner Schrift von 1847 das Ende der griechischen Blüte zeitlich genau an den Tod Alexanders an, wie er von Heine in seinem Werk von 1772 festgelegt wurde?",
+  "names": [
+   "Vischer",
+   "Heine"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Heine 1772: dritte Epoche (Zeitalter des Phidias) = höchste Vollkommenheit der Kunst bis nach Alexanders Tod (Ol. 114, 2; 324 v. C.), danach wechselnde Perioden unter den Nachfolgern, den Ptolemäern, Seleukiden, endlich den Römern. Vischer 1847: Griechenland ist tot, nachdem es erobernd geworden; Scheinfreiheit und Auflösung der Reiche Alexanders sind ein widerwärtiges Bild; die Kürze der Blüte lag in ihrem Wesen (Natursittlichkeit, vergänglich wie Jugend).",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Kausalität: Vischer beruft sich nicht auf Heine und datiert das Ende nicht 'genau' auf Alexanders Tod — keine 'Warum ordnet Vischer … wie von Heine festgelegt'-Frage. Gold-Fehler: Vischer spricht nicht von römischer Eroberung, sondern davon, daß Griechenland selbst erobernd wurde. Frage wörtlich: 'Welche Rolle spielt Alexander der Große für das Ende der griechischen Blüte in Heines Periodisierung der antiken Kunst (1772) und in Vischers Lehre vom Naturschönen (1847), und worin unterscheiden sich ihre Begründungen?' Gold: Heine datiert die höchste Vollkommenheit der Kunst bis nach Alexanders Tod (Olymp. 114, 2, 324 v. C.) und läßt dann die Perioden unter den Nachfolgern folgen — eine Datierung ohne Begründung; Vischer: Griechenland sei tot, nachdem es erobernd geworden, Scheinfreiheit und Zerfall der Reiche Alexanders seien ein widerwärtiges Bild, die Kürze der Blüte liege im Wesen der Natursittlichkeit, die zufällig, ungarantiert und vergänglich wie Jugend sei."
+ },
+ "diag-35349fcb8d": {
+  "question": "Wie wurde Louis-Napoleons politische Rolle in der demokratischen Presse von 1848 und 1849 im Kontext seiner Präsidentschaft und der Wahlkämpfe dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1848: absolutistische Blätter ('Presse') rufen jauchzend 'Louis Napoleon Bonaparte wird Präsident der Republik!' — die NRZ: was das im Munde absolutistischer Blätter bedeutet, bedarf keiner Bemerkung. 1849 (Paris, 10. April): 'Ochse Napoleon' vor seinen 'Treibern', den Bauern, die ihn gewählt haben und nun 700 Deputierte wählen; jeder Kandidat muß Steuererleichterung, Abschaffung des Wuchers und der Konskription versprechen — was Napoleon versprochen und nicht gehalten hat; in Italien benehme sich der Neffe 'schlafmützig, unfranzösisch, ochsig' im Gegensatz zum Onkel. Spott über den unbekannten Vizepräsidenten Boulay, dem die Kammer 48.000 Fr. Zulage verweigert.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "reject",
+  "feedback": "Lesefehler im Gold: Die Boulay-Passage betont nicht Napoleons 'politische Isolation', sondern verspottet die Bedeutungslosigkeit des Vizepräsidenten, dessen Namen niemand kennt ('Immer Napoleon!'); die Kammer verweigert Boulay 48.000 Franken Repräsentationszulage. 'Durch die Wahl von 700 Deputierten kontrolliert' ist so nicht belegt: die Bauern wählen nun 700 'Präsidenten', die ihnen versprechen müssen, was Napoleon versprochen und nicht gehalten hat. Ergänzen: der Vergleich mit dem Onkel in Italien ('schlafmützig, unfranzösisch, ochsig'). Frage beibehalten."
+ },
+ "diag-5e3304395b": {
+  "question": "Wie wurde die kunsthistorische Bewertung des Heraklestorso durch Sulzer 1771 und Brunn 1853 im Kontext von Winckelmanns Einfluss dargestellt?",
+  "names": [
+   "Sulzer",
+   "Brunn"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Sulzer 1771: Winckelmanns Geschichte der Kunst sei in jedes Liebhabers Händen und enthalte die richtigsten Nachrichten über Ursprung, Flor und Verfall der Bildkunst. Brunn 1853: der Torso des Apollonius habe durch Michelangelo und Winckelmanns Lobrede eine besondere Weihe empfangen; er will diese Bewunderung wesentlich herabstimmen (Vergleich Parthenongiebel, Laokoon).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Gold jetzt korrekt, aber die Frage unterstellt weiter eine 'Bewertung des Heraklestorso durch Sulzer' — Sulzer erwähnt den Torso nicht. Die Frage MUSS wörtlich lauten: 'Welche Autorität schreibt Sulzer 1771 Winckelmanns Geschichte der Kunst zu, und wie geht Brunn 1853 mit Winckelmanns Lobrede auf den vatikanischen Heraklestorso um?' Gold unverändert lassen."
+ },
+ "diag-71cf8d97dc": {
+  "question": "Welche medizinische Anwendung beschreibt die Schrift 'Furni Philosophici' von 1648 für den aus fermentierten Früchten gewonnenen Spiritus, im Gegensatz zur Funktion des in 'Die Geschichte des Eisens' von 1884 genannten Verfahrens zur Austreibung der wässrigen Teile aus dem Eisen?",
+  "names": [
+   "Glauber",
+   "Bek"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Glauber: Spiritus aus fermentierten Früchten als aqua vitae gegen kalte Krankheiten; Bek referiert eine alchemistische Ansicht, Stahl sei Eisen, dessen wässerige Teile durch Destillation ausgetrieben seien.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Verknüpfung nur über das Wort 'Destillation'; das Gold schreibt Bek die referierte alchemistische Ansicht als eigene Erklärung zu."
+ },
+ "diag-8d102d479f": {
+  "question": "Was wirft der Wiener Privatbrief vom 14. März 1849 jener Verfassung vor, die er als neue 'Association' mit der Kamarilla bezeichnet, die einem bestimmten Staatsmann gewidmet ist, dessen gescheiterte Politik das Ministerium nach dem Bericht der Neuen Rheinischen Zeitung vom 7. Januar 1849 durch Gewalt nachahmen will?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Die Verfassung vom 7. März: schlechter als vor März 1848, jeder Paragraph mit zehn Hintertüren; NRZ 7. Januar: Terrorismus der brutalsten Gewalt, um zu vollbringen, was Metternich mißlang.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": true
+  },
+  "decision": "drop",
+  "feedback": "Zweiter Entwurf weiterhin über K2 allein beantwortbar (der Brief ist durch sein Datum bestimmt); vorgegebene Formulierung nicht übernommen; 'begründet diese Verknüpfung' ist chronologisch falsch."
+ },
+ "diag-6a768dc769": {
+  "question": "Verwenden die Beschreibungen der Türkenbelagerung Wiens 1683 in der Schrift von 1890 und im Handbuch von 1831 identische Radkonstruktionen für den Kanonentransport?",
+  "names": [
+   "Böheim",
+   "Gerstner"
+  ],
+  "runs": {
+   "mit_Kontexten": "Böheim 1890 beschreibt Sturmsensen der Verteidiger, keine Räder; Gerstner 1831: Scheibenräder der Türken für den Kanonentransport.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Gekünstelter Vergleich: der Text von 1890 beschreibt keine Radkonstruktion."
+ },
+ "diag-59abfcc193": {
+  "question": "Wie wurde die Haltung Proudhons zur Volksbank und die politische Lage in Paris in der Neuen Rheinischen Zeitung von 1849 dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "K1: Kritik an Proudhons Volksbank und Proudhons Eingeständnis (Marx, Misère); K2: Unruhen an den Pariser Barrieren um die Steuer, General Corbin.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Zwei unverbundene Themen (Proudhons Bank vs. Barrieren-Unruhen) ohne gemeinsamen Gegenstand."
+ }
+}

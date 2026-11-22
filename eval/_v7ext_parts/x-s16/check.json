@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "moral-and-religious-instruction__1_moral-theology",
+   "side": "sibling",
+   "seeds": [
+    "moral-and-religious-instruction"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 2,
+   "n_files": 4,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "moral-and-religious-instruction__3_christian-theology",
+   "side": "sibling",
+   "seeds": [
+    "moral-and-religious-instruction"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 1,
+   "n_sib": 4,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 8,
+   "parent_mass": 0.15,
+   "vec_rank": 6
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "f626d6757f48536b7472946a00d6f612"
+}

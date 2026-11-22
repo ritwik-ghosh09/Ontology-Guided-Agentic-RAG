@@ -1,0 +1,29 @@
+{
+ "diag-4b84479333": {
+  "question": "Warum war das Mährische Tagblatt 1888 der Aufführung des Faust so kritisch gegenüber, wenn man Schmollers 1900 geäußerte These über die menschliche Entwicklung im Vergleich betrachtet?",
+  "names": [
+   "Schmoller"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Die Aufführung von 1888 ließ den Prolog im Himmel weg und endete mit den Gretchenszenen (Faust I); Schmoller 1900 stützt sich auf Fausts Ende als Dämme bauender Landwirt (Faust II) als Beleg, daß maßvolle Arbeitsteilung das Individuelle im Menschen ausbildet. Dieses Ende sah das Publikum von 1888 nicht.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Chronologie/Kausalität: Die Kritik von 1888 kann nicht durch eine These von 1900 begründet sein — keine 'Warum war … kritisch'-Frage und kein 'widersprach'. Inhaltsfehler: Schmoller spricht nicht von 'Überwindung der Arbeitsteilung', sondern verteidigt maßvolle Arbeitsteilung als Mittel, das Individuelle auszubilden (Hegel: wer einen speziellen Beruf ergreift, wird erst ein rechter Mensch). Frage wörtlich: 'Welchen Teil der Faust-Handlung, auf den Schmoller 1900 seine Deutung der Arbeitsteilung stützt, bekam das Publikum der im Mährischen Tagblatt 1888 besprochenen Aufführung nicht zu sehen, und warum?' Gold: Fausts Ende als Dämme bauender Landwirt (Faust II); die Aufführung endete mit den Gretchenszenen und ließ auch den Prolog im Himmel weg; das Tagblatt nennt sie 'Stückwerk' und meint, die Provinzbühne sei außerstande, die Dichtung zu verkörpern. Grammatik: 'vorenthalten wurde'."
+ }
+}

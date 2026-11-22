@@ -1,0 +1,59 @@
+{
+ "slot_id": "x-l07",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "church-state-relations"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "church-state-relations__0_religious-history"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "event": "Verlesung der Augsburgischen Konfession auf dem Reichstag zu Augsburg 1530 und ihre Wirkung auf die Gegner",
+ "anchor_terms": [
+  [
+   "Augsburg",
+   "Augustae",
+   "Augspurg"
+  ],
+  [
+   "Konfession",
+   "Bekenntnis"
+  ],
+  [
+   "Reichstag",
+   "Reichsversammlung",
+   "Versammlung des Reiches"
+  ],
+  [
+   "Ablesung",
+   "verlesen",
+   "Verlesung",
+   "verlas"
+  ],
+  [
+   "Luther"
+  ]
+ ],
+ "linking_entity": "Augsburgische Konfession",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md#223"
+  ],
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#292",
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation03_1840.md#293"
+  ]
+ }
+}

@@ -3,6 +3,8 @@ qdrant-client>=1.12
 python-dotenv>=1.0
 fastembed>=0.4
 requests>=2.31
+httpx>=0.27
+openai>=1.40
 ollama>=0.2
 numpy>=1.26
 scikit-learn>=1.4
@@ -33,3 +35,8 @@ pyarrow>=16.0
 
 # Cross-domain concept ontology pipeline (visualization/concept_pipeline/) -> Neo4j AuraDB.
 neo4j>=5.20
+
+# v2 ontology pipeline: graph clustering + causal time-series
+leidenalg>=0.10
+python-igraph>=0.11
+statsmodels>=0.14

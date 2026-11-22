@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "classical-heritage__0_greek-myth-dramatizations",
+   "side": "sibling",
+   "seeds": [
+    "classical-heritage"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 9,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "classical-heritage__1_greek-history-and-culture",
+   "side": "sibling",
+   "seeds": [
+    "classical-heritage"
+   ],
+   "direction": "none",
+   "def_rank": 8,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 14,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "78e0de5ce14b9aa0c64ca2292fe549a9"
+}

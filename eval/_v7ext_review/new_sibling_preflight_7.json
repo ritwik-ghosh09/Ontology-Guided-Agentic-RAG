@@ -1,0 +1,135 @@
+{
+ "id": "morella-2",
+ "results": [
+  {
+   "sid": "x-s02",
+   "problems": [
+    "step 2 (sibling): parent vector rank 19 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-survey-of-events__1_annual-news-compendium",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 1,
+     "file_rank": 2,
+     "n_files": 19,
+     "parent_mass": 0.15,
+     "vec_rank": 9
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 2,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 2,
+     "file_rank": 2,
+     "n_files": 67,
+     "parent_mass": 0.15,
+     "vec_rank": 19
+    }
+   ]
+  },
+  {
+   "sid": "x-s02",
+   "problems": [],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-survey-of-events__1_annual-news-compendium",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 1,
+     "file_rank": 2,
+     "n_files": 19,
+     "parent_mass": 0.15,
+     "vec_rank": 9
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 1,
+     "file_rank": 1,
+     "n_files": 67,
+     "parent_mass": 0.15,
+     "vec_rank": 9
+    }
+   ]
+  },
+  {
+   "sid": "x-s02",
+   "problems": [
+    "step 2 (sibling): parent vector rank 22 (> 10)"
+   ],
+   "reach": [
+    {
+     "step": 1,
+     "doc": "K1",
+     "child": "periodical-survey-of-events__1_annual-news-compendium",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 1,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 1,
+     "file_rank": 2,
+     "n_files": 19,
+     "parent_mass": 0.15,
+     "vec_rank": 9
+    },
+    {
+     "step": 2,
+     "doc": "K2",
+     "child": "periodical-survey-of-events__5_spanish-affairs-news-digest",
+     "side": "sibling",
+     "seeds": [
+      "periodical-survey-of-events"
+     ],
+     "direction": "none",
+     "def_rank": 2,
+     "sib_rank": 1,
+     "n_sib": 7,
+     "pool_rank": 2,
+     "file_rank": 1,
+     "n_files": 67,
+     "parent_mass": 0.15,
+     "vec_rank": 22
+    }
+   ]
+  }
+ ]
+}

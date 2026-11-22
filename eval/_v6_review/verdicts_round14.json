@@ -1,0 +1,160 @@
+{
+ "diag-32174ff686": {
+  "question": "Welche metrische Schwierigkeit weisen die Hexameter jenes Dichters auf, den Gottsched in seiner Schrift von 1730 als den allerersten Urheber der Epopöe bezeichnet, wenn man sie nach deutschen Maßstäben beurteilt, wie es die Schlegel in ihrer Zeitschrift von 1798 tun?",
+  "names": [
+   "Gottsched",
+   "Schlegel"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Homer (Gottsched 1730: 'der allererste' Epopöendichter). Im Athenaeum-Dialog klagt der Deutsche, Homers Hexameter keuche unter der Spondeenlast; der Grieche widerspricht: der Deutsche beurteile den griechischen Spondeus nach dem deutschen — das Griechische vertrage mehr Längen.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung und Fehllesung: K2 allein beantwortet die Frage (nur Homers Hexameter), die Brücke ist trivial. Außerdem kehrt das Gold den Dialog um: 'unsere Sprache verträgt mehr Längen als eure' sagt der Grieche über das Griechische; der Spondeen-Vorwurf ist die zurückgewiesene Meinung des Deutschen."
+ },
+ "diag-62a018906d": {
+  "question": "Behauptete Bismarck in seinen Erinnerungen von 1898, dass Louis Napoleon die preußische Expansion als Gefahr ansah, während die Presse von 1850 Napoleon bereits als Kaiser darstellte?",
+  "names": [
+   "Bismarck"
+  ],
+  "runs": {
+   "mit_Kontexten": "Bismarck 1898: Louis Napoleon sah in einer Vergrößerung Preußens keine Gefahr, sondern ein Mittel gegen die Einigung. Bayerische Presse 1850: Louis Napoleon empfängt das Goldene Vlies — 1850 war er Präsident der Republik, nicht Kaiser.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "falsch",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Falsche Faktenbehauptung im Gold: das Goldene Vlies deutet nicht auf eine kaiserliche Stellung (Kaiser erst Dezember 1852). Die Verknüpfung (Ordensempfang 1850 / Haltung zur preußischen Vergrößerung 1866) hat kein gemeinsames Thema."
+ },
+ "diag-7537cd0ee9": {
+  "question": "Befreiten laut Scheuchzer (1706) und Rößig (1781) die Reformation sowohl die Naturbeobachtung von der Schulweisheit als auch die Ökonomie von der Verachtung?",
+  "names": [
+   "Scheuchzer",
+   "Rößig"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: Scheuchzer 1706 — seit der Reformation will man die Natur aus der Natur, nicht aus dem Hirn der Gelehrten kennenlernen (gegen die 'Schulweisheit'); Rößig 1781 — Luther entriß die Ökonomie der Verachtung, die Reformation nützte ihr nicht wenig, Sachsen zuerst.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-4b84479333": {
+  "question": "Wie lässt sich aus der Kritik am fragmentarischen Faust im Mährischen Tagblatt von 1888 und Schmollers Deutung im Grundriß von 1900 ein Unterschied in der Bewertung der Ganzheit des Werkes ableiten?",
+  "names": [
+   "Schmoller"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Tagblatt 1888: die Aufführung ist Stückwerk, ohne Prolog im Himmel, endet mit den Gretchenszenen, die großen Rätsel bleiben ungelöst; Schmoller 1900: Goethe läßt den titanischen Faust als Dämme bauenden Landwirt enden und glücklich werden (Faust II), Wilhelm Meister als Wundarzt.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Faktenfehler: Wundarzt ist Wilhelm Meister, nicht Faust. Schmoller bewertet auch nicht die 'Ganzheit des Werkes'. Tragfähige Inferenz: Schmollers Deutung stützt sich auf Fausts Ende als Dämme bauender Landwirt (Ende von Faust II) — genau diesen Teil sah das Publikum der 1888 besprochenen Aufführung nicht, weil sie nach den Gretchenszenen (Faust I) endete und den Prolog im Himmel wegließ. Frage etwa: Welchen Teil der Faust-Handlung, auf den Schmoller 1900 seine Deutung der Arbeitsteilung stützt, bekam das Publikum der im Mährischen Tagblatt 1888 besprochenen Aufführung nicht zu sehen, und warum?"
+ },
+ "diag-7fbd0f8153": {
+  "question": "Wie wird Beckmanns Werk in der Zeitung von 1790 und in Fontanes Schrift von 1873 im Kontext des Markgrafen Albrecht dargestellt?",
+  "names": [
+   "Fontane"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1790: Johann Beckmanns 'Beiträge zur Geschichte der Erfindungen' (Buchanzeige); 1873: Johann Christoph Beckmanns 'Geschichte des Johanniter-Ordens' (1726) mit einem Bild des Markgrafen Albrecht.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Zwei verschiedene Beckmanns (Johann Beckmann, 1739–1811, und Johann Christoph Beckmann, 1641–1717) und zwei verschiedene Werke; die Buchanzeige von 1790 hat keinen Bezug zum Markgrafen Albrecht. Nur Namensgleichheit, kein gemeinsames Thema."
+ },
+ "diag-c2e12d4b2c": {
+  "question": "Wie wurde das alternative Sitzungslokal der Frankfurter Nationalversammlung im Jahr 1848 bestimmt und wie wurde die politische Haltung der Abgeordneten in der Paulskirche im Jahr 1849 kritisiert?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1848 (9. Okt.): falls rauhe Witterung eintritt, bevor die Paulskirche geheizt werden kann, schlägt das Büro den Saal des Weidenbusches vor (480 Plätze, zwei Galerien à 70); Venedey will kein Wirtshauslokal und schlägt die Deutschreformierte Kirche vor; die Versammlung nimmt den Vorschlag des Büros an. 1849: das Präsidium wird ermächtigt, zu jeder Zeit und an jedem Orte Sitzungen anzuberaumen (Zusatz 50 Mitglieder abgelehnt 216:162, 100 Mitglieder angenommen); NRZ: Ablehnung der Volksbewaffnung aus Feigheit.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Zwei unverbundene Fakten (Sitzungssaal 1848 + Feigheitsvorwurf 1849) — kein gemeinsames Thema. K2a liefert das passende Gegenstück zum Sitzungsort: 1849 ermächtigt die Versammlung das Präsidium, zu jeder Zeit und an jedem Orte Sitzungen anzuberaumen. Frage etwa: Wie entschied die Frankfurter Nationalversammlung 1848 und 1849 über den Ort ihrer Sitzungen, und aus welchem Anlaß jeweils? Gold: Weidenbusch-Saal wegen fehlender Heizung (bedingt: bei rauher Witterung), Venedeys Einwand gegen ein Wirtshauslokal, Annahme des Büro-Vorschlags; 1849 Ermächtigung des Präsidiums für jeden Ort/jede Zeit, Zusatz 50 Mitglieder abgelehnt, 100 angenommen — angesichts der Furcht vor dem 'Strom der Revolution'. Die Heizung nicht als 'nicht fertig, daher verlegt' darstellen — der Vorschlag gilt nur für den Fall rauher Witterung."
+ }
+}

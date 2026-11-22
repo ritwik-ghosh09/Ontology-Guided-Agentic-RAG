@@ -1,0 +1,105 @@
+{
+ "slot_id": "x-l34",
+ "reasoning_type": "inference",
+ "question": "Wie fügt sich die Lichtwirkung auf Selen, die nach Sales Angaben erst mit den sichtbaren violetten Strahlen des Spektrums beginnt und im Ultrarot noch vorhanden ist, zu Scheeles Beobachtung am salzsauren Silber und zum Befund des jüngeren Herschel, dass die chemischen Strahlen jenseits des Violett liegen?",
+ "steps": [
+  {
+   "question": "Welche Beobachtungen von Scheele und dem jüngeren Herschel zu den Wirkungen des Sonnenspektrums auf salzsaures Silber nennt die Himmelskunde, und wo liegen die intensivsten wärmenden und chemischen Strahlen?",
+   "answer": "Scheele bemerkte, dass salzsaures Silber in der blauen Farbe des Spektrums eher und stärker schwarz wird als in der roten; der jüngere Herschel fand die größte Intensität der chemischen Kraft jenseits der violetten Strahlen. Das sichtbare Spektrum wird so auf der einen Seite von den intensivsten wärmenden und auf der anderen von den intensivsten chemischen Strahlen begrenzt.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Scheele"
+    ],
+    [
+     "Herschel"
+    ],
+    [
+     "Silber"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Schon Scheele hatte bemerkt, daß salzsaures Silber in der blauen Farbe des Spektrums viel eher und viel stärker schwarz werde, als in der roten"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "der jüngere Herschel fand später, daß die größte Intensität dieser chemischen Kraft noch etwas jenseits der violetten Strahlen, also wieder außerhalb des Spektrums, liege"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "so daß also das uns sichtbare Spektrum auf der einen Seite von den intensivsten wärmenden, und auf der anderen von den intensivsten chemischen Strahlen begrenzt wird"
+    }
+   ]
+  },
+  {
+   "question": "Wo beginnt nach den Angaben Sales bei den Messverfahren mit dem Selen-Photometer die Lichtwirkung auf den Widerstand des Selens im Spektrum, und bis wohin reicht sie im Ultrarot?",
+   "answer": "Die Lichtwirkung auf Selen beginnt erst mit den sichtbaren violetten Strahlen, steigt ziemlich gleichmäßig bis zum Rot, ist im Ultrarot noch vorhanden und findet durch die darüber hinaus liegenden Strahlen nicht mehr statt. Dass die Wirkung wesentlich nur durch die sichtbaren Strahlen und nicht durch die chemischen und dunklen Wärmestrahlen ausserhalb des Spektrums ausgeübt wird, ist bisher nicht zu erklären.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Sale"
+    ],
+    [
+     "Ultrarot"
+    ],
+    [
+     "Selen"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "dass die Lichtwirkung erst mit den sichtbaren violetten Strahlen des Spektrums beginnt, von da ziemlich gleichmäßig bis zum Rot steigt, im Ultrarot noch vorhanden ist und durch die darüber hinaus liegenden Strahlen nicht mehr stattfindet"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "nur durch die dem Auge sichtbaren Strahlen des Spektrums und nicht auch durch die außerhalb des sichtbaren Spektrums liegenden chemischen und dunklen Wärmestrahlen ausgeübt wird, ist zwar bisher nicht zu erklären"
+    }
+   ]
+  },
+  {
+   "question": "Wie fügt sich die Wirkung auf Selen zu den Befunden von Scheele und Herschel?",
+   "answer": "Wie die chemischen Strahlen nach Scheele und Herschel jenseits des Violett am stärksten wirken, so beginnt auch die Lichtwirkung auf Selen erst mit den sichtbaren violetten Strahlen; sie steigt aber bis zum Rot und reicht ins Ultrarot, während die chemischen Strahlen jenseits des Violett auf Selen nicht wirken, was die Abhandlung bisher nicht erklärt.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Nach der Himmelskunde bemerkte Scheele, dass salzsaures Silber in der blauen Farbe des Spektrums eher und stärker schwarz wird als in der roten [1]. Der jüngere Herschel fand die größte Intensität dieser chemischen Kraft noch jenseits der violetten Strahlen, also außerhalb des sichtbaren Spektrums [1]. Das sichtbare Spektrum wird so auf der einen Seite von den intensivsten wärmenden, auf der anderen von den intensivsten chemischen Strahlen begrenzt [1]. Die spätere elektrische Abhandlung bestätigt für Selen die Angaben Sales: Die Lichtwirkung beginnt erst mit den sichtbaren violetten Strahlen, steigt bis zum Rot und ist im Ultrarot noch vorhanden [2]. Die chemischen Strahlen jenseits des Violett wirken auf Selen also nicht, und dass die Wirkung wesentlich nur von den sichtbaren Strahlen ausgeht, ist nach der Abhandlung bisher nicht zu erklären [2].",
+ "key_points": [
+  {
+   "point": "Scheele: Salzsaures Silber wird in Blau eher und stärker schwarz als in Rot.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Herschel: Die intensivsten chemischen Strahlen liegen jenseits des Violett, die intensivsten wärmenden neben Rot.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Selen nach Sale: Die Lichtwirkung beginnt erst mit den sichtbaren violetten Strahlen und steigt bis zum Rot.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Selen: Im Ultrarot ist die Wirkung noch vorhanden, durch die darüber hinaus liegenden Strahlen findet sie nicht mehr statt.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Dass nur die sichtbaren Strahlen wirken und nicht die chemischen Strahlen jenseits des Violett, ist bisher nicht zu erklären.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Wirkung der sichtbaren und unsichtbaren Strahlen des Sonnenspektrums: Herschels chemische und Wärmestrahlen und die Lichtwirkung auf Selen",
+ "person_names": [],
+ "rationale": "Astronomy (a treatise on the world system reporting Scheele's and the younger Herschel's finding of heating rays beside the red and chemical rays beyond the violet) rests on the physical sciences; the electrical treatise reaches the same spectrum only through its selenium photometer, where light acts from the visible violet to the ultra-red but not through the chemical rays beyond."
+}

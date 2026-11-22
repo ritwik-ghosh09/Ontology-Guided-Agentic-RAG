@@ -1,0 +1,122 @@
+{
+ "slot_id": "x-l50",
+ "reasoning_type": "inference",
+ "question": "Wie deutet Clarissa in ihrem verwirrten Schreiben an Lovelace, in dem sie aus dem Haus der Frau Sinclair ins Tollhaus gebracht werden will, die an ihr verübte Tat, und was folgt im Vergleich mit der Bürgerstochter, die ein Leutnant samt ihrer Mutter mit einem Schlaftrunk in ein Hurenhaus brachte, für die Schuld der Verführten?",
+ "steps": [
+  {
+   "question": "Was bittet Clarissa Lovelace in ihrem verwirrten Schreiben, in dem sie aus dem Haus der Frau Sinclair ins Tollhaus gebracht werden will, und wie rechtfertigt Lovelace den Schlaftrunk?",
+   "answer": "Clarissa nennt sich ein eitles, stolzes Mädchen, das nun gestraft sei, und bittet, aus dem scheußlichen Haus in eine Wohnung für Unsinnige gebracht zu werden; die Tat nennt sie eine Schandtat gegen ihre Ehre, die ihr der niederträchtigste Bösewicht geraubt habe. Lovelace rechtfertigt seinen Kunstgriff damit, dass auch Ärzte in heftigen Zufällen Schlaftrünke verschrieben, und lobt Frau Sinclair als Heldin.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Ich bin ein recht gottloses Mägdchen gewesen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "daß ich ohne Verzug aus diesem scheußlichen Hause beschaffet, und in eine oder die andere von den geheimen Wohnungen für unsinnige Leute eingesperrt werde"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "wider meine Ehre, die mir von dem niederträchtigsten Bösewicht auf Erden geraubt worden"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Frau Sinclair ist eine rechte Heldin, und beschämet uns alle in meinen Gedanken."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Aber schreiben nicht selbst die Ärzte in heftigen Zufällen Schlaftrünke vor"
+    }
+   ],
+   "constraints": [
+    [
+     "Tollhaus"
+    ],
+    [
+     "Sinclair"
+    ]
+   ]
+  },
+  {
+   "question": "Wie kam die Bürgerstochter zu Fall, die ein Leutnant samt ihrer Mutter nach dem Ball mit einem Schlaftrunk in ein Hurenhaus brachte, und was sagt sie selbst über ihre Schuld?",
+   "answer": "Die Mutter glaubte nach der Versicherung des Leutnants, in einem honetten Haus zu sein; der Fiskal deckt auf, dass er ihnen einen Schlaftrunk gab, und der Vater wirft der Mutter vor, die Tochter zur Hure gemacht zu haben. Die Tochter sagt, sie sei verführt und übertölpelt worden, habe nicht gewusst, in was für einem Haus sie waren, und am Schlaftrunk keinen Anteil gehabt.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Der Leutnant versicherte mir aber, wir wären in einem honnetten Haus."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Und gab ihnen, in aller Honette, einen Schlaftrunk."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "hast deine Tochter zur Hure gemacht!"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "nur muß ich ihr noch sagen, daß ich nicht wußte, daß wir in einem so schönen Haus waren, noch weniger habe ich am Schlaftrunk Anteil gehabt."
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Diese zwei Umstände, die ich von ihr erfahren, zeigen mir die ganze schwarze Seele des Niederträchtigen, der mich so tief herabsetzte."
+    }
+   ],
+   "constraints": [
+    [
+     "Schlaftrunk"
+    ],
+    [
+     "Hurenhaus",
+     "Bordell"
+    ],
+    [
+     "Leutnant"
+    ]
+   ]
+  },
+  {
+   "question": "Was folgt aus beiden Fällen für die Schuld der verführten Frauen?",
+   "answer": "In beiden Fällen wird die Frau ohne ihr Wissen durch einen Schlaftrunk in einem Hurenhaus wehrlos gemacht, und beide nennen den Täter niederträchtig; Clarissa sucht die Schuld dennoch in ihrem eigenen Stolz, die Bürgerstochter weist jeden Anteil von sich. Die Tat selbst liegt damit beim Verführer und dem Haus, nicht bei den Frauen."
+  }
+ ],
+ "answer": "In ihrem verwirrten Schreiben an Lovelace nennt sich Clarissa ein gottloses, eitles und stolzes Mädchen, das nun gestraft sei, und bittet, ohne Verzug aus dem scheußlichen Haus in eine geheime Wohnung für unsinnige Leute gebracht zu werden [1]. Zugleich bezeichnet sie die Tat als Schandtat gegen ihre Ehre, die ihr der niederträchtigste Bösewicht auf Erden geraubt habe [1]. Lovelace rechtfertigt seinen Kunstgriff damit, dass auch Ärzte in heftigen Zufällen Schlaftrünke verschrieben, und rühmt Frau Sinclair als rechte Heldin [1]. Im späteren Trauerspiel glaubte die Mutter auf die Versicherung des Leutnants hin, in einem honetten Haus zu sein; der Fiskal deckt auf, dass er ihnen dort einen Schlaftrunk gab, und der Vater wirft der Mutter vor, die Tochter zur Hure gemacht zu haben [2]. Die Tochter selbst erklärt, sie sei verführt und übertölpelt worden, habe nicht gewusst, in was für einem Haus sie waren, und am Schlaftrunk keinen Anteil gehabt; der Täter zeige darin seine schwarze, niederträchtige Seele [3]. Daraus folgt, dass in beiden Fällen die Frau ohne ihr Wissen durch einen Schlaftrunk in einem Hurenhaus wehrlos gemacht wurde und die Schuld beim Verführer und den Helfern des Hauses liegt [1][2][3]. Clarissa sucht die Schuld dennoch in ihrem eigenen Stolz, während die Bürgerstochter jeden Anteil von sich weist [1][3].",
+ "key_points": [
+  {
+   "point": "Clarissa will aus dem scheußlichen Haus in eine Wohnung für Unsinnige gebracht werden und nennt sich ein stolzes, nun gestraftes Mädchen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Sie nennt die Tat eine Schandtat gegen ihre Ehre durch den niederträchtigsten Bösewicht; Lovelace rechtfertigt den Schlaftrunk mit ärztlichem Brauch und lobt Frau Sinclair.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Leutnant gab Mutter und Tochter in einem angeblich honetten Haus einen Schlaftrunk; der Vater wirft der Mutter vor, die Tochter zur Hure gemacht zu haben.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Tochter wurde verführt und übertölpelt, wusste nichts vom Haus und hatte keinen Anteil am Schlaftrunk.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Folgerung: Die Schuld liegt beim Verführer und beim Haus, nicht bei den Frauen; nur Clarissa sucht sie im eigenen Stolz.",
+   "cites": [
+    1,
+    3
+   ]
+  }
+ ],
+ "common_topic": "Entehrung einer jungen Frau nach einem Schlaftrunk in einem Hurenhaus",
+ "person_names": [],
+ "rationale": "The epistolary novel (source side) shows Clarissa, drugged in Mrs Sinclair's house, blaming her own pride while calling the deed a crime against her honour; the later bourgeois tragedy (target side) repeats the event with a lieutenant, a sleeping draught and a brothel, and the daughter rejects any part in it; the family-and-class conflict is reached only through the event, never by the play's title or author."
+}

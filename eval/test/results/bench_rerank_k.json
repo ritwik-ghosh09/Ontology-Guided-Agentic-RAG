@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-10-09T23:38:31",
+  "n_questions": 20,
+  "n_with_gold": 8,
+  "ks": [
+    20,
+    30,
+    40,
+    50,
+    75,
+    100
+  ],
+  "top_n": 20,
+  "rule": "smallest k with overlap@20 >= 0.9 vs k=100 and gold hits >= k=100's - 1, if its p90 latency with 4 concurrent calls <= 3.0s; else the largest k within that latency",
+  "per_k": {
+    "20": {
+      "latency_mean_s": 3.115,
+      "latency_p90_s": 4.095,
+      "latency_conc4_p90_s": 22.817,
+      "peak_rss_mb": 7220,
+      "overlap_at20": 0.282,
+      "gold_hits": 7
+    },
+    "30": {
+      "latency_mean_s": 4.571,
+      "latency_p90_s": 5.57,
+      "latency_conc4_p90_s": 40.576,
+      "peak_rss_mb": 7484,
+      "overlap_at20": 0.383,
+      "gold_hits": 7
+    },
+    "40": {
+      "latency_mean_s": 5.888,
+      "latency_p90_s": 6.693,
+      "latency_conc4_p90_s": 35.024,
+      "peak_rss_mb": 7707,
+      "overlap_at20": 0.487,
+      "gold_hits": 6
+    },
+    "50": {
+      "latency_mean_s": 7.467,
+      "latency_p90_s": 8.222,
+      "latency_conc4_p90_s": 50.013,
+      "peak_rss_mb": 7791,
+      "overlap_at20": 0.57,
+      "gold_hits": 6
+    },
+    "75": {
+      "latency_mean_s": 10.546,
+      "latency_p90_s": 11.917,
+      "latency_conc4_p90_s": 78.037,
+      "peak_rss_mb": 7842,
+      "overlap_at20": 0.802,
+      "gold_hits": 7
+    },
+    "100": {
+      "latency_mean_s": 14.236,
+      "latency_p90_s": 16.245,
+      "latency_conc4_p90_s": 126.679,
+      "peak_rss_mb": 7851,
+      "overlap_at20": 1.0,
+      "gold_hits": 9
+    }
+  },
+  "chosen_rerank_k": 100,
+  "reason": "latency budget infeasible on this CPU for every k \u2014 smallest k meeting the quality bar",
+  "batch_size": 8
+}

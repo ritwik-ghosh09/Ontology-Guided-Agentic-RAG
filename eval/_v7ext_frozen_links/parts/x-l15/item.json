@@ -1,0 +1,109 @@
+{
+ "slot_id": "x-l15",
+ "reasoning_type": "compositional",
+ "bridge": "Treppenrost",
+ "bridge_description": "jene Rostform, deren flache Roststäbe treppenförmig übereinander liegen und die nach einer Geschichte des Eisenhüttenwesens Ende der 40er Jahre angeblich zuerst in Sachsen aufgekommen sein soll",
+ "question": "Welche Rostanordnung vereinigt die Vorteile des Planrostes mit denen jener Rostform, deren flache Roststäbe treppenförmig übereinander liegen und die nach einer Geschichte des Eisenhüttenwesens zuerst in Sachsen aufgekommen sein soll, und wozu dienen bei ihr die unterhalb der Gosse angebrachten Schaulöcher?",
+ "steps": [
+  {
+   "question": "Welche Rostform, deren flache Roststäbe treppenförmig übereinander liegen, soll nach einer Geschichte des Eisenhüttenwesens Ende der 40er Jahre zuerst in Sachsen aufgekommen sein, und wofür eignete sie sich?",
+   "answer": "Der Treppenrost: Er gestattete die Verbrennung von Brennmaterialabfällen und Kohlenklein mit natürlichem Zug, war meist am unteren Ende mit einem Planrost verbunden, war überall leicht anzubringen und ergab eine wesentliche Brennstoffersparnis.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Treppenrost",
+     "Treppenroste"
+    ],
+    [
+     "Sachsen"
+    ],
+    [
+     "Roststäbe"
+    ],
+    [
+     "Planrost"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Treppenroste waren Ende der 40 er Jahre angeblich zuerst in Sachsen aufgekommen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Bei diesen liegen die flachen Roststäbe e treppenförmig übereinander; meist waren sie am unteren Ende noch mit einem Planrost f verbunden."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "der die Verbrennung von Brennmaterialabfällen und Kohlenklein mit natürlichem Zug gestattete"
+    }
+   ]
+  },
+  {
+   "question": "Welche Rostanordnung der Dampfkesselfeuerung, die ein technisches Handbuch des Industriezeitalters beschreibt, vereinigt die Vorteile des Planrostes und des Rostes aus #1, und wozu dienen bei ihr die unterhalb der Gosse angebrachten Schaulöcher?",
+   "answer": "Der Etagenrost, dessen beste Anordnung der Bolzanorost ist, mit drei stufenförmig übereinander angeordneten Rosten: Die unterhalb der Gosse angebrachten Schaulöcher dienen zum Beobachten des Feuers.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Planrost",
+     "Planroste",
+     "Planrostes"
+    ],
+    [
+     "Gosse"
+    ],
+    [
+     "Schaulöcher"
+    ],
+    [
+     "Treppenrost",
+     "Treppenrostes"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "vereinigt die Vorteile des Planrostes und des Treppenrostes und vermeidet die Nachteile desselben"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Er besteht aus drei Rosten, welche stufenförmig übereinander angeordnet sind (R, R1, R2)"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Zum Beobachten des Feuers dienen unterhalb der Gosse angebrachte Schaulöcher (S)."
+    }
+   ]
+  }
+ ],
+ "answer": "Die Rostanordnung, die die Vorteile des Planrostes mit denen des Treppenrostes vereinigt, ist der Etagenrost, als dessen beste Anordnung der Bolzanorost gilt [2]. Der Treppenrost, dessen flache Roststäbe treppenförmig übereinander liegen und der meist am unteren Ende mit einem Planrost verbunden war, soll Ende der 40er Jahre angeblich zuerst in Sachsen aufgekommen sein [1]. Er gestattete die Verbrennung von Brennmaterialabfällen und Kohlenklein mit natürlichem Zug [1]. Der Bolzanorost besteht aus drei stufenförmig übereinander angeordneten Rosten [2]. Zum Beobachten des Feuers dienen bei ihm die unterhalb der Gosse angebrachten Schaulöcher [2].",
+ "key_points": [
+  {
+   "point": "Der Etagenrost vereinigt die Vorteile des Planrostes und des Treppenrostes; seine beste Anordnung ist der Bolzanorost aus drei stufenförmig angeordneten Rosten.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Der Treppenrost hat treppenförmig übereinander liegende flache Roststäbe, meist mit einem Planrost am Fußende, und kam Ende der 40er Jahre angeblich zuerst in Sachsen auf.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Der Treppenrost verbrannte Brennmaterialabfälle und Kohlenklein mit natürlichem Zug.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Schaulöcher unterhalb der Gosse dienen zum Beobachten des Feuers.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Treppenrost und Planrost in der Rostfeuerung für minderwertiges Brennmaterial",
+ "person_names": [],
+ "rationale": "The history of iron-making (source side) describes the Treppenrost, its stair-like flat grate bars, its origin in Saxony and its suitability for fuel waste; the later handbook of technology (target side) combines Planrost and Treppenrost in the Etagenrost and its Bolzanorost form. The target is reached through the grate type only, never by its title or author."
+}

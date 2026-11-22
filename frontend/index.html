@@ -1,87 +1,1111 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DTA Corpus RAG</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/static/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ontology-Guided Agentic RAG</title>
+<script>
+  // colour theme before the first paint (light / grey / dark; dark = default)
+  try { document.documentElement.dataset.theme =
+          ['light', 'grey', 'dark'].includes(localStorage.getItem('ui-theme'))
+            ? localStorage.getItem('ui-theme') : 'dark'; }
+  catch (e) { document.documentElement.dataset.theme = 'dark'; }
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Tailwind's palette for every colour family the page uses comes from CSS
+  // variables, so a theme switch only swaps the variable set below
+  tailwind.config = { theme: { extend: { colors: Object.fromEntries(
+    ['gray', 'blue', 'green', 'red', 'amber', 'emerald'].map(f => [f, Object.fromEntries(
+      [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(
+        n => [n, `rgb(var(--${f}-${n}) / <alpha-value>)`]))])) } } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+  /* themes: dark = Tailwind defaults; grey = dimmed slate; light */
+  :root, :root[data-theme="dark"] {
+    color-scheme: dark; --shadow: rgba(0,0,0,.6);
+    --gray-50:249 250 251; --gray-100:243 244 246; --gray-200:229 231 235; --gray-300:209 213 219; --gray-400:156 163 175; --gray-500:107 114 128; --gray-600:75 85 99; --gray-700:55 65 81; --gray-800:31 41 55; --gray-900:17 24 39; --gray-950:3 7 18;
+    --blue-50:239 246 255; --blue-100:219 234 254; --blue-200:191 219 254; --blue-300:147 197 253; --blue-400:96 165 250; --blue-500:59 130 246; --blue-600:37 99 235; --blue-700:29 78 216; --blue-800:30 64 175; --blue-900:30 58 138; --blue-950:23 37 84;
+    --green-50:240 253 244; --green-100:220 252 231; --green-200:187 247 208; --green-300:134 239 172; --green-400:74 222 128; --green-500:34 197 94; --green-600:22 163 74; --green-700:21 128 61; --green-800:22 101 52; --green-900:20 83 45; --green-950:5 46 22;
+    --red-50:254 242 242; --red-100:254 226 226; --red-200:254 202 202; --red-300:252 165 165; --red-400:248 113 113; --red-500:239 68 68; --red-600:220 38 38; --red-700:185 28 28; --red-800:153 27 27; --red-900:127 29 29; --red-950:69 10 10;
+    --amber-50:255 251 235; --amber-100:254 243 199; --amber-200:253 230 138; --amber-300:252 211 77; --amber-400:251 191 36; --amber-500:245 158 11; --amber-600:217 119 6; --amber-700:180 83 9; --amber-800:146 64 14; --amber-900:120 53 15; --amber-950:69 26 3;
+    --emerald-50:236 253 245; --emerald-100:209 250 229; --emerald-200:167 243 208; --emerald-300:110 231 183; --emerald-400:52 211 153; --emerald-500:16 185 129; --emerald-600:5 150 105; --emerald-700:4 120 87; --emerald-800:6 95 70; --emerald-900:6 78 59; --emerald-950:2 44 34;
+  }
+  :root[data-theme="grey"] {
+    color-scheme: dark; --shadow: rgba(0,0,0,.45);
+    --gray-50:248 249 250; --gray-100:238 241 244; --gray-200:221 226 232; --gray-300:201 208 216; --gray-400:173 181 191; --gray-500:143 152 163; --gray-600:115 124 135; --gray-700:83 91 102; --gray-800:65 72 82; --gray-900:52 58 66; --gray-950:42 47 54;
+    --blue-50:239 246 255; --blue-100:219 234 254; --blue-200:191 219 254; --blue-300:147 197 253; --blue-400:96 165 250; --blue-500:59 130 246; --blue-600:37 99 235; --blue-700:29 78 216; --blue-800:30 64 175; --blue-900:30 58 138; --blue-950:23 37 84;
+    --green-50:240 253 244; --green-100:220 252 231; --green-200:187 247 208; --green-300:134 239 172; --green-400:74 222 128; --green-500:34 197 94; --green-600:22 163 74; --green-700:21 128 61; --green-800:22 101 52; --green-900:20 83 45; --green-950:5 46 22;
+    --red-50:254 242 242; --red-100:254 226 226; --red-200:254 202 202; --red-300:252 165 165; --red-400:248 113 113; --red-500:239 68 68; --red-600:220 38 38; --red-700:185 28 28; --red-800:153 27 27; --red-900:127 29 29; --red-950:69 10 10;
+    --amber-50:255 251 235; --amber-100:254 243 199; --amber-200:253 230 138; --amber-300:252 211 77; --amber-400:251 191 36; --amber-500:245 158 11; --amber-600:217 119 6; --amber-700:180 83 9; --amber-800:146 64 14; --amber-900:120 53 15; --amber-950:69 26 3;
+    --emerald-50:236 253 245; --emerald-100:209 250 229; --emerald-200:167 243 208; --emerald-300:110 231 183; --emerald-400:52 211 153; --emerald-500:16 185 129; --emerald-600:5 150 105; --emerald-700:4 120 87; --emerald-800:6 95 70; --emerald-900:6 78 59; --emerald-950:2 44 34;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light; --shadow: rgba(15,23,42,.18);
+    --gray-50:3 7 18; --gray-100:17 24 39; --gray-200:31 41 55; --gray-300:55 65 81; --gray-400:75 85 99; --gray-500:98 107 119; --gray-600:123 132 144; --gray-700:211 216 222; --gray-800:231 234 238; --gray-900:255 255 255; --gray-950:244 245 247;
+    --blue-50:239 246 255; --blue-100:219 234 254; --blue-200:191 219 254; --blue-300:29 78 216; --blue-400:37 99 235; --blue-500:59 130 246; --blue-600:37 99 235; --blue-700:29 78 216; --blue-800:191 219 254; --blue-900:219 234 254; --blue-950:239 246 255;
+    --green-50:240 253 244; --green-100:220 252 231; --green-200:187 247 208; --green-300:21 128 61; --green-400:22 163 74; --green-500:22 163 74; --green-600:22 163 74; --green-700:21 128 61; --green-800:187 247 208; --green-900:220 252 231; --green-950:240 253 244;
+    --red-50:254 242 242; --red-100:254 226 226; --red-200:254 202 202; --red-300:185 28 28; --red-400:220 38 38; --red-500:220 38 38; --red-600:220 38 38; --red-700:185 28 28; --red-800:254 202 202; --red-900:254 226 226; --red-950:254 242 242;
+    --amber-50:255 251 235; --amber-100:254 243 199; --amber-200:253 230 138; --amber-300:180 83 9; --amber-400:217 119 6; --amber-500:217 119 6; --amber-600:217 119 6; --amber-700:180 83 9; --amber-800:253 230 138; --amber-900:254 243 199; --amber-950:255 251 235;
+    --emerald-50:236 253 245; --emerald-100:209 250 229; --emerald-200:167 243 208; --emerald-300:4 120 87; --emerald-400:5 150 105; --emerald-500:5 150 105; --emerald-600:5 150 105; --emerald-700:4 120 87; --emerald-800:167 243 208; --emerald-900:209 250 229; --emerald-950:236 253 245;
+  }
+
+  body { font-family: system-ui, -apple-system, sans-serif; }
+  .chip { border-radius: 999px; padding: 2px 10px; font-size: 12px; display: inline-block; margin: 2px; }
+  .chip-decade { background: rgb(var(--blue-900) / .35); color: rgb(var(--blue-400)); border: 1px solid rgb(var(--blue-800) / .6); }
+  .scroll::-webkit-scrollbar { width: 8px; }
+  .scroll::-webkit-scrollbar-thumb { background: rgb(var(--gray-700)); border-radius: 4px; }
+  .todo-running { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% {opacity: 1} 50% {opacity: .45} }
+  .ref-chip { color: rgb(var(--blue-400)); cursor: pointer; font-weight: 600; }
+  .ref-chip:hover { text-decoration: underline; }
+  .ref-chip.auto { color: rgb(var(--blue-300)); font-weight: 500; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .ref-pop { position: fixed; z-index: 50; max-width: 28rem; max-height: 16rem;
+    overflow-y: auto; overscroll-behavior: contain; background: rgb(var(--gray-900)); border: 1px solid rgb(var(--gray-700)); border-radius: 8px;
+    padding: 10px 12px; font-size: 12px; color: rgb(var(--gray-300)); box-shadow: 0 10px 30px var(--shadow);
+    pointer-events: auto; line-height: 1.5; }
+  .ref-pop .t { color: rgb(var(--gray-400)); font-size: 11px; margin-bottom: 6px; }
+  .ref-pop .auto-note { color: rgb(var(--amber-400)); font-size: 11px; margin-bottom: 6px; }
+  .todo-pill { border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700;
+    background: rgb(var(--gray-800)); color: rgb(var(--blue-300)); border: 1px solid rgb(var(--gray-700)); margin-right: 6px; flex-shrink: 0; }
+  .todo-sec { border: 1px solid rgb(var(--gray-800)); border-radius: 8px; margin-bottom: 12px; background: rgb(var(--gray-950)); }
+  .todo-sec > summary { cursor: pointer; list-style: none; padding: 8px 10px; border-bottom: 1px solid rgb(var(--gray-800)); }
+  .todo-sec > summary::-webkit-details-marker { display: none; }
+  .todo-sec > summary .num { font-size: 12px; font-weight: 700; color: rgb(var(--green-300)); }
+  .todo-sec > summary .q { font-size: 11px; color: rgb(var(--gray-400)); display: block; margin-top: 2px; }
+  .todo-sec > summary .hd { display: flex; align-items: center; gap: 6px; }
+  .todo-sec > summary .st { font-size: 11px; color: rgb(var(--gray-500)); margin-left: auto; }
+  .todo-sec > summary .st.done { color: rgb(var(--green-300)); }
+  .todo-sec .subs { padding: 8px; }
+  .todo-sec .sub-slot { border: 1px solid rgb(var(--gray-800)); border-radius: 6px; background: rgb(var(--gray-900)); padding: 6px 8px 2px 8px; margin-bottom: 8px; }
+  .todo-sec .sub-slot:empty { display: none; }
+  .todo-sec .subs:not(:has(.sub-slot:not(:empty)))::before { content: 'wartet auf Retrieval…'; font-size: 11px; color: rgb(var(--gray-600)); font-style: italic; }
+  .sub-h { font-size: 11px; text-transform: uppercase; color: rgb(var(--gray-400)); margin-bottom: 4px; font-weight: 600; }
+  .run-act { display: flex; align-items: flex-start; gap: 10px; font-size: 11.5px; color: rgb(var(--gray-400)); padding: 2px 2px; }
+  .run-act .spin { width: 14px; height: 14px; margin-top: 2px; border: 2px solid rgb(var(--gray-700)); border-top-color: rgb(var(--blue-400)); border-radius: 50%; animation: spin .8s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .run-act .icon { width: 14px; text-align: center; flex-shrink: 0; }
+  .run-act .txt { min-width: 0; flex: 1; }
+  .run-act .l1, .run-act .l2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .run-act .l1 { color: rgb(var(--gray-300)); }
+  .run-act .l2 { color: rgb(var(--gray-500)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+  .run-act .l2.warn { color: rgb(var(--amber-400)); } .run-act .l2.err { color: rgb(var(--red-400)); }
+  .run-act .el { color: rgb(var(--gray-600)); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .run-act.ok .l1 { color: rgb(var(--green-300)); } .run-act.stop .l1, .run-act.err .l1 { color: rgb(var(--red-400)); }
+  .md > :first-child { margin-top: 0; } .md > :last-child { margin-bottom: 0; }
+  .md p { margin: 0 0 .6em 0; }
+  .md strong { font-weight: 700; color: rgb(var(--gray-100)); } .md em { font-style: italic; }
+  .md del { text-decoration: line-through; }
+  .md h1, .md h2, .md h3, .md h4 { font-weight: 700; color: rgb(var(--gray-100)); margin: .9em 0 .4em 0; line-height: 1.3; }
+  .md h1 { font-size: 1.2em; } .md h2 { font-size: 1.12em; } .md h3 { font-size: 1.05em; } .md h4 { font-size: 1em; }
+  .md ul { list-style: disc; padding-left: 1.4em; margin: 0 0 .6em 0; }
+  .md ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 .6em 0; }
+  .md li { margin: .15em 0; } .md li > p { margin: 0; }
+  .md blockquote { border-left: 3px solid rgb(var(--gray-600)); padding-left: .8em; color: rgb(var(--gray-400)); margin: 0 0 .6em 0; }
+  .md code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: rgb(var(--gray-900)); border: 1px solid rgb(var(--gray-700)); border-radius: 4px; padding: 0 .3em; }
+  .md pre { background: rgb(var(--gray-900)); border: 1px solid rgb(var(--gray-700)); border-radius: 6px; padding: .6em .8em; overflow-x: auto; margin: 0 0 .6em 0; }
+  .md pre code { border: 0; padding: 0; background: none; }
+  .md hr { border: 0; border-top: 1px solid rgb(var(--gray-700)); margin: .8em 0; }
+  .md a { color: rgb(var(--blue-400)); text-decoration: underline; }
+  .md table { border-collapse: collapse; margin: 0 0 .6em 0; font-size: .95em; display: block; overflow-x: auto; }
+  .md th, .md td { border: 1px solid rgb(var(--gray-700)); padding: .25em .6em; text-align: left; }
+  .md th { background: rgb(var(--gray-900)); font-weight: 600; }
+  .chat-err { border: 1px solid rgb(var(--red-900)); background: rgb(var(--red-950) / .4); color: rgb(var(--red-300)); border-radius: 8px; padding: 6px 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+  .chat-err .h { font-weight: 600; color: rgb(var(--red-400)); }
+  .theme-switch { display: inline-flex; border: 1px solid rgb(var(--gray-700)); border-radius: 8px; overflow: hidden; }
+  .theme-switch button { padding: 3px 9px; font-size: 11px; color: rgb(var(--gray-400)); background: transparent; }
+  .theme-switch button + button { border-left: 1px solid rgb(var(--gray-700)); }
+  .theme-switch button:hover { color: rgb(var(--gray-200)); background: rgb(var(--gray-800)); }
+  .theme-switch button.active { color: rgb(var(--gray-100)); background: rgb(var(--gray-700)); font-weight: 600; }
+  .menu-note { font-size: 11px; color: rgb(var(--amber-400)); padding: 4px 10px; }
+  .menu-removed summary { cursor: pointer; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: rgb(var(--gray-500)); padding: 4px 8px; }
+  .menu-removed li { font-size: 11px; color: rgb(var(--gray-500)); padding: 1px 10px; }
+</style>
 </head>
-<body class="bg-gray-900 text-gray-100 h-screen flex flex-col overflow-hidden">
-    <!-- Header -->
-    <header class="bg-gray-800 border-b border-gray-700 px-6 py-3 flex items-center justify-between shrink-0">
-        <h1 class="text-lg font-semibold text-blue-400">DTA Corpus RAG</h1>
-        <button id="config-btn" class="text-gray-400 hover:text-white text-sm border border-gray-600 px-3 py-1 rounded">
-            ⚙ Config
-        </button>
-    </header>
+<body class="bg-gray-950 text-gray-100 h-screen flex flex-col overflow-hidden">
 
-    <!-- Main content -->
-    <div class="flex flex-1 overflow-hidden">
-        <!-- Todo Panel (left 25%) -->
-        <aside id="todo-panel" class="w-1/4 border-r border-gray-700 bg-gray-850 overflow-y-auto p-4 flex flex-col">
-            <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Pipeline Tasks</h2>
-            <div id="todo-list" class="space-y-2 flex-1">
-                <p class="text-gray-500 text-sm italic">Submit a query to see tasks...</p>
-            </div>
-            <div id="reflection-section" class="mt-4 border-t border-gray-700 pt-3 hidden">
-                <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Reflections</h3>
-                <div id="reflection-list" class="space-y-1"></div>
-            </div>
-        </aside>
-
-        <!-- Chat Panel (right 75%) -->
-        <main class="flex-1 flex flex-col">
-            <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <div class="text-gray-500 text-center mt-20">
-                    <p class="text-lg">Willkommen zum DTA Corpus RAG System</p>
-                    <p class="text-sm mt-2">Stellen Sie eine Frage über das Deutsche Textarchiv.</p>
-                </div>
-            </div>
-
-            <!-- Input area -->
-            <div class="border-t border-gray-700 p-4 bg-gray-800">
-                <form id="chat-form" class="flex gap-3">
-                    <input
-                        id="chat-input"
-                        type="text"
-                        placeholder="Ihre Frage eingeben..."
-                        class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 placeholder-gray-400 focus:outline-none focus:border-blue-500"
-                        autocomplete="off"
-                    >
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
-                        Senden
-                    </button>
-                </form>
-            </div>
-        </main>
+<header class="bg-gray-900 border-b border-gray-800 px-5 py-2.5 flex items-center justify-between shrink-0">
+  <h1 class="text-base font-semibold text-blue-400">Ontology-Guided Agentic RAG <span class="text-gray-500 text-xs"> over DTA-Korpus</span></h1>
+  <div class="flex items-center gap-3 text-xs">
+    <div class="theme-switch" role="radiogroup" aria-label="Farbschema">
+      <button type="button" data-theme-set="light" role="radio" title="Helles Farbschema">☀ Hell</button>
+      <button type="button" data-theme-set="grey" role="radio" title="Graues Farbschema">◐ Grau</button>
+      <button type="button" data-theme-set="dark" role="radio" title="Dunkles Farbschema">☾ Dunkel</button>
     </div>
+    <label class="flex items-center gap-1.5 text-gray-400">
+      <input type="checkbox" id="use-llm-orch" checked class="accent-blue-500"> LLM-Orchestrierung
+    </label>
+    <span id="status-badge" class="chip bg-gray-800 text-gray-400">idle</span>
+  </div>
+</header>
 
-    <!-- Config Modal -->
-    <div id="config-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
-        <div class="bg-gray-800 rounded-lg p-6 w-96 border border-gray-700">
-            <h2 class="text-lg font-semibold mb-4">Konfiguration</h2>
-            <div class="space-y-3">
-                <div>
-                    <label class="text-sm text-gray-400">LLM Model</label>
-                    <input id="cfg-model" type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-1.5 text-sm mt-1">
-                </div>
-                <div>
-                    <label class="text-sm text-gray-400">Ollama Host</label>
-                    <input id="cfg-host" type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-1.5 text-sm mt-1">
-                </div>
-                <div>
-                    <label class="text-sm text-gray-400">Temperature</label>
-                    <input id="cfg-temp" type="number" step="0.1" min="0" max="2" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-1.5 text-sm mt-1">
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 mt-5">
-                <button id="cfg-cancel" class="px-4 py-1.5 text-sm text-gray-400 hover:text-white">Abbrechen</button>
-                <button id="cfg-save" class="px-4 py-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded">Speichern</button>
-            </div>
+<div class="flex flex-1 overflow-hidden">
+  <!-- LEFT: TODOs -->
+  <aside class="w-80 border-r border-gray-800 bg-gray-900 p-4 overflow-y-auto scroll shrink-0">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">TODOs (Orchestrator)</h2>
+    <ul id="todo-list" class="space-y-2 text-sm"></ul>
+    <div id="todo-empty" class="text-gray-600 text-xs italic">Noch keine Anfrage gestellt.</div>
+    <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500 mt-6 mb-2">Chatverlauf</h2>
+    <div id="history" class="space-y-2 text-xs"></div>
+    <button id="new-session" class="mt-3 text-[11px] text-gray-500 hover:text-red-400 border border-gray-800 rounded px-2 py-1 w-full">Neue Sitzung (Speicher löschen)</button>
+  </aside>
+
+  <!-- CENTER: chat -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <div id="chat" class="flex-1 overflow-y-auto scroll p-6 space-y-4"></div>
+    <form id="chat-form" class="border-t border-gray-800 bg-gray-900 p-3 flex gap-2 shrink-0 items-center relative">
+      <input id="query-input" autocomplete="off"
+        placeholder="z. B. Welche Rolle spielte die Zensur für die politische Presse um 1848?"
+        class="flex-1 bg-gray-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-500">
+      <button type="button" id="model-btn" title="Modell wählen (FAU / NVIDIA / AcademicCloud / Groq). Alle LLM-Aufrufe laufen nur über dieses Modell."
+        class="bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg px-3 py-2.5 text-sm flex items-center gap-1.5 shrink-0">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-blue-400"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 20.8 8 13.6l-6-4.4h7.6z"/></svg>
+        <span id="model-label" class="max-w-[11rem] truncate text-gray-300 text-xs">Modell…</span>
+      </button>
+      <button class="bg-blue-600 hover:bg-blue-500 rounded-lg px-5 py-2.5 text-sm font-medium shrink-0">Senden</button>
+      <button type="button" id="stop-btn" disabled title="Laufende Retrieval-Kette und alle API-Anfragen stoppen (Esc)"
+        class="bg-red-700 hover:bg-red-600 disabled:bg-gray-800 disabled:text-gray-600 disabled:cursor-not-allowed rounded-lg px-4 py-2.5 text-sm font-medium shrink-0 flex items-center gap-1.5">
+        <svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor"><rect width="10" height="10" rx="1.5"/></svg>Stopp</button>
+      <div id="model-menu" class="hidden absolute bottom-[3.6rem] right-3 w-[26rem] max-h-[26rem] bg-gray-900 border border-gray-700 rounded-xl shadow-2xl z-40 flex flex-col">
+        <div class="flex items-center justify-between px-3 py-2 border-b border-gray-800">
+          <span class="text-xs font-semibold text-gray-300">Pipeline-Modell</span>
+          <button id="model-refresh" class="text-[11px] text-blue-400 hover:text-blue-300 flex items-center gap-1">⟳ Neu laden (alle Provider)</button>
         </div>
-    </div>
+        <div id="model-list" class="overflow-y-auto scroll p-2 space-y-3 text-xs"></div>
+      </div>
+    </form>
+  </main>
 
-    <script src="/static/app.js"></script>
+  <!-- RIGHT: ontology path -->
+  <aside class="w-[26rem] border-l border-gray-800 bg-gray-900 p-4 overflow-y-auto scroll shrink-0">
+    <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Traversierter Ontologie-Pfad</h2>
+    <div id="ontology-empty" class="text-gray-600 text-xs italic">Der Graph-Retriever-Pfad erscheint hier.</div>
+
+    <div id="onto-todos"></div>
+  </aside>
+</div>
+
+<script>
+const API = location.origin;
+const $ = (id) => document.getElementById(id);
+
+function chip(text, color) {
+  const c = color || '#334155';
+  return `<span class="chip" style="background:${c}22;color:${c};border:1px solid ${color||'#334155'}55">${text}</span>`;
+}
+// all UI timings in seconds
+function fmtS(ms) { return ms == null || isNaN(ms) ? '–' : `${(ms/1000).toFixed(1)} s`; }
+// backend log text: "1234 ms" / "1234.5ms" → "1.2 s"
+function msToS(t) { return String(t).replace(/(\d+(?:\.\d+)?)\s?ms\b/g, (m, v) => `${(+v/1000).toFixed(1)} s`); }
+// one key per TODO string (whitespace-insensitive) for every lookup
+function tkey(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+function esc(s) { return (s??'').toString().replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+// ---- colour theme (header switch; remembered per browser) ----------------- //
+const THEME_KEY = 'ui-theme';
+function applyTheme(t) {
+  if (!['light', 'grey', 'dark'].includes(t)) t = 'dark';
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('[data-theme-set]').forEach(b => {
+    const on = b.dataset.themeSet === t;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ }
+}
+document.querySelectorAll('[data-theme-set]').forEach(b =>
+  b.addEventListener('click', () => applyTheme(b.dataset.themeSet)));
+applyTheme(document.documentElement.dataset.theme);
+
+$('chat-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = $('query-input').value.trim();
+  if (!q) return;
+  $('query-input').value = '';
+  runQuery(q);
+});
+
+// ---- pipeline model selection (beside Senden) ------------------------ //
+// FAU gateway (chat models only), NVIDIA NIM (free tier), AcademicCloud
+// (its live catalog) and Groq — each model only while its last probe passed
+// (server: api/model_health.py). The chosen model drives EVERY pipeline LLM
+// call through its provider only (no failover) — a selection is
+// (provider, model).
+let modelCatalog = {fau: [], nvidia: [], academiccloud: [], groq: []};
+let menuState = {checking: 0, removed: [], limits: {}, selection_note: ''};
+let menuPoll = null;
+let activeRunId = null;             // for Stop / Esc
+const MODEL_KEY = 'pipeline-model';
+const PROVIDER_KEY = 'pipeline-model-provider';
+
+const PROVIDER_LABELS = {
+  fau: 'FAU Gateway (NHR) — kostenlos',
+  nvidia: 'NVIDIA NIM — kostenlose Modelle',
+  academiccloud: 'AcademicCloud (GWDG)',
+  groq: 'Groq — Free-Tier (8k Tokens/min je Schlüssel)',
+};
+const PROVIDER_NAMES = {fau: 'FAU', nvidia: 'NVIDIA', academiccloud: 'AcademicCloud', groq: 'Groq'};
+function providerLabel(key) {
+  const lim = (menuState.limits || {})[key];
+  if (key === 'academiccloud' && lim && lim.cap)
+    return `${PROVIDER_LABELS[key]} — noch ${Math.max(0, lim.cap - lim.used)} von ${lim.cap} Anfragen`;
+  return PROVIDER_LABELS[key];
+}
+
+// selection = {model, provider}; provider null matches any provider
+function isSel(sel, provider, id) {
+  return !!sel && sel.model === id && (!sel.provider || sel.provider === provider);
+}
+function serverSel(d) {
+  return d && d.selected ? {model: d.selected, provider: d.selected_provider || null} : null;
+}
+function localSel() {
+  const model = localStorage.getItem(MODEL_KEY);
+  return model ? {model, provider: localStorage.getItem(PROVIDER_KEY)} : null;
+}
+
+function shortModel(id) { return id.split('/').pop(); }
+
+async function fetchModels(refresh = false) {
+  const url = refresh ? `${API}/api/models/refresh` : `${API}/api/models`;
+  const res = await fetch(url, {method: refresh ? 'POST' : 'GET'});
+  if (!res.ok) throw new Error('models ' + res.status);
+  const d = await res.json();
+  modelCatalog = {fau: d.fau || [], nvidia: d.nvidia || [],
+                  academiccloud: d.academiccloud || [], groq: d.groq || []};
+  menuState = {checking: d.checking || 0, removed: d.removed || [],
+               limits: d.limits || {}, selection_note: d.selection_note || ''};
+  return d;
+}
+
+// while models are still being probed, re-read the menu every 5 s
+function pollMenuWhileChecking() {
+  clearTimeout(menuPoll);
+  if (!menuState.checking || $('model-menu').classList.contains('hidden')) return;
+  menuPoll = setTimeout(async () => {
+    try {
+      const d = await fetchModels();
+      renderModelMenu(serverSel(d) || localSel());
+    } catch (e) { /* keep the last menu */ }
+  }, 5000);
+}
+
+// why a model left the menu, in short (the raw error stays in the tooltip)
+function explainError(e) {
+  e = e || '';
+  if (/404|not found|does not exist/i.test(e)) return 'Modell beim Anbieter nicht (mehr) vorhanden (404)';
+  if (/timed out|timeout|no reply within/i.test(e)) return 'keine Antwort im Zeitlimit der Pipeline';
+  if (/empty completion|content=None|too short \(0/i.test(e)) return 'leere Antwort (nur Reasoning, kein Text)';
+  if (/no TODO/i.test(e)) return 'kein gültiges JSON für die Zerlegung der Frage';
+  if (/40[013]\b|chat_template/i.test(e)) return 'Anfrage abgelehnt: ' + e.replace(/^.*?"message":"?/, '').slice(0, 60);
+  return e.slice(0, 90);
+}
+
+function modelTip(m) {
+  const h = m.health || {};
+  const parts = [m.id];
+  if (h.answer_s != null) parts.push(`Testantwort in ${h.answer_s} s`);
+  if (h.blocks) parts.push(`${h.blocks_cited}/${h.blocks} Absätze selbst zitiert`);
+  if (h.checked) parts.push(`geprüft ${new Date(h.checked * 1000).toLocaleString('de-DE')}`);
+  return parts.join(' · ');
+}
+
+function renderModelMenu(selected) {
+  let html = '';
+  if (menuState.selection_note)
+    html += `<div class="menu-note">⚠ ${esc(menuState.selection_note)}</div>`;
+  for (const key of Object.keys(PROVIDER_LABELS)) {
+    const items = modelCatalog[key] || [];
+    if (!items.length) continue;
+    html += `<div class="px-2 pt-1 pb-0.5 text-[10px] uppercase tracking-wider text-gray-500">${esc(providerLabel(key))}</div>`;
+    html += items.map(m => `
+      <button type="button" data-model="${esc(m.id)}" data-provider="${key}" title="${esc(modelTip(m))}"
+        class="model-item w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-gray-800 flex items-center gap-2 ${isSel(selected,key,m.id)?'bg-blue-900/40 ring-1 ring-blue-600':''}">
+        <span class="truncate flex-1">
+          <span class="text-gray-200">${esc(m.display || shortModel(m.id))}</span>
+          <span class="text-gray-500 text-[10px] ml-1">${esc(m.id.includes('/')?m.id.split('/')[0]:'')}</span>
+        </span>
+        ${m.health && m.health.answer_s >= 1 ? `<span class="text-gray-500 text-[10px] shrink-0" title="Antwortzeit im Modelltest">${Math.round(m.health.answer_s)} s</span>` : ''}
+        ${isSel(selected,key,m.id)?'<span class="text-blue-400 text-[10px] shrink-0">aktiv ✓</span>':''}
+      </button>`).join('');
+  }
+  if (menuState.checking)
+    html += `<div class="text-amber-400 text-[11px] px-3 py-1">⏳ ${menuState.checking} Modell${menuState.checking > 1 ? 'e werden' : ' wird'} geprüft …</div>`;
+  if (!html) html = '<div class="text-gray-500 text-[11px] px-3 py-4">Keine Modelle — ⟳ Neu laden drücken.</div>';
+  const removed = menuState.removed || [];
+  if (removed.length)
+    html += `<details class="menu-removed"><summary>Entfernt (${removed.length}): Test fehlgeschlagen oder keine Antwort</summary><ul>`
+      + removed.map(r => `<li title="${esc(r.error)}">${esc(PROVIDER_NAMES[r.provider] || r.provider)} · ${esc(shortModel(r.model))} — ${esc(explainError(r.error))}</li>`).join('')
+      + '</ul></details>';
+  $('model-list').innerHTML = html;
+  pollMenuWhileChecking();
+  $('model-list').querySelectorAll('.model-item').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const model = btn.dataset.model, provider = btn.dataset.provider;
+      btn.innerHTML = '<span class="text-amber-400 text-[11px]">setze…</span>';
+      try {
+        const r = await fetch(`${API}/api/model`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({model, provider}),
+        });
+        if (!r.ok) throw new Error((await r.json().catch(()=>({}))).detail || `HTTP ${r.status}`);
+        localStorage.setItem(MODEL_KEY, model);
+        localStorage.setItem(PROVIDER_KEY, provider);
+        $('model-label').textContent = shortModel(model);
+        $('model-label').title = `${model} (${provider})`;
+        renderModelMenu({model, provider});
+      } catch (e) {
+        btn.innerHTML = `<span class="text-red-400 text-[11px]">Fehler: ${esc(String(e).slice(0,40))}</span>`;
+        chatError(`Modell nicht wählbar — ${model} (${provider})`, e.message || String(e));
+      }
+    });
+  });
+}
+
+async function initModels() {
+  // saved-by-default selection: server-persisted first, localStorage mirror
+  let selected = null;
+  try {
+    const d = await fetchModels();
+    selected = serverSel(d) || localSel();
+  } catch (e) {
+    $('model-label').textContent = 'offline';
+    $('model-label').title = 'Server nicht erreichbar';
+    return;
+  }
+  if (!selected) { $('model-label').textContent = 'Standard'; return; }
+  const local = localSel();
+  const known = local && Object.entries(modelCatalog).some(([k, items]) =>
+    items.some(m => isSel(local, k, m.id)));
+  if (local && known && !(local.model === selected.model && local.provider === selected.provider)) {
+    // re-apply the user's saved choice if the server lost it (restart) —
+    // its provider, or the first catalog that lists the model
+    let prov = local.provider;
+    if (!prov) for (const [k, items] of Object.entries(modelCatalog)) {
+      if (items.find(m => m.id === local.model)) { prov = k; break; }
+    }
+    try {
+      const r = await fetch(`${API}/api/model`, {method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({model: local.model, provider: prov})});
+      if (r.ok) selected = {model: local.model, provider: prov};
+    } catch (e) { /* keep server selection */ }
+  }
+  $('model-label').textContent = shortModel(selected.model);
+  $('model-label').title = `${selected.model}${selected.provider?` (${selected.provider})`:''}`;
+  renderModelMenu(selected);
+}
+
+$('model-btn').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const menu = $('model-menu');
+  if (!menu.classList.contains('hidden')) { menu.classList.add('hidden'); return; }
+  menu.classList.remove('hidden');
+  try {
+    const d = await fetchModels();          // fresh (cached server-side)
+    renderModelMenu(serverSel(d) || localSel());
+  } catch (err) {
+    renderModelMenu(localSel());  // stale cache or none
+  }
+});
+
+$('model-refresh').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const btn = e.currentTarget;
+  btn.textContent = '⟳ lädt…';
+  try {
+    const d = await fetchModels(true);
+    renderModelMenu(serverSel(d) || localSel());
+  } catch (err) {
+    renderModelMenu(null);
+  }
+  btn.textContent = '⟳ Neu laden (alle Provider)';
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#model-menu') && !e.target.closest('#model-btn')) {
+    $('model-menu').classList.add('hidden');
+  }
+});
+
+initModels();
+
+async function runQuery(query) {
+  if (activeRunId) await stopRun();   // a new prompt replaces the running one
+  setStatus('running', '…dekomponiere');
+  $('chat').insertAdjacentHTML('beforeend',
+    `<div class="max-w-3xl"><div class="text-blue-400 text-xs mb-1">Du</div>
+     <div class="bg-gray-800 rounded-lg px-4 py-2.5 text-sm">${esc(query)}</div></div>`);
+  let run_id, session_id;
+  try {
+    const res = await fetch(`${API}/api/query`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query, use_llm_orchestration: $('use-llm-orch').checked, session_id: sessionId}),
+    });
+    if (!res.ok) throw new Error((await res.json().catch(()=>({}))).detail || `HTTP ${res.status}`);
+    ({run_id, session_id} = await res.json());
+  } catch (err) {
+    chatError('Anfrage nicht gestartet', err.message || String(err));
+    setStatus('error', 'Fehler');
+    return;
+  }
+  sessionId = session_id;   // stable across the chat session → agent memory
+  currentRun(run_id, query);
+}
+
+// "Neue Sitzung": back to the state the UI opened in — any running chain
+// is stopped (server: pipeline + all LLM calls; queued runs never start),
+// the session memory is dropped server-side, and every panel is cleared.
+// The chosen model stays (it is a saved setting, not session state).
+$('new-session').addEventListener('click', async () => {
+  const sid = sessionId, runId = activeRunId;
+  // local teardown first: no event of the old run may paint the new state
+  if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
+  setActiveRun(null);
+  sessionId = null;
+  resetUi();
+  if (runId) await fetch(`${API}/api/cancel/${runId}`, {method: 'POST'}).catch(()=>{});
+  if (sid) await fetch(`${API}/api/session/reset`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({session_id: sid}),
+  }).catch(()=>{});
+});
+
+function resetUi() {
+  if (runLog) { clearInterval(runLog.timer); runLog = null; }
+  hideRefPop();
+  pendingTodos = []; todoItems = {}; todoNums = {}; renderedKeys = new Set();
+  todoSections = {}; chatErrors = new Map(); citeSets = {}; autoCites = {}; curCites = null;
+  streamingEl = null; streamBuf = '';
+  $('chat').innerHTML = '';
+  $('history').innerHTML = '';
+  $('todo-list').innerHTML = ''; $('todo-empty').style.display = '';
+  $('onto-todos').innerHTML = ''; $('ontology-empty').style.display = '';
+  $('query-input').value = '';
+  $('use-llm-orch').checked = true;
+  $('model-menu').classList.add('hidden');
+  setStatus('idle', 'idle');
+  $('query-input').focus();
+}
+
+function setStatus(cls, txt) {
+  $('status-badge').textContent = txt;
+  $('status-badge').className = 'chip ' + ({
+    running: 'bg-amber-900 text-amber-300', done: 'bg-green-900 text-green-300',
+    error: 'bg-red-900 text-red-300', idle: 'bg-gray-800 text-gray-400',
+  }[cls] || 'bg-gray-800 text-gray-400');
+}
+
+let pendingTodos = [];
+let todoItems = {};
+let todoNums = {};
+let renderedKeys = new Set();   // sections already live-rendered this run
+let sessionId = null;          // agent-memory session (server-side Q/A turns)
+let citeSets = {};              // run id → {n: citation chunk} (each answer keeps its own)
+let autoCites = {};             // run id → [{pos, nums}] backfilled for uncited paragraphs
+let curCites = null;            // run id of the answer being written
+let renderPending = false;      // streamed answer: one re-render per frame
+let streamingEl = null;        // live answer bubble
+let streamBuf = '';
+let activeEventSource = null;   // the run's SSE (closed on cancel/Esc)
+let todoSections = {};          // todo → its right-panel <details> section
+let chatErrors = new Map();     // error text → its chat line (dedup ×n)
+
+// ---- Stop button / Esc = stop the running retrieval chain ------------- //
+// The server cancels the pipeline AND aborts every LLM request in flight;
+// a new prompt (optionally with another model) can be sent right away.
+function setActiveRun(id) {
+  activeRunId = id;
+  $('stop-btn').disabled = !id;
+}
+$('stop-btn').addEventListener('click', () => stopRun());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && activeRunId) stopRun();
+});
+async function stopRun() {
+  if (!activeRunId) return;
+  const runId = activeRunId;
+  $('stop-btn').disabled = true;
+  setStatus('error', 'stoppe…');
+  try {
+    const r = await fetch(`${API}/api/cancel/${runId}`, {method: 'POST'});
+    const d = await r.json();
+    if (!d.ok) { $('stop-btn').disabled = false; setStatus('running', 'weiter'); return; }
+  } catch (err) { /* server unreachable — local abort anyway */ }
+  // local teardown: close the stream, mark TODOs, hint at the model menu
+  if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
+  setActiveRun(null);
+  document.querySelectorAll('.todo-running').forEach(el => {
+    el.textContent = '⏹'; el.classList.remove('todo-running');
+    el.className = 'state text-red-400 shrink-0';
+  });
+  if (streamingEl) finishStream();
+  setStatus('error', 'gestoppt — neue Frage senden (Modell wählbar)');
+  endRunLog('stop', 'Lauf gestoppt — alle API-Anfragen abgebrochen');
+}
+
+// ---- live pipeline log (below the sent query) -------------------------- //
+// Built ONLY from the run's SSE events and forwarded backend log lines —
+// no extra LLM call.
+let runLog = null;   // {box, l1, l2, t0, timer}
+function startRunLog() {
+  if (runLog) endRunLog('stop', 'abgelöst');
+  $('chat').insertAdjacentHTML('beforeend',
+    `<div class="max-w-3xl run-act"><span class="spin" aria-label="läuft"></span>
+       <div class="txt"><div class="l1">Anfrage wird gestartet …</div><div class="l2"></div></div>
+       <span class="el">0.0 s</span></div>`);
+  const box = $('chat').lastElementChild;
+  runLog = {box, l1: box.querySelector('.l1'), l2: box.querySelector('.l2'), t0: Date.now(), timer: null};
+  runLog.timer = setInterval(() => {
+    if (runLog) runLog.box.querySelector('.el').textContent = `${((Date.now() - runLog.t0)/1000).toFixed(1)} s`;
+  }, 200);
+}
+// Two lines at a time: line 1 = current pipeline stage / milestone,
+// line 2 = latest backend activity (log line, warning, error).
+function logLine(text, cls = '') {
+  if (!runLog) return;
+  if (cls === 'stage' || cls === 'ok') {
+    runLog.l1.textContent = text; runLog.l1.title = text;
+    runLog.l2.textContent = ''; runLog.l2.className = 'l2';
+  } else {
+    runLog.l2.textContent = text; runLog.l2.title = text;
+    runLog.l2.className = 'l2' + (cls === 'warn' ? ' warn' : cls === 'err' ? ' err' : '');
+  }
+}
+// Run over: the indicator collapses to one status line.
+function endRunLog(state, text) {
+  if (!runLog) return;
+  const L = runLog; runLog = null;
+  clearInterval(L.timer);
+  L.box.classList.add(state);
+  L.box.querySelector('.spin').outerHTML =
+    `<span class="icon">${state === 'ok' ? '<span class="text-green-400">✓</span>' : state === 'stop' ? '<span class="text-red-400">⏹</span>' : '<span class="text-red-400">⚠</span>'}</span>`;
+  L.l1.textContent = text; L.l1.title = text;
+  L.l2.remove();
+  L.box.querySelector('.el').textContent = `${((Date.now() - L.t0)/1000).toFixed(1)} s`;
+}
+function todoTag(todo) { const n = todoNums[tkey(todo)]; return n ? `TODO ${n}` : 'TODO'; }
+const STAGE_TEXT = {
+  decompose: () => 'Orchestrator: zerlege die Anfrage in TODOs …',
+  graph_prepare: d => `Graph_Retriever: bereite Ontologie-Suche für ${d.n_todos} TODO(s) vor (Katalog, Seeds-Kandidaten, Chunk-Probe) …`,
+  graph_phase: d => `${todoTag(d.todo)}: Graph-Phase — Seeds → PPR-Walk → Sub-Theme-Reflexion → Dateiauswahl …`,
+  layer2: d => `${todoTag(d.todo)}: Vector_Retriever Layer 2 — Hybrid-Suche (dense + BM25) + Reranking über ${d.n_prior} Dateien …`,
+  tier2: d => `${todoTag(d.todo)}: Reflector Tier 2 (C-RAG) bewertet ${d.n_chunks} Chunks (Layer 2: ${fmtS(d.l2_ms)}) …`,
+  generation: d => `Generator: formuliere die Antwort aus ${d.n_chunks} Chunks …`,
+};
+function logEvent(d) {
+  switch (d.type) {
+    case 'query': logLine('Anfrage an die Pipeline übergeben', 'stage'); break;
+    case 'stage': logLine((STAGE_TEXT[d.stage] || (() => `Stufe: ${d.stage}`))(d), 'stage'); break;
+    case 'todos_created':
+      logLine(`Orchestrator: ${d.todos.length} TODO(s) in ${fmtS(d.decompose_ms)}`, 'ok');
+      break;
+    case 'graph_done': {
+      const g = d.graph || {};
+      logLine(`${todoTag(d.todo)}: Graph-Phase fertig — ${(g.seeds||[]).length} Seeds, `
+        + `${(g.reflected_children||[]).length} Sub-Themes, ${(g.ranked_files||[]).length} Dateien`, 'ok');
+      break;
+    }
+    case 'graph_phase_done': logLine(`Graph-Phase aller TODOs fertig (${fmtS(d.elapsed_ms)})`, 'ok'); break;
+    case 'vector_l1_done': logLine(`${todoTag(d.todo)}: Layer 1 als Prior — ${d.hits.length} Dateien`); break;
+    case 'todo_status':
+      if (d.status === 'graph_done') logLine(`${todoTag(d.todo)}: Graph-Phase ${fmtS(d.graph_ms)}`);
+      else if (d.status === 'retrieved') logLine(`${todoTag(d.todo)}: Prior ${d.n_prior} Dateien `
+        + (d.prior_source === 'layer1' ? '(Layer 1, Alternative)' : '(Graph-Auswahl)'));
+      else if (d.status === 'tier2_triaged') logLine(`${todoTag(d.todo)}: C-RAG ${d.n_pass}/${d.n_scored} Chunks ≥ 3, `
+        + `${d.n_rescued} gerettet, ${d.n_dropped} verworfen`, 'ok');
+      else if (d.status === 'done') logLine(`${todoTag(d.todo)} fertig (${fmtS(d.elapsed_ms)})`, 'ok');
+      break;
+    case 'answer_start': logLine('Generator: Antwort-Stream gestartet', 'stage'); break;
+    case 'generated': logLine(`Antwort generiert (${fmtS(d.generate_ms)})`, 'ok'); break;
+    case 'log': logLine(`[${d.source}] ${msToS(d.msg)}`, d.level === 'error' || d.level === 'critical' ? 'err' : d.level === 'warning' ? 'warn' : 'log'); break;
+    case 'llm_error': logLine(`LLM-Fehler ${d.model}: ${d.error}`, 'err'); break;
+    case 'run_error': endRunLog('err', `Lauf fehlgeschlagen: ${d.error}`); break;
+    case 'cancelled': endRunLog('stop', `gestoppt (${d.stage || ''})`); break;
+    case 'result': endRunLog('ok', `Fertig — Gesamtzeit ${fmtS(d.result?.total_ms)}`); break;
+  }
+}
+
+function currentRun(runId, query) {
+  pendingTodos = []; todoItems = {}; todoNums = {}; renderedKeys = new Set();
+  curCites = runId; citeSets[runId] = {}; autoCites[runId] = []; streamingEl = null; streamBuf = '';
+  setActiveRun(runId);
+  $('todo-list').innerHTML = ''; $('todo-empty').style.display = 'none';
+  $('onto-todos').innerHTML = ''; todoSections = {}; chatErrors = new Map();
+  $('ontology-empty').style.display = 'none';
+  startRunLog();
+  let resultShown = false;
+
+  const es = new EventSource(`${API}/api/events/${runId}`);
+  activeEventSource = es;
+  es.onmessage = (ev) => {
+    const d = JSON.parse(ev.data);
+    if (d.type !== 'answer_token') logEvent(d);
+    switch (d.type) {
+      case 'todos_created': {
+        // The Orchestrator's decomposition is the ONE TODO source — render
+        // EXACTLY that list (order-preserving dedup, one card per TODO; no
+        // additional TODOs are ever created or assigned here).
+        const todos = [...new Set((d.todos||[]).map(tkey).filter(Boolean))];
+        todos.forEach((t,i) => { addTodo(t, i+1); todoSection(t); });
+        setStatus('running', `${todos.length} TODO${todos.length>1?'s':''}`);
+        break;
+      }
+      case 'todo_status': updateTodo(d); break;
+      case 'graph_done': renderGraph(d.graph, true, d.todo); break;   // live (graph phase)
+      case 'vector_l1_done': renderL1(d.todo, d.hits, true); break;   // live (Layer-1 alternate prior)
+      case 'llm_error': chatError(`LLM-Fehler — ${d.model}${d.provider?` (${d.provider})`:''}`, d.error); break;
+      case 'run_error': chatError(`Lauf abgebrochen — ${d.model}${d.provider?` (${d.provider})`:''}`, d.error); setStatus('error','Fehler'); break;
+      case 'citations': setCitations(runId, d.citations); break;
+      case 'answer_start': startStreamBubble(); setStatus('running','Antwort…'); break;
+      case 'answer_token': appendStreamToken(d.token); break;
+      case 'answer_replace': replaceStreamText(d.text); break;     // reasoning turned out to precede the answer
+      case 'auto_cite': (autoCites[runId] = autoCites[runId] || []).push({pos: d.pos, nums: d.nums}); scheduleStreamRender(); break;
+      case 'auto_cite_reset': autoCites[runId] = []; scheduleStreamRender(); break;
+      case 'generated': setStatus('running', 'Antwort…'); break;
+      case 'cancelled':
+        if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
+        setActiveRun(null);
+        document.querySelectorAll('.todo-running').forEach(el => {
+          el.textContent = '⏹'; el.classList.remove('todo-running');
+          el.className = 'state text-red-400 shrink-0';
+        });
+        if (streamingEl) finishStream();
+        setStatus('error', `gestoppt (${d.stage||''}) — neue Frage senden (Modell wählbar)`);
+        break;
+      case 'result': resultShown = true; finishStream(); renderResult(d.result, runId); es.close(); activeEventSource = null; setActiveRun(null); break;
+      case 'final':
+        if (es && activeEventSource === es) { es.close(); activeEventSource = null; }
+        setActiveRun(null);
+        if (streamingEl) finishStream();
+        fetch(`${API}/api/run/${runId}`).then(r=>r.json()).then(rec => {
+          // the stream closes here, so a 'result' event behind 'final'
+          // may never arrive — render the stored result instead
+          if (rec.status === 'done' && rec.result && !resultShown) {
+            resultShown = true; logEvent({type: 'result', result: rec.result}); renderResult(rec.result, runId);
+          }
+          if (rec.status !== 'done') endRunLog(rec.status === 'cancelled' ? 'stop' : 'err',
+            rec.status === 'cancelled' ? 'gestoppt' : `Lauf fehlgeschlagen${rec.error ? ': ' + rec.error : ''}`);
+          if (rec.status === 'error') {
+            setStatus('error','Fehler');
+            if (!chatErrors.size) chatError('Lauf fehlgeschlagen', rec.error || 'unbekannter Fehler');
+          }
+        });
+        break;
+    }
+  };
+  es.onerror = () => {
+    // closed after final = normal; closed mid-run = server went away
+    if (activeEventSource === es && activeRunId === runId && es.readyState === EventSource.CLOSED) {
+      activeEventSource = null; setActiveRun(null);
+      endRunLog('err', 'Verbindung zum Server verloren');
+      chatError('Verbindung zum Server verloren', 'Der Ereignis-Stream wurde vor dem Ende des Laufs geschlossen.');
+      setStatus('error','Fehler');
+    }
+  };
+}
+
+function addTodo(t, idx) {
+  const li = document.createElement('li');
+  li.className = 'bg-gray-800 rounded-lg px-3 py-2 border border-gray-700';
+  li.innerHTML = `<span class="flex items-start gap-1"><span class="todo-pill">${idx}</span>
+    <span class="state text-gray-400 shrink-0">◌</span>
+    <span class="desc">${esc(t)}</span></span>
+    <div class="sub text-[11px] text-gray-500 mt-1 ml-1"></div>`;
+  li.dataset.todo = t;
+  $('todo-list').appendChild(li);
+  todoItems[tkey(t)] = li;
+  todoNums[tkey(t)] = idx;
+}
+
+function updateTodo(d) {
+  const li = todoItems[tkey(d.todo)];
+  if (!li) return;
+  const paneSt = todoSection(d.todo).querySelector('.st');
+  const st = li.querySelector('.state');
+  const sub = li.querySelector('.sub');
+  if (d.status === 'retrieved') { st.textContent = '⟳'; st.className = 'state text-amber-400 todo-running shrink-0'; sub.textContent = `Graph ${fmtS(d.graph_ms)} · Prior: ${d.n_prior} Dateien ${d.prior_source === 'layer1' ? '(Layer 1, Alternative)' : '(Graph-Auswahl)'}`; paneSt.textContent = '⟳ Layer 2 / C-RAG'; }
+  if (d.status === 'graph_done') { paneSt.textContent = `⟳ Graph ${fmtS(d.graph_ms)}`; }
+  if (d.status === 'tier2_triaged') { sub.textContent = `C-RAG: ${d.n_pass}/${d.n_scored} Chunks ≥ 3 · ${d.n_rescued} über Chunk-Probe · ${d.n_dropped} verworfen`; }
+  if (d.status === 'done') { st.textContent = '✓'; st.className = 'state text-green-400 shrink-0'; sub.textContent = fmtS(d.elapsed_ms); paneSt.textContent = `✓ ${fmtS(d.elapsed_ms)}`; paneSt.classList.add('done'); }
+}
+
+// ---- live answer streaming ------------------------------------------- //
+function startStreamBubble() {
+  if (streamingEl) return;
+  $('chat').insertAdjacentHTML('beforeend',
+    `<div class="max-w-3xl stream-msg" data-cites="${esc(curCites || '')}"><div class="text-green-400 text-xs mb-1">Assistent</div>
+     <div class="stream-text md bg-gray-800 rounded-lg px-4 py-3 text-sm leading-relaxed break-words"></div></div>`);
+  streamingEl = $('chat').lastElementChild.querySelector('.stream-text');
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+
+function appendStreamToken(tok) {
+  if (!streamingEl) startStreamBubble();
+  streamBuf += tok;
+  scheduleStreamRender();
+}
+function replaceStreamText(text) {
+  if (!streamingEl) startStreamBubble();
+  streamBuf = text || '';
+  scheduleStreamRender();
+}
+// One re-render per animation frame: citation numbers become hoverable chips
+// while the answer streams; a popup that is open on a chip of this bubble
+// stays bound to the same chip after the re-render.
+function scheduleStreamRender() {
+  if (renderPending || !streamingEl) return;
+  renderPending = true;
+  requestAnimationFrame(() => {
+    renderPending = false;
+    if (!streamingEl) return;
+    const el = streamingEl;
+    const chips = [...el.querySelectorAll('.ref-chip')];
+    const open = refPopChip && el.contains(refPopChip) ? chips.indexOf(refPopChip) : -1;
+    const nearBottom = $('chat').scrollHeight - $('chat').scrollTop - $('chat').clientHeight < 80;
+    el.innerHTML = renderAnswer(streamBuf, autoCites[curCites] || []);
+    if (open >= 0) refPopChip = el.querySelectorAll('.ref-chip')[open] || null;
+    if (nearBottom) $('chat').scrollTop = $('chat').scrollHeight;
+  });
+}
+
+function finishStream() {
+  streamingEl = null; streamBuf = ''; renderPending = false;
+}
+
+// Citation markers → hoverable chips. Each answer bubble carries its run
+// id (data-cites); the chip looks its source up in that run's set, which
+// arrives with the 'citations' event before the answer streams.
+// Every citation form the Generator writes becomes one chip per number:
+// [3] · [1, 2] · [1; 4] · [2-4] / [2–4] (ranges) · [Quelle 3] · [Nr. 3]
+// · [^3] · 【3】.
+const CITE_RE = /(?:\[\^?|【)\s*((?:(?:Quellen?|Nr\.?|Chunks?|Belege?|Q)\s*)?\d+(?:\s*(?:[,;]|[-–—]|und|&)\s*(?:(?:Quelle|Nr\.?|Q)\s*)?\d+)*)\s*(?:\]|】)/gi;
+function citeNums(group) {
+  const out = [];
+  const parts = group.replace(/Quellen?|Nr\.?|Chunks?|Belege?|\bQ\b/gi, '').split(/\s*(?:[,;]|und|&)\s*/i);
+  for (const p of parts) {
+    const r = p.match(/^\s*(\d+)\s*[-–—]\s*(\d+)\s*$/);
+    if (r && +r[2] >= +r[1] && +r[2] - +r[1] <= 30) {
+      for (let k = +r[1]; k <= +r[2]; k++) out.push(k);
+    } else {
+      for (const m of p.match(/\d+/g) || []) out.push(+m);
+    }
+  }
+  return out;
+}
+// backfilled citations travel as private-use markers  n,m  until here
+const AUTO_RE = /\uE000([\d,]+)\uE001/g;
+const AUTO_TITLE = 'automatisch zugeordnet (Textübereinstimmung) — vom Modell nicht selbst zitiert';
+function renderRefs(text) {
+  // the model's own citations first: the backfilled chips inserted after
+  // them carry "[n]" text that must not be matched a second time
+  return esc(text)
+    .replace(CITE_RE, (m, group) => {
+      const nums = citeNums(group);
+      // a bracketed year ("[1848–1849]") is not a source number
+      if (!nums.length || nums.some(n => n > 300)) return m;
+      return nums.map(n => `<span class="ref-chip" data-ref="${n}">[${n}]</span>`).join('');
+    })
+    .replace(AUTO_RE, (m, nums) => nums.split(',').filter(Boolean).map(n =>
+      `<span class="ref-chip auto" data-ref="${n}" data-auto="1" title="${AUTO_TITLE}">[${n}]</span>`).join(''));
+}
+function withAutoMarks(text, autos) {
+  if (!autos || !autos.length) return text;
+  let out = text || '';
+  [...autos].sort((a, b) => b.pos - a.pos).forEach(a => {
+    const pos = Math.max(0, Math.min(out.length, a.pos));
+    out = out.slice(0, pos) + `\uE000${(a.nums || []).join(',')}\uE001` + out.slice(pos);
+  });
+  return out;
+}
+
+// Answer text → HTML: Markdown (bold, italics, strikethrough, headings,
+// lists, quotes, code, tables, line breaks) rendered by marked and
+// sanitised by DOMPurify, then [n] markers outside code/links become
+// citation chips. Without the libraries (offline) a minimal inline
+// fallback still renders **bold**, *italic*, `code` and line breaks.
+function renderAnswer(text, autos) {
+  let html;
+  text = withAutoMarks(text, autos);
+  if (window.marked && window.DOMPurify) {
+    const md = (text || '').replace(/^(\s{0,3})\[(\^?\d+)\]:/gm, '$1\\[$2\\]:');
+    html = DOMPurify.sanitize(marked.parse(md, {gfm: true, breaks: true}));
+  } else {
+    html = esc(text || '')
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*\n]+)\*\*|__([^_\n]+)__/g, (m, a, b) => `<strong>${a || b}</strong>`)
+      .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)|(^|[^_\w])_([^_\n]+)_(?!\w)/g,
+               (m, p1, a, p2, b) => `${p1 ?? p2 ?? ''}<em>${a || b}</em>`)
+      .replace(/~~([^~\n]+)~~/g, '<del>$1</del>')
+      .replace(/\n/g, '<br>');
+  }
+  const box = document.createElement('div');
+  box.innerHTML = html;
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('code, pre, a') ? NodeFilter.FILTER_REJECT
+      : ((CITE_RE.lastIndex = 0, CITE_RE.test(n.nodeValue)) || (AUTO_RE.lastIndex = 0, AUTO_RE.test(n.nodeValue)))
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    const span = document.createElement('span');
+    span.innerHTML = renderRefs(n.nodeValue);
+    n.replaceWith(...span.childNodes);
+  }
+  return box.innerHTML;
+}
+
+// ---- reference hover popover ------------------------------------------- //
+// Opens on hovering a [n] chip and STAYS while the cursor is on the chip or
+// on the popover itself (so its text can be scrolled); it closes only after
+// the cursor has left both — a short grace delay bridges the gap between
+// chip and popover.
+let refPop = null, refPopChip = null, refHideTimer = null;
+const REF_HIDE_DELAY = 350;   // ms to move from the chip onto the popover
+function showRefPop(el, n) {
+  cancelHideRefPop();
+  if (refPop && refPopChip === el) return;   // already open for this chip
+  const holder = el.closest('[data-cites]');
+  const set = citeSets[holder ? holder.dataset.cites : curCites] || {};
+  const c = set[n];
+  hideRefPop();
+  refPop = document.createElement('div');
+  refPop.className = 'ref-pop';
+  const autoNote = el.dataset.auto ? `<div class="auto-note">${AUTO_TITLE}</div>` : '';
+  refPop.innerHTML = c
+    ? `<div class="t">[${n}] ${esc(c.title || '')} ${c.year ? '('+c.year+')' : ''} — ${esc((c.author||'').toString())}<br>${esc(c.id)} · Chunk ${c.chunk_index}</div>` +
+      autoNote + `${esc(c.text_chunk || '')}`
+    : `<div class="t">[${n}]</div>` + (Object.keys(set).length
+        ? `Diese Antwort hat keinen Beleg Nr. ${n} — sie stützt sich auf die Belege 1–${Object.keys(set).length}.`
+        : 'Die Belege dieser Antwort werden noch geladen …');
+  refPop.addEventListener('mouseenter', cancelHideRefPop);
+  refPop.addEventListener('mouseleave', scheduleHideRefPop);
+  document.body.appendChild(refPop);
+  refPopChip = el;
+  const r = el.getBoundingClientRect();
+  const w = Math.min(448, window.innerWidth - 24);
+  let x = Math.min(Math.max(8, r.left + r.width/2 - w/2), window.innerWidth - w - 8);
+  let y = r.bottom + 4;
+  if (y + 260 > window.innerHeight) y = Math.max(8, r.top - 4 - Math.min(refPop.offsetHeight, 256));
+  refPop.style.left = x + 'px'; refPop.style.top = y + 'px';
+}
+function hideRefPop() {
+  cancelHideRefPop();
+  if (refPop) { refPop.remove(); refPop = null; refPopChip = null; }
+}
+function scheduleHideRefPop() {
+  cancelHideRefPop();
+  refHideTimer = setTimeout(hideRefPop, REF_HIDE_DELAY);
+}
+function cancelHideRefPop() {
+  if (refHideTimer) { clearTimeout(refHideTimer); refHideTimer = null; }
+}
+
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('.ref-chip');
+  if (t) showRefPop(t, t.dataset.ref);
+});
+document.addEventListener('mouseout', e => {
+  const t = e.target.closest('.ref-chip');
+  // leaving the chip (not just moving between its own children)
+  if (t && !t.contains(e.relatedTarget)) scheduleHideRefPop();
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.ref-chip') && !e.target.closest('.ref-pop')) hideRefPop();
+});
+
+function setCitations(runId, list) {
+  const set = citeSets[runId] = citeSets[runId] || {};
+  (list || []).forEach((c, i) => { set[i + 1] = c; });
+}
+
+function renderResult(r, runId = curCites) {
+  setStatus('done', 'fertig');
+  // register this answer's citations for its [n] chips
+  setCitations(runId, r.citations);
+  // final answer bubble: replaces the live streaming bubble (re-renders
+  // its text so any [n] markers that arrived before the citations are
+  // now hoverable) — no separate reference rows below the answer
+  const liveBubble = document.querySelector(`.stream-msg[data-cites="${CSS.escape(runId || '')}"]`);
+  if (liveBubble) liveBubble.remove();
+  if (refPopChip && !document.body.contains(refPopChip)) hideRefPop();
+  autoCites[runId] = r.auto_citations || [];
+  $('chat').insertAdjacentHTML('beforeend',
+    `<div class="max-w-3xl" data-cites="${esc(runId || '')}"><div class="text-green-400 text-xs mb-1">Assistent (${fmtS(r.total_ms)})</div>
+     <div class="md bg-gray-800 rounded-lg px-4 py-3 text-sm leading-relaxed break-words">${renderAnswer(r.answer, autoCites[runId])}</div></div>`);
+  // history
+  $('history').insertAdjacentHTML('beforeend', `<div class="text-gray-500">● ${esc(r.query.slice(0,60))}…</div>`);
+  renderOntology(r);
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+
+function renderOntology(r) {
+  // Re-derive the TODO numbering from the final result — identical list to
+  // the todos_created event (the backend's canonical decomposition).
+  const finalTodos = [...new Set((r.todos||[]).map(tkey).filter(Boolean))];
+  finalTodos.forEach((t, i) => todoNums[t] = i+1);
+  // Only the canonical TODOs may render artifacts: ignore any todo_result
+  // whose 'todo' string is not in that exact list (defensive — the backend
+  // guarantees identity, the UI never invents TODO cards/headers itself).
+  const resultsByTodo = new Map((r.todo_results||[]).map(tr => [tkey(tr.todo), tr]));
+  for (const t of finalTodos) {
+    const tr = resultsByTodo.get(t);
+    if (!tr) continue;
+    if (tr.graph) renderGraph(tr.graph, false, t);
+    renderL1(t, tr.l1_hits||[], false);
+    renderL2(t, tr.chunks||[]);
+  }
+}
+
+// One right-panel section per TODO (created in decomposition order when
+// todos_created arrives), with fixed sub-section slots — every artifact of
+// a TODO lands inside its own section in pipeline order, whenever it
+// arrives (live or final), so nothing interleaves across TODOs.
+const SUB_SLOTS = ['seeds', 'walk', 'path', 'children', 'files', 'l1', 'l2'];
+function todoSection(todo) {
+  todo = tkey(todo);
+  if (todoSections[todo]) return todoSections[todo];
+  const n = todoNums[todo] || '?';
+  const sec = document.createElement('details');
+  sec.className = 'todo-sec';
+  sec.open = true;
+  sec.innerHTML = `<summary><span class="hd"><span class="num">TODO ${n}</span><span class="st">◌ wartet</span></span>
+      <span class="q" title="${esc(todo)}">${esc(todo)}</span></summary>
+    <div class="subs">${SUB_SLOTS.map(k => `<div class="sub-slot" data-slot="${k}"></div>`).join('')}</div>`;
+  // keep sections ordered by TODO number even if one is created late
+  const after = [...$('onto-todos').children].find(el => (+el.dataset.n || 1e9) > (+n || 1e9));
+  sec.dataset.n = n;
+  $('onto-todos').insertBefore(sec, after || null);
+  todoSections[todo] = sec;
+  return sec;
+}
+function subSlot(todo, slot) {
+  return todoSection(todo).querySelector(`.sub-slot[data-slot="${slot}"]`);
+}
+
+// Errors stream to the bottom of the chat (identical messages collapse ×n).
+function chatError(title, msg) {
+  const key = title + '\n' + msg;
+  const prev = chatErrors.get(key);
+  if (prev) {
+    prev.n += 1;
+    prev.el.querySelector('.cnt').textContent = ` ×${prev.n}`;
+    $('chat').appendChild(prev.el);   // keep the latest error at the bottom
+  } else {
+    const el = document.createElement('div');
+    el.className = 'max-w-3xl chat-err';
+    el.innerHTML = `<span class="h">⚠ ${esc(title)}</span><span class="cnt text-red-400"></span><div>${esc(msg)}</div>`;
+    $('chat').appendChild(el);
+    chatErrors.set(key, {el, n: 1});
+  }
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+
+// One TODO's Graph_Retriever artifacts — seeds → walk masses → traversed
+// path edges → reflected children → final ranked files (final rank order).
+// `live` = arrived via the graph_done SSE event (right pane fills as soon
+// as the graph phase completes, not only with the final result).
+function renderGraph(g, live, todo) {
+  if (!g) return;
+  const key = 'g:' + tkey(todo || g.sub_query);
+  if (renderedKeys.has(key)) return;   // live event already painted it
+  renderedKeys.add(key);
+  // deterministic decade filter chip (query time period → decades)
+  if (g.decade_filter?.decades?.length) {
+    subSlot(todo || g.sub_query, 'seeds').insertAdjacentHTML('beforeend',
+      `<div class="mb-2"><div class="sub-h">Zeitfilter (deterministisch)</div>
+       <span class="chip chip-decade"
+         title="Abgeleitete Jahrzehnte aus der Frage (${g.decade_filter.source}: ${esc(g.decade_filter.raw||'')}) — filtert Katalog &amp; Traversierung über die decades-Eigenschaft">
+         🕰 ${g.decade_filter.decades.map(d=>d+'er').join(' · ')}</span></div>`);
+  }
+  // seeds (Reflector-arbitrated parents, < 4; low confidence ≤ 4)
+  if (g.seeds?.length) {
+    subSlot(todo || g.sub_query, 'seeds').insertAdjacentHTML('beforeend',
+      `<div class="mb-2"><div class="sub-h">Seeds (Reflektor, ≤4)${liveTag(live)}</div>
+       ${g.seeds.map(s=>chip(esc(s.concept), s.theme_color)).join('')}</div>`);
+  }
+  // walk masses
+  if (g.walk?.node_mass) {
+    const masses = Object.entries(g.walk.node_mass).sort((a,b)=>b[1]-a[1]).slice(0,12);
+    subSlot(todo || g.sub_query, 'walk').insertAdjacentHTML('beforeend',
+      `<div class="mb-2"><div class="sub-h">PPR-Massen (${g.walk.method})${liveTag(live)}</div>
+       <div class="grid grid-cols-1 gap-0.5 text-[11px]">${masses.map(([cid,m])=>
+         `<div class="flex justify-between bg-gray-800/60 rounded px-2 py-0.5"><span class="truncate">${esc(cid)}</span><span class="text-gray-500">${m.toFixed(4)}</span></div>`).join('')}</div></div>`);
+  }
+  // traversed path: parent→child hierarchy + causal edges actually taken
+  if (g.walk?.trajectory?.length) {
+    // causal intent of the TODO decides which way causal links are walked
+    const dirDe = {causes:'Ursachen (rückwärts)', preconditions:'Voraussetzungen (rückwärts)',
+                   effects:'Folgen (vorwärts)', none:'vorwärts'}[g.causal_direction||'none'] || 'vorwärts';
+    // causal links first, so hierarchy edges cannot crowd them out
+    const traj = [...g.walk.trajectory.filter(e=>e.rel!=='HAS_SUBTHEME'),
+                  ...g.walk.trajectory.filter(e=>e.rel==='HAS_SUBTHEME')];
+    subSlot(todo || g.sub_query, 'path').insertAdjacentHTML('beforeend',
+      `<div class="mb-2"><div class="sub-h">Traversierter Pfad (Eltern → Kind / kausal · ${esc(dirDe)})${liveTag(live)}</div>
+       <div class="text-[11px] space-y-0.5">${traj.slice(0,14).map(e=>
+         `<div class="bg-gray-800/60 rounded px-2 py-0.5 flex items-center gap-1.5"${e.co_peak_decades?.length?` title="gemeinsam am stärksten belegt: ${esc(e.co_peak_decades.map(d=>d+'er').join(', '))}"`:''}>
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${e.source_color||'#555'}"></span>
+            <span class="truncate" title="${esc(e.source)}">${esc(e.source_label||e.source)}</span>
+            <span class="text-blue-400 shrink-0">—${esc(e.rel)}→${e.walked==='backward'?' <span class="text-amber-400">(rückwärts)</span>':e.walked==='both'?' <span class="text-emerald-400">(beidseitig)</span>':''}</span>
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${e.target_color||'#555'}"></span>
+            <span class="truncate" title="${esc(e.target)}">${esc(e.target_label||e.target)}</span>
+            ${e.agreement_score!=null?`<span class="text-gray-600 ml-auto shrink-0">a=${(+e.agreement_score).toFixed(2)}</span>`:''}
+          </div>`).join('')}</div></div>`);
+  }
+  // reflected children (γ boost)
+  if (g.reflected_children?.length) {
+    subSlot(todo || g.sub_query, 'children').insertAdjacentHTML('beforeend',
+      `<div class="mb-2"><div class="sub-h">Reflektierte Sub-Themes (&lt;10, γ-Boost)${liveTag(live)}</div>
+       ${g.reflected_children.map(c=>chip(esc(c.concept_de||c.concept), c.theme_color)).join('')}</div>`);
+  }
+  // final ranked files (Stage-5 Reflector picks, final-rank order)
+  if (g.ranked_files?.length) {
+    subSlot(todo || g.sub_query, 'files').insertAdjacentHTML('beforeend',
+      `<div class="mb-3"><div class="sub-h">Graph_Retriever — Dateien (Endrangement)${liveTag(live)}</div>
+       ${g.ranked_files.slice(0,10).map((f,i) =>
+         `<div class="text-[11px] flex items-center gap-1.5 px-2 py-0.5 bg-gray-800/60 rounded">
+           <span class="text-gray-600 w-4 text-right shrink-0">${i+1}</span>
+           <span class="w-2 h-2 rounded-full shrink-0" style="background:${f.theme_color||'#555'}"></span>
+           <span class="truncate" title="${esc(f.filepath)}${f.relevance_reason?` — ${esc(f.relevance_reason)}`:''}">${esc(f.filepath.split('/').pop())}</span>
+           ${f.selected?`<span class="shrink-0 ml-auto ${f.analysis_source==='reflector'?'text-green-500':'text-amber-500'}">✓ #${f.selection_rank}</span>`:''}
+           <span class="text-gray-600 ${f.selected?'':'ml-auto'} shrink-0">${(f.graph_score||0).toFixed(3)}</span></div>`).join('')}</div>`);
+  }
+}
+
+// Vector_Retriever's Layer-1 ranked files — only when they are the prior
+// (the alternate to the graph phase: graph lane off or no graph picks for
+// the TODO) — rendered live via vector_l1_done.
+function renderL1(todo, hits, live) {
+  if (!hits?.length) return;
+  const key = 'l1:' + tkey(todo);
+  if (renderedKeys.has(key)) return;
+  renderedKeys.add(key);
+  subSlot(todo, 'l1').insertAdjacentHTML('beforeend',
+    `<div class="mb-3"><div class="sub-h">Vector_Retriever L1 — Dateien (Alternative zur Graph-Phase)${liveTag(live)}</div>
+     ${hits.slice(0,10).map((h,i) =>
+       `<div class="text-[11px] flex items-center gap-1.5 px-2 py-0.5 bg-gray-800/60 rounded">
+         <span class="text-gray-600 w-4 text-right shrink-0">${i+1}</span>
+         <span class="truncate" title="${esc(h.filepath)}">${esc((h.title||h.filepath||'').split('/').pop())}</span>
+         <span class="text-gray-600 ml-auto">${h.cos!=null?(+h.cos).toFixed(3):''}</span></div>`).join('')}</div>`);
+}
+
+function renderL2(todo, chunks) {
+  if (!chunks?.length) return;
+  const key = 'l2:' + tkey(todo);
+  if (renderedKeys.has(key)) return;
+  renderedKeys.add(key);
+  subSlot(todo, 'l2').insertAdjacentHTML('beforeend',
+    `<div class="mb-3"><div class="sub-h">Vector_Retriever L2 — Top-Chunks</div>
+     ${chunks.slice(0,8).map(c =>
+       `<div class="text-[11px] px-2 py-0.5 bg-gray-800/60 rounded flex justify-between">
+         <span class="truncate">${esc((c.title||c.id).split('/').pop())} #${c.chunk_index}</span>
+         <span class="${(c.quality||0)>=4?'text-green-500':'text-amber-500'}">Q${c.quality||'?'} · ${(+c.score).toFixed(2)}</span></div>`).join('')}</div>`);
+}
+
+function liveTag(live) { return live ? ' <span class="text-green-500">● live</span>' : ''; }
+</script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+{
+ "slot_id": "x-s03",
+ "mode": "single-hop",
+ "parents": [
+  "historical-events-and-observations"
+ ],
+ "children": [
+  "historical-events-and-observations__2_current-events",
+  "historical-events-and-observations__5_seventeenth-century-conflict-narratives"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Niederrheinischer Feldzug: Bedrohung Lippstadts und geplanter brandenburgischer Wiederbesatz von Ham und Soest",
+ "anchor_terms": [
+  [
+   "Lippstadt"
+  ],
+  [
+   "Brandenb",
+   "Brandenburg"
+  ],
+  [
+   "Soest"
+  ]
+ ],
+ "linking_entity": "Truppenbewegungen bei Lippstadt, Ham und Soest",
+ "linking_entity_kind": "event",
+ "docs": {
+  "historical-events-and-observations__2_current-events": [
+   "dta_corpus/Zeitung/politik/nn_nordischermercurius0022_1673.md"
+  ],
+  "historical-events-and-observations__5_seventeenth-century-conflict-narratives": [
+   "dta_corpus/Zeitung/politik/nn_postzeitung0027_1673.md"
+  ]
+ },
+ "chunks": {
+  "historical-events-and-observations__2_current-events": [
+   "dta_corpus/Zeitung/politik/nn_nordischermercurius0022_1673.md#1"
+  ],
+  "historical-events-and-observations__5_seventeenth-century-conflict-narratives": [
+   "dta_corpus/Zeitung/politik/nn_postzeitung0027_1673.md#4"
+  ]
+ },
+ "max_chunks": 4
+}

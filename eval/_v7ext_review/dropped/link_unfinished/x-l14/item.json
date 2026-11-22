@@ -1,0 +1,109 @@
+{
+ "slot_id": "x-l14",
+ "reasoning_type": "comparison",
+ "question": "Leitet der Pariser Materialist, der die Suda von Alicanten und Cartagena beschreibt, den Namen Alkali ebenfalls vom arabischen Kali ab, wie es die spätere Darstellung tut, nach der die Mauren in Spanien die zur Salicornia gehörende Pflanze Kali nannten?",
+ "steps": [
+  {
+   "question": "Was berichtet der Pariser Materialist über die Suda von Alicanten und Cartagena, und wie erklärt er den Namen Alkali?",
+   "answer": "Die Suda ist ein graues Salz, das als Stein aus Alicanten und Cartagena in Spanien übersandt wird und aus einem Küstenkraut bereitet wird, das die Kräuterverständigen Kali nennen. Aus ihr zieht man mit Wasser ein weißes Salz, das Soll Kali oder Alkali heißt, denn Al ist das arabische Wort für Salz und Kali bedeutet die Suda.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Alicant"
+    ],
+    [
+     "Suda"
+    ],
+    [
+     "Kali"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Suda, ein graues Salz, wird uns von Alicanten und Cartagena in Spanien, als ein Stein, unterschiedener Größe, übersendet."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "das die Kräuterverständige Kali, die Werkleute aber, die es verbrennen, Marie nennen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "denn Al, ein Arabisches Wort, bedeutet Salz, und Kali, die Suda"
+    }
+   ]
+  },
+  {
+   "question": "Wie erklärt die spätere Darstellung der Alkaligewinnung aus Salicornia den Namen Alkali, wenn die Mauren in Spanien die genutzte Pflanze Kali nannten?",
+   "answer": "Die Mauren in Spanien nannten die Pflanze, die sie zur Salzgewinnung nutzten, Kali; mit dem arabischen Artikel daraus entstand der heute gebräuchliche allgemeine Name Alkali. Die Spanier und Italiener bereiten das Salz aus Salicornia herbacea.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Salicornia"
+    ],
+    [
+     "Mauren"
+    ],
+    [
+     "Kali"
+    ],
+    [
+     "Alkali"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "die Spanier, Italiener und andere aus Salicornia herbacea, Salicornia fruticosa"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Mauren in Spanien nannten die Pflanze, die sie dazu nutzten, Kali, woraus, mit dem Arabischen Artikel, der nun gebräuchliche allgemeine Namen Alkali entstanden ist."
+    }
+   ]
+  },
+  {
+   "question": "Führen beide den Namen Alkali auf das Wort Kali mit arabischem Artikel zurück?",
+   "answer": "Ja: Der Materialist erklärt Alkali als arabisches Al (Salz) plus Kali, die spätere Darstellung als Kali der Mauren mit arabischem Artikel.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ja. Der Pariser Spezereihändler Pomet beschreibt die Suda als graues Salz, das als Stein aus Alicanten und Cartagena in Spanien übersandt und aus einem Küstenkraut bereitet wird, das die Kräuterverständigen Kali nennen [1]. Aus ihr ziehe man mit Wasser ein weißes Salz, das Soll Kali oder Alkali heiße, denn Al sei ein arabisches Wort für Salz und Kali bedeute die Suda [1]. Die spätere Darstellung nennt die Salzgewinnung der Spanier und Italiener aus Salicornia herbacea und Salicornia fruticosa [2]. Sie berichtet, dass die Mauren in Spanien die dazu genutzte Pflanze Kali nannten und daraus mit dem arabischen Artikel der gebräuchliche allgemeine Name Alkali entstand [2]. Beide führen den Namen Alkali also auf das Wort Kali mit arabischem Al zurück, nur nennt der eine Kali die Suda, der andere die Pflanze der Mauren [1][2].",
+ "key_points": [
+  {
+   "point": "Ja: Beide führen den Namen Alkali auf Kali mit arabischem Al zurück.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Die Suda ist ein graues Salz, das als Stein aus Alicanten und Cartagena in Spanien übersandt wird.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Das weiße Salz aus der Suda heißt Soll Kali oder Alkali: Al ist arabisch für Salz, Kali die Suda.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spanier und Italiener bereiten das Salz aus Salicornia herbacea und fruticosa.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die Mauren in Spanien nannten die genutzte Pflanze Kali; mit dem arabischen Artikel entstand der Name Alkali.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Herkunft des Namens Alkali aus dem arabischen Kali und der spanischen Suda",
+ "person_names": [],
+ "rationale": "A Paris spice-merchant's handbook (source side, metallurgy and preparations) describes the Spanish suda of Alicante and Cartagena and derives the name alkali from Arabic al plus kali; the later technology handbook (target side) reaches the same name through the Moors in Spain and Salicornia. The target is reached only through the concept, never by its title or author."
+}

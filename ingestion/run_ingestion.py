@@ -1,258 +1,555 @@
 """
-Full ingestion pipeline: chunk → metadata → embed → upload to Qdrant.
+Full ingestion pipeline: parse markdown → jina-v3 dense + BM42 sparse → Qdrant.
 
-Orchestrates the complete flow for all files in the DTA corpus:
-1. Walk corpus directories (using ontology for document metadata)
-2. Semantic chunking per file
-3. LLM-generated chunk_summary + keywords per chunk
-4. LLM-generated file_summary per file
-5. Embed chunk_summaries and file_summaries via Ollama
-6. Upload to Qdrant (8 collections)
+Implements Ingestion-and-Retrieval.md §A.3 for the three Cloud collections:
 
-Supports resumption: tracks processed files in a JSON checkpoint file.
+1. ``descriptions``      — one point per file: jina-v3 (retrieval.passage)
+                            embedding of the ``## Description`` text.
+2. ``chunks``            — one point per chunk: jina-v3 embedding of the
+                            ``chunk_summary`` (the raw ``Text_Chunk`` rides in
+                            the payload, never embedded) + BM42 sparse vector
+                            of the chunk_summary.
+3. ``metatheme_concepts`` — one point per :MetaTheme node (243: 66 parents +
+                            177 children): jina-v3 embedding of
+                            concept+definition+alternatives+concept_de+
+                            alternatives_de. Payload: concept_id, granularity,
+                            parent_concept, theme_color, theme_color_group.
+
+Design invariants (Part E):
+- ``payload.ID`` = repo-root-relative filepath == the ontology cache
+  ``filepath`` == Neo4j ``member_filepaths`` entries (byte-identical join key).
+- Point ids are uuid5 over stable id-strings (idempotent re-ingests, aligned
+  with the ontology's ``member_point_ids``).
+- Dense vectors computed LOCALLY (jinaai/jina-embeddings-v3 via
+  SentenceTransformer, task-split passage/query) — same model + dim as the
+  ontology cache; BM42 sparse computed locally via FastEmbed. Set
+  ``JINA_EMBED_USE_API=1`` to switch dense to the hosted Jina API.
+
+Throughput: N_DATA_WORKERS parallel embed+upsert workers (each owns its own
+model instances and Qdrant client); resumable via a JSON checkpoint.
+
+Usage:
+    python ingestion/run_ingestion.py --stage all      # descriptions+concepts+chunks
+    python ingestion/run_ingestion.py --stage descriptions
+    python ingestion/run_ingestion.py --stage concepts
+    python ingestion/run_ingestion.py --stage chunks [--workers 8]
+    python ingestion/run_ingestion.py --stage verify
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import logging
 import os
+import re
 import sys
 import time
-import uuid
+from dataclasses import dataclass, field
 from pathlib import Path
 
-import ollama
-from qdrant_client.models import PointStruct
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-# Add parent dir to path for imports
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from dotenv import load_dotenv
 
-from ingestion.semantic_chunker import chunk_file, EMBEDDING_MODEL
-from ingestion.metadata_generator import generate_chunk_metadata, generate_file_summary
-from ingestion.qdrant_uploader import QdrantUploader
-from ontology.query_helpers import OntologyManager
+load_dotenv(REPO_ROOT / ".env")
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("ingestion")
 
-CORPUS_DIR = Path(__file__).resolve().parent.parent / "dta_corpus"
-CHECKPOINT_FILE = Path(__file__).resolve().parent / "ingestion_checkpoint.json"
+CORPUS_DIR = REPO_ROOT / "dta_corpus"
+CHECKPOINT_DIR = REPO_ROOT / "ingestion" / "checkpoints"
+V3_NODES_JSON = REPO_ROOT / "visualization" / "concept_pipeline" / "out" / "v3_nodes.json"
 
+WORKER_TORCH_THREADS = 2   # per-worker CPU budget (8 workers × 2 = 16 cores)
+CHUNK_TARGET_PER_BATCH = 1200   # pack docs until ~this many chunks per batch
 
-def _embed_texts(texts: list[str], model: str = EMBEDDING_MODEL) -> list[list[float]]:
-    """Embed a list of texts using Ollama."""
-    if not texts:
-        return []
-    resp = ollama.embed(model=model, input=texts)
-    return resp.embeddings
-
-
-def _load_checkpoint() -> set[str]:
-    """Load set of already-processed document_ids."""
-    if CHECKPOINT_FILE.exists():
-        with open(CHECKPOINT_FILE) as f:
-            data = json.load(f)
-        return set(data.get("processed", []))
-    return set()
+_HDR_RE = re.compile(r"^##\s+([A-Za-z_]+):\s*(.*)$")
+_TITLE_RE = re.compile(r"^#\s+Title:\s*(.*)$")
+# "### #12 Summary": the chunk index that
+# data-processing/number_chunk_headings.py prepends; not part of the summary
+CHUNK_NO_RE = re.compile(r"^#\d+\s+")
 
 
-def _save_checkpoint(processed: set[str]):
-    """Save processed document_ids to checkpoint file."""
-    with open(CHECKPOINT_FILE, "w") as f:
-        json.dump({"processed": sorted(processed)}, f)
+# --------------------------------------------------------------------------- #
+# Markdown parsing (header metadata + Description + chunk pairs)
+# --------------------------------------------------------------------------- #
+@dataclass
+class Chunk:
+    index: int
+    summary: str
+    text: str
 
 
-def process_single_file(
-    file_path: Path,
-    document_id: str,
-    category: str,
-    subcategory: str,
-    author: str | None,
-    year: int | None,
-    uploader: QdrantUploader,
-) -> dict:
-    """
-    Process a single text file through the full pipeline.
+@dataclass
+class Doc:
+    rel_path: str            # repo-root-relative, == payload.ID == cache filepath
+    title: str
+    author: str | None
+    year: int | None
+    category: str
+    topics: list[str]
+    description: str
+    chunks: list[Chunk] = field(default_factory=list)
 
-    Returns dict with stats: num_chunks, processing_time, etc.
-    """
-    start = time.time()
 
-    # 1. Read file
-    text = file_path.read_text(encoding="utf-8", errors="replace")
-    first_500 = text[:500]
+def _split_topics(raw: str) -> list[str]:
+    return [t.strip() for t in raw.split(",") if t.strip()]
 
-    # 2. Semantic chunking
-    chunks = chunk_file(file_path)
-    if not chunks:
-        logger.warning(f"No chunks produced for {document_id}")
-        return {"num_chunks": 0, "time": 0}
 
-    # 3. Generate metadata per chunk
-    chunk_summaries = []
-    chunk_points = []
+def parse_markdown(rel_path: str, root: Path = REPO_ROOT) -> Doc | None:
+    """Parse one corpus markdown file into header + description + chunks."""
+    path = root / rel_path
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        logger.warning("Cannot read %s", rel_path)
+        return None
 
-    for chunk in chunks:
-        meta = generate_chunk_metadata(chunk.text)
-        chunk_summaries.append(meta.chunk_summary)
+    title, author, year_raw, category = "", None, "", ""
+    topics: list[str] = []
+    description_lines: list[str] = []
+    chunks: list[Chunk] = []
+    in_description = False
 
-        # 4. Embed the chunk_summary (NOT chunk_text)
-        embeddings = _embed_texts([meta.chunk_summary])
-        if not embeddings:
-            logger.warning(f"Empty embedding for chunk {chunk.index} of {document_id}")
+    lines = text.splitlines()
+    i = 0
+    cur_summary: str | None = None
+    cur_body: list[str] = []
+
+    def _flush(summary: str | None, body: list[str]) -> None:
+        if summary is not None and body:
+            chunks.append(
+                Chunk(index=len(chunks), summary=summary,
+                      text="\n".join(body).strip())
+            )
+
+    while i < len(lines):
+        line = lines[i]
+        m = _TITLE_RE.match(line)
+        if m:
+            title = m.group(1).strip()
+            i += 1
             continue
+        m = _HDR_RE.match(line)
+        if m and not in_description:
+            key, val = m.group(1), m.group(2).strip()
+            if key == "Author_Name":
+                author = val or None
+            elif key == "Year":
+                year_raw = val
+            elif key == "Category":
+                category = val
+            elif key == "Topics":
+                topics = _split_topics(val)
+            elif key == "Description":
+                description_lines.append(val)
+                in_description = True
+            i += 1
+            continue
+        if line.startswith("### "):
+            _flush(cur_summary, cur_body)
+            cur_summary = CHUNK_NO_RE.sub("", line[4:].strip(), count=1)
+            cur_body = []
+            in_description = False
+            i += 1
+            continue
+        if in_description:
+            if line.startswith("## "):
+                in_description = False
+                continue
+            description_lines.append(line)
+        else:
+            cur_body.append(line)
+        i += 1
+    _flush(cur_summary, cur_body)
 
-        point = PointStruct(
-            id=str(uuid.uuid4()),
-            vector=embeddings[0],
-            payload={
-                "document_id": document_id,
-                "subcategory": subcategory,
-                "chunk_index": chunk.index,
-                "chunk_text": chunk.text,
-                "chunk_summary": meta.chunk_summary,
-                "keywords": meta.keywords,
-                **({"author": author} if author else {}),
-                **({"year": year} if year is not None else {}),
-            },
+    year = int(year_raw[:4]) if re.match(r"\d{4}", year_raw or "") else None
+    description = re.sub(r"\s+", " ", " ".join(description_lines)).strip()
+    if not description:
+        logger.warning("No ## Description in %s", rel_path)
+    return Doc(
+        rel_path=rel_path, title=title or Path(rel_path).stem, author=author,
+        year=year, category=category or "unknown", topics=topics,
+        description=description, chunks=chunks,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Workers (each process builds its own models + Qdrant client)
+# --------------------------------------------------------------------------- #
+def _load_v3_concepts() -> list[dict]:
+    with open(V3_NODES_JSON, encoding="utf-8") as f:
+        data = json.load(f)
+    nodes = data["nodes"]
+    assert len(nodes) == 243, f"v3_nodes.json: expected 243 nodes, got {len(nodes)}"
+    return nodes
+
+
+def _concept_text(node: dict) -> str:
+    parts = [node.get("concept") or "", node.get("definition") or ""]
+    parts.extend(node.get("alternatives") or [])
+    parts.append(node.get("concept_de") or "")
+    parts.extend(node.get("alternatives_de") or [])
+    return "\n".join(p for p in parts if p)
+
+
+def _concept_text_de(node: dict) -> str:
+    """Homogeneous German concept text for the ``dense_de`` named vector."""
+    parts = [node.get("concept_de") or "", node.get("definition_de") or ""]
+    parts.extend(node.get("alternatives_de") or [])
+    return "\n".join(p for p in parts if p)
+
+
+def _get_uploader():
+    from ingestion.qdrant_uploader import QdrantUploader
+
+    return QdrantUploader()
+
+
+def ingest_descriptions(batch_size: int = 256, limit: int | None = None) -> int:
+    """Stage 1: embed each Description → upsert to ``descriptions``."""
+    from ingestion.qdrant_uploader import QdrantUploader
+    from retrieval.embeddings import DenseEmbedder
+
+    uploader = QdrantUploader()
+    dense = DenseEmbedder()
+    files = sorted(
+        str(p.relative_to(REPO_ROOT)) for p in CORPUS_DIR.rglob("*.md")
+    )
+    if limit:
+        files = files[:limit]
+    logger.info("Stage descriptions: %d files", len(files))
+
+    points = []
+    for idx, rel in enumerate(files):
+        doc = parse_markdown(rel)
+        if doc is None or not doc.description:
+            continue
+        points.append((doc, doc.description))
+        if len(points) >= batch_size or idx == len(files) - 1:
+            texts = [d for _, d in points]
+            vecs = dense.embed_passages(texts)
+            up = []
+            for (doc, _), vec in zip(points, vecs):
+                up.append(
+                    QdrantUploader.build_description_point(
+                        doc.rel_path, vec, doc.title, doc.author, doc.year,
+                        doc.category, doc.topics,
+                    )
+                )
+            uploader.upsert_descriptions(up)
+            logger.info("descriptions: %d/%d upserted", idx + 1, len(files))
+            points = []
+    return len(files)
+
+
+def ingest_concepts() -> int:
+    """Stage 3: embed concept texts → upsert to ``metatheme_concepts``."""
+    from ingestion.qdrant_uploader import QdrantUploader, point_id_for
+    from qdrant_client.models import PointStruct
+    from retrieval.embeddings import DenseEmbedder
+
+    uploader = QdrantUploader()
+    dense = DenseEmbedder()
+    nodes = _load_v3_concepts()
+
+    points = []
+    vecs = dense.embed_passages([_concept_text(n) for n in nodes])
+    de_texts = [_concept_text_de(n) for n in nodes]
+    de_idx = [i for i, t in enumerate(de_texts) if t]
+    de_vecs = dict(zip(
+        de_idx, dense.embed_passages([de_texts[i] for i in de_idx])
+    ))
+    for i, (node, vec) in enumerate(zip(nodes, vecs)):
+        payload = {
+            "concept_id": node["concept_id"],
+            "granularity": node.get("granularity", "parent"),
+            "parent_concept": node.get("parent_concept"),
+            "theme_color": node.get("theme_color"),
+            "theme_color_group": node.get("theme_color_group"),
+            "concept": node.get("concept"),
+            "definition": node.get("definition"),
+            "concept_de": node.get("concept_de"),
+            "definition_de": node.get("definition_de"),
+            "definition_de_source": node.get("definition_de_source"),
+            "member_count": node.get("member_count", 0),
+            "member_filepaths": node.get("member_filepaths", []),
+            "nli_entailment_rate": node.get("nli_entailment_rate"),
+            "status": node.get("status"),
+        }
+        points.append(
+            PointStruct(
+                id=point_id_for(f"concept::{node['concept_id']}"),
+                vector=(
+                    {"dense": vec, "dense_de": de_vecs[i]}
+                    if i in de_vecs else {"dense": vec}
+                ),
+                payload=payload,
+            )
         )
-        chunk_points.append(point)
-
-    # 5. Upload chunk points in batch
-    if chunk_points:
-        uploader.upsert_chunks_batch(category, chunk_points)
-
-    # 6. Generate file_summary from all chunk_summaries
-    file_summary = generate_file_summary(chunk_summaries, first_500)
-
-    # 7. Embed file_summary and upload
-    file_embeddings = _embed_texts([file_summary])
-    if file_embeddings:
-        uploader.upsert_file_summary(
-            category=category,
-            vector=file_embeddings[0],
-            document_id=document_id,
-            subcategory=subcategory,
-            file_summary=file_summary,
-            num_chunks=len(chunk_points),
-            author=author,
-            year=year,
-        )
-
-    elapsed = time.time() - start
-    return {"num_chunks": len(chunk_points), "time": elapsed}
+    uploader.upsert_metathemes(points)
+    logger.info("Stage concepts: %d points upserted", len(points))
+    return len(points)
 
 
-def run_ingestion(
-    corpus_dir: Path = CORPUS_DIR,
-    resume: bool = True,
-    categories: list[str] | None = None,
-    dry_run: bool = False,
-):
+def _chunk_worker_main(queue, result_queue, worker_id: int):
+    """Chunk-stage worker process: embed summaries (dense+BM42), upsert batches.
+
+    Thread-budgeted: each worker pins torch/OMP to ``WORKER_TORCH_THREADS``
+    (2 by default) so 8 workers × 2 threads = 16 threads on 16 cores — no
+    oversubscription thrash (unbounded workers each spawn num_cores torch
+    threads otherwise).
     """
-    Run the full ingestion pipeline for all DTA corpus files.
+    os.environ.setdefault("OMP_NUM_THREADS", str(WORKER_TORCH_THREADS))
+    os.environ.setdefault("MKL_NUM_THREADS", str(WORKER_TORCH_THREADS))
 
-    Args:
-        corpus_dir: Path to dta_corpus directory
-        resume: If True, skip already-processed files (from checkpoint)
-        categories: If set, only process these categories (lowercase)
-        dry_run: If True, only print what would be done without processing
+    import multiprocessing as mp
+
+    import torch
+
+    torch.set_num_threads(WORKER_TORCH_THREADS)
+
+    from ingestion.qdrant_uploader import QdrantUploader
+    from qdrant_client.models import PointStruct
+    from retrieval.embeddings import DenseEmbedder, SparseEmbedder
+
+    dense = DenseEmbedder()
+    sparse = SparseEmbedder()
+    uploader = QdrantUploader()
+    n_done = 0
+    while True:
+        item = queue.get()
+        if item is None:
+            result_queue.put(("done", worker_id, n_done))
+            return
+        batch_id, docs = item
+        try:
+            points = []
+            summaries = []
+            for doc in docs:
+                for chunk in doc.chunks:
+                    summaries.append(chunk.summary or chunk.text[:512])
+            svecs = sparse.embed_documents(summaries)
+            dvecs = dense.embed_passages(summaries)
+            i = 0
+            for doc in docs:
+                for chunk in doc.chunks:
+                    sv = svecs[i]
+                    points.append(
+                        QdrantUploader.build_chunk_point(
+                            doc.rel_path, chunk.index, dvecs[i],
+                            sv.indices, sv.values, chunk.text, doc.title,
+                            doc.author, doc.year, doc.category, doc.topics,
+                        )
+                    )
+                    i += 1
+            uploader.upsert_chunks(points, batch_size=128)
+            n_done += len(points)
+            result_queue.put(("ok", batch_id, len(points)))
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("batch %s failed: %s", batch_id, exc)
+            result_queue.put(("error", batch_id, str(exc)))
+
+
+def ingest_chunks(
+    workers: int = 8,
+    batch_docs: int = 24,
+    limit: int | None = None,
+) -> None:
+    """Stage 2: embed chunk summaries (dense+BM42) → upsert to ``chunks``.
+
+    Multiprocess: N workers each own a local jina-v3 + BM42 + Qdrant client,
+    each thread-budgeted to WORKER_TORCH_THREADS. Batches are packed by
+    chunk count (~CHUNK_TARGET_PER_BATCH) so every worker round-trip is
+    ~2-3 min of embedding. Progress is checkpointed every 100 batches.
     """
-    # Load ontology for document metadata
-    ontology = OntologyManager()
-    all_docs = ontology.get_documents_by_filter()
-    logger.info(f"Ontology loaded: {len(all_docs)} documents")
+    import multiprocessing as mp
 
-    # Filter by category if specified
-    if categories:
-        all_docs = [d for d in all_docs if d["category"] in [c.lower() for c in categories]]
-        logger.info(f"Filtered to {len(all_docs)} documents for categories: {categories}")
+    ckpt_file = CHECKPOINT_DIR / "chunks_checkpoint.json"
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    done_files: set[str] = set()
+    if ckpt_file.exists():
+        done_files = set(json.loads(ckpt_file.read_text()))
+        logger.info("Resuming: %d files already ingested", len(done_files))
 
-    # Load checkpoint
-    processed = _load_checkpoint() if resume else set()
-    remaining = [d for d in all_docs if d["document_id"] not in processed]
-    logger.info(f"Already processed: {len(processed)}, remaining: {len(remaining)}")
-
-    if dry_run:
-        print(f"DRY RUN: Would process {len(remaining)} files")
-        for d in remaining[:10]:
-            print(f"  {d['document_id']} ({d['category']}/{d['subcategory']})")
-        if len(remaining) > 10:
-            print(f"  ... and {len(remaining) - 10} more")
+    all_files = sorted(
+        str(p.relative_to(REPO_ROOT)) for p in CORPUS_DIR.rglob("*.md")
+    )
+    if limit:
+        all_files = all_files[:limit]
+    todo = [f for f in all_files if f not in done_files]
+    logger.info(
+        "Stage chunks: %d files to ingest (%d skipped)",
+        len(todo), len(all_files) - len(todo),
+    )
+    if not todo:
+        logger.info("Nothing to do.")
         return
 
-    # Connect to Qdrant and create collections
+    def _save_ckpt(done: set[str]) -> None:
+        tmp = ckpt_file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(sorted(done)))
+        tmp.replace(ckpt_file)
+
+    # Pre-count chunks per file to pack batches by chunk count (cache on disk).
+    import re as _re
+
+    counts_file = CHECKPOINT_DIR / "chunk_counts.json"
+    if counts_file.exists():
+        n_chunks_of = json.loads(counts_file.read_text())
+    else:
+        n_chunks_of = {}
+        for rel in all_files:
+            try:
+                t = (REPO_ROOT / rel).read_text(encoding="utf-8", errors="replace")
+                n_chunks_of[rel] = len(_re.findall(r"^### ", t, flags=_re.M))
+            except OSError:
+                n_chunks_of[rel] = 0
+        counts_file.write_text(json.dumps(n_chunks_of))
+
+    # Spawn workers
+    ctx = mp.get_context("spawn")
+    task_q: mp.Queue = ctx.Queue(maxsize=workers * 2)
+    res_q: mp.Queue = ctx.Queue()
+    procs = []
+    for w in range(workers):
+        p = ctx.Process(
+            target=_chunk_worker_main, args=(task_q, res_q, w), daemon=True
+        )
+        p.start()
+        procs.append(p)
+
+    t0 = time.time()
+    total_upserted = 0
+    sent = 0
+    completed = 0
+    failed = 0
+    batch_files: dict[int, list[str]] = {}
+    ci = 0
+    finished_sending = False
+    while not (finished_sending and completed + failed == sent):
+        # feed batches (packed by chunk count) until queue is full
+        while not finished_sending and ci < len(todo):
+            docs = []
+            batch_paths: list[str] = []
+            n_chunks = 0
+            while ci < len(todo) and (
+                not docs or n_chunks < CHUNK_TARGET_PER_BATCH
+            ):
+                rel = todo[ci]
+                doc = parse_markdown(rel)
+                batch_paths.append(rel)
+                if doc and doc.chunks:
+                    docs.append(doc)
+                    n_chunks += len(doc.chunks)
+                ci += 1
+            if not batch_paths:
+                break
+            batch_files[sent] = batch_paths
+            task_q.put((sent, docs))   # may block when queue is full
+            sent += 1
+            if sent % 25 == 0:
+                logger.info(
+                    "queued %d batches (~%d/%d files)",
+                    sent, ci, len(todo),
+                )
+        if ci >= len(todo):
+            finished_sending = True
+
+        # drain completed batches
+        while completed + failed < sent:
+            kind, bid, val = res_q.get()
+            if kind == "ok":
+                total_upserted += val
+                completed += 1
+                for rel in batch_files.pop(bid, []):
+                    done_files.add(rel)
+                if completed % 20 == 0:
+                    _save_ckpt(done_files)
+                    dt = time.time() - t0
+                    logger.info(
+                        "%d batches done | %d pts | %.0f pts/s | %d files",
+                        completed, total_upserted,
+                        total_upserted / max(dt, 1e-9), len(done_files),
+                    )
+            elif kind == "error":
+                failed += 1
+                logger.error("batch %d failed: %s", bid, val)
+            elif kind == "done":
+                pass  # worker exit notice
+
+    _save_ckpt(done_files)
+    for _ in procs:
+        task_q.put(None)
+    for p in procs:
+        p.join(timeout=120)
+        if p.is_alive():
+            p.terminate()
+
+    dt = time.time() - t0
+    logger.info(
+        "Stage chunks done: %d points upserted in %.0fs (%.0f pts/s)",
+        total_upserted, dt, total_upserted / max(dt, 1e-9),
+    )
+    if failed:
+        logger.warning("%d batches FAILED — rerun to resume them", failed)
+
+
+def verify() -> None:
+    from ingestion.qdrant_uploader import QdrantUploader
+
     uploader = QdrantUploader()
-    uploader.create_all_collections(recreate=not resume)
+    summary = uploader.verify()
+    print(json.dumps(summary, indent=2))
+    import re as _re
 
-    total = len(remaining)
-    total_chunks = 0
-    errors = 0
-
-    for i, doc in enumerate(remaining):
-        doc_id = doc["document_id"]
-        rel_path = doc.get("relative_path")
-        if not rel_path:
-            logger.warning(f"No relative_path for {doc_id}, skipping")
-            continue
-
-        file_path = corpus_dir / rel_path
-        if not file_path.exists():
-            logger.warning(f"File not found: {file_path}")
-            continue
-
-        logger.info(f"[{i+1}/{total}] Processing {doc_id}")
-
+    n_files = sum(1 for _ in CORPUS_DIR.rglob("*.md"))
+    n_chunks = 0
+    for p in CORPUS_DIR.rglob("*.md"):
         try:
-            stats = process_single_file(
-                file_path=file_path,
-                document_id=doc_id,
-                category=doc["category"],
-                subcategory=doc["subcategory"],
-                author=doc.get("author"),
-                year=doc.get("year"),
-                uploader=uploader,
-            )
-            total_chunks += stats["num_chunks"]
-            processed.add(doc_id)
+            t = p.read_text(encoding="utf-8", errors="replace")
+            n_chunks += len(_re.findall(r"^### ", t, flags=_re.M))
+        except OSError:
+            pass
+    print(f"corpus: {n_files} files / {n_chunks} chunks (expected in Qdrant)")
+    d = summary.get(uploader.descriptions, {})
+    c = summary.get(uploader.chunks, {})
+    m = summary.get(uploader.metatheme, {})
+    ok = (
+        d.get("points") == n_files
+        and c.get("points") == n_chunks
+        and m.get("points") == 243
+    )
+    print("VERIFICATION:", "PASS" if ok else "FAIL")
 
-            # Save checkpoint periodically
-            if (i + 1) % 10 == 0:
-                _save_checkpoint(processed)
-                logger.info(f"  Checkpoint saved ({len(processed)} processed, "
-                           f"{total_chunks} total chunks)")
 
-        except Exception as e:
-            logger.error(f"Error processing {doc_id}: {e}")
-            errors += 1
-            continue
+def main() -> None:
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+    )
+    parser = argparse.ArgumentParser(description="DTA corpus → Qdrant ingestion")
+    parser.add_argument(
+        "--stage",
+        choices=["descriptions", "concepts", "chunks", "all", "verify"],
+        required=True,
+    )
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--limit", type=int, default=None)
+    args = parser.parse_args()
 
-    # Final checkpoint
-    _save_checkpoint(processed)
-
-    # Print summary
-    print(f"\n{'='*60}")
-    print(f"Ingestion complete!")
-    print(f"  Files processed: {len(processed)}")
-    print(f"  Total chunks: {total_chunks}")
-    print(f"  Errors: {errors}")
-    print(f"\nCollection stats:")
-    uploader.print_all_stats()
+    t0 = time.time()
+    if args.stage in ("descriptions", "all"):
+        ingest_descriptions(limit=args.limit)
+    if args.stage in ("concepts", "all"):
+        ingest_concepts()
+    if args.stage in ("chunks", "all"):
+        ingest_chunks(workers=args.workers, limit=args.limit)
+    if args.stage == "verify":
+        verify()
+    logger.info("total elapsed: %.0fs", time.time() - t0)
 
 
 if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser(description="DTA Corpus Ingestion Pipeline")
-    parser.add_argument("--no-resume", action="store_true", help="Start fresh (recreate collections)")
-    parser.add_argument("--categories", nargs="+", help="Only process specific categories")
-    parser.add_argument("--dry-run", action="store_true", help="Print plan without processing")
-    parser.add_argument("--verbose", "-v", action="store_true", help="Enable debug logging")
-    args = parser.parse_args()
-
-    level = logging.DEBUG if args.verbose else logging.INFO
-    logging.basicConfig(level=level, format="%(asctime)s %(levelname)s %(message)s")
-
-    run_ingestion(
-        resume=not args.no_resume,
-        categories=args.categories,
-        dry_run=args.dry_run,
-    )
+    main()

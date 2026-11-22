@@ -1,0 +1,37 @@
+{
+  "slots": {
+    "1": {
+      "candidates": [
+        "nim:meta/muse-glimmer-30b",
+        "nim:deepseek-ai/deepseek-v4.1-flash",
+        "nim:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nim:nvidia/nemotron-3-super-120b-a12b",
+        "nim:mistralai/mistral-large-2-instruct"
+      ],
+      "probes": {},
+      "model": "nim:meta/muse-glimmer-30b",
+      "reason": "complete checkpoint reused (no calls)",
+      "tag": "muse-glimmer-30b",
+      "selected_at": "2026-10-09T22:31:29+00:00"
+    },
+    "0": {
+      "candidates": [
+        "fau:gpt-oss-120b"
+      ],
+      "probes": {
+        "fau:gpt-oss-120b": {
+          "healthy": true,
+          "seconds": 30.9,
+          "pairs_per_s": 0.2586,
+          "error": null
+        }
+      },
+      "not_served": [],
+      "model": "fau:gpt-oss-120b",
+      "reason": "first model healthy",
+      "tag": "gpt-oss-120b",
+      "selected_at": "2026-10-09T22:32:15+00:00"
+    }
+  },
+  "max_probe_seconds": 150.0
+}

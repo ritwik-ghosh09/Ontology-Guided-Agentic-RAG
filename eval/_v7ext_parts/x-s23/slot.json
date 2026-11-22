@@ -1,0 +1,58 @@
+{
+ "slot_id": "x-s23",
+ "mode": "single-hop",
+ "parents": [
+  "systematic-treatises"
+ ],
+ "children": [
+  "systematic-treatises__0_algebraic-logic-expositions",
+  "systematic-treatises__1_systematic-mathematics-texts"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "boolean_negative": false,
+ "event": "Das Reziprozitätsgesetz: Gauss' Charakterisierung biquadratischer Reste für komplexe Primzahlen (1831) und Hilberts Problem des allgemeinsten Reziprozitätsgesetzes im beliebigen Zahlkörper (1900)",
+ "anchor_terms": [
+  [
+   "Reziprozitätsgesetz",
+   "Reziprozitätsgesetze",
+   "Reziprozitätsgesetzes"
+  ],
+  [
+   "Primzahl",
+   "Primzahlen"
+  ],
+  [
+   "Zahlkörper",
+   "Zahlkörpern"
+  ],
+  [
+   "biquadratisch",
+   "biquadratischen"
+  ],
+  [
+   "quadratisch",
+   "quadratischen",
+   "quadratische",
+   "quadratischer"
+  ]
+ ],
+ "linking_entity": "Reziprozitätsgesetz",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "systematic-treatises__0_algebraic-logic-expositions": [
+   "dta_corpus/Wissenschaft/mathematik/gauss_theoria_1831.md"
+  ],
+  "systematic-treatises__1_systematic-mathematics-texts": [
+   "dta_corpus/Wissenschaft/mathematik/hilbert_mathematische_1900.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "systematic-treatises__0_algebraic-logic-expositions": [
+   "dta_corpus/Wissenschaft/mathematik/gauss_theoria_1831.md#8"
+  ],
+  "systematic-treatises__1_systematic-mathematics-texts": [
+   "dta_corpus/Wissenschaft/mathematik/hilbert_mathematische_1900.md#27"
+  ]
+ }
+}

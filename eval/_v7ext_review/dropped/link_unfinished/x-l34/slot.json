@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l34",
+ "mode": "link",
+ "parents": ["earth-and-cosmos", "physical-sciences"],
+ "children": ["earth-and-cosmos__0_celestial-mechanics-and-observation", "physical-sciences__0_electrical-phenomena-and-technology"],
+ "question_type": "Komplexes Schließen",
+
+ "event": "Herschel's discovery of the heating rays beyond the red and the chemical rays beyond the violet of the solar spectrum versus Siemens's selenium photometer, where light acts only through the visible rays and reaches into the ultra-red but not beyond",
+ "anchor_terms": [["Spektrum","Spektrums"], ["Strahlen"], ["violett"], ["chemisch"], ["Wärme"]],
+ "linking_entity": "Spektrum der Sonne",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Gebrauchsliteratur/naturkunde/littrow_weltsystem02_1835.md"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md"]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Gebrauchsliteratur/naturkunde/littrow_weltsystem02_1835.md#19"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#402"]
+ }
+}

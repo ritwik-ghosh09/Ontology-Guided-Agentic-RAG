@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz265_1849.md#33",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz265_1849.md",
+  "title": "Neue Rheinische Zeitung: Chronik der demokratischen Debatten und kaiserlichen Geschichte (Ausgabe 265, 6. April 1849)",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "political-newspaper__0_historical-newspaper-compilation",
+  "chunk_summary": "Urteile im Staatsprozeß vom 15. Mai 1848 gegen Revolutionäre",
+  "text": "Barbes und Albert sind zu lebenslänglicher Deportation (!!!), Blanqui zu zehnjährigem Gefängnis (!!!), Sobrier zu siebenjährigem Gefängnis, Raspail (!!!) zu sechsjährigem Gefängnis, Flotte zu fünfjährigem Gefängnis und Quentin ebenfalls zu fünfjährigem Gefängnis verurteilt worden. General Courtais, Degre (genannt le pompier), Borme und Villain sind freigesprochen. Über Huber, der sich erst vorgestern stellte, ist Separatprozeß eingeleitet. Die übrigen Angeklagten sind in contumaciam verurteilt. Der Urteilsspruch erfolgte gestern Abend 11 Uhr. Keiner der Angeklagten verzog auch nur eine Miene bei Anhörung des Urteils. Raspail sagte: \"Es ist in dieser Sache besser, verurteilt zu werden, als zu verurteilen. \" Als die Gefangenen aus dem Sitzungssaale geführt wurden, drückten mehrere von ihnen ihren Verteidigern die Hände. Barbes und Sobrier riefen: Es lebe die demokratisch-soziale Republik! So endigte der große Staatsprozeß des 15. Mai 1848. Um 11 1/2 Uhr verlief sich die Menge; die Säle des mittelalterlichen Finanzjuden"
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_nrhz243b_1849.md#18",
+  "file": "dta_corpus/Zeitung/politik/nn_nrhz243b_1849.md",
+  "title": "Beilage zur Neuen Rheinischen Zeitung Nr. 243 – Politische Debatten, Militärische Maßnahmen, Gerichtsverfahren und Anzeigen",
+  "author": null,
+  "year": 1849,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "1848-49-revolutionary-reportage__1_insurrectionary-news-collection",
+  "chunk_summary": "Sitzordnung, fortgesetzte Proteste und Weigerungen der Angeklagten zur Verhandlung",
+  "text": "Die Bänke sind so eng, daß die Angeklagten nur mit der größten Mühe sich niedersetzen können. Die erste Bank wird von Raspail, Barbes, Sobrier, Albert und Blanqui eingenommen; die zweite von Larger, Degre, Quentin und Flotte; die dritte von Thomas, Courtais, Villain und Borme. Chancel ist noch nicht erschienen. Barbes hat außer dem (offiziell ernannten) Verteidiger Bouvillers den Repräsentanten Martin Bernard und Quignot zu Rechtsbeiständen. Um 1 1/2 Uhr wird die Sitzung von dem Präsidenten wieder eröffnet. Blanqui. Ich muß vor Beginn der Verhandlungen erklären, daß ich die Absicht habe, gegen die ganze Jurisdiktion der Haute-Cour zu protestieren; dasselbe ist bei mehreren meiner Mitangeklagten der Fall. Der Bürger Raspail wird es übernehmen, in dieser Beziehung formelle Erklärungen zu geben. Was mich betrifft, so protestiere ich aus politischen, einzig aus politischen Gründen; ich protestiere mit aller Kraft gegen die Vorführung vor ein exzeptionelles Tribunal, wie das gegenwärtige. Präsident Berenger."
+ }
+]

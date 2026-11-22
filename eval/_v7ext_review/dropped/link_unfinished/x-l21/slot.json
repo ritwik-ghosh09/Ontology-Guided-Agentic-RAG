@@ -1,0 +1,57 @@
+{
+ "slot_id": "x-l21",
+ "mode": "link",
+ "parents": [
+  "state-affairs-compilation",
+  "bavarian-political-chronicle"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Landtagsabschied vom 29. Juli 1850: Trennung von Porzellanmanufaktur und Glasmalereianstalt von der Berg- und Hüttenverwaltung, Ausstände als Betriebskapital",
+ "anchor_terms": [
+  [
+   "Porzellainmanufaktur",
+   "Porzellanmanufaktur"
+  ],
+  [
+   "Glasmalerei"
+  ],
+  [
+   "Berg"
+  ],
+  [
+   "Hüttenwerke",
+   "Hüttenverwaltung",
+   "Hüttenwesen"
+  ],
+  [
+   "Passivreste",
+   "Passivrest",
+   "Zuschüsse",
+   "Betriebskapital"
+  ]
+ ],
+ "linking_entity": "Trennung der Porzellan- und Glasmalereianstalt",
+ "linking_entity_kind": "event",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/amtliches/nn_bayerische189_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#1"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/amtliches/nn_bayerische189_1850.md#13"
+  ]
+ }
+}

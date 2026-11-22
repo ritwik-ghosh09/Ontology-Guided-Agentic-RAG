@@ -1,0 +1,44 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md#6",
+  "file": "dta_corpus/Zeitung/politik/nn_bayerische190_1850.md",
+  "title": "Die Bayerische Presse – Ausgaben zu Politik, Krieg und Religion 1850",
+  "author": null,
+  "year": 1850,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "state-affairs-compilation__0_state-proceedings-compilation",
+  "chunk_summary": "General Willisen erklärt Verantwortung für dänische Gefangene und ruft göttliche Unterstützung im Konflikt",
+  "text": "( Berl. N. ) Hamburg, 7. August. General v. Willisen erklärt, daß die in seiner Gewalt befindlichen 500 dänischen Gefangenen verantwortlich seien für das, was den schleswigischen Angehörigen durch die Dänen geschehe. -- Auf der \"Gefion\" weht die die preußische Flagge; der Befehlshaber derselben hat die dänische Aufforderung zur Übergabe energisch beantwortet. Aus dem Kirchengebet, welches auf Anordnung der Statthalterschaft seit dem Ausbruch der Feindseligkeiten von den Kanzeln verlesen wird, teilen wir folgende Stelle mit: Dafür, Heiliger in der Höhe! dafür wagen wir, Dich zum Zeugen zu rufen, daß es nicht Aufruhr und Empörung ist, worin unser Land zum Schwerte gegriffen hat und jetzt greift, sondern daß wir damit ganz allein, weil kein Richter auf Erden den Streit zwischen unserem Volk und dem, was uns anwohnt, hat schlichten können oder wollen, und weil kein Ende des Zwistes auf anderem Wege zu finden gewesen ist, die Entscheidung in Deine Hand, König aller Könige und Herr aller Herren, zu legen begehren."
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#12",
+  "file": "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md",
+  "title": "Die Bayerische Presse – Sozial‑politische Analysen, Rechtsreformen und Militärberichte",
+  "author": null,
+  "year": 1850,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "bavarian-political-chronicle__0_political-journalism-in-bavaria",
+  "chunk_summary": "Gleichstellung, Pensionsanspruch und dänischer Erlass zu Kriegsgefangenen",
+  "text": "preuß. Cour. per Meile. Nach dem definitiven Eintritt stehen sie in jeder Beziehung den eingeborenen Offizieren gleich. Ein Militärpensionsgesetz gibt Anspruch auf Pension, welche bei Verwundung oder Invalidität in unmittelbare Folge des Feldzugs, ohne Rücksicht auf die Dienstzeit, ansehnliche Pensionen auswirft. Offiziere, welche nur mit Urlaub versehen hier eintreten, erhalten als Volontair= Offiziere eine ihrem Dienstalter angemessene Verwendung. Verbleiben dieselben während der Beurlaubung im Genusse ihrer Gage, so wird ihnen hier nur die Feldzulage ausbezahlt, sowie Naturalquartier und eventuell eine Verpflegungsportion verabreicht. ( K. Z. ) Rendsburg, 6. August. Gegenüber der Drohung des dänischen Kriegsministeriums hinsichtlich der Behandlung nichtschleswig =holsteinischer Kriegsgefangener läßt der General v. Willisen folgenden Erlaße veröffentlichen: \"Die Zeitungen erthalten eine Kundmachung, welche vom 1. d. M. datiert und vom dänischen Kriegsministerium unterzeichnet ist und dahin lautet, daß die Schleswig=holsteinische Armee nicht unter dem Schutze des Völkerrechts stehe und diejenigen Offiziere, Unteroffiziere und Mannschaften derselben, welche in dänische Gefandenschaft geraten, nicht als Kriegsgefangene behandelt werden würden."
+ },
+ {
+  "cid": "K2b",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md#13",
+  "file": "dta_corpus/Zeitung/politik/nn_bayerische192_1850.md",
+  "title": "Die Bayerische Presse – Sozial‑politische Analysen, Rechtsreformen und Militärberichte",
+  "author": null,
+  "year": 1850,
+  "category": "Zeitung/politik",
+  "role": "evidence",
+  "node": "bavarian-political-chronicle__0_political-journalism-in-bavaria",
+  "chunk_summary": "Verantwortung für dänische Kriegsgefangene und militärische Lage in Eckernförde und Altona",
+  "text": "-- Für den Fall, daß dieses Aktenstück offiziell und echt sein sollte, sieht sich das Generalkommando der Schleswig=holsteinischen Armee veranlaßt, bekannt zu machen, daß die 500 dänischen Gefangenen, welche bereits in unseren Händen sind, sowie diejenigen, welche noch in unsere Hände fallen sollten, sämtlich dafür haften, daß der dänische Kriegsministerialerlaß vom 1. d. M. gegen keinen Schleswig=holsteinischen Kriegsgefangenen, aus welchem deutschen Lande er auch gebürtig sei, in Vollzug gesetzt werde. Hauptquartier Rendsburg, 6. August 1850. Das Gendralcommando. v. Willisen. \" Aus Eckernförde erfährt man, daß die Dänen dort Kanonen ausschiffen und auf der Südseite einen Kreis von Schanzen und Blockhäusern ec. um die Stadt ziehen. Die Kommunikation dorthin ist mit größter Strenge gesperrt. Altona, 7. August. Mit dem heutigen Morgenzuge sind der Statthalter Beseler, der Kriegsminister General Krohn, der Minister des Inneren Boysen und der Kultusminister, Superintendent Rehhoff, hier angekommen."
+ }
+]

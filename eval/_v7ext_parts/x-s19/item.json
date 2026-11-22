@@ -1,0 +1,101 @@
+{
+ "slot_id": "x-s19",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheiden sich die Fragmente über die neuere deutsche Literatur in den 1760er Jahren und das Gespräch über die Metrik im Athenaeum in den 1790er Jahren bei Tonmessung und Rhythmus, beim Ersatz von Spondeen durch Trochäen im Hexameter und beim Verhältnis von Ohr und Vorlesen?",
+ "steps": [
+  {
+   "question": "Wie beurteilt Herder in den Fragmenten über die neuere deutsche Literatur die deutsche Dichtung und den Mangel an Spondeen im Hexameter?",
+   "answer": "Die Fragmente der 1760er Jahre sehen im häufigen Ersatz der Spondeen durch Trochäen und im Mangel an Daktylen ein Hindernis, den antiken Hexameter unverändert zu übernehmen. Weil die deutsche Tonmessung noch nicht hinreichend geregelt sei, soll vor allem das Ohr über die Richtigkeit des deutschen Hexameters entscheiden.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Spondeen"
+    ],
+    [
+     "Trochäen"
+    ],
+    [
+     "Ohr"
+    ],
+    [
+     "Tonmessung"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "anstatt der Spondeen mehrenteils der Trochäen zu bedienen, daß wir sehr wenige Daktylen haben u."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "das Ohr hauptsächlich die Richtigkeit des Deutschen Hexameters entscheiden."
+    }
+   ]
+  },
+  {
+   "question": "Wie untersucht Schlegels Gespräch über die Metrik im Athenaeum die sprachwissenschaftlichen Grundlagen des deutschen Hexameters, Trochäen und Spondeen?",
+   "answer": "Das Gespräch der 1790er Jahre lässt den Griechen dagegen einwenden, dass der Trochäus die Gleichzeitigkeit der beiden Fußhälften und damit den ruhigen Rhythmus zerstören würde. Es unterscheidet zugleich gesungene griechische von nur zum Vorlesen bestimmten deutschen Hexametern, deren Gesetz deshalb weniger streng sein dürfe.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Spondeen"
+    ],
+    [
+     "Trochäen"
+    ],
+    [
+     "Vorlesen"
+    ],
+    [
+     "Rhythmus"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Mit der Gleichzeitigkeit der beiden Hälften jedes Fußes, wäre der ruhige, ebenmäßige Rhythmus des Hexameters zerstört worden."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Eben weil der Deutsche nur zum Vorlesen bestimmt ist, darf sein Gesetz weniger streng sein."
+    }
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die Fragmente über die neuere deutsche Literatur in den 1760er Jahren und das Gespräch über die Metrik im Athenaeum in den 1790er Jahren bei Tonmessung und Rhythmus, beim Ersatz von Spondeen durch Trochäen im Hexameter und beim Verhältnis von Ohr und Vorlesen?",
+   "answer": "Beide erkennen somit die Grenze einer unmittelbaren Gleichsetzung, begründen den Spielraum des deutschen Verses aber unterschiedlich: über die Kontrolle des Ohrs beziehungsweise über die verschiedene Vortragsform.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die Fragmente der 1760er Jahre sehen im häufigen Ersatz der Spondeen durch Trochäen und im Mangel an Daktylen ein Hindernis, den antiken Hexameter unverändert zu übernehmen [1]. Weil die deutsche Tonmessung noch nicht hinreichend geregelt sei, soll vor allem das Ohr über die Richtigkeit des deutschen Hexameters entscheiden [1]. Das Gespräch der 1790er Jahre lässt den Griechen dagegen einwenden, dass der Trochäus die Gleichzeitigkeit der beiden Fußhälften und damit den ruhigen Rhythmus zerstören würde [2]. Es unterscheidet zugleich gesungene griechische von nur zum Vorlesen bestimmten deutschen Hexametern, deren Gesetz deshalb weniger streng sein dürfe [2]. Beide erkennen somit die Grenze einer unmittelbaren Gleichsetzung, begründen den Spielraum des deutschen Verses aber unterschiedlich: über die Kontrolle des Ohrs beziehungsweise über die verschiedene Vortragsform [1][2].",
+ "key_points": [
+  {
+   "point": "Die Fragmente betonen Spondeenmangel, Trochäenersatz und wenige Daktylen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Das Ohr soll die Richtigkeit des deutschen Hexameters beurteilen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Im Gespräch stört der Trochäus die zeitliche Gleichheit der Fußhälften.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Gesang und Vorlesen rechtfertigen unterschiedliche metrische Strenge.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Der deutsche Hexameter und der Mangel an Spondeen",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

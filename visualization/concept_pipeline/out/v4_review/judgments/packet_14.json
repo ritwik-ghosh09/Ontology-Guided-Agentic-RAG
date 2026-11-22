@@ -1,0 +1,11 @@
+{"packet": "packet_14.md", "judged_by": "claude-opus-5-5", "date": "2026-10-18",
+ "judgments": [
+  {"id": "D78", "a": "current-affairs-compilation", "b": "periodical-event-documentation", "verdict": "RELATES_TO", "strength": "standard", "basis": "definition+files",
+   "rationale": "Austrian public life is the shared region: the 'Public life in Austria-Hungary' facet of current affairs and the Austrian political-military chronicle and Wiener Zeitung compilation of the event documentation draw on the same Viennese Christian daily (Reichspost / 'Unabhängiges Tagblatt für das christliche Volk Österreich-Ungarns', shared series 12/8). Standard: no HDBSCAN co-clustering."},
+  {"id": "D80", "a": "periodical-news-reporting", "b": "periodical-report-collection", "verdict": "NONE",
+   "rationale": "The shared Hamburgischer Correspondent is spread over a dozen periodical parents, and the shared topics (European diplomacy, military operations) are generic; no file co-clusters, so no specific shared subject supports a link."},
+  {"id": "D81", "a": "municipal-journalism-record", "b": "newspaper-issue-compilation", "verdict": "RELATES_TO", "strength": "standard", "basis": "definition+files",
+   "rationale": "Both are defined as the contents of one local or regional newspaper documenting local, national and everyday life (the Marburger Zeitung vs the St. Galler Volksblatt) and share the local-news topics Gerichtsverfahren, lokale Ereignisse, lokale Unfälle and kulturelle Veranstaltungen. Standard: different papers, no HDBSCAN co-clustering."},
+  {"id": "D82", "a": "municipal-journalism-record", "b": "urban-gazette-compilation", "verdict": "RELATES_TO", "strength": "standard", "basis": "definition+hdbscan",
+   "rationale": "Local news with municipal notices for a specific town is in both definitions, and the Märkische Blätter (Hattingen, 1850-1855) are split across both parents (shared series 6/8): local reports, official notices and Crimean War news co-cluster in 1/6 runs, hence standard."}
+ ]}

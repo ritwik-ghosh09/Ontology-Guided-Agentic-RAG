@@ -1,0 +1,121 @@
+{
+ "slot_id": "x-l02",
+ "reasoning_type": "compositional",
+ "bridge": "Steuerverweigerung",
+ "bridge_description": "jener Beschluss, den die Bürgerwehr einer rheinischen Stadt laut einer Zuschrift nach der Generalversammlung zur Wahl ihres Abgeordneten zum Berliner Bürgerwehrkongress mit den Waffen unterstützen wollte",
+ "question": "Was suchte das öffentliche Ministerium im Kölner Geschworenenprozess gegen Revolutionäre zu beweisen, die jenen Beschluss ausführen wollten, den die Bürgerwehr einer rheinischen Stadt laut einer Zuschrift nach der Generalversammlung zur Wahl ihres Abgeordneten zum Berliner Bürgerwehrkongress mit den Waffen unterstützen wollte?",
+ "steps": [
+  {
+   "question": "Welchen Beschluss der Nationalversammlung wollte nach einer Leserzuschrift an eine Zeitung die Bürgerwehr einer rheinischen Stadt mit den Waffen unterstützen, nachdem sie in einer Generalversammlung ihren Abgeordneten zum Berliner Bürgerwehrkongress gewählt hatte?",
+   "answer": "Die Steuerverweigerung: Nach der Wahl ihres Abgeordneten zum Berliner Bürgerwehrkongress beschloss die Bürgerwehr, der sich eine neue Studentenkompagnie anschloss, einstimmig, die Steuerverweigerung mit den Waffen zu unterstützen und dazu die Tore zu besetzen; der Gemeinderat unter Oberbürgermeister Oppenhoff war der Steuerverweigerung feindlich.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Bürgerwehrkongre"
+    ],
+    [
+     "Generalversammlung"
+    ],
+    [
+     "Waffen"
+    ],
+    [
+     "Rheinprovinz",
+     "rheinisch"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "welche den ausgesprochenen Zweck hatte, die Wahl des Abgeordneten zum Berliner Bürgerwehrkongreß vorzunehmen"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Nach erledigter Wahl wurde von der Bürgerwehr, der sich eine neu zu organisierende Studentenkompagnie anschloß, einstimmig beschlossen, die Steuerverweigerung mit den Waffen zu unterstützen und zu diesem Zwecke die Tore zu besetzen."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Ganz der Volkssache und der Steuerverweigerung feindlich ist der Gemeinderat, an seiner Spitze die Person des Oberbürgermeisters Oppenhoff"
+    }
+   ]
+  },
+  {
+   "question": "Was suchte das öffentliche Ministerium im Kölner Geschworenenprozess gegen Revolutionäre zu beweisen, die den Beschluss über #1 zur Ausführung bringen wollten?",
+   "answer": "Nach der Verteidigungsrede Karl Schappers, Mitangeklagter von Marx, wollte es beweisen, dass der König die Nationalversammlung vertagen und auflösen durfte und sie nach dem 9. November keinen Steuerverweigerungsbeschluss mehr fassen konnte; dass sie überhaupt kein Recht hatte, die Steuern zu verweigern; dass sie es ohne die allerhöchste Not, die nicht vorlag, nicht hätte ausüben dürfen, weil es direkt zum Bürgerkrieg führe; und dass die Angeklagten den Beschluss direkt auszuführen versucht hätten und folglich dem Strafkode verfallen seien.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Geschworene"
+    ],
+    [
+     "öffentliche Ministerium",
+     "öffentlichen Ministerium"
+    ],
+    [
+     "Köln"
+    ],
+    [
+     "Steuerverweiger"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Nach der Vertheidungsrede meines Mitangeklagten, des Herrn Marx, habe ich nur noch wenige Worte an Sie zu richten."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß der König das Recht gehabt habe, die konstituierende preußische Nationalversammlung zu vertagen und aufzulösen; dieselbe folglich nach dem 9. November vorigen Jahres keine Beschlüsse, also auch keinen Steuerverweigerungsbeschluß mehr fassen konnte"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß die Nationalversammlung überhaupt nicht das Recht hatte, die Steuern zu verweigern"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "da ein solches Mittel direkt zum Bürgerkrieg führe - und diese allerhöchste Not sei noch nicht vorhanden gewesen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "daß wir direkt versucht hätten, den Steuerverweigerungsbeschluß zur Ausführung zu bringen, folglich dem Strafkode verfallen seien"
+    }
+   ]
+  }
+ ],
+ "answer": "Laut einer Zuschrift an die Neue Rheinische Zeitung aus einer Stadt der Rheinprovinz stand die Bürgerwehr trotz gelähmter Offiziere auf Seiten der Nationalversammlung, während der Gemeinderat unter Oberbürgermeister Oppenhoff der Volkssache und der Steuerverweigerung feindlich war [1]. Nachdem eine Generalversammlung den Abgeordneten zum Berliner Bürgerwehrkongress gewählt hatte, beschloss die Bürgerwehr, verstärkt durch eine neue Studentenkompagnie, einstimmig, die Steuerverweigerung mit den Waffen zu unterstützen und dazu die Tore zu besetzen [1]. Im Kölner Geschworenenprozess versuchte das öffentliche Ministerium nach der Verteidigungsrede Karl Schappers, des Mitangeklagten von Marx, zunächst zu beweisen, dass der König die Nationalversammlung vertagen und auflösen durfte und sie nach dem 9. November keinen Steuerverweigerungsbeschluss mehr fassen konnte [2]. Ferner sollte gezeigt werden, dass die Nationalversammlung überhaupt kein Recht zur Steuerverweigerung besaß und es ohne die allerhöchste Not, die noch nicht vorgelegen habe, auch nicht hätte ausüben dürfen, weil ein solches Mittel direkt zum Bürgerkrieg führe [2]. Schließlich warf die Anklage den Angeklagten vor, weiter als die Versammlung gegangen zu sein und direkt versucht zu haben, den Steuerverweigerungsbeschluss zur Ausführung zu bringen, weshalb sie dem Strafkode verfallen seien [2]. Die Steuerverweigerung, die die rheinische Bürgerwehr 1848 bewaffnet stützen wollte, wurde so 1849 vor Gericht als unrechtmäßig und ihre Durchführung als strafbar dargestellt [1][2].",
+ "key_points": [
+  {
+   "point": "Die Bürgerwehr beschloss einstimmig, die Steuerverweigerung mit den Waffen zu unterstützen und die Tore zu besetzen.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Anklage: Der König durfte die Nationalversammlung vertagen und auflösen; nach dem 9. November war kein Steuerverweigerungsbeschluss mehr möglich.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Anklage: Die Nationalversammlung hatte überhaupt kein Recht, die Steuern zu verweigern.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Anklage: Ohne allerhöchste Not, die nicht vorlag, hätte sie es nicht ausüben dürfen, da es zum Bürgerkrieg führe.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Anklage: Die Angeklagten hätten den Beschluss direkt auszuführen versucht und seien dem Strafkode verfallen.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Steuerverweigerung der preußischen Nationalversammlung 1848 und ihr gerichtliches Nachspiel in Köln 1849",
+ "person_names": [],
+ "rationale": "The source-side report (November 1848) shows a Rhenish civic guard resolving to back the National Assembly's tax refusal with arms (hidden bridge); the target-side report of the Cologne jury trial (February 1849) gives what the prosecution tried to prove against revolutionaries who wanted to carry that resolution out, so the second hop is reached only through the event."
+}

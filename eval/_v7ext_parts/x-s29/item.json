@@ -1,0 +1,96 @@
+{
+ "slot_id": "x-s29",
+ "reasoning_type": "comparison",
+ "question": "Nennt der Posener Berichterstatter, dessen Auftreten an eine Rede vor Breslauer Studenten erinnern soll, die Aufnahme Deutscher, Nationalitätenrechte und Demarkationslinie als Kernpunkte, während ein anderer Redner die neue Teilung ablehnt und hilfsweise ganz Posen einverleiben will?",
+ "steps": [
+  {
+   "question": "Wie berichtet die Ausgabe der regionalen Neuen Rheinischen Zeitung über Krefelder Wirtschaftskrise, soziale Konflikte und politische Vorgänge der Nationalversammlung zu Stenzels Posener Demarkationslinie?",
+   "answer": "Der Berichterstatter verbindet Aufnahme Deutscher mit Demarkation und Nationalitätenrechten. Die Zeitung vergleicht seinen Auftritt mit einer Rede vor Breslauer Studenten.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Drei Punkte seien vorzüglich zu bedenken."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Ich wiederhole Ihnen einige Effektpunkte des Hrn."
+    }
+   ],
+   "constraints": [
+    [
+     "Breslauer"
+    ],
+    [
+     "Nationalitäten"
+    ],
+    [
+     "Demarkationslinie"
+    ]
+   ]
+  },
+  {
+   "question": "Wie schildert die Neue Rheinische Zeitung europäische politische Entscheidungen, parlamentarische Konflikte und die Ablehnung der Posener Teilungs- und Demarkationsanträge?",
+   "answer": "Ein anderer Redner lehnt eine neue Teilung und die Demarkationslinie ab. Seine Ausweichforderung lautet, ganz Posen einzuverleiben.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Er ist gegen jede neue Teilung, weil er sogar den Schein des Unrechts meiden wolle."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Ganz Posen einzuverleiben."
+    }
+   ],
+   "constraints": [
+    [
+     "Teilung"
+    ],
+    [
+     "Ganz Posen",
+     "ganz Posen"
+    ],
+    [
+     "Demarkationslinie"
+    ]
+   ]
+  },
+  {
+   "question": "Nennt der Posener Berichterstatter, dessen Auftreten an eine Rede vor Breslauer Studenten erinnern soll, die Aufnahme Deutscher, Nationalitätenrechte und Demarkationslinie als Kernpunkte, während ein anderer Redner die neue Teilung ablehnt und hilfsweise ganz Posen einverleiben will?",
+   "answer": "Falls dieser Antrag scheitere, solle stattdessen ganz Posen einverleibt werden; die Berichte dokumentieren damit unterschiedliche parlamentarische Wege in derselben Territorialfrage.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ja. Der erste Bericht nennt als Kernpunkte die Aufnahme der deutschen Bevölkerung, die Demarkationslinie und die freie Entwicklung der verschiedenen Nationalitäten [1]. Er kommentiert dabei spöttisch, der Berichterstatter scheine vor seinen Breslauer Studenten zu sprechen [1]. Der andere Bericht gibt die Ablehnung einer neuen Teilung und den Antrag wieder, Demarkationslinie, Wahlen und Einverleibung rückgängig zu machen [2]. Falls dieser Antrag scheitere, solle stattdessen ganz Posen einverleibt werden; die Berichte dokumentieren damit unterschiedliche parlamentarische Wege in derselben Territorialfrage [1][2].",
+ "key_points": [
+  {
+   "point": "Der Berichterstatter verbindet Aufnahme Deutscher mit Demarkation und Nationalitätenrechten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Zeitung vergleicht seinen Auftritt mit einer Rede vor Breslauer Studenten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Ein anderer Redner lehnt eine neue Teilung und die Demarkationslinie ab.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Seine Ausweichforderung lautet, ganz Posen einzuverleiben.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Posener Parlamentsdebatte über Demarkationslinie, Nationalitäten und die Alternative einer vollständigen Einverleibung",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

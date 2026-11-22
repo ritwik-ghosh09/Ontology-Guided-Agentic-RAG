@@ -1,0 +1,50 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "earth-and-cosmos__0_celestial-mechanics-and-observation",
+   "side": "source",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 6,
+   "n_files": 16,
+   "parent_mass": 0.15,
+   "vec_rank": 3
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "physical-sciences__0_electrical-phenomena-and-technology",
+   "side": "target",
+   "seeds": [
+    "earth-and-cosmos"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 4,
+   "file_rank": 9,
+   "n_files": 9,
+   "parent_mass": 0.0598,
+   "vec_rank": 4
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [
+  "Die Frage ist zu lang (max. ~330 Zeichen).",
+  "step 1 (source): document rank 6/16 in its sub-theme (shortlist 5)",
+  "step 2 (target): document rank 9/9 in its sub-theme (shortlist 5)"
+ ],
+ "fingerprint": "ef8927a9be6de4db1fcb7a7ec8c627d0"
+}

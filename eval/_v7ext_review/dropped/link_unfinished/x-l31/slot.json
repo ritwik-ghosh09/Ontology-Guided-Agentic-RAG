@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l31",
+ "mode": "link",
+ "parents": ["earth-and-cosmos", "physical-sciences"],
+ "children": ["earth-and-cosmos__0_celestial-mechanics-and-observation", "physical-sciences__0_electrical-phenomena-and-technology"],
+ "question_type": "Faktentreue",
+
+ "event": "Aurora (Nordlicht) and the magnetic needle in the Kosmos (observations by Parry, Franklin, Richardson, Thienemann, Gieseke), versus telegraph treatise: currents induced in underground lines by variations of earth magnetism, noticeable only in strong aurorae",
+ "anchor_terms": [["Nordlicht"], ["Erdmagnetismus","Magnetismus"], ["Strom","Ströme","Strömung"], ["Elektrizität","elektrisch"]],
+ "linking_entity": "Nordlicht",
+ "linking_entity_kind": "phenomenon",
+ "docs": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos01_1845.md"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md"]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "earth-and-cosmos__0_celestial-mechanics-and-observation": ["dta_corpus/Wissenschaft/physica/humboldt_kosmos01_1845.md#91"],
+  "physical-sciences__0_electrical-phenomena-and-technology": ["dta_corpus/Wissenschaft/physica/siemens_abhandlungen_1881.md#49"]
+ }
+}

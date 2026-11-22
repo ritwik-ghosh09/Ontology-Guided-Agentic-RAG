@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s09",
+ "mode": "single-hop",
+ "parents": [
+  "periodical-news-reporting"
+ ],
+ "children": [
+  "periodical-news-reporting__0_global-events-summary",
+  "periodical-news-reporting__1_european-political-affairs"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Schlacht bei Kolding: Artilleriesieg und Gefangennahme des dänischen Bataillons durch Dragoner",
+ "anchor_terms": [
+  [
+   "Kolding"
+  ],
+  [
+   "Bonin"
+  ],
+  [
+   "Dragonern"
+  ]
+ ],
+ "linking_entity": "Schlacht bei Kolding",
+ "linking_entity_kind": "event",
+ "docs": {
+  "periodical-news-reporting__0_global-events-summary": [
+   "dta_corpus/Zeitung/politik/nn_nrhz285ii_1849.md"
+  ],
+  "periodical-news-reporting__1_european-political-affairs": [
+   "dta_corpus/Zeitung/politik/nn_nrhz285i_1849.md"
+  ]
+ },
+ "chunks": {
+  "periodical-news-reporting__0_global-events-summary": [
+   "dta_corpus/Zeitung/politik/nn_nrhz285ii_1849.md#21"
+  ],
+  "periodical-news-reporting__1_european-political-affairs": [
+   "dta_corpus/Zeitung/politik/nn_nrhz285i_1849.md#37"
+  ]
+ },
+ "max_chunks": 4
+}

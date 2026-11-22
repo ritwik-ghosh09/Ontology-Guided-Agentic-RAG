@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "church-state-relations__0_religious-history",
+   "side": "sibling",
+   "seeds": [
+    "church-state-relations"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 8,
+   "parent_mass": 0.15,
+   "vec_rank": 2
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "church-state-relations__1_imperial-governance",
+   "side": "sibling",
+   "seeds": [
+    "church-state-relations"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 3,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "d73c4caf2852d38c2bf0dc796adc0eeb"
+}

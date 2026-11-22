@@ -1,0 +1,71 @@
+{
+ "slot_id": "x-s24",
+ "mode": "single-hop",
+ "parents": [
+  "theoretical-psychology-of-mind-and-soul"
+ ],
+ "children": [
+  "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine",
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Herings Gegenfarbentheorie: Gegenfarben, Grundfarben und die Analogie zu Hell und Dunkel (1878) und Wundts Kritik der Hering-Analogie in den Vier-Grundfarben-Hypothesen (1896)",
+ "anchor_terms": [
+  [
+   "Gegenfarbe",
+   "Gegenfarben"
+  ],
+  [
+   "Grundfarbe",
+   "Grundfarben"
+  ],
+  [
+   "Komplementär",
+   "Komplementärfarben"
+  ],
+  [
+   "Hering",
+   "Herings"
+  ],
+  [
+   "Rot"
+  ],
+  [
+   "Grün"
+  ],
+  [
+   "Gelb"
+  ],
+  [
+   "Blau"
+  ],
+  [
+   "Schwarz"
+  ],
+  [
+   "Weiß",
+   "Weiss"
+  ]
+ ],
+ "linking_entity": "Gegenfarbentheorie",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine": [
+   "dta_corpus/Wissenschaft/physica/hering_lichtsinn_1878.md"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine": [
+   "dta_corpus/Wissenschaft/physica/hering_lichtsinn_1878.md#179"
+  ],
+  "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": [
+   "dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md#94",
+   "dta_corpus/Wissenschaft/philosophie/wundt_grundriss_1896.md#92"
+  ]
+ }
+}

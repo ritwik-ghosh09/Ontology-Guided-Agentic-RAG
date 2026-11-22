@@ -1,0 +1,95 @@
+{
+ "slot_id": "x-s03",
+ "reasoning_type": "inference",
+ "question": "Inwiefern zeigen die drohende Belagerung Lippstadts beim Besuch des französischen Feldmarschalls bei der Land-Gräfin in Kassel und der spätere Abzug des bei Korbach erwarteten Heerführers aus Ham und Soest eine veränderte militärische Lage, wenn beide Orte aus Lippstadt besetzt werden sollen?",
+ "steps": [
+  {
+   "question": "Welche historischen Ereignisse und regionalen Verhältnisse schildert die Sammlung zeitgenössischer politischer und militärischer Nachrichten des Nordischen Mercurius bei Turennes Marsch nach Kassel und der Bedrohung Lippstadts?",
+   "answer": "Die französische Armee droht Lippstadt von der Umgebung Soests aus. Die Garnison hatte gegen kurkölnische Orte Feindseligkeiten ausgeübt.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "mit einer starken Svite zu der Frauen Land-Gräfin nach Kassel begeben/ indessen steht seine Armee noch auf wenig Stunden von Soest/ und macht eine Mine neben den Chur-Cöllen- und Münsterrischen Lippstadt zu belagern/ weilen die darin Liegende Chur-Brandenb."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "und macht eine Mine neben den Chur-Cöllen- und Münsterrischen Lippstadt zu belagern/ weilen die darin Liegende Chur-Brandenb."
+    }
+   ],
+   "constraints": [
+    [
+     "Land-Gräfin",
+     "Landgräfin"
+    ],
+    [
+     "Kassel"
+    ],
+    [
+     "Lippstadt"
+    ]
+   ]
+  },
+  {
+   "question": "Welche historischen Ereignisse und Beobachtungen zu europäischen Feldzügen, Seeschlachten und Belagerungen fasst die Ordinari Postzeitung über Maastricht, Soest und Lippstadt zusammen?",
+   "answer": "Nach dem französischen Abzug sollen Ham und Soest brandenburgisch besetzt werden. Die zweite Meldung beschreibt eine geplante Besetzung, keinen bestätigten Erfolg.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Der Touraine/ so jüngsten zu Korbach erwartet worden/ ist von Ham und Soest/ welche beide Orte von Lippstadt aus mit Chur- Brandenb."
+    }
+   ],
+   "constraints": [
+    [
+     "Ham"
+    ],
+    [
+     "Soest"
+    ],
+    [
+     "Lippstadt"
+    ],
+    [
+     "Korbach"
+    ]
+   ]
+  },
+  {
+   "question": "Inwiefern zeigen die drohende Belagerung Lippstadts beim Besuch des französischen Feldmarschalls bei der Land-Gräfin in Kassel und der spätere Abzug des bei Korbach erwarteten Heerführers aus Ham und Soest eine veränderte militärische Lage, wenn beide Orte aus Lippstadt besetzt werden sollen?",
+   "answer": "Ein tatsächlich erfolgreicher Besatz oder der Ausgang einer Belagerung ist dadurch jedoch nicht belegt, denn der zweite Bericht bezeichnet die Besetzung erst als Vorhaben.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die erste Meldung beschreibt den Besuch des französischen Feldmarschalls bei der Landgräfin in Kassel, während seine Armee nahe Soest steht und eine Belagerung Lippstadts androht [1]. Als Zusammenhang nennt sie Feindseligkeiten der dortigen brandenburgischen Garnison gegen kurkölnische Orte und Dörfer [1]. Die spätere Meldung berichtet, der Heerführer sei aus Ham und Soest aufgebrochen; beide Orte sollten mit brandenburgischen Truppen aus Lippstadt besetzt werden [2]. Damit verschiebt sich die berichtete Lage von französischem Druck auf den Stützpunkt zur Aussicht auf eine Ausweitung brandenburgischer Präsenz [1][2]. Ein tatsächlich erfolgreicher Besatz oder der Ausgang einer Belagerung ist dadurch jedoch nicht belegt, denn der zweite Bericht bezeichnet die Besetzung erst als Vorhaben [2].",
+ "key_points": [
+  {
+   "point": "Die französische Armee droht Lippstadt von der Umgebung Soests aus.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die Garnison hatte gegen kurkölnische Orte Feindseligkeiten ausgeübt.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Nach dem französischen Abzug sollen Ham und Soest brandenburgisch besetzt werden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Die zweite Meldung beschreibt eine geplante Besetzung, keinen bestätigten Erfolg.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Niederrheinischer Feldzug: Bedrohung Lippstadts und geplanter brandenburgischer Wiederbesatz von Ham und Soest",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

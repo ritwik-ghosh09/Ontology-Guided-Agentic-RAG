@@ -1,0 +1,30 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Wissenschaft/physica/furttenbach_buechsenmeister_1643.md#34",
+  "file": "dta_corpus/Wissenschaft/physica/furttenbach_buechsenmeister_1643.md",
+  "title": "Büchsenmeisterey‑Schule, Darinnen die neue Kunst angeht",
+  "author": "Joseph von Furtenbach",
+  "year": 1643,
+  "category": "Wissenschaft/physica",
+  "role": "evidence",
+  "node": "technical-handbooks__1_technical-and-applied-knowledge",
+  "chunk_summary": "Berthold Schwarz' Experimente mit Schwarzpulver und seine Beiträge zur Feuerwaffentechnik",
+  "text": "Dann ob dadurch oftmals/ groß Schaden tut entspringe/ Tut sie auch gleichfalls/ oftmals Nutzen bringen/ Das will ich in Wahrheit/ mit Exempel probieren/ Doch erstlichen bereit/ den Erfinder einführen/ Der war ein Münch gar klug/ im Franziskaner Orden/ Dessen Beweis genug/ ist aufgezeichnet worden/ War Berthold Schwarz genannt/ dem auch die Medizin War wissend und bekannt/ wie ich berichtet bin. Nun auf ein Zeit wollt er/ zurichten ein Arznei/ Hat in einem Mörser schwer/ Salpeter/ und dabei Auch Schwefel/ welches war/ bedeckt mit einem Stein/ Darein fiel ungefähr/ von Feuer ein Fünklein klein/ Die Materie sich ließ/ von dem Funken anzünden/ Dem Stein in die Hoch stieß/ Berthold täte nachgründen Noch weiter dieser Sache/ in der Scharfsinnigkeit/ Bis daß er nach und nach/ damit kam also weit/ Daß er ihm ließ zumal/ bequeme Rhörer gießen Von Eisen und Metall/ aus welchen er täte schießen Von Stein/ Eisen/ und Blei/ fand die Kunst approbiert/ Daß diesem also sei/ Ware Zeugnis einführt/ Erstlich Aventinus, Münsterus, und noch mehr Zeuget ohne Verdruß/ Polidorus, und der Paulus lovius, und/"
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#365",
+  "file": "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md",
+  "title": "Handwerks- und Technologielehre für Landwirtschaft, Polizei und Kameralwissenschaft – mit Beiträgen zur Kunstgeschichte",
+  "author": "Johann Beckmann",
+  "year": 1777,
+  "category": "Gebrauchsliteratur/handwerk",
+  "role": "evidence",
+  "node": "construction-and-technology__1_engineering-and-technical-inventions",
+  "chunk_summary": "Verhältnis der Bestandteile im Schießpulver und historische Hinweise",
+  "text": "Also ist ein Pfund grober Zucker nicht nur wohlfeiler, sondern süßet auch mehr, als ein Pfund des feinsten und weißesten Zuckers; wie wohl man gemeiniglich das Gegenteil glaubt. Neun und zwanzigster Abschnitt. Bereitung des Schießpulvers. §. 1. Das Schießpulver ist eine genaue, verhältnismäßige Vermischung von Salpeter, Schwefel und Holzkohlen. Die Güte desselben beruhet auf die Auswahl dieser Materialien, auf die richtige Verhältnis derselben, und auf ihre genaue Vermischung und sorgfältige Bearbeitung, welche auf den Pulvermühlen geschieht. 1. Die Zeit der Erfindung unseres Schießpulvers hat noch zur Zeit keiner mit Gewißheit bestimmen können. Eine gemeine, aber grundlose Sage, schreibt sie einem Deutschen Bartold Schwarz zu; aber man kann weder den Namen, noch den Stand, noch das Vaterland dieses Mannes, noch die Zeit wann er gelebt hat, wahrscheinlich, viel weniger gewiß angeben. Das älteste Zeugnis vom Gebrauche des Schießpulvers in Frankreich, ist, noch zur Zeit, das vom Jahre 1338."
+ }
+]

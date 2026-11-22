@@ -1,0 +1,58 @@
+{
+ "slot_id": "x-l02",
+ "mode": "link",
+ "parents": [
+  "political-newspaper",
+  "1848-49-revolutionary-reportage"
+ ],
+ "children": [
+  "political-newspaper__1_democratic-political-newspaper",
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection"
+ ],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Steuerverweigerung der preußischen Nationalversammlung im November 1848: eine rheinische Bürgerwehr will sie mit den Waffen unterstützen; im Februar 1849 stehen Revolutionäre in Köln vor den Geschworenen, weil sie den Steuerverweigerungsbeschluss ausführen wollten",
+ "anchor_terms": [
+  [
+   "Steuerverweiger"
+  ],
+  [
+   "Nationalversammlung",
+   "National-Versammlung"
+  ],
+  [
+   "Beschluß",
+   "Beschluss",
+   "Beschlüsse",
+   "beschlossen"
+  ],
+  [
+   "Bürgerwehr"
+  ],
+  [
+   "Köln"
+  ],
+  [
+   "Ministerium"
+  ]
+ ],
+ "linking_entity": "Steuerverweigerung",
+ "linking_entity_kind": "event",
+ "docs": {
+  "political-newspaper__1_democratic-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz151_1848.md"
+  ],
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": [
+   "dta_corpus/Zeitung/politik/nn_nrhz233_1849.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "political-newspaper__1_democratic-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz151_1848.md#39"
+  ],
+  "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": [
+   "dta_corpus/Zeitung/politik/nn_nrhz233_1849.md#2"
+  ]
+ }
+}

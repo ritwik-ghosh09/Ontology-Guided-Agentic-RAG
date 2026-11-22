@@ -1,0 +1,44 @@
+{
+ "slot_id": "x-s07",
+ "mode": "single-hop",
+ "parents": [
+  "local-news-and-advertising-digest"
+ ],
+ "children": [
+  "local-news-and-advertising-digest__0_local-political-newspaper",
+  "local-news-and-advertising-digest__2_news-compilations"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Belgisches Komplott: Kontakte der Angeklagten und die Regierungsliste in Perins Portefeuille",
+ "anchor_terms": [
+  [
+   "Perin"
+  ],
+  [
+   "Auvenne"
+  ],
+  [
+   "Derudder"
+  ]
+ ],
+ "linking_entity": "Belgisches Komplott und Perins Regierungsliste",
+ "linking_entity_kind": "event",
+ "docs": {
+  "local-news-and-advertising-digest__0_local-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz047_1848.md"
+  ],
+  "local-news-and-advertising-digest__2_news-compilations": [
+   "dta_corpus/Zeitung/vermischtes/nn_nrhz049b_1848.md"
+  ]
+ },
+ "chunks": {
+  "local-news-and-advertising-digest__0_local-political-newspaper": [
+   "dta_corpus/Zeitung/politik/nn_nrhz047_1848.md#31"
+  ],
+  "local-news-and-advertising-digest__2_news-compilations": [
+   "dta_corpus/Zeitung/vermischtes/nn_nrhz049b_1848.md#1"
+  ]
+ },
+ "max_chunks": 4
+}

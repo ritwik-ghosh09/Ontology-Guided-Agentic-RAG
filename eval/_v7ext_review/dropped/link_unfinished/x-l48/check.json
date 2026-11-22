@@ -1,0 +1,51 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "love-as-a-literary-theme__0_evolution-of-love",
+   "side": "source",
+   "seeds": [
+    "love-as-a-literary-theme"
+   ],
+   "direction": "none",
+   "def_rank": 1,
+   "sib_rank": 1,
+   "n_sib": 3,
+   "pool_rank": 1,
+   "file_rank": 3,
+   "n_files": 8,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "german-poetry-collections__2_poetic-anthologies",
+   "side": "target",
+   "seeds": [
+    "love-as-a-literary-theme"
+   ],
+   "direction": "none",
+   "def_rank": 6,
+   "sib_rank": 2,
+   "n_sib": 3,
+   "pool_rank": 4,
+   "file_rank": 3,
+   "n_files": 8,
+   "parent_mass": 0.0268,
+   "vec_rank": 4
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": [
+   "dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md#48",
+   "dta_corpus/Gebrauchsliteratur/theologie/schupp_schriften_1663.md#25"
+  ]
+ },
+ "problems": [
+  "step 2: 2 other chunks carry all its constraints: ['dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md#48', 'dta_corpus/Gebrauchsliteratur/theologie/schupp_schriften_1663.md#25']"
+ ],
+ "fingerprint": "6c09a082abaa7c3c62577af4c9793fcc"
+}

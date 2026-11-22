@@ -1,0 +1,59 @@
+{
+ "slot_id": "x-l24",
+ "mode": "link",
+ "parents": [
+  "political-newspaper",
+  "1848-49-revolutionary-reportage"
+ ],
+ "children": [
+  "political-newspaper__0_historical-newspaper-compilation",
+  "1848-49-revolutionary-reportage__0_political-chronicle"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Frankfurter Nationalversammlung im März 1849: namentliche Abstimmung über die Erblichkeit der Würde des Reichsoberhauptes (§ 70) und anschließende Kaiserwahl Friedrich Wilhelms IV.",
+ "anchor_terms": [
+  [
+   "Heinrich Simon"
+  ],
+  [
+   "Löwe aus Kalbe"
+  ],
+  [
+   "Mittermaier"
+  ],
+  [
+   "Rappard"
+  ],
+  [
+   "Minkus"
+  ],
+  [
+   "Hildebrand"
+  ],
+  [
+   "erblich",
+   "Erblichen",
+   "vererbt"
+  ]
+ ],
+ "linking_entity": "Kaiserwahl",
+ "linking_entity_kind": "event",
+ "docs": {
+  "political-newspaper__0_historical-newspaper-compilation": [
+   "dta_corpus/Zeitung/politik/nn_nrhz260_1849.md"
+  ],
+  "1848-49-revolutionary-reportage__0_political-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_nrhz259_1849.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "political-newspaper__0_historical-newspaper-compilation": [
+   "dta_corpus/Zeitung/politik/nn_nrhz260_1849.md#24"
+  ],
+  "1848-49-revolutionary-reportage__0_political-chronicle": [
+   "dta_corpus/Zeitung/politik/nn_nrhz259_1849.md#19"
+  ]
+ }
+}

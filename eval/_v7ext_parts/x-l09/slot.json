@@ -1,0 +1,57 @@
+{
+ "slot_id": "x-l09",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__0_applied-mechanics",
+  "construction-and-technology__0_architecture-and-building"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": false,
+ "event": "Die archimedische Wasserschnecke als Schöpfwerk für unreines, schlammiges Wasser beim Grundbau und ihre Unterscheidung von der Wasserschraube",
+ "anchor_terms": [
+  [
+   "Archimed"
+  ],
+  [
+   "Wasserschnecke",
+   "Schnecke"
+  ],
+  [
+   "Wasserschraube"
+  ],
+  [
+   "schlammig"
+  ],
+  [
+   "Ausschöpf",
+   "auszuschöpf"
+  ],
+  [
+   "Kurbel"
+  ]
+ ],
+ "linking_entity": "archimedische Wasserschnecke",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik03_1834.md"
+  ],
+  "construction-and-technology__0_architecture-and-building": [
+   "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik03_1834.md#267"
+  ],
+  "construction-and-technology__0_architecture-and-building": [
+   "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#131",
+   "dta_corpus/Gebrauchsliteratur/architektur/menzel_maurer_1847.md#132"
+  ]
+ }
+}

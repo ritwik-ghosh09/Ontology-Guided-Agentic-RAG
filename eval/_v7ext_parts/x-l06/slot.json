@@ -1,0 +1,53 @@
+{
+ "slot_id": "x-l06",
+ "mode": "link",
+ "parents": [
+  "christian-theology",
+  "church-state-relations"
+ ],
+ "children": [
+  "christian-theology__0_catechism-commentary",
+  "church-state-relations__1_imperial-governance"
+ ],
+ "question_type": "Komplexes Schließen",
+ "event": "Osiandrischer Streit um die Rechtfertigungslehre (Osiander, Melanchthon) in den 1550er Jahren",
+ "anchor_terms": [
+  [
+   "Osiander"
+  ],
+  [
+   "Rechtfertigung"
+  ],
+  [
+   "Gottheit",
+   "Göttlich"
+  ],
+  [
+   "Mittler"
+  ],
+  [
+   "Melanchthon",
+   "Melanthon"
+  ]
+ ],
+ "linking_entity": "Osiandrischer Streit",
+ "linking_entity_kind": "event",
+ "docs": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md"
+  ],
+  "church-state-relations__1_imperial-governance": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation05_1843.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "christian-theology__0_catechism-commentary": [
+   "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus05_1654.md#57"
+  ],
+  "church-state-relations__1_imperial-governance": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation05_1843.md#507",
+   "dta_corpus/Wissenschaft/geschichte/ranke_reformation05_1843.md#508"
+  ]
+ }
+}

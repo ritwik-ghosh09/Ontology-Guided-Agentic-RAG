@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "discourse-on-german-language-and-poetics__1_german-cultural-identity",
+   "side": "sibling",
+   "seeds": [
+    "discourse-on-german-language-and-poetics"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 2,
+   "n_sib": 6,
+   "pool_rank": 2,
+   "file_rank": 2,
+   "n_files": 7,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "discourse-on-german-language-and-poetics__3_linguistics",
+   "side": "sibling",
+   "seeds": [
+    "discourse-on-german-language-and-poetics"
+   ],
+   "direction": "none",
+   "def_rank": 2,
+   "sib_rank": 2,
+   "n_sib": 6,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 13,
+   "parent_mass": 0.15,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "3766a3b260642c376cf8c66ed556c988"
+}

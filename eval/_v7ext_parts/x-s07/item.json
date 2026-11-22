@@ -1,0 +1,98 @@
+{
+ "slot_id": "x-s07",
+ "reasoning_type": "inference",
+ "question": "Wie begründen die Berichte zum belgischen Komplott Zweifel an der behaupteten Unkenntnis von der Bedeutung der Liste der provisorischen Regierung mit den Treffen des belgischen Klubs in Paris, der Reise nach Gent und dem Fund im Portefeuille?",
+ "steps": [
+  {
+   "question": "Wie berichtet die Kölner politische Lokalzeitung Neue Rheinische Zeitung in ihrer Juli-Ausgabe zu Ministerialentscheidungen, Finanz- und Militärangelegenheiten über Mathieus Kontakte mit Perin und Auvenne?",
+   "answer": "Die erste Meldung verknüpft Kontakte in Paris und Brüssel. Die gemeinsame Reise nach Gent führt zu weiteren Angeklagten.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Mathieu traf zweimal bei Mellinet mit Perin zusammen, den er im belgischen Klub zu Paris gesehen hatte und der ihm zu Brüssel die Bekanntschaft des Angeklagten Auvenne verschaffte."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Den 30. März reiste er um 4 Uhr 15 Minuten mit Auvenne und Perin nach Gent und hier kamen sie zusammen mit dem Angeklagten Derudder, den wir schon aus seinem Brief an Imbert kennen und mit dem Angeklagten Balliu, der dieselben Umsturzideen hegt, denn den 29."
+    }
+   ],
+   "constraints": [
+    [
+     "belgischen Klub"
+    ],
+    [
+     "Paris"
+    ],
+    [
+     "Gent"
+    ]
+   ]
+  },
+  {
+   "question": "Welche Aussagen über Perin und Auvenne enthalten die aus verschiedenen Regionen, darunter Brüssel und Paris, zusammengestellten aktuellen politischen Nachrichten der Beilage Nr. 49, die mit Kölner Bekanntmachungen und praktischen Informationen verbunden sind?",
+   "answer": "Dupre bekennt die Abfassung der in Perins Portefeuille gefundenen Liste. Perin bestreitet Kenntnis der Liste, gesteht aber eine gemeinsame Übernachtung ein.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "in Perin's Portefeuille eine Liste der provisorischen Regierung gefunden, welche Dupre zu Gent während des Aufenthalts der Angeklagten und bei einer Unterhaltung mit ihnen über die Republikaner des Landes geschrieben zu haben bekennt."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Perin im Gegenteil beharrt darauf, weder von der Bedeutung der Liste noch über die Art, wie sie in seinen Besitz gekommen, irgend etwas zu wissen; doch gesteht er in Gesellschaft von Derudder und Balliu, welche dies in Abrede stellen, und von Auvenne und Mathieu, welche es zugeben, die Nacht bei Dupre zugebracht zu haben."
+    }
+   ],
+   "constraints": [
+    [
+     "Portefeuille"
+    ],
+    [
+     "Liste"
+    ],
+    [
+     "provisorischen Regierung"
+    ],
+    [
+     "Bedeutung der Liste"
+    ]
+   ]
+  },
+  {
+   "question": "Wie begründen die Berichte zum belgischen Komplott Zweifel an der behaupteten Unkenntnis von der Bedeutung der Liste der provisorischen Regierung mit den Treffen des belgischen Klubs in Paris, der Reise nach Gent und dem Fund im Portefeuille?",
+   "answer": "Die Zurückweisung beruht im Bericht somit auf einer Kontaktkette, einem gefundenen Dokument und einem teilweisen Eingeständnis, deren Zusammenhang als Widerspruch zur behaupteten Unkenntnis gedeutet wird.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Die erste Meldung verbindet Mathieus Treffen mit Perin bei Mellinet mit einer früheren Begegnung im belgischen Klub in Paris und der Bekanntschaft Auvennes in Brüssel [1]. Sie berichtet außerdem von der gemeinsamen Reise nach Gent und dortigen Kontakten zu weiteren Angeklagten, darunter Derudder [1]. Die Fortsetzung nennt eine in Perins Portefeuille gefundene Liste der provisorischen Regierung, die Dupre während des Aufenthalts der Angeklagten geschrieben zu haben bekenne [2]. Perin bestreite Kenntnis von Bedeutung und Herkunft der Liste, räume aber eine gemeinsame Übernachtung bei Dupre ein, welche andere Beteiligte teilweise leugneten [2]. Die Zurückweisung beruht im Bericht somit auf einer Kontaktkette, einem gefundenen Dokument und einem teilweisen Eingeständnis, deren Zusammenhang als Widerspruch zur behaupteten Unkenntnis gedeutet wird [1][2].",
+ "key_points": [
+  {
+   "point": "Die erste Meldung verknüpft Kontakte in Paris und Brüssel.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Die gemeinsame Reise nach Gent führt zu weiteren Angeklagten.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Dupre bekennt die Abfassung der in Perins Portefeuille gefundenen Liste.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Perin bestreitet Kenntnis der Liste, gesteht aber eine gemeinsame Übernachtung ein.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Belgisches Komplott: Kontakte der Angeklagten und die Regierungsliste in Perins Portefeuille",
+ "person_names": [],
+ "rationale": "Both sibling documents contribute distinct facts about the same event or concept. The question requires their comparison or combination."
+}

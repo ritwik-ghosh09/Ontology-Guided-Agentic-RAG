@@ -1,0 +1,112 @@
+{
+ "slot_id": "x-l37",
+ "reasoning_type": "compositional",
+ "question": "Welche schwachen Seiten hat nach einer Abhandlung, die die Psychologie als eigenständige Wissenschaft begründet, die Harmonie, die Hegels Logik für die ohne Passivität in sich geschlossenen Leibnizischen Monaden ableitet und die von der Lehre der Seele als tabula rasa verdrängt wurde?",
+ "steps": [
+  {
+   "question": "Wie bestimmt Hegels Wissenschaft der Logik die Harmonie der Beziehungen zwischen den ohne Passivität in sich geschlossenen Leibnizischen Monaden: Was folgt aus der Monade für diese Harmonie?",
+   "answer": "Die Monade ist wesentlich vorstellend und hat keine Passivität; ihre Veränderungen sind Manifestationen ihrer selbst. Weil sie ein in sich geschlossenes Absolutes ist, fällt die Harmonie ihrer Begrenzungen, die Beziehung der Monaden aufeinander, außer ihnen und ist von einem anderen Wesen oder an sich prästabiliert; die Passivität ist nur in eine absolute Schranke ihres Ansichseins, eine Prädestination durch ein anderes Wesen, verwandelt.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Die Monade ist daher wesentlich vorstellend; sie hat aber, ob sie wohl eine endliche ist, keine Passivität; sondern die Veränderungen und Bestimmungen in ihr sind Manifestationen ihrer in ihr selbst."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "eine Prädestination, welche durch ein anderes Wesen, als sie ist, gesetzt wird"
+    },
+    {
+     "ctx": "K1b",
+     "quote": "so fällt die Harmonie dieser Begrenzungen, nämlich die Beziehung der Monaden auf einander, außer ihnen und ist gleichfalls von einem anderen Wesen oder an sich prästabiliert"
+    },
+    {
+     "ctx": "K1b",
+     "quote": "daß aber auf der anderen Seite die Passivität durch anderes, nur in eine absolute Schranke, in eine Schranke des Ansichseins verwandelt ist"
+    }
+   ],
+   "constraints": [
+    [
+     "Monade"
+    ],
+    [
+     "Harmonie"
+    ],
+    [
+     "Passivität"
+    ]
+   ]
+  },
+  {
+   "question": "In einer Abhandlung, die die Psychologie als eigenständige Wissenschaft begründet und sich kritisch mit der Metaphysik auseinandersetzt: Welche schwachen Seiten hat die #1 Harmonie, die von der Lehre der Seele als tabula rasa verdrängt wurde?",
+   "answer": "Nach der prästabilierten Harmonie soll die Seele ihre Vorstellungen nicht bloß aus und durch sich selbst, sondern auch von selbst, ohne äußere Veranlassung erzeugen; sie ist mit theologischen und naturphilosophischen Meinungen verwickelt, wurde mehr Gegenstand als Quelle neuer Nachforschungen, wurde verworfen und beinahe vergessen. Leibniz' Lehre wurde durch die klarer scheinende Lehre Lockes niedergedrückt, obwohl die Sätze, dass die Seele ursprünglich eine tabula rasa ist und dass sie ihre Vorstellungen aus sich selbst erzeugt, vereinigt werden können und müssen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "nach welcher die Seele nicht bloß aus und durch sich selbst, sondern auch von selbst, ohne äußere Veranlassung, ihre Vorstellungen erzeugen soll"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "hat ihre schwachen Seiten; sie ist mit theologischen und naturphilosophischen Meinungen verwickelt; sie wurde dadurch vielmehr ein Gegenstand, als eine Quelle neuer Nachforschungen; sie wurde verworfen, und vielleicht beinahe vergessen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Leibnizens Lehre wurde niedergedrückt, teils durch die auf den ersten Anblick klarere Lehre des Locke"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "dass die Seele ursprünglich eine tabula rasa ist; und, dass sie ihre Vorstellungen aus sich selbst erzeugt, können und müssen vereinigt werden"
+    }
+   ],
+   "constraints": [
+    [
+     "prästabil"
+    ],
+    [
+     "tabula rasa"
+    ]
+   ]
+  }
+ ],
+ "answer": "Nach Hegels Wissenschaft der Logik ist die Leibnizische Monade wesentlich vorstellend und hat, obwohl sie endlich ist, keine Passivität, denn ihre Veränderungen und Bestimmungen sind Manifestationen ihrer selbst [1]. Weil die Monade zugleich ein in sich geschlossenes Absolutes ist, fällt die Harmonie ihrer Begrenzungen, also die Beziehung der Monaden aufeinander, außer ihnen und ist von einem anderen Wesen oder an sich prästabiliert [2]. Die Passivität ist damit nur in eine absolute Schranke ihres Ansichseins verwandelt, eine Prädestination, die durch ein anderes Wesen gesetzt wird [1][2]. Die «Psychologie als Wissenschaft» von 1824 versteht die prästabilierte Harmonie so, dass die Seele ihre Vorstellungen nicht bloß aus und durch sich selbst, sondern auch von selbst, ohne äußere Veranlassung erzeugen soll [3]. Ihre schwachen Seiten liegen darin, dass sie mit theologischen und naturphilosophischen Meinungen verwickelt ist, eher Gegenstand als Quelle neuer Nachforschungen wurde und schließlich verworfen und beinahe vergessen wurde [3]. Leibniz' Lehre wurde zudem durch die klarer scheinende Lehre Lockes niedergedrückt, obwohl die Sätze, dass die Seele ursprünglich eine tabula rasa ist und dass sie ihre Vorstellungen aus sich selbst erzeugt, nach dieser Darstellung vereinigt werden können und müssen [3].",
+ "key_points": [
+  {
+   "point": "Logik: Die Monade ist wesentlich vorstellend, ohne Passivität; ihre Veränderungen sind Manifestationen ihrer selbst.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Logik: Die Harmonie, die Beziehung der Monaden aufeinander, fällt außer ihnen und ist von einem anderen Wesen prästabiliert.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Spätere Psychologie: Nach der prästabilierten Harmonie erzeugt die Seele ihre Vorstellungen von selbst, ohne äußere Veranlassung.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Schwache Seiten: verwickelt mit theologischen und naturphilosophischen Meinungen, eher Gegenstand als Quelle der Forschung, verworfen und fast vergessen.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Lockes tabula rasa drückte Leibniz' Lehre nieder, doch beide Sätze lassen sich vereinigen.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Leibniz' prästabilierte Harmonie der Monaden in der Logik und in der späteren Psychologie",
+ "person_names": [
+  "Hegel",
+  "Leibniz"
+ ],
+ "rationale": "The strong RELATES_TO link from systematic philosophy to the theoretical psychology of mind and soul is crossed by one concept-event: Leibniz's pre-established harmony, which the logic of 1813 derives from the closed, passivity-free monad and which the later psychology judges by its weak sides against Locke's tabula rasa; the target side is reached through the harmony and the tabula rasa, never by its title or author.",
+ "bridge": "prästabilierte"
+}

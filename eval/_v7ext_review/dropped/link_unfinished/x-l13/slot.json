@@ -1,0 +1,56 @@
+{
+ "slot_id": "x-l13",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__0_applied-mechanics",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "event": "Kettenbrücken: Telfords Versuche und Clarks Hammersmith-Kettenbrücke und die spätere Frage „Kabel oder Kette“ bei den Brückenwettbewerben, mit Rückblick auf Clarks Budapester Kettenbrücke",
+ "anchor_terms": [
+  [
+   "Kettenbrücke"
+  ],
+  [
+   "Clark"
+  ],
+  [
+   "Brückenbahn"
+  ],
+  [
+   "Spannweite",
+   "Spannung"
+  ],
+  [
+   "Hängebrücke",
+   "Hänge-"
+  ],
+  [
+   "Kosten"
+  ]
+ ],
+ "linking_entity": "Kettenbrücke",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md"
+  ]
+ },
+ "max_chunks": 6,
+ "boolean_negative": false,
+ "chunks": {
+  "technical-handbooks__0_applied-mechanics": [
+   "dta_corpus/Wissenschaft/physica/gerstner_mechanik01_1831.md#453"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/technik/schweiger_cyklopen_1900.md#43"
+  ]
+ }
+}

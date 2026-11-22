@@ -1,0 +1,21 @@
+{
+ "slot_id": "x-l47",
+ "mode": "link",
+ "parents": ["love-as-a-literary-theme", "german-poetry-collections"],
+ "children": ["love-as-a-literary-theme__0_evolution-of-love", "german-poetry-collections__2_poetic-anthologies"],
+ "question_type": "Faktentreue",
+ "boolean_negative": false,
+ "event": "Der Bildhauer Pygmalion, dessen belebtes Werk Liebe und Unsterblichkeit bedeutet (Roman 1799) und dessen Umarmung der Geliebten in einer Elegie (1826) dem erstarrten Eispol-Land gegenüber gestellt wird, das der Olymp nicht umarmt",
+ "anchor_terms": [["Pygmalion"], ["Olymp"], ["Chaos"]],
+ "linking_entity": "Pygmalion",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "love-as-a-literary-theme__0_evolution-of-love": ["dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md"],
+  "german-poetry-collections__2_poetic-anthologies": ["dta_corpus/Belletristik/lyrik/hoelderlin_gedichte_1826.md"]
+ },
+ "max_chunks": 8,
+ "chunks": {
+  "love-as-a-literary-theme__0_evolution-of-love": ["dta_corpus/Belletristik/erzaehlung/schlegel_lucinde_1799.md#49"],
+  "german-poetry-collections__2_poetic-anthologies": ["dta_corpus/Belletristik/lyrik/hoelderlin_gedichte_1826.md#76"]
+ }
+}

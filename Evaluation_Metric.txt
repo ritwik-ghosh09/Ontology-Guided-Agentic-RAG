@@ -1,0 +1,171 @@
+ ▐▛███▛█   Claude Code v2.1.302
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/Thesis/Ontology-Guided-Agentic-RAG
+
+
+❯ /clear                                                                        
+
+❯ What are the evaluation metrics used for testing the performance of the       
+  actual retrieval pipeline? How and against which golds are the live runs      
+  tested?                                                                       
+
+  Listed 1 directory, ran 4 shell commands (ctrl+o to expand)
+
+● Still reading the scoring code. The metrics are clear now, and next I'm
+  checking the judge settings and the stage-wise script.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Live runs are scored against the v6 evaluation sets: 37 main items and 23
+  diagnostic items, 60 in total. No live run on v6 exists yet, though.
+  eval/test/results/v6/ is empty, and the scored runs in eval/test/results/
+  (gpt-oss-120b.jsonl with 60 rows, qwen-3.8-27b.jsonl with 48) use the old v5
+  item ids.
+
+  The golds
+
+  eval/eval_main_v6.jsonl and eval/eval_diagnostic_v6.jsonl, loaded through
+  eval/test/v6_data.py. Qwen or GLM drafted each item from fixed corpus
+  contexts. Code then checked it, Claude solved and graded it, and it passed the
+  S0 and S0b filter replay. The gold fields come from those drafting contexts:
+
+  ┌─────────────────────────────┬───────────────────────────────────────────┐
+  │         Gold field          │                What it is                 │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │                             │ The ontology v3.3 parent and child        │
+  │ gold_seed_concepts,         │ concepts of the gold files. For           │
+  │ gold_child_concepts         │ diagnostic items, the slot's ontology     │
+  │                             │ path.                                     │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ gold_evidence_relations     │ A-REL->B triples: HAS_SUBTHEME steps and  │
+  │                             │ causal links.                             │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ gold_files                  │ The files of the quoted chunks.           │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ gold_chunk_ids              │ The chunks the evidence quotes from       │
+  │                             │ (grade 2).                                │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ context_chunk_ids           │ The other topic chunks of the gold        │
+  │                             │ documents (grade 1).                      │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ decomposition               │ Per reasoning step: sub-question,         │
+  │                             │ sub-answer, document, quoted chunk ids.   │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ gold_answer, evidence       │ An answer of 3–6 sentences, plus verbatim │
+  │                             │  quotes.                                  │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ decade_filter_expected,     │ The expected settings of the S0 decade    │
+  │ person_names                │ filter and the S0b author filter.         │
+  └─────────────────────────────┴───────────────────────────────────────────┘
+
+  How a live run works (eval/test/run_eval.py)
+
+  capture_pipeline() (eval/test/run_eval.py:164) runs the real agentic pipeline
+  (pipe.run(question)) on each question and records:
+  - each TODO's seeds and reflected children;
+  - the live S0 decade buckets and the person names the Orchestrator extracted;
+  - the chunks the generator actually cites (pipe._best_chunks(...)). This final
+    selection is what gets scored as files and chunks. The fused L1 prior list
+    is kept as l1_fused_files for diagnosis only and is not scored.
+
+  Only normal pipeline output is scored. If generation fails or returns an empty
+  selection, the row is marked degraded, retried after the provider cooldown,
+  and otherwise written as an error record. It is never replaced by a fallback
+  answer.
+
+  Metrics (score_sample() at eval/test/run_eval.py:344, plus matching.py and 
+  metrics.py)
+
+  Retrieval (every row):
+  - Seeds and children: set precision, recall and F1 against the gold concepts.
+    Children are null when an item has no gold children (diagnostic Easy rows,
+    for example), so those rows are scored on parent concepts only.
+  - Relations: traversed edges are rebuilt per TODO (rule T.3) and compared with
+    gold_evidence_relations. Reported as edge recall, edge precision, F1,
+    er_single, decomposition coverage and chain_complete (T.4–T.5).
+  - Files: fuzzy file match (basename and issue-number tolerant), reported as
+    precision, recall, F1, hit@10 and MRR.
+  - Chunks (<file>#<index>): recall, precision, F1, hit@10 and MRR against the
+    quoted chunks; graded precision; nDCG@10 with gain 3 for quoted chunks and 1
+    for topic chunks.
+  - Hops (MuSiQue supporting facts): hop_recall_chunk and hop_recall_file are
+    the share of decomposition steps whose evidence chunk or document was
+    retrieved. chain_complete_* is 1 only if every step is covered.
+    bridge_hop_chunk covers step 1 of bridge chains, the hop the question hides.
+  - Hard filters:
+    - S0: s0_exact (live buckets equal the expected ones), s0_gold_kept (the
+      gold documents' decades survive the filter) and s0_spurious (a filter
+      fires on a question that names no period).
+    - S0b: s0b_names_f1 (surname match against person_names) and s0b_gold_kept
+      (the gold concepts pass the author filter with the live names, checked
+      with the pipeline's own filter functions on ontology v3.4).
+
+  Answer, by question type:
+  - Boolesche Logik: boolean_accuracy from the first Ja/Nein token, or one judge
+    call if the answer has none.
+  - Unbeantwortbar: abstention_accuracy from a phrase check on the opening, with
+    a judge fallback. Answerable rows record false_abstention instead.
+  - Zeitlicher Vergleich: years_cited, the share of the evidence documents'
+    years the answer names.
+
+  GraphRAG-Bench judge metrics (bench_metrics.py):
+  - Evidence: recall, precision and F1 of the gold quotes against the first 12
+    retrieved chunks.
+  - answer_correctness: 0.75 × statement-level F1 plus 0.25 × the cosine
+    similarity of jina-v3 embeddings, against gold_answer.
+  - coverage: the share of gold-answer facts the answer covers.
+  - faithfulness and context_relevance: neither uses a gold.
+  - Correctness and coverage are skipped on Unbeantwortbar rows.
+
+  Companion scripts
+
+  - eval/test/run_retrieval_eval.py: scores pipeline stages S0–S6 in
+    deterministic mode, without LLM orchestration. Stages: S0 filter, S1
+    seeds@4, S3 children@10, S4 graph file ranking, S5 fused L1 files, S6 file
+    and chunk recall@20 plus hop support. --offline only checks the S0 parser
+    and passes 60/60.
+  - eval/test/run_generation_eval.py: lexical answer scores (ROUGE-L, citation
+    hit rate, Boolean accuracy, years cited, abstention).
+  - Statistics: Evaluation.md §V6.10 asks for 95% bootstrap intervals and paired
+    sign-flip p-values on A/B deltas. With about 60 rows, differences under
+    roughly 0.05 in file F1 or 0.10 in answer correctness can't be detected.
+
+  Set the judge before the first v6 run. The default judge is
+  Qwen/Qwen3.6-35B-A3B-FP8 (eval/test/run_eval.py:627), which predates v6. The
+  sets are written by Qwen, so the doc says to use a judge from another family,
+  e.g. EVAL_JUDGE_MODEL=gpt-oss-120b EVAL_JUDGE_PROVIDER=fau, and one from
+  neither family if Qwen models are among those being evaluated.
+
+✻ Crunched for 46s · done 1:02 AM
+
+❯ /context 
+  ⎿  Context Usage
+     ⛀ ⛁ ⛁ ⛁ ⛀ ⛀ ⛀ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛶ ⛶   Opus 5.5
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   claude-opus-5-5
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   80.2k/1m tokens (8%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ 
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Estimated usage by category
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System prompt: 2.9k tokens (0.3%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System tools: 18.4k tokens (1.8%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ MCP server instructions: 717 tokens (0.1%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ Memory files: 989 tokens (0.1%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝   ⛁ Skills: 5.9k tokens (0.6%)
+                                               ⛁ Messages: 51.3k tokens (5.1%)
+                                               ⛶ Free space: 886.8k (88.7%)
+                                               ⛝ Autocompact buffer: 33k tokens (3.3%)
+
+     Auto-compact window: 1m tokens
+
+     MCP tools · /mcp (loaded on-demand)
+     └ 39 tools · 0 tokens
+
+     Skills · /skills
+     └ 30 skills · 5.9k tokens
+
+     /context all to expand
+
+❯ /export                                                                       
+  ⎿  Conversation copied to clipboard
+
+❯ /export                                                                       
+  ⎿  Conversation copied to clipboard

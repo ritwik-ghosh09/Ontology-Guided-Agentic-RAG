@@ -1,0 +1,58 @@
+{
+ "slot_id": "x-l18",
+ "mode": "link",
+ "parents": [
+  "state-affairs-compilation",
+  "bavarian-political-chronicle"
+ ],
+ "children": [
+  "state-affairs-compilation__0_state-proceedings-compilation",
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria"
+ ],
+ "question_type": "Boolesche Logik",
+ "boolean_negative": true,
+ "event": "Wechselausschuss der bayerischen Abgeordnetenkammer (April 1850): Anträge des Augsburger Abgeordneten Paur (14tägige Akzeptationsfrist für Augsburg; alle Advokaten für Wechselproteste) werden verworfen",
+ "anchor_terms": [
+  [
+   "Paur"
+  ],
+  [
+   "Augsburg"
+  ],
+  [
+   "Wechselausschu"
+  ],
+  [
+   "Einführungsgesetz"
+  ],
+  [
+   "Breitenbach"
+  ],
+  [
+   "Arnheim"
+  ],
+  [
+   "Justizminister"
+  ]
+ ],
+ "linking_entity": "Anträge Paurs im Wechselausschuss",
+ "linking_entity_kind": "event",
+ "docs": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische088_1850.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "state-affairs-compilation__0_state-proceedings-compilation": [
+   "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md#9",
+   "dta_corpus/Zeitung/politik/nn_bayerische085_1850.md#10"
+  ],
+  "bavarian-political-chronicle__0_political-journalism-in-bavaria": [
+   "dta_corpus/Zeitung/politik/nn_bayerische088_1850.md#11"
+  ]
+ }
+}

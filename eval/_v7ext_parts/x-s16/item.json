@@ -1,0 +1,97 @@
+{
+ "slot_id": "x-s16",
+ "reasoning_type": "comparison",
+ "question": "Trifft beides zu, dass Judas Iskariot Judiths Courage bei der Rettung der von Holofernes belagerten Stadt Bethulia würdigt und das Biblische Gesetzbuch die Besetzung der Brünnlein und Quellen als Ursache ihrer äußersten Not erklärt?",
+ "steps": [
+  {
+   "question": "Wie stellt die moralisch-theologische Unterweisung Judas Iskariot die fromme Witwe Judith und ihre Rettung Bethulias durch die Tötung des Holofernes dar?",
+   "answer": "Die moralische Unterweisung beschreibt Judith als fromme Witwe, die der von Holofernes belagerten Stadt Bethulia zu Hilfe kommt und in sein Lager geht. Sie schneidet dem berauschten Heerführer den Kopf ab und lässt ihn durch ihre Magd verborgen in die Stadt zurückbringen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Judith"
+    ],
+    [
+     "Holofern"
+    ],
+    [
+     "Bethulia"
+    ],
+    [
+     "Courage"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Wie die Stadt Bethulia ist belagert und umringt worden/ von der feindlichen Armee des Holofernis, da hat GOTT der Allmächtige ein fromme und gottselige Wittib erleuchte/ welche solcher betrangten Stadt zu Hilfe kommen/ diese war die Judith."
+    },
+    {
+     "ctx": "K1b",
+     "quote": "Sie schneidet dem berauschten Holoferni den Kopf ab/ das war ein Hauptstuck von einem heroischen Weib."
+    }
+   ]
+  },
+  {
+   "question": "Welche biblischen Leitlinien für Herrschaft und christliche Kriegsführung entwickelt das Biblische Gesetzbuch für Staat und Kirche aus Holofernes Belagerung von Bethulia und der Besetzung der Brünnlein?",
+   "answer": "Sie schneidet dem berauschten Heerführer den Kopf ab und lässt ihn durch ihre Magd verborgen in die Stadt zurückbringen. Das Biblische Gesetzbuch erklärt die vorausgegangene Not dadurch, dass Holofernes der Stadt das Wasser nahm und die verborgenen Brünnlein und Quellen stark besetzen ließ.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Bethulia"
+    ],
+    [
+     "Brünnlein"
+    ],
+    [
+     "Quellen"
+    ],
+    [
+     "Judith"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Also ließ Holofernes der Stadt Bethulia bei währender Belagerung das Wasser nehmen/ und die übrige verborgene Brünnlein und Quellen stark besetzen/ wodurch sie in äußerste Not geraten vnddie Stadt auffege geben hätten/ wann nicht Gott durch die Judith sie errettet/ im Buch Judith c."
+    }
+   ]
+  },
+  {
+   "question": "Trifft beides zu, dass Judas Iskariot Judiths Courage bei der Rettung der von Holofernes belagerten Stadt Bethulia würdigt und das Biblische Gesetzbuch die Besetzung der Brünnlein und Quellen als Ursache ihrer äußersten Not erklärt?",
+   "answer": "Die Stadt hätte nach dieser Darstellung aufgegeben, wenn Gott sie nicht durch Judith errettet hätte; Rettungstat und Belagerungsstrategie ergänzen sich somit.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ja. Die moralische Unterweisung beschreibt Judith als fromme Witwe, die der von Holofernes belagerten Stadt Bethulia zu Hilfe kommt und in sein Lager geht [1]. Sie schneidet dem berauschten Heerführer den Kopf ab und lässt ihn durch ihre Magd verborgen in die Stadt zurückbringen [2]. Das Biblische Gesetzbuch erklärt die vorausgegangene Not dadurch, dass Holofernes der Stadt das Wasser nahm und die verborgenen Brünnlein und Quellen stark besetzen ließ [3]. Die Stadt hätte nach dieser Darstellung aufgegeben, wenn Gott sie nicht durch Judith errettet hätte; Rettungstat und Belagerungsstrategie ergänzen sich somit [1][2][3].",
+ "key_points": [
+  {
+   "point": "Judith zieht als fromme Witwe aus dem belagerten Bethulia ins feindliche Lager.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Sie enthauptet den berauschten Holofernes.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Holofernes ließ Wasserzugänge, Brünnlein und Quellen besetzen.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Ohne die Rettung durch Judith hätte die bedrängte Stadt aufgegeben.",
+   "cites": [
+    3
+   ]
+  }
+ ],
+ "common_topic": "Judith tötet Holofernes im Feldlager vor Bethulia; mit seinem Tod wird die Belagerung der Stadt aufgehoben",
+ "person_names": [],
+ "rationale": "The two sibling documents contribute separate facts about the same event or concept; both are required to answer the question."
+}

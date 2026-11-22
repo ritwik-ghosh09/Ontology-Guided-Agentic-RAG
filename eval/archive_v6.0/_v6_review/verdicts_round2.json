@@ -1,0 +1,238 @@
+{
+ "main-5b3ba84ead": {
+  "question": "In welchem Jahr zerfiel Eduard mit dem Protektor Cromwell laut Eberhard Julio in der Schrift 'Wunderliche Fahrt einiger Seefahrer, besonders Albertus Julius' (1740), und durch welche konkrete Handlung löste Cromwell das lange Parlament auf laut Karl Marx in 'Der 18. Brumaire des Louis-Bonaparte' (1869)?",
+  "names": [
+   "Eduard",
+   "Cromwell",
+   "Eberhard Julio",
+   "Karl Marx"
+  ],
+  "runs": {
+   "ohne_Kontext": "Eduard ist eine Romanfigur — Jahr unbekannt; Marx: Cromwell ging allein ins Parlament, zog die Uhr und jagte die Mitglieder hinaus.",
+   "mit_Kontexten": "1653; Cromwell ging allein in die Mitte des Langen Parlaments, zog seine Uhr und verjagte jedes Mitglied mit heiter humoristischen Schmähungen.",
+   "nur_K1": "1653.",
+   "nur_K2": "Marx' Schilderung."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-9ab2fb48c6": {
+  "question": "Welche Maßnahme bezüglich des Urteils über Jakob Böhme empfiehlt Philipp Jacob Speer in den 'Theologischen Bedenken' von 1702, und welche Konsequenz für die Christenheit stellt Novalis in der Schrift von 1826 fest?",
+  "names": [
+   "Philipp Jacob Speer",
+   "Jakob Böhme",
+   "Novalis"
+  ],
+  "runs": {
+   "ohne_Kontext": "Spener: Urteil über Böhme zurückhaltend; Novalis: 'Mit der Reformation war's um die Christenheit getan'.",
+   "mit_Kontexten": "Das Urteil über Böhme aufheben und seine Sache Gott und der Kirche überlassen; Novalis: mit der Reformation war es um die Christenheit getan, die Konfessionen standen weiter voneinander als von Mohammedanern und Heiden.",
+   "nur_K1": "Nur Spener.",
+   "nur_K2": "Nur Novalis."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Der Autor heißt Philipp Jacob Spener — 'Speer'/'Speers' in der Kopfzeile ist ein Metadatenfehler. Schreibe in Frage und Antwort 'Spener'; sonst nichts ändern."
+ },
+ "main-e0beebb547": {
+  "question": "Welche Opern-Ouvertüren von Mozart kündigt der Verlag in der Anzeige der Augsburger Allgemeinen Zeitung von 1840 an, und welche ist bereits erschienen? Wie beschreibt der Arzt in Theodor Fontanes 'Der Stechlin' (1899) das Bad Pfäffers?",
+  "names": [
+   "Mozart",
+   "Theodor Fontane"
+  ],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "Ouvertüren zu Don Juan, Idomeneo, Figaro, Zauberflöte, Belmonte und Constanze, Così fan tutte, Titus; Don Juan ist erschienen. Der Arzt: ein Felsenloch, ein großer Backofen.",
+   "nur_K1": "Nur Pfäffers.",
+   "nur_K2": "Nur die Anzeige."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Die beiden Teilfragen haben nichts mehr miteinander zu tun: das verbindende Werk (die Zauberflöte) fehlt. Verbinde beide Teile über die Zauberflöte, ohne die Tamina zu verraten, z. B.: „Zu welchem Subskriptionspreis bot ein Verlag 1840 die Ouvertüre zur Zauberflöte in Partitur an, und womit vergleicht der Arzt in Fontanes ‚Der Stechlin‘ (1899), den ein Fluss in Pfäffers an die Zauberflöte erinnert, das Bad?“ (½ Rthlr. bzw. 54 kr. rhein. / 42 kr. C. M.; Felsenloch, großer Backofen). Eine einzige Frage, ein Fragezeichen."
+ },
+ "main-fe6b8cd4a2": {
+  "question": "In welchem Ort spielt die erste Szene von Goethes Drama 'Götz von Berlichingen' aus dem Jahr 1773, und welches andere Drama wird im Lehrbuch des Schachspiels von M. Lange aus dem Jahr 1856 neben Götz als Beispiel für fragmentarische Schachpositionen genannt?",
+  "names": [
+   "Goethe",
+   "M. Lange"
+  ],
+  "runs": {
+   "ohne_Kontext": "Schwarzenberg in Franken (Herberge); Lessings Nathan (mit seiner berühmten Schachszene).",
+   "mit_Kontexten": "Schwarzenberg in Franken, Herberge; Lessings Nathan.",
+   "nur_K1": "Schwarzenberg.",
+   "nur_K2": "Nathan."
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Weiterhin ohne Kontexte beantwortbar: die erste Szene des Götz (Schwarzenberg in Franken) und die Schachszene in Lessings Nathan sind Allgemeinwissen. Frage nach entlegeneren Einzelheiten beider Texte, z. B. wen die Bauern in der ersten Szene des Götz (1773) 'des Bischofs rechte Hand' nennen und welche Schach-Travestie eines Schiller-Gedichts M. Lange 1856 neben dem Götz erwähnt (Mindings Travestie der 'Glocke', Berliner Schachzeitung 1853). Nenne Goethe und M. Lange und beide Jahre."
+ },
+ "main-9287fee520": {
+  "question": "Berichtete Wilhelm August Iffland in seiner Schrift von 1785, dass die Bühne dem Staate nützlich sei, wenn sie den richtigen Gang bürgerlicher Begebenheiten zeigt, und nannte das Mährische Tagblatt von 1898 in der Besprechung von Holteis Selbstbiographie Iffland unter den berühmten Persönlichkeiten?",
+  "names": [
+   "Wilhelm August Iffland",
+   "Holtei"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja. Iffland: die Bühne ist dem Staat nützlich; sein Zweck war die Darstellung des richtigen Ganges bürgerlicher Begebenheiten. Die Besprechung von 1898 nennt Mitteilungen über Iffland in Holteis 'Vierzig Jahren'.",
+   "nur_K1": "Iffland ja; 1898 unbekannt.",
+   "nur_K2": "1898 ja; Iffland unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-aeb29feef9": {
+  "question": "Berichteten sowohl Lessing (1767) als auch Munzinger (1898), dass das Lustspiel 'Minna von Barnhelm' im Jahr 1763 verfertigt wurde?",
+  "names": [
+   "Lessing",
+   "Munzinger"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nein. Nur die Ausgabe von 1767 sagt 'Verfertiget im Jahr 1763'; Munzinger nennt das Stück nur als beliebtes erstes Unterrichtsbuch japanischer Deutschlernender.",
+   "nur_K1": "1767 ja; Munzinger unbekannt.",
+   "nur_K2": "Munzinger nennt kein Jahr; Lessing unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f2e7b9548a": {
+  "question": "Nannte sowohl das 1742 erschienene „Kuriose Lexikon“ als auch das 1891 publizierte Werk „Die Seehäfen des Welthandels“ den Westfälischen Frieden von 1648 im Zusammenhang mit Osnabrück bzw. der Schelde-Sperre?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Ja. 1742: in Osnabrück begannen 1644 die Verhandlungen zum Westfälischen Frieden; 1891: der Westfälische Friede beschloss die Sperre der Schelde.",
+   "nur_K1": "1742 ja; 1891 unbekannt.",
+   "nur_K2": "1891 ja; 1742 unbekannt."
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "verweigert",
+   "nur_K2": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-4d162bef89": {
+  "question": "Inwiefern korrespondiert die zeitgenössische Beschreibung von Molières Tod und seinem Ruf als berühmtester Poet in der Pariser Zeitung von 1673 mit der späteren Einschätzung in den Denkwürdigkeiten von 1837, die seine künstlerische Vollkommenheit begründet?",
+  "names": [
+   "Molière"
+  ],
+  "runs": {
+   "ohne_Kontext": "Molière starb 1673 nach der Aufführung des 'Eingebildeten Kranken'; die spätere Würdigung (Goethe) rühmt ihn als Klassiker — die drei genannten Eigenschaften kenne ich nicht.",
+   "mit_Kontexten": "1673: der berühmteste Poet und Komödiant, von allen Fremden gehört, starb zwei Stunden nach der selbst gespielten 'eingebildeten Krankheit'. 1837: bei ihm gelangten vorzügliches Naturell, sorgfältige Ausbildung und gewandte Ausführung zur vollkommensten Harmonie.",
+   "nur_K1": "Nur 1673.",
+   "nur_K2": "Nur 1837."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "reject",
+  "feedback": "Kleiner Sachfehler: K1 ist keine Pariser Zeitung, sondern eine deutsche Zeitung von 1673 mit einem Bericht aus Paris. Schreibe „im Pariser Bericht einer Zeitung von 1673“; sonst nichts ändern."
+ },
+ "main-9cd5de4bf1": {
+  "question": "Wie wurde der Dreißigjährige Krieg in der geographischen Darstellung von 1734, der philologischen Abhandlung von 1862 und der erzählenden Familiengeschichte von 1835 jeweils dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "Unbekannt.",
+   "mit_Kontexten": "1734: Anfang des Krieges nach Prag (Weißer Berg); 1862: die Jägersprache war schon im Krieg verflacht; 1835: Hans Stilling, Vater des erzählenden Großvaters, erlebte den ganzen Krieg und geriet oft in Armut.",
+   "nur_K1": "Nur 1734.",
+   "nur_K2": "Nur 1862.",
+   "nur_K3": "Nur 1835."
+  },
+  "verdicts": {
+   "ohne_Kontext": "verweigert",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K3": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-5e247a194a": {
+  "question": "Wie unterscheidet sich die Erwähnung von Matthias Claudius in Höltys Gedichtsammlung aus dem Jahr 1783 von seiner Würdigung als holsteinischer Dichter in der Marburger Zeitung aus dem Jahr 1905?",
+  "names": [
+   "Matthias Claudius",
+   "Hölty"
+  ],
+  "runs": {
+   "ohne_Kontext": "Claudius gab den Wandsbecker Boten heraus; 1905 vermutlich als Holsteiner Dichter gewürdigt.",
+   "mit_Kontexten": "1783 wird Claudius nicht selbst genannt, nur indirekt über den Wandsbecker Boten, in dem Höltys Parodien erschienen; 1905 steht er unter den dichterischen Talenten Holsteins neben Groth, Hebbel, Storm.",
+   "nur_K1": "Nur Wandsbecker Bote.",
+   "nur_K2": "Nur 1905."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-675a632437": {
+  "question": "Wie bewertet der Autor der Schrift von 1755 Newtons Erklärung des Dichtegesetzes der Planeten, und welche Theorie wird in der Darstellung von 1896 als diejenige genannt, die die von Newton vertretene Ansicht ablöste und wann sie ihre Sanktion erhielt?",
+  "names": [
+   "Newton"
+  ],
+  "runs": {
+   "ohne_Kontext": "Kant hielt Newtons teleologische Erklärung für unzureichend; die Wellentheorie von Huygens löste die Emissionstheorie ab, bestätigt um 1850 durch Foucault.",
+   "mit_Kontexten": "1755: die Erklärung ist unzulänglich, das eigene System zeige eine vorzügliche Vollkommenheit für das Dichtegesetz. 1896: Huygens' Undulationstheorie (1690), von Euler verteidigt, erhielt 1854 durch Foucault ihre Sanktion.",
+   "nur_K1": "Nur 1755.",
+   "nur_K2": "Nur 1896."
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise"
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-f2f65511bd": {
+  "question": "In welchem Jahr veröffentlichte Johannes Kepler das Traktat \"Harmonia Mundi et Machina\", in dem er die planetaren Bewegungen als rein mechanisches Uhrwerk ohne göttliche Harmonie beschrieb?",
+  "names": [
+   "Johannes Kepler"
+  ],
+  "runs": {
+   "mit_Kontexten": "Nicht beantwortbar. Ein solches Traktat belegen die Texte nicht; Dilthey beschreibt Keplers Gesetze als Anschauung der Himmelsharmonie, die mechanische Erklärung kommt erst von Newton."
+  },
+  "verdicts": {
+   "mit_Kontexten": "verweigert"
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

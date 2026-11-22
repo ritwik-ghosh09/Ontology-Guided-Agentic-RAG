@@ -1,0 +1,285 @@
+{
+ "diag-7c816d7495": {
+  "question": "Welche Übersicht über das holländische Privat- und Strafrecht verfasste der Jurist, dessen Schriften Professor Hugo in seinem Lehrbuch von 1790 als Vorlage für die positiones seines Schülers Ulr. Huber nennt, laut dem Handbuch von 1887?",
+  "names": [
+   "Hugo"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Grotius' Inleyding tot de Hollandsche Rechtsgeleertheit (K2a). K2 nennt als einzige Übersicht über das holländische Privat- und Strafrecht die von Grotius.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "korrekt",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: K2 allein beantwortet die Frage (nur ein Kandidat), und ohne Kontext ist Grotius' Inleiding bekannt. Außerdem nennt Hugo Grotius nicht als 'Vorlage' der positiones, sondern sagt nur, man sehe darin, daß Grotius schon geschrieben habe."
+ },
+ "diag-a9c8793548": {
+  "question": "Welche Taktik wendet der aus der Schule jenes Staatsmannes stammende Herr Hübner an, den die Augsburger Allgemeine Zeitung von 1840 als den seit fünfundzwanzig Jahren den europäischen Status quo Aufrechterhaltenden beschreibt, um Drouyn de Lhuys zu überzeugen?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "List und Lüge (K2a): Hübner, 'aus der Metternich'schen Schule', will Drouyn de Lhuys überzeugen, daß das lombardische Volk Österreichs Armee liebe und die Flüchtlinge ausgewiesen werden sollten.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Abkürzung: Die Frage nennt Hübner und Drouyn de Lhuys direkt; K2 allein beantwortet sie und nennt die Metternich'sche Schule selbst. Die Brücke Metternich ist überflüssig."
+ },
+ "diag-c60e46ae10": {
+  "question": "Welche politische Maßnahme beabsichtigte der Mann, den das Mainzer Journal von 1849 als Urheber der Proklamation der Nationalsouveränität in der Frankfurter Paulskirche bezeichnet, laut der bayerischen Presse von 1850 gegenüber den nordischen Herzogtümern?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Laut Bayerischer Presse 1850 wollte Gagern das alte Verhältnis Österreichs zu Deutschland vernichten (Einheitsstaat, preußische Kaiserwürde, völkerrechtlicher Bund mit Österreich); Venedeys Vorwurf 'Ausstoßung aus Deutschland' bezieht sich auf Österreich, nicht auf die Herzogtümer.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "falsch",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Falsche Prämisse: Die 'Ausstoßung aus Deutschland', die Gagern in der Paulskirche begehen wollte, betraf Österreich. Venedey vergleicht nur, daß ein österreichischer Zug gegen Schleswig-Holstein den Herzogtümern denselben Frevel antäte; die Bayerische Presse weist diesen Vergleich zurück. Gold und Schritt 2 lesen die Stelle falsch."
+ },
+ "diag-0d1a8d1827": {
+  "question": "Inwiefern steht Mörikes Darstellung von Homer als Quelle der geistigen Stärkung in Kontrast zu Körners These über die Voraussetzung für Homers Dichten?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Mörike 1838 (Sonett 'Eberhard Wächter'): der Maler (vor seinen Tüchern) ist 'gestärkt am reinen Atem des Homer'; Körner 1814 ('Was uns bleibt'): 'Und Homer, er hätte nie gesungen, doch sein Griechenland war frei' — die Kunst verlangt ein Vaterland, politische Freiheit ist Voraussetzung.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Faktenfehler: Eberhard Wächter ist ein Maler, kein Dichter ('So stets vor seinen Tüchern unverdrossen'). Ersetze in Gold und Schritt 1 'Dichter Eberhard Wächter' durch 'Maler Eberhard Wächter'; der Kontrast lautet dann: Homer als innere Kraftquelle eines einzelnen Künstlers (auch über die Gattungsgrenze hinaus) vs. Freiheit des Vaterlandes als Bedingung von Homers Gesang ('die Kunst verlangt ein Vaterland'). Zitiere Körners Vers vollständig: 'Doch sein Griechenland war frei'."
+ },
+ "diag-17d8da1667": {
+  "question": "Wie wirkte sich Napoleons Wahl auf die politische Strategie der französischen Bourgeoisie aus, die zuvor Barrot und Faucher eingesetzt hatte?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "K2a: Napoleons Wahl warf die Berechnung der Bourgeoisie über den Haufen; sie mußte von vorn anfangen und holte danach Barrot hervor, mit Faucher zur Seite, als Ersatz für Lamartine.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "korrekt",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": false,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Chronologiefehler: Barrot und Faucher wurden erst NACH Napoleons Wahl vorgeschoben, nicht 'zuvor eingesetzt'; die 'sterilen Schönredner' sind zwei andere. K1 trägt nur eine Inhaltsübersicht ('Louis Napoleon und Tiers') bei — K2 allein beantwortet die Frage."
+ },
+ "diag-74973e7226": {
+  "question": "Warum wird das Konzept des 'gesetzlichen Widerstands' in der Neuen Rheinischen Zeitung von 1848 als rechtlich unhaltbar kritisiert, und wie steht dies im Zusammenhang mit der Darstellung der Märzrevolution in der Mannheimer Abendzeitung?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "NRZ: der Märzverein beruft sich auf 'gesetzlichen Widerstand', nennt aber kein Gesetz, weil keins vorhanden ist — Deckmantel für Halbheit. Die Mannheimer Abendzeitung (Abonnementsanzeige) kämpft seit den Märztagen bei freierer Presse für Volkssouveränität.",
+   "nur_K2": "",
+   "nur_K1": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K2": "teilweise",
+   "nur_K1": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": false,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "drop",
+  "feedback": "Der Märzverein ist kein Gegner der Märzerrungenschaften, sondern ihr halbherziger Verteidiger; Gold und Schritt 3 machen die Befürworter des 'gesetzlichen Widerstands' zu 'Gegnern dieser Entwicklung'. Die Verbindung zur Abonnementsanzeige der Mannheimer Abendzeitung ist konstruiert (kein gemeinsamer Gegenstand außer 'Märzrevolution')."
+ },
+ "diag-ba1bac366b": {
+  "question": "Wie verknüpft Vischers Urteil über Kants Subjektivismus in der Ästhetik von 1846 mit Herbarts Kritik an Kants Substanzbegriff in der Psychologie von 1825 die gemeinsame Schwäche von Kants Theorie?",
+  "names": [
+   "Vischer",
+   "Herbart"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Herbart 1825: Kant selbst gesteht (Prolegomena §27), keinen Begriff von der Möglichkeit einer Substanz und der Gemeinschaft der Dinge zu haben — er sträubt sich gegen eine Forderung, die er fühlt; Vischer 1846: von Kants und Fichtes Subjektivismus ließen sich tiefe Gedanken über das Komische erwarten, aber Kant gibt so gut als nichts.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Fehlzuschreibung: 'die Zeit, worin jene Metaphysik entstand, … so wenig Interesse für das Ästhetische' bezieht sich auf die ältere Metaphysik (Spinoza, Leibniz), nicht auf Kant. Vischer sagt nicht, der Subjektivismus scheitere, sondern daß er Erwartungen weckt, die Kant nicht einlöst. Die behauptete 'gemeinsame Schwäche' (subjektive Formen ohne reale Grundlage) steht in keinem Text. Belegbar ist: beide halten Kant vor, einen Punkt unausgeführt gelassen zu haben (Herbart: Substanz/Gemeinschaft der Dinge, von Kant selbst als unbegreiflich eingestanden; Vischer: das Komische). Formuliere die Frage danach und glätte den Satzbau ('Wie verknüpft … die gemeinsame Schwäche')."
+ },
+ "diag-a88648627f": {
+  "question": "Wie verband Brockes in seinen Schriften von 1730 und 1736 die konkrete Beobachtung der Natur mit der Erfassung göttlicher Unendlichkeit und der Einbettung in den wöchentlichen Rhythmus?",
+  "names": [
+   "Brockes"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "1730 (Vorbericht): seit 1723 bestimmte Brockes den Sonntag für diese Arbeit; nach dem Gottesdienst (Buch der Offenbarung) belehrte er sich aus dem Buch der Natur. 1736 (Betrachtung des Himmels): der Blick in den entwölkten Himmel, den unumschränkten Raum mit ungezählten Welten, erfüllt den Geist mit heiliger Freude und läßt ihn Gott in Ferne und Nähe suchen und finden.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "diag-d9d9e8a602": {
+  "question": "Wie wurde Linnés Einfluss auf die schwedische Gartenkultur und die botanische Systematik in den Werken von 1785 und 1848 dargestellt?",
+  "names": [],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Hirschfeld 1785: der 'unsterbliche Linne', dessen Verdienste Tempel und Statuen in den Gärten wert wären, führte die Schweden zur Pflanzenkenntnis und damit zur Gartenwissenschaft; Gustav III. schützt die schönen Künste. Schleiden 1848: Linnés Sexualsystem beruht auf erträumten Analogien zu Tieren, die die neuere Wissenschaft widerlegt; sein Widerwille gegen das Mikroskop hielt die Botanik niedrig.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-cd1b838cd1": {
+  "question": "Bewertet die historische Schrift von 1879 das 'Lied von der Glocke' als die schönste Schilderung der Verkettung des Menschenlebens mit den Mächten des Staates, während die Zeitungsausgabe von 1906 einen Vers aus demselben Gedicht für den Frieden nach 1866 zitiert?",
+  "names": [],
+  "runs": {
+   "mit_Kontexten": "Ja: Treitschke 1879 — schöner als im Lied von der Glocke sei die Verkettung des einfachen Menschenlebens mit den Mächten des Staates und der Gesellschaft nie geschildert worden; Czernowitzer Allgemeine 1906 — 'Friede sei ihr erst Geläute' für die Annäherung beider Staaten seit dem Krieg von 1866.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ },
+ "main-509a7e0281": {
+  "question": "Inwiefern lässt sich aus Theodor Fontanes Bericht von 1862 über die Quellenbasis von Arndts Erzählung zu den Hallenser Studenten und der Rezension der Augsburger Allgemeinen Zeitung von 1840 an Arndts schwedischer Geschichte ein spezifisches Spannungsfeld in der Methodik und Wirkung seiner historischen Schriften ableiten?",
+  "names": [
+   "Theodor Fontane",
+   "Ernst Moritz Arndt"
+  ],
+  "runs": {
+   "ohne_Kontext": "",
+   "mit_Kontexten": "Fontane 1862: Arndt erzählt die Geschichte der vier Hallenser Studenten nach Mitteilungen, die er dem Kriegsrat Schaffner zu verdanken SCHEINT. AAZ 1840: schwedische Geschichte geistreich und belehrend, grelle Farben, unangenehm für Viele, Tatsachen wahr, nur kleinere Fehlgriffe (Namen verwechselt, Graf/Freiherr).",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "ohne_Kontext": "teilweise",
+   "mit_Kontexten": "teilweise",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": false
+  },
+  "decision": "reject",
+  "feedback": "Noch unbelegt: 'solide' bzw. 'fundierte' Quellenbasis (Fontane sagt nur 'zu verdanken scheint') und die Absicht, 'die sachliche Distanz zu opfern, um eine emotionale oder politische Wirkung zu erzielen'. Streiche beide Wertungen. Belegt und tragfähig: Arndt stützt sich auf mündliche Mitteilungen eines Zeitzeugen; die Rezension bestätigt die Tatsachen im Ganzen, rügt grelle Farben und kleine Verwechslungen von Namen und Titeln — Spannung zwischen Zeitzeugen-Nähe/Tatsachentreue und Detailgenauigkeit/Darstellungsweise."
+ }
+}

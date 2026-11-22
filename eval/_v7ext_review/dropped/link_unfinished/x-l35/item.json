@@ -1,0 +1,109 @@
+{
+ "slot_id": "x-l35",
+ "reasoning_type": "comparison",
+ "question": "Wie unterscheidet sich der Vorgang am Vesuv nach dem Einsturz des 400 Fuß hohen Schlackenkegels, den ein Werk der 1860er Jahre als vulkanisches Gewitter aus kondensierenden Dämpfen beschreibt, von den Explosionen mit rotierenden Dampfringen, die ein Werk der 1880er Jahre vom Aschenkegel im Krater berichtet?",
+ "steps": [
+  {
+   "question": "Was geschah nach der physischen Erdbeschreibung bei den vulkanischen Prozessen am Vesuv nach dem Einsturz des 400 Fuß hohen Schlackenkegels bei der Kondensation der Dämpfe?",
+   "answer": "Als am 22. Oktober 1822 der 400 Fuß hohe Schlackenkegel bereits eingestürzt war, erregte die Kondensation der Dämpfe ein vulkanisches Gewitter, dessen rollenden Donner man deutlich vom Krachen im Inneren des Berges unterscheiden konnte; der aus dem Krater aufsteigende heiße Wasserdampf bildet beim Erkalten ein Gewölk, aus dem Blitze und Donner herabfahren.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Vesuv"
+    ],
+    [
+     "Schlackenkegel"
+    ],
+    [
+     "Kondensation"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "am Vesuv erregte, als am 22 Oktober 1822 der 400 Fuß hohe Schlackenkegel bereits eingestürzt war, die Kondensation der Dämpfe ein vulkanisches Gewitter, dessen rollenden Donner man deutlich von dem Krachen in dem Inneren des Berges unterscheiden konnte"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Der heiße Wasserdampf, welcher während einer Eruption aus dem Krater aufsteigt und sich in den Luftkreis ergießt, bildet beim Erkalten ein Gewölk, aus dem Blitze, von Donner begleitet, herabfahren."
+    }
+   ]
+  },
+  {
+   "question": "Was beobachtete der Verfasser einer Sammlung von Abhandlungen über Elektrizität und Thermodynamik auf dem Aschenkegel im Krater des Vesuv an Explosionen und Dampfringen?",
+   "answer": "Auf der Spitze des Aschenkegels in der Mitte des großen Kraters sah man eine hellglühende Öffnung, aus der alle 2 bis 3 Sekunden heftige Explosionen hervorbrachen und glühende Steine emporschleuderten; jede Explosion bildete über dem Berggipfel einen rotierenden, sich erweiternden Dampfring und war von einem dumpfen Knall begleitet.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Vesuv"
+    ],
+    [
+     "Aschenkegel"
+    ],
+    [
+     "Dampfring"
+    ],
+    [
+     "Explosion"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Auf der höchsten Spitze des Aschenkegels, welcher sich in der Mitte des großen Kraters etwa bis zur halben Höhe seines Randes erhob, sah man eine hellglühende Öffnung"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "in ziemlich regelmässiger Folge alle 2 bis 3 Sekunden heftige Explosionen hervorbrachen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "bildete dadurch über dem Berggipfel einen in sich von innen nach außen rotierenden und sich beim Ausfsteigen erweiternden Dampfring"
+    }
+   ]
+  },
+  {
+   "question": "Wie unterscheiden sich die beiden Erscheinungen?",
+   "answer": "Das Werk der 1860er Jahre beschreibt ein einmaliges vulkanisches Gewitter, das die kondensierenden Dämpfe nach dem Einsturz des Schlackenkegels erregten; das der 1880er Jahre berichtet regelmäßige Explosionen im Abstand von 2 bis 3 Sekunden mit glühendem Auswurf und rotierenden Dampfringen.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Ein Werk der 1860er Jahre berichtet, dass am Vesuv nach dem Einsturz des 400 Fuß hohen Schlackenkegels die Kondensation der Dämpfe ein vulkanisches Gewitter erregte [1]. Der heiße Wasserdampf, der aus dem Krater aufsteigt, bildet beim Erkalten ein Gewölk, aus dem Blitze und Donner herabfahren, und der rollende Donner ließ sich deutlich vom Krachen im Inneren des Berges unterscheiden [1]. Ein Werk der 1880er Jahre schildert dagegen, wie auf der Spitze des Aschenkegels im großen Krater eine hellglühende Öffnung sichtbar war [2]. Aus ihr brachen in regelmäßiger Folge alle 2 bis 3 Sekunden heftige Explosionen hervor, die glühende Steine emporschleuderten [2]. Jede Explosion bildete über dem Berggipfel einen rotierenden, sich erweiternden Dampfring [2]. Der frühere Vorgang war also ein Gewitter aus kondensierendem Dampf, der spätere eine Folge von Explosionen mit Dampfringen [1][2].",
+ "key_points": [
+  {
+   "point": "Werk der 1860er Jahre: Nach dem Einsturz des 400 Fuß hohen Schlackenkegels erregte die Kondensation der Dämpfe ein vulkanisches Gewitter.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Werk der 1860er Jahre: Der Wasserdampf bildet beim Erkalten ein Gewölk, aus dem Blitze und Donner herabfahren.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Werk der 1880er Jahre: Auf dem Aschenkegel im großen Krater brachen alle 2 bis 3 Sekunden heftige Explosionen hervor.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Werk der 1880er Jahre: Jede Explosion bildete einen rotierenden, sich erweiternden Dampfring über dem Gipfel.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Unterschied: einmaliges Dampfgewitter nach dem Einsturz gegenüber regelmäßigen Explosionen mit Dampfringen.",
+   "cites": [
+    1,
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Dampfphänomene am Vesuv in den 1820er und den 1870er Jahren",
+ "person_names": [],
+ "rationale": "Astronomy and the physics of the earth (Humboldt's Kosmos on the Vesuvius volcanic thunderstorm of 1822 from condensing vapour) rest on the physical sciences; the electrical treatise describes the same volcano's steam phenomena in 1878, so the target side is reached only through the place and the vapour event."
+}

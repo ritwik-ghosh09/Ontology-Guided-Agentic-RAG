@@ -1,0 +1,269 @@
+{
+ "groq1": {
+  "2026-10-14": {
+   "requests": 203,
+   "tokens": 199596
+  },
+  "2026-10-15": {
+   "requests": 69,
+   "tokens": 198171
+  },
+  "2026-10-16": {
+   "requests": 70,
+   "tokens": 148042
+  },
+  "2026-10-19": {
+   "requests": 121,
+   "tokens": 198242
+  },
+  "2026-10-20": {
+   "requests": 44,
+   "tokens": 45774
+  },
+  "2026-10-21": {
+   "requests": 81,
+   "tokens": 197818
+  },
+  "2026-11-10": {
+   "requests": 71,
+   "tokens": 192061
+  },
+  "2026-11-11": {
+   "requests": 47,
+   "tokens": 132717
+  },
+  "2026-11-12": {
+   "requests": 1,
+   "tokens": 1964
+  }
+ },
+ "groq2": {
+  "2026-10-14": {
+   "requests": 204,
+   "tokens": 199949
+  },
+  "2026-10-15": {
+   "requests": 70,
+   "tokens": 198842
+  },
+  "2026-10-16": {
+   "requests": 71,
+   "tokens": 144764
+  },
+  "2026-10-19": {
+   "requests": 133,
+   "tokens": 197914
+  },
+  "2026-10-20": {
+   "requests": 46,
+   "tokens": 45997
+  },
+  "2026-10-21": {
+   "requests": 87,
+   "tokens": 198447
+  },
+  "2026-11-10": {
+   "requests": 62,
+   "tokens": 197012
+  },
+  "2026-11-11": {
+   "requests": 49,
+   "tokens": 127308
+  },
+  "2026-11-12": {
+   "requests": 1,
+   "tokens": 5738
+  }
+ },
+ "groq3": {
+  "2026-10-14": {
+   "requests": 232,
+   "tokens": 199929
+  },
+  "2026-10-15": {
+   "requests": 70,
+   "tokens": 197769
+  },
+  "2026-10-16": {
+   "requests": 73,
+   "tokens": 146643
+  },
+  "2026-10-19": {
+   "requests": 117,
+   "tokens": 198193
+  },
+  "2026-10-20": {
+   "requests": 43,
+   "tokens": 46445
+  },
+  "2026-10-21": {
+   "requests": 86,
+   "tokens": 198020
+  },
+  "2026-11-10": {
+   "requests": 61,
+   "tokens": 190107
+  },
+  "2026-11-11": {
+   "requests": 51,
+   "tokens": 138393
+  },
+  "2026-11-12": {
+   "requests": 0,
+   "tokens": 0
+  }
+ },
+ "qwencloud": {
+  "2026-10-14": {
+   "requests": 342,
+   "tokens": 431079
+  },
+  "2026-10-15": {
+   "requests": 181,
+   "tokens": 571079
+  },
+  "2026-10-16": {
+   "requests": 0,
+   "tokens": 0
+  }
+ },
+ "qwencloud_total_tokens": 1002158,
+ "groq4": {
+  "2026-10-15": {
+   "requests": 61,
+   "tokens": 198407
+  },
+  "2026-10-16": {
+   "requests": 78,
+   "tokens": 178135
+  },
+  "2026-10-19": {
+   "requests": 119,
+   "tokens": 197965
+  },
+  "2026-10-20": {
+   "requests": 41,
+   "tokens": 45343
+  },
+  "2026-10-21": {
+   "requests": 91,
+   "tokens": 197720
+  },
+  "2026-11-10": {
+   "requests": 63,
+   "tokens": 191804
+  },
+  "2026-11-11": {
+   "requests": 65,
+   "tokens": 141799
+  },
+  "2026-11-12": {
+   "requests": 0,
+   "tokens": 0
+  }
+ },
+ "academiccloud_total_requests": 2162,
+ "academiccloud_month": {
+  "2026-10": 1518,
+  "2026-11": 639
+ },
+ "academiccloud": {
+  "2026-10-15": {
+   "requests": 361,
+   "tokens": 1370979
+  },
+  "2026-10-16": {
+   "requests": 177,
+   "tokens": 646526
+  },
+  "2026-10-19": {
+   "requests": 400,
+   "tokens": 2075552
+  },
+  "2026-10-20": {
+   "requests": 400,
+   "tokens": 2642175
+  },
+  "2026-10-21": {
+   "requests": 180,
+   "tokens": 975220
+  },
+  "2026-11-10": {
+   "requests": 369,
+   "tokens": 1228931
+  },
+  "2026-11-11": {
+   "requests": 203,
+   "tokens": 617329
+  },
+  "2026-11-12": {
+   "requests": 63,
+   "tokens": 303606
+  }
+ },
+ "academiccloud_glm_slow_until": 1792163626.676983,
+ "groq1-gpt-oss-20b": {
+  "2026-10-20": {
+   "requests": 1,
+   "tokens": 192
+  },
+  "2026-11-12": {
+   "requests": 1,
+   "tokens": 2043
+  }
+ },
+ "groq2-gpt-oss-20b": {
+  "2026-10-20": {
+   "requests": 1,
+   "tokens": 244
+  },
+  "2026-11-12": {
+   "requests": 1,
+   "tokens": 5248
+  }
+ },
+ "groq3-gpt-oss-20b": {
+  "2026-10-20": {
+   "requests": 0,
+   "tokens": 0
+  },
+  "2026-11-12": {
+   "requests": 0,
+   "tokens": 0
+  }
+ },
+ "groq4-gpt-oss-20b": {
+  "2026-10-20": {
+   "requests": 0,
+   "tokens": 0
+  },
+  "2026-11-12": {
+   "requests": 0,
+   "tokens": 0
+  }
+ },
+ "groq1-gpt-oss-120b": {
+  "2026-11-12": {
+   "requests": 1,
+   "tokens": 1994
+  }
+ },
+ "groq2-gpt-oss-120b": {
+  "2026-11-12": {
+   "requests": 1,
+   "tokens": 5357
+  }
+ },
+ "groq3-gpt-oss-120b": {
+  "2026-11-12": {
+   "requests": 0,
+   "tokens": 0
+  }
+ },
+ "groq4-gpt-oss-120b": {
+  "2026-11-12": {
+   "requests": 0,
+   "tokens": 0
+  }
+ }
+}

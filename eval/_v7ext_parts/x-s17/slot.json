@@ -1,0 +1,63 @@
+{
+ "slot_id": "x-s17",
+ "mode": "single-hop",
+ "parents": [
+  "church-state-relations"
+ ],
+ "children": [
+  "church-state-relations__0_religious-history",
+  "church-state-relations__1_imperial-governance"
+ ],
+ "question_type": "Komplexes Schließen",
+ "boolean_negative": false,
+ "event": "Das Restitutionsedikt Kaiser Ferdinands II. von 1629: eingezogene Bistümer und Stifter kehren in katholische Hände zurück, General Tilly setzt die Gegenreformation durch",
+ "anchor_terms": [
+  [
+   "Restitutionsedikt",
+   "Restitution",
+   "Restitutions"
+  ],
+  [
+   "Ferdinand"
+  ],
+  [
+   "Bistüm",
+   "Bistümer",
+   "Bistümern",
+   "Erzbistüm",
+   "Erzbistümer",
+   "Stifter"
+  ],
+  [
+   "Tilly"
+  ],
+  [
+   "Gegenreformation"
+  ],
+  [
+   "Kaiser"
+  ],
+  [
+   "Klöster"
+  ]
+ ],
+ "linking_entity": "Restitutionsedikt von 1629",
+ "linking_entity_kind": "event",
+ "docs": {
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md"
+  ],
+  "church-state-relations__1_imperial-governance": [
+   "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md"
+  ]
+ },
+ "max_chunks": 6,
+ "chunks": {
+  "church-state-relations__0_religious-history": [
+   "dta_corpus/Wissenschaft/geschichte/ranke_paepste02_1836.md#639"
+  ],
+  "church-state-relations__1_imperial-governance": [
+   "dta_corpus/Wissenschaft/geschichte/puetter_staatsverfassung02_1786.md#99"
+  ]
+ }
+}

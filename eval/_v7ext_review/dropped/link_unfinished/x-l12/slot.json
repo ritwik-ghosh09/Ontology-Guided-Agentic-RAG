@@ -1,0 +1,58 @@
+{
+ "slot_id": "x-l12",
+ "mode": "link",
+ "parents": [
+  "technical-handbooks",
+  "construction-and-technology"
+ ],
+ "children": [
+  "technical-handbooks__2_fortification-and-artillery-manuals",
+  "construction-and-technology__1_engineering-and-technical-inventions"
+ ],
+ "question_type": "Zeitlicher Vergleich",
+ "event": "Pulvermühlen: wassergetriebene Stampfwerke zur Pulverbereitung (Sätze nach Simienowicz, Surirey de Saint Remy) und die Mühle mit Marmorläufern zu Essonne",
+ "anchor_terms": [
+  [
+   "Pulver"
+  ],
+  [
+   "Stampf"
+  ],
+  [
+   "Wasser"
+  ],
+  [
+   "Simienowicz"
+  ],
+  [
+   "Remy"
+  ],
+  [
+   "Salpeter"
+  ],
+  [
+   "Schwefel"
+  ]
+ ],
+ "linking_entity": "Pulvermühle",
+ "linking_entity_kind": "concept",
+ "docs": {
+  "technical-handbooks__2_fortification-and-artillery-manuals": [
+   "dta_corpus/Wissenschaft/mathematik/wolff_anfangsgruende02_1710.md"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md"
+  ]
+ },
+ "max_chunks": 6,
+ "boolean_negative": false,
+ "chunks": {
+  "technical-handbooks__2_fortification-and-artillery-manuals": [
+   "dta_corpus/Wissenschaft/mathematik/wolff_anfangsgruende02_1710.md#13"
+  ],
+  "construction-and-technology__1_engineering-and-technical-inventions": [
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#367",
+   "dta_corpus/Gebrauchsliteratur/handwerk/beckmann_technologie_1777.md#368"
+  ]
+ }
+}

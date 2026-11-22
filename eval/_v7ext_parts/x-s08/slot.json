@@ -1,0 +1,47 @@
+{
+ "slot_id": "x-s08",
+ "mode": "single-hop",
+ "parents": [
+  "legislative-debate-documentation"
+ ],
+ "children": [
+  "legislative-debate-documentation__0_historical-political-and-social-chronicles",
+  "legislative-debate-documentation__1_international-political-reporting"
+ ],
+ "question_type": "Kontextuelle Zusammenfassung",
+ "boolean_negative": false,
+ "event": "Britischer Kabinettsstreit um Ballot, Korngesetze und die Finalität der Reformbill",
+ "anchor_terms": [
+  [
+   "Ballot"
+  ],
+  [
+   "Normanby"
+  ],
+  [
+   "Korngesetze"
+  ],
+  [
+   "Melbourne"
+  ]
+ ],
+ "linking_entity": "Kabinettsstreit um Ballot und Korngesetze",
+ "linking_entity_kind": "event",
+ "docs": {
+  "legislative-debate-documentation__0_historical-political-and-social-chronicles": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_056_18400225.md"
+  ],
+  "legislative-debate-documentation__1_international-political-reporting": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_107_18400416.md"
+  ]
+ },
+ "chunks": {
+  "legislative-debate-documentation__0_historical-political-and-social-chronicles": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_056_18400225.md#1"
+  ],
+  "legislative-debate-documentation__1_international-political-reporting": [
+   "dta_corpus/Zeitung/politik/augsburgerallgemeine_107_18400416.md#0"
+  ]
+ },
+ "max_chunks": 4
+}

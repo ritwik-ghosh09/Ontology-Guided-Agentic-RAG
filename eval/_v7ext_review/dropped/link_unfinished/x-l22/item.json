@@ -1,0 +1,106 @@
+{
+ "slot_id": "x-l22",
+ "reasoning_type": "inference",
+ "question": "Inwiefern betrifft die Wechselordnung die erst jetzt wechselfähig werdenden Personen, wenn der Regierungsentwurf zum Einführungsgesetz sie vom Wechselarrest ausnehmen wollte und Arnheim später eine Regelung über den Gerichtsstand von Wechselklagen gegen sie beantragte?",
+ "steps": [
+  {
+   "question": "Welche Zusammenfassung politischer, finanzieller und gesellschaftlicher Vorgänge des bayerischen Staates im April 1850 nennt zur Beratung des Wechselausschusses über Art. 2 des Einführungsgesetzes die Regelung zum Wechselarrest, die die Regierung für die erst jetzt wechselfähig werdenden Personen vorschlug, und mit welcher Begründung?",
+   "answer": "Die Regierung schlug im Art. 2 des Einführungsgesetzes vor, dass Personen, die nach bisherigen Wechselrechten nicht wechselfähig waren, zwar die Wechselfähigkeit erlangen, aber nicht in den Wechselarrest gebracht werden können; bedenklich sei es, die große Menge der erst jetzt Wechselfähigen, die aus Unkunde leicht Wechselverbindlichkeiten eingehen, mit der Entziehung der persönlichen Freiheit zu bedrohen.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "wechselfähig"
+    ],
+    [
+     "Wechselarrest"
+    ],
+    [
+     "Einführungsgesetz"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "hatte die Regierung im Art. 2 des Einführungsgesetzes eine Modifikation vorgeschlagen, wonach Personen, welche nach bisherigen Wechselrechten nicht wechselfähig waren, zwar die Wechselfähigkeit erlangen, aber nicht in den Wechselarrest gebracht werden können"
+    },
+    {
+     "ctx": "K1b",
+     "quote": "indem es bedenklich sei, die große Menge von Personen, welche erst jetzt wechselfähig werden und die aus Unkunde der Wirkungen eines Wechsels leicht in Wechselverbindlichkeiten sich einlassen, mit der Entziehung der persönlichen Freiheit zu bedrohen"
+    }
+   ]
+  },
+  {
+   "question": "Welchen Antrag übergab Arnheim später in den Diskussionen über das Wechselgesetz und den parlamentarischen Verhandlungen über die Kompetenz der Gerichte in Wechselsachen für Wechselklagen gegen die Personen, die erst durch die allgemeine Wechselordnung wechselfähig geworden sind?",
+   "answer": "Arnheim übergab einen Antrag über die Kompetenz der Gerichte in Wechselsachen: Wechselklagen gegen erst durch die allgemeine Wechselordnung wechselfähig gewordene Personen sollten in den Gebieten, in denen bisher die bayerische Wechselgerichtsordnung von 1785 galt, nach der Wahl des Klägers entweder beim Merkantil- und Wechselgericht oder beim ordentlichen Gericht des Wohnorts erhoben werden können; die Beratung darüber wurde in einer weiteren Ausschusssitzung fortgesetzt.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Arnheim"
+    ],
+    [
+     "Wechselklagen"
+    ],
+    [
+     "wechselfähig"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "einen von Arnheim über die Kompetenz der Gerichte in Wechselsachen übergebenen Antrag"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Wechselklagen gegen Personen, welche erst in Folge der allgemeinen Wechselordnung wechselfähig geworden, können in den Gebietsteilen, in welchen bisher die bayerische Wechselgerichtsordnung von 1785 in Geltung stand"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "nach der Wahl des Klägers entweder bei dem für den treffenden bestehenden Merkantil= und Wechselgerichte"
+    }
+   ]
+  },
+  {
+   "question": "Was folgt aus beiden Regelungen für die erst jetzt wechselfähig werdenden Personen?",
+   "answer": "Beide Regelungen knüpfen an dieselbe Personengruppe an: Der Regierungsentwurf nimmt sie vom Wechselarrest aus, Arnheims Antrag regelt, bei welchem Gericht sie verklagt werden können.",
+   "doc": null,
+   "evidence": []
+  }
+ ],
+ "answer": "Der Regierungsentwurf schlug im Art. 2 des Einführungsgesetzes vor, dass Personen, die nach den bisherigen Wechselrechten nicht wechselfähig waren, zwar die Wechselfähigkeit erlangen, aber nicht in den Wechselarrest gebracht werden können [1]. Begründet wurde das mit der Sorge, die große Menge der erst jetzt Wechselfähigen, die aus Unkunde leicht Wechselverbindlichkeiten eingehen, mit der Entziehung der persönlichen Freiheit zu bedrohen [2]. Später übergab Arnheim im Ausschuss einen Antrag über die Kompetenz der Gerichte in Wechselsachen [3]. Danach sollten Wechselklagen gegen Personen, die erst durch die allgemeine Wechselordnung wechselfähig geworden sind, in den Gebieten mit der bisherigen bayerischen Wechselgerichtsordnung von 1785 nach Wahl des Klägers beim Merkantil- und Wechselgericht oder beim Gericht des Wohnorts erhoben werden können [3]. Beide Regelungen knüpfen an dieselbe Personengruppe an, die erst durch die Wechselordnung wechselfähig wird [1][3].",
+ "key_points": [
+  {
+   "point": "Der Regierungsentwurf nahm die erst jetzt wechselfähig werdenden Personen im Art. 2 des Einführungsgesetzes vom Wechselarrest aus.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Begründung: Die vielen Neuwechselfähigen könnten aus Unkunde leicht Wechselverbindlichkeiten eingehen und sollten nicht mit dem Entzug der persönlichen Freiheit bedroht werden.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Arnheim übergab einen Antrag über die Kompetenz der Gerichte in Wechselsachen.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Wechselklagen gegen neu Wechselfähige sollten nach Wahl des Klägers beim Merkantil- und Wechselgericht oder am Wohnort erhoben werden können.",
+   "cites": [
+    3
+   ]
+  },
+  {
+   "point": "Beide Regelungen betreffen dieselbe, erst durch die Wechselordnung wechselfähig gewordene Personengruppe.",
+   "cites": [
+    1,
+    3
+   ]
+  }
+ ],
+ "common_topic": "Die erst durch die allgemeine Wechselordnung wechselfähig werdenden Personen im bayerischen Einführungsgesetz (1850)",
+ "person_names": [],
+ "rationale": "The source-side report gives the government's exemption of newly wechselfähige persons from Wechselarrest and its reason; the later issue's report shows Arnheim's motion on the court competence for suits against the same group, so the inference joins two provisions on one group."
+}

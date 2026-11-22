@@ -1,0 +1,44 @@
+[
+ {
+  "cid": "K1a",
+  "doc": "K1",
+  "chunk_id": "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md#541",
+  "file": "dta_corpus/Gebrauchsliteratur/theologie/dannhauer_catechismus09_1672.md",
+  "title": "Catechismus-Milch: Erklärung des neunten Teils des christlichen Katechismus über das fünfte Hauptstück des Sakraments des heiligen Abendmahls",
+  "author": "Johann Conrad Dannhawern",
+  "year": 1672,
+  "category": "Gebrauchsliteratur/theologie",
+  "role": "evidence",
+  "node": "christian-theology__0_catechism-commentary",
+  "chunk_summary": "Petition an den Papst um Konzession des Kelches, Bezug auf Ferdinand I.",
+  "text": "Wer wollte abermals hieraus argumentieren/ daß die Erben solches nach Belieben tun oder unterlassen können? III. Invito Domino usufructuario, dahin dann gehören die Kirchen und Gemeinden/ die darüber geklagt/ insonderheit die Klage Ferdinandi I. Imper. Rom. der in seinen Briefen an Papst Pium IV. unter anderen also schreibt: Zelo (ita D. Gerh. Confess. Cathol. lib. 2. part. 2. art. 14. cap. 7. p. 1064.) pietatis & honesta intentione moti fuimus, cum proxime celebraretur Tridenti Sacrum Oecumenicum Konsilium, ut ageremus & laboraremus pro concessione calicis, non certe temporalis alicujus commodi aucupandi gratia, sed quia prorsus persuasum habuimus, sicut etiam nunc habemus, hujusmodi concessionem futuram esse utilissimam in genere, plurimum momenti allaturam in specie ad reductionem lapsorum & errantium, nec non ad faciendum jam tandem utile principium restaurandae unitatis & pacis Ecclesiae tamdiu frustra expectatae & desideratae. Verum quoniam eo tempore nobis relatum fuerat, non deesse, qui de hac materia & concessione nonnihil dubitarent, & varia impedimenta injicerent, facile tulimus, rem aliquandiu differri, ut possemus interim pro exoneratione conscientiae nostrae de hoc negotio conferre, cum nonnullis praecipuis ac potissimum S. Rom. Imperii Praelatis ac Principibus, existimantes, quod praehabito eorum consilio rectius ac liberalius possemus. Deinde omnibus modis instare & elaborare, ut petitioni nostrae satisfieret. Instituta igitur matura ac diligentissima deliberatione de hoc negotio, utrum scilicet expediat"
+ },
+ {
+  "cid": "K2a",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md#410",
+  "file": "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md",
+  "title": "Papsttum, Fürsten und Völker Südeuropas im 16. und 17. Jahrhundert – Macht, Reformen und Konflikte",
+  "author": "Leopold Ranke",
+  "year": 1834,
+  "category": "Wissenschaft/geschichte",
+  "role": "evidence",
+  "node": "church-state-relations__0_religious-history",
+  "chunk_summary": "Kaiserliche Forderungen nach Reform des Papsttums und des Konzils",
+  "text": "Während man hierüber bereits in lebhaften Streitigkeiten war, kamen die kaiserlichen Gesandten an. überaus merkwürdig sind die Artikel, welche sie eingaben. \"Es möge,\" lautet einer, \"auch der Papst sich nach Christi Beispiel erniedrigen, und sich eine Reform in Hinsicht seiner Person, seines Staates und seiner Kurie gefallen lassen. Das Konsilium müsse sowohl die Ernennung der Kardinäle als das Konklave reformieren. \" Ferdinand pflegte zu sagen: \"da die Kardinäle nicht gut sind, wie wollen sie einen guten Papst wählen? \" Für die Reform, die er beabsichtigte, wünschte er den Entwurf des Konzils zu Costnitz, der dort nicht zur Ausführung gekommen, zu Grunde gelegt zu sehen. Die Beschlüsse sollten durch Deputationen aus den verschiedenen Nationen vorbereitet werden. Aber überdies forderte er die Erlaubnis des Kelches und der Priesterehe, für einige seiner Untertanen Nachlaß der Fasten, die Errichtung von Schulen für die Armen, die Reinigung der Breviere, Legenden und Postillen, verständlichere Katechismen, deutsche Kirchengesänge, eine Reform der Klöster, auch darum, \"damit ihre großen Reichtümer nicht so ruchlos angewendet werden möchten\" ."
+ },
+ {
+  "cid": "K2b",
+  "doc": "K2",
+  "chunk_id": "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md#412",
+  "file": "dta_corpus/Wissenschaft/geschichte/ranke_paepste01_1834.md",
+  "title": "Papsttum, Fürsten und Völker Südeuropas im 16. und 17. Jahrhundert – Macht, Reformen und Konflikte",
+  "author": "Leopold Ranke",
+  "year": 1834,
+  "category": "Wissenschaft/geschichte",
+  "role": "evidence",
+  "node": "church-state-relations__0_religious-history",
+  "chunk_summary": "Französische Befürwortung des Laienkelchs und spanischer Widerstand",
+  "text": "\"Wir haben die Gewißheit,\" sagt der König, \"daß die Gewährung des Laienkelchs viele beunruhigte Gewissen stillen, ganze Provinzen, die sich von der katholischen Kirche abgesondert, mit derselben vereinigen, und eins der besten Mittel sein werde, die Unruhen in unserem Reiche beizulegen . Allein überdies suchten die Franzosen die Baseler Beschlüsse wieder hervor; sie behaupteten offen, ein Konsilium sei über den Papst. Mémoire baille à Mr. le Cl. de Lorraine, quand il est parti pour aller au concil. Le Platt IV, 562. Nun waren zwar die Spanier mit den Forderungen der Deutschen und der Franzosen nicht einverstanden; -- Laienkelch und Priesterweihe verdammten sie auf das lebhafteste; und wenigstens auf dem Konsilium konnte es zu keinem Zugeständnis in dieser Hinsicht gebracht werden: nur die Heimstellung der Erlaubnis an den Papst wurde durchgesetzt; -- aber es gab Punkte, in denen sich die drei Nationen zusammen den Ansprüchen der Kurie entgegenstellten . Sie fanden es unerträglich, daß die Legaten allein das Recht haben sollten, Vorschläge zu machen."
+ }
+]

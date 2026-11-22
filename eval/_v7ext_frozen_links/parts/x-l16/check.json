@@ -1,0 +1,46 @@
+{
+ "reach": [
+  {
+   "step": 1,
+   "doc": "K1",
+   "child": "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production",
+   "side": "source",
+   "seeds": [
+    "metallurgy-and-technical-processes"
+   ],
+   "direction": "none",
+   "def_rank": 3,
+   "sib_rank": 1,
+   "n_sib": 2,
+   "pool_rank": 2,
+   "file_rank": 1,
+   "n_files": 6,
+   "parent_mass": 0.15,
+   "vec_rank": 6
+  },
+  {
+   "step": 2,
+   "doc": "K2",
+   "child": "construction-and-technology__1_engineering-and-technical-inventions",
+   "side": "target",
+   "seeds": [
+    "metallurgy-and-technical-processes"
+   ],
+   "direction": "effects",
+   "def_rank": 3,
+   "sib_rank": 2,
+   "n_sib": 2,
+   "pool_rank": 1,
+   "file_rank": 1,
+   "n_files": 4,
+   "parent_mass": 0.0536,
+   "vec_rank": 1
+  }
+ ],
+ "competitors": {
+  "1": [],
+  "2": []
+ },
+ "problems": [],
+ "fingerprint": "145399443c26a2b8c8ad9de627445d86"
+}

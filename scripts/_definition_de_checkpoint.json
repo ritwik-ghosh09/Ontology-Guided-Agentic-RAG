@@ -1,0 +1,970 @@
+{
+ "love-as-a-literary-theme": {
+  "de": "Die thematische Auseinandersetzung mit der Liebe, die ihre emotionalen, moralischen, mythologischen und philosophischen Dimensionen einschließt, wie sie in literarischen Werken dargestellt werden.",
+  "source": "gpt-oss-120b"
+ },
+ "german-poetry-collections": {
+  "de": "Eine Sammlung deutscher Gedichte, Hymnen, Oden und verwandter lyrischer Texte, die ein breites Themenspektrum von Religion, Patriotismus, Liebe und Natur bis hin zu sozialer Kritik umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "legal-and-administrative-regulations": {
+  "de": "Ein Rechts- und Verwaltungssystem, das Gesetze, Erlasse und administrative Maßnahmen umfasst, die die soziale Ordnung, das öffentliche Verhalten und die staatliche Verwaltung regeln, einschließlich Verbote, Durchsetzung und Sanktionen.",
+  "source": "gpt-oss-120b"
+ },
+ "historical-events-and-observations": {
+  "de": "Werke, die historische Ereignisse, militärische Konflikte, politische Entwicklungen, Reisebeobachtungen und soziale Verhältnisse verschiedener Regionen und Epochen zusammenfassen oder schildern.",
+  "source": "gpt-oss-120b"
+ },
+ "history-of-law": {
+  "de": "Die wissenschaftliche Erforschung der Entstehung, Entwicklung und systematischen Struktur von Rechtssystemen, Institutionen und Rechtsdoktrinen in unterschiedlichen historischen Epochen und Kulturen.",
+  "source": "gpt-oss-120b"
+ },
+ "political-news-compilations": {
+  "de": "Eine Zusammenstellung aktueller politischer Meldungen, zu denen Wahlergebnisse, Parlamentsdebatten, revolutionäre Vorgänge und internationale Angelegenheiten gehören, häufig ergänzt durch lokale Nachrichten und gesellschaftliche Kommentare.",
+  "source": "gpt-oss-120b"
+ },
+ "emigration-information-resources": {
+  "de": "Ein Korpus von Publikationen und praxisnahen Leitfäden, das die historische Massenemigration der Deutschen, insbesondere in die Amerikas, dokumentiert, analysiert und unterstützt, indem es Statistiken, Berichte, Reisehinweise und Warnungen vor Risiken bereitstellt.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-news-reporting": {
+  "de": "Ein Meta-Thema, das die umfassende Berichterstattung und Dokumentation politischer, militärischer, diplomatischer und sozialer Ereignisse, wie sie in historischen Zeitungen oder Zeitschriften erscheint, bezeichnet.",
+  "source": "gpt-oss-120b"
+ },
+ "state-and-warfare-coverage": {
+  "de": "Ein thematischer Sammelbegriff, der Berichte, Analysen und historische Darstellungen politischer Ereignisse, staatlicher Maßnahmen und militärischer Operationen umfasst, häufig in Italien angesiedelt.",
+  "source": "gpt-oss-120b"
+ },
+ "political-newspaper": {
+  "de": "Ein periodisches Medium, das über aktuelle politische Ereignisse berichtet, redaktionelle Kommentare einschließt und als Sprachrohr demokratischer bzw. revolutionärer Meinung fungiert.",
+  "source": "gpt-oss-120b"
+ },
+ "village-social-dynamics": {
+  "de": "Die vielschichtigen sozialen, wirtschaftlichen, rechtlichen und moralischen Dynamiken des Lebens in einer Dorfgemeinschaft, die zwischenmenschliche Beziehungen, Konflikte, Traditionen und äußere Einflüsse umfassen.",
+  "source": "gpt-oss-120b"
+ },
+ "family-and-class-conflicts": {
+  "de": "Das übergeordnete Thema von Kämpfen um Ehre, Erbschaft, Ehe und Macht innerhalb aristokratischer und bürgerlicher Gesellschaftshierarchien, die häufig von Intrigen, moralischen Dilemmata und familiären Dynamiken geprägt sind.",
+  "source": "gpt-oss-120b"
+ },
+ "knowledge-systems": {
+  "de": "Eine weitgefasste Kategorie, die die Strukturierung, Vermittlung und Deutung von Wissen in verschiedensten Bereichen – etwa Theologie, Wissenschaft, Wirtschaft und Kultur – umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "1848-49-revolutionary-reportage": {
+  "de": "Eine Sammlung von Berichten, Debatten und Analysen, die die politischen Umwälzungen, parlamentarischen Kämpfe, militärischen Konflikte und demokratischen Bewegungen der Revolutionen von 1848/49 im deutschsprachigen Europa dokumentiert.",
+  "source": "gpt-oss-120b"
+ },
+ "governmental-confrontation": {
+  "de": "Kämpfe und Auseinandersetzungen zwischen politischen Fraktionen, Regierungen und der Öffentlichkeit in revolutionären Zeiten, besonders im Berlin des 19. Jahrhunderts.",
+  "source": "gpt-oss-120b"
+ },
+ "classical-heritage": {
+  "de": "Werke, die sich mit dem kulturellen, politischen und historischen Erbe des antiken Griechenlands auseinandersetzen, einschließlich seiner Mythologie, Historiographie, politischen Institutionen und philosophischen Ideen, sowie deren Rezeption und Einfluss in späteren Perioden.",
+  "source": "gpt-oss-120b"
+ },
+ "christian-theology": {
+  "de": "Der systematisch zusammengefasste Lehr- und Glaubensbestand des Christentums, der Doktrinen, Sakramente und moralische Grundsätze umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "construction-and-technology": {
+  "de": "Die Anwendung wissenschaftlicher und technischer Erkenntnisse zur Planung, Errichtung und Instandhaltung von Bauwerken, Maschinen und Systemen, die die Bereiche Bauwesen, Maschinenbau und Architektur umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "biographical-reference-works": {
+  "de": "Ein Nachschlagewerk, das biografische Angaben zu Personen enthält, meist mit Lebenslauf, beruflichem Werdegang und Werken, in der Regel alphabetisch oder thematisch strukturiert.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-instruction-works": {
+  "de": "Ein Genre erzieherischer Schriften, das systematische Prinzipien und praktische Ratschläge für ethisches, soziales und persönliches Handeln vermittelt und sich häufig an Jugendliche oder bestimmte gesellschaftliche Rollen richtet.",
+  "source": "gpt-oss-120b"
+ },
+ "systematic-philosophy": {
+  "de": "Ein umfassendes philosophisches System, das Wissen, Logik und Metaphysik systematisch strukturiert, dabei häufig frühere Systeme kritisiert und weiterentwickelt, um grundlegende Prinzipien für sämtliche Wissenschaften zu begründen.",
+  "source": "gpt-oss-120b"
+ },
+ "comparative-biology": {
+  "de": "Die wissenschaftliche Untersuchung der Vielfalt und strukturellen Organisation von Organismen, einschließlich ihrer Anatomie, Embryologie, Systematik und evolutionären Beziehungen, häufig mittels vergleichender Methoden.",
+  "source": "gpt-oss-120b"
+ },
+ "criminality-and-legal-systems": {
+  "de": "Die Erforschung von Kriminalität, ihren Täter*innen, den rechtlichen Rahmenbedingungen und den gesellschaftlichen Reaktionen, wobei Strafrecht, kriminelle Subkulturen und gerichtliche Praxis einbezogen werden.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-and-religious-instruction": {
+  "de": "Werke, die moralische, religiöse oder ethische Orientierung vermitteln, häufig theologische, biblische oder übernatürliche Elemente einbinden und sich mit Themen wie Sünde, Tugend, göttlicher Bestrafung, sozialem Verhalten sowie der Kritik an zeitgenössischen Praktiken oder Glaubensvorstellungen auseinandersetzen.",
+  "source": "gpt-oss-120b"
+ },
+ "theoretical-psychology-of-mind-and-soul": {
+  "de": "Eine Sammlung von deutschen Werken des 18. und 19. Jahrhunderts, die systematisch die Natur, Struktur und Funktionen von Geist, Seele und Bewusstsein sowie deren physiologische Grundlagen theoretisieren und dabei häufig im Dialog mit Philosophie, Theologie und der aufkommenden empirischen Wissenschaft stehen.",
+  "source": "gpt-oss-120b"
+ },
+ "patriotic-physical-training": {
+  "de": "Die organisierte Förderung und Systematisierung körperlicher Übungen, des Turnens und verwandter Praktiken als Ausdruck deutscher Nationalidentität und kultureller Reform im 19. Jahrhundert.",
+  "source": "gpt-oss-120b"
+ },
+ "domestic-economy": {
+  "de": "Die Leitung des Haushalts, zu der Kochen, Gartenarbeit, gesundheitliche Hausmittel und moralische Erziehung gehören.",
+  "source": "gpt-oss-120b"
+ },
+ "metallurgy-and-technical-processes": {
+  "de": "Der Cluster umfasst Werke, die die Gewinnung, Verarbeitung und Veredelung von Metallen und Mineralien sowie damit verbundene technische Verfahren, Apparate und industrielle Entwicklungen aus historischer und technologischer Perspektive beschreiben.",
+  "source": "gpt-oss-120b"
+ },
+ "education-and-governance": {
+  "de": "Werke, die systematisch die Organisation, Verwaltung und philosophischen Grundlagen von Bildungs‑ und Regierungssystemen untersuchen, einschließlich ihrer historischen Entwicklung, rechtlichen Rahmenbedingungen und Reformen.",
+  "source": "gpt-oss-120b"
+ },
+ "urban-gazette-compilation": {
+  "de": "Ein gedrucktes Periodikum oder beschreibendes Werk, das internationale Kriegs- und Politiknachrichten mit lokalen kommunalen Bekanntmachungen, Verwaltungsmitteilungen und Informationen des städtischen Lebens für eine bestimmte Stadt oder Region bündelt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "technical-handbooks": {
+  "de": "Werke, die systematische, praxisnahe Anleitungen und theoretische Grundlagen für spezialisierte Fachgebiete – etwa Ingenieurwesen, Bauwesen, Militärwissenschaft und weitere angewandte Disziplinen – bereitstellen.",
+  "source": "gpt-oss-120b"
+ },
+ "church-state-relations": {
+  "de": "Das Wechselspiel und die Konflikte zwischen religiösen Institutionen und säkularer politischer Macht, einschließlich doktrinärer Streitigkeiten, Reformbewegungen und ihrer politischen sowie sozialen Konsequenzen.",
+  "source": "gpt-oss-120b"
+ },
+ "1848-49-revolutionary-reportage__0_political-chronicle": {
+  "de": "Ein Werk, das aktuelle politische Vorgänge – einschließlich Wahlen, Parlamentsdebatten, militärischer Aktionen, diplomatischer Angelegenheiten und sozialer Konflikte – sammelt und analysiert, gewöhnlich für einen festgelegten Zeitraum.",
+  "source": "gpt-oss-120b"
+ },
+ "public-health": {
+  "de": "Die Wissenschaft und Praxis, die Gesundheit von Bevölkerungsgruppen durch vorbeugende Maßnahmen, Sanitärversorgung, Gesundheitsaufklärung und die Organisation von Gesundheitsdiensten zu schützen und zu fördern, umfasst sowohl die Gesundheit des Einzelnen als auch die der Gemeinschaft.",
+  "source": "gpt-oss-120b"
+ },
+ "economic-history": {
+  "de": "Die Erforschung wirtschaftlicher Phänomene, Institutionen und Entwicklungen im historischen Kontext, einschließlich der Entstehung von Geld, Kapital, Märkten, Handel und ökonomischem Denken, sowie des Wechselspiels zwischen wirtschaftlichen Aktivitäten und sozialen, politischen und kulturellen Faktoren.",
+  "source": "gpt-oss-120b"
+ },
+ "1848-49-revolutionary-reportage__1_insurrectionary-news-collection": {
+  "de": "Eine Sammlung von Berichten, Appellen und Analysen, die die politischen und militärischen Ereignisse, Proteste und staatlichen Reaktionen während der Revolutionen von 1848/49 dokumentiert.",
+  "source": "gpt-oss-120b"
+ },
+ "state-affairs-compilation__0_state-proceedings-compilation": {
+  "de": "Eine Sammlung von Berichten und Zusammenfassungen, die politische, diplomatische, militärische, finanzielle und gesellschaftliche Vorgänge eines Staates oder einer Region in einem festgelegten Zeitraum dokumentiert.",
+  "source": "gpt-oss-120b"
+ },
+ "life-narrative": {
+  "de": "Eine Erzählung, die das Leben, die Erfahrungen und die persönliche Entwicklung eines Individuums schildert, wobei häufig autobiografische Elemente, biografische Darstellungen oder fiktionalisierte Lebensgeschichten einfließen, und die zudem soziale, politische oder philosophische Kommentare enthalten kann.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "discourse-on-german-language-and-poetics": {
+  "de": "Die wissenschaftliche Erforschung und der kritische Diskurs über die deutsche Sprache, ihre Grammatik, Dichtung und Literatur, häufig in Bezug auf nationale Identität und klassische Traditionen.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "state-affairs-compilation__1_political-affairs": {
+  "de": "Eine Zusammenstellung bzw. Übersicht aktueller politischer Ereignisse, Debatten und Entwicklungen, einschließlich Regierungsmaßnahmen, rechtlicher Angelegenheiten und internationaler Beziehungen.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events__1_annual-news-compendium": {
+  "de": "Eine periodische Zusammenstellung, die die politischen, diplomatischen, militärischen und kulturellen Ereignisse eines Jahres zusammenfasst, einschließlich Parlamentsdebatten, rechtlicher Entwicklungen sowie wissenschaftlicher und künstlerischer Mitteilungen, wie sie etwa in der Augsburger Allgemeine und ähnlichen Almanachen zu finden sind.",
+  "source": "gpt-oss-120b"
+ },
+ "state-affairs-compilation__2_confederation-political-struggles": {
+  "de": "Politische, rechtliche und soziale Konflikte sowie Reformen im Deutschen Bund und seinen Mitgliedstaaten, darunter Auseinandersetzungen über Vertretungsfragen, Zensur, kirchliche Angelegenheiten und gesellschaftliche Strukturen.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events__4_eclectic-current-affairs-survey": {
+  "de": "Eine sorgfältig zusammengestellte Sammlung aktueller Meldungen und Bekanntmachungen aus Politik, Militär, Gesellschaft und Kommunalwesen, die häufig Nachrufe sowie Veranstaltungshinweise einschließt.",
+  "source": "gpt-oss-120b"
+ },
+ "women-in-society__0_women-s-social-role": {
+  "de": "Ein Konzept, das die gesellschaftlichen, kulturellen und historischen Positionen, Erwartungen und Erfahrungen von Frauen umfasst, einschließlich ihrer Bildung, Rechte und Darstellungen in verschiedenen Kontexten.",
+  "source": "gpt-oss-120b"
+ },
+ "women-in-society__1_journalistic-coverage": {
+  "de": "Die systematische Erfassung und Verbreitung aktueller Ereignisse und Informationen über periodische Publikationen, etwa Zeitungen, die Politik, militärische Angelegenheiten, Diplomatie und soziale Belange abdecken.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events__6_chronological-events-digest": {
+  "de": "Eine periodisch erscheinende Sammlung, die für einen bestimmten Monat – meist den August – internationale und innerstaatliche Nachrichten, Parlamentsdebatten sowie militärische Entwicklungen im Kontext der Revolutionen von 1848 zusammenfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "bavarian-political-chronicle__0_political-journalism-in-bavaria": {
+  "de": "Die Berichterstattung und Kommentierung in bayerischen Zeitungen über politische, militärische und soziale Angelegenheiten, die die Spannungen mit Preußen und Österreich sowie die inneren Debatten betont.",
+  "source": "gpt-oss-120b"
+ },
+ "women-in-society__3_maternal-health-and-childbirth": {
+  "de": "Der medizinische, religiöse und soziale Diskurs rund um Schwangerschaft, Geburt und die postpartale Phase, der das körperliche und spirituelle Wohlbefinden von Mutter und Kind in den Mittelpunkt stellt.",
+  "source": "gpt-oss-120b"
+ },
+ "state-affairs-compilation": {
+  "de": "Eine Zusammenstellung offizieller Dokumente, Berichte und Aufzeichnungen, die politische Ereignisse, Konflikte und Verwaltungsangelegenheiten eines bestimmten Staates oder einer Region in einem abgegrenzten historischen Zeitraum dokumentieren.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "periodical-survey-of-events__2_comprehensive-news-periodical": {
+  "de": "Ein deutschsprachiges Periodikum, das systematisch ein breites Spektrum aktueller politischer, diplomatischer, militärischer, wirtschaftlicher, kultureller und sozialer Vorgänge – darunter Parlamentsdebatten und Werbeanzeigen – sammelt und aufbereitet und dabei die für Zeitungen des 19. Jahrhunderts charakteristische Gliederung nachahmt.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events__0_compendium-of-19th-century-affairs": {
+  "de": "Ein Sammelband zeitgenössischer Berichte zu politischen, diplomatischen, militärischen, wirtschaftlichen und kulturellen Ereignissen des 19. Jahrhunderts, nach thematischen Überschriften gegliedert und sowohl internationale als auch innerstaatliche Angelegenheiten umfassend behandelnd.",
+  "source": "gpt-oss-120b"
+ },
+ "letter-based-forced-marriage-tale__0_epistolary-literature": {
+  "de": "Ein Literaturgenre, das Erzählungen oder dokumentarische Inhalte durch Briefe, Korrespondenz oder ähnliche epistolare Formen vermittelt und dabei häufig persönliche, soziale und moralische Themen behandelt.",
+  "source": "gpt-oss-120b"
+ },
+ "doctrinal-critique": {
+  "de": "Schriftliche Werke, die eine religiöse Bewegung, eine Führungsfigur oder eine Lehre kritisch attackieren und zu diskreditieren versuchen, wobei sie häufig eine orthodoxe Position gegen vermeintliche Häresie oder falsche Lehre verteidigen.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events__7_december-1848-news-compendium": {
+  "de": "Ein Kompendium von Presseberichten und Analysen aus dem Dezember 1848, das politische, militärische, diplomatische und soziale Ereignisse in Deutschland und Europa während der Revolutionszeit umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "legislative-debate-documentation__1_international-political-reporting": {
+  "de": "Ein Text, der ein breites Spektrum internationaler politischer Ereignisse abdeckt, darunter diplomatische Verhandlungen, militärische Konflikte, parlamentarische Debatten und Wirtschaftspolitik in mehreren Ländern.",
+  "source": "gpt-oss-120b"
+ },
+ "family-and-class-conflicts__0_noble-court-intrigues": {
+  "de": "Intrigen, persönliche Konflikte und Machenschaften innerhalb adeliger Höfe und Häuser, die um Macht, Ehre und Einfluss ausgetragen werden.",
+  "source": "gpt-oss-120b"
+ },
+ "topical-news-roundup__0_political-and-judicial-review": {
+  "de": "Ein Überblick über aktuelle politische, juristische und militärische Entwicklungen, einschließlich parlamentarischer Debatten, gerichtlicher Verfahren und internationaler diplomatischer Angelegenheiten.",
+  "source": "gpt-oss-120b"
+ },
+ "theater-and-society": {
+  "de": "Werke, die die Rolle, Organisation und kulturelle Bedeutung von Theater und Theateraufführung in sozialen, politischen und ökonomischen Zusammenhängen untersuchen, einschließlich der Lebenswege und Kämpfe von Schauspielern, Dramatikern und Theatertruppen sowie des Wechselspiels zwischen künstlerischem Ausdruck und gesellschaftlichen Normen.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "women-in-society__4_women-s-social-and-personal-chronicles": {
+  "de": "Fiktionale und dokumentarische Erzählungen, die die persönlichen und familiären Erfahrungen, romantischen Verwicklungen und sozialen Zwänge von Frauen aus unterschiedlichen sozialen Schichten nachzeichnen und dabei häufig ihren Kampf gegen Autorität und gesellschaftliche Erwartungen hervorheben.",
+  "source": "gpt-oss-120b"
+ },
+ "topical-news-roundup__1_topical-digest-with-advertisements": {
+  "de": "Ein periodisch erscheinendes Beilagsheft, das aktuelle politische, militärische, internationale und kulturelle Nachrichten sammelt und zusammenfasst und zugleich kommerzielle Anzeigen sowie Veranstaltungshinweise beinhaltet.",
+  "source": "gpt-oss-120b"
+ },
+ "local-news-and-advertising-digest__0_local-political-newspaper": {
+  "de": "Eine Zeitung, die politische Berichterstattung und Kommentare mit lokalen Nachrichten, Bekanntmachungen und Anzeigen aus einer bestimmten Stadt verbindet.",
+  "source": "gpt-oss-120b"
+ },
+ "legislative-debate-documentation__0_historical-political-and-social-chronicles": {
+  "de": "Werke, die politische, diplomatische, soziale und kulturelle Ereignisse zusammenfassen und darstellen, einschließlich Parlamentsdebatten, militärischer Aktionen, rechtlicher Vorgänge, persönlicher Erzählungen und gesellschaftlicher Entwicklungen, häufig in periodischer oder sammelnder Form.",
+  "source": "gpt-oss-120b"
+ },
+ "political-newspaper__1_democratic-political-newspaper": {
+  "de": "Eine Publikation, die als Organ demokratischer politischer Diskussionen fungiert, über Wahlen, Parlamentsdebatten, Verfassungsfragen, Bürgerrechte und den Widerstand gegen autoritäre Herrschaft berichtet und zugleich praktische Informationen wie Abonnements und Werbung enthält.",
+  "source": "gpt-oss-120b"
+ },
+ "political-newspaper__0_historical-newspaper-compilation": {
+  "de": "Ein zusammengestelltes Band oder eine Sammlung von Ausgaben einer historischen Zeitung, das die politischen, sozialen, wirtschaftlichen und kulturellen Inhalte eines bestimmten Zeitraums umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "legislative-debate-documentation__3_political-news-compilations": {
+  "de": "Eine Sammlung von Berichten und aktuellen Informationen zu politischen Ereignissen, parlamentarischen Vorgängen, Wahlen und Regierungsangelegenheiten, die häufig auch internationale Nachrichten und Finanzinformationen beinhaltet.",
+  "source": "gpt-oss-120b"
+ },
+ "diplomatic-military-chronicles__1_european-diplomacy-and-warfare": {
+  "de": "Ein Werk über die miteinander verflochtenen diplomatischen Verhandlungen, militärischen Feldzüge, Allianzen und Konflikte zwischen den europäischen Mächten und dem Osmanischen Reich im 17. Jahrhundert, einschließlich Belagerungen, Verträgen und politischen Manövern.",
+  "source": "gpt-oss-120b"
+ },
+ "diplomatic-military-chronicles__7_diverse-news-roundup": {
+  "de": "Ein periodisches Werk oder eine Chronik, die ein breites und vielfältiges Sortiment aktueller Meldungen zusammenstellt – darunter politische, militärische, diplomatische, wirtschaftliche, kulturelle und lokale Nachrichten – und diese häufig als gemischte Sammlung für ein allgemeines Lesepublikum präsentiert.",
+  "source": "gpt-oss-120b"
+ },
+ "legislative-debate-documentation__2_parliamentary-proceedings": {
+  "de": "Offizielle Protokolle oder Zusammenfassungen von Debatten, Beschlüssen und Diskussionen in legislativen Gremien, einschließlich damit verbundener politischer Ereignisse und Krisen.",
+  "source": "gpt-oss-120b"
+ },
+ "local-news-and-advertising-digest__2_news-compilations": {
+  "de": "Werke, die aktuelle Ereignisse, politische Entwicklungen und lokale Berichte aus verschiedenen Regionen zusammenstellen und zusammenfassen, häufig mit Anzeigen und praktischen Informationen.",
+  "source": "gpt-oss-120b"
+ },
+ "local-news-and-advertising-digest__1_assembly-debate-coverage": {
+  "de": "Eine Zeitungsbeilage, die ausführliche Berichte über Parlamentsdebatten und politische Vorgänge mit lokalen Anzeigen und städtischen Bekanntmachungen verbindet, meist für eine bestimmte Stadt.",
+  "source": "gpt-oss-120b"
+ },
+ "life-narrative__1_experiential-autobiography": {
+  "de": "Eine Erzählung, die die persönlichen Erlebnisse, Reisen und Reflexionen des Autors schildert und dabei häufig soziale, politische oder philosophische Kommentare einfließen lässt.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events": {
+  "de": "Eine Zusammenstellung zeitgenössischer Berichte über politische, militärische, diplomatische, wirtschaftliche und kulturelle Ereignisse, die die Breite der zeitgenössischen Presseberichterstattung widerspiegelt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "systematic-treatises": {
+  "de": "Ein umfassendes, methodisch gegliedertes Schriftwerk, das ein Wissensgebiet, eine Praxis oder einen Untersuchungsgegenstand in strukturierter und erschöpfender Weise darlegt und dabei häufig historischen Kontext, grundlegende Prinzipien sowie Anwendungsbezüge einbezieht.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "life-narrative__0_developmental-biography": {
+  "de": "Ein schriftlicher Bericht, der den Lebensverlauf einer Person nachzeichnet, einschließlich prägender Erfahrungen, Schwierigkeiten und Entwicklungen, häufig mit autobiografischen oder biografischen Elementen.",
+  "source": "gpt-oss-120b"
+ },
+ "travel-narrative__2_reflective-travelogue": {
+  "de": "Eine umfassende Reiserzählung, die detaillierte Beobachtungen von Orten und Kulturen mit persönlichen Reflexionen, kritischen Kommentaren und existenziellen Themen verwebt.",
+  "source": "gpt-oss-120b"
+ },
+ "local-news-and-advertising-digest__4_revolutionary-era-news-compilations": {
+  "de": "Werke, die während der Revolutionszeit Mitte des 19. Jahrhunderts aktuelle Ereignisse, politische Umbrüche und gesellschaftliche Entwicklungen zusammenfassen und berichten, dabei meist städtische Zentren in den Mittelpunkt stellen und ein Gemisch aus nationalen und lokalen Nachrichten bieten.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-survey-of-events__5_spanish-affairs-news-digest": {
+  "de": "Eine periodische Übersicht, die sich auf Spanien und seine internationalen Beziehungen konzentriert und dabei militärische Operationen, diplomatische Verhandlungen sowie königliche Angelegenheiten in den Mittelpunkt stellt, während sie zugleich auch wirtschaftliche, rechtliche und kulturelle Entwicklungen berücksichtigt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "horticulture-and-agriculture": {
+  "de": "Die Theorie und Praxis des Pflanzenanbaus und der Landbewirtschaftung zur Erzeugung von Nahrungsmitteln, Heilpflanzen, Zierpflanzen und zur wirtschaftlichen Nutzung, umfassend Gartenbau, Ackerbau, Bodenkunde sowie das damit verbundene botanische und agronomische Fachwissen.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "diplomatic-military-chronicles__2_governmental-and-financial-crisis-chronicle": {
+  "de": "Ein Subgenre diplomatisch‑militärischer Chroniken, das innere politische, finanzielle und administrative Krisen eines Staates dokumentiert, einschließlich staatlicher Mitteilungen, öffentlicher Debatten und gesellschaftlicher Themen, häufig in Zeiten von Konflikten oder ausländischer Intervention.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-news-reporting__1_european-political-affairs": {
+  "de": "Ein Werk, das die politischen, diplomatischen, militärischen und damit zusammenhängenden Entwicklungen in den europäischen Staaten behandelt, einschließlich königlicher Angelegenheiten, Verträge und Konflikte.",
+  "source": "gpt-oss-120b"
+ },
+ "letter-based-forced-marriage-tale": {
+  "de": "Ein Briefroman, der das Leiden und den Widerstand einer jungen Frau gegen Zwangsheirat, familiären Druck und manipulative Freier schildert und dabei moralische Konflikte sowie gesellschaftliche Zwänge in den Fokus rückt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "governmental-confrontation__1_berlin-historical-accounts": {
+  "de": "Werke, die verschiedene Aspekte der Berliner Geschichte dokumentieren oder schildern, darunter politische Ereignisse, soziale Verhältnisse, Stadtentwicklung und das Alltagsleben.",
+  "source": "gpt-oss-120b"
+ },
+ "news-digest__0_military-conflict-reporting": {
+  "de": "Ein Konzept, das journalistische und historische Darstellungen umfasst, die über militärische Operationen, politische und diplomatische Entwicklungen sowie gesellschaftliche Auswirkungen während oder nach bewaffneten Konflikten berichten.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-news-reporting__0_global-events-summary": {
+  "de": "Ein Periodikum, das ausländische und heimische politische, militärische und diplomatische Berichte zusammenstellt, häufig ergänzt durch lokale Bekanntmachungen und Anzeigen.",
+  "source": "gpt-oss-120b"
+ },
+ "news-digest__3_political-reporting": {
+  "de": "Ein Konzept, das Texte umfasst, die über politische Ereignisse, staatliche Handlungen, Parlamentsdebatten sowie damit verbundene soziale und wirtschaftliche Entwicklungen berichten, typischerweise in journalistischer oder dokumentarischer Form.",
+  "source": "gpt-oss-120b"
+ },
+ "german-poetry-collections__2_poetic-anthologies": {
+  "de": "Eine Sammlung von Gedichten, häufig mit einem Vorwort, die verschiedene Themen wie Natur, Mythologie, Moral, Politik und persönliche Reflexion umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "travel-narrative__1_municipal-affairs": {
+  "de": "Texte, die sich mit der Verwaltung, Infrastruktur, Kultur, Wirtschaft und Regierungsführung von Städten und Gemeinden befassen, darunter offizielle Aufzeichnungen, Fachberichte, Gedenkveröffentlichungen und beschreibende Darstellungen des städtischen Lebens.",
+  "source": "gpt-oss-120b"
+ },
+ "physical-sciences__1_infrastructure-and-networks": {
+  "de": "Der Begriff umfasst die physischen, organisatorischen und konzeptuellen Systeme, die den Fluss von Informationen, Gütern, Menschen und Ideen ermöglichen, darunter Postwesen, Telegraphie, Verkehrsmittel sowie die sozialen und philosophischen Implikationen solcher Netze.",
+  "source": "gpt-oss-120b"
+ },
+ "earth-and-cosmos__0_celestial-mechanics-and-observation": {
+  "de": "Die systematische Erforschung und theoretische Modellbildung von Himmelskörpern und -phänomenen, gestützt auf Beobachtungen, Berechnungen und physikalische Gesetze.",
+  "source": "gpt-oss-120b"
+ },
+ "news-digest__2_governmental-affairs-and-princely-guidance": {
+  "de": "Ein Textbestand, der die Prinzipien und Praktiken der Staatskunst analysiert, darlegt und normativ vorgibt, wobei er die Rollen und Tugenden von Herrschern, diplomatische und militärische Angelegenheiten sowie die moralischen Grundlagen der politischen Ordnung behandelt.",
+  "source": "gpt-oss-120b"
+ },
+ "love-as-a-literary-theme__0_evolution-of-love": {
+  "de": "Die Konzeptualisierung von Liebe als Entwicklungs­kraft, die von biologischen Ursprüngen über kulturelle bis hin zu spirituellen Ausdrucksformen fortschreitet und dabei ihre transformierende und transzendente Macht einschließt.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-news-reporting__2_schleswig-holstein-crisis-coverage": {
+  "de": "Eine spezialisierte Form der periodischen Nachrichtenberichterstattung, die sich auf die politischen, militärischen und diplomatischen Vorgänge im Zusammenhang mit der Schleswig‑Holstein‑Frage konzentriert, einschließlich des Krieges, von Erbfolgestreitigkeiten und den entsprechenden parlamentarischen Debatten.",
+  "source": "gpt-oss-120b"
+ },
+ "news-digest__1_news-compilation": {
+  "de": "Ein Werk, das aktuelle Berichte, Bekanntmachungen und Diskussionen zu politischen, sozialen und wirtschaftlichen Ereignissen zusammenführt und präsentiert, häufig auch Werbung sowie lokale und internationale Nachrichten einschließt.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-news-reporting__3_interstate-rivalries-and-unification": {
+  "de": "Ein Meta-Thema, das die politischen, militärischen und diplomatischen Auseinandersetzungen zwischen den deutschen Staaten, insbesondere Preußen und Österreich, um nationale Einheit, Verfassungsreformen und territoriale Streitigkeiten im mittleren 19. Jahrhundert umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "governmental-confrontation__0_cabinet-crisis-and-confrontation": {
+  "de": "Eine Phase intensiver politischer Konflikte und Instabilität, die das Prussian ministry in den Mittelpunkt stellte, gekennzeichnet durch Auseinandersetzungen mit der National Assembly, der Presse und öffentlicher Unruhen während der Revolution von 1848 in Berlin.",
+  "source": "gpt-oss-120b"
+ },
+ "systematic-treatises__0_algebraic-logic-expositions": {
+  "de": "Umfassende, systematisch strukturierte Werke, die das logische Schließen mittels algebraischer Strukturen, Operationen und symbolischer Notation formalisieren und dabei grundlegende Prinzipien, Theoreme sowie Anwendungen einschließen.",
+  "source": "gpt-oss-120b"
+ },
+ "legislative-debate-documentation": {
+  "de": "Die in den periodischen Publikationen der Epoche versammelte Berichterstattung und Dokumentation parlamentarischer Debatten, politischer Ereignisse und des zeitgenössischen Geschehens.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "municipal-journalism-record__1_political-and-cultural-reporting": {
+  "de": "Ein Werk, das über politische Ereignisse, kulturelle Aktivitäten und lokale Angelegenheiten berichtet, häufig aus regionaler Perspektive, und dabei Nachrichten, Analysen sowie historische Darstellungen umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "municipal-journalism-record__0_municipal-newspaper-contents": {
+  "de": "Vielfältige redaktionelle und informative Inhalte einer regionalen Zeitung, die lokale Nachrichten, Politik, Kultur und das Alltagsleben abdecken.",
+  "source": "gpt-oss-120b"
+ },
+ "local-news-and-advertising-digest": {
+  "de": "Die Zeitungsbeilage verbindet redaktionelle und kommerzielle Inhalte, indem sie politische und internationale Nachrichten mit lokalen Bekanntmachungen, Anzeigen und amtlichen Mitteilungen aus Köln zusammenführt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "divine-revelation-in-nature__0_nature-and-transcendence": {
+  "de": "Werke, die die Natur – ihre Zyklen, Landschaften und Phänomene – als Kulisse für spirituelle, emotionale oder philosophische Reflexionen nutzen und dabei häufig Themen wie Verlust, Sehnsucht und das Göttliche behandeln.",
+  "source": "gpt-oss-120b"
+ },
+ "topical-news-roundup": {
+  "de": "Eine periodische Publikation oder Beilage, die aktuelle Berichte und Erörterungen aus den Bereichen Politik, Gesetzgebung, Militärwesen, internationale Beziehungen, Gesellschaft und Kultur bündelt und präsentiert, wobei häufig auch Anzeigen und Bekanntmachungen integriert sind.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "human-longing-and-adversity": {
+  "de": "Werke, die tiefe emotionale Sehnsüchte, persönliche Auseinandersetzungen und existentielle Lebensherausforderungen thematisieren — darunter Liebe, Verlust, Krankheit und gesellschaftliche Zwänge.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "theory-of-the-beautiful-in-art__0_art-historical-studies": {
+  "de": "Arbeiten, die Geschichte, Theorie und Praxis der Kunst analysieren, einschließlich Überblicken über künstlerische Epochen, Künstler, Techniken sowie die Wechselbeziehungen zwischen Kunst und anderen kulturellen Formen.",
+  "source": "gpt-oss-120b"
+ },
+ "systematic-treatises__1_systematic-mathematics-texts": {
+  "de": "Ein systematisches Schriftwerk, das die Prinzipien, Methoden und Anwendungen eines Teilgebiets der Mathematik – etwa Algebra, Analysis oder Geometrie – umfassend und in strukturierter, rigoroser Weise darstellt.",
+  "source": "gpt-oss-120b"
+ },
+ "theater-and-society__0_artistic-identity": {
+  "de": "Werke, die die Entstehung, den Konflikt und die Artikulation persönlicher Identität im Spannungsfeld von Theater, Musik und Literatur sowie sozialen und persönlichen Herausforderungen untersuchen.",
+  "source": "gpt-oss-120b"
+ },
+ "travel-narrative": {
+  "de": "Eine literarische Gattung, die Reisen, Beobachtungen und Erfahrungen dokumentiert und dabei häufig beschreibende Schilderungen von Orten, Menschen und Kulturen mit persönlichen Reflexionen und Kommentaren verbindet.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "love-as-a-literary-theme__2_mytho-moral-love-poetry": {
+  "de": "Ein thematisches Untergenre der Liebeslyrik, das mythologische und moralische Elemente mit Reflexionen über die Vergänglichkeit von Schönheit und Liebe verknüpft, häufig in einem selbstreflexiven poetischen Rahmen.",
+  "source": "gpt-oss-120b"
+ },
+ "emigration-information-resources__0_california-gold-rush-reporting": {
+  "de": "Werke, die über den California Gold Rush berichten, einschließlich seiner politischen, wirtschaftlichen, sozialen und migrationsbezogenen Aspekte sowie verwandter Nachrichten, Anzeigen und praktischer Informationen für Siedler und Auswanderer.",
+  "source": "gpt-oss-120b"
+ },
+ "emigration-information-resources__7_german-americana": {
+  "de": "Deutschsprachige Veröffentlichungen über die Vereinigten Staaten, die sich besonders mit Auswanderung, Besiedlung, Reisen und dem Grenzleben im 19. Jahrhundert befassen.",
+  "source": "gpt-oss-120b"
+ },
+ "classical-heritage__0_greek-myth-dramatizations": {
+  "de": "Literarische Werke, die antike griechische Mythen dramatisieren, indem sie heroische Figuren, göttliche Interventionen und tragische Konflikte in einen erzählerischen Rahmen einbetten.",
+  "source": "gpt-oss-120b"
+ },
+ "newspaper-issue-compilation": {
+  "de": "Eine Sammlung von Ausgaben der Regionalzeitung St. Galler Volksblatt, die über mehrere Jahre hinweg die vielfältige lokale, nationale und internationale Berichterstattung zu Politik, Wirtschaft, Kultur und Gesellschaft dokumentiert.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "emigration-information-resources__1_colonization-scheme-documentation": {
+  "de": "Eine Sammlung periodischer und fortlaufender Publikationen, etwa die Deutsche Auswandererzeitung, die ausführliche Berichte über Kolonisationsvorhaben, Siedlungsbedingungen sowie praktische Anleitungen zur Auswanderung für Deutsche im 19. Jahrhundert bereitstellt.",
+  "source": "gpt-oss-120b"
+ },
+ "current-affairs-compilation": {
+  "de": "Ein periodisch erscheinender oder redaktionell zusammengestellter Bericht, der politische Ereignisse, militärische Angelegenheiten, diplomatische Beziehungen sowie damit zusammenhängende soziale und kulturelle Erscheinungen festhält, meist mit räumlicher oder zeitlicher Eingrenzung.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "current-affairs-compilation__0_municipal-news-chronicle": {
+  "de": "Eine periodische Publikation, die über lokale Ereignisse, kulturelle Aktivitäten und kommunale Angelegenheiten einer bestimmten Stadt oder Region berichtet, häufig zusammen mit nationalen und internationalen Nachrichten.",
+  "source": "gpt-oss-120b"
+ },
+ "theater-and-society__1_tragic-drama": {
+  "de": "Ein Genre ernsthafter, häufig politisch motivierter Dramen, das sich durch tragische Handlungsverläufe auszeichnet, in denen Machtkämpfe, Intrigen, Rache und moralische Konflikte zentrale Rollen spielen, wie es exemplarisch in den deutschen Trauerspielen zu finden ist.",
+  "source": "gpt-oss-120b"
+ },
+ "asian-area-studies__0_social-dynamics": {
+  "de": "Der Begriff umfasst das komplexe Zusammenspiel sozialer Beziehungen, Machtstrukturen und kultureller Normen, wie sie in literarischen Werken und historischen Darstellungen zu finden sind, einschließlich persönlicher Konflikte, gesellschaftlicher Kritik und der Darstellung politischer sowie wirtschaftlicher Ereignisse.",
+  "source": "gpt-oss-120b"
+ },
+ "emigration-information-resources__2_emigration-information": {
+  "de": "Werke, die praktische Informationen, Berichte, Statistiken und Anleitungen zur Auswanderung zusammenstellen und verbreiten, einschließlich Zielorte, Rahmenbedingungen, logistische Aspekte und Ansiedlung.",
+  "source": "gpt-oss-120b"
+ },
+ "theory-of-the-beautiful-in-art__1_doctrine-of-aesthetics": {
+  "de": "Die systematische philosophisch‑theoretische Untersuchung von Schönheit, sinnlicher Wahrnehmung und den Künsten und der Natur zugrunde liegenden Prinzipien.",
+  "source": "gpt-oss-120b"
+ },
+ "royal-and-state-activities__0_royal-and-state-news-digests": {
+  "de": "Zusammenstellungen oder Periodika, die über königliche Zeremonien, militärische Bewegungen, diplomatische Verhandlungen, wissenschaftliche und kulturelle Entwicklungen sowie weitere Aktivitäten von Höfen und Staaten berichten.",
+  "source": "gpt-oss-120b"
+ },
+ "asian-area-studies__1_comprehensive-country-monographs": {
+  "de": "Ein Werk, das einen umfassenden, systematischen und vielschichtigen Überblick über ein Land oder eine Region bietet, indem es Geografie, Geschichte, Kultur, Politik, Wirtschaft und Gesellschaft behandelt, häufig auf Basis direkter Beobachtungen oder wissenschaftlicher Synthese.",
+  "source": "gpt-oss-120b"
+ },
+ "royal-and-state-activities": {
+  "de": "Das übergeordnete Thema von Berichten und Zusammenstellungen, die die politischen, militärischen, diplomatischen, zeremoniellen und sozialen Aktivitäten königlicher Höfe und Staaten dokumentieren.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "discourse-on-german-language-and-poetics__4_theory-of-german-verse-and-poetic-genres": {
+  "de": "Die systematische Auseinandersetzung mit Wesen, Formen und Kriterien der deutschen Dichtung, wie sie von Kritikern und Dichtern von Opitz bis Klopstock und Schiller entwickelt wurde.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-event-documentation": {
+  "de": "Ein journalistisches Genre, das aktuelle Ereignisse, amtliche Bekanntmachungen, politische Debatten und militärische Vorgänge eines konkreten Zeit- und Raumausschnitts zusammenstellt und darstellt, wie es beispielhaft an der Wiener Zeitung des 19. Jahrhunderts ersichtlich wird.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "regional-historical-accounts": {
+  "de": "Eine Textgattung, die umfassende historische Darstellungen politischer Ereignisse, sozialer Strukturen und kultureller Entwicklungen für bestimmte Regionen oder Nationen liefert, wobei der Schwerpunkt häufig auf Phasen des Wandels, auf Konflikten und Reformen liegt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "state-and-warfare-coverage__0_political-and-military-affairs": {
+  "de": "Ein Werk, das politische Vorgänge, militärische Aktionen sowie die damit einhergehenden sozialen und wirtschaftlichen Rahmenbedingungen beschreibt und analysiert, meist bezogen auf eine bestimmte Region oder einen bestimmten Zeitraum.",
+  "source": "gpt-oss-120b"
+ },
+ "discourse-on-german-language-and-poetics__6_development-of-print-culture": {
+  "de": "Die geisteswissenschaftliche Erforschung und Dokumentation der Anfänge, Entwicklung, technischen Verfahren und kulturellen Wirkungen des Druckwesens, insbesondere im Hinblick auf den deutschen Buchhandel und seine Bedeutung für Literatur und Reformation.",
+  "source": "gpt-oss-120b"
+ },
+ "history-of-law__0_roman-history-and-culture": {
+  "de": "Werke, die die Geschichte, Kultur, Institutionen und die intellektuelle Auseinandersetzung mit dem antiken Rom umfassend behandeln, wobei politische, militärische, rechtliche, soziale und literarische Dimensionen einbezogen werden, ebenso wie deren Rezeption und Interpretation in nachfolgenden Zeiten.",
+  "source": "gpt-oss-120b"
+ },
+ "discourse-on-german-language-and-poetics__1_german-cultural-identity": {
+  "de": "Werke, die die deutsche kulturelle Identität erforschen, verteidigen oder kritisieren, vornehmlich über Sprache, Literatur und das intellektuelle Leben, häufig im Kontrast zu fremden Einflüssen.",
+  "source": "gpt-oss-120b"
+ },
+ "history-of-law__1_roman-legal-doctrine": {
+  "de": "Die systematische Erforschung der Prinzipien, Quellen und fachlichen Strukturen des römischen Rechts, einschließlich seiner konzeptuellen Grundlagen und der doktrinären Entwicklung.",
+  "source": "gpt-oss-120b"
+ },
+ "mainzer-journal-reportage": {
+  "de": "Eine Zusammenstellung von Artikeln des Mainzer Journals, die die vielschichtigen politischen, militärischen, ökonomischen und sozialen Ereignisse und Debatten in Deutschland und Europa während der Revolutionen 1848/1849 dokumentiert.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "regional-historical-accounts__0_regional-newspaper-edition": {
+  "de": "Eine umfassende Darstellung einer einzelnen Ausgabe einer Regionalzeitung, die lokale, nationale und internationale Nachrichten, kulturelle Beiträge sowie wirtschaftliche Berichte einschließt.",
+  "source": "gpt-oss-120b"
+ },
+ "discourse-on-german-language-and-poetics__0_music-theory": {
+  "de": "Die systematische Erforschung der Prinzipien, Strukturen und Praktiken der Musik, die Harmonie, Kontrapunkt, Akustik, Stimmung, Ästhetik, Pädagogik und Aufführungspraxis einschließt, wie sie in historischen theoretischen, praktischen und wissenschaftlichen Werken behandelt werden.",
+  "source": "gpt-oss-120b"
+ },
+ "regional-historical-accounts__1_regional-history": {
+  "de": "Ein umfassender historischer Bericht über eine bestimmte geografische Region, der deren Geografie, Siedlungen, Völker, politische Ereignisse, kulturelle Entwicklungen und lokale Traditionen behandelt.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-event-documentation__2_austrian-political-military-chronicle": {
+  "de": "Ein journalistisches Untergenre, das die politischen, militärischen und wirtschaftlichen Spannungen und Entwicklungen zwischen Österreich und Preußen sowie die weiter gefassten deutschen und europäischen Angelegenheiten im 19. Jahrhundert dokumentiert und analysiert.",
+  "source": "gpt-oss-120b"
+ },
+ "history-of-law__3_science-of-state-and-constitution": {
+  "de": "Die systematische Untersuchung der Beschaffenheit, Formen, Organisation und rechtlichen Grundlagen des Staates, einschließlich der Prinzipien der Gewaltenteilung, der Souveränität und des Verhältnisses zwischen Staat und Recht.",
+  "source": "gpt-oss-120b"
+ },
+ "earth-and-cosmos": {
+  "de": "Schriften, die Struktur, Geschichte und Prozesse von Erde und Kosmos untersuchen, einschließlich astronomischer, geologischer und kosmologischer Perspektiven sowie praktischer Anwendungen wie Bergbau und Metallurgie.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "news-digest": {
+  "de": "Eine Zusammenstellung von Berichten und Erörterungen, die politische Ereignisse, staatliches Handeln und öffentliche Angelegenheiten in den Mittelpunkt stellt und häufig auch militärische, wirtschaftliche und gesellschaftliche Entwicklungen berücksichtigt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "divine-revelation-in-nature": {
+  "de": "Die Praxis, in der Beobachtung und Kontemplation der Natur Gottes Attribute, Weisheit und moralische Ordnung zu erkennen und zu preisen.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "discourse-on-german-language-and-poetics__2_german-rhetorical-and-grammatical-study": {
+  "de": "Die wissenschaftliche Untersuchung und Kodifizierung der grammatischen Struktur der deutschen Sprache, ihrer rhetorischen Prinzipien, stilistischen Normen und lexikografischen Praktiken, einschließlich der Analyse von Beziehungen zwischen Sprache und Logik.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-event-documentation__1_imperial-gazette-compilation": {
+  "de": "Eine systematische Sammlung offizieller Regierungsankündigungen, Militärberichte, Rechtsverordnungen und Verwaltungshinweise, wie sie in der kaiserlichen Wiener Zeitung veröffentlicht wurden.",
+  "source": "gpt-oss-120b"
+ },
+ "bavarian-political-chronicle": {
+  "de": "Eine Zusammenstellung von Nachrichtenberichten und Parlamentsdebatten, die das politische, militärische und kulturelle Geschehen Bayerns im mittleren 19. Jahrhundert, namentlich die Beziehungen zu Preußen und Österreich, dokumentiert.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "municipal-journalism-record": {
+  "de": "Die umfassende journalistische Berichterstattung und die redaktionellen Inhalte einer Lokalzeitung, die das politische, soziale, kulturelle und alltägliche Leben einer bestimmten Region und Epoche dokumentieren.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "political-and-military-chronicle__0_periodical-news-digest": {
+  "de": "Ein Genre periodischer Publikationen, das aktuelle Berichte über politische, militärische, diplomatische und soziale Angelegenheiten sammelt und verbreitet, häufig nach Datum und Region geordnet, wie es in frühen Zeitungen zu finden war.",
+  "source": "gpt-oss-120b"
+ },
+ "historical-events-and-observations__2_current-events": {
+  "de": "Eine Sammlung von Berichten und Erzählungen, die aktuelle politische, militärische, wirtschaftliche und soziale Vorgänge in verschiedenen Regionen behandeln, darunter internationale Konflikte, staatliche Maßnahmen und kulturelle Beobachtungen.",
+  "source": "gpt-oss-120b"
+ },
+ "state-and-warfare-coverage__1_intrigue-and-moral-reckoning": {
+  "de": "Ein erzählerisches Motiv, das Protagonisten in politische Machenschaften, romantische Konflikte und moralische Krisen an Fürstenhöfen verstrickt und in Gewalt, Schuld und dem Streben nach Vergebung kulminiert.",
+  "source": "gpt-oss-120b"
+ },
+ "historical-events-and-observations__3_community-affairs-and-regulation": {
+  "de": "Eine Zusammenstellung von Berichten und Mitteilungen, die politische Vorgänge, rechtliche Angelegenheiten, Maßnahmen des öffentlichen Gesundheitswesens sowie alltägliche soziale und wirtschaftliche Aktivitäten innerhalb einer Gemeinschaft dokumentieren.",
+  "source": "gpt-oss-120b"
+ },
+ "historical-events-and-observations__4_state-affairs": {
+  "de": "Eine umfassende Kategorie, die diplomatische Verhandlungen, militärische Vorbereitungen und Feldzüge, administrative Maßnahmen sowie weitere Regierungsaktivitäten von Staaten und Herrschern umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "legal-and-administrative-regulations__2_anti-vagrancy-ordinances": {
+  "de": "Verordnungen und verwaltungsrechtliche Maßnahmen, die sich gegen Landstreicher, Bettler und wandernde Gruppen richten, einschließlich Vertreibung, Zwangsarbeit und Beschränkungen der Bewegungsfreiheit.",
+  "source": "gpt-oss-120b"
+ },
+ "horticulture-and-agriculture__0_plant-science": {
+  "de": "Die wissenschaftliche Untersuchung von Pflanzen, einschließlich ihrer Struktur, Funktion, Systematik, Verbreitung und praktischer Anwendungen wie Anbau, Forstwirtschaft und Ökologie.",
+  "source": "gpt-oss-120b"
+ },
+ "newspaper-issue-compilation__1_regional-newspaper-content": {
+  "de": "Die vielfältige Themen- und Informationspalette, die in einer Regionalzeitung üblich ist, umfasst lokale Nachrichten, Politik, Religion, Wirtschaft, Kultur und Veranstaltungen der Gemeinschaft.",
+  "source": "gpt-oss-120b"
+ },
+ "legal-and-administrative-regulations__0_political-conflict-and-reform": {
+  "de": "Ein Werk, das politische Umwälzungen, Reformbestrebungen und bürgerschaftliches Engagement dokumentiert, darunter Debatten über Regierungsführung, Rechte und soziale Fragen sowie militärische Konflikte und staatliche Handlungen.",
+  "source": "gpt-oss-120b"
+ },
+ "historical-events-and-observations__0_slave-trade-and-colonial-exploitation": {
+  "de": "Das historische System, das die Erfassung, den Transport und die Versklavung afrikanischer Menschen über den Atlantik in die Amerikas umfasste und dabei Handel, Zwangsarbeit sowie koloniale Ausbeutung beinhaltete.",
+  "source": "gpt-oss-120b"
+ },
+ "urban-gazette-compilation__0_multifaceted-urban-periodical": {
+  "de": "Ein Periodikum, das internationale, nationale und lokale Nachrichten mit administrativen, kulturellen, wissenschaftlichen und kommerziellen Inhalten verknüpft, um ein umfassendes Bild des städtischen Lebens zu dokumentieren.",
+  "source": "gpt-oss-120b"
+ },
+ "urban-gazette-compilation__1_russian-affairs-reporting": {
+  "de": "Ein thematischer Schwerpunkt in einer städtischen Zeitung, der eine ausführliche Berichterstattung über russische politische, militärische und gesellschaftliche Ereignisse bietet, darunter Einberufungen, städtischen Wiederaufbau und Nachrichten vom kaiserlichen Hof, neben lokalen Verwaltungshinweisen.",
+  "source": "gpt-oss-120b"
+ },
+ "newspaper-issue-compilation__0_swiss-national-character": {
+  "de": "Der Begriff der schweizerischen Nationalidentität umfasst die kollektive Darstellung von Geografie, Geschichte, Kultur, Politik und Gesellschaft der Schweiz in Medien und Literatur und spiegelt ein gemeinsames Zugehörigkeitsgefühl sowie den nationalen Charakter wider.",
+  "source": "gpt-oss-120b"
+ },
+ "mainzer-journal-reportage__0_local-political-journalism": {
+  "de": "Ein Genre des Zeitungsjournalismus, das sich auf die politischen, wirtschaftlichen und sozialen Belange einer bestimmten Region konzentriert, wie es am Beispiel der Berichterstattung des Mainzer Journal über Mainz und die Pfalz während der Revolutionen von 1848‑1849 zu sehen ist.",
+  "source": "gpt-oss-120b"
+ },
+ "historical-events-and-observations__5_seventeenth-century-conflict-narratives": {
+  "de": "Ein thematischer Teilbereich, der militärische Feldzüge, Belagerungen, Seeschlachten sowie die damit verbundenen diplomatischen Manöver im Europa des 17. Jahrhunderts behandelt, wobei insbesondere die Kräfte Frankreichs, Spaniens, der Niederlande und des Osmanischen Reiches im Fokus stehen.",
+  "source": "gpt-oss-120b"
+ },
+ "legal-and-administrative-regulations__1_gypsy-exclusion-ordinances": {
+  "de": "Ein Bündel von Rechts‑ und Verwaltungsvorschriften, das gezielt gegen Romani gerichtet ist und Verbote, Ausweisungsbefehle, Festnahmeanordnungen sowie strafrechtliche Bestimmungen zur Durchsetzung und bei Verstößen umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-report-collection__2_yearbook-of-political-and-military-affairs": {
+  "de": "Ein periodisch erscheinendes Werk, das systematisch die politischen, militärischen, diplomatischen und gesellschaftlichen Vorgänge eines bestimmten Jahres zusammenfasst und darstellt, wobei häufig königliche Aktivitäten, akademische Bekanntmachungen und sonstige Mitteilungen enthalten sind.",
+  "source": "gpt-oss-120b"
+ },
+ "knowledge-systems__1_structural-organization": {
+  "de": "Die strukturierte Anordnung sozialer, wirtschaftlicher und kosmischer Systeme, die das kollektive Leben und das individuelle Handeln bestimmt.",
+  "source": "gpt-oss-120b"
+ },
+ "love-as-a-literary-theme__1_anthological-love-poetry": {
+  "de": "Die thematische Ausgestaltung der Liebe als zentrales Motiv in Sammelbänden mit Lyrik und kurzer Prosa, die emotionale, moralische, mythologische und reflektierende Dimensionen umfasst.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "mainzer-journal-reportage__1_political-reporting": {
+  "de": "Eine Sammlung von Zeitungsartikeln und Berichten, die politische, militärische, finanzielle und soziale Ereignisse behandeln, darunter Parlamentsdebatten, Verfassungsreformen, internationale Angelegenheiten sowie regionale Vorfälle, wie sie im Mainzer Journal während der Revolutionen von 1848–1849 zu finden sind.",
+  "source": "gpt-oss-120b"
+ },
+ "political-and-military-chronicle": {
+  "de": "Eine Zusammenstellung oder ein Bericht über politische und militärische Ereignisse der Zeit, einschließlich Truppenbewegungen, diplomatischer Verhandlungen, Schlachten und damit verbundener amtlicher Maßnahmen, der für gewöhnlich einen bestimmten Zeitraum abdeckt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "christian-theology__3_religious-controversy": {
+  "de": "Ein Konzept, das sämtliche Werke einschließt, die sich mit theologischen Debatten, Kritiken und der Verteidigung von Lehren befassen, darunter polemische Schriften, pastorale Anleitungen sowie juristische Gutachten zu kirchlichen Praktiken und moralischen Normen.",
+  "source": "gpt-oss-120b"
+ },
+ "knowledge-systems__2_hierarchies-of-cognition": {
+  "de": "Ein konzeptuelles Gerüst, das Wissens- und Erkenntnisformen nach ihrer Herkunft, ihrer Tiefe bzw. ihrer Gültigkeit hierarchisch einordnet und dabei häufig das Natürliche dem Übernatürlichen oder göttlichen Erkenntnis gegenüberstellt.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-and-religious-instruction__1_moral-theology": {
+  "de": "Ein Werk moralischer und theologischer Unterweisung, das biblische Figuren, insbesondere Judas Iscariot, als Vorbilder heranzieht, um Sünde, Tugend, göttliche Gerechtigkeit und soziale Korrektur zu erörtern.",
+  "source": "gpt-oss-120b"
+ },
+ "christian-theology__2_repentance-and-transformation": {
+  "de": "Die spirituelle Umwandlung des Einzelnen von einem sündhaften, weltlichen Zustand hin zu einem erlösten, Christus‑ähnlichen Zustand, bewirkt durch Buße, Demut, Gebet und göttliche Gnade.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-and-religious-instruction__0_anti-judaic-polemics": {
+  "de": "Werke, die systematisch die jüdische Religion, Kultur und sozialen Praktiken angreifen, häufig theologische Kritik mit Forderungen nach rechtlichen Beschränkungen oder gesellschaftlicher Ausgrenzung verbinden und dabei gelegentlich auch die zeitgenössischen Debatten über die jüdische Emanzipation und den Antisemitismus thematisieren.",
+  "source": "gpt-oss-120b"
+ },
+ "theoretical-psychology-of-mind-and-soul__0_mind-body-medicine": {
+  "de": "Werke, die die Wechselbeziehung zwischen mentalen Phänomenen und körperlichen Prozessen untersuchen, wobei physiologische, anatomische und pathologische Aspekte einbezogen werden und die häufig klinische oder therapeutische Implikationen thematisieren.",
+  "source": "gpt-oss-120b"
+ },
+ "diplomatic-military-chronicles": {
+  "de": "Eine Gattung historischer Dokumentation, die aktuelle Berichte über diplomatische Missionen, militärische Operationen, politische Entscheidungen und Verwaltungsangelegenheiten sammelt und verbreitet, wobei sie häufig mehrere Regionen — wie Europa und das Osmanische Reich — umfasst.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "women-in-society": {
+  "de": "Werke, die die Rollen, Lebensbedingungen, Erfahrungen und Darstellungen von Frauen in unterschiedlichen sozialen, kulturellen, religiösen und politischen Kontexten erörtern, dokumentieren oder reflektieren.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "moral-instruction-works__0_social-conduct-manuals": {
+  "de": "Eine Gattung belehrender Werke, die systematisch Regeln und praxisnahe Ratschläge für korrektes Sozialverhalten, Etikette und zwischenmenschliche Beziehungen in unterschiedlichen gesellschaftlichen Kontexten bereitstellen.",
+  "source": "gpt-oss-120b"
+ },
+ "knowledge-systems__0_political-economy": {
+  "de": "Der Wissenschaftszweig, der sich mit der Produktion, Verteilung und dem Konsum von Wohlstand im Kontext der Staatspolitik befasst und Handel, Fertigung, Geldsysteme sowie wirtschaftliche Reformen umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "christian-theology__1_lutheran-theology": {
+  "de": "Werke, die sich mit der lutherischen Lehre, Katechese und kirchlichen Praxis auseinandersetzen, sie darlegen, verteidigen oder kritisch prüfen, einschließlich ihrer Schriftautorität, der Sakramente und ihrer Beziehung zu anderen Bewegungen.",
+  "source": "gpt-oss-120b"
+ },
+ "regional-historical-accounts__2_european-political-and-military-affairs": {
+  "de": "Werke, die politische, diplomatische und militärische Ereignisse, Entscheidungen und Konflikte in Europa erfassen, darunter Berichte über Kriege, Verträge, königliche Zeremonien und die innere Verwaltung, sowie Reisebeobachtungen und lokale Vorfälle im europäischen Kontext.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "christian-theology__4_pastoral-exegesis": {
+  "de": "Die systematische Auslegung und Anwendung biblischer Schriften, insbesondere der neutestamentlichen Briefe, mit dem Ziel, christliche Lehre, moralisches Handeln und kirchliche Disziplin zu leiten.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-and-religious-instruction__2_pest-control-and-supernatural-beliefs": {
+  "de": "Werke, die sich mit der Bekämpfung von Schädlingen oder landwirtschaftlichen Schäden befassen und dabei häufig religiöse, abergläubische oder folkloristische Glaubensvorstellungen und Praktiken einbeziehen, etwa göttliche Strafen, dämonische Einflüsse und moralische Mahnungen.",
+  "source": "gpt-oss-120b"
+ },
+ "christian-theology__0_catechism-commentary": {
+  "de": "Eine systematische und umfassende Darstellung christlicher Lehre und Praxis, häufig als Katechismus strukturiert, die Themen wie die Trinität, Christologie, Sakramente und moralische Lehren behandelt.",
+  "source": "gpt-oss-120b"
+ },
+ "physical-sciences__0_electrical-phenomena-and-technology": {
+  "de": "Werke, die die Prinzipien, experimentellen Befunde und technologischen Anwendungen der Elektrizität systematisch untersuchen, beschreiben oder anwenden, einschließlich elektrostatischer und galvanischer Phänomene, elektrischer Maschinen und elektrotechnischer Geräte.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "criminality-and-legal-systems__2_historical-criminology-of-secret-languages": {
+  "de": "Die historisch‑soziologische Untersuchung organisierter krimineller Gruppen, ihrer spezialisierten Geheimsprachen (Cant) und der rechtlichen sowie polizeilichen Gegenmaßnahmen, die zu ihrer Bekämpfung entwickelt wurden.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-and-religious-instruction__3_christian-theology": {
+  "de": "Die systematische Untersuchung Gottes, göttlicher Absichten und des religiösen Lebens anhand biblischer Texte, die die Lehren von Sünde, Gnade, Buße, Prophetie und moralischem Handeln umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "economic-history__2_marxist-analysis-of-capital-and-finance": {
+  "de": "Werke, die die historische Entwicklung, die Institutionen und die Theorien ökonomischer Systeme untersuchen, einschließlich Analysen von Kapital, Finanzwesen, Banken und Marktspekulation.",
+  "source": "gpt-oss-120b"
+ },
+ "horticulture-and-agriculture__3_agricultural-science": {
+  "de": "Die Agrarwissenschaft befasst sich systematisch mit der Erforschung und Ausübung der Landwirtschaft, wobei theoretische Grundlagen, praktische Anwendungen und ökonomische Aspekte des Pflanzenbaus, der Tierhaltung, der Bodennutzung und der Betriebsführung zusammengeführt werden.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "criminality-and-legal-systems__0_artisan-guild-statutes": {
+  "de": "Die institutionalisierten Normen, Satzungen und Praktiken, die Handwerkszünfte und ihre Mitglieder regeln, einschließlich Ausbildung, Handwerkstätigkeit und sozialem Verhalten.",
+  "source": "gpt-oss-120b"
+ },
+ "economic-history__3_foundations-of-economic-theory": {
+  "de": "Die systematische und theoretische Untersuchung der grundlegenden Prinzipien, Konzepte und Methoden, die der Wirtschaftswissenschaft als Wissenschaft zugrunde liegen, einschließlich Wert, Geld und der Organisation wirtschaftlicher Tätigkeit.",
+  "source": "gpt-oss-120b"
+ },
+ "economic-history__1_moral-economic-thought": {
+  "de": "Die historische Untersuchung der frühneuzeitlichen deutschen Wirtschafts‑, Verwaltungs‑ und Polizeiwissenschaften, die das Zusammenwirken von Moralphilosophie, materialistischen Perspektiven und staatlich gelenkter Wirtschaftspolitik betont.",
+  "source": "gpt-oss-120b"
+ },
+ "moral-instruction-works__1_child-education-handbooks": {
+  "de": "Eine Gattung didaktischer Werke, die systematische Grundsätze und praxisnahe Ratschläge zur moralischen, körperlichen und seelischen Erziehung von Kindern bietet und sich häufig an Eltern oder Erzieher richtet.",
+  "source": "gpt-oss-120b"
+ },
+ "physical-sciences": {
+  "de": "Werke, die die grundlegenden Prinzipien, experimentellen Methoden und technischen Anwendungen der physikalischen Wissenschaften — einschließlich Elektrizitätslehre, Mechanik, Thermodynamik und verwandter Gebiete — systematisch darstellen, untersuchen oder anwenden.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "comparative-biology__3_comparative-anatomy-and-physiology": {
+  "de": "Die Untersuchung der Struktur und Funktion von Organismen, insbesondere von Tieren, einschließlich des Menschen, mit Schwerpunkt auf vergleichenden und entwicklungsbezogenen Aspekten.",
+  "source": "gpt-oss-120b"
+ },
+ "metallurgy-and-technical-processes__0_evolution-of-iron-and-steel-production": {
+  "de": "Ein historisch‑technischer Überblick über die Produktion, Verarbeitung und industrielle Entwicklung von Eisen und Stahl, der technologische Innovationen, ökonomische Faktoren und die kulturelle Bedeutung einbezieht.",
+  "source": "gpt-oss-120b"
+ },
+ "technical-handbooks__0_applied-mechanics": {
+  "de": "Die Erforschung und Anwendung mechanischer Prinzipien – darunter Statik, Dynamik, Fluidmechanik und Werkstofffestigkeit – zur Gestaltung und Analyse von Bauwerken, Maschinen und physikalischen Systemen.",
+  "source": "gpt-oss-120b"
+ },
+ "economic-history__0_human-development": {
+  "de": "Der Begriff der menschlichen Entwicklung umfasst die historisch‑kulturelle und wissenschaftliche Untersuchung der Evolution und des Fortschritts menschlicher Gesellschaften, einschließlich ihrer sozialen, politischen und intellektuellen Bedingungen sowie der Faktoren, die ihre Vielfalt und ihr Vorankommen beeinflussen.",
+  "source": "gpt-oss-120b"
+ },
+ "theoretical-psychology-of-mind-and-soul__1_systematic-psychological-methodology": {
+  "de": "Ein Meta‑Thema, das deutsche Werke des 18. und 19. Jahrhunderts zusammenfasst, in denen die Psychologie als rigorose, eigenständige Wissenschaft etabliert wird, und das sich durch systematische Methoden, empirische Beobachtung sowie kritische Auseinandersetzung mit Metaphysik und Philosophie auszeichnet.",
+  "source": "gpt-oss-120b"
+ },
+ "comparative-biology__4_cellular-heredity": {
+  "de": "Die Untersuchung, inwiefern erbliche Information und Entwicklungsprozesse die Entstehung und Variation von Organismen bestimmen, wobei Theorien der Vererbung, zelluläre Mechanismen und evolutionäre Anpassungen einbezogen werden.",
+  "source": "gpt-oss-120b"
+ },
+ "church-state-relations__0_religious-history": {
+  "de": "Werke, die die geschichtliche Entwicklung, die institutionellen Strukturen sowie die theologischen und politischen Funktionen christlicher Kirchen und religiöser Bewegungen analysieren, wobei Konflikte, Reformen und Praktiken berücksichtigt werden.",
+  "source": "gpt-oss-120b"
+ },
+ "comparative-biology__0_empirical-biology-of-organisms": {
+  "de": "Der Bereich der Biologie, der mittels vergleichender Beobachtungen und Experimente Ähnlichkeiten und Unterschiede in Struktur, Funktion, Entwicklung, Verbreitung und Lebensdauer von Organismen über verschiedene Taxa und Lebensräume hinweg untersucht.",
+  "source": "gpt-oss-120b"
+ },
+ "doctrinal-critique__0_religious-textual-criticism": {
+  "de": "Die wissenschaftliche Analyse und Bewertung religiöser Texte, die deren Entstehung, Zusammensetzung, Interpretation und historischen Kontext einschließt und kritische Zugänge zu Schrift und verwandten theologischen Schriften umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "church-state-relations__1_imperial-governance": {
+  "de": "Die Strukturen, Prozesse und Konflikte politischer und religiöser Autorität im Heiligen Römischen Reich, einschließlich der verfassungsrechtlichen Entwicklung, der Reichstage, der juristischen Institutionen und des Zusammenspiels von Fürsten, kirchlichen und kaiserlichen Mächten.",
+  "source": "gpt-oss-120b"
+ },
+ "technical-handbooks__3_systematic-instruction": {
+  "de": "Werke, die eine systematisch aufgebaute, methodische Unterweisung oder Anleitung zu einer bestimmten Fachrichtung, Fertigkeit oder Wissens­gebiet bereitstellen und dabei meist praktische Vorgehensweisen, theoretische Grundlagen sowie eine übersichtliche Gliederung des Inhalts umfassen.",
+  "source": "gpt-oss-120b"
+ },
+ "technical-handbooks__2_fortification-and-artillery-manuals": {
+  "de": "Ein Genre technischer Handbücher, das systematisch Theorie und Praxis von Artillerie, Befestigungswesen und verwandten militärischen Bauwerken darstellt, einschließlich geometrischer und mathematischer Methoden, Herstellungsanweisungen und Betriebsverfahren.",
+  "source": "gpt-oss-120b"
+ },
+ "public-health__1_life-sciences": {
+  "de": "Werke, die lebende Organismen systematisch untersuchen, einschließlich ihrer Anatomie, Physiologie, Chemie und medizinischen Anwendungen.",
+  "source": "gpt-oss-120b"
+ },
+ "education-and-governance__0_university-governance-and-pedagogy": {
+  "de": "Ein Sammelwerk wissenschaftlicher und polemischer Texte, das die Struktur, Verwaltung und Pädagogik von Universitäten kritisch analysiert und Reformvorschläge unterbreitet, häufig im Kontext umfassender Debatten über Staatsverwaltung und nationale Bildung.",
+  "source": "gpt-oss-120b"
+ },
+ "education-and-governance__2_educational-theory": {
+  "de": "Ein systematischer Gedankenkörper und Prinzipienkomplex, der die Zielsetzungen, Methoden und Praktiken der Erziehung behandelt und dabei philosophische Grundlagen, die Curriculumentwicklung sowie die institutionelle Organisation umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "discourse-on-german-language-and-poetics__3_linguistics": {
+  "de": "Die wissenschaftliche Erforschung der Sprache in all ihren Aspekten — strukturell, historisch, vergleichend, theoretisch, philosophisch, physiologisch und kulturell —, einschließlich der Analyse von Lautgesetzen, Grammatik, Sprachursprung, Sprachwandel, nationalen Sprachdiskursen und der Disziplingeschichte selbst.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "metallurgy-and-technical-processes__1_alchemical-distillation-and-medical-preparations": {
+  "de": "Der Cluster konzentriert sich auf die historische Praxis der alchemistischen Destillation und verwandter Verfahren zur Herstellung mineralischer und metallischer Präparate, wobei ein erheblicher Schwerpunkt auf deren medizinischen Anwendungen liegt.",
+  "source": "gpt-oss-120b"
+ },
+ "doctrinal-critique__2_polemical-attacks-on-zinzendorf": {
+  "de": "Ein Korpus polemischer Schriften, das systematisch Count Zinzendorf und die Herrnhuter movement attackiert, sie der Häresie, Gotteslästerung und doktrinären Verfälschung beschuldigt und zugleich die orthodoxen lutherischen Lehren verteidigt.",
+  "source": "gpt-oss-120b"
+ },
+ "history-of-law__2_law-of-nations": {
+  "de": "Der Regelungsrahmen aus Regeln und Grundsätzen, der die Beziehungen zwischen Staaten und anderen internationalen Akteuren bestimmt, einschließlich der historischen und theoretischen Grundlagen des Völkerrechts, seiner Quellen, seiner Träger sowie der Regelung von Krieg und Frieden.",
+  "source": "gpt-oss-120b"
+ },
+ "horticulture-and-agriculture__2_soil-fertility-management": {
+  "de": "Die Theorie und Praxis, die Bodenproduktivität durch den Einsatz von Bodenverbesserungsmaßnahmen, Anbautechniken und Nährstoffmanagement zu steigern und zu erhalten, um die Ernteerträge zu optimieren.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-report-collection__1_epochal-political-compendium": {
+  "de": "Eine Sammlung bzw. ein Periodikum, das einen thematischen Überblick über die politischen, militärischen, diplomatischen und sozialen Ereignisse und Entwicklungen einer bestimmten historischen Periode bietet und häufig Analysen von Machtverhältnissen und Konflikten enthält.",
+  "source": "gpt-oss-120b"
+ },
+ "education-and-governance__1_moral-pedagogy": {
+  "de": "Die systematische Förderung des moralischen Charakters und der religiösen Sensibilität von Individuen, häufig durch didaktische Texte und pädagogische Methoden, bildet die Grundlage für persönliches und gesellschaftliches Handeln.",
+  "source": "gpt-oss-120b"
+ },
+ "travel-narrative__0_systematic-voyage-documentation": {
+  "de": "Ein schriftliches Werk, das eine Reise oder Fahrt schildert und wissenschaftliche Expeditionsberichte, fiktive Reiseromane, persönliche Reiseberichte sowie Mischformen, die Reisebeschreibungen mit philosophischen, romantischen oder autobiografischen Elementen verknüpfen, umfasst.",
+  "source": "gpt-oss-120b"
+ },
+ "divine-revelation-in-nature__1_nature-as-god-s-handiwork": {
+  "de": "Das Verständnis der natürlichen Welt als unmittelbare Manifestation von Gottes Macht, Weisheit und moralischer Ordnung, die der Mensch beobachten, erwägen und loben kann, um den Schöpfer zu erkennen.",
+  "source": "gpt-oss-120b"
+ },
+ "theoretical-psychology-of-mind-and-soul__2_developmental-psychology-of-the-soul": {
+  "de": "Der systematische theoretische Ansatz, die Seele als dynamische, sich selbst entwickelnde Kraft zu verstehen, die vom tierischen Instinkt zum rationalen Bewusstsein fortschreitet, indem Wille, Triebe und höhere Fähigkeiten miteinander interagieren.",
+  "source": "gpt-oss-120b"
+ },
+ "german-poetry-collections__0_literary-motifs": {
+  "de": "Wiederkehrende Themen, Motive und bildhafte Elemente – zum Beispiel Liebe, Natur, Sterblichkeit, Mythologie, Patriotismus und das Übernatürliche – die die zusammengestellten Gedichte, Erzählungen und sonstigen Texte dieser Sammlungen strukturieren und durchdringen.",
+  "source": "gpt-oss-120b"
+ },
+ "political-and-military-chronicle__2_campaign-narratives": {
+  "de": "Eine Zusammenstellung zeitgenössischer Darstellungen, die Truppbewegungen, Schlachten, Belagerungen und weitere militärische Operationen eines abgegrenzten Zeitraums beschreiben und häufig eng mit diplomatischen Entwicklungen verwoben sind.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "horticulture-and-agriculture__1_garden-literature": {
+  "de": "Eine breit gefasste Kategorie, die schriftliche Werke einschließt, die Gärten, Gartenbau und damit verbundene kulturelle, historische oder literarische Themen behandeln, darunter praktische Anleitungen, theoretische Abhandlungen, Fachzeitschriften sowie fiktionale Erzählungen mit Gartensetting.",
+  "source": "gpt-oss-120b"
+ },
+ "public-health__0_healing-arts-and-materia-medica": {
+  "de": "Die systematische Anwendung medizinischen Wissens, zu der Diagnostik, therapeutische Verfahren sowie die Herstellung und Anwendung von Heilmitteln gehören, eingebettet in den umfassenderen Kontext von Gesundheitsversorgung und Heilkunst.",
+  "source": "gpt-oss-120b"
+ },
+ "royal-and-state-activities__1_political-and-ceremonial-events": {
+  "de": "Ein Werk, das über bedeutende politische, zeremonielle oder öffentliche Ereignisse berichtet, einschließlich königlicher Zeremonien, Staatsbegräbnisse, politischer Entscheidungen und öffentlicher Demonstrationen, oft im weiteren Kontext zeitgenössischer Angelegenheiten.",
+  "source": "gpt-oss-120b"
+ },
+ "family-and-class-conflicts__1_inheritance-and-marriage-intrigues": {
+  "de": "Ein erzählerisches Muster, das sich auf Konflikte um Besitz, Erbschaft und Heiratsbündnisse konzentriert, wobei die Figuren Intrigen spinnen, verhandeln und um ihr wirtschaftliches Überleben sowie ihre soziale Stellung innerhalb von Familien‑ und Klassenhierarchien kämpfen.",
+  "source": "gpt-oss-120b"
+ },
+ "comparative-biology__2_physiognomic-analysis": {
+  "de": "Die systematische Untersuchung und Interpretation von Gesichtsmerkmalen, Schädeln und körperlichen Merkmalen als Indikatoren für Charakter, Temperament oder moralische Eigenschaften, die häufig auf menschliche, tierische und künstlerische Darstellungen angewendet wird.",
+  "source": "gpt-oss-120b"
+ },
+ "current-affairs-compilation__1_public-life-in-austria-hungary": {
+  "de": "Das breite Spektrum politischer, sozialer, wirtschaftlicher und kultureller Angelegenheiten und Ereignisse, die die öffentliche Sphäre des Österreichisch‑Ungarischen Reiches bilden, wie sie in zeitgenössischen Zeitschriften berichtet werden.",
+  "source": "gpt-oss-120b"
+ },
+ "criminality-and-legal-systems__1_criminal-law-principles": {
+  "de": "Der systematische theoretische und doktrinäre Rahmen des Strafrechts, der seine grundlegenden Prinzipien, die Klassifizierung von Straftaten sowie deren Anwendung in Strafzumessung und Verfahrensrecht einschließt.",
+  "source": "gpt-oss-120b"
+ },
+ "technical-handbooks__1_technical-and-applied-knowledge": {
+  "de": "Schriften, die praktisches oder theoretisches Wissen in technischen, wissenschaftlichen oder anwendungsorientierten Disziplinen — wie Ingenieurwesen, Mechanik, Chemie, Recht und Sporttraining — systematisch aufbereiten, in der Regel für Fachpraktiker oder ein allgemeines Lesepublikum bestimmt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "asian-area-studies__2_colonial-affairs-digest": {
+  "de": "Ein Genre periodischer Sammelwerke, das aktuelle Berichte und Analysen zu politischen, militärischen und kolonialen Angelegenheiten zusammenführt, darunter königliche Ereignisse, Aufstände sowie wirtschaftliche Projekte in Überseegebieten.",
+  "source": "gpt-oss-120b"
+ },
+ "current-affairs-compilation__2_diplomatic-military-affairs-review": {
+  "de": "Ein kompilierter Bericht oder eine periodische Publikation, die sich mit politischen, militärischen und diplomatischen Ereignissen in Mitteleuropa befasst, wobei besonderes Augenmerk auf Ungarn, Deutschland und die benachbarten Mächte gelegt wird.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "comparative-biology__1_systematic-description": {
+  "de": "Ein Werk, das eine systematisch gegliederte, umfassende Darstellung eines Gegenstandes liefert und dessen Elemente nach einem einheitlichen Schema ordnet, sei es in der Naturgeschichte, Geographie, Geschichte oder Technik.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-report-collection__0_courtly-military-news-digest": {
+  "de": "Eine periodische Zusammenstellung aktueller politischer, militärischer und höfischer Ereignisse, deren Fokus auf den Aktivitäten der Monarchen, militärischen Beförderungen und diplomatischen Angelegenheiten im Europa des 18. Jahrhunderts liegt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "periodical-report-collection": {
+  "de": "Eine Sammlung oder ein Periodikum, das die zeitgenössischen politischen, militärischen, diplomatischen und sozialen Ereignisse eines bestimmten Zeitraums zusammenstellt und dokumentiert.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "theory-of-the-beautiful-in-art": {
+  "de": "Die philosophische und theoretische Erforschung von Schönheit, künstlerischem Schaffen und den den schönen Künsten zugrundeliegenden Prinzipien, umfassend Ästhetik, Kunsttheorie und die Analyse von Kunstwerken.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "doctrinal-critique__1_zarathustrian-moral-critique": {
+  "de": "Eine philosophische Kritik, die mithilfe der Figur Zarathustra herkömmliche moralische und religiöse Werte neu interpretiert und auf den Kopf stellt, indem sie Selbstüberwindung und die Schaffung neuer Werte propagiert.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "history-of-law__4_history-of-german-law": {
+  "de": "Die wissenschaftliche Erforschung der Entwicklung, der Quellen und der Institutionen des Rechts in den deutschsprachigen Territorien vom frühen Mittelalter bis in die Frühe Neuzeit, einschließlich der Rezeption des römischen Rechts und der Herausbildung der Rechtswissenschaft.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "earth-and-cosmos__1_earth-sciences": {
+  "de": "Die Erdwissenschaften umfassen die Erforschung der Erde, ihrer Zusammensetzung, ihres Aufbaus, ihrer Prozesse und ihrer Geschichte, einschließlich der Geologie, Mineralogie, Paläontologie und verwandter Disziplinen, sowie praktische Anwendungen wie Bergbau und Metallurgie.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "german-poetry-collections__1_patriotic-poetry": {
+  "de": "Unter patriotischer Dichtung versteht man eine literarische Gattung, die vor allem in Gedichten und Hymnen nationalen Stolz, politischen Widerstand oder die Verehrung von Herrschern und göttlichen Mächten thematisiert, häufig vor dem Hintergrund von Krieg, Freiheit und kultureller Identität.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "historical-events-and-observations__1_peace-treaty-summaries": {
+  "de": "Förmliche Verträge, Friedensschlüsse und damit verbundene diplomatische Verhandlungen, die territoriale, rechtliche und politische Regelungen zwischen Staaten oder Parteien festlegen.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "diplomatic-military-chronicles__0_political-and-cultural-affairs": {
+  "de": "Ein Werk, das politische Ereignisse, diplomatische Beziehungen, kulturelle Praktiken und gesellschaftliche Verhältnisse verschiedener Regionen berichtet oder schildert, oft unter Einbeziehung historischer oder zeitgenössischer Darstellungen von Herrschaft, Konflikten und kulturellem Austausch.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "political-and-military-chronicle__1_european-military-and-diplomatic-chronicle": {
+  "de": "Eine periodische oder jährliche Zusammenstellung von Berichten über militärische Operationen, Truppenbewegungen, diplomatische Verhandlungen und politische Ereignisse in Europa, die in der Regel ein bestimmtes Jahr oder einen bestimmten Zeitraum abdeckt.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "village-social-dynamics__0_pastoral-existentialism": {
+  "de": "Der übergreifende Themenkomplex handelt von Individuen in ländlichen Gemeinschaften, die sich mit Fragen persönlicher Identität, moralischen Dilemmata und gesellschaftlichen Zwängen auseinandersetzen – vor dem Hintergrund wirtschaftlicher Not, rechtlicher Konflikte und des Spannungsfelds zwischen Tradition und Moderne.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "asian-area-studies": {
+  "de": "Eine wissenschaftliche Gattung, die systematische Beschreibungen und Analysen asiatischer Länder, ihrer Geografie, Kulturen, Wirtschaften und internationalen Beziehungen umfasst und häufig auf Reiseberichten sowie diplomatischen Expeditionen beruht.",
+  "source": "gpt-oss-120b"
+ },
+ "periodical-event-documentation__0_revolutionary-period-reporting": {
+  "de": "Ein Werk, das die Ereignisse, politischen Debatten, militärischen Aktionen und sozialen Verhältnisse der Revolutionszeit 1848/49 zusammenstellt und darüber berichtet, wobei der Schwerpunkt auf Wien und den deutschen Staaten liegt und internationale Entwicklungen einbezogen werden.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "bavarian-political-chronicle__1_bavarian-governmental-and-legislative-reports": {
+  "de": "Ein umfassender Überblick über die legislativen, administrativen und politischen Aktivitäten in Bayern, einschließlich parlamentarischer Debatten, Regierungsbeschlüssen und Verwaltungsangelegenheiten.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ },
+ "classical-heritage__1_greek-history-and-culture": {
+  "de": "Werke, die sich mit der Geschichte, Gesellschaft, Kultur oder den aktuellen Angelegenheiten griechischsprachiger Völker befassen, einschließlich der antiken griechischen Zivilisation, des Griechischen Unabhängigkeitskriegs und moderner griechischer Gemeinschaften.",
+  "source": "nvidia/nemotron-3-ultra-550b-a55b"
+ }
+}

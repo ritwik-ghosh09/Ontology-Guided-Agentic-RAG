@@ -1,0 +1,212 @@
+{
+  "n": 24,
+  "k": 10,
+  "arms": {
+    "cap6": 6,
+    "cap2": 2
+  },
+  "table": {
+    "cap6": {
+      "prior P": 0.387,
+      "prior R": 0.938,
+      "prior/sub-q P": 0.499,
+      "files P": 0.601,
+      "files R": 0.938,
+      "files F1": 0.705,
+      "files Hit@10": 1.0,
+      "files MRR": 0.951,
+      "chunks P": 0.104,
+      "chunks R": 0.615,
+      "chunks F1": 0.176,
+      "chunks Hit@10": 0.833,
+      "chunks MRR": 0.509,
+      "prior size": 17.5,
+      "prior/sub-q size": 10.396,
+      "sub-themes P": 0.836,
+      "sub-themes R": 0.938,
+      "hops chunk recall": 0.729,
+      "picks per kept sub-theme": 1.21,
+      "Layer-1 fallback sub-questions": 9
+    },
+    "cap2": {
+      "prior P": 0.507,
+      "prior R": 0.896,
+      "prior/sub-q P": 0.556,
+      "files P": 0.645,
+      "files R": 0.896,
+      "files F1": 0.729,
+      "files Hit@10": 1.0,
+      "files MRR": 0.938,
+      "chunks P": 0.104,
+      "chunks R": 0.615,
+      "chunks F1": 0.175,
+      "chunks Hit@10": 0.833,
+      "chunks MRR": 0.439,
+      "prior size": 16.417,
+      "prior/sub-q size": 9.771,
+      "sub-themes P": 0.836,
+      "sub-themes R": 0.938,
+      "hops chunk recall": 0.729,
+      "picks per kept sub-theme": 0.84,
+      "Layer-1 fallback sub-questions": 9
+    }
+  },
+  "cap2_vs_cap6": [
+    {
+      "metric": "prior P",
+      "delta": 0.12,
+      "ci95": [
+        0.038,
+        0.222
+      ],
+      "p": 0.0093,
+      "wins": 9,
+      "losses": 3,
+      "p_holm": 0.1209
+    },
+    {
+      "metric": "prior R",
+      "delta": -0.042,
+      "ci95": [
+        -0.104,
+        0.0
+      ],
+      "p": 0.5,
+      "wins": 0,
+      "losses": 2,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "prior/sub-q P",
+      "delta": 0.057,
+      "ci95": [
+        -0.024,
+        0.14
+      ],
+      "p": 0.1851,
+      "wins": 8,
+      "losses": 5,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "files P",
+      "delta": 0.044,
+      "ci95": [
+        -0.012,
+        0.11
+      ],
+      "p": 0.1992,
+      "wins": 6,
+      "losses": 3,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "files R",
+      "delta": -0.042,
+      "ci95": [
+        -0.104,
+        0.0
+      ],
+      "p": 0.5,
+      "wins": 0,
+      "losses": 2,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "files F1",
+      "delta": 0.024,
+      "ci95": [
+        -0.026,
+        0.077
+      ],
+      "p": 0.3887,
+      "wins": 6,
+      "losses": 4,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "files Hit@10",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "wins": 0,
+      "losses": 0,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "files MRR",
+      "delta": -0.014,
+      "ci95": [
+        -0.062,
+        0.021
+      ],
+      "p": 1.0,
+      "wins": 1,
+      "losses": 1,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "chunks P",
+      "delta": -0.001,
+      "ci95": [
+        -0.014,
+        0.012
+      ],
+      "p": 1.0,
+      "wins": 2,
+      "losses": 3,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "chunks R",
+      "delta": 0.0,
+      "ci95": [
+        -0.083,
+        0.083
+      ],
+      "p": 1.0,
+      "wins": 2,
+      "losses": 2,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "chunks F1",
+      "delta": -0.001,
+      "ci95": [
+        -0.024,
+        0.022
+      ],
+      "p": 1.0,
+      "wins": 2,
+      "losses": 3,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "chunks Hit@10",
+      "delta": 0.0,
+      "ci95": [
+        -0.125,
+        0.125
+      ],
+      "p": 1.0,
+      "wins": 1,
+      "losses": 1,
+      "p_holm": 1.0
+    },
+    {
+      "metric": "chunks MRR",
+      "delta": -0.07,
+      "ci95": [
+        -0.172,
+        0.004
+      ],
+      "p": 0.3125,
+      "wins": 1,
+      "losses": 4,
+      "p_holm": 1.0
+    }
+  ]
+}

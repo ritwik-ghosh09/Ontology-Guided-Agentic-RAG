@@ -1,0 +1,102 @@
+{
+ "slot_id": "x-l06",
+ "reasoning_type": "inference",
+ "question": "Wie stellt die Catechismus-Milch als Katechismus-Erklärung mit Christologie Osianders Rechtfertigungslehre als Auslöser des Stancarismus dar, und warum konnte sich diese Lehre nach der späteren Darstellung von Osianders Streit mit Melanchthon und den Philippisten nicht durchsetzen?",
+ "steps": [
+  {
+   "question": "Wie stellt die Catechismus-Milch als systematische Katechismus-Erklärung der christlichen Lehre, mit Christologie und Trinität, Osianders Lehre von der Rechtfertigung als Auslöser des Stancarismus dar?",
+   "answer": "Als Osiander vorgab, die Rechtfertigung des Menschen gehöre allein zur göttlichen Natur, sei Stancarus in Preußen auf das andere Extrem gefallen und habe gelehrt, Christus sei unser Mittler nur nach seiner Menschheit; die Catechismus-Milch verwirft dies als Stänkerei und Schwarm.",
+   "doc": "K1",
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "Als Osiander (sind Wort seines Sohns) vorgab die Rechtfertigung des Menschen gehöre nur allein zu der Göttlichen Natur/ ist Stancarus auf das andere extremum gefallen/ und hat diese böse gefährliche Meinung vorgebracht; Christus sei unser Mittler nur allein nach seiner Menschheit."
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Im Jahr Christi 1556. entstand in Preußen ein neuer Schwarm und war der stänker Fr. Stancarus ein Jtalianer aus Mantua gebürtig"
+    }
+   ],
+   "constraints": [
+    [
+     "Osiander"
+    ],
+    [
+     "Stancar"
+    ]
+   ]
+  },
+  {
+   "question": "Was lehrte Osiander im Streit mit Melanchthon und den Philippisten über die Rechtfertigung, und warum konnte sich seine Lehre nicht durchsetzen?",
+   "answer": "Osiander bezeichnete die Rechtfertigung als die in uns wirkende wesentliche Gerechtigkeit Gottes und lehrte, die Gottheit wohne in ihrer Fülle in den lebendigen Gliedern Christi. Seine Ansichten galten als wichtig, konnten aber nicht durchdringen, weil sie sich dem in Trient ergriffenen System zu nähern schienen, als man keine Annäherung mehr wollte; die Osiandristen unterlagen.",
+   "doc": "K2",
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Obgleich sich Osiander gegen die Wittenberger Schule, deren Autorität ihn früher zuweilen beschränkt hatte, namentlich gegen Melanchthon und dessen Anhänger, die Philippisten, in heftigen Widerspruch warf"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "er lehrte vielmehr, daß die Gottheit in ihrer Fülle in Denen wohne welche lebendige Glieder Christi seien, wie in Christo selbst."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Die Rechtfertigung bezeichnet er als die in uns wirkende wesentliche Gerechtigkeit Gottes"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "aber durchdringen konnten sie nicht, schon darum nicht, weil sie wenigstens das Ansehen hatten als näherten sie sich dem in Trident ergriffenen System"
+    },
+    {
+     "ctx": "K2b",
+     "quote": "Auch die Osiandristen unterlagen, wiewohl sie mächtige Unterstützung gefunden hatten."
+    }
+   ],
+   "constraints": [
+    [
+     "Osiander"
+    ],
+    [
+     "Philippist"
+    ]
+   ]
+  },
+  {
+   "question": "Was folgt aus beiden Darstellungen für Osianders Stellung im Luthertum?",
+   "answer": "Beide behandeln Osianders Rechtfertigungslehre, die die göttliche Natur bzw. die einwohnende Gottheit betont, als abweichende Position: Die Catechismus-Milch sieht in ihr den Anstoß zu einem neuen Irrtum, die spätere Darstellung zeigt, dass sie gegenüber der Wittenberger Lehre unterlag, weil sie dem Trienter System nahe zu stehen schien."
+  }
+ ],
+ "common_topic": "Osianders Rechtfertigungslehre und der Osiandrische Streit",
+ "person_names": [
+  "Osiander",
+  "Melanchthon"
+ ],
+ "rationale": "The Lutheran catechism explanation (source side) names Osiander's doctrine of justification as the extreme that provoked Stancarus's opposite error; the later Reformation history (target side) explains Osiander's doctrine and why the Osiandrists lost against the Wittenberg school, so the doctrinal dispute shaped the confessional settlement along the INFLUENCES link; the target work is reached through the dispute only.",
+ "answer": "Die Catechismus-Milch führt den Stancarismus auf Osiander zurück: Als dieser vorgab, die Rechtfertigung des Menschen gehöre allein zur göttlichen Natur, sei Stancarus auf das andere Extrem gefallen und habe gelehrt, Christus sei unser Mittler nur nach seiner Menschheit [1]. Diesen neuen Schwarm, der in Preußen entstand, verwirft sie als Stänkerei und vergleicht ihn mit dem Irrtum des Nestorius [1]. Nach der späteren Darstellung geriet Osiander mit der Wittenberger Schule, namentlich mit Melanchthon und den Philippisten, in heftigen Widerspruch [2]. Er bezeichnete die Rechtfertigung als die in uns wirkende wesentliche Gerechtigkeit Gottes und lehrte, die Gottheit wohne in ihrer Fülle in den lebendigen Gliedern Christi [2]. Seine Ansichten konnten nicht durchdringen, weil sie sich dem in Trient ergriffenen System zu nähern schienen, zu einer Zeit, in der man keine Annäherung mehr wollte; auch die Osiandristen unterlagen [3]. In beiden Darstellungen erscheint Osianders auf das Göttliche gerichtete Rechtfertigungslehre damit als abweichende Position, die die lutherische Lehrbildung abwehrte [1][3].",
+ "key_points": [
+  {
+   "point": "Catechismus-Milch: Osianders Satz, die Rechtfertigung gehöre allein zur göttlichen Natur, trieb Stancarus ins andere Extrem.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Stancarus lehrte, Christus sei Mittler nur nach seiner Menschheit; die Catechismus-Milch verwirft das als Schwarm.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Osiander stand im Streit mit Melanchthon und den Philippisten; Rechtfertigung als in uns wirkende wesentliche Gerechtigkeit Gottes.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Seine Lehre drang nicht durch, weil sie dem Trienter System nahe zu stehen schien; die Osiandristen unterlagen.",
+   "cites": [
+    3
+   ]
+  }
+ ]
+}

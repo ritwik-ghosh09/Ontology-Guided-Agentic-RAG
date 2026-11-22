@@ -1,0 +1,28 @@
+{
+ "main-b509857747": {
+  "question": "Wollen die Schlegel-Brüder in ihrem Beitrag von 1799 die Schriften Kants durch eine bessere Ordnung verständlich machen, und sieht Chamberlain in seiner Schrift von 1899 den Mittelpunkt von Kants Wirken in der Frage nach dem sittlichen Kern der Individualität?",
+  "names": [
+   "Schlegel",
+   "Chamberlain"
+  ],
+  "runs": {
+   "mit_Kontexten": "Ja: Schlegel 1799 möchte Kants Schriften durch bessere Ordnung (Periodenbau, Episoden, Wiederholungen) verständlich machen, ohne ihren Reichtum zu schmälern; Chamberlain 1899: Mittelpunkt von Kants Wirken ist die Frage nach dem sittlichen Kern der Individualität.",
+   "nur_K1": "",
+   "nur_K2": ""
+  },
+  "verdicts": {
+   "mit_Kontexten": "korrekt",
+   "nur_K1": "teilweise",
+   "nur_K2": "teilweise",
+   "schritt_1": "korrekt",
+   "schritt_2": "korrekt"
+  },
+  "judgments": {
+   "topic_coherent": true,
+   "multi_step": true,
+   "reasonable": true
+  },
+  "decision": "",
+  "feedback": ""
+ }
+}

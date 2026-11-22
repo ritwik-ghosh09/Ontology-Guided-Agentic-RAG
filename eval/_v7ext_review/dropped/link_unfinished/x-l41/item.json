@@ -1,0 +1,116 @@
+{
+ "slot_id": "x-l41",
+ "reasoning_type": "comparison",
+ "question": "Unterscheidet auch die spätere Schilderung, in der Judas im Hause Simons bei der Köchin über die kostbare Salbung spottet, die Frau, die Christus salbte, von Maria Magdalena, wie es die Catechismus-Milch gegen Baronius tut, nach der die Salbende die Schwester des Lazarus war?",
+ "steps": [
+  {
+   "question": "Wen hält die Catechismus-Milch für die Frau, die Christus salbte, und wie beurteilt sie die Behauptung des Baronius, sie sei die Sünderin aus dem Hause Simons und Maria Magdalena gewesen?",
+   "answer": "Sie hält die Salbende für die Maria, die nach Lukas 10 zu den Füßen des Herrn saß, und für die Schwester des Lazarus; die Behauptung des Baronius, sie sei die Sünderin aus dem Hause Simons des Pharisäers und Maria Magdalena, nennt sie ungewiss, zweifelhaft und der evangelischen Wahrheit wenig gemäß.",
+   "doc": "K1",
+   "constraints": [
+    [
+     "Baronius"
+    ],
+    [
+     "Simon"
+    ],
+    [
+     "Magdalen"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K1a",
+     "quote": "De hac foemina (sc. quae Christus unxit) illud certo constat, quod fuerit illa, quae Luc. 10. . 39. dicitur, sedisse secus pedes Domini"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Certum & illud est, quod fuerit soror Lazarus"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "Illud vero non solum incertum & dubium, sed etiam veritati Evangelicae parum congruum, quod Baronius"
+    },
+    {
+     "ctx": "K1a",
+     "quote": "in domo Simonis Pharisaei fuerat prius unctus, ac Mariam illam Magdalenam"
+    }
+   ]
+  },
+  {
+   "question": "Wie stellt die spätere Schilderung, in der Judas im Hause Simons bei der Köchin über die Salbung spottet, die Frau dar, die Christus salbte?",
+   "answer": "Sie nennt die Salbende Magdalena: Judas verdross, dass Magdalena so kostbare Salbe ausgoss; er redete im Haus Simons bei der Köchin und den Kammer- und Stubenmenschen spöttisch über sie und wunderte sich, dass Jesus eine so beschriene Person zu sich lasse; Jesus aber lobte Magdalena.",
+   "doc": "K2",
+   "constraints": [
+    [
+     "Köchin"
+    ],
+    [
+     "Simon"
+    ],
+    [
+     "Judas"
+    ]
+   ],
+   "evidence": [
+    {
+     "ctx": "K2a",
+     "quote": "Wie Judas wahrgenommen/ daß Magdalena ein so kostbare Salben ausgossen"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "welcher in allen Winkeln des Haus Simonis bei der Köchin/ und Küchelmenschen/ bei Kammern- und Stubenmenschen gar spöttisch geredet über die Magdalena"
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Es wundere ihn nur/ daß der Herr Jesus möge ein solche beschrayte Person zu sich lassen."
+    },
+    {
+     "ctx": "K2a",
+     "quote": "Jesus lobte dazumal schon Magdalenam"
+    }
+   ]
+  },
+  {
+   "question": "Unterscheiden beide Darstellungen die Salbende gleichermaßen von Maria Magdalena?",
+   "answer": "Nein: Die Catechismus-Milch trennt die Salbende, die Schwester des Lazarus, von der Sünderin und von Maria Magdalena; die spätere Schilderung nennt die Salbende Magdalena und lässt Judas sie eine beschriene Person nennen."
+  }
+ ],
+ "answer": "Nein. Die Catechismus-Milch hält mit Gerhards Evangelienharmonie für gewiss, dass die Frau, die Christus salbte, jene Maria war, die nach Lukas 10 zu den Füßen des Herrn saß, und dass sie die Schwester des Lazarus war [1]. Die Behauptung des Baronius, diese Maria sei die Sünderin, von der Christus im Hause Simons des Pharisäers gesalbt wurde, und zugleich Maria Magdalena, nennt sie ungewiss, zweifelhaft und der evangelischen Wahrheit wenig gemäß [1]. Die spätere Schilderung dagegen nennt die Salbende ausdrücklich Magdalena: Judas verdross, dass sie eine so kostbare Salbe ausgoss [2]. Er redete im Haus Simons bei der Köchin und bei den Kammer- und Stubenmenschen spöttisch über Magdalena und wunderte sich, dass Jesus eine so beschriene Person zu sich lasse, während Jesus sie lobte [2]. Damit setzt die spätere Darstellung die Salbende mit Maria Magdalena gleich, die die Catechismus-Milch von ihr unterscheidet [1][2].",
+ "key_points": [
+  {
+   "point": "Nein: Die spätere Schilderung nennt die Salbende Magdalena, die Catechismus-Milch unterscheidet sie von Maria Magdalena.",
+   "cites": [
+    1,
+    2
+   ]
+  },
+  {
+   "point": "Catechismus-Milch: Die Salbende ist die Maria aus Lukas 10, die Schwester des Lazarus.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Catechismus-Milch: Baronius' Gleichsetzung mit der Sünderin aus dem Hause Simons und mit Maria Magdalena ist ungewiss und der evangelischen Wahrheit wenig gemäß.",
+   "cites": [
+    1
+   ]
+  },
+  {
+   "point": "Spätere Schilderung: Judas verdross Magdalenas kostbare Salbe; er spottete im Haus Simons bei der Köchin über sie.",
+   "cites": [
+    2
+   ]
+  },
+  {
+   "point": "Jesus lobte Magdalena, obwohl Judas sie eine beschriene Person nannte.",
+   "cites": [
+    2
+   ]
+  }
+ ],
+ "common_topic": "Die Salbung Christi und die Frage, ob die Salbende Maria Magdalena war",
+ "rationale": "The Lutheran catechism explanation (source side) rejects Baronius' identification of the woman who anointed Christ with the sinner of Luke 7 and Mary Magdalene; the later Catholic moral work (target side) retells the anointing in Simon's house as Magdalene's, with Judas mocking her, so the doctrinal dispute over the anointer is carried into moral instruction along the INFLUENCES link; the question reaches the later work only through the anointing episode.",
+ "person_names": []
+}
