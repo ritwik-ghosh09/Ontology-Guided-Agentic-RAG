@@ -59,7 +59,10 @@ load_dotenv(REPO_ROOT / ".env")
 logger = logging.getLogger("ingestion")
 
 CORPUS_DIR = REPO_ROOT / "dta_corpus"
-CHECKPOINT_DIR = REPO_ROOT / "ingestion" / "checkpoints"
+# resume state + caches; INGEST_CHECKPOINT_DIR moves them out of the source
+# tree (the Docker l2-index service keeps them on its state volume)
+CHECKPOINT_DIR = Path(os.getenv("INGEST_CHECKPOINT_DIR")
+                      or REPO_ROOT / "ingestion" / "checkpoints")
 V3_NODES_JSON = REPO_ROOT / "visualization" / "concept_pipeline" / "out" / "v3_nodes.json"
 
 WORKER_TORCH_THREADS = 2   # per-worker CPU budget (8 workers × 2 = 16 cores)

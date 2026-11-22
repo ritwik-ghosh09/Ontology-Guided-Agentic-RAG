@@ -1,15 +1,19 @@
 # syntax=docker/dockerfile:1
 #
-# Chat UI of the ontology-guided agentic RAG pipeline, built in four layers
+# Chat UI of the ontology-guided agentic RAG pipeline, built in five layers
 # so that a code change rebuilds only the last one:
 #
 #   1. OS       python:3.12-slim + the few system libraries the wheels need
 #   2. Python   the pinned packages of requirements-chat.txt (CPU-only torch)
 #   3. models   jina-embeddings-v3, BM42, BM25, jina-reranker-v2 (~3.5 GB)
-#   4. app      the query-time code, the frontend and the ontology artifacts
+#   4. corpus   the DTA corpus as Markdown (3,337 documents, ~1 GB)
+#   5. app      the query-time code, the frontend, the ontology artifacts
 #               (incl. the Ontology v4.3 graph export, out/v4_3/aura_export.json)
+#               and the Layer-2 ingestion scripts
 #
-# Start it with ./run_chat.sh (or `docker compose up -d`); the credentials
+# One image, two services (docker-compose.yml): `l2-index` builds the Layer-2
+# index on first start (docker/build_layer2.py), then `chat` serves the UI.
+# Start both with ./run_chat.sh (or `docker compose up -d`); the credentials
 # come from .env at run time and are never part of the image.
 
 # --------------------------------------------------------------------------- #
@@ -48,7 +52,13 @@ RUN python /tmp/prefetch_models.py \
  && chmod -R a+rwX /opt/models
 
 # --------------------------------------------------------------------------- #
-# 4. App layer: exactly the files the chat server imports or reads
+# 4. Corpus layer: the Graph Retriever's document cards, the chunk summaries of
+#    Layer 2, and the input of the Layer-2 index build
+# --------------------------------------------------------------------------- #
+COPY dta_corpus/ dta_corpus/
+
+# --------------------------------------------------------------------------- #
+# 5. App layer: exactly the files the chat server and the index build read
 # --------------------------------------------------------------------------- #
 COPY fau-llm-api.py ./
 COPY config/ config/
@@ -56,7 +66,12 @@ COPY agents/ agents/
 COPY retrieval/ retrieval/
 COPY api/ api/
 COPY frontend/ frontend/
-COPY ingestion/run_ingestion.py ingestion/
+COPY ingestion/run_ingestion.py ingestion/qdrant_uploader.py \
+     ingestion/ingest_raw_chunks.py ingestion/ingest_context_chunks.py \
+     ingestion/
+# NER cache of the context headers (all 471,594 chunks; no spaCy needed)
+COPY ingestion/checkpoints/summary_names.json ingestion/checkpoints/
+COPY docker/build_layer2.py docker/
 COPY eval/llm_lanes_v6.py eval/
 COPY visualization/concept_pipeline/out/v4_nodes.json \
      visualization/concept_pipeline/out/causal_edges.json \
@@ -70,9 +85,11 @@ COPY visualization/concept_pipeline/out/v4_3/aura_export.json \
 ENV HF_HUB_OFFLINE=1 \
     TRANSFORMERS_OFFLINE=1 \
     CHAT_STATE_DIR=/state \
+    INGEST_CHECKPOINT_DIR=/state/l2_checkpoints \
     CHAT_HOST=0.0.0.0 \
     CHAT_PORT=8070
-RUN mkdir -p /state && chmod a+rwx /state
+# the index scripts rewrite their build stamps in config/ (container-local)
+RUN mkdir -p /state && chmod a+rwx /state && chmod -R a+rwX config
 
 USER 1000:1000
 EXPOSE 8070

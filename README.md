@@ -80,8 +80,7 @@ The chat UI needs these services. Put the credentials in `.env`; see
 | **FAU LLM gateway** (`hub.nhr.fau.de/api/llmgw/v1`) | all agent LLM calls (default `deepseek-ai/DeepSeek-V4-Flash-0731`, also `gpt-oss-120b` and others); query embeddings `Qwen/Qwen3-Embedding-4B` for Layer 2 | `OPENAI_API_KEY` | yes |
 | Neo4j AuraDB | Ontology v4.3 graph (themes, sub-themes, links, documents). Unset or unreachable: the bundled export `visualization/concept_pipeline/out/v4_3/aura_export.json`, the same graph as Aura served it during the evaluation runs | `NEO4J_URI2`, `NEO4J_USER2`, `NEO4J_PASSWORD2`, `ONTOLOGY_SOURCE` (`auto` / `neo4j` / `local`) | no |
 | **Qdrant Cloud** | Layer-1 summary vectors (`descriptions`) and theme vectors (`metatheme_concepts`) | `QDRANT_URL`, `QDRANT_API_KEY` | yes |
-| **Local Qdrant** (Layer 2) | raw-chunk index `chunks_raw` + `chunks_ctx`, 471,594 points each (~9.6 GB) | `L2_QDRANT_URL` (default `http://127.0.0.1:6343`) | yes |
-| **DTA corpus** as Markdown in `dta_corpus/` (~1.9 GB) | document cards (title, author, year, description) the Reflector selects from; chunk summaries of Layer 2 | `DTA_CORPUS_DIR` (Docker only, default `./dta_corpus`) | yes |
+| Local Qdrant (Layer 2) | raw-chunk index `chunks_raw` + `chunks_ctx`, 471,594 points each (~10 GB). The Docker setup builds it from the corpus on first start (see below) | `L2_QDRANT_URL` (default `http://127.0.0.1:6343`) | built for you |
 | NVIDIA NIM | LLM failover, more models in the menu | `NVIDIA_API_KEY` | no |
 | Groq | more models in the menu | `GROQ_API_KEY1` … `GROQ_API_KEY4` | no |
 | AcademicCloud (GWDG) | more models in the menu | `ACADEMICCLOUD_API_KEY`, `ACADEMICCLOUD_BASE_URL` | no |
@@ -92,12 +91,11 @@ and the ontology), `jinaai/jina-reranker-v2-base-multilingual` (ONNX
 cross-encoder), `Qdrant/bm42-all-minilm-l6-v2-attentions` and `Qdrant/bm25`
 (sparse vectors).
 
-The vector stores and the corpus are not part of this repository. The Qdrant
-Cloud collections must be provided by their owner; ask the author for access.
-The ontology graph ships with the repository (see the Neo4j row above). The
-Markdown corpus is produced from the DTA texts by
-`data-processing/`, and the Layer-2 index can be rebuilt from it (see
-[Rebuilding the indexes](#rebuilding-the-indexes)).
+Included in the repository: the corpus (`dta_corpus/`, see
+[Corpus](#corpus)) and the ontology graph (see the Neo4j row above). Not
+included: the Qdrant Cloud collections, which their owner must provide (ask
+the author for access), and the Layer-2 index, which is too large for GitHub
+and is built from the corpus instead.
 
 ## Quick start (Docker)
 
@@ -108,31 +106,53 @@ missing on Linux, the script offers to install it.
 git clone https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG.git
 cd Ontology-Guided-Agentic-RAG
 cp .env.example .env          # fill in the keys of "Required access"
-./run_chat.sh                 # build, start, wait until ready, open the UI
+./run_chat.sh                 # build, index, start, wait until ready, open the UI
 ```
 
 The UI opens at <http://127.0.0.1:8070>. If that port is taken, the script
-uses the next free one and prints it. On the first run the image builds in
-about 10 minutes and takes about 6 GB. After that, only changed layers
-rebuild. `./run_chat.sh stop | restart | status | logs` manages the
-containers.
+uses the next free one and prints it. `./run_chat.sh stop | restart | status
+| logs [chat|l2-index|qdrant-l2]` manages the containers.
 
-The image has four layers:
+**The first start takes hours.** The image builds in about 10 minutes and
+takes 7.5 GB. Then the Layer-2 index is built from the corpus (about 10 GB in
+`./qdrant_l2_storage`). This needs the FAU key, because the gateway computes
+the Qwen3-Embedding-4B vectors. The contextual windows alone took about
+2.5 hours on the gateway. The script shows the progress. The build resumes
+where it stopped: after Ctrl-C, a reboot or a gateway error, run
+`./run_chat.sh` again. Later starts find the index complete within seconds.
+
+The rebuilt index matches the one of the evaluation runs. It uses the same
+model, windows and BM25 parameters (`config/l2_raw_index.json`,
+`config/l2_ctx_index.json`). A test rebuild of two files gave identical
+payloads and BM25 vectors, and dense vectors with cosine ≥ 0.9999 to the
+originals.
+
+The image has five layers:
 
 | Layer | Contents |
 |---|---|
 | OS | `python:3.12-slim`, `libgomp1`, `curl`, `tini` |
 | Python | the pinned packages of `requirements-chat.txt` (CPU-only `torch`) |
 | models | jina-embeddings-v3, BM42, BM25 and jina-reranker-v2, downloaded at build time; at run time the container works offline (`HF_HUB_OFFLINE=1`) |
-| app | `agents/`, `retrieval/`, `api/`, `frontend/`, `config/`, `fau-llm-api.py`, the Ontology v4.3 node and link files |
+| corpus | the 3,337 Markdown documents of `dta_corpus/` |
+| app | `agents/`, `retrieval/`, `api/`, `frontend/`, `config/`, `fau-llm-api.py`, the Ontology v4.3 node, link and graph files, the Layer-2 ingestion scripts and `docker/build_layer2.py` |
 
-`docker-compose.yml` runs two services. `chat` reads `.env` at run time, so
-no credential is baked into the image. `qdrant-l2` serves the Layer-2 index
-from `./qdrant_l2_storage`, published on `127.0.0.1:6343`. If a Qdrant with
-`chunks_raw` already listens on port 6343, the script reuses it instead of
-opening the same storage a second time. The chat's runtime state (model
-selection, model probes, LLM usage ledger) lives in `./.chat-state/`. Plain
-`docker compose up -d` also works, but skips these checks.
+`docker-compose.yml` runs three services from this image and Qdrant:
+
+| Service | Role |
+|---|---|
+| `qdrant-l2` | serves the Layer-2 index from `./qdrant_l2_storage`, published on `127.0.0.1:6343` |
+| `l2-index` | one-shot: builds the missing parts of the index (`chunks_raw`, then the `chunks_ctx` light and dense phases) with the ingestion scripts, then exits |
+| `chat` | the UI and the pipeline; starts only after `l2-index` succeeded |
+
+`chat` and `l2-index` read `.env` at run time, so no credential is baked into
+the image. If a Qdrant with `chunks_raw` already listens on port 6343 (one
+started outside this project), the script uses it as it is. It neither builds
+into it nor opens the same storage a second time. The runtime state (model
+selection, model probes, LLM usage ledger, index checkpoints) lives in
+`./.chat-state/`. Plain `docker compose up -d` also works. It skips these
+checks and shows no progress; follow the build with
+`docker compose logs -f l2-index`.
 
 ### Docker build: buildx
 
@@ -162,8 +182,9 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-chat.txt   # chat only; requirements.txt = everything
 cp .env.example .env                   # then fill in the keys
 
-# Layer-2 index: a local Qdrant on port 6343 with the chunks_raw collection
+# Layer-2 index: a local Qdrant on port 6343, built by the l2-index service
 docker compose up -d qdrant-l2
+docker compose up l2-index             # first time: hours; later: seconds
 
 uvicorn api.main:app --port 8070
 ```
@@ -176,19 +197,32 @@ ontology construction, evaluation, figures).
 
 ## Rebuilding the indexes
 
-Only needed without access to existing indexes. These steps need the DTA
-corpus as Markdown in `dta_corpus/` (~1.9 GB) and the FAU gateway for
-embeddings.
+The Docker setup builds Layer 2 by itself (see above). Without Docker, or
+to rebuild the other stores, use the scripts below. They read the corpus in
+`dta_corpus/` and need the FAU gateway for embeddings.
 
 ```bash
-python ingestion/run_ingestion.py            # chunks + summaries, Layer 1 (Qdrant Cloud)
 python ingestion/ingest_raw_chunks.py        # Layer 2: chunks_raw (local Qdrant)
-for phase in light dense bm25; do             # Layer 2: chunks_ctx (contextual lanes)
+for phase in light dense; do                  # Layer 2: chunks_ctx (contextual lanes)
   python ingestion/ingest_context_chunks.py --phase $phase
 done
+python ingestion/run_ingestion.py            # Layer 1 (Qdrant Cloud)
 python visualization/concept_pipeline/run_pipeline.py   # ontology stages → Neo4j (--stage to run one)
 ```
 
+## Corpus
+
+`dta_corpus/` holds 3,337 works of the
+[Deutsches Textarchiv](https://www.deutschestextarchiv.de/) (DTA, BBAW),
+1525–1918, converted to Markdown by `data-processing/`. Each document has a
+header (title, author, year, category, topics), a description, and the text
+cut into semantic chunks, each under a `### #<n> <summary>` heading. The DTA
+publishes its texts under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) unless a text
+is marked otherwise. The converted corpus, including the added descriptions
+and summaries, is shared under the same license (see
+[`dta_corpus/LICENSE`](dta_corpus/LICENSE)).
+
 ## License
 
-See [LICENSE](LICENSE).
+Code: Apache 2.0, see [LICENSE](LICENSE). Corpus: CC BY-SA 4.0 (see [Corpus](#corpus)).

@@ -1,0 +1,18 @@
+# Title: Num. CXXXIII – Neu ankommender Currier: Einberufung neuer Dragoner‑ und Kroaten‑Regimenter 1672 und Verkündung der abgelaufenen Pollicey‑Ordnung
+## Author_Name: 
+## Year: 1672
+## Category: amtliches
+## Topics: Einberufung neuer Dragoner‑ und Kroaten‑Regimenter, Polnische Unterstützung gegen die Osmanen, Verkündung der abgelaufenen Pollicey‑Ordnung, Aufruf zur Treue, Andacht der verwitweten Kaiserin am 27.
+## Description: Das Werk berichtet über die Einberufung neuer Dragoner‑ und Kroaten‑Regimenter im Jahr 1672 sowie die polnische Unterstützung gegen die Osmanen. Zusätzlich wird die Verkündung der abgelaufenen Pollicey‑Ordnung, ein Aufruf zur Treue und die bevorstehende Andacht der verwitweten Kaiserin am 27. beschrieben.
+
+### #0 Einberufung neuer Dragoner‑ und Kroaten‑Regimenter 1672 und polnische Unterstützung gegen die Osmanen
+Num. CXXXIII. Neu ankommender Currier. Anno 1672. Aus Wien/ vom 25. Mai. künftige Wochen sollen beide neue geworbene Regimenter zu Pferd eines in Dragonern/ das andere in Kroaten und lauter wohl-versuchter Mannschaft bestehend/ gemustert/ auch das neue Regiment/ so auf Anhalten Päbstl.
+Heiligkeit Hn. Grafen Massimi verliehen/ komplettieret; Wie nicht weniger die bereits auf dem Fuß stehende alte Regimenter jedes mit 500. Mann rekrutiert, und neben bei 40. freue Kompanien Fuß- Volk/ jede 300.
+Mann stark/ deren man sich auf allen Notfall hin und wieder in denen Geoarnisonen bedienen will/ scheunigst geworben werden/ also das nunmehr unserseits eine ansehnliche Reiterei/ von 15. bis 16000.
+Pferd und 40000. zu Fuß campieren können/ da dann in übrigen ein auserlesene Artiglerie zur Hand geschafft werden soll. Aus Warschau schreibt man von 11. dies von denen in der Moscaw befindlichen Polnischen Gesandten (so sich nun mit guter Verrichtung auf die Ruck- Reise begeben) sichere Nachricht zu haben/ daß der Groß- Fürst der Krone Polen assistieren, durch seine unterhabende Calmuckische Tartaren von der Seiten des schwarzen Meers denen Türken ein Diversion machen/
+
+### #1 Verkündung der abgelaufenen Pollicey‑Ordnung, Aufruf zur Treue und bevorstehende Andacht der verwitweten Kaiserin am 27.
+ihren Einfall in Polen möglichst behindern/ auch die Stadt Küow auf gewisse Conditiones restituieren wolle:
+Sonsten wären in selbiger Krone (Reussen ausgenommen) alle Land-Täge nach Wunsch und glücklich abgegangen/ dergleichen man wegen einstehenden Reichstags allerdings verhoffe. Schienen Erchtag haben beide Kaiserliche Maiest. Sich anher erhoben/ bei Ihre Mayest. der Verwitweten Kaiserin das Mittag-Mal in der Favoritta eingenommen; Folgendes Ihre Durchl. Deren jungen Prinzessin in der Kayserl. Burg die Visita gegeben/ und also fort nachher Laxenburg (des Vorhabens/ auf nächst-künftigen heiligen Pfingst-Abend wieder herein zukommen)
+Sich zurück begeben. Heute früh um 9. Uhr hat man über die vor 2. Monat publizierte Lands-Fürstl. Pollicey-Ordnung durch öffentlichen Trompeten-Schall/ und gewöhnlichen Ausruf (daß der darinnen enthaltene Terminus nunmehr verstrichen) jeder männiglich erinnert/ und zu allen Überfluß nochmals vor Schaden gewarnt/ daher man nicht zweifelt/ es solle hinfür dieser Höchst-Löblichen heilsamen Ordnung in allen 5. Classibus Treu-gehorsamste Vollziehung geleistet werden.
+übermorgen/ als den 27. dies/ wird in dem Königl. Jungfrauen Clostler Clarisser- Ordens allhier die Gott-Selige von Ihre Mayest. der Verwitweten Kaiserin fundierte jährliche Andacht de Adventu Spiritus sancti Ihren Anfang nehmen/ und werden Höchstgedachte Kayserl. Mayest. solcher Devotion persönlich neben Deren Hoff-Damen täglich beiwohnen.

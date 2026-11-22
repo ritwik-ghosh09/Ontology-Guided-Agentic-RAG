@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
 # Start the chat UI of the ontology-guided agentic RAG pipeline in Docker.
 #
-#   ./run_chat.sh            build if needed, start, wait until ready, open the UI
+#   ./run_chat.sh            build if needed, build the Layer-2 index if missing,
+#                            start, wait until ready, open the UI
 #   ./run_chat.sh stop       stop the containers
 #   ./run_chat.sh restart    stop, then start
 #   ./run_chat.sh status     containers + pipeline state
-#   ./run_chat.sh logs       follow the chat server's log
+#   ./run_chat.sh logs [svc] follow a log: chat (default), l2-index, qdrant-l2
 #
 # Environment: CHAT_PORT (default 8070, the next free port if taken),
 # NO_BROWSER=1 (do not open a browser), L2_STORAGE_DIR (Layer-2 Qdrant storage,
-# default ./qdrant_l2_storage), DTA_CORPUS_DIR (corpus Markdown, default
-# ./dta_corpus), L2_PORT (host port of the Layer-2 Qdrant, default 6343).
+# default ./qdrant_l2_storage), L2_PORT (host port of the Layer-2 Qdrant,
+# default 6343), L2_INDEX_WORKERS (concurrent embedding requests of the index
+# build, default 8).
 #
-# Everything the server needs (OS libraries, Python, packages, local models)
-# is inside the image; the host needs only Docker with the compose plugin.
+# Everything the server needs (OS libraries, Python, packages, local models,
+# the corpus) is inside the image; the host needs only Docker with the compose
+# plugin. The first start builds the Layer-2 index (hours); later starts skip it.
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -138,15 +141,6 @@ open_browser() {
   fi
 }
 
-check_corpus() {
-  local dir=${DTA_CORPUS_DIR:-./dta_corpus}
-  mkdir -p "$dir"
-  if [[ -z "$(ls -A "$dir" 2> /dev/null)" ]]; then
-    warn "$dir is empty: without the DTA corpus the Reflector sees no document"
-    warn "descriptions and Layer 2 no chunk summaries (README.md, \"Required access\")"
-  fi
-}
-
 seed_state() {
   # first Docker start: carry over the local chat's model selection, its
   # model-probe results and the LLM usage ledger (its AcademicCloud request
@@ -161,9 +155,13 @@ seed_state() {
 }
 
 # --------------------------------------------------------------------------- #
-# Layer 2: which Qdrant serves chunks_raw
+# Layer 2: which Qdrant serves the index, and whether this project builds it
+#   compose  the qdrant-l2 service; l2-index builds what is missing
+#   remote   L2_QDRANT_URL of .env; l2-index builds what is missing there
+#   reuse    a Qdrant already serving chunks_raw on this machine, managed
+#            outside this project: used as it is, never written to
 # --------------------------------------------------------------------------- #
-SERVICES=(chat qdrant-l2)
+L2_MODE=compose
 
 choose_layer2() {
   local url
@@ -171,7 +169,7 @@ choose_layer2() {
   if [[ -n "$url" && ! "$url" =~ ://(127\.0\.0\.1|localhost)(:|/|$) ]]; then
     say "Layer 2: $url (from .env)"
     export L2_QDRANT_URL_DOCKER="$url"
-    SERVICES=(chat)
+    L2_MODE=remote
     return
   fi
   if [[ -n "$(compose ps --status running -q qdrant-l2 2> /dev/null)" ]]; then
@@ -180,8 +178,8 @@ choose_layer2() {
   fi
   if curl -fsS --max-time 3 "http://127.0.0.1:${L2_PORT:-6343}/collections/chunks_raw" > /dev/null 2>&1; then
     # a Qdrant started outside this project serves the index already; never
-    # open its storage a second time
-    SERVICES=(chat)
+    # open its storage a second time, never build into it
+    L2_MODE=reuse
     if [[ "$(uname -s)" == Linux ]]; then
       say "Layer 2: the Qdrant already running on 127.0.0.1:${L2_PORT:-6343} (host network)"
       COMPOSE_FILES+=(-f docker/compose.hostnet.yml)
@@ -193,12 +191,28 @@ choose_layer2() {
     return
   fi
   local dir=${L2_STORAGE_DIR:-./qdrant_l2_storage}
-  if [[ ! -d "$dir/collections/chunks_raw" ]]; then
-    warn "no Layer-2 index in $dir: the chat starts, but finds no passages until"
-    warn "chunks_raw is built or restored there (README.md, \"Rebuilding the indexes\")"
-  fi
   mkdir -p "$dir"
   say "Layer 2: qdrant-l2 container on $dir"
+}
+
+run_indexer() {
+  # l2-index checks the index and builds the missing parts; its progress
+  # lines are shown here, and the chat starts only after it succeeded
+  say "Layer-2 index: checking (a first build takes hours, resumable)"
+  compose up -d --no-deps --no-build l2-index
+  local cid code follower
+  cid=$(compose ps -a -q l2-index | head -n 1)
+  "${DOCKER[@]}" logs -f "$cid" 2>&1 \
+    | grep --line-buffered -E '\[l2-index\]|files \||done:| ERROR | WARNING |Traceback|Error:' &
+  follower=$!
+  trap 'kill "$follower" 2> /dev/null; echo; warn "the index build goes on in the background; run ./run_chat.sh again to wait for it"; exit 130' INT
+  code=$("${DOCKER[@]}" wait "$cid")
+  trap - INT
+  sleep 1
+  kill "$follower" 2> /dev/null || true
+  wait "$follower" 2> /dev/null || true
+  [[ "$code" == 0 ]] \
+    || die "the Layer-2 index build failed (exit $code); details: ./run_chat.sh logs l2-index"
 }
 
 # --------------------------------------------------------------------------- #
@@ -264,10 +278,16 @@ cmd_start() {
   export CHAT_PORT HOST_UID HOST_GID
   HOST_UID=$(id -u); HOST_GID=$(id -g)
   seed_state
-  check_corpus
   build_image
-  say "starting ${SERVICES[*]}"
-  compose up -d --no-build "${SERVICES[@]}"
+  case "$L2_MODE" in
+    compose)
+      compose up -d --no-build qdrant-l2
+      run_indexer ;;
+    remote)
+      run_indexer ;;
+  esac
+  say "starting the chat"
+  compose up -d --no-deps --no-build chat
   wait_ready "$CHAT_PORT"
 }
 
@@ -278,7 +298,7 @@ cmd_stop() {
 
 cmd_status() {
   ensure_docker
-  compose ps
+  compose ps -a
   local port
   port=$(running_port || true)
   [[ -n "$port" ]] && { echo; health "$port"; echo; }
@@ -286,7 +306,7 @@ cmd_status() {
 
 cmd_logs() {
   ensure_docker
-  compose logs -f --tail 200 chat
+  compose logs -f --tail 200 "${1:-chat}"
 }
 
 case "${1:-start}" in
@@ -294,7 +314,7 @@ case "${1:-start}" in
   stop)    cmd_stop ;;
   restart) cmd_stop; cmd_start ;;
   status)  cmd_status ;;
-  logs)    cmd_logs ;;
-  -h|--help|help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' ;;
+  logs)    cmd_logs "${2:-chat}" ;;
+  -h|--help|help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) die "unknown command: $1 (start | stop | restart | status | logs)" ;;
 esac

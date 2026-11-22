@@ -43,8 +43,6 @@ ingestion/checkpoints/chunks_raw_done.json
 # Tooling history
 .specstory/
 
-# DTA corpus data (~1.9 GB; kept local, not in the code repo)
-dta_corpus/
 
 # Local ingestion/runtime artifacts
 ingestion/ingestion_checkpoint.json
@@ -62,8 +60,8 @@ humanizer/
 .opencode
 AGENTS.md
 
-# Markdown notes and design docs stay local; only the top-level README is
-# published (user, 2026-11-22)
+# Markdown notes and design docs stay local; only the top-level README and
+# the corpus documents (below) are published (user, 2026-11-22)
 *.md
 !/README.md
 
@@ -80,3 +78,17 @@ thesis-templates-master/
 # Docker chat runtime state (bind-mounted at /state; the folder itself is kept)
 .chat-state/*
 !.chat-state/.gitkeep
+
+# DTA corpus: only its Markdown documents are published (3,337 files, CC BY-SA
+# 4.0, user 2026-11-22); the conversion's plain texts, logs and checkpoints
+# stay local. After the *.md rule above, so the documents are re-included.
+dta_corpus/**
+!dta_corpus/**/
+!dta_corpus/**/*.md
+!dta_corpus/LICENSE
+
+# resume state of the ingestion scripts (machine-specific; a committed copy
+# would make a fresh build skip every file)
+ingestion/checkpoints/*_done.json
+ingestion/checkpoints/chunks_checkpoint.json
+ingestion/checkpoints/*.tmp

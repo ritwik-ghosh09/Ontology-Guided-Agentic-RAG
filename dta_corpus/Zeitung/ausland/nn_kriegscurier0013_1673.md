@@ -1,0 +1,35 @@
+# Title: Der 13. Deutsche Kriegskurier: Kriegseröffnung 1673 – Operationen von Montecuccoli, Rheinische Truppenmärsche und kaiserliche Armeeaufstellung
+## Author_Name: 
+## Year: 1673
+## Category: ausland
+## Topics: Spanische Niederlande, Montecuccoli, Rheinische Truppenmärsche, Belagerung Philippsburg, Kaiserliche Armeeaufstellung, Flussbrückenbau
+## Description: Das Werk schildert die Kriegseröffnung im spanischen Niederland und die militärischen Operationen von Montecuccoli im Herbst 1673, einschließlich der Rheinischen Truppenmärsche, der Belagerung von Philippsburg und der kaiserlichen Truppenbewegungen nach Koblenz und Köln. Weiterhin wird der Bau von Flussbrücken, die Vorbereitung von Lagern im Rheinland sowie die Aufstellung einer neuen kaiserlichen Armee von 30.000 Mann in Wien für mögliche Einsätze in Holland behandelt.
+
+### #0 Kriegseröffnung in den Spanischen Niederlanden und militärische Bewegungen von Montecuccoli nach Wiesbaden im Oktober 1673
+Des Dreizehnten Deutschen Kriegskuriers Ab- und Ausfertigung. Vom 20. (30.) Oktober/ 1673. Nachdem in den Spanischen Niederlanden am 15. 5. dieses/ der Krieg wieder Frankreich durch Trompeten-Schall eröffnet/ und angeschlagen worden/ haben/ dem zufolge/ die Spanischen Parteien/ was sie von französischen ertappen können/ angepackt/ gestalten 14. meistenteils Offizier/ welchein einem Schiff von Trier auf der Mosel hinauf fahren wollen/ von den Spanischen gezwungen worden/ anzufahren/ da sie dann die Franzosen bis aufs Hemd ausgezogen/ und hernach laufen lassen. Nicht weniger hat die Quarnison von Charlemont eine Anzahl mit Munition beladener kehren/ so nachher Philippeville gewollt/ angehalten und weggenommen. Das Käiserl.
+Haupt-Quartier ist in nächsten Tagen zu Wiesbaden unterhalb Mainz gewesen. Im Mainz wurden Hr. Gen. Feldmarschall Montecuccoli/ und Hr. Feld-Zeugmeister von Baden neben anderen/ von ihrer Chur-Fürstl. Durchl. herrlich traktiert. Die in Francken hinterlassene Regimenter sind nun der Armee/ über Frankfurt/ auch gefolgt.
+
+### #1 Rheinische Truppenmärsche entlang des Rheins und Belagerung von Philippsburg mit hohen Verlusten
+Der March solcher Völker geht fast Tag und Nacht am Rhein fort. Hergegen ist die Turennische Armee/ nach dem sie die Quarnisonen aus Wertheim/ Milten- und Aschaffenburg an sich gezogen/ durch das Darmstättische und die Berg- Straßen/ bei Ladenburg/ über den Necker bis Rheinhausen/ und Philippsburg/ mit Hinterlassung vieler Toden und Kranken durchgegangen. Aus dem Elsaß kommende sagen aus/ es habe das marschieren auf Philippsburg zu/ über 10. Tag schon gewähret/ und hätte noch kein Ende/ logierten nach Belieben/ wo sie wollen/ und wäre wegen des Auff- und Abmarschierens ein Jammer und Elend zu sehen: Sie sollen Willens sein/ Graben/ so Durlachisch/ zu befestigen/ und in Philippsburg ein Magazin anzurichten/ weswegen in Elsaß viel Früchte eingekauft und gemahlen werden. Das auf der Düdenhöfer und Landauer-Wart/ von glaubwürdigen Leuten/ Abends/ etlichemal über Philippsburg gesehene blutige Schwert/ wird/ zweifelsohne/ weder solchem/ noch anderen Orten etwas besseres/ als Blut drohen; Gott lasse uns dafür bald einen lieblich-blühenden Ölzweig sehen!
+(Frankfurt den 18. Octob.
+
+### #2 Kaiserliche Truppenbewegung nach Koblenz und Köln zur Begegnung mit dem Prinzen von Oranien sowie wachsende Spannungen zwischen Spanien und Frankreich
+) So viel man gewisse Nachricht hat/ so gehen die Kaiserl. in Eile auf Koblenz/ und den Rhein hinunter ins Kölnische/ um sich den Prinzen von Oranien zu nähern/ welcher bereits mit 20000.
+Mann zu Kempen angelangt/ Nuys attackiert und das Stift Köln Preis gegeben: der Kurfürst von Köln/ Pfalz Neuburg und Münster haben Unterredung gehalten/ wie sich zu defendieren/ aber hier mangelts an Rat/ und Hilfe. Sie sein in großer Gefahr/ von Bonn und anderen Orten flehet alles in die Stadt Köln/ mit nächsten davon ein mehreres.
+(Aus dem Westerich vom 20. Octobr.)
+Leute so Gestern von Metz kommen/ referieren daß der König/ der von Nancy auf Paris verreißt/ im Metzisch-und Tonischen Land habe befehlen lassen/ daß sich jedermänniglich mit seinem Gewehr fertig halten/ und wann streifende Parteien sich sehen lassen sollten/ derselben zu begegnen/ und sich ihnen wo möglich zu bemächtigen/ die Lützenburgische sollen auch bereits sehr auslaufen und sich im Metzischen sehen lassen/ also daß die Ruptur zwischen Spanien und Frankreich gewiß ist.
+
+### #3 Montecuccoli und Herzog von Lothringen im Rheinland; Bau von Flussbrücken und Vorbereitung von Lagern
+2. Soldaten vom Elsasischen Regiment so von Arras kommen/ sagen der König habe die Geoarnisonen in allen Orten sehr entblößt/ und Land- auch teils Orten neugeworbene elende Völker hinein gelegt. (Mainz den 23. Octobr.) Vor etlichen Tagen ist der Herr General Feldmarschall Montecucculi/ wie auch der alte Herzog von Lothringen/ bei Ihr. Churfürstl. Gnaden allhier gewesen/ der erst hat sich über eine Viertel Stunde nicht bei selbiger aufgehalten/ sondern alsobald wieder zur Armee gegangen/ der alte Herzog von Lothringen aber/ ist bei Ihr. Churfürstl. Gnaden zum Mittagmahl verblieben/ die Kaiserlichen sind schon zweien Tag mit zwei fliegenden Schiffbrücken über Rhein gefahren/ bis ihre Schiffbrücken gar fertig wird/ man will sagen daß sie unter dem Schloß ein Lager sollen abstechen/ ob dem also/ wird man ehester zu vernehmen haben. Sonsten gehen die Parteien bis auf Creutznach und Meissenheimb; man will sagen daß sich Chur-Cölln und Bischof von Münster/ innerhalb 4. Tagen sollen Kaiserlich erklären.
+
+### #4 Aufstellung einer neuen kaiserlichen Armee von 30.000 Mann in Wien und deren Truppenaufstellung für mögliche Einsätze in Holland
+(Wien den 25. Octobr.) Allhier richten Ihr. Käiserl. Majest. aufs neu eine Armee von 30000.
+Mann auf/ und sollen wie man sagt/ mit ehesten nachher Holland zu gehen. (Höchst den 27. Octob.)
+Gestern kam eine Kays. Partei anher/ welche 14. gefangene Franzosen mit sich brachten/ so sie jenseits des Maiens angetroffen/ unter welchen einer war/ der wollte sich nicht zuerkennen geben/ deswegen ihm der Kayserl. Offizier gedroht/ er soll sich zu erkennen geben/ wo nicht/ so gebe er ihm kein Quartier. Lista der jenigen Völker/ so bereit in der Franche Comte liegen/ zu deren Mait. in Hispania Diensten. Erstlich Reiterei. Prinz von Ahrenberg Schwadron. 250. Mann Baron de Bett Oberster 10. Compag.
+600 Massiet Oberster. 9. Compag. 500 Dom Lucas Oberster 20. Compag.
+650 Trag. Zu Fuß. Acht Compag.
+Schweitzer. 1600.
+Diese Völker laut Kapitulation mit Spanien/ dienen nur zur Defension. Regimenter zu Fuß Deutsche Völker. Graf von Starenberg 10. Compag. 700 Graf von Bergen 10. Compag. 650 Marras Oberster 8. Compag.
+480 Burgundische Cräyß-Völcker. Baron de Soja 12.
+Comp. 750 Baron de Gramond 12.
+Comp. 750 Dom Vice Comti Bostome/ so im Julio aus dem Stado di Melano in diesen Landen ankommen mit 20. Comp. Italiener und Neapolitanische Fuß-Völkern stark. 1250 Summa aller dieser Völker 14180 Mann. Acht Regimenter zu Pferd sollen noch zu diesen Völkern stoßen/ und soll das Kommando ein ansehnlicher versuchter Fürst kommandieren. ENDE.

@@ -1,0 +1,16 @@
+DTA corpus (Markdown edition)
+
+Source: Deutsches Textarchiv (DTA), Berlin-Brandenburgische Akademie der
+Wissenschaften, https://www.deutschestextarchiv.de/. The DTA publishes its
+texts under the Creative Commons Attribution-ShareAlike 4.0 license
+(CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/) unless a text
+is marked otherwise; check the DTA metadata of a work before reusing it on
+its own.
+
+This folder holds 3,337 of those works converted to Markdown for the
+ontology-guided agentic RAG pipeline of this repository: a header (title,
+author, year, category, topics), an LLM-written description, and the text cut
+into semantic chunks, each under a "### #<n> <summary>" heading with an
+LLM-written summary. The conversion (data-processing/) and the added
+descriptions and summaries are an adaptation of the DTA texts and are shared
+under the same license, CC BY-SA 4.0.
