@@ -171,7 +171,7 @@ class VectorRetrieverAgent:
         self.dense = dense or get_dense_embedder()
         self.client = qdrant_client.QdrantClient(
             url=os.getenv("QDRANT_URL"),
-            api_key=os.getenv("QDRANT_API_KEY"),
+            api_key=os.getenv("QDRANT_API_KEY") or None,
             timeout=120,
         )
         self.layer1_collection = os.getenv(

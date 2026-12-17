@@ -100,3 +100,7 @@ dta_corpus/**
 ingestion/checkpoints/*_done.json
 ingestion/checkpoints/chunks_checkpoint.json
 ingestion/checkpoints/*.tmp
+
+# release files of the Layer-2 index (docker/l2_snapshots.py make); they are
+# uploaded to the GitHub release, never committed
+dist/

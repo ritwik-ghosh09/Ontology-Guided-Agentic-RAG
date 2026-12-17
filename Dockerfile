@@ -8,13 +8,16 @@
 #   3. models   jina-embeddings-v3, BM42, BM25, jina-reranker-v2 (~3.5 GB)
 #   4. corpus   the DTA corpus as Markdown (3,337 documents, ~1 GB)
 #   5. app      the query-time code, the frontend, the ontology artifacts
-#               (incl. the Ontology v4.3 graph export, out/v4_3/aura_export.json)
-#               and the Layer-2 ingestion scripts
+#               (incl. the Ontology v4.3 graph export, out/v4_3/aura_export.json),
+#               Layer 1 (data/layer1/), the manifest of the Layer-2 release
+#               snapshots (config/l2_snapshots.json) and the Layer-2 scripts
 #
-# One image, two services (docker-compose.yml): `l2-index` builds the Layer-2
-# index on first start (docker/build_layer2.py), then `chat` serves the UI.
-# Start both with ./run_chat.sh (or `docker compose up -d`); the credentials
-# come from .env at run time and are never part of the image.
+# One image, two services (docker-compose.yml): `l2-index` fills the local
+# Qdrant on first start (docker/build_layer2.py: Layer 1 from data/layer1/,
+# Layer 2 from the GitHub release), then `chat` serves the UI. The image is
+# published as ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat. Start both
+# with ./run_chat.sh (or `docker compose up -d`); the credentials come from
+# .env at run time and are never part of the image.
 
 # --------------------------------------------------------------------------- #
 # 1. OS layer
@@ -71,7 +74,9 @@ COPY ingestion/run_ingestion.py ingestion/qdrant_uploader.py \
      ingestion/
 # NER cache of the context headers (all 471,594 chunks; no spaCy needed)
 COPY ingestion/checkpoints/summary_names.json ingestion/checkpoints/
-COPY docker/build_layer2.py docker/
+COPY docker/build_layer2.py docker/layer1.py docker/l2_snapshots.py docker/
+# Layer 1 (descriptions, metatheme_concepts), loaded into the local Qdrant
+COPY data/layer1/ data/layer1/
 COPY eval/llm_lanes_v6.py eval/
 COPY visualization/concept_pipeline/out/v4_nodes.json \
      visualization/concept_pipeline/out/causal_edges.json \
@@ -79,6 +84,11 @@ COPY visualization/concept_pipeline/out/v4_nodes.json \
 # Ontology v4.3 as Aura served it, used when Neo4j is unset or unreachable
 COPY visualization/concept_pipeline/out/v4_3/aura_export.json \
      visualization/concept_pipeline/out/v4_3/
+
+LABEL org.opencontainers.image.source="https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG" \
+      org.opencontainers.image.title="ontology-guided-rag-chat" \
+      org.opencontainers.image.description="Chat UI of the ontology-guided agentic RAG pipeline over the Deutsches Textarchiv corpus" \
+      org.opencontainers.image.licenses="Apache-2.0 AND CC-BY-SA-4.0"
 
 # runtime: models offline, state on the /state volume, served on all
 # interfaces inside the container (compose publishes it on localhost only)

@@ -1,0 +1,54 @@
+{
+  "release": "l2-index-v1",
+  "base_url": "https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG/releases/download/l2-index-v1",
+  "qdrant_version": "1.19.0",
+  "created_at": "2026-12-17T13:22:34+0000",
+  "format": "Qdrant collection snapshot, zstd-compressed, split into parts; concatenate the parts in order and decompress",
+  "collections": {
+    "chunks_raw": {
+      "points": 471594,
+      "snapshot": {
+        "name": "chunks_raw.snapshot",
+        "bytes": 4335668224,
+        "sha256": "d4b49888a6eb503f2c5f49d76d83c1aefa80bfc02f46f7284b10a253a43d3154"
+      },
+      "parts": [
+        {
+          "name": "chunks_raw.snapshot.zst.00",
+          "bytes": 1992294400,
+          "sha256": "85b0e067a43edb783e2fd5778f80616032981481900ae7c47483aa1376068843"
+        },
+        {
+          "name": "chunks_raw.snapshot.zst.01",
+          "bytes": 970656637,
+          "sha256": "7f9aaaf8638ec79517fa3f02a59f80b7a15b8ef0d8b415318451ce16331f377e"
+        }
+      ]
+    },
+    "chunks_ctx": {
+      "points": 471594,
+      "snapshot": {
+        "name": "chunks_ctx.snapshot",
+        "bytes": 5920775680,
+        "sha256": "1f0a566e2149779d3dde81a1da5bea783cceef34ede28ef2203509b684642667"
+      },
+      "parts": [
+        {
+          "name": "chunks_ctx.snapshot.zst.00",
+          "bytes": 1992294400,
+          "sha256": "d4c40c76fa79b5cd309d72098f7b6b224f2aa2f6f813a66c82cb22d5eefe57b5"
+        },
+        {
+          "name": "chunks_ctx.snapshot.zst.01",
+          "bytes": 1992294400,
+          "sha256": "4e4e4ed0fe6ae9e66aec4a07a3baa5b2f49eec6040b523a40275fa63722ada95"
+        },
+        {
+          "name": "chunks_ctx.snapshot.zst.02",
+          "bytes": 403038990,
+          "sha256": "aeea49bf4a6933ba80e2f122fb8c6038bc31417e2367d1bd0f5645fbdc7e22ff"
+        }
+      ]
+    }
+  }
+}

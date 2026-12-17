@@ -18,7 +18,7 @@ cited answer and the route each sub-question took through the ontology.
  DTA corpus                               question
    │ semantic chunking + summaries          │ Orchestrator: split into ≤ 4 sub-questions
    ▼                                        ▼
- Layer-1 vectors (Qdrant Cloud)           Graph Retriever: nominate themes (catalog,
+ Layer-1 vectors (Qdrant)                 Graph Retriever: nominate themes (catalog,
  Layer-2 raw-chunk index (local Qdrant)     concept vectors, chunk probe)
    │                                        │ Reflector: pick ≤ 3 seed themes
    ▼                                        ▼
@@ -67,65 +67,91 @@ cited answer and the route each sub-question took through the ontology.
 | Ingestion | `data-processing/`, `ingestion/` |
 
 Also included: `eval/` (dataset generation, evaluation runs and results),
-`visualization/` (figure scripts), and the container setup (`Dockerfile`,
-`docker-compose.yml`, `run_chat.sh`, `docker/`).
+`visualization/` (figure scripts), Layer 1 as data (`data/layer1/`), the
+manifest of the Layer-2 release (`config/l2_snapshots.json`), and the
+container setup (`Dockerfile`, `docker-compose.yml`, `run_chat.sh`,
+`docker/`).
 
 ## Required access
 
-The chat UI needs these services. Put the credentials in `.env`; see
+Setting up needs no account: the image comes from ghcr.io, Layer 1 ships in
+this repository and Layer 2 in a GitHub release. Answering questions needs
+the LLM gateway. Put the credentials in `.env`; see
 [`.env.example`](.env.example) for every variable.
 
 | Service | Used for | Variables | Needed |
 |---|---|---|---|
-| **FAU LLM gateway** (`hub.nhr.fau.de/api/llmgw/v1`) | all agent LLM calls (default `deepseek-ai/DeepSeek-V4-Flash-0731`, also `gpt-oss-120b` and others); query embeddings `Qwen/Qwen3-Embedding-4B` for Layer 2 | `OPENAI_API_KEY` | yes |
+| **FAU LLM gateway** (`hub.nhr.fau.de/api/llmgw/v1`) | all agent LLM calls (default `deepseek-ai/DeepSeek-V4-Flash-0731`, also `gpt-oss-120b` and others); query embeddings `Qwen/Qwen3-Embedding-4B` for Layer 2 (another OpenAI-compatible host of that model: `L2_DENSE_BASE_URL`) | `OPENAI_API_KEY` | yes, to answer |
 | Neo4j AuraDB | Ontology v4.3 graph (themes, sub-themes, links, documents). Unset or unreachable: the bundled export `visualization/concept_pipeline/out/v4_3/aura_export.json`, the same graph as Aura served it during the evaluation runs | `NEO4J_URI2`, `NEO4J_USER2`, `NEO4J_PASSWORD2`, `ONTOLOGY_SOURCE` (`auto` / `neo4j` / `local`) | no |
-| **Qdrant Cloud** | Layer-1 summary vectors (`descriptions`) and theme vectors (`metatheme_concepts`) | `QDRANT_URL`, `QDRANT_API_KEY` | yes |
-| Local Qdrant (Layer 2) | raw-chunk index `chunks_raw` + `chunks_ctx`, 471,594 points each (~10 GB). The Docker setup builds it from the corpus on first start (see below) | `L2_QDRANT_URL` (default `http://127.0.0.1:6343`) | built for you |
+| Qdrant Cloud | Layer 1 of the evaluation runs (`descriptions`, `metatheme_concepts`). The repository carries a copy (`data/layer1/`) that the local Qdrant serves with the same results | `LAYER1_QDRANT_URL`, `LAYER1_QDRANT_API_KEY` (Docker); `QDRANT_URL`, `QDRANT_API_KEY` (host scripts) | no |
+| Local Qdrant | Layer 1 (`descriptions`, 3,337 points; `metatheme_concepts`, 243) and Layer 2 (`chunks_raw` + `chunks_ctx`, 471,594 points each, ~10 GB), filled on first start (see below) | `L2_QDRANT_URL` (default `http://127.0.0.1:6343`) | set up for you |
 | NVIDIA NIM | LLM failover, more models in the menu | `NVIDIA_API_KEY` | no |
 | Groq | more models in the menu | `GROQ_API_KEY1` … `GROQ_API_KEY4` | no |
 | AcademicCloud (GWDG) | more models in the menu | `ACADEMICCLOUD_API_KEY`, `ACADEMICCLOUD_BASE_URL` | no |
 
-Local models, downloaded from Hugging Face on first use (public, no token
-needed): `jinaai/jina-embeddings-v3` (~2.2 GB, query embeddings for Layer 1
-and the ontology), `jinaai/jina-reranker-v2-base-multilingual` (ONNX
-cross-encoder), `Qdrant/bm42-all-minilm-l6-v2-attentions` and `Qdrant/bm25`
-(sparse vectors).
-
-Included in the repository: the corpus (`dta_corpus/`, see
-[Corpus](#corpus)) and the ontology graph (see the Neo4j row above). Not
-included: the Qdrant Cloud collections, which their owner must provide (ask
-the author for access), and the Layer-2 index, which is too large for GitHub
-and is built from the corpus instead.
+Local models, inside the image (downloaded from Hugging Face when the image
+is built; public, no token needed): `jinaai/jina-embeddings-v3` (~2.2 GB,
+query embeddings for Layer 1 and the ontology),
+`jinaai/jina-reranker-v2-base-multilingual` (ONNX cross-encoder),
+`Qdrant/bm42-all-minilm-l6-v2-attentions` and `Qdrant/bm25` (sparse
+vectors).
 
 ## Quick start (Docker)
 
-The only thing the host needs is Docker with the compose plugin. If Docker is
-missing on Linux, the script offers to install it.
+The host needs Docker with the compose plugin and about 30 GB of free disk
+(image 7.5 GB, index 10 GB, and the downloads while they are unpacked). If
+Docker is missing on Linux, the script offers to install it.
 
 ```bash
 git clone https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG.git
 cd Ontology-Guided-Agentic-RAG
-cp .env.example .env          # fill in the keys of "Required access"
-./run_chat.sh                 # build, index, start, wait until ready, open the UI
+cp .env.example .env          # fill in OPENAI_API_KEY (see "Required access")
+./run_chat.sh                 # pull, fill the index, start, wait until ready, open the UI
 ```
 
 The UI opens at <http://127.0.0.1:8070>. If that port is taken, the script
 uses the next free one and prints it. `./run_chat.sh stop | restart | status
 | logs [chat|l2-index|qdrant-l2]` manages the containers.
 
-**The first start takes hours.** The image builds in about 10 minutes and
-takes 7.5 GB. Then the Layer-2 index is built from the corpus (about 10 GB in
-`./qdrant_l2_storage`). This needs the FAU key, because the gateway computes
-the Qwen3-Embedding-4B vectors. The contextual windows alone took about
-2.5 hours on the gateway. The script shows the progress. The build resumes
-where it stopped: after Ctrl-C, a reboot or a gateway error, run
-`./run_chat.sh` again. Later starts find the index complete within seconds.
+**The first start takes minutes.** It downloads about 10 GB:
 
-The rebuilt index matches the one of the evaluation runs. It uses the same
-model, windows and BM25 parameters (`config/l2_raw_index.json`,
-`config/l2_ctx_index.json`). A test rebuild of two files gave identical
-payloads and BM25 vectors, and dense vectors with cosine ≥ 0.9999 to the
-originals.
+1. The image `ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0`
+   (2.3 GB compressed). If the pull fails, the script builds the image from
+   the checkout instead (about 10 minutes).
+2. Layer 1 needs no download: `l2-index` loads it from `data/layer1/` into
+   the local Qdrant in about 10 seconds.
+3. Layer 2 comes from the release
+   [`l2-index-v1`](https://github.com/ritwik-ghosh09/Ontology-Guided-Agentic-RAG/releases/tag/l2-index-v1):
+   Qdrant snapshots of `chunks_raw` and `chunks_ctx`, zstd-compressed and cut
+   into five files below GitHub's 2 GiB limit (7.4 GB in all). `l2-index`
+   downloads them, checks the SHA-256 of every file listed in
+   [`config/l2_snapshots.json`](config/l2_snapshots.json), unpacks them and
+   restores both collections (about 3 minutes once downloaded).
+
+On a 100 Mbit/s line the downloads take about 15 minutes; later starts find
+everything in place within seconds. Downloads resume where they stopped:
+after Ctrl-C, a reboot or a network error, run `./run_chat.sh` again.
+
+The restored index is identical to the one of the evaluation runs: a
+restored copy returned the same ids and scores as the original in 100 of
+100 test searches (dense MaxSim, BM25 and the summary vector, with and
+without a document filter). The Layer-1 copy answers like the Qdrant Cloud
+collections did (45 of 45 searches in the same order, score differences
+≤ 1.2e-7).
+
+If the release cannot be reached, `l2-index` falls back to building Layer 2
+from the corpus with the ingestion scripts of the thesis. That takes about
+four hours and needs the FAU key, because the gateway computes the
+Qwen3-Embedding-4B vectors. The build uses the same model, windows and BM25
+parameters (`config/l2_raw_index.json`, `config/l2_ctx_index.json`); a test
+rebuild of two files gave identical payloads and BM25 vectors, and dense
+vectors with cosine ≥ 0.9999 to the originals. `L2_SNAPSHOT=off
+./run_chat.sh` forces this path.
+
+After changing the code, run `./run_chat.sh build`: it builds the image from
+the checkout instead of using the published one. The published image is
+built for `linux/amd64`; on ARM machines (e.g. Apple silicon) Docker runs it
+emulated, and `./run_chat.sh build` builds a native one.
 
 The image has five layers:
 
@@ -135,24 +161,26 @@ The image has five layers:
 | Python | the pinned packages of `requirements-chat.txt` (CPU-only `torch`) |
 | models | jina-embeddings-v3, BM42, BM25 and jina-reranker-v2, downloaded at build time; at run time the container works offline (`HF_HUB_OFFLINE=1`) |
 | corpus | the 3,337 Markdown documents of `dta_corpus/` |
-| app | `agents/`, `retrieval/`, `api/`, `frontend/`, `config/`, `fau-llm-api.py`, the Ontology v4.3 node, link and graph files, the Layer-2 ingestion scripts and `docker/build_layer2.py` |
+| app | `agents/`, `retrieval/`, `api/`, `frontend/`, `config/` (with the snapshot manifest), `fau-llm-api.py`, the Ontology v4.3 node, link and graph files, Layer 1 (`data/layer1/`), the Layer-2 ingestion scripts and `docker/` (`build_layer2.py`, `layer1.py`, `l2_snapshots.py`) |
 
 `docker-compose.yml` runs three services from this image and Qdrant:
 
 | Service | Role |
 |---|---|
-| `qdrant-l2` | serves the Layer-2 index from `./qdrant_l2_storage`, published on `127.0.0.1:6343` |
-| `l2-index` | one-shot: builds the missing parts of the index (`chunks_raw`, then the `chunks_ctx` light and dense phases) with the ingestion scripts, then exits |
+| `qdrant-l2` | serves Layer 1 and Layer 2 from `./qdrant_l2_storage`, published on `127.0.0.1:6343` |
+| `l2-index` | one-shot: fills what is missing (Layer 1 from `data/layer1/`, Layer 2 from the release, a build from the corpus only if the restore fails), then exits |
 | `chat` | the UI and the pipeline; starts only after `l2-index` succeeded |
 
 `chat` and `l2-index` read `.env` at run time, so no credential is baked into
 the image. If a Qdrant with `chunks_raw` already listens on port 6343 (one
-started outside this project), the script uses it as it is. It neither builds
-into it nor opens the same storage a second time. The runtime state (model
-selection, model probes, LLM usage ledger, index checkpoints) lives in
-`./.chat-state/`. Plain `docker compose up -d` also works. It skips these
-checks and shows no progress; follow the build with
-`docker compose logs -f l2-index`.
+started outside this project), the script uses it as it is and never writes
+into it. Layer 1 then comes from that Qdrant if it holds the two
+collections, otherwise from `QDRANT_URL` of `.env`; `./run_chat.sh layer1`
+loads the copy into it. The runtime state (model selection, model probes,
+LLM usage ledger, downloads and checkpoints of the first start) lives in
+`./.chat-state/`. Plain `docker compose up -d` also works (it pulls the
+image, or builds it if the pull fails). It shows no progress; follow the
+first start with `docker compose logs -f l2-index`.
 
 ### Docker build: buildx
 
@@ -182,9 +210,9 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-chat.txt   # chat only; requirements.txt = everything
 cp .env.example .env                   # then fill in the keys
 
-# Layer-2 index: a local Qdrant on port 6343, built by the l2-index service
+# Layer 1 + Layer 2 in a local Qdrant on port 6343 (QDRANT_URL of .env.example)
 docker compose up -d qdrant-l2
-docker compose up l2-index             # first time: hours; later: seconds
+docker compose up l2-index             # first time: minutes; later: seconds
 
 uvicorn api.main:app --port 8070
 ```
@@ -197,8 +225,8 @@ ontology construction, evaluation, figures).
 
 ## Rebuilding the indexes
 
-The Docker setup builds Layer 2 by itself (see above). Without Docker, or
-to rebuild the other stores, use the scripts below. They read the corpus in
+The Docker setup fills both layers by itself (see above). To build a store
+from the corpus instead, use the scripts below. They read the corpus in
 `dta_corpus/` and need the FAU gateway for embeddings.
 
 ```bash
@@ -206,9 +234,24 @@ python ingestion/ingest_raw_chunks.py        # Layer 2: chunks_raw (local Qdrant
 for phase in light dense; do                  # Layer 2: chunks_ctx (contextual lanes)
   python ingestion/ingest_context_chunks.py --phase $phase
 done
-python ingestion/run_ingestion.py            # Layer 1 (Qdrant Cloud)
+python ingestion/run_ingestion.py            # Layer 1 (the Qdrant at QDRANT_URL)
 python visualization/concept_pipeline/run_pipeline.py   # ontology stages → Neo4j (--stage to run one)
 ```
+
+### Publishing the index and the image
+
+How the files that the Docker setup downloads were made (maintainers):
+
+```bash
+python docker/layer1.py export                         # Layer 1: Qdrant at QDRANT_URL → data/layer1/
+python docker/l2_snapshots.py make --tag l2-index-v1   # Layer 2 → dist/l2-index-v1/ + config/l2_snapshots.json
+gh release create l2-index-v1 dist/l2-index-v1/* --title "Layer-2 index v1" --notes "…"
+docker build -t ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0 .
+docker push ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0
+```
+
+A new index needs a new release tag, because `config/l2_snapshots.json`
+pins the checksums of the files.
 
 ## Corpus
 

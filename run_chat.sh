@@ -1,29 +1,37 @@
 #!/usr/bin/env bash
 # Start the chat UI of the ontology-guided agentic RAG pipeline in Docker.
 #
-#   ./run_chat.sh            build if needed, build the Layer-2 index if missing,
-#                            start, wait until ready, open the UI
+#   ./run_chat.sh            pull the image if needed, fill the local Qdrant if
+#                            needed, start, wait until ready, open the UI
+#                            (first start: ~10 GB of downloads, minutes)
+#   ./run_chat.sh build      the same, building the image from this checkout
+#                            first (after code changes)
 #   ./run_chat.sh stop       stop the containers
 #   ./run_chat.sh restart    stop, then start
 #   ./run_chat.sh status     containers + pipeline state
 #   ./run_chat.sh logs [svc] follow a log: chat (default), l2-index, qdrant-l2
+#   ./run_chat.sh layer1     load Layer 1 into a Qdrant this script reuses
 #
 # Environment: CHAT_PORT (default 8070, the next free port if taken),
-# NO_BROWSER=1 (do not open a browser), L2_STORAGE_DIR (Layer-2 Qdrant storage,
-# default ./qdrant_l2_storage), L2_PORT (host port of the Layer-2 Qdrant,
-# default 6343), L2_INDEX_WORKERS (concurrent embedding requests of the index
-# build, default 8).
+# NO_BROWSER=1 (do not open a browser), CHAT_IMAGE (default the published
+# image), L2_STORAGE_DIR (Qdrant storage, default ./qdrant_l2_storage),
+# L2_PORT (host port of that Qdrant, default 6343), L2_SNAPSHOT=off (build
+# Layer 2 from the corpus instead of restoring the release: hours, FAU key),
+# L2_INDEX_WORKERS (concurrent embedding requests of such a build, default 8),
+# COMPOSE_PROJECT_NAME (default ontology-guided-rag).
 #
 # Everything the server needs (OS libraries, Python, packages, local models,
-# the corpus) is inside the image; the host needs only Docker with the compose
-# plugin. The first start builds the Layer-2 index (hours); later starts skip it.
+# the corpus, Layer 1) is inside the image, and Layer 2 is restored from the
+# GitHub release; the host needs only Docker with the compose plugin.
 set -euo pipefail
 
 cd "$(dirname "$0")"
-IMAGE="ontology-guided-rag-chat:latest"
-PROJECT="ontology-guided-rag"
-# Neo4j is optional: without it the graph comes from the bundled Aura export
-REQUIRED_KEYS=(OPENAI_API_KEY QDRANT_URL QDRANT_API_KEY)
+IMAGE="${CHAT_IMAGE:-ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0}"
+export CHAT_IMAGE="$IMAGE"
+PROJECT="${COMPOSE_PROJECT_NAME:-ontology-guided-rag}"
+# Neo4j and Qdrant Cloud are optional: the ontology graph and Layer 1 ship
+# with the repository; the FAU gateway serves the LLMs and query embeddings
+REQUIRED_KEYS=(OPENAI_API_KEY)
 WAIT_S=${WAIT_S:-1200}
 
 say()  { printf '\033[1m==>\033[0m %s\n' "$*"; }
@@ -188,6 +196,7 @@ choose_layer2() {
       say "Layer 2: the Qdrant already running on port ${L2_PORT:-6343}"
       export L2_QDRANT_URL_DOCKER="http://host.docker.internal:${L2_PORT:-6343}"
     fi
+    choose_layer1_reuse
     return
   fi
   local dir=${L2_STORAGE_DIR:-./qdrant_l2_storage}
@@ -195,32 +204,67 @@ choose_layer2() {
   say "Layer 2: qdrant-l2 container on $dir"
 }
 
+choose_layer1_reuse() {
+  # reuse mode: Layer 1 from the same Qdrant when it holds both collections,
+  # else from QDRANT_URL of .env. This script never writes into a reused
+  # Qdrant; `./run_chat.sh layer1` loads Layer 1 there on request.
+  local base="http://127.0.0.1:${L2_PORT:-6343}" c missing=0 url
+  for c in descriptions metatheme_concepts; do
+    curl -fsS --max-time 3 "$base/collections/$c" > /dev/null 2>&1 || missing=1
+  done
+  if ((missing == 0)); then
+    say "Layer 1: the same Qdrant"
+    return
+  fi
+  url=$(env_value QDRANT_URL)
+  if [[ -n "$url" && "$url" != *"<"* && ! "$url" =~ ://(127\.0\.0\.1|localhost)(:|/|$) ]]; then
+    warn "Layer 1 is not in the Qdrant on $base; reading it from QDRANT_URL of .env"
+    warn "(./run_chat.sh layer1 loads it into that Qdrant, from data/layer1/)"
+    export LAYER1_QDRANT_URL="$url"
+    LAYER1_QDRANT_API_KEY=$(env_value QDRANT_API_KEY)
+    export LAYER1_QDRANT_API_KEY
+  else
+    die "Layer 1 is not in the Qdrant on $base; load it with ./run_chat.sh layer1"
+  fi
+}
+
 run_indexer() {
-  # l2-index checks the index and builds the missing parts; its progress
-  # lines are shown here, and the chat starts only after it succeeded
-  say "Layer-2 index: checking (a first build takes hours, resumable)"
+  # l2-index fills what is missing (Layer 1 from data/layer1/, Layer 2 from
+  # the release snapshots, a build from the corpus only if that fails); its
+  # progress lines are shown here, and the chat starts only after it succeeded
+  say "Layer 1 + Layer 2: checking (first start: ~7.4 GB download, then minutes; resumable)"
   compose up -d --no-deps --no-build l2-index
   local cid code follower
   cid=$(compose ps -a -q l2-index | head -n 1)
   "${DOCKER[@]}" logs -f "$cid" 2>&1 \
     | grep --line-buffered -E '\[l2-index\]|files \||done:| ERROR | WARNING |Traceback|Error:' &
   follower=$!
-  trap 'kill "$follower" 2> /dev/null; echo; warn "the index build goes on in the background; run ./run_chat.sh again to wait for it"; exit 130' INT
+  trap 'kill "$follower" 2> /dev/null; echo; warn "filling the Qdrant goes on in the background; run ./run_chat.sh again to wait for it"; exit 130' INT
   code=$("${DOCKER[@]}" wait "$cid")
   trap - INT
   sleep 1
   kill "$follower" 2> /dev/null || true
   wait "$follower" 2> /dev/null || true
   [[ "$code" == 0 ]] \
-    || die "the Layer-2 index build failed (exit $code); details: ./run_chat.sh logs l2-index"
+    || die "filling the Qdrant failed (exit $code); details: ./run_chat.sh logs l2-index"
 }
 
 # --------------------------------------------------------------------------- #
 # commands
 # --------------------------------------------------------------------------- #
+ensure_image() {
+  # the published image when it is not here yet; a build from this checkout
+  # only if the pull fails (or with ./run_chat.sh build)
+  "${DOCKER[@]}" image inspect "$IMAGE" > /dev/null 2>&1 && return
+  say "pulling the image $IMAGE (first time: ~2.3 GB download)"
+  "${DOCKER[@]}" pull "$IMAGE" && return
+  warn "could not pull $IMAGE; building it from this checkout instead"
+  build_image
+}
+
 build_image() {
   local args=(build -t "$IMAGE" .)
-  say "building the image (first time: ~10 min, ~6 GB; later only changed layers)"
+  say "building the image from this checkout (first time: ~10 min, ~7.5 GB; later only changed layers)"
   # BuildKit (the buildx plugin) is recommended; without it the legacy
   # builder takes over, deprecated but producing the same image
   if "${DOCKER[@]}" buildx version > /dev/null 2>&1; then
@@ -278,7 +322,7 @@ cmd_start() {
   export CHAT_PORT HOST_UID HOST_GID
   HOST_UID=$(id -u); HOST_GID=$(id -g)
   seed_state
-  build_image
+  if [[ "${FORCE_BUILD:-0}" == 1 ]]; then build_image; else ensure_image; fi
   case "$L2_MODE" in
     compose)
       compose up -d --no-build qdrant-l2
@@ -309,12 +353,28 @@ cmd_logs() {
   compose logs -f --tail 200 "${1:-chat}"
 }
 
+cmd_layer1() {
+  # load data/layer1/ into the Qdrant on 127.0.0.1:$L2_PORT (the one reuse
+  # mode reads), with the loader of the image
+  ensure_docker
+  ensure_image
+  if [[ "$(uname -s)" == Linux ]]; then
+    "${DOCKER[@]}" run --rm --network host "$IMAGE" \
+      python docker/layer1.py load --url "http://127.0.0.1:${L2_PORT:-6343}"
+  else
+    "${DOCKER[@]}" run --rm "$IMAGE" \
+      python docker/layer1.py load --url "http://host.docker.internal:${L2_PORT:-6343}"
+  fi
+}
+
 case "${1:-start}" in
   start)   cmd_start ;;
+  build)   FORCE_BUILD=1 cmd_start ;;
   stop)    cmd_stop ;;
   restart) cmd_stop; cmd_start ;;
   status)  cmd_status ;;
   logs)    cmd_logs "${2:-chat}" ;;
-  -h|--help|help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' ;;
-  *) die "unknown command: $1 (start | stop | restart | status | logs)" ;;
+  layer1)  cmd_layer1 ;;
+  -h|--help|help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command: $1 (start | build | stop | restart | status | logs | layer1)" ;;
 esac

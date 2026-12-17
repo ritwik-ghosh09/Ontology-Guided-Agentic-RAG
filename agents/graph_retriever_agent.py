@@ -150,7 +150,7 @@ def concept_scores(query_vec, granularity: str,
     margin = CONCEPT_EN_MARGIN if margin is None else margin
     client = QdrantClient(
         url=os.getenv("QDRANT_URL"),
-        api_key=os.getenv("QDRANT_API_KEY"),
+        api_key=os.getenv("QDRANT_API_KEY") or None,
         timeout=60,
     )
     coll = os.getenv("QDRANT_METATHEME_COLLECTION", "metatheme_concepts")

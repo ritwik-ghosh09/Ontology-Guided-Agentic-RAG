@@ -1,21 +1,23 @@
-# Chat UI + Layer-2 index. Start with ./run_chat.sh: it also checks .env,
-# shows the index build's progress, reuses a Layer-2 Qdrant that already runs
+# Chat UI + its Qdrant. Start with ./run_chat.sh: it also checks .env, shows
+# the progress of the first start, reuses a Layer-2 Qdrant that already runs
 # on this machine and waits until the pipeline is ready. Plain
 # `docker compose up -d` works too (progress: docker compose logs -f l2-index).
 #
-# First start: qdrant-l2 comes up empty, l2-index builds the index from the
-# corpus in the image (hours: FAU embeddings), then chat starts. Later starts:
-# l2-index finds the index complete within seconds and exits.
+# First start: the image is pulled from ghcr.io (built from this checkout if
+# the pull fails), qdrant-l2 comes up empty, l2-index loads Layer 1 from
+# data/layer1/ and restores Layer 2 from the GitHub release (~7.4 GB download,
+# minutes), then chat starts. Later starts: l2-index finds both complete
+# within seconds and exits.
 #
-# External services (Qdrant Cloud, the LLM gateways, optionally Neo4j) are
-# reached with the credentials in .env; see README.md "Required access".
+# The LLM gateways (and optionally Neo4j) are reached with the credentials in
+# .env; see README.md "Required access".
 name: ontology-guided-rag
 
 services:
-  # Layer-2 raw-chunk index (collections chunks_raw + chunks_ctx, ~10 GB).
-  # Port 6343 (L2_PORT) is published on localhost so the host-side scripts
-  # (ingestion, eval) reach the same index; it also keeps a second Qdrant from
-  # opening the same storage.
+  # Layer 1 (descriptions, metatheme_concepts) and Layer 2 (chunks_raw,
+  # chunks_ctx), ~10 GB. Port 6343 (L2_PORT) is published on localhost so the
+  # host-side scripts (ingestion, eval) reach the same store; it also keeps a
+  # second Qdrant from opening the same storage.
   qdrant-l2:
     image: qdrant/qdrant:v1.19.0
     ports:
@@ -24,19 +26,24 @@ services:
       - ${L2_STORAGE_DIR:-./qdrant_l2_storage}:/qdrant/storage
     restart: unless-stopped
 
-  # One-shot: builds whatever part of the Layer-2 index is missing
-  # (docker/build_layer2.py), resumable, then exits 0.
+  # One-shot: fills what is missing (docker/build_layer2.py): Layer 1 from
+  # data/layer1/, Layer 2 from the release snapshots, a build from the corpus
+  # only if the restore fails; resumable, then exits 0.
   l2-index:
-    image: ontology-guided-rag-chat:latest
+    image: ${CHAT_IMAGE:-ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0}
     build: .
+    pull_policy: missing
     command: ["python", "docker/build_layer2.py"]
     env_file: .env
     environment:
       L2_QDRANT_URL: ${L2_QDRANT_URL_DOCKER:-http://qdrant-l2:6333}
+      L2_SNAPSHOT: ${L2_SNAPSHOT:-auto}
+      L2_SNAPSHOT_BASE_URL: ${L2_SNAPSHOT_BASE_URL:-}
       L2_INDEX_WORKERS: ${L2_INDEX_WORKERS:-8}
       L2_INDEX_LIMIT: ${L2_INDEX_LIMIT:-}
     volumes:
-      # checkpoints of a running or stopped build (l2_checkpoints/)
+      # downloads (l2_snapshots/) and build checkpoints (l2_checkpoints/) of a
+      # running or stopped first start
       - ./.chat-state:/state
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     depends_on:
@@ -47,11 +54,16 @@ services:
     restart: "no"
 
   chat:
+    image: ${CHAT_IMAGE:-ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0}
     build: .
-    image: ontology-guided-rag-chat:latest
+    pull_policy: missing
     env_file: .env
     environment:
       L2_QDRANT_URL: ${L2_QDRANT_URL_DOCKER:-http://qdrant-l2:6333}
+      # Layer 1: the copy l2-index loads into the same Qdrant; set
+      # LAYER1_QDRANT_URL (+ _API_KEY) to read it from another one
+      QDRANT_URL: ${LAYER1_QDRANT_URL:-${L2_QDRANT_URL_DOCKER:-http://qdrant-l2:6333}}
+      QDRANT_API_KEY: ${LAYER1_QDRANT_API_KEY:-${L2_QDRANT_API_KEY:-}}
     ports:
       - "${CHAT_BIND:-127.0.0.1}:${CHAT_PORT:-8070}:8070"
     volumes:

@@ -272,7 +272,7 @@ def _load_member_alignment() -> dict[tuple[str, str], float]:
 
         client = QdrantClient(
             url=os.getenv("QDRANT_URL"),
-            api_key=os.getenv("QDRANT_API_KEY"),
+            api_key=os.getenv("QDRANT_API_KEY") or None,
             timeout=120,
         )
         # concept side: homogeneous German ``dense_de`` (2026-10-02) — the
@@ -366,7 +366,7 @@ def description_matrix() -> tuple[list[str], "np.ndarray"]:
 
         client = QdrantClient(
             url=os.getenv("QDRANT_URL"),
-            api_key=os.getenv("QDRANT_API_KEY"),
+            api_key=os.getenv("QDRANT_API_KEY") or None,
             timeout=120,
         )
         vecs = _scroll_all(

@@ -17,6 +17,9 @@
 !ingestion/ingest_context_chunks.py
 !ingestion/checkpoints/summary_names.json
 !docker/build_layer2.py
+!docker/layer1.py
+!docker/l2_snapshots.py
+!data/layer1/
 !eval/llm_lanes_v6.py
 !visualization/concept_pipeline/out/v4_nodes.json
 !visualization/concept_pipeline/out/causal_edges.json
