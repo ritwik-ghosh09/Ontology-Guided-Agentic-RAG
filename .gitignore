@@ -52,18 +52,26 @@ fusion_defaults.json
 .model_health.json
 .academiccloud_models.json
 cerebras_api.txt
-.agents
+# coding-assistant skills; not needed by the chat UI or the retrieval pipeline
+.agents/
 .claude
 thesis_figures/
 thesis_skill/
+thesis-skill/
 humanizer/
 .opencode
 AGENTS.md
 
-# Markdown notes and design docs stay local; only the top-level README and
-# the corpus documents (below) are published (user, 2026-11-22)
+# Notes, documents and slides stay local (user, 2026-11-22, widened
+# 2026-12-17): every Markdown, PDF, plain-text and PowerPoint file is ignored,
+# except the top-level README.md, the pip requirement files and the corpus
+# documents (below)
 *.md
+*.pdf
+*.txt
+*.ppt*
 !/README.md
+!requirements*.txt
 
 # Runtime state of the chat server / editors
 api/api.pid
