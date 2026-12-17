@@ -552,10 +552,14 @@ class _Provider:
                 self.stats["hard"] += 1
             return
 
-        if isinstance(exc, openai.NotFoundError) or status == 404:
+        # 404 unknown model, 410 model retired (e.g. NVIDIA NIM's
+        # deepseek-v4-flash-0731 since 2026-09-21): permanent for this
+        # provider, so the model is disabled there instead of re-tried after
+        # streak cooldowns
+        if isinstance(exc, openai.NotFoundError) or status in (404, 410):
             self.disabled_models.add(model)
-            logger.warning("provider %s: model %s not found — disabled there",
-                           self.name, model)
+            logger.warning("provider %s: model %s not found or retired (%s) — "
+                           "disabled there", self.name, model, status or 404)
             with self._lock:
                 self.stats["hard"] += 1
             return
