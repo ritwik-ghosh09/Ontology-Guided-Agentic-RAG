@@ -1,39 +1,7 @@
-"""v4.2: sub-themes for the parents that v3 left without children
-(Ontology_v4.md §17).
+"""v4.2: sub-themes for the 7 parents that v3 left without children.
 
-v3 Stage C1 split 59 of the 66 parents into children; 7 got none — 4
-leaves (fewer than 12 members, the user's 2026-08-30 threshold) and 3
-single themes (no intra-mesh HDBSCAN configuration passed the sane rule).
-In the graph these parents had no HAS_SUBTHEME edge. v4.2 (user directive
-2026-10-18: "inspect the parent nodes with no has_subtheme children and fix
-them") gives each of them children by Claude's own review — no external LLM
-call anywhere in this module — grounded in the geometry of the v4 parent
-links (Ontology_v4.md §4: the six L1 HDBSCAN runs over all parent-member
-files) and in the whitened cosine structure of the parent's members.
-
-Stages (each ``--stage`` writes its own artifacts):
-
-  evidence  K1  per childless parent: its members' co-association over the
-                6 L1 HDBSCAN runs, where each run puts each member (whose
-                files share its cluster), the whitened cosine matrix and a
-                member dossier
-                -> out/v4_children/evidence.json, out/v4_children/review.md
-  (review)      Claude reads the dossier and writes
-                out/v4_children/partitions.json by hand: the children
-                (members, EN/DE label, definitions, alternatives, basis,
-                rationale) and the members left to the parent alone, each
-                with its reason
-  assemble  K2  validate the partitions; per child the geometry (cosine
-                inside vs to the rest of the parent, silhouette,
-                co-association) and per parent a permutation test; the
-                Stage C4 NLI gate (local mDeBERTa); Stage C6 property bags,
-                C9 family colours and C10 persons
-                -> out/v4_nodes.json (v3_nodes.json + the new children; the
-                   7 parents' child_theme_ids / n_child_themes /
-                   child_mesh_status updated), out/v4_children/report.json
-
-v3_nodes.json is read, never written: DTA-Corpus keeps its v3.4 nodes; the
-Ontology_v4 instance loads v4_nodes.json.
+Builds the evidence (K1), then checks the
+reviewed splits and writes v4_nodes.json (K2).
 """
 
 from __future__ import annotations
@@ -73,16 +41,14 @@ JUDGE = "claude-opus-5-5"
 CHILD_MESH_STATUS = "claude_split"
 CLUSTER_METHOD = ("claude-review (L1 HDBSCAN co-association + whitened "
                   "cosine, v4.2)")
-CHILD_MIN_MEMBERS = 3          # the smallest v3 child (C1 mcs grid starts at 3)
-MAX_CONCEPT_WORDS = 8          # v3 C2 label rule
-NOISE_CEILING = 0.40           # v3 C1: at most 40 % of a parent left unassigned
-LARGEST_CHILD_SHARE = 0.60     # v3 C1 trivial-split guard — reported only
-# "hdbscan+content": the child's members share L1 clusters far more often
-# than with the rest of the parent; "content+cosine": the runs do not
-# separate it (whole parent in one cluster, or members scattered), the
-# split follows the definitions and the whitened cosine structure
+CHILD_MIN_MEMBERS = 3          # smallest v3 child size
+MAX_CONCEPT_WORDS = 8          # label rule from v3 C2
+NOISE_CEILING = 0.40           # at most 40% of a parent may stay unassigned
+LARGEST_CHILD_SHARE = 0.60     # trivial split guard, only reported
+# basis of a split: hdbscan+content (the HDBSCAN runs separate
+# the child) or content+cosine (split by definitions and cosine)
 BASES = ("hdbscan+content", "content+cosine")
-HDBSCAN_SEPARATION_MIN = 0.5   # co-association inside − to the rest of the parent
+HDBSCAN_SEPARATION_MIN = 0.5   # co-association inside minus outside
 EXACT_MAX = 200_000            # labelled splits enumerated exactly up to this
 PERMUTATIONS = 5000            # Monte Carlo relabelings above it
 PERM_SEED = 0
@@ -103,7 +69,7 @@ def _year(row: dict) -> int | None:
 
 
 def _load():
-    """(v3 nodes payload, parents, childless parents, cache, p2i, W)."""
+    """Return (v3 nodes payload, parents, childless parents, cache, p2i, W)."""
     payload = read_json(NODES_IN)
     parents = [n for n in payload["nodes"] if n.get("granularity") != "child"]
     childless = [n for n in parents if not n.get("child_theme_ids")]
@@ -117,7 +83,7 @@ def _members(node: dict, p2i: dict) -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
-# Stage K1 — evidence + review dossier
+# Stage K1: evidence and review dossier
 # --------------------------------------------------------------------------- #
 def run_evidence() -> dict:
     from . import parent_links as pl
@@ -231,7 +197,7 @@ def _dossier(parents: dict) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Stage K2 — validate, measure, build v4_nodes.json
+# Stage K2: validate, measure and build v4_nodes.json
 # --------------------------------------------------------------------------- #
 def _validate(partitions: dict, childless: list[dict], p2i: dict,
               cache) -> list[str]:
@@ -295,9 +261,11 @@ def _validate(partitions: dict, childless: list[dict], p2i: dict,
 
 def _geometry(S: np.ndarray, co: np.ndarray, assign: np.ndarray,
               n_children: int) -> dict:
-    """Per child: mean cosine and co-association inside vs to the rest of
-    the parent, silhouette (cosine distance, siblings only); per parent: the
-    permutation test of the mean within-child cosine."""
+    """Per child: cosine, co-association and
+    silhouette inside vs the rest of the parent.
+
+    Per parent: a permutation test of the mean within-child cosine.
+    """
     k = len(assign)
     sel = np.where(assign >= 0)[0]
 
@@ -344,7 +312,7 @@ def _geometry(S: np.ndarray, co: np.ndarray, assign: np.ndarray,
         n_assign = math.factorial(len(sel))
         for s in sizes:
             n_assign //= math.factorial(s)
-        # equal-sized children are interchangeable: distinct partitions
+        # equal-size children can be swapped, so count distinct partitions
         sym = math.prod(math.factorial(m) for m in Counter(sizes).values())
         if n_assign <= EXACT_MAX:
             stats = [within_groups(S, groups)
@@ -476,8 +444,7 @@ def run_assemble() -> dict:
                 "theme_color_group": node.get("theme_color_group"),
                 "definition_de": ch["definition_de"],
                 "definition_de_source": JUDGE,
-                # v4.2 provenance and review record (node values win over
-                # the artifact-level block folded in at load)
+                # v4.2 provenance and review record
                 "pipeline_version": PIPELINE_VERSION,
                 "cluster_method": CLUSTER_METHOD,
                 "label_model": JUDGE,

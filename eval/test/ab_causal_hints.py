@@ -1,30 +1,11 @@
-"""A/B test: traversed causal links as an UNCITABLE Generator hint (2026-10-04).
+"""A/B test: the walked causal links as a
+hint for the Generator that it may not cite.
 
-Independent of the evaluation dataset (``eval/test/*.csv`` / ``dataset``),
-which was built on the old v3 ontology: the probe questions are written
-fresh from the live v3.2 ontology (one anchor theme each, from its own
-description only — the question writer never sees the linked themes).
+Stages: probe writes 12 causal probe questions, run answers
+each one without the hint (A1, A2) and with it (B), and
+judge grades the answers and compares them in pairs.
 
-Stages (each resumable, artifacts under ``eval/test/results/ab_causal_hints/``):
-
-  probe  — 12 causal probe questions (4 causes, 4 preconditions, 4 effects),
-           one anchor theme each whose causal links match the question type;
-           written by ONE batched LLM call.
-  run    — per question, the full pipeline once (intent-directed walk ON,
-           hint OFF) → answer A1; then, from the SAME passages, A2 (plain
-           prompt again: the sampling-noise control) and B (prompt + hint
-           of the causal links the walk crossed). Also records the links a
-           forward-only walk would have crossed from the same seeds.
-  judge  — one judge model (NVIDIA Nemotron-3-super, a different family
-           than the pipeline's generator), batched: absolute per-answer
-           grounding/structure scores (A1, A2, B judged separately; answers
-           of one question never share a call) and order-balanced pairwise
-           preferences B-vs-A1 and the null comparison A2-vs-A1.
-
-Usage (repo root):
-    .venv/bin/python eval/test/ab_causal_hints.py --stage probe
-    .venv/bin/python eval/test/ab_causal_hints.py --stage run
-    .venv/bin/python eval/test/ab_causal_hints.py --stage judge
+Usage: .venv/bin/python eval/test/ab_causal_hints.py --stage probe|run|judge
 """
 
 from __future__ import annotations
@@ -58,8 +39,8 @@ PAIR_PER_CALL = 2         # comparisons per pairwise call
 PASSAGE_CHARS = 1800      # what the Generator saw per passage
 
 # anchor theme per question type: causes / preconditions anchors are link
-# TARGETS (the walk must go backwards to reach their causes), effects
-# anchors are link SOURCES
+# causes and preconditions anchors are link targets (the
+# walk must go backward), effects anchors are link sources
 ANCHORS = {
     "causes": ["political-newspaper", "church-state-relations",
                "human-longing-and-adversity", "regional-historical-accounts"],
@@ -342,8 +323,8 @@ def stage_judge() -> None:
     hinted = [r for r in recs if r.get("B")]
     pool = _pool(16)
 
-    # -- absolute: A1, A2, B judged separately; one call never holds two
-    #    answers of the same question
+    # -- absolute: A1, A2 and B are judged separately,
+    # never two answers of one question in one call
     abs_items = [(f"{r['id']}|{v}", r, r[v]) for v in ("A1", "A2", "B")
                  for r in hinted]
     random.Random(7).shuffle(abs_items)

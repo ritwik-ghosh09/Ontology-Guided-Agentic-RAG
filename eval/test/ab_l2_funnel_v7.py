@@ -1,37 +1,5 @@
-"""Where do the eval_v7 gold chunks get lost? A stage-by-stage funnel of
-Layer 2 for every arm of ``ab_walk_gold_v2.py`` (Enhanced-Ontology.md
-§14.10). No LLM call: it reads that script's plan, Layer-2 cache and Tier-2
-scores, and re-queries only the two first-stage lanes (local Qdrant; the
-dense query vector comes from the FAU embedding gateway).
-
-Per gold chunk (a question's gold chunk counts once; a stage is passed when
-any of the question's sub-questions passes it), the first stage it misses:
-  prior        its file is in no sub-question's prior
-  lanes        outside the top 100 of both first-stage lanes (dense MaxSim
-               over raw-text windows, BM25) inside the prior
-  rrf          in a lane's top 100 but outside the RRF top 100 sent to the
-               cross-encoder
-  top20        in the RRF top 100, outside the top 20 after the
-               cross-encoder rank is fused with the RRF rank
-  tier2        dropped by the Tier-2 triage (the +T2 arms)
-  merge        in a sub-question's top 20, cut when the question's
-               selection keeps 20 chunks across its sub-questions
-  selected     in the final selection
-
-Diagnostics:
-  - the lanes: each lane's top-100 hit rate on the reachable gold chunks and
-    their deep ranks (lanes re-queried with limit DEEP);
-  - the cross-encoder: gold chunks in the top 20 of the RRF order alone vs
-    the live (fused cross-encoder) top 20 — rescued and pushed out;
-  - budgets: gold chunks in the RRF top 50 / top 100, and in the union of
-    the sub-questions' top 20s (no 20-chunk merge cap);
-  - the selection's composition: gold, graded context (other topic chunks of
-    the gold documents), within ±2 chunks of a gold chunk, elsewhere in a
-    gold file, other files; and the precision ceiling min(gold, n) / n.
-
-Run:  .venv/bin/python eval/test/ab_l2_funnel_v7.py   (after ab_walk_gold_v2)
-Out:  eval/test/results/ab_l2_funnel_v7.json
-"""
+"""Where do the eval_v7 gold chunks get lost? A stage-by-stage
+funnel of Layer 2 for every arm of ab_walk_gold_v2.py (no LLM call)."""
 from __future__ import annotations
 
 import json
@@ -50,8 +18,8 @@ PREFETCH, FUSED, DEEP = 100, 100, 3000
 
 
 class FirstStage:
-    """The live Layer-2 first stage, instrumented: lane lists with their
-    payload keys, the RRF order, deep lane ranks."""
+    """The live Layer-2 first stage with extra logging:
+    lane lists, the RRF order and deep lane ranks."""
 
     def __init__(self):
         from qdrant_client.models import FieldCondition, Filter, MatchAny
@@ -191,7 +159,7 @@ def main() -> None:
                     lost["merge"] += 1
                 else:
                     lost["selected"] += 1
-            # consistency: the cached top 20 inside the re-queried RRF top 100
+            # check: the cached top 20 must be inside the new RRF top 100
             if not arm.endswith("+T2"):
                 for p in todos:
                     f = runs[(p["todo"], tuple(p["priors"][src]))]

@@ -1,14 +1,5 @@
-"""Set-based F1 metrics for the four retrieved-vs-gold pairs + the
-Evaluation.md §Test (T.1–T.9) traversed-evidence reconstruction.
-
-- seed F1   : retrieved_seed_concepts vs gold_seed_concepts (set P/R/F1)
-- child F1  : retrieved_child_concepts vs gold_child_concepts
-- evidence-relation F1 : reconstructed traversed edges (T.3 rules) vs
-              gold_evidence_relations triples (T.4 exact directional match)
-- file F1 / hit-rate / MRR : retrieved L1-fusion files vs gold_files with
-              REGEX matching (basename / issue-number tolerant) — a
-              meaningful file metric beyond raw hit rate.
-"""
+"""Set-based F1 metrics for retrieved vs gold seeds, children,
+relations and files, plus the reconstruction of the traversed evidence."""
 
 from __future__ import annotations
 
@@ -39,7 +30,7 @@ def prf(retrieved: list[str], gold: list[str]) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# gold_evidence_relations parsing (T.2): "A-REL->B" directional triples
+# parse gold_evidence_relations: "A-REL->B" triples
 # --------------------------------------------------------------------------- #
 
 _REL_RE = re.compile(r"^(.+?)-(INFLUENCES|PRECONDITION_OF|CAUSES|ENABLES|RELATES_TO|HAS_SUBTHEME)->(.+)$")
@@ -55,7 +46,7 @@ def parse_gold_relations(rel_str: str) -> list[tuple[str, str, str]]:
 
 
 # --------------------------------------------------------------------------- #
-# Traversed-evidence reconstruction (T.3) + coverage (T.4) + F1
+# Traversed evidence: reconstruction, coverage and F1
 # --------------------------------------------------------------------------- #
 
 
@@ -65,17 +56,10 @@ def reconstruct_traversed(
     causal_dag: set[tuple[str, str, str]],
     easy_mode: bool = False,
 ) -> list[tuple[str, str, str]]:
-    """Union T = ∪_t T_t per Evaluation.md T.3.
+    """Rebuild the traversed edges as the union over the TODOs.
 
-    todos: [{seeds: [cid...], children: [cid... (ordered)]}, ...]
-    HAS_SUBTHEME hop: (p, HAS_SUBTHEME, c) iff p ∈ S_t ∧ c ∈ C_t ∧ parent(c) = p
-    Causal hop:       (u, R, v) iff u ∈ S_t ∧ v ∈ S_t ∧ (u,R,v) ∈ DAG
-                      (v4: the DAG may carry RELATES_TO links too)
-
-    v5 Easy policy (T.4): with easy_mode=True the sample is scored
-    parent-only — the pipeline's unconditional child reflection is NOT
-    reconstructed (its gold children are empty by definition), so T
-    contains causal co-nomination edges only.
+    A HAS_SUBTHEME hop needs the parent among the TODO's seeds and the
+    child among its children; a causal hop needs both ends among its seeds.
     """
     union: set[tuple[str, str, str]] = set()
     for t in todos or []:
@@ -104,8 +88,7 @@ def covered_gold(
     parent_of: dict[str, str],
     causal_dag: set[tuple[str, str, str]],
 ) -> set[tuple[str, str, str]]:
-    """T.4: a gold edge is covered iff its per-type condition holds in at
-    least one TODO (same-TODO for causal co-nomination; pair rule for hops)."""
+    """A gold edge is covered if its condition holds in at least one TODO."""
     covered: set[tuple[str, str, str]] = set()
     for g in gold:
         u, rel, v = g
@@ -130,11 +113,8 @@ def evidence_relation_scores(
     causal_dag: set[tuple[str, str, str]],
     easy_mode: bool = False,
 ) -> dict:
-    """ER (edge recall, primary), EP (edge precision), F1, ER_single, DC,
-    CC per Evaluation.md §Test T.5 — plus the set-F1 of T vs G.
-
-    v5 (T.4): easy_mode=True reconstructs parent-only (no HAS_SUBTHEME hops),
-    matching Easy gold whose relations are the single causal edge."""
+    """Edge recall, edge precision, F1 and related
+    scores of the traversed edges vs the gold edges."""
     gold = parse_gold_relations(gold_rel_str)
     if not gold:
         return {}
@@ -161,7 +141,8 @@ def evidence_relation_scores(
     else:
         dc = None
 
-    # set-based P/R/F1 of T vs G (precision = share of the walk on-gold)
+    # set P/R/F1 of the traversed vs the gold edges
+    # (precision = share of the walk on gold)
     gset = set(gold)
     inter = gset & set(t_union)
     precision = len(inter) / len(t_union) if t_union else 0.0
@@ -197,8 +178,8 @@ def _file_key(path: str) -> str:
 
 
 def _issue_token(path: str) -> str:
-    """Trailing issue number(s) of a corpus stem, e.g. 'nn_nrhz223b_1849'
-    -> ['nrhz223b'] (letters+digits tail before the year)."""
+    """Trailing issue tokens of a corpus file
+    stem, e.g. 'nn_nrhz223b_1849' -> ['nrhz223b']."""
     stem = _file_key(path)
     toks = []
     for m in re.finditer(r"([a-z]+[0-9]+[a-z]*)", stem):
@@ -207,17 +188,8 @@ def _issue_token(path: str) -> str:
 
 
 def file_regex_match(retrieved_fp: str, gold_fp: str) -> bool:
-    """Meaningful fuzzy file match:
-
-    1. exact path equality;
-    2. equal basename stems;
-    3. regex containment: one stem matches the other with optional
-       issue-number difference ONLY in the trailing issue token
-       (e.g. nn_nrhz223b_1849 ~ nn_nrhz223_1849? -> stem body before the
-       issue token + year must agree);
-    4. same author-prefixed family AND same year AND same issue-number
-       core digits (letters ignorable).
-    """
+    """Fuzzy file match: same path, same stem, or stems
+    that only differ in the trailing issue number."""
     if not retrieved_fp or not gold_fp:
         return False
     if retrieved_fp == gold_fp:
@@ -251,13 +223,8 @@ def file_regex_match(retrieved_fp: str, gold_fp: str) -> bool:
 def file_match_scores(
     retrieved: list[str], gold: list[str], k: int = 10
 ) -> dict:
-    """File metrics with regex matching:
-
-    - hit_rate@k  : binary — 1.0 iff any gold file is matched within the
-                    top-k retrieved ranks (metrics.hit_rate_at_k semantics);
-    - precision / recall / F1 : matched set overlap (regex-matched);
-    - MRR         : 1 / rank of the first matched retrieved file.
-    """
+    """File metrics with fuzzy matching:
+    hit_rate@k, precision, recall, F1 and MRR."""
     r = [x for x in dict.fromkeys(retrieved or []) if x]
     g = [x for x in dict.fromkeys(gold or []) if x]
     if not g:
@@ -280,8 +247,7 @@ def file_match_scores(
         if (precision + recall)
         else 0.0
     )
-    # binary hit-rate@k (metrics.hit_rate_at_k semantics, regex-tolerant):
-    # 1.0 iff ANY gold file is matched within the top-k retrieved ranks
+    # hit@k = 1.0 if any gold file is matched in the top k
     hit_at_k = 1.0 if any(
         v is not None and v <= k for v in matched_gold.values()
     ) else 0.0
@@ -302,7 +268,7 @@ def file_match_scores(
 
 
 # --------------------------------------------------------------------------- #
-# v6: chunk-level retrieval (graded) and per-hop support (Evaluation.md V6.10)
+# chunk-level retrieval (graded) and per-hop support
 # --------------------------------------------------------------------------- #
 
 
@@ -310,15 +276,10 @@ def chunk_match_scores(
     retrieved: list[str], gold: list[str], context: list[str] | None = None,
     k: int = 10,
 ) -> dict:
-    """Chunk ids ``<filepath>#<chunk_index>`` — the pipeline's join key.
+    """Chunk scores on ids <filepath>#<chunk_index>.
 
-    gold    : the quoted evidence chunks (grade 2, must-find);
-    context : the other topic chunks of the gold documents the writer saw
-              (grade 1, relevant but not quoted).
-
-    recall / precision / F1 / hit@k / MRR count gold chunks only;
-    ``precision_graded`` counts any graded chunk; nDCG@k uses gains
-    2^grade − 1 (3 for gold, 1 for topic chunks).
+    Gold: the quoted evidence chunks (grade 2); context:
+    the other topic chunks of the gold documents (grade 1).
     """
     r = [x for x in dict.fromkeys(retrieved or []) if x]
     g = [x for x in dict.fromkeys(gold or []) if x]
@@ -353,12 +314,9 @@ def hop_support_scores(
     decomposition: list[dict], retrieved_chunks: list[str],
     retrieved_files: list[str],
 ) -> dict:
-    """MuSiQue-style supporting-facts check per reasoning step: a step that
-    reads a document is *supported* when the retrieval returned one of the
-    chunks its evidence quotes (chunk level) or its document (file level).
-    ``chain_*`` = every step supported (the whole chain is answerable from
-    what was retrieved); ``bridge_hop`` = step 1, the hop a bridge question
-    hides from the question text."""
+    """MuSiQue-style supporting facts per step: a step
+    is supported if the retrieval returned one of its
+    quoted chunks (or its document, at file level)."""
     steps = [s for s in decomposition or [] if s.get("doc") and
              (s.get("chunk_ids") or s.get("file"))]
     if not steps:

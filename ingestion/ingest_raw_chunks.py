@@ -1,30 +1,7 @@
-"""
-Raw-chunk Layer-2 index (2026-10-18): the hybrid search matches the raw
-``Text_Chunk`` instead of its ``### `` summary.
+"""Build the raw-chunk Layer-2 index (chunks_raw) in the local Qdrant.
 
-Builds the ``chunks_raw`` collection on the LOCAL Qdrant (``L2_QDRANT_URL``,
-default http://127.0.0.1:6343 — the ``qdrant-l2`` service of
-docker-compose.yml). The Qdrant Cloud free tier that holds ``chunks``,
-``descriptions`` and ``metatheme_concepts`` (1 core, ~1.1 GB RAM, ~3.9 GB
-disk, ~2.9 GB used) has no room for a raw-text index; those collections and
-the jina-v3 lanes stay where they are.
-
-Per point (same uuid5 id and payload as the ``chunks`` point of the chunk):
-- ``dense`` — a MULTIVECTOR (MaxSim): one Qwen3-Embedding-4B vector (FAU
-  gateway, Matryoshka-cut to ``--dim``) per ``retrieval.text_windows``
-  window of the raw text — most chunks are one window; a long chunk
-  matches by its best window, so a mention deep inside it stays reachable;
-- ``bm25`` — FastEmbed BM25 (German stemmer + stop list) over the whole
-  raw text; the collection's IDF modifier supplies the IDF at query time.
-
-The index parameters (model, dim, windows, BM25 avg_len, point count) are
-written to ``config/l2_raw_index.json``; ``retrieval.embeddings`` reads
-them back so ingest and query always agree. Resumable: finished files are
-checkpointed in ``ingestion/checkpoints/chunks_raw_done.json``.
-
-Usage:
-    .venv/bin/python ingestion/ingest_raw_chunks.py [--workers 8] [--dim 1024]
-        [--limit N] [--recreate]
+Dense vectors (Qwen3-Embedding-4B over text
+windows) and BM25 over the raw chunk text.
 """
 
 from __future__ import annotations
@@ -153,8 +130,8 @@ def write_config(**kw) -> None:
 
 def build_points(docs, dense: RawDenseEmbedder,
                  sparse: RawSparseEmbedder) -> list[PointStruct]:
-    """Points for a group of parsed docs: windows → dense multivector,
-    whole text → BM25, payload as in the ``chunks`` collection."""
+    """Build the points for some docs: windows
+    -> dense multivector, whole text -> BM25."""
     chunks = [(doc, ch) for doc in docs for ch in doc.chunks]
     wins = [windows(ch.text) for _, ch in chunks]
     flat = [w for ws in wins for w in ws]

@@ -1,38 +1,8 @@
-"""
-FastAPI backend for the Agentic RAG chat UI — Agentic_Pipeline.md "Chat UI".
+"""FastAPI backend for the chat UI.
 
-Endpoints:
-- POST /api/query   {query, use_llm_orchestration, session_id?} → runs the
-  agentic pipeline; the frontend receives progress events via the SSE
-  stream /api/events/{run_id}. A stable session_id carries agent memory:
-  prior Q/A turns of the same chat session are fed to the Orchestrator's
-  decomposition and the Generator so recurrent follow-up questions
-  resolve against the previous context.
-- GET  /api/events/{run_id}  → SSE stream of pipeline events (TODO statuses,
-  live graph trajectories via graph_done, Vector-Retriever L1 rankings via
-  vector_l1_done, ontology path, final result)
-- GET  /api/run/{run_id}     → final result JSON (answer + citations)
-- GET  /api/ontology/parents → the 66-parent catalog (for UI hints)
-- GET  /api/health           → liveness + the pipeline's effective switches
-- GET  /api/models           → the model menu: per provider the models whose
-  last probe passed (api/model_health.py), the ones being probed, the removed
-  ones with their error
-- POST /api/models/refresh   → refetch the catalogs and re-probe
-- POST /api/session/reset    → forget a session's memory (fresh context)
-- POST /api/shutdown         → graceful self-shutdown (used by --shutdown)
-
-The pipeline runs in a background thread (the pipeline itself is parallel
-inside); events are queued per run_id so the SSE stream never blocks the run.
-
-Run (inside the venv):
-
-    uvicorn api.main:app --port 8070                     # start server
-    uvicorn api.main:app --port 8070 --shutdown         # stop the running server
-    uvicorn api.main:app --port 8070 --status           # check whether it runs
-
-The shutdown flag works by POSTing to /api/shutdown on the already-running
-instance (pid + port resolved from the pidfile); it does NOT start a server.
-A pidfile (`api/api.pid`) is written at startup and removed on exit.
+POST /api/query starts a run and GET /api/events/{run_id}
+streams its progress (SSE). The other endpoints handle
+the model menu, cancel, sessions, health and shutdown.
 """
 
 from __future__ import annotations
@@ -64,25 +34,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-# The chat UI always serves Ontology v4.3 (Aura "Ontology_v4"); the other
-# ONTOLOGY_GRAPH arms (v2 flat ablation, v3) are eval-only
-# (Enhanced-Ontology.md §14). Pinned before any agents module reads it, so an
-# inherited shell value cannot switch the server's graph.
+# the chat always uses the v4 ontology (the other graphs are
+# for evaluation only); set before the agents modules read it
 CHAT_ONTOLOGY_GRAPH = "v4"
 _INHERITED_GRAPH = os.environ.get("ONTOLOGY_GRAPH")
 os.environ["ONTOLOGY_GRAPH"] = CHAT_ONTOLOGY_GRAPH
-# The chat's providers are the menu's: FAU + NVIDIA (Groq and AcademicCloud
-# come as lanes, agents/ui_lanes.py); no Cerebras / OpenRouter / ORCAROUTER.
+# chat providers: FAU and NVIDIA (Groq and AcademicCloud are added as lanes)
 CHAT_LLM_PROVIDERS = "fau,nvidia"
 _INHERITED_PROVIDERS = os.environ.get("LLM_PROVIDERS")
 os.environ["LLM_PROVIDERS"] = CHAT_LLM_PROVIDERS
-# The chat serves the retrieval pipeline's CODE defaults — the fixes flipped
-# on 2026-11-09/11 (gated Tier-2 triage, 2 chunks per file, probe pins,
-# positive author filter, source TODOs, TODO dependencies, contextual dense
-# Layer-2 lane) with the measured-and-rejected ones off (summary lane,
-# contextual BM25, MaxSim length correction). A switch exported in the
-# launching shell (an A/B leftover) is dropped before the agents read it;
-# CHAT_KEEP_SWITCH_ENV=1 keeps such overrides on purpose.
+# The chat uses the pipeline's code defaults. These
+# switches are dropped if they are left over in the shell.
 PIPELINE_SWITCHES = (
     "TIER2_TRIAGE", "TIER2_GATE_RANK", "TIER2_CALLS", "TIER2_MAX_CONCURRENT",
     "TIER2_CHUNK_MAX_CHARS", "L2_FILE_CHUNK_CAP", "AUTHOR_FILTER_POSITIVE",
@@ -117,9 +79,7 @@ for _k, _v in _IGNORED_SWITCHES.items():
 
 from agents.state_dir import state_path  # noqa: E402
 
-# runtime state: CHAT_STATE_DIR relocates the pidfile (agents/state_dir.py);
-# CHAT_HOST / CHAT_PORT set the address of `python -m api.main` (the Docker
-# image serves on 0.0.0.0)
+# CHAT_STATE_DIR moves the pidfile; CHAT_HOST and CHAT_PORT set the address
 PIDFILE = state_path(REPO_ROOT / "api" / "api.pid")
 DEFAULT_HOST = os.getenv("CHAT_HOST", "127.0.0.1")
 DEFAULT_PORT = int(os.getenv("CHAT_PORT", "8070"))
@@ -132,15 +92,13 @@ app.add_middleware(
 
 _RUNS: dict[str, dict] = {}          # run_id -> run record
 _QUEUE: dict[str, queue.Queue] = {}  # run_id -> event queue
-_SESSIONS: dict[str, list[dict]] = {}  # session_id -> [{query, answer}, …]
+_SESSIONS: dict[str, list[dict]] = {}  # session_id -> [{query, answer}, ...]
 _SESSION_MAX_TURNS = 20
 _LOCK = threading.Lock()
 _PIPE = None
 _PIPE_LOCK = threading.Lock()
 _SHUTDOWN_REQUESTED = threading.Event()
-# one run at a time on the shared pipeline: a prompt sent right after Stop
-# waits until the stopped run has unwound (its cancel flag must not be
-# cleared under it, nor its callbacks crossed with the new run's)
+# one run at a time; a new prompt after Stop waits until the old run has ended
 _RUN_LOCK = threading.Lock()
 _LANES_LOCK = threading.Lock()
 _LANES_READY = False
@@ -151,15 +109,13 @@ _HEALTH = HealthStore()
 _PROBER: Prober | None = None
 _PROBER_LOCK = threading.Lock()
 _SELECTION_NOTE = ""                 # why the saved model was replaced
-# the menu's preferred default when the saved model failed its probe
+# default choices when the saved model failed its probe
 _DEFAULT_CHOICES = (("fau", "gpt-oss-120b"),
                     ("fau", "deepseek-ai/DeepSeek-V4-Flash-0731"))
 
 
 class _RunLogHandler(logging.Handler):
-    """Forwards the pipeline's own log records (INFO+ of the agents and
-    retrieval modules, WARNING+ of the LLM transport) to the running
-    query's SSE stream — the chat's live pipeline log. No LLM involved."""
+    """Send the pipeline's log records to the running query's SSE stream."""
 
     _PREFIXES = ("agents.", "retrieval.", "fau_llm_api", "llm_lanes_v6")
 
@@ -188,8 +144,8 @@ class _RunLogHandler(logging.Handler):
 
 
 def _llm():
-    """The process LLM client with the UI-only Groq / AcademicCloud
-    providers installed (once)."""
+    """Return the LLM client with the Groq
+    and AcademicCloud providers added (once)."""
     global _LANES_READY
     from agents.llm import get_llm
 
@@ -207,16 +163,14 @@ def _llm():
 
 
 def _register(llm, model: str, provider: str) -> bool:
-    """Make ``model`` servable on ``provider``: a model whose probe passed
-    needs no live-catalog check (a hung catalog must not block a choice
-    the probe already verified)."""
+    """Make a model usable on a provider; skip
+    the catalog check if its probe passed."""
     healthy = _HEALTH.status(provider, model) in ("ok", "stale")
     return llm._api.register_model(model, provider, validate=not healthy)
 
 
 def _restore_selection(llm) -> None:
-    """The saved model (``.pipeline_model.json``), pinned — also when its
-    provider's catalog was unreachable while the client started."""
+    """Restore the saved model and pin it."""
     from agents.llm import _load_model_selection
 
     saved = _load_model_selection()
@@ -236,8 +190,8 @@ def _restore_selection(llm) -> None:
 
 
 def _check_selection(llm) -> None:
-    """A saved model whose last probe failed would fail every chat call:
-    switch to the first healthy default instead (the menu says why)."""
+    """If the saved model failed its last
+    probe, switch to the first healthy default."""
     global _SELECTION_NOTE
     model, provider = llm.current_model(), llm.selected_provider
     if not provider or _HEALTH.status(provider, model) != "fail":
@@ -266,9 +220,8 @@ def _prober() -> Prober:
 # helpers
 # --------------------------------------------------------------------------- #
 def _write_pidfile(host: str, port: int) -> None:
-    """Write our pid — but NEVER clobber a live foreign server's pidfile
-    (a second start that fails on the port bind must not orphan the first
-    server's registration)."""
+    """Write our pid, but never overwrite
+    the pidfile of another running server."""
     rec = _read_pidfile()
     if rec and rec[0] != os.getpid():
         try:
@@ -278,7 +231,7 @@ def _write_pidfile(host: str, port: int) -> None:
             )
             return
         except OSError:
-            pass  # stale — safe to replace
+            pass  # stale, safe to replace
     PIDFILE.parent.mkdir(parents=True, exist_ok=True)
     PIDFILE.write_text(f"{os.getpid()}\t{host}\t{port}\n")
 
@@ -318,8 +271,7 @@ def get_pipeline():
             from agents import graph_walk, reasoning_context
             from agents.orchestrator import AgenticPipeline
 
-            # guard: an agents module imported before the pin would carry
-            # another graph
+            # guard: a module imported before the pin could use another graph
             if (graph_walk.ONTOLOGY_GRAPH != CHAT_ONTOLOGY_GRAPH
                     or reasoning_context.NODES_ARTIFACT.name != "v4_nodes.json"):
                 raise RuntimeError(
@@ -327,8 +279,7 @@ def get_pipeline():
                     f"ONTOLOGY_GRAPH={graph_walk.ONTOLOGY_GRAPH} "
                     f"({reasoning_context.NODES_ARTIFACT.name})")
             pipe = AgenticPipeline(progress_callback=None)
-            # the chat's Generator gets the citation-format reminder; the
-            # eval runners build their prompts from the class, unchanged
+            # the chat's Generator gets a reminder about the citation format
             pipe._generation_prompts = with_citation_reminder(
                 pipe._generation_prompts)
             _PIPE = pipe
@@ -336,8 +287,8 @@ def get_pipeline():
 
 
 def effective_switches(pipe) -> dict:
-    """The retrieval switches the running pipeline applies (as the v7_ext
-    runner records them) and any switched-on Layer-2 part not ready."""
+    """Return the retrieval switches the running pipeline
+    uses, and any Layer-2 part that is not ready."""
     import agents.graph_retriever_agent as g
     import agents.reflector_agent as r
     import retrieval.layer2_retriever as l2m
@@ -373,9 +324,7 @@ _WARMUP = {"state": "pending", "error": ""}
 
 
 def _warm_up() -> None:
-    """Build the pipeline (graph snapshot, embedders, Layer 2) at startup,
-    so the first question does not pay for it and /api/health can report
-    the effective switches."""
+    """Build the pipeline at startup so the first question is fast."""
     _WARMUP["state"] = "loading"
     try:
         info = effective_switches(get_pipeline())
@@ -394,9 +343,7 @@ def _warm_up() -> None:
 # --------------------------------------------------------------------------- #
 @app.on_event("startup")
 def _on_startup() -> None:
-    """Write the pidfile when uvicorn imports+serves this app directly
-    (`uvicorn api.main:app ...`). Safe under --reload workers too: the pid
-    recorded is the serving process's."""
+    """Write the pidfile when uvicorn serves this app directly."""
     _write_pidfile(DEFAULT_HOST, _port_from(list(sys.argv[1:])))
     logger.info("api ready (pid %s)", os.getpid())
     threading.Thread(target=_warm_up, daemon=True, name="warm-up").start()
@@ -404,17 +351,16 @@ def _on_startup() -> None:
 
 @app.on_event("shutdown")
 def _on_shutdown() -> None:
-    """Guaranteed cleanup on graceful shutdown (SIGTERM via --shutdown,
-    CTRL+C, uvicorn's own stop): close the Neo4j driver, remove the pidfile.
-    (atexit alone is unreliable here — uvicorn's exit path may bypass it.)"""
+    """Clean up on shutdown: close the Neo4j driver and remove the pidfile."""
     logger.info("shutting down (pid %s) — cleaning up", os.getpid())
     _cleanup()
 
 
 def _cleanup() -> None:
-    """Best-effort resource cleanup on shutdown (never raises). Removes the
-    pidfile ONLY if it still belongs to this process (a failed second start
-    must not delete the running server's registration)."""
+    """Clean up on shutdown (never raises).
+
+    Removes the pidfile only if it belongs to this process.
+    """
     try:
         if _PIPE is not None and _PIPE.store is not None:
             _PIPE.store.close()
@@ -478,9 +424,8 @@ def _run_pipeline_locked(run_id: str, query: str, use_llm: bool,
     from agents.llm import LlmCancelled
     from agents.orchestrator import AgenticPipeline, PipelineCancelled
 
-    # the answer stream as the chat shows it: reasoning (<think>) hidden,
-    # and paragraphs the model left uncited backfilled from the evidence
-    # (api/chat_citations.py) as soon as they are complete
+    # answer stream as shown in the chat: hide <think>
+    # reasoning and add citations to uncited paragraphs
     ans = {"filter": AnswerFilter(), "citer": None}
 
     def push(event: dict):
@@ -518,12 +463,12 @@ def _run_pipeline_locked(run_id: str, query: str, use_llm: bool,
     pipeline.use_llm_orchestration = use_llm
     llm = _llm()
     pipeline._cancel_event.clear()
-    # every LLM call of this run goes through the selected model on its
-    # selected provider only; failed calls stream into the chat
+    # every LLM call of this run uses the selected model and provider only
     llm.pin_selection()
     def on_llm_error(err: dict):
         _push(run_id, {"type": "llm_error", "run_id": run_id, **err})
-        # a model that is gone (404 / 410 / unknown id) leaves the menu now
+        # a model that is gone (404 / 410 /
+        # unknown id) is removed from the menu
         if err.get("provider") and PERMANENT_ERROR.search(err.get("error") or ""):
             _HEALTH.mark_failed(err["provider"], err.get("model") or "",
                                 err.get("error") or "", stage="run")
@@ -534,8 +479,8 @@ def _run_pipeline_locked(run_id: str, query: str, use_llm: bool,
     try:
         history = _session_history(session_id)
         result = pipeline.run(query, history=history)
-        # the final answer as shown: reasoning removed, backfilled citations
-        # for its uncited paragraphs (positions index the cleaned answer)
+        # final answer: reasoning removed,
+        # citations added to uncited paragraphs
         result["answer"] = strip_reasoning(result.get("answer") or "")
         result["auto_citations"] = auto_citations(
             result["answer"], result.get("citations") or [])
@@ -544,8 +489,8 @@ def _run_pipeline_locked(run_id: str, query: str, use_llm: bool,
         with _LOCK:
             stopped = _RUNS.get(run_id, {}).get("status") == "cancelled"
         if not stopped:   # a stopped / reset run never enters the memory
-            # without its [n]: those numbers point into THIS run's evidence
-            # and would mislead the next run's Generator
+            # store the answer without [n], those
+            # numbers only make sense for this run
             _session_remember(session_id, query,
                               strip_citations(result["answer"]))
         with _LOCK:
@@ -667,8 +612,7 @@ def parents():
 
 @app.get("/api/health")
 def health():
-    """Liveness + the pipeline the chat serves: its effective retrieval
-    switches (after warm-up) and any shell override that was dropped."""
+    """Health check, with the pipeline switches after warm-up."""
     return {"ok": True, "ts": time.time(), "pid": os.getpid(),
             "ontology_graph": CHAT_ONTOLOGY_GRAPH,
             "llm_providers": CHAT_LLM_PROVIDERS,
@@ -680,12 +624,8 @@ def health():
 
 
 # --------------------------------------------------------------------------- #
-# Model selection (UI) — live catalogs, filtered by the model probes.
-# The menu offers (user directives 2026-10-20 / 2026-11-12): FAU chat models
-# (no embedding / reranker ids), NVIDIA NIM free models, every model in
-# AcademicCloud's live catalog, Groq (qwen3.8-27b, gpt-oss-120b / -20b) —
-# each only while its last probe passed (api/model_health.py); untested or
-# week-old models are probed in the background and appear once they pass.
+# Model menu: live catalogs, showing only models whose last probe
+# passed. Untested or old models are probed in the background.
 # --------------------------------------------------------------------------- #
 _MODEL_CACHE: dict = {"fau": [], "nvidia": [], "academiccloud": [],
                       "groq": [], "ts": 0.0}
@@ -695,8 +635,7 @@ _REPROBE_AFTER_S = 6 * 3600.0     # Refresh re-probes passes older than this
 
 
 def _model_catalog(force: bool = False) -> dict:
-    """The providers' raw catalogs (cached 5 min; ``force`` refetches,
-    AcademicCloud's included — one counted request)."""
+    """Return the raw model catalogs of the providers (cached 5 min)."""
     now = time.time()
     cached_any = any(_MODEL_CACHE[k] for k in _MENU_PROVIDERS)
     if not force and now - _MODEL_CACHE["ts"] < _MODEL_CACHE_TTL and cached_any:
@@ -706,8 +645,8 @@ def _model_catalog(force: bool = False) -> dict:
     api = _llm()._api
     names = {p.name for p in api.providers}
     try:
-        # chat models only: embedding / reranker endpoints cannot drive
-        # the pipeline
+        # chat models only, embedding and
+        # reranker models cannot run the pipeline
         fau = [{"id": m, "display": m.split("/")[-1], "provider": "fau"}
                for m in api.list_fau_models()
                if not re.search(r"embed|rerank", m, re.I)]
@@ -744,9 +683,10 @@ def _health_view(entry: dict | None) -> dict:
 
 
 def _menu(cat: dict, reprobe_older_than: float | None = None) -> dict:
-    """The menu: per provider the models whose last probe passed; untested,
-    week-old (or, on Refresh, older than ``reprobe_older_than``) and failed
-    ones are (re-)probed in the background."""
+    """Build the menu from the models whose last probe passed.
+
+    Untested, old and failed models are probed again in the background.
+    """
     from agents import ui_lanes
 
     prober = _prober()
@@ -783,14 +723,14 @@ def _menu_response(cat: dict, **kw) -> dict:
 
 @app.get("/api/models")
 def list_models():
-    """The model menu (catalogs cached ≤ 5 min, probe-filtered)."""
+    """Return the model menu (cached, filtered by the probes)."""
     return _menu_response(_model_catalog())
 
 
 @app.post("/api/models/refresh")
 def refresh_models():
-    """UI 'Refresh': refetch every catalog and re-probe in the background
-    the failed models and the passes older than six hours."""
+    """UI refresh: fetch every catalog again
+    and re-probe failed or old models."""
     return _menu_response(_model_catalog(force=True),
                           reprobe_older_than=_REPROBE_AFTER_S)
 
@@ -802,8 +742,7 @@ class ModelSelection(BaseModel):
 
 @app.post("/api/model")
 def select_model(body: ModelSelection):
-    """Set the pipeline-wide model for this session AND persist it as the
-    new default (later page loads / server restarts reuse it)."""
+    """Set the model for the pipeline and save it as the new default."""
     llm = _llm()
     if _HEALTH.status(body.provider, body.model) == "fail":
         err = (_HEALTH.get(body.provider, body.model) or {}).get("error", "")
@@ -815,7 +754,7 @@ def select_model(body: ModelSelection):
     if not ok:
         raise HTTPException(400, f"model {body.model!r} not usable on "
                                  f"provider {body.provider!r}")
-    # the Reflector's cached pipeline instance follows via live role lookup
+    # the Reflector follows the new model through the live role lookup
     pipeline = get_pipeline()
     try:
         pipeline.reflector._model_override = None
@@ -833,11 +772,11 @@ def get_selected_model():
 
 @app.post("/api/cancel/{run_id}")
 def cancel_run(run_id: str):
-    """Stop a running pipeline (UI Stop button / Esc): the retrieval chain
-    unwinds at its next stage boundary, every LLM call in flight is
-    abandoned at once (HTTP clients closed, nothing more sent), and the
-    next prompt can be sent right away (it starts once this run has
-    unwound)."""
+    """Stop a running pipeline (UI Stop or Esc).
+
+    LLM calls in flight are dropped at once,
+    and the next prompt can be sent right away.
+    """
     with _LOCK:
         rec = _RUNS.get(run_id)
         if rec and rec.get("status") == "running":
@@ -852,9 +791,7 @@ def cancel_run(run_id: str):
 
 @app.post("/api/session/reset")
 def reset_session(body: dict | None = None):
-    """New session (UI "Neue Sitzung"): stop the session's running or
-    queued runs (pipeline + every in-flight LLM call) and forget its
-    memory — the next question starts from a blank context."""
+    """New session: stop the running runs and forget the chat history."""
     body = body or {}
     sid = body.get("session_id")
     stopped = []
@@ -897,19 +834,16 @@ app.mount(
 
 @app.get("/")
 def index():
-    # no-store: the UI is edited in place — a cached copy would hide changes
+    # no-store so the browser does not cache an old UI
     return FileResponse(REPO_ROOT / "frontend" / "index.html",
                         headers={"Cache-Control": "no-store"})
 
 
 # --------------------------------------------------------------------------- #
 # CLI lifecycle: uvicorn api.main:app --port 8070 [--shutdown | --status]
-#
-# uvicorn's click parser rejects unknown options BEFORE importing this module,
-# so the flag forms are intercepted at interpreter startup by
-# `.venv/lib/python3.12/site-packages/sitecustomize.py` (auto-imported), which
-# calls `run_lifecycle_flags()` below and exits before uvicorn's parser runs.
-# The same function serves `python -m api.main [--shutdown|--status]`.
+# uvicorn rejects unknown options, so these flags are caught at
+# startup by sitecustomize.py, which calls run_lifecycle_flags().
+# "python -m api.main" uses the same function.
 # --------------------------------------------------------------------------- #
 LIFECYCLE_FLAGS = ("--shutdown", "--stop", "-s", "--status")
 
@@ -951,8 +885,8 @@ def _port_from(argv: list[str]) -> int:
 
 
 def run_lifecycle_flags(argv: list[str] | None = None) -> int:
-    """Handle --shutdown / --status. Returns a process exit code; does NOT
-    start a server. Returns -1 when no lifecycle flag is present."""
+    """Handle --shutdown and --status and return
+    an exit code (-1 if no flag is given)."""
     argv = list(sys.argv[1:] if argv is None else argv)
     shutdown = any(
         _flag_value(f, argv) for f in ("--shutdown", "--stop", "-s")
@@ -974,8 +908,7 @@ def run_lifecycle_flags(argv: list[str] | None = None) -> int:
 
     if shutdown:
         if rec is None:
-            # stale/absent pidfile: still try the endpoint (server may predate
-            # the pidfile feature)
+            # no valid pidfile: still try the endpoint
             if _signal_server(DEFAULT_HOST, port):
                 print(f"shutdown signal sent (http://{DEFAULT_HOST}:{port})")
                 return 0

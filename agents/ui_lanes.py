@@ -1,24 +1,6 @@
-"""Groq / AcademicCloud providers for the chat UI's model selector.
+"""Groq and AcademicCloud providers for the model menu in the chat UI.
 
-The pipeline's ``FauLlmApi`` has no Groq or AcademicCloud provider; the
-dataset router ``eval/llm_lanes_v6.py`` implements both under the user's
-rules (Groq keys least usage → least busy with per-key RPM / TPM / OTPM /
-TPD windows; every AcademicCloud request counted in
-``eval/_llm_usage_v6.json`` against ``ACADEMIC_TOTAL_CAP``). Each provider
-here wraps one lane router PER MODEL (the selected model only — no qwen /
-GLM fallback between models, no Groq → AcademicCloud spill) in a
-``_Provider`` whose ``client()`` speaks the OpenAI ``chat.completions``
-shape, so the pipeline's failover loop, JSON-schema injection and parsing
-stay untouched.
-
-Both providers serve a model ONLY while the UI pins it to them: an unpinned
-call (eval scripts, another role) never reaches them, so no AcademicCloud
-request is spent unless the user picked an AcademicCloud model.
-
-AcademicCloud's models come from its live catalog (2026-11-12, user: offer
-every model AcademicCloud serves): ``academic_catalog`` fetches /models at
-most once a day (cached in ``.academiccloud_models.json``) and counts the
-fetch in the request ledger like a chat request.
+They reuse the key routers from eval/llm_lanes_v6.py.
 """
 
 from __future__ import annotations
@@ -40,31 +22,28 @@ import llm_lanes_v6 as L  # noqa: E402
 
 from agents.state_dir import state_path  # noqa: E402
 
-# Groq: logical id = Groq id (live catalog 2026-10-20). Input limit = what
-# one key's 8k TPM window admits next to the output cap (a larger prompt is
-# "too large" for every key) — the Tier-2 Reflector sizes its batches by it.
+# Groq models with their input limit (what
+# one key's 8k tokens per minute allow)
 GROQ_MODELS = {
     "qwen/qwen3.8-27b": {},
     "openai/gpt-oss-120b": {"reasoning_effort": "low"},
     "openai/gpt-oss-20b": {"reasoning_effort": "low"},
 }
 GROQ_CONTEXT = int(L.GROQ_TPM * L.TPM_SAFETY) - L.GROQ_MAX_OUT
-# AcademicCloud: the live catalog (``academic_catalog``); its /models states
-# no context windows, so only known ones are given (others: the client's
-# 32k fallback)
+# AcademicCloud: known context windows only (others use the 32k fallback)
 ACADEMIC_CONTEXT = {"glm-5.3-flash": 1_000_000}
 AC_CATALOG_FILE = state_path(REPO_ROOT / ".academiccloud_models.json")
 AC_CATALOG_TTL = 24 * 3600.0
 MAX_TOKENS = {"groq": L.GROQ_MAX_OUT, "academiccloud": 3000}
 TIMEOUT = {"groq": 180.0, "academiccloud": L.ACADEMIC_TIMEOUT}
-DEADLINE_S = 240.0     # per call: the caller's wall budget is ≈ 220 s
+DEADLINE_S = 240.0     # per call (the caller's budget is about 220 s)
 
 _DECODER = json.JSONDecoder()
 
 
 def _last_json_object(text: str) -> str:
-    """Models that reason in prose before their JSON: return the longest
-    object that parses (later one on ties); the text unchanged otherwise."""
+    """Return the longest JSON object in the
+    text (for models that write prose first)."""
     best = None
     for m in re.finditer(r"\{", text):
         try:
@@ -83,9 +62,8 @@ def _base(env: str, default: str = "") -> str:
 
 
 class _Ledger:
-    """The process's ONE view of ``eval/_llm_usage_v6.json``: every router
-    shares its dict and condition (separate copies would overwrite each
-    other's counts)."""
+    """Shared view of eval/_llm_usage_v6.json, so the
+    routers do not overwrite each other's counts."""
     usage = None
     cv = None
 
@@ -99,8 +77,7 @@ class _Ledger:
 
 
 class _LazyRouters(dict):
-    """model -> LaneRouter, built on first use (AcademicCloud's catalog is
-    live, so its models are not known when the provider is made)."""
+    """model -> LaneRouter, built on first use."""
 
     def __init__(self, factory):
         super().__init__()
@@ -116,7 +93,7 @@ class _LazyRouters(dict):
 
 def _academic_router(ab: str, akey: str):
     def make(model: str) -> L.LaneRouter:
-        # one lane name for every model: the RPD / cap ledger is per key
+        # same lane name for every model, the usage ledger is per key
         return L.LaneRouter([
             L.Lane("academiccloud", "academiccloud", 3, ab, akey, model,
                    capacity=L.ACADEMIC_CAPACITY, rpm=L.ACADEMIC_RPM,
@@ -125,8 +102,8 @@ def _academic_router(ab: str, akey: str):
 
 
 def count_academic_request() -> None:
-    """Count one non-chat AcademicCloud request (catalog fetch) in the
-    ledger, under the same caps as a chat request; raises when spent."""
+    """Count one non-chat AcademicCloud
+    request; raises when the cap is reached."""
     if _Ledger.usage is None:
         _Ledger.adopt(L.LaneRouter([]))
     usage, cv = _Ledger.usage, _Ledger.cv
@@ -165,10 +142,10 @@ _AC_LOCK = threading.Lock()
 
 
 def academic_catalog(force: bool = False) -> list[dict]:
-    """AcademicCloud's chat models ({"id", "name", "input", "output"}): the
-    cached catalog while younger than a day (``force`` refetches), else one
-    counted GET /models. Models not "ready" or without text output are left
-    out. An unreachable catalog keeps the cached list."""
+    """Return the AcademicCloud chat models.
+
+    Uses the cached list if it is less than a day old, else fetches /models.
+    """
     import httpx
 
     with _AC_LOCK:
@@ -210,8 +187,7 @@ def academic_catalog(force: bool = False) -> list[dict]:
 
 
 def _routers(kind: str) -> dict[str, L.LaneRouter] | None:
-    """One lane router per model of the provider ``kind`` (None without
-    keys)."""
+    """One lane router per model of the provider kind (None without keys)."""
     L._load_env()
     out: dict[str, L.LaneRouter] = {}
     if kind == "groq":
@@ -221,8 +197,7 @@ def _routers(kind: str) -> dict[str, L.LaneRouter] | None:
         if not keys:
             return None
         for model, extra in GROQ_MODELS.items():
-            # qwen keeps the dataset runs' lane names (same per-key ledger
-            # for the same model); Groq meters each model separately
+            # qwen keeps its old lane names, Groq counts each model separately
             suffix = "" if model == L.GROQ_MODEL else "-" + model.split("/")[-1]
             out[model] = L.LaneRouter([
                 L.Lane(f"groq{i}{suffix}", "groq", 1, gb, key, model,
@@ -267,8 +242,7 @@ class _Completions:
         if "Respond ONLY with a single valid JSON object" in system:
             text = _last_json_object(text)
         if stream:
-            # one-event stream: the answer arrives whole (the lanes are
-            # buffered), the stream lane's iteration stays the same
+            # the whole answer comes as one stream event
             delta = SimpleNamespace(content=text)
             return iter([SimpleNamespace(choices=[SimpleNamespace(delta=delta)])])
         msg = SimpleNamespace(content=text)
@@ -277,8 +251,7 @@ class _Completions:
 
 
 def make_providers(mod, api) -> list:
-    """The ``groq`` and ``academiccloud`` providers (those with keys), as
-    ``_Provider`` subclasses of the loaded fau-llm-api module ``mod``."""
+    """Build the groq and academiccloud providers (only those with keys)."""
 
     class LaneProvider(mod._Provider):
         def client(self):
@@ -309,7 +282,7 @@ def make_providers(mod, api) -> list:
             ctx = ACADEMIC_CONTEXT
         p = LaneProvider(
             name=kind, base_url=f"lanes://{kind}", api_key="-", priority=9,
-            # the routers queue per lane; let the pipeline's fan-out reach them
+            # let the pipeline's fan-out reach the router queues
             max_concurrent=12 if kind == "groq" else L.ACADEMIC_CAPACITY + 2,
             models={m: [m] for m in ids},
         )

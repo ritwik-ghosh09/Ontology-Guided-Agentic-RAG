@@ -1,7 +1,7 @@
 .env
 AGENTS.md
-# MCP Memory LevelDB (volatile runtime data)
-# Ignore binary database files, but track JSON exports
+# MCP Memory LevelDB (runtime data): ignore
+# the database files, keep the JSON exports
 .data/knowledge-graph/
 .data/knowledge.db
 .data/knowledge.db-shm
@@ -34,9 +34,9 @@ __pycache__/
 *.py[cod]
 *.pyo
 
-# Qdrant local runtime storage (managed by the local container, not source)
+# local Qdrant storage (runtime data, not source)
 qdrant_storage/
-# local Layer-2 raw-chunk index (ingestion/ingest_raw_chunks.py) + its resume state
+# local Layer-2 index and its resume state
 qdrant_l2_storage/
 ingestion/checkpoints/chunks_raw_done.json
 
@@ -48,11 +48,11 @@ ingestion/checkpoints/chunks_raw_done.json
 ingestion/ingestion_checkpoint.json
 fusion_defaults.json
 .pipeline_model.json
-# chat UI runtime state: model probe results + AcademicCloud catalog cache
+# chat runtime state: model probe results and AcademicCloud catalog cache
 .model_health.json
 .academiccloud_models.json
 cerebras_api.txt
-# coding-assistant skills; not needed by the chat UI or the retrieval pipeline
+# coding assistant skills, not needed by the chat or the pipeline
 .agents/
 .claude
 thesis_figures/
@@ -62,10 +62,9 @@ humanizer/
 .opencode
 AGENTS.md
 
-# Notes, documents and slides stay local (user, 2026-11-22, widened
-# 2026-12-17): every Markdown, PDF, plain-text and PowerPoint file is ignored,
-# except the top-level README.md, the pip requirement files and the corpus
-# documents (below)
+# notes, documents and slides stay local: all Markdown,
+# PDF, text and PowerPoint files, except README.md, the
+# requirement files and the corpus documents (below)
 *.md
 *.pdf
 *.txt
@@ -78,29 +77,27 @@ api/api.pid
 *.pid
 :memory:*
 
-# Thesis LaTeX sources and their editor task stay local (user, 2026-11-22);
-# .vscode/tasks.json only runs thesis-templates-master/compile.sh --watch
+# thesis LaTeX sources and their editor task stay local
 thesis-templates-master/
 .vscode/
 
-# Docker chat runtime state (bind-mounted at /state; the folder itself is kept)
+# Docker chat runtime state (mounted at /state, the folder itself is kept)
 .chat-state/*
 !.chat-state/.gitkeep
 
-# DTA corpus: only its Markdown documents are published (3,337 files, CC BY-SA
-# 4.0, user 2026-11-22); the conversion's plain texts, logs and checkpoints
-# stay local. After the *.md rule above, so the documents are re-included.
+# DTA corpus: only its Markdown documents are published (CC BY-SA
+# 4.0); this must come after the *.md rule so they are included again
 dta_corpus/**
 !dta_corpus/**/
 !dta_corpus/**/*.md
 !dta_corpus/LICENSE
 
-# resume state of the ingestion scripts (machine-specific; a committed copy
-# would make a fresh build skip every file)
+# resume state of the ingestion scripts (a committed
+# copy would make a fresh build skip every file)
 ingestion/checkpoints/*_done.json
 ingestion/checkpoints/chunks_checkpoint.json
 ingestion/checkpoints/*.tmp
 
-# release files of the Layer-2 index (docker/l2_snapshots.py make); they are
-# uploaded to the GitHub release, never committed
+# release files of the Layer-2 index (docker/l2_snapshots.py
+# make), uploaded to the GitHub release, never committed
 dist/

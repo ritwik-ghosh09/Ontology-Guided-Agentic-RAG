@@ -1,28 +1,17 @@
 #!/usr/bin/env bash
-# Resume the v7_ext retrieval runs after the 2026-11-10 05:55 OOM kill (the
-# kernel killed the oss python; systemd then stopped its tmux scope, which
-# took the qwen run with it). Usage: run_resume.sh fau | qwen | ext
-#   fau : oss (gpt-oss-120b, TIER2_CALLS=2) until all 50 items are captured,
-#         then phi (TIER2_CALLS=4), then deepseek (TIER2_CALLS=4); one FAU
-#         key, so one model at a time
-#   qwen: qwen3.8-27b on the Groq + AcademicCloud lanes (TIER2_CALLS=4), in
-#         parallel with the FAU chain (other keys)
-# The runner skips every item with an error-free record, so each start
-# resumes where the last process stopped. A crashed process (OOM kill,
-# rc != 0) is restarted; three attempts in a row without a new item stop that
-# model. oss continues under --new-segment once: the runner changed (qwen
-# option, 05:41) after its first 15 items. Start/end lines: chain.log here.
-#   ext : (2026-11-11, user) the DeepSeek re-run after the FAU outage —
-#         deepseek-v4.1-flash on TokenHarbor, QwenCloud, NVIDIA (lanes_ext;
-#         item 1 kept from the FAU run, segment 0) — and, once all 50 items
-#         are successful, glm-4.7-flash-free on ZenMux (TIER2_CALLS=4 both)
-# Launch each mode in its own scope, so an OOM kill stops only that run:
+# Resume the v7_ext retrieval runs after an OOM kill.
+# Usage: run_resume.sh fau | qwen | ext
+# fau: oss, then phi, then deepseek (one FAU key, so one model at a time)
+# qwen: qwen3.8-27b on the Groq and AcademicCloud lanes, in parallel with fau
+# ext: the DeepSeek re-run on other lanes, then glm on ZenMux
+# Finished items are skipped, so every start
+# resumes. Start each mode in its own scope:
 #   systemd-run --user --scope -p OOMPolicy=continue --unit=v7ext-<mode> bash run_resume.sh <mode>
 cd /home/ubuntu/Thesis/Ontology-Guided-Agentic-RAG || exit 1
 LOGS=eval/test/results/fau_chain_logs
 RES=eval/test/results
-export MALLOC_ARENA_MAX=2            # per-thread glibc arenas inflate RSS (10 GB at the OOM)
-echo 500 > /proc/self/oom_score_adj  # under memory pressure a (resumable) run goes before qdrant or the session run
+export MALLOC_ARENA_MAX=2            # fewer glibc arenas, less memory
+echo 500 > /proc/self/oom_score_adj  # the OOM killer takes this run first
 
 counts() {  # $1 output label -> "captured successful expected"
   .venv/bin/python - "$RES/$1-eval_v7_ext.summary.json" <<'EOF' 2>/dev/null || echo "0 0 50"
@@ -62,7 +51,7 @@ case "$1" in
   qwen)
     run_model qwen qwen3-8-27b 4 "$RES/qwen3-8-27b-eval_v7_ext.run.log"
     echo "$(date -Is) qwen done" >> "$LOGS/chain.log"
-    # AVERAGE/MEDIAN rows only on the finished 50-item CSV (the script skips an unfinished one)
+    # AVERAGE/MEDIAN rows only for a finished 50-item CSV
     echo "$(date -Is) $(.venv/bin/python eval/test/append_csv_stats.py "$RES/qwen3-8-27b-eval_v7_ext.csv" 2>&1)" >> "$LOGS/chain.log" ;;
   ext)
     run_model deepseek-ext deepseek-v4-1-flash 4 "$LOGS/deepseek-ext.run.log" --new-segment

@@ -1,65 +1,8 @@
-"""Run the v6 evaluation sets through the ACTUAL retrieval pipeline for
-each evaluation model, score every question type against the v6 gold
-(Evaluation.md §V6.10), append retrieved data columns to a CSV, and emit
-per-model JSONLs (resumable).
+"""Run the v6 evaluation sets through the
+real retrieval pipeline for each model.
 
-Dataset: eval/eval_main_v6.jsonl + eval/eval_diagnostic_v6.jsonl (``--set``;
-``--dataset PATH`` for any file in the v6 schema). Results:
-eval/test/results/v6/<model>.jsonl and eval_inference_<model>.csv. The
-pre-v6 runs keyed to the v5 ids stay under results/ and
-results/archive_pre_v6/.
-
-v6 additions (all question types):
-  - chunks: the generator's final chunk ids vs gold_chunk_ids (graded:
-    quoted chunks 2, the gold documents' other topic chunks 1) —
-    recall / precision / F1 / hit@k / MRR / nDCG@k;
-  - hops: per reasoning step of the gold decomposition, is one of its
-    evidence chunks (its document) retrieved? hop recall + chain complete
-    (MuSiQue supporting facts);
-  - Unbeantwortbar: abstention accuracy (phrase check, judge fallback)
-    replaces answer correctness / coverage; answerable rows record
-    false abstentions;
-  - Zeitlicher Vergleich: share of the evidence documents' years the
-    answer names;
-  - hard filters: the live S0 decade buckets vs decade_filter_expected and
-    the gold documents' decades; the Orchestrator's person names vs the
-    gold person_names and whether the gold concepts survive the S0b gate
-    with the live names.
-
-Retrieval-vs-gold pairs scored (all set-F1: precision, recall, F1):
-  1. retrieved_seed_concepts   vs gold_seed_concepts
-  2. retrieved_child_concepts  vs gold_child_concepts
-  3. retrieved_evidence_relations vs gold_evidence_relations
-     (Evaluation.md §Test T.3/T.4 traversed-evidence reconstruction)
-  4. selected_files (the L2 chunks the GENERATOR actually cites — the
-     pipeline's final selection, orchestrator._best_chunks) vs gold_files
-       — regex file matching, binary hit-rate@k + P/R/F1 + MRR.
-       The L1 fused prior list is kept separately as l1_fused_files
-       (diagnostic only, not scored).
-
-GraphRAG-Bench-style LLM metrics (bench_metrics.py, judge = eval model):
-  evidence F1, answer correctness, answer coverage, faithfulness,
-  context relevance. Judge calls per sample run in a small thread pool.
-
-No-fallback policy (2026-09-11): only the NORMAL pipeline's output is
-scored. On a generation timeout / vector-lane failure the sample is
-retried after the provider cooldown resets; if it still fails it is
-written as an error record (never substituted by a traversed-path
-degraded answer) so --resume retries it in a later invocation.
-
-Models: moonshotai/kimi-k3 (nvidia), z-ai/glm-5.3-free (tokenrouter),
-meta/muse-glimmer-30b (nvidia), deepseek-ai/DeepSeek-V4-Flash-0731 (fau),
-gpt-oss-120b (fau), plus the UNOROUTER free lanes (glm-5.3:free —
-the v5 dataset generator model — and glm-5.3-thinking:free; registered
-via the unorouter provider, 2026-09-06).
-
-Usage:
-    python eval/test/run_eval.py --model gpt-oss-120b --limit 3        # smoke
-    python eval/test/run_eval.py --model gpt-oss-120b                  # both v6 sets
-    python eval/test/run_eval.py --model gpt-oss-120b --set diagnostic
-    python eval/test/run_eval.py --model gpt-oss-120b --only-type Unbeantwortbar
-    python eval/test/run_eval.py --inference-only all            # all models
-    python eval/test/run_eval.py --list-models
+Scores each question type against the v6 gold and writes
+a CSV with the retrieved data per model plus a summary.
 """
 
 from __future__ import annotations
@@ -78,27 +21,11 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "eval"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# cerebras,fau,nvidia,openrouter,orcarouter,tokenrouter,unorouter — the
-# failover chain is ASSOCIATION-based (user directive 2026-09-09): a call
-# for a model only ever tries providers whose static roster maps that model
-# (see _default_providers); unorouter serves only the glm-5.3 lanes and is
-# never tried for the FAU-first models (no need to probe unassociated
-# providers). cerebras is FIRST (user directive 2026-09-13): burn the $5
-# free credit on gpt-oss-120b / qwen-3.8-27b before other providers; on
-# credit exhaustion the breaker disables it for 6 h automatically.
+# failover chain: a call only tries providers whose roster has that model
 os.environ["LLM_PROVIDERS"] = "cerebras,fau,nvidia,openrouter,orcarouter,tokenrouter,unorouter"
 
 MODELS = {
-    # live lanes (2026-09-06): FAU gateway — both models verified reachable;
-    # UNOROUTER free lanes (base https://api.unorouter.com/v1) — glm-5.3:free
-    # healthy/fast (the v5 dataset generator), glm-5.3-thinking:free slow but
-    # working (streams reasoning tokens; 524s without SSE).
-    # NVIDIA lane skipped for now (gpt-oss-120b EOL'd on NIM 2026-09-03;
-    # openai/gpt-oss-20b reachable but flaky); tokenrouter glm-5.3-free
-    # times out on catalog-sized prompts; openrouter gemma 429-storms.
-    # cerebras-first (user directive 2026-09-13): gpt-oss-120b runs via
-    # cerebras while the $5 free credit lasts (breaker auto-falls-back to
-    # fau when it runs out); qwen-3.8-27b likewise (450 RPM lane).
+    # live lanes per model: (provider model id, provider)
     "gpt-oss-120b": ("gpt-oss-120b", "cerebras"),
     "qwen-3.8-27b": ("qwen-3.8-27b", "cerebras"),
     "deepseek-v4-flash": ("deepseek-ai/DeepSeek-V4-Flash-0731", "fau"),
@@ -136,7 +63,7 @@ MODEL_DISPLAY = {
 # Dataset loading
 # --------------------------------------------------------------------------- #
 def load_dataset(which: str = "all", path: str | None = None) -> list[dict]:
-    """The v6 sets (eval/test/v6_data.py): raw columns plus parsed lists."""
+    """Load the v6 sets (raw columns plus parsed lists)."""
     from v6_data import load_v6
 
     return load_v6(which, path)
@@ -156,20 +83,16 @@ def _dedup(xs):
 
 
 # --------------------------------------------------------------------------- #
-# Pipeline capture — normal pipeline output ONLY (no fallback, 2026-09-11)
+# Pipeline capture: the normal pipeline output only (no fallback)
 # --------------------------------------------------------------------------- #
 _FAILED_GEN_MARK = "Die Antwortgenerierung ist fehlgeschlagen"
 
 
 def capture_pipeline(pipe, question: str, snap=None) -> dict:
-    """Run one question; extract per-TODO seeds/children + fused L1 files +
-    the generator's final chunk selection (L2) + answer.
+    """Run one question and collect seeds, children,
+    L1 files, the final chunks and the answer.
 
-    No-fallback policy: the output IS the normal pipeline's output. A
-    failed/timeout generation (empty answer, failed-generation marker or
-    empty chunk selection) is surfaced as `degraded=True` so the runner
-    retries the sample after the provider cooldown resets — it is never
-    substituted with a traversed-path synthetic answer.
+    There is no fallback: the output is the normal pipeline output.
     """
     res = pipe.run(question)
 
@@ -190,7 +113,7 @@ def capture_pipeline(pipe, question: str, snap=None) -> dict:
         live_decades.update(int(d) for d in (dec.get("decades") or []))
 
     answer = res.get("answer", "")
-    # mirror the pipeline's own final selection (fair-select included)
+    # use the pipeline's own final selection (fair select included)
     chunks = pipe._best_chunks(
         res.get("todo_results", []), fair_select=pipe.l2_fair_select
     )
@@ -219,15 +142,14 @@ def capture_pipeline(pipe, question: str, snap=None) -> dict:
         "todos": todo_recs,
         "answer": answer,
         "degraded": degraded,
-        # the pipeline's FINAL file selection: the L2 chunks the generator
-        # actually cites (orchestrator._best_chunks across TODOs) — this is
-        # the list scored against gold_files
+        # final file selection: the files of the L2 chunks
+        # the Generator cites (scored against gold_files)
         "selected_files": selected_files,
         # the same selection at chunk level (<filepath>#<chunk_index>)
         "selected_chunks": selected_chunks,
-        # the live S0 decade buckets (union over the TODOs; [] = no filter)
+        # live decade buckets (union over the TODOs, [] = no filter)
         "decade_filter": sorted(live_decades),
-        # the Part-C fused L1 prior list (diagnostic only — NOT scored)
+        # fused L1 prior list (only for diagnosis, not scored)
         "l1_fused_files": _dedup(fused_l1),
         "chunk_texts": chunk_recs,
         "retrieved_seeds": _dedup([s for t in todo_recs for s in t["seeds"]]),
@@ -239,13 +161,13 @@ def capture_pipeline(pipe, question: str, snap=None) -> dict:
     }
 
 # --------------------------------------------------------------------------- #
-# Per-sample scoring (retrieval F1s — pure functions)
+# Scoring per sample
 # --------------------------------------------------------------------------- #
 def judge_boolean_polarity(judge, question: str, answer: str) -> bool | None:
-    """Semantic verdict classification for Boolesche answers without an
-    explicit Ja/Nein token (user directive 2026-09-12: score the verdict,
-    not the form). One judge call; returns True/False polarity or None
-    when the judge is unavailable / the answer is genuinely ambiguous.
+    """Ask the judge for the Ja/Nein verdict of
+    an answer without an explicit Ja or Nein.
+
+    Returns True, False or None.
     """
     from bench_metrics import _extract_json
 
@@ -275,9 +197,8 @@ Return JSON {{"polarity": "bejahend" | "verneinend" | "unklar"}}.
 
 
 def judge_abstention(judge, question: str, answer: str) -> bool | None:
-    """Unbeantwortbar rows whose answer the phrase check did not flag: one
-    judge call decides whether the answer rejects the question's premise
-    (True) or answers as if it held (False)."""
+    """Ask the judge if an answer rejects the question's
+    premise (True) or answers as if it held (False)."""
     from bench_metrics import _extract_json
 
     prompt = f"""### Task
@@ -306,9 +227,8 @@ Return JSON {{"verdict": "zurueckgewiesen" | "beantwortet" | "unklar"}}.
 
 
 def s0_scores(row: dict, live: list[int]) -> dict:
-    """S0 decade gate: exact buckets on time-scoped questions, whether the
-    gold documents' decades survive a live filter, and spurious filters on
-    questions that name no period."""
+    """Decade gate scores: exact buckets, gold decades
+    kept, and wrong filters on questions without a period."""
     exp, lv = set(row["_decades_expected"]), set(live or [])
     gold = {(y // 10) * 10 for y in row["_context_years"]}
     return {
@@ -319,9 +239,8 @@ def s0_scores(row: dict, live: list[int]) -> dict:
 
 
 def s0b_scores(row: dict, live_names: list[str], nodes_snap) -> dict:
-    """S0b author gate: the Orchestrator's person names vs the gold reading
-    (surname cores, set F1), and whether every gold seed / child survives
-    the gate with the LIVE names (the pipeline's own gate functions)."""
+    """Author gate scores: extracted names vs gold
+    (F1), and whether every gold seed and child passes."""
     from agents.graph_retriever_agent import _name_core
     from matching import prf
 
@@ -353,10 +272,7 @@ def score_sample(capture: dict, row: dict, snap, causal_dag, k: int,
     gold_seeds = row["_seeds"]
     gold_children = row["_children"]
 
-    # Evaluation.md T.4: rows without gold children (diagnostic Easy, main
-    # rows whose files sit in no child theme) are scored PARENT-ONLY — the
-    # pipeline's unconditional child reflection is not compared against
-    # empty gold (structural zeros); children scores are null.
+    # rows without gold children are scored on parents only
     easy_mode = not gold_children
     if easy_mode:
         children_f1 = {"f1": None, "precision": None, "recall": None}
@@ -367,12 +283,11 @@ def score_sample(capture: dict, row: dict, snap, causal_dag, k: int,
         capture["todos"], row["gold_evidence_relations"],
         snap.parent_of, causal_dag, easy_mode=easy_mode,
     )
-    # score the pipeline's FINAL selection (the L2 chunks the generator
-    # cites) against gold_files — binary hit-rate@k + P/R/F1 + MRR
+    # score the final selection against gold_files: hit rate@k, P/R/F1 and MRR
     file_scores = file_match_scores(
         capture["selected_files"], row["_gold_files"], k=k
     )
-    # v6: the same selection at chunk level (graded) and per reasoning step
+    # the same selection at chunk level (graded) and per reasoning step
     chunk_scores = chunk_match_scores(
         capture["selected_chunks"], row["_gold_chunks"],
         row["_context_chunks"], k=k,
@@ -383,19 +298,16 @@ def score_sample(capture: dict, row: dict, snap, causal_dag, k: int,
     )
     if row.get("reasoning_type") not in ("compositional", "contrastive"):
         hop_scores.pop("bridge_hop_chunk", None)
-    # v6: abstention — the primary score of Unbeantwortbar rows; on
-    # answerable rows a declined answer is a false abstention
+    # abstention: the main score of Unbeantwortbar
+    # rows; on answerable rows it is a false abstention
     abst = abstains(capture["answer"])
     abst_scoring = "phrase"
     if not row["answerable"] and not abst and judge is not None:
         sem = judge_abstention(judge, row["question"], capture["answer"])
         if sem is not None:
             abst, abst_scoring = sem, "judge"
-    # Boolean scoring (Boolesche-Logik rows only): exact polarity when the
-    # answer carries an explicit Ja/Nein token; otherwise one SEMANTIC
-    # judge call classifies the verdict (user directive 2026-09-12: form
-    # does not matter, the affirmative/negative verdict does). 'unklar'
-    # verdicts score 0.
+    # Boolean rows: exact polarity from an explicit
+    # Ja/Nein, else one judge call decides the verdict
     bool_acc = None
     bool_scoring = None
     if row["question_type"] == "Boolesche Logik":
@@ -435,14 +347,13 @@ def score_sample(capture: dict, row: dict, snap, causal_dag, k: int,
 
 
 # --------------------------------------------------------------------------- #
-# GraphRAG-Bench LLM metrics — judge calls run concurrently
+# GraphRAG-Bench LLM metrics (judge calls run in parallel)
 # --------------------------------------------------------------------------- #
 def bench_metrics_parallel(judge, question, answer, gold_answer,
                             chunk_texts, gold_evidence, workers=4,
                             answerable: bool = True) -> dict:
-    """GraphRAG-Bench judge metrics. On Unbeantwortbar rows answer
-    correctness and coverage are not defined (the gold answer declines);
-    abstention accuracy scores them instead (score_sample)."""
+    """GraphRAG-Bench judge metrics; not defined for
+    Unbeantwortbar rows (abstention is used there)."""
     from bench_metrics import (
         compute_answer_correctness, compute_context_relevance,
         compute_coverage, compute_evidence_recall_precision_f1,
@@ -495,8 +406,8 @@ def bench_metrics_parallel(judge, question, answer, gold_answer,
 
 
 # --------------------------------------------------------------------------- #
-# Fallback providers not in fau-llm-api's static roster — registered at
-# runtime ONLY when needed (orcarouter: https://api.orcarouter.ai/v1).
+# Fallback providers that are not in the
+# fau-llm-api roster, added only when needed
 # --------------------------------------------------------------------------- #
 _RUNTIME_PROVIDERS = {
     "orcarouter": {
@@ -543,26 +454,18 @@ def _register_runtime_provider(api, provider_name: str) -> bool:
 
 
 # --------------------------------------------------------------------------- #
-# Client-side rate gates for providers whose free tiers 429-storm under the
-# pipeline's parallel fan-out (tokenrouter glm: "Maximum 8 requests within
-# 1 minutes" measured 2026-09-03) — same mechanism the NVIDIA provider uses.
+# Client-side rate gates for free tiers that
+# return many 429s under the parallel fan-out
 # --------------------------------------------------------------------------- #
 _PROVIDER_RATE_LIMITS = {
     "tokenrouter": (6, 60.0),   # stay under the 8-req/min free cap
-    "orcarouter": (6, 60.0),    # free-tier router — keep headroom
+    "orcarouter": (6, 60.0),    # free tier, keep headroom
     "unorouter": (6, 60.0),     # free lanes 429-storm under fan-out
-                                # (measured 2026-09-06: Retry-After 40–55 s
-                                # on the v2 dataset generation run)
+                                # (measured: Retry-After 40-55 s)
 }
 
-# per-provider LLM-call patience (eval only): FAU's deepseek-v4-flash-0731
-# measured 60–180 s under load; the 90 s pipeline default trips it.
-# unorouter free lanes (2026-09-13 evening): 1 req/min per model — a
-# fan-out of 5 concurrent agent calls can queue 4 x 65 s behind the free
-# tier's sliding window before the 5th send; the default 150–220 s wall
-# budgets die mid-queue ("wall budget exhausted" storm, measured on the
-# qwen-3.8-27b:free run). Generous wall budget = one queued send always
-# completes within the budget; the retry/backoff layers handle the rest.
+# patience per provider for LLM calls (eval
+# only); some lanes are slow under load
 _PROVIDER_TIMEOUTS = {
     "fau": (180.0, 600.0),      # (per-call timeout, wall budget) s
     "unorouter": (180.0, 1500.0),
@@ -606,30 +509,12 @@ def _apply_rate_gates(api, model_id: str) -> None:
             print(f"rate gate {p.name}: {lim[0]} req/{lim[1]:.0f}s", flush=True)
 
 
-# Judge-lane fallback chain (user directive 2026-09-11): unorouter first,
-# then NVIDIA, then Zenmux/OrcaRouter, FAU as the last resort. Live
-# measurements 2026-09-11 for the ~300-call judge workload
-# (5 metrics x 60 samples):
-#   - unorouter glm free lanes: 1 req/MIN per account, shared with the
-#     glm-5.3-free EVAL model's own calls → non-compliant for the judge
-#     use-case (~5 h serialized + starving the eval lane).
-#   - NVIDIA deepseek-v4-flash-0731 (SSE lane): compliant contract
-#     (40 req/min, 7-112 s) but the smoke run hit a pooled-credit 403
-#     ("$0.00 remaining") mid-run → unreliable for a full 60-sample judge.
-#   - zenmux: 403 access-denied on every model (credit wall) — dead.
-#   - orcarouter: free tier revoked 2026-09-11 (billing wall, 429 forever).
-#   - FAU (LAST RESORT, active): healthy (1.2-1.6 s probes), the only
-#     surviving lane. Judge = Qwen/Qwen3.6-35B-A3B-FP8 — NOT one of the
-#     eval models (avoids self-judging), NOT the v5 dataset generator
-#     (glm-5.3:free), German-capable, fast under load.
-# Re-try the earlier chain members by overriding EVAL_JUDGE_MODEL/
-# EVAL_JUDGE_PROVIDER when they recover (e.g. NVIDIA credit resets).
+# judge fallback chain: unorouter, then
+# NVIDIA, then Zenmux/OrcaRouter, FAU last
 JUDGE_MODEL = os.getenv("EVAL_JUDGE_MODEL", "Qwen/Qwen3.6-35B-A3B-FP8")
 JUDGE_PROVIDER = os.getenv("EVAL_JUDGE_PROVIDER", "fau")
 
-# provider-model ids that DIFFER from the logical id (endpoint case
-# sensitivity): the NIM endpoint serves the lowercase id; register_model's
-# default (id serves itself) would poison the roster with a 404-ing variant.
+# provider model ids that differ from the logical id (the NIM id is lowercase)
 _JUDGE_PROVIDER_MODELS = {
     "nvidia": "deepseek-ai/deepseek-v4-flash-0731",
 }
@@ -651,7 +536,7 @@ def get_judge():
             "(live catalog check failed) — fix EVAL_JUDGE_MODEL/"
             "EVAL_JUDGE_PROVIDER before running judge-enabled evals"
         )
-    # judge pinned to its provider (same EOL-copy hazard as the eval models)
+    # pin the judge to its provider
     for p in llm._api.providers:
         if p.name != JUDGE_PROVIDER and p.serves(JUDGE_MODEL):
             llm._api.unregister_model(JUDGE_MODEL, p.name)
@@ -664,13 +549,8 @@ def get_llm_singleton():
     return get_llm()
 
 
-# Provider variants known to be unusable — never allowed on the failover
-# roster (they poison the rotation): nvidia's openai/gpt-oss-120b is EOL'd
-# (410 Gone since 2026-09-03); nvidia's deepseek SSE lanes hang (verified
-# 2026-09-05: 150-240 s timeouts on flash-0731 AND pro-0813 — a hung lane
-# burns the whole call budget before a working lane is tried). These are
-# NVIDIA copies only — other providers serving the same model id keep
-# their associated failover lanes (association-based fallback, 2026-09-09).
+# provider variants known to be broken (EOL or
+# hanging), never allowed on the failover roster
 _EOL_MODEL_VARIANTS = {
     "openai/gpt-oss-120b",
     "deepseek-ai/deepseek-v4-flash-0731",
@@ -681,12 +561,7 @@ _EOL_VARIANT_PROVIDERS = {"nvidia"}
 
 def _probe_provider(api, model_id: str, provider: str,
                     timeout: float = 45.0) -> bool:
-    """Live health probe of `model_id` on `provider` (user directive
-    2026-09-05: recheck FAU FIRST; resort to other providers only on a
-    confirmed failure). One tiny text call, no retry: a healthy lane
-    answers in <5 s; a hard outage (500/410/403) fails in <1 s. Timeouts
-    count as DOWN so the run doesn't burn minutes per call on a hung
-    backend."""
+    """Health probe of a model on a provider: one small call, no retry."""
     p = next((x for x in api.providers if x.name == provider), None)
     if p is None:
         return False
@@ -712,9 +587,7 @@ def _probe_provider(api, model_id: str, provider: str,
 # Runner
 # --------------------------------------------------------------------------- #
 def _provider_cooldown_wait(pipe, model_id: str) -> float:
-    """Max active cooldown (s) over the providers serving `model_id` — the
-    wait time before a rate-limited/timeout retry can plausibly succeed
-    (the provider's limit reset window)."""
+    """Longest active cooldown (s) of the providers that serve the model."""
     try:
         api = pipe.llm._api
     except Exception:  # noqa: BLE001
@@ -726,12 +599,11 @@ def _provider_cooldown_wait(pipe, model_id: str) -> float:
                 wait = max(wait, float(p.cooldown_remaining()))
         except Exception:  # noqa: BLE001
             continue
-    # cooldown_remaining() == inf for a disabled provider (HTTP 500 outage)
-    # — cap it: the 429/timeout regime of the free lanes resets in minutes
+    # a disabled provider reports inf, so cap the wait
     return min(wait, 300.0)
 
 
-# bounded retries of a degraded sample after the provider limit resets
+# retries of a degraded sample after the provider limit resets
 DEGRADED_MAX_ATTEMPTS = 3
 _DEGRADED_RETRY_MARGIN_S = 10.0   # small safety margin over the reset window
 
@@ -767,23 +639,12 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
         _register_runtime_provider(pipe.llm._api, provider)
     pipe.llm.register_user_model(model_id, provider)
     _apply_rate_gates(pipe.llm._api, model_id)
-    # apply the patience overrides of EVERY provider serving the model —
-    # the failover chain serves the call from whichever lane is healthy
-    # (e.g. qwen-3.8-27b: cerebras primary, unorouter free tier after the
-    # credit exhaustion), so per-call budgets must match the lane that
-    # actually runs the call (2026-09-13 evening).
+    # apply the patience settings of every provider serving the model
     for p in pipe.llm._api.providers:
         if p.serves(model_id):
             _apply_call_timeouts(p.name)
-    # Recheck FAU first (user directive 2026-09-05): probe the model on its
-    # primary provider; a live probe that fails with HTTP 500 confirms a
-    # server-side outage → the fau-llm-api breaker permanently disables the
-    # provider in-process and calls fail over to the next healthy provider
-    # automatically. Only then do we fall back; and the fallback keeps the
-    # OTHER providers registered (no unregister-all pinning) so the normal
-    # failover rotation stays intact — EXCEPT providers serving known EOL'd
-    # copies (nvidia's openai/gpt-oss-120b → 410 Gone 2026-09-03), which
-    # would poison the rotation.
+    # check the primary provider first; if it is down (HTTP
+    # 500), the breaker disables it and the fallbacks take over
     _primary_down = not _probe_provider(
         pipe.llm._api, model_id, provider
     )
@@ -796,10 +657,7 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
         )
     for p in pipe.llm._api.providers:
         if p.name != provider and p.serves(model_id):
-            # EOL'd-copy hazard: unregister ONLY providers whose served
-            # variant is known-dead (nvidia's EOL/hanging copies); healthy
-            # associated lanes stay on the roster so a 500 on the primary
-            # can dissipate to them (association-based fallback).
+            # only unregister providers whose model copy is known to be dead
             variant = (p.models.get(model_id) or [None])[0]
             if variant in _EOL_MODEL_VARIANTS \
                     and p.name in _EOL_VARIANT_PROVIDERS:
@@ -852,11 +710,8 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
                 continue
             t0 = time.time()
 
-            # -- normal pipeline capture with bounded, cooldown-aware
-            #    retries (no-fallback policy): a degraded capture (timeout
-            #    / rate-limit) is retried after the provider's limit
-            #    reset window; still-degraded → error record (never a
-            #    substituted half-pipeline answer)
+            # -- normal capture with retries after the cooldown;
+            # still degraded -> error record (never a fallback) --
             capture = None
             for attempt in range(1, DEGRADED_MAX_ATTEMPTS + 1):
                 try:
@@ -941,12 +796,12 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
                 "retrieved_evidence_relations": [
                     f"{u}-{rel}->{v}" for (u, rel, v) in traversed
                 ],
-                # the pipeline's FINAL selection (L2 chunks the generator
-                # cites) — the scored file list
+                # final selection (files of the cited
+                # L2 chunks), the scored file list
                 "retrieved_files": capture["selected_files"],
                 "retrieved_chunks": capture["selected_chunks"],
                 "decade_filter": capture["decade_filter"],
-                # Part-C fused L1 prior list (diagnostic only — not scored)
+                # fused L1 prior list (only for diagnosis, not scored)
                 "l1_fused_files": capture["l1_fused_files"],
                 # author-filter audit: orchestrator-extracted person names
                 "person_names": capture["person_names"],
@@ -961,7 +816,7 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
                     "seeds_f1": scores["seeds"]["f1"],
                     "seeds_precision": scores["seeds"]["precision"],
                     "seeds_recall": scores["seeds"]["recall"],
-                    # Easy rows: null (parent-only scoring, T.4 v5)
+                    # Easy rows: null (parent-only scoring)
                     "children_f1": scores["children"]["f1"],
                     "children_precision": scores["children"]["precision"],
                     "children_recall": scores["children"]["recall"],
@@ -973,7 +828,7 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
                     "files_recall": scores["files"].get("recall"),
                     "files_hit_rate_at_k": scores["files"].get("hit_rate_at_k"),
                     "files_mrr": scores["files"].get("mrr"),
-                    # v6 chunk level (graded: quoted 2, topic chunks 1)
+                    # chunk level (graded: quoted 2, topic chunks 1)
                     "chunks_f1": ch.get("f1"),
                     "chunks_precision": ch.get("precision"),
                     "chunks_recall": ch.get("recall"),
@@ -981,7 +836,7 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
                     "chunks_hit_rate_at_k": ch.get("hit_rate_at_k"),
                     "chunks_mrr": ch.get("mrr"),
                     "chunks_ndcg_at_k": ch.get("ndcg_at_k"),
-                    # v6 reasoning steps (MuSiQue supporting facts)
+                    # reasoning steps (MuSiQue supporting facts)
                     "hop_recall_chunk": hp.get("hop_recall_chunk"),
                     "hop_recall_file": hp.get("hop_recall_file"),
                     "chain_complete_chunk": hp.get("chain_complete_chunk"),
@@ -1046,12 +901,8 @@ def run_model(model_key: str, rows: list[dict], limit: int | None,
 # CSV with appended retrieved columns
 # --------------------------------------------------------------------------- #
 def write_inference_csv(model_key: str, rows: list[dict]) -> None:
-    """Per-model inference results CSV — results/v6/eval_inference_<model>.csv.
-
-    One row per dataset item: the v6 gold columns plus the model's
-    retrieved seeds / children / evidence relations / files / chunks, its
-    final answer, and the full scores block (children scores are null on
-    parent-only rows, T.4)."""
+    """Write the per-model results CSV
+    (results/v6/eval_inference_<model>.csv), one row per item."""
     p = OUT_DIR / f"{model_key}.jsonl"
     if not p.exists():
         print(f"no results for {model_key}", flush=True)
@@ -1142,7 +993,7 @@ def main():
 
     rows = load_dataset(args.set, args.dataset)
     print(f"dataset: {len(rows)} v6 rows ({args.dataset or args.set})", flush=True)
-    # default lane order: live providers first (FAU), fallbacks parked
+    # default lane order: live providers first, fallbacks last
     LIVE_ORDER = ["gpt-oss-120b", "deepseek-v4-flash", "glm-5.3-free",
                   "glm-5.3-flash-orcarouter"]
     if args.inference_only or args.model == "all":

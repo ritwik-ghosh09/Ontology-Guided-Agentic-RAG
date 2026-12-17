@@ -1,34 +1,11 @@
-"""v4.3 link loss: dissipate vs redistribute (Ontology_v4.md §18.6).
+"""v4.3 link loss: dissipate vs redistribute.
 
-A link transmits agreement_score of its share of the sending parent's
-out-flow. The untransmitted (1 − agreement) part either leaves the walk
-(LINK_LOSS_MODE=dissipate) or goes to the sending parent's own children
-(redistribute). Both arms walk the current graph — the v4.3 graded links on
-the v4.2 nodes (out/causal_edges.json, out/v4_nodes.json) — with the live
-query weights: child relevance from member-file query cosines, RELATES_TO
-weights from the target parent's relevance, files scored max(child, parent
-mass) × cos(query, file); the live post-walk decade and author gates are
-applied.
+The part a link does not pass on either leaves the walk (dissipate) or goes
+to the sending parent's children (redistribute). Both arms replay the
+recorded v6 TODOs (no LLM call) and are compared per item with a sign test.
 
-Question set: every TODO of the v6 items with seeds, causal intent and
-filters as recorded in the gpt-oss-120b v6 capture (no LLM call).
-Metrics per item (union over its TODOs), scored against the gold files:
-  recall30        graph-lane top-30 files by walk score
-  mrr30           reciprocal rank of the best-ranked gold file in a TODO's
-                  top-30 (max over TODOs)
-  pool_cov        gold files that are members of a child in the reflection
-                  pool (the CHILD_REFLECT_POOL heaviest children — the
-                  Reflector can only pick files of pooled children; the
-                  chunk-probe slots are the same in both arms)
-  shortlist_cov   gold files in the pooled children's FILE_SCORE_SLOTS
-                  shortlists (what the Reflector is shown, by walk score)
-  pick2           gold files among each pooled child's top-2 files by walk
-                  score (a proxy for the Reflector's ≤ 2 picks per child)
-  gold_parent_reach  gold parents holding mass ≥ REACH_MIN
-Paired comparison: per-item wins / losses / ties, two-sided sign test.
-
-Run:  .venv/bin/python eval/test/ab_link_loss.py
-Out:  eval/test/results/ab_link_loss.json
+Run: .venv/bin/python eval/test/ab_link_loss.py
+(writes eval/test/results/ab_link_loss.json)
 """
 import json
 import math

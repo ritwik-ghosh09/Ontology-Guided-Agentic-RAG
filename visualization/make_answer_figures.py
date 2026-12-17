@@ -1,29 +1,7 @@
-"""Chapter 4 figures of the answer generation quality (4.3.2), as native TikZ.
+"""Chapter 4 figures of the answer quality (4.3.2), as TikZ.
 
-Reads GPT-6.1-Sol's judged answers on the extended evaluation set, the
-pipeline's answers over its evidence set and the closed-book answers from
-the model's own knowledge, and writes, into thesis-templates-master/figures/:
-
-  fig-answer-rag.tex          Coverage, Faithfulness, Factuality and Answer
-                              Correctness per question type and over all 50
-                              questions, answers built on the evidence set of
-                              the ontology-guided pipeline
-  fig-answer-closed-book.tex  the same for the closed-book answers
-
-Scores are grouped by question type (user, 2026-11-12), plus one group with
-the means over all 50 questions (user, 2026-11-14). The closed-book arm is
-the strict, gold-only judging of 2026-11-13 (its Faithfulness counts claims
-the gold answer supports; the pipeline's counts claims its evidence
-supports; the caption names the reference, the legend says only
-"Faithfulness", user 2026-11-14). Coverage beyond the question
-is not shown (user, 2026-11-14). Every mean is recomputed from the question rows and
-checked against the file's per-type value before anything is written.
-Drawn at 1:1 for the 16.2 cm text width, fonts \\small, no scaling; both
-charts share the y-scale, the group order and the measure colours
-(figure-style.tex, validated with the colour-blind checker on 2026-11-14),
-and every bar carries its value, so identity never rests on colour alone.
-
-    .venv/bin/python visualization/make_answer_figures.py
+Compares the judged answers of the pipeline with
+the closed-book answers, per question type.
 """
 from __future__ import annotations
 
@@ -39,8 +17,8 @@ STEM = "gpt-6-1-sol-eval_v7_ext"
 RAG = RES / f"{STEM}.answer_metrics.json"
 CLOSED = RES / f"{STEM}.hallucinated_answer_metrics.json"
 
-# dataset label -> reader name (reader-terms.md, user 2026-11-14), in
-# reading order; each name is set on two lines below its group
+# dataset label -> reader name, in reading
+# order (set on two lines below its group)
 TYPES = [
     ("Faktentreue", "Fact retrieval"),
     ("Boolesche Logik", "Boolean logic"),
@@ -102,7 +80,7 @@ def chart(means) -> str:
                    f"{{{v:.1f}}};")
     out.append(f"\\node[rotate=90, anchor=south] at (-0.72,{H / 2:.3f}) "
                "{Mean score};")
-    # a thin rule sets the group of all questions apart from the types
+    # a thin rule separates the all-questions group from the types
     xs = SLOT * len(TYPES) + SEP / 2
     out.append(f"\\draw[black!35, dashed] ({xs:.3f},-0.05) -- "
                f"({xs:.3f},{H + 0.55:.3f});")
@@ -115,7 +93,8 @@ def chart(means) -> str:
             x = x0 + j * (BAR + GAP)
             out.append(f"\\fill[{col}] ({x:.3f},0) rectangle "
                        f"({x + BAR:.3f},{v * H:.3f});")
-            # upright values: four bars per group leave no room side by side
+            # vertical value labels: four bars per
+            # group leave no room side by side
             out.append(f"\\node[rotate=90, anchor=west, inner sep=1.5pt, "
                        f"font=\\scriptsize] at ({x + BAR / 2:.3f},{v * H:.3f}) "
                        f"{{{v:.2f}}};")
@@ -126,8 +105,8 @@ def chart(means) -> str:
                    f"{{{weight}{first}\\\\[-2pt]{weight}{rest}\\\\[-1pt]"
                    f"{{\\scriptsize\\color{{black!70}}"
                    f"{means[t]['n']} questions}}}};")
-    # legend in one row above the plot, each entry chained to the previous
-    # label at the row's height, so labels never touch the next swatch
+    # legend in one row above the plot; each
+    # entry starts after the previous label
     for r, row in enumerate(LEGEND_ROWS):
         y = H + 0.95 - r * 0.45
         prev = None

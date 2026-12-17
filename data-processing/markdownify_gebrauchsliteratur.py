@@ -1,48 +1,10 @@
 #!/usr/bin/env python3
-"""
-Markdownify DTA *Gebrauchsliteratur* text files using the FAU inference API
-(fau-llm-api.py), per-sentence semantic chunking (Ollama jina embeddings +
-spaCy), and German expert LLM summaries.
+"""Convert the DTA Gebrauchsliteratur .txt
+files into the corpus markdown format.
 
-For every ``.txt`` file under ``dta_corpus/Gebrauchsliteratur/<author>/``:
-  1. LLM-extract bibliographic metadata (title, author, year) from the first
-     500 characters, retrying over the first 1000 characters if any field is
-     missing.
-  2. Split the text into sentences (spaCy ``de_core_news_sm``). For each
-     position pair it with the next sentence (a two-sentence sliding window),
-     embed those windows via Ollama ``jina-embeddings-v2-base-de`` and chain
-     consecutive sentences into chunks while the cosine similarity between
-     consecutive windows >= the threshold (default 0.4). Chunks below
-     ``--min-chunk-chars`` are merged into a neighbor.
-  3. LLM-summarize the chunks (Stage 1): consecutive chunks are packed into
-     context-window-budgeted groups (as many per call as fit
-     ``SUMMARY_BATCH_MAX_CHARS``). Each chunk receives its own faithful German
-     heading, parsed back to the matching chunk by index; any chunk a group
-     response misses is backfilled by an individual per-chunk call.
-  4. Reconcile the interim extracted title with the list of chunk summaries
-     into a single final title and, in the same LLM call, generate a brief
-     (2-4 sentence) German description of the work's overall theme inferred
-     from those summaries (Stage 2).
-  5. Write a sibling ``<name>.md`` file beside the source ``.txt`` (with a
-     ``## Description:`` metadata line after ``## Year:``) (Stage 2).
-
-Files are processed concurrently in two stages over waves of ``--window-size``
-files: Stage 1 (step 3) pools every chunk-heading call across all files in the
-wave at ``--heading-concurrency``; once the whole wave is headed, Stage 2
-(steps 4-5) reconciles and writes ``--file-concurrency`` files at once, each
-checkpointed as it lands. The ``--sequential`` flag presets one-file-at-a-time
-processing identical to the legacy pipeline.
-
-A one-off ``--backfill-description`` mode inserts the same ``## Description:``
-line into existing ``.md`` files (idempotent; processes files concurrently).
-
-Usage:
-    python markdownify_gebrauchsliteratur.py --dir dta_corpus/Gebrauchsliteratur --limit 2 --dry-run --verbose
-    python markdownify_gebrauchsliteratur.py --dir dta_corpus/Zeitung
-    python markdownify_gebrauchsliteratur.py --dir dta_corpus/Zeitung --window-size 200 --file-concurrency 20 --heading-concurrency 200
-    python markdownify_gebrauchsliteratur.py --dir dta_corpus/Gebrauchsliteratur/campe --sequential
-    python markdownify_gebrauchsliteratur.py --dir dta_corpus/Gebrauchsliteratur --remove-source
-    python markdownify_gebrauchsliteratur.py --dir dta_corpus/Zeitung --backfill-description --backfill-concurrency 20
+For each file: extract the metadata with the LLM, split the text into
+semantic chunks (spaCy + jina embeddings via Ollama), write a German
+heading for each chunk, then a title and a description for the work.
 """
 
 from __future__ import annotations
@@ -70,7 +32,7 @@ from pydantic import BaseModel
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-#: Single knob to change the LLM used for every call in this script.
+# LLM model used for every call in this script
 MODEL = "gpt-oss-120b"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -84,91 +46,36 @@ EMBEDDING_MODEL = "jina/jina-embeddings-v2-base-de:latest"
 # Defaults (overridable via CLI)
 MIN_CHUNK_CHARS = 1000
 SIMILARITY_THRESHOLD = 0.4
-#: Files larger than this (bytes) are treated as "large": their minimum chunk
-#: size and embedding sliding-window are scaled up proportionally to how much
-#: they exceed this threshold (see :func:`_size_scale`). This keeps very large
-#: works (e.g. multi-thousand-page verse epics) from exploding into tens of
-#: thousands of tiny chunks and LLM summarization calls.
+# files bigger than this (bytes) get bigger chunks and embedding windows
 LARGE_FILE_THRESHOLD_BYTES = 900_000
-#: Base number of sentences combined per embedding sliding-window. Scaled up
-#: for large files so the cosine-similarity curve is smoother and produces
-#: fewer, larger chunk boundaries.
+# sentences per embedding window (scaled up for large files)
 EMBED_WINDOW_SENTENCES = 2
-#: Maximum combined character budget for the chunk-excerpt block packed into a
-#: single heading-generation LLM call. As many consecutive chunks as fit this
-#: budget share one call, so gpt-oss-120b's 131,072-token context (~87,000
-#: German chars at ~1.5 chars/token) is used efficiently instead of a fixed
-#: number of chunks per call. Set below the ~87k ceiling (matching
-#: :data:`TITLE_HEADINGS_MAX_CHARS`) to leave headroom for the German prompt
-#: preamble and the structured JSON heading response. Only a chunk whose own
-#: sampled excerpt already approaches this budget is ever sent alone.
+# max chars of chunk text packed into one heading call
 SUMMARY_BATCH_MAX_CHARS = 70_000
-#: Maximum number of independent heading-generation LLM calls issued
-#: concurrently *within a single file*. Files are still processed strictly
-#: sequentially (no inter-file concurrency), so the total in-flight request
-#: count never exceeds this value. The FAU API (a shared, thread-safe OpenAI
-#: httpx client) and the Ollama embedding endpoint both tolerate concurrent
-#: requests; 4 balances throughput against API rate limits and Ollama VRAM.
-#: Used only by the ``--sequential`` preset (which sets the Stage-1
-#: heading-call concurrency to this value); the default windowed pipeline uses
-#: :data:`HEADING_CONCURRENCY` instead.
+# max parallel heading calls within one file
 MAX_CONCURRENCY = 4
-#: Stage-1 chunk-heading concurrency for the default windowed pipeline: the
-#: maximum number of :func:`_summarize_chunk_batch` calls in flight at once,
-#: pooled across ALL files in a window rather than capped per file. Set to 200
-#: from the concurrency feasibility probe (200 simultaneous faithful heading
-#: calls completed with zero errors against the FAU API).
+# max parallel heading calls across all files of a window
 HEADING_CONCURRENCY = 200
-#: Number of files processed concurrently during prep (metadata + chunking) and
-#: Stage-2 (reconcile + write). One reconcile LLM call per file, so 20 keeps the
-#: in-flight reconcile/metadata calls well under the proven 200 ceiling while
-#: overlapping the Ollama-bound embedding work across files.
+# files processed in parallel during prep and Stage 2
 FILE_CONCURRENCY = 20
-#: Number of files per processing wave. Stage 1 completes for an entire wave
-#: before Stage 2 begins, bounding peak memory (held chunks) to one window while
-#: still pooling all of a window's heading calls globally. A very large value
-#: reduces to a single literal-global wave over every pending file.
+# files per wave; Stage 1 finishes for the whole wave before Stage 2
 WINDOW_SIZE = 200
-#: Number of times an individual chunk-heading LLM call is retried before a
-#: content-derived heading is used as an absolute last resort. Guarantees every
-#: chunk receives a faithful heading rather than a vague placeholder.
+# retries per heading call before a fallback heading from the text is used
 SUMMARY_MAX_RETRIES = 3
-#: Hard floor on the number of chunks produced for a "large" file (one whose
-#: byte size exceeds :data:`LARGE_FILE_THRESHOLD_BYTES`). Large files are never
-#: collapsed below this many sections; any additional chunks beyond the floor
-#: are decided purely by the proportional scaling of ``min_chunk_chars`` and the
-#: embedding sliding-window (which remains unchanged).
+# a large file gets at least this many chunks
 MIN_CHUNKS_LARGE_FILE = 10
-#: Hard character cap on the text sent to the LLM for a single chunk summary.
-#: The gpt-oss-120b model's context is 131,072 tokens; German text averages
-#: ~1.5 chars/token, giving ~87 000 chars. We cap at 80 000 to leave headroom
-#: for the system prompt, batch preamble, and JSON response tokens.
-#: Chunks longer than this are sampled (beginning + middle + end) before being
-#: sent to the LLM so that *every* chunk receives a meaningful heading.
+# max chars of one chunk sent to the LLM (longer chunks are sampled)
 LLM_MAX_CHUNK_CHARS = 80_000
-#: Hard character cap on the *combined* block of all chunk headings sent to the
-#: final title-reconciliation LLM call (see
-#: :func:`reconcile_title_and_description`). Derived
-#: from the same context budget as :data:`LLM_MAX_CHUNK_CHARS` (gpt-oss-120b's
-#: 131,072-token window, ~1.5 chars/token -> ~87 000 chars), but set lower
-#: (70 000) because the reconcile prompt also carries a German instruction
-#: preamble and the interim title. When the total characters across *all*
-#: headings for a file exceed this limit, the headings are K-means clustered and
-#: only one representative (medoid) heading per cluster is forwarded, so the
-#: payload never overflows the model context regardless of how many chunks a
-#: large work produced.
+# max chars of all headings sent to the title call
 TITLE_HEADINGS_MAX_CHARS = 70_000
 META_WINDOW_SMALL = 500
-#: When embedding, process sentences in sub-batches of this size and zero-fill
-#: any sub-batch that fails (e.g. poisoned by a NaN-producing verse line).
-#: Bounds HTTP calls to ~len(sentences)/SUBBATCH_SIZE instead of one per
-#: sentence, while keeping zero-fill granularity fine enough for prose.
+# sentences per embedding call; a failed sub-batch is filled with zeros
 SUBBATCH_SIZE = 64
 META_WINDOW_LARGE = 1000
 
 CHECKPOINT_FILE = "markdownify_checkpoint.json"
 
-# Artifact / non-source filenames that must never be treated as corpus input.
+# file names that are never corpus input
 ARTIFACT_BASENAMES = {
     CHECKPOINT_FILE,
     "category_mapping_partial.json",
@@ -181,7 +88,7 @@ ARTIFACT_BASENAMES = {
 
 logger = logging.getLogger("markdownify_gebrauch")
 
-# Generic return type for the order-preserving concurrency helper.
+# return type for the order-keeping concurrency helper
 T = TypeVar("T")
 
 # Load spaCy model once.
@@ -189,7 +96,7 @@ _nlp = None
 
 
 # ---------------------------------------------------------------------------
-# FAU API loader (module filename has dashes -> load explicitly)
+# load the FAU API module (its file name has dashes)
 # ---------------------------------------------------------------------------
 def load_fau_api():
     """Import FauLlmApi from the dash-named fau-llm-api.py module."""
@@ -255,16 +162,8 @@ def _get_nlp():
 
 
 def _split_into_blocks(text: str, max_chars: int) -> list[str]:
-    """Split *text* into blocks no longer than *max_chars*.
-
-    spaCy enforces a hard ``nlp.max_length`` and allocates roughly 1 GB of
-    temporary memory per 100 000 characters, so a single very large work (e.g.
-    a multi-million-character encyclopaedia) cannot be parsed in one call. This
-    breaks the text at the newline boundary closest to (but not exceeding)
-    ``max_chars``, falling back to a whitespace boundary, and finally to a hard
-    cut, so each block stays within the limit while preserving sentence-internal
-    text. Blocks are processed independently and their sentences concatenated.
-    """
+    """Split text into blocks of at most max_chars,
+    at newlines if possible (spaCy has a max length)."""
     blocks: list[str] = []
     start = 0
     n = len(text)
@@ -284,12 +183,7 @@ def _split_into_blocks(text: str, max_chars: int) -> list[str]:
 
 
 def _split_sentences(text: str) -> list[str]:
-    """Split text into sentences using spaCy.
-
-    Texts longer than the configured ``nlp.max_length`` are processed in
-    successive blocks (see :func:`_split_into_blocks`) so arbitrarily large
-    works never trip spaCy's hard length limit or exhaust memory.
-    """
+    """Split text into sentences with spaCy (long texts in blocks)."""
     nlp = _get_nlp()
     limit = nlp.max_length
     if len(text) <= limit:
@@ -306,19 +200,7 @@ def _split_sentences(text: str) -> list[str]:
 
 
 def _embed_texts(texts: list[str], model: str = EMBEDDING_MODEL) -> list[list[float]]:
-    """Embed a list of texts using Ollama, in fixed-size sub-batches.
-
-    The jina model occasionally emits ``NaN`` values for certain short or
-    degenerate sentences (common in verse/poetry). Ollama fails the *entire*
-    response (HTTP 500) if any single value is ``NaN``, so a single bad sentence
-    poisons whatever batch it sits in. Rather than attempt one giant batch over
-    the whole document (which, for a 20k+ line poetry file, wastes ~150s only to
-    fail), we embed directly in fixed-size sub-batches. Any sub-batch that fails
-    or returns a non-finite value is replaced with zero vectors -- cosine
-    similarity 0, i.e. a chunk boundary, which is the desired behaviour. For
-    normal prose the sub-batches simply succeed and produce identical vectors;
-    only the rare poisoned sub-batch is zero-filled.
-    """
+    """Embed texts with Ollama in sub-batches."""
     if not texts:
         return []
     return _embed_subbatched(texts, model)
@@ -329,15 +211,7 @@ def _is_finite_vector(vec: list[float]) -> bool:
 
 
 def _embed_subbatched(texts: list[str], model: str) -> list[list[float]]:
-    """Embed *texts* in fixed-size sub-batches with zero-vector fallback.
-
-    Each sub-batch is embedded with a single Ollama call. If a sub-batch fails
-    or returns non-finite values, the whole sub-batch is replaced with zero
-    vectors (cosine similarity 0 -> chunk boundary). This bounds the number of
-    HTTP calls to ~``len(texts) / SUBBATCH_SIZE`` instead of one per sentence,
-    which is critical for verse/poetry files (tens of thousands of short lines)
-    where almost every line makes the jina model emit NaN.
-    """
+    """Embed texts in sub-batches; a failed sub-batch gets zero vectors."""
     raw: list[Optional[list[float]]] = []
     dim: Optional[int] = None
     failed = 0
@@ -362,7 +236,7 @@ def _embed_subbatched(texts: list[str], model: str) -> list[list[float]]:
             raw.extend([None] * len(sub))
 
     if dim is None:
-        dim = 768  # jina-embeddings-v2-base-de dimensionality
+        dim = 768  # size of jina-embeddings-v2-base-de
     zero = [0.0] * dim
     if failed:
         logger.debug("Substituted zero vectors for %d/%d sentence(s) "
@@ -402,16 +276,7 @@ def _merge_small_chunks(chunks: list[str], min_chars: int) -> list[str]:
 
 def _combine_consecutive(sentences: list[str],
                          window: int = EMBED_WINDOW_SENTENCES) -> list[str]:
-    """Combine each sentence with the following ``window - 1`` sentences.
-
-    Returns a list the same length as *sentences* where entry ``i`` is the
-    concatenation of ``sentences[i:i + window]`` (entries near the end combine
-    however many sentences remain, so the final entry is the last sentence
-    alone). Embedding these multi-sentence windows -- rather than single
-    sentences -- yields a smoother cosine-similarity curve between consecutive
-    positions, which produces more coherent chunk boundaries. A larger *window*
-    smooths the curve further, which is desirable for very large files.
-    """
+    """Join each sentence with the next window - 1 sentences."""
     window = max(1, window)
     n = len(sentences)
     return [" ".join(sentences[i:i + window]) for i in range(n)]
@@ -421,27 +286,16 @@ def _combine_consecutive(sentences: list[str],
 # Per-sentence semantic chunking
 # ---------------------------------------------------------------------------
 def _size_scale(size_bytes: int) -> float:
-    """Return a proportional scale factor (>= 1.0) for a file's byte size.
-
-    Files at or below :data:`LARGE_FILE_THRESHOLD_BYTES` get ``1.0`` (no
-    scaling). Larger files scale linearly with how far they exceed the
-    threshold, e.g. a file twice the threshold returns ``2.0``. This factor is
-    applied to both the minimum chunk size and the embedding sliding-window so
-    that larger inputs yield proportionally fewer, larger chunks.
-    """
+    """Scale factor (>= 1.0) for large files,
+    linear in how far they exceed the threshold."""
     if size_bytes <= LARGE_FILE_THRESHOLD_BYTES:
         return 1.0
     return size_bytes / LARGE_FILE_THRESHOLD_BYTES
 
 
 def _split_chunk_once(chunk: str) -> Optional[tuple[str, str]]:
-    """Split *chunk* into two coherent parts near its midpoint.
-
-    Prefers a sentence boundary (``. ``, ``! ``, ``? ``, ``; ``, ``: ``)
-    closest to the midpoint so both halves remain readable; falls back to the
-    nearest whitespace. Returns ``None`` when the chunk has no interior split
-    point. Used only to enforce the large-file chunk floor.
-    """
+    """Split a chunk in two near its middle, at a sentence
+    end if possible (None if it cannot be split)."""
     text = chunk.strip()
     if not text:
         return None
@@ -476,15 +330,7 @@ def _split_chunk_once(chunk: str) -> Optional[tuple[str, str]]:
 
 
 def _enforce_min_chunks(chunks: list[str], min_chunks: int) -> list[str]:
-    """Ensure at least *min_chunks* chunks by splitting the largest chunks.
-
-    Repeatedly splits the longest splittable chunk at a sentence boundary near
-    its midpoint until the floor is reached or no chunk can be split further.
-    This protects large files from collapsing into too few sections (e.g. when
-    the content is so uniform that the similarity walk yields one giant chunk).
-    The proportional ``min_chunk_chars`` scaling is intentionally not re-applied
-    here: the floor takes priority so the granularity guarantee always holds.
-    """
+    """Split the longest chunks until there are at least min_chunks."""
     if min_chunks <= 0 or len(chunks) >= min_chunks:
         return chunks
     result = list(chunks)
@@ -514,16 +360,10 @@ def chunk_text_by_sentence(
     embed_window: int = EMBED_WINDOW_SENTENCES,
     min_chunks: int = 0,
 ) -> list[str]:
-    """Chunk *text* by chaining consecutive sentences with high cosine similarity.
+    """Chunk text by joining neighbor sentences with a high cosine.
 
-    1. spaCy sentence split.
-    2. Combine each sentence with the next ``embed_window - 1`` sentences
-       (sliding window) and embed those windows via Ollama jina.
-    3. Walk sentences; cosine(window[i-1], window[i]) >= threshold -> append to
-       the current chunk (chaining), else start a new chunk.
-    4. Post-merge any chunk < ``min_chunk_chars`` into a neighbor.
-    5. If ``min_chunks`` > 0 and fewer chunks resulted, split the largest chunks
-       until the floor is met (large-file granularity guarantee).
+    Split into sentences, embed sliding windows of sentences, and
+    start a new chunk when the cosine drops below the threshold.
     """
     sentences = _split_sentences(text)
     if not sentences:
@@ -559,7 +399,7 @@ def chunk_text_by_sentence(
 
 
 # ---------------------------------------------------------------------------
-# LLM call 1 — metadata extraction (500 -> 1000 char window fallback)
+# LLM call 1: metadata extraction (first 500 chars, then 1000)
 # ---------------------------------------------------------------------------
 METADATA_SYSTEM = (
     "You are an expert in historical German literature and bibliography. "
@@ -597,7 +437,7 @@ def extract_metadata(api, text: str) -> Optional[WorkMetadata]:
     logger.debug("Metadata incomplete on %d chars, retrying over %d chars",
                  META_WINDOW_SMALL, META_WINDOW_LARGE)
     extended = _extract_metadata_once(api, text[:META_WINDOW_LARGE])
-    # Prefer the extended result, but backfill from the first pass if needed.
+    # use the extended result, fill gaps from the first pass
     if extended is None:
         return meta
     if meta is not None:
@@ -610,10 +450,10 @@ def extract_metadata(api, text: str) -> Optional[WorkMetadata]:
 
 
 # ---------------------------------------------------------------------------
-# LLM call 2 — chunk summaries
+# LLM call 2: chunk summaries
 # ---------------------------------------------------------------------------
-#: Expert persona per top-level DTA corpus category. The persona steers the
-#: tone and domain expertise of the chunk summaries and final title.
+# expert persona per corpus category, sets
+# the tone of the headings and the title
 CATEGORY_PERSONAS = {
     "Belletristik": (
         "Du bist ein deutscher Literaturwissenschaftler und Experte fuer "
@@ -638,17 +478,12 @@ CATEGORY_PERSONAS = {
     ),
 }
 
-#: Fallback persona when a file's category cannot be determined from its path.
+# fallback persona if the category is unknown
 DEFAULT_PERSONA = CATEGORY_PERSONAS["Gebrauchsliteratur"]
 
 
 def persona_for_path(path: Path) -> str:
-    """Return the expert persona for *path* based on its top-level category.
-
-    The category is the first path component beneath ``dta_corpus`` (e.g.
-    ``Belletristik``, ``Wissenschaft``, ``Zeitung``). Unknown or out-of-tree
-    paths fall back to :data:`DEFAULT_PERSONA`.
-    """
+    """Return the expert persona for a file based on its corpus category."""
     try:
         rel = path.resolve().relative_to(CORPUS_ROOT)
     except ValueError:
@@ -658,7 +493,7 @@ def persona_for_path(path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# LLM call 2 — chunk summaries (batched: several raw chunks per call)
+# LLM call 2: chunk headings (several chunks per call)
 # ---------------------------------------------------------------------------
 class ChunkHeading(BaseModel):
     index: int
@@ -669,8 +504,7 @@ class ChunkHeadingBatch(BaseModel):
     headings: list[ChunkHeading]
 
 
-# ``from __future__ import annotations`` stores the ``list[ChunkHeading]``
-# annotation as a string, so resolve the forward reference explicitly.
+# resolve the forward reference (annotations are strings here)
 ChunkHeadingBatch.model_rebuild()
 
 
@@ -681,14 +515,8 @@ def _clean_heading(raw: str) -> str:
 
 def _sample_chunk_for_llm(chunk: str,
                           max_chars: int = LLM_MAX_CHUNK_CHARS) -> str:
-    """Return a representative excerpt of *chunk* capped at *max_chars*.
-
-    When a chunk fits within the limit it is returned unchanged. Otherwise the
-    excerpt is composed of three windows (beginning 40 % + middle 20 % + end
-    40 %) separated by a visible ellipsis marker so the LLM knows it is
-    reading a sampled extract, not the full text. This prevents any individual
-    chunk from exceeding the model's context window regardless of file size.
-    """
+    """Return the chunk, or an excerpt (start 40%,
+    middle 20%, end 40%) if it is longer than max_chars."""
     if len(chunk) <= max_chars:
         return chunk
     budget = max_chars
@@ -706,12 +534,7 @@ def _sample_chunk_for_llm(chunk: str,
 
 
 def _fallback_heading_from_chunk(chunk: str, max_chars: int = 80) -> str:
-    """Derive a faithful heading from the chunk's own opening sentence.
-
-    Absolute last resort, used only when every LLM summary attempt for a chunk
-    has failed. Unlike a generic ``Abschnitt N`` placeholder, this reflects the
-    actual content of the chunk so the heading still carries meaning.
-    """
+    """Last-resort heading made from the first sentence of the chunk."""
     text = " ".join(chunk.split())
     if not text:
         return "Ohne Inhalt"
@@ -726,13 +549,8 @@ def _fallback_heading_from_chunk(chunk: str, max_chars: int = 80) -> str:
 
 def summarize_chunk(api, chunk: str, index: int, total: int,
                     persona: str = DEFAULT_PERSONA) -> str:
-    """Return a single faithful German heading for one chunk.
-
-    Retries the LLM call up to :data:`SUMMARY_MAX_RETRIES` times so that no
-    chunk is left with a vague placeholder heading. Only if every attempt fails
-    is a heading derived from the chunk's own opening sentence -- never a
-    generic ``Abschnitt N``.
-    """
+    """Return one German heading for one
+    chunk (with retries and a fallback)."""
     excerpt = _sample_chunk_for_llm(chunk)
     prompt = (
         "Fasse den folgenden Abschnitt eines historischen deutschen Textes in "
@@ -770,13 +588,9 @@ def summarize_chunk(api, chunk: str, index: int, total: int,
 
 
 def _summarize_chunk_batch(api, batch: list[str], persona: str) -> dict[int, str]:
-    """Summarize a batch of raw chunks in ONE LLM call.
+    """Write headings for several chunks in one LLM call.
 
-    The chunks are presented with explicit 1-based numbers. The model returns a
-    structured list of ``{index, heading}`` items, which we map back to local
-    (0-based) chunk positions so each heading stays faithful to its own chunk.
-    Returns ``{local_index: heading}``; callers backfill any missing positions
-    via a per-chunk fallback.
+    Returns {local_index: heading}; the caller fills in missing ones.
     """
     parts = [f"--- ABSCHNITT {i + 1} ---\n{_sample_chunk_for_llm(chunk)}"
              for i, chunk in enumerate(batch)]
@@ -817,16 +631,7 @@ def _summarize_chunk_batch(api, batch: list[str], persona: str) -> dict[int, str
 
 def _run_concurrent(tasks: list[Callable[[], T]],
                     max_workers: int = MAX_CONCURRENCY) -> list[T]:
-    """Run zero-argument *tasks* concurrently, preserving input order.
-
-    Results are returned positionally aligned to *tasks*. With ``max_workers <=
-    1`` (or a single task) the tasks run sequentially in-process, so the output
-    is identical regardless of the concurrency setting -- only the wall-clock
-    time differs. Exceptions raised inside a task propagate from
-    :meth:`concurrent.futures.Future.result`; callers that must keep going on a
-    per-task failure catch the error inside the task closure (as
-    :func:`summarize_chunks` does for its batch calls).
-    """
+    """Run tasks in parallel and return the results in input order."""
     if not tasks:
         return []
     if max_workers <= 1 or len(tasks) == 1:
@@ -844,19 +649,9 @@ def _group_chunks_by_budget(
     max_chars: int = SUMMARY_BATCH_MAX_CHARS,
     max_count: Optional[int] = None,
 ) -> list[tuple[int, list[str]]]:
-    """Pack consecutive chunks into context-window-budgeted groups.
+    """Pack neighbor chunks into groups that fit the batch budget.
 
-    Returns ``(start_index, group)`` tuples where ``start_index`` is the global
-    0-based index of the group's first chunk. Each group's combined payload --
-    measured exactly as :func:`_summarize_chunk_batch` builds it (the
-    ``--- ABSCHNITT n ---`` wrapper plus each chunk's
-    :func:`_sample_chunk_for_llm` excerpt, joined by blank lines) -- stays at or
-    below *max_chars*, so every group fits gpt-oss-120b's context in a single
-    call. This is what lets one LLM call cover many chunks instead of a fixed
-    few. A chunk whose own sampled excerpt already meets or exceeds the budget
-    becomes a solo group (the only case a group may approach the context
-    window). When *max_count* is set, no group exceeds that many chunks
-    regardless of the character budget.
+    Returns (start_index, group) tuples.
     """
     groups: list[tuple[int, list[str]]] = []
     current: list[str] = []
@@ -865,7 +660,7 @@ def _group_chunks_by_budget(
     for i, chunk in enumerate(chunks):
         piece = (f"--- ABSCHNITT {len(current) + 1} ---\n"
                  f"{_sample_chunk_for_llm(chunk)}")
-        # +2 for the "\n\n" separator joining this piece to the previous one.
+        # +2 for the "\n\n" separator
         added = len(piece) + (2 if current else 0)
         over_budget = bool(current) and current_len + added > max_chars
         over_count = (bool(current) and max_count is not None
@@ -885,14 +680,8 @@ def _group_chunks_by_budget(
 
 
 def _safe_summarize_batch(api, group: list[str], persona: str):
-    """Run :func:`_summarize_chunk_batch`, returning the exception on failure.
-
-    Lets one heading batch call fail without tearing down the surrounding
-    concurrent pool: the returned ``Exception`` is recognised by
-    :func:`_assemble_group_results`, which routes that group's chunks to the
-    per-chunk fallback. Shared by :func:`summarize_chunks` (single-file path)
-    and :func:`run_stage1` (global multi-file pool) so both fail identically.
-    """
+    """Run _summarize_chunk_batch and return
+    the exception instead of raising."""
     try:
         return _summarize_chunk_batch(api, group, persona)
     except Exception as exc:  # noqa: BLE001 - reported by _assemble_group_results
@@ -904,16 +693,8 @@ def _assemble_group_results(
     groups: list[tuple[int, list[str]]],
     batch_results: list,
 ) -> tuple[list[Optional[str]], list[int]]:
-    """Map per-group heading results back onto per-chunk positions.
-
-    Given the budget *groups* (``(start_index, group_chunks)`` tuples) and the
-    positionally-aligned *batch_results* (each either a ``{local_index:
-    heading}`` mapping from :func:`_summarize_chunk_batch` or an ``Exception``),
-    return a ``summaries`` list of length *total_chunks* (``None`` wherever no
-    heading was obtained) plus the global chunk indices still needing a
-    per-chunk fallback. Shared by :func:`summarize_chunks` and
-    :func:`run_stage1` so both reassemble identically and preserve chunk order.
-    """
+    """Map the group results back to one heading
+    per chunk (None where a group failed)."""
     summaries: list[Optional[str]] = [None] * total_chunks
     fallback_indices: list[int] = []
     for (start, group), result in zip(groups, batch_results):
@@ -942,17 +723,7 @@ def summarize_chunks(api, chunks: list[str], persona: str = DEFAULT_PERSONA,
                      max_batch_chars: int = SUMMARY_BATCH_MAX_CHARS,
                      max_batch_count: Optional[int] = None,
                      max_concurrency: int = MAX_CONCURRENCY) -> list[str]:
-    """Summarize every chunk of ONE file, packing per call and running concurrently.
-
-    Single-file heading path; the global multi-file equivalent is
-    :func:`run_stage1`. Consecutive chunks are grouped by
-    :func:`_group_chunks_by_budget` so each LLM call carries the largest set of
-    chunks whose combined payload fits *max_batch_chars*; the independent group
-    calls run concurrently bounded by *max_concurrency*. Results are reassembled
-    by :func:`_assemble_group_results`, any chunk a batch missed is backfilled
-    by a concurrent per-chunk call, and one faithful heading per chunk is
-    returned, index-aligned to *chunks*.
-    """
+    """Write the headings for all chunks of one file (batched, in parallel)."""
     if not chunks:
         return []
     workers = max(1, max_concurrency)
@@ -980,14 +751,9 @@ def summarize_chunks(api, chunks: list[str], persona: str = DEFAULT_PERSONA,
 
 
 # ---------------------------------------------------------------------------
-# LLM call 3 — final title reconciliation + work description
+# LLM call 3: final title and work description
 # ---------------------------------------------------------------------------
-#: Shared German instruction describing the ``## Description`` field: a brief
-#: 2-4 sentence summary of the work's overall theme, inferred strictly from the
-#: section headings. Used by both the combined title+description call in the
-#: main pipeline (:func:`reconcile_title_and_description`) and the
-#: description-only call that backfills existing ``.md`` files
-#: (:func:`generate_description`) so both paths produce equivalent descriptions.
+# German instruction for the ## Description field (2-4 sentences)
 DESCRIPTION_INSTRUCTION = (
     "Die Beschreibung soll in 2 bis 3 Saetzen auf Deutsch das uebergreifende "
     "Thema und den inhaltlichen Gesamtzusammenhang des Werkes zusammenfassen, "
@@ -1008,14 +774,7 @@ class DescriptionOnly(BaseModel):
 
 
 def _headings_block_len(summaries: list[str]) -> int:
-    """Return the character length of the headings block sent to the LLM.
-
-    This is the single source of truth for measuring the heading payload: it is
-    exactly the string :func:`reconcile_title_and_description` builds (``"- "``
-    prefix per heading, ``"\\n"`` separators), summed over *every* heading.
-    Using one shared measure for both the budget check and the prompt build
-    guarantees the check can never diverge from the actual payload.
-    """
+    """Length of the headings block sent to the LLM."""
     return len("\n".join(f"- {s}" for s in summaries))
 
 
@@ -1024,25 +783,10 @@ def _select_representative_headings(
     max_chars: int = TITLE_HEADINGS_MAX_CHARS,
     embedding_model: str = EMBEDDING_MODEL,
 ) -> list[str]:
-    """Cap the combined headings block at *max_chars* via K-means clustering.
+    """Cap the headings block at max_chars.
 
-    The hard limit is evaluated against the **total characters across all
-    sub-headings generated for the file** (measured by
-    :func:`_headings_block_len`, i.e. the exact block sent to the LLM). When the
-    file-wide total fits the budget the headings are returned unchanged.
-
-    When it exceeds the budget, the headings are embedded (Ollama jina) and
-    L2-normalized so Euclidean K-means approximates spherical (cosine) K-means.
-    ``K`` is estimated from the same file-wide total so the selected medoids are
-    expected to fit, then :class:`sklearn.cluster.KMeans` partitions the
-    headings. For each cluster the *medoid* (the heading whose embedding has the
-    highest cosine similarity to the cluster centroid) is chosen as the single
-    distinguished heading. The selected medoids are restored to their original
-    chunk order and re-measured with the same :func:`_headings_block_len`; if
-    they still exceed the budget, the lowest-priority clusters are dropped until
-    the file-wide total fits. If embedding fails entirely, the function falls
-    back to order-preserving truncation that re-measures the same file-wide
-    total after each kept heading.
+    If it is too long, cluster the headings with
+    k-means and keep one heading per cluster.
     """
     if not summaries:
         return summaries
@@ -1077,7 +821,7 @@ def _select_representative_headings(
                        "order-preserving truncation", exc)
         return _truncate_headings_to_budget(summaries, max_chars)
 
-    # Pick the medoid (closest to the cluster centroid by cosine) per cluster.
+    # pick the heading closest to each cluster center
     selected: list[int] = []
     cluster_sizes: list[int] = []
     for cluster_id in range(k):
@@ -1095,8 +839,7 @@ def _select_representative_headings(
 
     non_empty_clusters = len(selected)
     selected.sort()  # restore original chunk order
-    # Re-check against the same file-wide measure; drop trailing clusters until
-    # the medoid block fits the budget.
+    # check again and drop clusters until the block fits
     dropped = 0
     while selected and _headings_block_len(
             [summaries[i] for i in selected]) > max_chars:
@@ -1118,13 +861,7 @@ def _select_representative_headings(
 
 def _truncate_headings_to_budget(summaries: list[str],
                                  max_chars: int) -> list[str]:
-    """Keep headings in original order until the file-wide block fills budget.
-
-    Order-preserving fallback used only when embedding or clustering is
-    unavailable. Re-measures the kept headings with the same
-    :func:`_headings_block_len` after each addition so the resulting block never
-    exceeds *max_chars*.
-    """
+    """Fallback: keep headings in order until the budget is full."""
     kept: list[str] = []
     for heading in summaries:
         if _headings_block_len(kept + [heading]) > max_chars:
@@ -1136,17 +873,7 @@ def _truncate_headings_to_budget(summaries: list[str],
 def reconcile_title_and_description(
         api, interim_title: str, summaries: list[str],
         persona: str = DEFAULT_PERSONA) -> TitleAndDescription:
-    """Reconcile the final title and generate a work description in one call.
-
-    The chunk headings are first passed through
-    :func:`_select_representative_headings`, which caps the combined headings
-    block at :data:`TITLE_HEADINGS_MAX_CHARS` (clustering and selecting one
-    medoid heading per cluster for large works) so the prompt never overflows
-    the model context. A single LLM call returns both the reconciled final
-    title and a brief German description of the work's overall theme (see
-    :data:`DESCRIPTION_INSTRUCTION`). On failure the interim title is kept and
-    the description is left empty.
-    """
+    """Write the final title and the work description in one LLM call."""
     headings = _select_representative_headings(summaries)
     summaries_block = "\n".join(f"- {s}" for s in headings) or "(keine)"
     logger.info("  %d of %d chunk-heading(s) sent to the title/description "
@@ -1182,13 +909,8 @@ def reconcile_title_and_description(
 
 def generate_description(api, headings: list[str],
                          persona: str = DEFAULT_PERSONA) -> str:
-    """Generate a brief German description of a work's overall theme.
-
-    Uses the same representative-heading selection and
-    :data:`DESCRIPTION_INSTRUCTION` as the combined main-pipeline call so a
-    description backfilled into an existing ``.md`` is equivalent to one
-    generated for a freshly created file. Returns an empty string on failure.
-    """
+    """Write a short German description of a
+    work from its headings ("" on failure)."""
     selected = _select_representative_headings(headings)
     headings_block = "\n".join(f"- {s}" for s in selected) or "(keine)"
     prompt = (
@@ -1234,7 +956,7 @@ def build_markdown(title: str, author: str, year: str, description: str,
 # File enumeration
 # ---------------------------------------------------------------------------
 def enumerate_txt_files(target_dir: Path) -> list[Path]:
-    """All ``.txt`` files under *target_dir* (recursively), excluding artifacts."""
+    """All .txt files under target_dir, without artifacts."""
     return sorted(
         f for f in target_dir.rglob("*.txt")
         if f.name not in ARTIFACT_BASENAMES
@@ -1242,7 +964,7 @@ def enumerate_txt_files(target_dir: Path) -> list[Path]:
 
 
 def enumerate_md_files(target_dir: Path) -> list[Path]:
-    """All ``.md`` files under *target_dir* (recursively), excluding artifacts."""
+    """All .md files under target_dir, without artifacts."""
     return sorted(
         f for f in target_dir.rglob("*.md")
         if f.name not in ARTIFACT_BASENAMES
@@ -1283,18 +1005,11 @@ def _atomic_write(path: Path, text: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Two-stage pipeline: per-file prep -> Stage 1 (headings) -> Stage 2 (write)
+# Pipeline: prep per file -> Stage 1 (headings) -> Stage 2 (write)
 # ---------------------------------------------------------------------------
 @dataclass
 class FileJob:
-    """Mutable per-file work item carried through the two-stage pipeline.
-
-    Created by :func:`prepare_file` (read + metadata + chunk + budget-group),
-    then enriched in place by :func:`run_stage1` (``summaries``) and
-    :func:`run_stage2` (``recon`` + the written ``.md``). ``status`` is one of
-    ``"ok"`` (ready for Stage 1/2), ``"empty"`` (no text or no chunks; skipped)
-    or ``"error"`` (an exception during prep; skipped and logged).
-    """
+    """Work item of one file, filled in by the pipeline stages."""
     rel: str
     txt_path: Path
     persona: str
@@ -1310,17 +1025,8 @@ class FileJob:
 
 
 def prepare_file(api, txt_path: Path, args) -> FileJob:
-    """Stage-0 prep: read, extract metadata, chunk, and budget-group one file.
-
-    Performs the per-file work that must finish before Stage 1: reads the text,
-    LLM-extracts interim metadata, applies the large-file size scaling,
-    semantically chunks the text (spaCy split + jina embeddings), and packs the
-    chunks into context-window-budgeted heading groups. Returns a
-    :class:`FileJob` whose ``status`` reflects whether the file is ready
-    (``"ok"``), trivially skippable (``"empty"``) or failed (``"error"``);
-    exceptions are captured rather than raised so one bad file never aborts a
-    concurrent prep wave.
-    """
+    """Prep one file: read it, extract
+    metadata, chunk it and group the chunks."""
     rel = str(txt_path.relative_to(args.dir))
     job = FileJob(rel=rel, txt_path=txt_path, persona=persona_for_path(txt_path))
     try:
@@ -1372,20 +1078,9 @@ def prepare_file(api, txt_path: Path, args) -> FileJob:
 
 
 def run_stage1(api, jobs: list[FileJob], heading_concurrency: int) -> None:
-    """Stage 1: generate every chunk heading across *jobs* in one global pool.
-
-    Flattens the heading-group tasks of all ready jobs into a single work queue
-    and runs them concurrently (bounded by *heading_concurrency*) so the
-    in-flight chunk-heading LLM calls are pooled across files rather than capped
-    per file. Each job's group results are reassembled with
-    :func:`_assemble_group_results`; any chunk a batch call missed is then
-    backfilled by a per-chunk :func:`summarize_chunk` call, and those fallbacks
-    run in a second global pool at the same concurrency. On return every job's
-    ``summaries`` is a complete, chunk-aligned heading list (order preserved, as
-    :func:`build_markdown` zips ``summaries`` with ``chunks``).
-    """
+    """Stage 1: write all chunk headings of all jobs in one shared pool."""
     workers = max(1, heading_concurrency)
-    # Flatten (job, group) heading tasks across all jobs into one global pool.
+    # put all heading tasks of all jobs in one pool
     batch_tasks: list[Callable[[], object]] = []
     task_owner: list[tuple[int, int]] = []  # (job_idx, group_idx)
     for ji, job in enumerate(jobs):
@@ -1404,8 +1099,8 @@ def run_stage1(api, jobs: list[FileJob], heading_concurrency: int) -> None:
     for (ji, gi), result in zip(task_owner, batch_results):
         per_job_results[ji][gi] = result
 
-    # Assemble per-chunk summaries per job; collect a GLOBAL per-chunk fallback
-    # pool across all jobs so stragglers also run at the full concurrency.
+    # assemble the headings per job; failed
+    # chunks go to one shared fallback pool
     assembled: list[list[Optional[str]]] = []
     fallback_tasks: list[Callable[[], str]] = []
     fallback_owner: list[tuple[int, int]] = []  # (job_idx, global_chunk_idx)
@@ -1433,18 +1128,8 @@ def run_stage1(api, jobs: list[FileJob], heading_concurrency: int) -> None:
 def run_stage2(api, jobs: list[FileJob], file_concurrency: int, args,
                checkpoint: dict, checkpoint_path: Optional[Path],
                lock: "threading.Lock") -> int:
-    """Stage 2: reconcile title/description, write each ``.md``, checkpoint.
-
-    For every ready job (those carrying Stage-1 ``summaries``) this reconciles
-    the final title and work description, builds the markdown, and writes the
-    sibling ``.md`` -- all concurrently across files, bounded by
-    *file_concurrency*. After a successful write the source ``.txt`` is removed
-    if requested and the checkpoint is updated under *lock* (so concurrent
-    writers never corrupt the shared file); a ``None`` *checkpoint_path* skips
-    persistence (single-file delegate). In ``--dry-run`` mode a short preview is
-    logged and neither the file nor the checkpoint is touched. Returns the
-    number of files actually written.
-    """
+    """Stage 2: write the title and description,
+    save each .md and update the checkpoint."""
     workers = max(1, file_concurrency)
     logger.info("[stage2] %d file(s) -> reconcile + write at concurrency %d",
                 len(jobs), workers)
@@ -1488,16 +1173,7 @@ def run_stage2(api, jobs: list[FileJob], file_concurrency: int, args,
 
 
 def process_file(api, txt_path: Path, args) -> bool:
-    """Convert one ``.txt`` to a sibling ``.md`` via the three pipeline phases.
-
-    Thin single-file delegate for debugging and one-off conversions: it runs
-    :func:`prepare_file`, :func:`run_stage1` and :func:`run_stage2` on a
-    one-element job list (no checkpoint persistence -- the caller owns that).
-    Both this and :func:`run` share the exact same phase functions, so their
-    output is structurally identical. Returns ``True`` when the file produced a
-    markdown output (or would have, in ``--dry-run``), ``False`` when it was
-    empty or failed prep.
-    """
+    """Convert one .txt file to .md (for debugging and single files)."""
     job = prepare_file(api, txt_path, args)
     if job.status != "ok":
         return False
@@ -1511,20 +1187,9 @@ def process_file(api, txt_path: Path, args) -> bool:
 # Orchestration
 # ---------------------------------------------------------------------------
 def run(api, args) -> None:
-    """Windowed two-stage concurrent driver over every ``.txt`` under ``--dir``.
+    """Convert every .txt under --dir in waves of --window-size files.
 
-    Loads the checkpoint, enumerates source files, drops those already
-    processed, applies ``--limit``, and processes the remainder in waves of
-    ``--window-size`` files. Each wave runs the three phases in turn:
-    :func:`prepare_file` (concurrent at ``--file-concurrency``), then
-    :func:`run_stage1` (all chunk-heading calls pooled globally at
-    ``--heading-concurrency``), then :func:`run_stage2` (reconcile + write +
-    checkpoint, concurrent at ``--file-concurrency``). Running Stage 1 to
-    completion before Stage 2 within each wave satisfies the "all headings
-    before reconciliation" ordering; a very large ``--window-size`` reduces to a
-    single literal-global wave. The ``--sequential`` preset (window-size=1,
-    file-concurrency=1, heading-concurrency=``--max-concurrency``) makes this
-    behave exactly like one-file-at-a-time processing without a separate path.
+    Skips files that are already done (checkpoint) and applies --limit.
     """
     checkpoint_path = args.dir / CHECKPOINT_FILE
     checkpoint = {} if args.dry_run else load_checkpoint(checkpoint_path)
@@ -1583,27 +1248,18 @@ def run(api, args) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Backfill: add a ``## Description:`` line to existing .md files
+# Backfill: add a ## Description: line to existing .md files
 # ---------------------------------------------------------------------------
 def backfill_description_for_file(api, md_path: Path) -> str:
-    """Insert a ``## Description:`` line into one existing ``.md`` file.
-
-    Idempotent: a file that already contains a ``## Description:`` line is left
-    untouched. The description is generated by :func:`generate_description` from
-    the file's existing ``### `` headings, so it matches what the main pipeline
-    would now produce. The line is inserted immediately after ``## Year:`` and
-    the file is rewritten atomically. Returns one of ``"inserted"``,
-    ``"skipped"``, ``"empty"`` or ``"error"``.
-    """
+    """Add a ## Description: line to one
+    existing .md file (skipped if it has one)."""
     try:
         md_text = md_path.read_text(encoding="utf-8", errors="replace")
     except Exception as exc:  # noqa: BLE001
         logger.warning("Could not read %s: %s", md_path, exc)
         return "error"
 
-    # ``split("\n")`` (not ``splitlines()``) is an exact inverse of
-    # ``"\n".join(...)`` for the ``\n``-terminated text these files use, so the
-    # rewrite preserves every byte except the one inserted line.
+    # split("\n") keeps every byte except the inserted line
     lines = md_text.split("\n")
     if any(line.startswith("## Description:") for line in lines):
         logger.debug("[skip] description already present: %s", md_path.name)
@@ -1631,13 +1287,7 @@ def backfill_description_for_file(api, md_path: Path) -> str:
 
 
 def run_backfill(api, args) -> None:
-    """Insert ``## Description:`` into every existing ``.md`` under ``--dir``.
-
-    Files that already have a description are skipped, so the run is idempotent
-    and resumable. Unlike the main pipeline (strictly sequential per file), the
-    backfill processes files concurrently (bounded by
-    ``--backfill-concurrency``) because each file needs only a single LLM call.
-    """
+    """Add ## Description: to every .md under --dir that does not have one."""
     md_files = enumerate_md_files(args.dir)
     total = len(md_files)
     logger.info("Found %d markdown file(s) under %s", total, args.dir)

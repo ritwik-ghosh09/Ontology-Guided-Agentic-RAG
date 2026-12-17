@@ -1,28 +1,7 @@
-"""Stage 6b (v2): German equivalents for the English meta-theme labels.
+"""Stage 6b: German versions of the English theme labels.
 
-Bilingual amendment (user decision, 2026-08-27): retrieval queries are German,
-so every English concept gets an idiomatic German equivalent used by the
-German NLI hypothesis (Stage 7) and the ``metatheme_concepts`` retrieval
-embedding (Ingestion-and-Retrieval.md §B.4). English stays the primary
-ontology language; ``concept_id`` slugs remain English-based.
-
-For every concept in ``labeled_concepts.json`` (v2):
-
-1. One LLM call (``deepseekv4``, temp 0.2, k=1 — translation is
-   near-deterministic): English concept + definition + alternatives + the
-   cluster's German c-TF-IDF keyphrases + 2 representative snippets (domain
-   anchors) → structured ``{concept_de, alternatives_de}``.
-2. Validation per response: schema; non-empty; 1-8 words; must differ from
-   the English concept (catches the dominant failure mode: echoing English).
-   Umlauts allowed. A soft German-marker score is logged for audit, not gated
-   (correct terms like *Turnkunst* carry no marker — hard gating would
-   false-reject). ≤2 retries inside the task via the §9 pool.
-3. Fallback on hard failure: ``concept_de = ""`` — downstream stages fall
-   back to the English term.
-4. In-place enrichment of ``out/labeled_concepts.json``: adds ``concept_de``,
-   ``alternatives_de``, ``label_de_sample`` (raw audit) per concept and a
-   top-level ``labeling_de`` provenance block. Enrichment, not regeneration —
-   all existing fields are preserved verbatim.
+Queries are German, so every English concept gets a German
+equivalent, used by the German NLI check and the German vectors.
 """
 
 from __future__ import annotations
@@ -106,7 +85,8 @@ def _validate_de(concept_en: str, concept_de: str) -> tuple[bool, str]:
 
 
 def _translate_task(pool, model: str, user_prompt: str, concept_en: str) -> dict:
-    """One cluster: LLM translation + validation, ≤2 retries inside the task."""
+    """Translate one cluster label with the
+    LLM and check it (up to 2 retries)."""
     ConceptLabelDE = _concept_label_de_model()
     rec = {"valid": False, "attempts": 0, "concept_de": "",
            "alternatives_de": [], "error": None, "de_markers": 0,

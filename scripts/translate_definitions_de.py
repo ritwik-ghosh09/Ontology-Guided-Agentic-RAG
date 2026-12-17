@@ -1,46 +1,7 @@
-"""Translate all English meta-theme definitions to German (definition_de).
+"""Translate the English concept definitions to German (definition_de).
 
-242 of the 243 v3 nodes carry an English ``definition``; this script
-translates each one into idiomatic German and stores ``definition_de`` (+ its
-provenance ``definition_de_source``) alongside the existing ``concept_de`` /
-``alternatives_de`` — in Neo4j (:MetaTheme), in
-visualization/concept_pipeline/out/v3_nodes.json (enrichment in place), and in
-the Qdrant ``metatheme_concepts`` payloads.
-
-Dispatch (user directive 2026-10-02) — NO Cerebras, no FauLlmApi failover
-chain (its plain ``gpt-oss-120b`` lane is cerebras-first and its nvidia
-provider holds one key only). Direct OpenAI-compatible clients, 5 lanes:
-
-  * Tier 1  ``fau``      FAU gateway ``gpt-oss-120b``            capacity 16
-  * Tier 2  ``nv1..nv4`` NVIDIA ``nemotron-3-ultra-550b-a55b``   capacity 8/key
-                         (one lane per NVIDIA_API_KEY{,2,3,4}; 40 RPM gate each)
-  * last resort          NVIDIA ``riva-translate-4b-instruct-v2`` — only after
-                         an item failed on every tier-1/2 lane
-
-Routing is NOT round robin: ``LaneRouter`` picks the healthy lane with free
-capacity minimizing ``(sent/capacity, in_flight/capacity, tier)`` — least
-usage first (the initial idle wave spreads capacity-proportionally), then
-least busy (slow nemotron lanes hold their slots, so fast FAU absorbs more),
-tier as the final tie-break. Per-lane breakers: 429 Retry-After -> cooldown
-for that window; 3 consecutive timeouts/5xx -> 60 s cooldown; a cooled lane is
-excluded so load shifts automatically.
-
-Probe (2026-10-02, one definition): FAU gpt-oss-120b 2.2 s / excellent;
-nemotron-3-ultra 23 s / excellent; riva-4b-v2 1.6 s / good with minor grammar
-slips; kimi-k3 + deepseek-v4.1-flash (NIM free) timed out at 240 s.
-
-Embedding phase: the German-only text ``concept_de`` + ``definition_de`` +
-``alternatives_de`` is embedded with the local jina-v3 DenseEmbedder (passage
-task) and stored as the named vector ``dense_de`` on the ``metatheme_concepts``
-points — the heterogeneous ``dense`` vector is left untouched (the retrieval
-side scores against ``dense_de`` and falls back to ``dense`` per concept only
-when English is measurably more relevant — see
-agents/graph_retriever_agent.concept_scores).
-
-Run:
-    .venv/bin/python scripts/translate_definitions_de.py            # all phases
-    .venv/bin/python scripts/translate_definitions_de.py --translation-only
-    .venv/bin/python scripts/translate_definitions_de.py --embed-only
+Stores the result in Neo4j, in v3_nodes.json and in the Qdrant
+payload, and embeds a German vector (dense_de) for each concept.
 """
 
 from __future__ import annotations
@@ -91,7 +52,8 @@ STREAK_COOLDOWN = 60.0
 
 
 def _load_fau_module():
-    """fau-llm-api.py as a module — only for its _SlidingWindowRateGate."""
+    """Load fau-llm-api.py as a module
+    (only for its _SlidingWindowRateGate)."""
     spec = importlib.util.spec_from_file_location(
         "fau_llm_api", REPO_ROOT / "fau-llm-api.py"
     )
@@ -101,7 +63,7 @@ def _load_fau_module():
 
 
 # --------------------------------------------------------------------------- #
-# German-marker audit (soft validation; mirrors translate_labels)
+# check that the output looks German (soft check, like translate_labels)
 # --------------------------------------------------------------------------- #
 _GERMAN_FUNCTION = {
     "der", "die", "das", "und", "von", "vom", "zur", "zum", "mit", "auf",
@@ -142,7 +104,7 @@ _ENGLISH_LEFTOVERS = re.compile(
 def _validate(de: str, english: str) -> str:
     """Raise ValueError on the known failure modes; return cleaned text."""
     de = (de or "").strip().strip('"').strip()
-    # reasoning models occasionally leak a preamble line ("German translation:")
+    # reasoning models sometimes add a preamble like "German translation:"
     de = re.sub(r"^(german translation|übersetzung|deutsch)\s*:\s*", "", de,
                 flags=re.I).strip()
     if not de:
@@ -278,8 +240,8 @@ class LaneRouter:
                 max_wait: float = 600.0) -> Lane | None:
         """Pick and reserve the best lane; blocks while every lane is full.
 
-        Returns None when no candidate lane is healthy (all excluded/cooled
-        beyond max_wait) — the caller escalates (riva last resort).
+        Returns None if no lane is healthy (the
+        caller then uses the last resort).
         """
         deadline = time.monotonic() + max_wait
         with self._cv:
@@ -384,7 +346,7 @@ def translate_one(router: LaneRouter, concept: str,
         finally:
             router.release(lane, err)
         tried.add(lane.name)
-    # last resort: riva-translate on the least-usage / least-busy NVIDIA key
+    # last resort: riva-translate on the least used NVIDIA key
     for _ in range(2):
         lane = router.acquire({2}, max_wait=120.0)
         if lane is None:
@@ -442,8 +404,7 @@ def persist_neo4j(translations: dict[str, dict]) -> int:
 
 
 def persist_json(translations: dict[str, dict]) -> None:
-    """Enrich v3_nodes.json in place (json.dumps indent=2, ensure_ascii=False
-    roundtrips the file byte-identically)."""
+    """Add the translations to v3_nodes.json in place."""
     data = json.loads(V3_NODES_JSON.read_text(encoding="utf-8"))
     n = 0
     for node in data["nodes"]:
@@ -473,7 +434,8 @@ def _metatheme_collection() -> str:
 
 
 def persist_qdrant_payload(translations: dict[str, dict]) -> int:
-    """set_payload per point (payload merge — existing keys untouched)."""
+    """Merge the translations into the
+    payload of each point (other keys stay)."""
     from ingestion.qdrant_uploader import point_id_for
 
     client = _qdrant_client()
@@ -490,7 +452,7 @@ def persist_qdrant_payload(translations: dict[str, dict]) -> int:
 
 
 # --------------------------------------------------------------------------- #
-# Embedding: homogeneous German vectors (named vector dense_de)
+# Embedding: German vectors (named vector dense_de)
 # --------------------------------------------------------------------------- #
 def _snapshot_points(client, coll: str) -> list:
     pts, offset = [], None
@@ -506,14 +468,11 @@ def _snapshot_points(client, coll: str) -> list:
 
 
 def _recreate_with_dense_de(client, coll: str) -> None:
-    """Recreate ``metatheme_concepts`` with BOTH named vectors.
+    """Recreate metatheme_concepts with both named vectors.
 
-    Qdrant cannot add a named vector to an existing collection
-    (``update_collection`` accepts only ``VectorParamsDiff``). The
-    collection is tiny (243 points): every point is snapshotted to
-    BACKUP_JSON first, then the collection is recreated via
-    QdrantUploader's config (dense + dense_de + payload indexes) and the
-    points re-upserted with their original ``dense`` vectors and payloads.
+    Qdrant cannot add a named vector to an existing
+    collection, so the points are backed up, the collection
+    is recreated and the points are uploaded again.
     """
     from qdrant_client.models import PointStruct
 

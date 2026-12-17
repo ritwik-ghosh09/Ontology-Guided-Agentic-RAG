@@ -1,41 +1,8 @@
-"""
-Orchestrator + Generator + LangGraph agentic pipeline — Agentic_Pipeline.md.
+"""Orchestrator, Generator and the LangGraph pipeline.
 
-Flow (2026-10-18, user directive — no fusion stage):
-
-   decompose ──► Graph_Retriever (batched over all TODOs: nominators incl.
-                 the raw-chunk probe → seeds → PPR walk → reflection →
-                 Stage-5 file picks)
-                        │  per TODO (LangGraph fan-out, concurrent)
-                        ▼
-                 prior = the graph phase's final file picks
-                   (alternate: Layer-1 cosine vs the 3,337 Descriptions,
-                    S0 decade gate, top 40 — when the graph lane is off or
-                    picked no file for the TODO)
-                        ▼
-                 layer2 (raw-chunk hybrid RRF inside the prior → cross-encoder)
-                        ▼
-                 tier2 (C-RAG scores + triage) ──► generate
-
-- **Orchestrator** decomposes the user query into TODOs (sub-queries). The
-  Graph_Retriever's final file picks are each TODO's Layer-2 prior; the
-  Vector_Retriever's Layer 1 is only the alternate to the whole graph phase
-  (GRAPH_LANE=0, or a TODO without graph picks). TODO status: pending →
-  graph_done → retrieved → tier2_triaged → done.
-- **Reflector** arbitrates seeds (in the graph branch), reflects children,
-  selects each kept child's files, and runs Corrective-RAG Tier 2 (chunk
-  scores). No retrieval is re-triggered (2026-10-11): chunks scored >= 3
-  are kept, and of the lower ones at most 3 that the chunk probe also found
-  are kept. The Tier-1 file scoring was removed (2026-10-12): nothing read
-  its scores, so it never changed the chunks the Generator receives.
-- **Generator** answers strictly from the final raw chunks with citations.
-
-Latency notes (minimum-latency design):
-- Both retrievers run concurrently per sub-query (ThreadPool within one
-  graph node pair — LangGraph parallel branches via a single "fan-out" node).
-- LLM calls use the multi-provider failover client (timeout-bounded).
-- The PPR walk is a serialized AGA session (1 concurrent on free tier);
-  all other stages are CPU/API-parallel.
+The Orchestrator splits a question into TODOs. For each TODO the graph
+phase picks files, Layer 2 searches chunks inside them and Tier 2 grades
+the chunks. The Generator answers from the kept chunks with citations.
 """
 
 from __future__ import annotations
@@ -63,13 +30,7 @@ logger = logging.getLogger(__name__)
 
 
 class PipelineCancelled(Exception):
-    """Raised at the next stage boundary after a user cancel (Esc).
-
-    The pipeline checks the flag at every stage boundary (decompose →
-    graph phase → per-TODO → generation) and inside the long-running
-    agent loops — the whole retrieval/generation run unwinds promptly
-    instead of waiting for in-flight LLM calls to finish.
-    """
+    """Raised when the user cancels a run (checked between stages)."""
 
 
 # --------------------------------------------------------------------------- #
@@ -158,10 +119,8 @@ class SourceBridgeDecomposition(SourceDecomposition):
     dependencies: list[TodoDependency] = _DEPENDENCY_FIELD
 
 
-# Deterministic causal-intent cues (German + English) — the fallback when
-# the LLM decomposition is off or returns no valid label. Checked in this
-# order; a TODO with both cause and consequence cues walks forwards
-# ("effects"), the long-standing default.
+# keyword cues (German and English) for the causal
+# intent, used when the LLM gives no valid label
 _PRECONDITION_CUES = re.compile(
     r"voraussetzung|vorbedingung|bedingungen\s+(?:für|der|des)|"
     r"grundlagen?\s+(?:für|der|des)|(?:was|wodurch)\s+(?:machte|wurde|wurden|hat|haben|ließ)\s+(?:[\w.]+\s+){0,5}"
@@ -188,8 +147,8 @@ _EFFECT_CUES = re.compile(
 
 
 def causal_direction(text: str) -> str:
-    """Deterministic causal intent of a TODO: causes | preconditions |
-    effects | none."""
+    """Guess the causal intent of a TODO from
+    keywords: causes, preconditions, effects or none."""
     t = text or ""
     if _PRECONDITION_CUES.search(t):
         return "preconditions"
@@ -199,8 +158,8 @@ def causal_direction(text: str) -> str:
     return "causes" if cause else "none"
 
 
-# Generator: German verbs for the causal relation types and labels for the
-# TODO's causal intent (shared with the reasoning context)
+# German words for the relation types and causal
+# intents (shared with the reasoning context)
 _REL_DE = REL_DE
 _DIRECTION_DE = DIRECTION_DE
 MAX_HINT_LINKS = 8
@@ -264,58 +223,38 @@ class AgenticPipeline:
         self.vector_agent = vector_agent or VectorRetrieverAgent()
         self.use_llm_orchestration = use_llm_orchestration
         self.progress_callback = progress_callback
-        # chunk-probe third nominator (2026-09-11): pass through to the
-        # graph agent's per-TODO chains (eval A/B can disable it)
+        # chunk probe nominator (eval scripts can turn it off)
         self.chunk_probe = chunk_probe
-        # Fix 1 (2026-09-12): round-robin L2 chunk selection across TODOs —
-        # one TODO's chunk flood can no longer crowd out another's (a
-        # single-TODO query degenerates to the previous behavior)
+        # pick L2 chunks round robin across TODOs,
+        # so one TODO cannot crowd out the others
         self.l2_fair_select = l2_fair_select
-        # Fix 2 (2026-09-12): chunk-probe's hit children enter the child
-        # reflection pool (evidence-based recall repair at S2)
+        # add the probe's children to the child reflection pool
         self.probe_children = probe_children
-        # Fix 3 (2026-09-12): low-confidence seed arbitration trims to the
-        # cross-nominator consensus (precision-targeted, recall-neutral)
+        # on low confidence, trim the seeds to the ones the nominators agree on
         self.seed_trim = seed_trim
-        # 2026-10-04: the walk crosses causal links in the direction the
-        # TODO's causal intent asks (False = always forwards, the former
-        # behaviour — kept for A/B)
+        # walk causal links in the direction of the
+        # TODO's causal intent (False = always forward)
         self.intent_walk = intent_walk
-        # 2026-10-04: the traversed causal links go to the Generator as an
-        # UNCITABLE structuring hint. Off by default until tested; env
-        # CAUSAL_HINTS=1 switches it on for the server.
+        # send the walked causal links to the Generator as a
+        # hint (off by default, CAUSAL_HINTS=1 turns it on)
         if causal_hints is None:
             causal_hints = os.getenv("CAUSAL_HINTS", "").strip().lower() in (
                 "1", "true", "on", "yes")
         self.causal_hints = causal_hints
-        # 2026-10-11: the Generator reasons over the ontology structure of
-        # its chunks (theme → sub-theme → work → chunk, with the ontology's
-        # links among those themes). On by default; GRAPH_CONTEXT=0 restores
-        # the plain prompt (where the uncitable causal_hints block applies).
+        # give the Generator the ontology context of its
+        # chunks (on by default, GRAPH_CONTEXT=0 turns it off)
         if graph_context is None:
             graph_context = os.getenv("GRAPH_CONTEXT", "1").strip().lower() \
                 not in ("0", "false", "off", "no")
         self.graph_context = graph_context
-        # GRAPH_LANE=0 / graph_lane=False skips the whole Graph_Retriever
-        # (nominations, chunk probe, walk, reflection, Stage 5) and takes
-        # the alternate prior: the Layer-1 cosine top-k over the Descriptions
-        # (S0-decade-gated: a file-Year filter, no ontology). Layer 2, Tier 2
-        # and the Generator are unchanged. Since 2026-10-18 (user directive)
-        # the graph lane's picks are the prior on their own — no fusion.
+        # GRAPH_LANE=0 skips the Graph Retriever and
+        # uses the Layer-1 search as the prior instead
         if graph_lane is None:
             graph_lane = os.getenv("GRAPH_LANE", "1").strip().lower() \
                 not in ("0", "false", "off", "no")
         self.graph_lane = graph_lane
-        # 2026-11-09 (user directive; defaults on since that day):
-        # TIER2_TRIAGE=strict keeps the chunks Tier 2 scored >= 4 (floor 2
-        # at score 3) and rescues none; "rescue" is the 2026-10-11/-18
-        # triage (>= 3 + up to 3 probe / BM25 rescues). L2_FILE_CHUNK_CAP
-        # caps the Generator's chunks per file (0 = no cap).
-        # 2026-11-11 (user directive; default since that day):
-        # TIER2_TRIAGE=gated keeps the chunks scored 5, and a chunk scored 4
-        # or left unscored only when the retriever ranks it in its top
-        # TIER2_GATE_RANK (``_triage_gated``); "strict" is the 2026-11-09
-        # rule with the old fallback 4 for unscored chunks.
+        # Tier-2 triage mode: gated (default), strict or rescue.
+        # L2_FILE_CHUNK_CAP limits the chunks per file (0 = no cap).
         self.tier2_triage = os.getenv("TIER2_TRIAGE", "gated").strip() \
             .lower()
         if self.tier2_triage not in self.TIER2_TRIAGE_MODES:
@@ -323,21 +262,17 @@ class AgenticPipeline:
                              f"{', '.join(self.TIER2_TRIAGE_MODES)}")
         self.tier2_strict = self.tier2_triage == "strict"
         self.l2_file_cap = int(os.getenv("L2_FILE_CHUNK_CAP", "2") or 0)
-        # ORCH_SOURCE_TODOS=1 gives each work or account a question compares
-        # its own TODO (decompose)
+        # ORCH_SOURCE_TODOS=1: one TODO for each work the question compares
         self.source_todos = os.getenv("ORCH_SOURCE_TODOS", "1").strip() \
             .lower() in ("1", "true", "on", "yes")
-        # ORCH_TODO_DEPENDENCIES=1 (2026-11-09, user directive): the
-        # decomposition records which TODO needs another TODO's answer
-        # first (a bridge entity the question names only through the
-        # other), and the Generator's reasoning context says so
+        # ORCH_TODO_DEPENDENCIES=1: record which TODO
+        # needs the answer of another TODO first
         self.todo_dependencies = os.getenv("ORCH_TODO_DEPENDENCIES", "1") \
             .strip().lower() in ("1", "true", "on", "yes")
-        # user cancellation (UI Esc → /api/cancel): checked at every stage
-        # boundary; the threads only poll it — no mid-call interruption.
+        # set when the user cancels (Esc in the UI), checked between stages
         self._cancel_event = threading.Event()
 
-    # ---------------------------- cancellation ------------------------------ #
+    # ------ cancellation ------
     def cancel(self) -> None:
         """Request cancellation of the current run (idempotent)."""
         self._cancel_event.set()
@@ -351,7 +286,7 @@ class AgenticPipeline:
             self._emit({"type": "cancelled", "stage": stage})
             raise PipelineCancelled(f"cancelled at {stage or 'stage'}")
 
-    # ---------------------------- events ------------------------------ #
+    # ------ events ------
     def _emit(self, event: dict):
         event["ts"] = time.time()
         logger.debug("event: %s", event.get("type"))
@@ -367,12 +302,7 @@ class AgenticPipeline:
 
     @staticmethod
     def _graph_payload(graph_res) -> dict:
-        """Plain-JSON copy of a GraphRetrievalResult (dataclasses → dicts).
-
-        The raw dataclass would be stringified by the SSE layer's
-        ``json.dumps(default=str)`` and arrive in the UI as a Python repr
-        string — ``tr.graph.seeds`` etc. would silently never render.
-        """
+        """Convert a GraphRetrievalResult to plain JSON for the UI events."""
         from dataclasses import asdict, is_dataclass
 
         if is_dataclass(graph_res) and not isinstance(graph_res, type):
@@ -394,15 +324,11 @@ class AgenticPipeline:
         return "\n".join(lines)
 
     # ------------------------------------------------------------------ #
-    # Node 1 — Orchestrator: query decomposition
+    # Node 1: Orchestrator, query decomposition
     # ------------------------------------------------------------------ #
     @staticmethod
     def _dedupe_todos(todos: list[str], cap: int = 4) -> list[str]:
-        """Order-preserving dedup — the TODO list is the deterministic
-        assignment key for BOTH retriever agents and the UI (todo_items /
-        renderedKeys key on the raw string), so duplicates would collide
-        cards and mis-map status events. Duplicates are merged (first
-        occurrence wins) instead of spawning extra TODOs."""
+        """Remove duplicate TODOs and keep the order (at most cap)."""
         seen: set[str] = set()
         out: list[str] = []
         for t in todos:
@@ -414,24 +340,9 @@ class AgenticPipeline:
     def decompose(
         self, query: str, history: list[dict] | None = None
     ) -> QueryDecomposition:
-        """Event-based decomposition (per project directive 2026-10-04).
+        """Split the question into TODOs, one per event it asks about.
 
-        TODOs are spawned by the **distinct events** the query asks about —
-        NOT by its dates, periods or person names: time periods and authors
-        are already deterministic filters (decade / ``top_authors`` gates)
-        applied before any parent nominator sees the ontology, so splitting
-        on them would only duplicate retrieval. Each event's own time
-        period and names stay verbatim inside its TODO so those filters
-        still apply. One TODO per event, hard cap 4. A single-event
-        question stays single-TODO by construction. The returned list is
-        deduped (order-preserving) — it is the ONE source of TODOs for both
-        retriever agents and the Chat UI.
-
-        Per-source TODOs (``ORCH_SOURCE_TODOS``, 2026-11-09, user
-        directive): a question that asks how two or more works or accounts
-        present something — one event or not — gets one TODO per source.
-        On the v7_ext session run 20 of 26 such questions were one TODO, and
-        the Reflector then kept only the dominant source's sub-theme.
+        Dates and names do not split a TODO, they are used as filters instead.
         """
         source = getattr(self, "source_todos", False)
         split_by = ("persons or places" if source
@@ -520,8 +431,7 @@ class AgenticPipeline:
                 "Reply in German."
             )
             user = query
-            # follow-up awareness: recurrent questions in the same chat
-            # session are resolved against the prior turns (agent memory)
+            # use the earlier turns of the chat to resolve follow-up questions
             hist = self._history_context(history)
             if hist:
                 system += (
@@ -545,17 +455,12 @@ class AgenticPipeline:
                 res.causal_directions = [
                     labelled.get(t) or causal_direction(t) for t in res.todos
                 ]
-                # the SOLE name-extraction authority: the LLM's verbatim
-                # picks (never a regex); deduped, order-preserving
+                # person names come only from the LLM, just dedupe them
                 res.person_names = self._dedupe_names(res.person_names)
                 if res.todos:
                     return res
-        # deterministic fallback: without an LLM, events are only
-        # detectable as separately asked questions — one TODO per question
-        # (cap 4), otherwise the whole query is ONE TODO. Dates, names and
-        # conjunctions never split it (they are filters / one event).
-        # NO name extraction here (user directive: the orchestrator LLM
-        # alone extracts names) → no author filter in fallback mode.
+        # fallback without LLM: one TODO per question
+        # in the query (max 4), no name extraction
         todos = self._event_todos(query)
         todos = (self._dedupe_todos(todos) if len(todos) > 1
                  else [query.strip()])
@@ -567,9 +472,8 @@ class AgenticPipeline:
     @staticmethod
     def _normalize_dependencies(raw_todos: list[str], todos: list[str],
                                 deps: list) -> list[TodoDependency]:
-        """The LLM's dependencies renumbered from its raw TODO list to the
-        deduped one; out-of-range, self and cyclic entries dropped, one
-        entry per (todo, needs) pair."""
+        """Map the LLM's TODO dependencies to the
+        deduped TODO list and drop bad entries."""
         pos = {t: i + 1 for i, t in enumerate(todos)}
 
         def num(k: int) -> int | None:
@@ -600,8 +504,8 @@ class AgenticPipeline:
 
     @staticmethod
     def _direction_map(todos: list[str], labels: list[str]) -> dict[str, str]:
-        """TODO -> valid LLM causal label (first occurrence); empty when the
-        label list does not align with the TODO list."""
+        """Map each TODO to its LLM causal
+        label ({} if the lists do not match)."""
         out: dict[str, str] = {}
         if len(labels or []) != len(todos or []):
             return out
@@ -613,12 +517,8 @@ class AgenticPipeline:
 
     @staticmethod
     def _dedupe_names(names: list[str], cap: int = 4) -> list[str]:
-        """Order-preserving dedupe of LLM-extracted person names.
-
-        Blank/case-insensitive duplicates collapse to the first
-        occurrence; clamped to ``cap`` (a question naming more than four
-        persons is over the artifact budget anyway).
-        """
+        """Remove duplicate person names (ignoring
+        case), keep the order, at most cap."""
         seen: set[str] = set()
         out: list[str] = []
         for n in names or []:
@@ -636,13 +536,8 @@ class AgenticPipeline:
 
     @staticmethod
     def _event_todos(query: str) -> list[str]:
-        """Deterministic event split for the LLM-off fallback.
-
-        Without an LLM the only reliable event boundary is a separately
-        asked question: one TODO per question (order-preserving dedup),
-        clamped to [1, 4]. A single question stays ONE TODO — splitting on
-        years, names or "und" would cut artifacts of one event apart.
-        """
+        """Fallback split without LLM: one TODO per
+        question in the query (split at "?"), at most 4."""
         q = (query or "").strip()
         if not q:
             return [q]
@@ -652,13 +547,8 @@ class AgenticPipeline:
 
     @staticmethod
     def _query_complexity(query: str) -> int:
-        """Rough facet count for the LLM-off / fallback decomposition.
-
-        Heuristics over connectors and clause separators: each coordinating
-        conjunction / causal-contrast marker / question cluster hints at an
-        additional facet. Clamped to [1, 4] — mirrors the LLM prompt's
-        complexity rule without any LLM call.
-        """
+        """Rough count of the facets of a query
+        (1 to 4), based on connector words."""
         import re
 
         q = (query or "").strip()
@@ -685,24 +575,18 @@ class AgenticPipeline:
         return max(1, min(4, 1 + hints // 2))
 
     # ------------------------------------------------------------------ #
-    # Per-TODO retrieval: prior (graph picks / Layer-1 alternate) + C-RAG
+    # Per-TODO retrieval: prior, Layer 2 and Tier 2
     # ------------------------------------------------------------------ #
-    # The prior's soft-boost weight per file: the rank term 1 / (k + rank)
-    # that the dropped fusion gave a single lane (k = 60), so Layer 2's
-    # prior boost keeps its scale
+    # prior boost per file: 1 / (k + rank) with k = 60
     PRIOR_RRF_K = 60
 
     def _prior(self, todo: str, graph_res) -> tuple[list[str], dict, dict,
                                                     list[dict]]:
-        """The TODO's Layer-2 prior (2026-10-18, user directive; no fusion).
+        """Return the Layer-2 prior of a TODO.
 
-        The graph phase's final file picks (Stage 5, ordered by walk score)
-        are the prior. The Vector_Retriever's Layer 1 — exact cosine of the
-        TODO against all 3,337 Descriptions, S0-decade-gated, top
-        ``prior_top_k`` — is the ALTERNATE to the whole graph phase: used
-        when the graph lane is off (GRAPH_LANE=0) or picked no file for this
-        TODO, and computed only then. Returns (prior files, soft-boost
-        weights, prior info, Layer-1 hits — empty unless the alternate ran).
+        The prior is the file picks of the graph phase. If
+        the graph lane is off or picked nothing, the Layer-1
+        search over the descriptions is used instead.
         """
         k = self.vector_agent.prior_top_k
         picks = [r["filepath"] for r in (graph_res.ranked_files or [])
@@ -728,10 +612,7 @@ class AgenticPipeline:
         return files, weights, info, l1_hits
 
     def run_todo(self, todo: str, graph_res) -> dict:
-        """One elementary TODO: prior → Layer-2 → Tier-2 C-RAG + triage.
-
-        The prior is the graph phase's final file picks; Layer 1 runs only
-        as their alternate (``_prior``)."""
+        """Run one TODO: prior, Layer 2, then Tier 2 grading and triage."""
         t0 = time.perf_counter()
 
         # ---- prior: graph picks, or the Layer-1 alternate ---- #
@@ -784,12 +665,8 @@ class AgenticPipeline:
         t_t2 = time.perf_counter()
         chunks = self.reflector.score_tier2_chunks(todo, chunks)
         tier2_ms = round((time.perf_counter() - t_t2) * 1000, 1)
-        # no re-trigger (2026-10-11): keep what passed, rescue at most
-        # TIER2_PROBE_RESCUE low chunks the chunk probe also found or the
-        # BM25 lane ranked high (2026-10-18); TIER2_TRIAGE=strict keeps
-        # the chunks scored >= 4 instead (2026-11-09); TIER2_TRIAGE=gated
-        # (default since 2026-11-11) keeps the 5s and the retriever's
-        # top-ranked 4s and unscored chunks
+        # triage: keep the chunks that passed, based
+        # on the TIER2_TRIAGE mode (no new retrieval)
         chunks, triage = self._triage_chunks(
             chunks, getattr(graph_res, "probe_chunks", None) or {},
             strict=getattr(self, "tier2_triage", "rescue"),
@@ -812,32 +689,23 @@ class AgenticPipeline:
         }
 
     # ------------------------------------------------------------------ #
-    # Tier-2 triage (2026-10-11) — replaces the C-RAG re-trigger
+    # Tier-2 triage
     # ------------------------------------------------------------------ #
     TIER2_PROBE_RESCUE = 3
-    # 2026-10-18: a low chunk the Layer-2 BM25 lane ranked this high inside
-    # the prior is rescue-eligible too (raw-text lexical evidence — e.g. an
-    # incidental name the Reflector may still under-score)
+    # a low chunk that BM25 ranked this high can also be rescued
     TIER2_LEXICAL_RESCUE_RANK = 10
-    # strict triage (TIER2_TRIAGE=strict, 2026-11-09, user directive)
+    # strict mode: minimum score to keep a chunk
     TIER2_STRICT_MIN = 4
     TIER2_STRICT_FLOOR = 2
-    # gated triage (TIER2_TRIAGE=gated, 2026-11-11, user directive; the
-    # default): a chunk scored 4, or left unscored, is kept only when the
-    # retriever ranks it within this rank in one of its Layer-2 lanes (dense,
-    # BM25, summary) for the sub-question; 0 = only the 5s (+ the floor).
-    # Rank 2 was chosen on the five recorded v7_ext runs (replay, no LLM
-    # call): the four capable models' mean chunk recall held (0.888 →
-    # 0.889) while chunk P rose 0.07–0.16; ranks 1 / 3 / 5 and "5 only"
-    # traded recall for precision or the reverse. Tuned on the same 50
-    # questions.
+    # gated mode (default): a chunk scored 4 or unscored is kept
+    # only if a Layer-2 lane ranks it this high (0 = only the 5s)
     TIER2_TRIAGE_MODES = ("gated", "strict", "rescue")
     TIER2_GATE_RANK = int(os.getenv("TIER2_GATE_RANK", "2") or 0)
 
     @staticmethod
     def _as_fallback(chunks: list[dict]) -> list[dict]:
-        """The pre-2026-11-11 reading of an unscored chunk (``strict`` and
-        ``rescue`` modes): the optimistic fallback grade, passing."""
+        """Give unscored chunks the passing
+        fallback grade (strict and rescue modes)."""
         return [{**c, "quality": TIER2_FALLBACK_SCORE, "pass": True}
                 if c.get("unscored") else c for c in chunks]
 
@@ -854,19 +722,10 @@ class AgenticPipeline:
         cls, chunks: list[dict], probe_chunks: dict[str, int],
         strict: bool | str = False,
     ) -> tuple[list[dict], dict]:
-        """Keep every chunk scored >= 3 (``pass``); of the chunks scored
-        < 3, keep at most ``TIER2_PROBE_RESCUE`` that the Graph_Retriever's
-        chunk probe also found for this sub-question or that the Layer-2
-        BM25 lane ranked within its top ``TIER2_LEXICAL_RESCUE_RANK``
-        (2026-10-18) — best rank first, the probe winning ties — and drop
-        the rest, whether a minority or a majority scored low, and never by
-        re-running retrieval. ``probe_chunks`` maps "<ID>#<chunk_index>" to
-        the probe rank (1 = best).
+        """Triage the graded chunks by mode: gated, strict or rescue.
 
-        ``strict`` (2026-11-09, user directive; ``_triage_strict``) keeps
-        the chunks scored >= 4 instead and rescues none. ``strict`` may name
-        the mode: "gated" (2026-11-11, ``_triage_gated``), "strict" (= True)
-        or "rescue" (= False, this rule).
+        Rescue keeps the chunks scored >= 3 and rescues at most
+        TIER2_PROBE_RESCUE low chunks that the probe found or BM25 ranked high.
         """
         mode = strict if isinstance(strict, str) else (
             "strict" if strict else "rescue")
@@ -910,16 +769,8 @@ class AgenticPipeline:
 
     @classmethod
     def _triage_strict(cls, chunks: list[dict]) -> tuple[list[dict], dict]:
-        """Strict triage (``TIER2_TRIAGE=strict``, 2026-11-09): keep every
-        chunk scored >= ``TIER2_STRICT_MIN`` (4); when fewer are, top up to
-        ``TIER2_STRICT_FLOOR`` (2) with the best Layer-2-ranked chunks
-        scored 3; drop the rest and rescue none. A chunk without a score is
-        kept (the optimistic Tier-2 fallback; an ``unscored`` chunk gets the
-        fallback grade back, as before 2026-11-11). Replayed on the v7_ext
-        session run's scores: chunk P 0.145 → 0.410, chunk R 0.788 → 0.776,
-        file P 0.511 → 0.785 (on v7 with gpt-oss's scores only +0.05–0.09
-        P — the gain follows the scoring model's separation).
-        """
+        """Strict mode: keep chunks scored >= 4,
+        top up to 2 with the best 3s, no rescue."""
         chunks = cls._as_fallback(chunks)
 
         def score(c: dict) -> int:
@@ -941,22 +792,11 @@ class AgenticPipeline:
 
     @classmethod
     def _triage_gated(cls, chunks: list[dict]) -> tuple[list[dict], dict]:
-        """Gated triage (``TIER2_TRIAGE=gated``, 2026-11-11, user directive;
-        the default). Keep every chunk scored 5; keep a chunk scored 4, or
-        one the grader returned no verdict for (``unscored``), only when the
-        retriever ranks it within ``TIER2_GATE_RANK`` in one of its Layer-2
-        lanes; when fewer than ``TIER2_STRICT_FLOOR`` (2) are kept, top up
-        with the rest — 4s first, then unscored chunks, then 3s, each in
-        Layer-2 order; drop everything else and rescue none. No LLM call.
+        """Gated mode (default): keep the 5s, and keep 4s or
+        unscored chunks only if a Layer-2 lane ranks them high.
 
-        Why: non-gold chunks enter at grade 4 (P(gold | 5) 0.64–0.77, P(gold
-        | 4) 0.10–0.18 for the four capable models on v7_ext), and the
-        retriever ranks the gold chunks it hands Tier 2 at the top (median
-        BM25 rank 1, dense rank 2–3; kept non-gold 4–5s 5–7). Replayed on
-        the five recorded v7_ext runs (2 per document, 20 in all): chunk P
-        +0.07 to +0.16 for Qwen3.8-27B, gpt-oss-120b, GPT-6.1-Sol and
-        DeepSeek-V4.1-Flash at a mean chunk recall of 0.889 (0.888 before);
-        Phi-4-mini-instruct P 0.116 → 0.159, R 0.310 → 0.290.
+        If fewer than TIER2_STRICT_FLOOR are kept, top
+        up with the rest (4s, then unscored, then 3s).
         """
         def q(c: dict) -> int | None:
             v = c.get("quality")
@@ -994,7 +834,7 @@ class AgenticPipeline:
         }
 
     # ------------------------------------------------------------------ #
-    # Generator — final answer strictly from the raw chunks
+    # Generator: answers only from the raw chunks
     # ------------------------------------------------------------------ #
     _BEST_CHUNKS_K = 20
     NO_EVIDENCE_ANSWER = (
@@ -1008,25 +848,10 @@ class AgenticPipeline:
         cls, todo_results: list[dict], fair_select: bool = False,
         file_cap: int = 0,
     ) -> list[dict]:
-        """Dedup the best chunks across TODOs (quality, then score).
+        """Pick the best chunks across all TODOs, without duplicates.
 
-        fair_select=False (legacy): one global sort by (quality, score) —
-        a chunk-rich TODO can flood the 20-slot generator context and
-        crowd out other TODOs' gold chunks (measured 2026-09-12 on the
-        v5 eval: 38/220 gold files reachable at L1 but dropped here).
-
-        fair_select=True (Fix 1, 2026-09-12): ROUND-ROBIN interleave —
-        chunks are drawn one TODO at a time in decomposition order (1st
-        of each TODO, then 2nd, ...), each TODO's internal order stays
-        (quality, score)-sorted, and leftover slots fill globally by
-        (quality, score). Every TODO of the question stays answerable by
-        construction; a single-TODO query degenerates exactly to the
-        legacy behavior.
-
-        file_cap > 0 (``L2_FILE_CHUNK_CAP``, 2026-11-09): at most that many
-        chunks per file — a file's later chunks give way to other files'
-        (on the v7_ext session run with the strict triage and a cap of 2:
-        chunk P 0.410 → 0.529 at unchanged recall).
+        With fair_select the chunks are taken round robin,
+        one TODO at a time, so every TODO gets a share.
         """
         k = cls._BEST_CHUNKS_K
         per_file: dict[str, int] = {}
@@ -1084,18 +909,14 @@ class AgenticPipeline:
 
     @staticmethod
     def traversed_causal_links(graph_results) -> list[dict]:
-        """Causal links each TODO's walk crossed (deduped, in TODO order).
-
-        Source/target keep the link's cause -> effect direction; ``walked``
-        says which way the walk crossed it; the decade fields describe the
-        two themes' shared timeline.
-        """
+        """Return the causal links the walk
+        crossed, per TODO, without duplicates."""
         out: list[dict] = []
         seen: set[tuple] = set()
         for gr in graph_results or []:
             walk = getattr(gr, "walk", None)
             for e in (getattr(walk, "trajectory", None) or []):
-                # v4 RELATES_TO is an association, not a causal link
+                # RELATES_TO is not a causal link
                 if e.get("rel") in ("HAS_SUBTHEME", "RELATES_TO"):
                     continue
                 key = (e["source"], e["rel"], e["target"])
@@ -1124,8 +945,8 @@ class AgenticPipeline:
 
     @classmethod
     def causal_hint_block(cls, causal_links: list[dict] | None) -> str:
-        """German, explicitly uncitable hint listing the traversed links per
-        TODO with the asked direction and the shared decade timeline."""
+        """Build the German hint block that
+        lists the walked links (not citable)."""
         links = list(causal_links or [])[:MAX_HINT_LINKS]
         if not links:
             return ""
@@ -1144,10 +965,8 @@ class AgenticPipeline:
                 f"«{l['target_de']}» ({cls._decade_note(l)})")
         return "\n".join(lines)
 
-    # the Generator with the reasoning context (2026-11-04): the question,
-    # the conversation, the relations among the chunks' meta-themes
-    # (built per question) and the rules go to the system prompt; the
-    # sub-questions with their grouped, labelled chunks to the user prompt
+    # Generator prompt: the question, history, theme links and rules go to the
+    # system prompt, the sub-questions with their chunks go to the user prompt
     _GEN_ROLE = (
         "You are a professional German historian. Your answers are grounded "
         "entirely in the chunks given below, which were retrieved from a "
@@ -1188,10 +1007,8 @@ class AgenticPipeline:
         "Answer in German, with scholarly precision and historical context."
     )
 
-    GENERATOR_CHUNK_CHARS = 1800   # floor per excerpt (the fixed cap until 2026-11-08)
-    # chunk text of the whole prompt (2026-11-08): the median Generator
-    # input of the v7 runs (47-64k chars over 20 chunks) fits; 0 = the
-    # fixed 1,800-char cap per chunk
+    GENERATOR_CHUNK_CHARS = 1800   # minimum chars per chunk
+    # total chunk text in the prompt (chars), 0 = fixed 1800 chars per chunk
     GENERATOR_CONTEXT_CHARS = int(os.getenv("GENERATOR_CONTEXT_CHARS",
                                             "60000"))
     GENERATOR_CTX_FRACTION = 0.5
@@ -1199,9 +1016,8 @@ class AgenticPipeline:
     GENERATOR_CHARS_PER_TOKEN = 3.0   # conservative for German (~3.8)
 
     def _excerpt_budget(self, n: int) -> int:
-        """Chunk-text budget (chars) of the prompt: GENERATOR_CONTEXT_CHARS,
-        at most half the strong model's context window minus the rules and
-        the reply, never below the 1,800-char floor per chunk."""
+        """Total chars for the chunk texts,
+        limited by the model's context window."""
         total = self.GENERATOR_CONTEXT_CHARS
         llm = getattr(self, "llm", None)
         if llm is not None:
@@ -1218,17 +1034,11 @@ class AgenticPipeline:
         return max(total, n * self.GENERATOR_CHUNK_CHARS)
 
     def _excerpts(self, best: list[dict], query: str) -> list[str]:
-        """The chunks' texts for the prompt (2026-11-08; was: each chunk's
-        best windows within a fixed 1,800 chars, so a long chunk lost its
-        evidence however short the others were). The chunks share one
-        budget (``_excerpt_budget``) by water-filling: a chunk within its
-        fair share is shown whole and leaves the rest to the longer ones;
-        an over-budget chunk is shown by its windows that share the most
-        terms with the question. On the stored v7 runs this shows 0.88-0.94
-        of the gold quotes in the delivered chunks (fixed cap: 0.72-0.74);
-        ranking windows by the sub-question too, or by term rarity, moved
-        that by at most 0.04 either way. Each chunk keeps its budget as
-        ``excerpt_chars`` (the citations carry it into the captures)."""
+        """Return the chunk texts for the prompt within the shared budget.
+
+        Short chunks are shown whole. A long chunk is cut to the
+        windows that share the most words with the question.
+        """
         from retrieval.text_windows import best_windows, share_budget
 
         texts = [c.get("text_chunk") or "" for c in best]
@@ -1248,13 +1058,7 @@ class AgenticPipeline:
         causal_links: list[dict] | None = None,
         reasoning: ReasoningContext | None = None,
     ) -> tuple[str, str]:
-        """System + user prompt. With ``reasoning`` (default) the system
-        prompt holds the question, the conversation, the relations among the
-        chunks' meta-themes and the rules, and the user prompt the
-        sub-questions with their grouped, labelled chunks (``best`` is then
-        unused: the context already holds the chunks, in citation order);
-        without it the plain prompt (plus the uncitable ``causal_links``
-        hint when given)."""
+        """Build the system and user prompt for the Generator."""
         if reasoning:
             system = f"{self._GEN_ROLE}\n\nThe question to answer:\n«{query}»"
             hist = self._history_context(history,
@@ -1302,9 +1106,8 @@ class AgenticPipeline:
             f"{hint_txt}"
             f"Textauszüge:\n{context}"
         )
-        # agent memory: the same chat session's earlier turns resolve
-        # follow-up phrasing (pronouns, ellipses) — the chunks stay the
-        # sole evidence base; the history only disambiguates the question
+        # use the chat history only to understand follow-up
+        # questions, the chunks stay the only evidence
         hist = self._history_context(history)
         if hist:
             system += (
@@ -1332,8 +1135,7 @@ class AgenticPipeline:
                 reasoning = build_reasoning_context(
                     todo_results, best, self.store.snapshot(),
                     excerpt=lambda c: shown[id(c)])
-                # [n] follows the context's display order (sub-question,
-                # meta-theme, concept, work, rank)
+                # [n] follows the order of the chunks in the context
                 best = [best[i] for i in reasoning.order]
                 for c, a in zip(best, reasoning.anchors):
                     c["graph_anchor"] = a
@@ -1349,24 +1151,10 @@ class AgenticPipeline:
         stream: bool = False,
         causal_links: list[dict] | None = None,
     ) -> dict:
-        """Generator — answers strictly from the raw chunks with [n] cites.
+        """Generator: answer only from the raw chunks, with [n] citations.
 
-        With ``graph_context`` on (2026-10-11, default; layout 2026-11-04)
-        the prompt frames the chosen chunks by their themes — per
-        sub-question each chunk under its meta-theme, concept (the
-        sub-theme, with its definition, time period, authors, genres and
-        topics/events) and work, labelled «meta-theme» › «concept» — and
-        gives the parent links between the chunk-holding meta-themes with
-        their meaning, direction and rationale, so the answer connects the
-        evidence the way the themes are connected. The chunks are then
-        numbered (and cited) in that display order. Otherwise
-        ``causal_links`` (the traversed causal links, see
-        ``traversed_causal_links``) are added as an uncitable structuring
-        hint; None/empty = the plain prompt.
-
-        With ``stream=True`` a live ``answer_token`` event is emitted per
-        token chunk (the chat UI streams the answer instead of dumping it
-        all-at-once); the full text is still assembled for the final result.
+        With graph_context the chunks are grouped by sub-question
+        and theme, and the links between the themes are added.
         """
         llm = self.llm
         best = self._best_chunks(
@@ -1374,8 +1162,7 @@ class AgenticPipeline:
             file_cap=getattr(self, "l2_file_cap", 0),
         )
         if not best:
-            # every chunk was dropped at Tier 2 (2026-10-11): no evidence,
-            # so no generation — the Generator answers only from chunks
+            # every chunk was dropped at Tier 2: no evidence, so no answer
             answer = self.NO_EVIDENCE_ANSWER
             if stream:
                 self._emit({"type": "answer_start"})
@@ -1383,8 +1170,8 @@ class AgenticPipeline:
             return {"answer": answer, "citations": []}
         best, reasoning = self.prepare_evidence(query, todo_results)
         if stream:
-            # the [n] numbering is fixed now: send it ahead of the answer so
-            # every citation in the live stream can show its source
+            # send the citation list before the answer
+            # so the live stream can show sources
             self._emit({"type": "citations", "citations": [
                 {k: c.get(k) for k in ("id", "title", "year", "author",
                                        "chunk_index", "text_chunk")}
@@ -1421,19 +1208,10 @@ class AgenticPipeline:
         return {"answer": answer, "citations": best}
 
     # ------------------------------------------------------------------ #
-    # Full run — Orchestrates the complete multi-agent workflow.
-    #
-    # Latency-critical structure (minimum-latency requirement):
-    #   1. decompose (1 LLM call)
-    #   2. BATCHED graph phase: all TODOs' nominations+arbitration in
-    #      parallel threads → ONE batched AGA PPR projection for every
-    #      TODO's walk → child reflections in parallel (the ~30 s GDS
-    #      session cost is paid once per query, not once per TODO)
-    #   3. LangGraph fan-out: per-TODO nodes run concurrently — each takes
-    #      the graph picks as its prior (Layer 1 only as the alternate),
-    #      runs Layer-2 hybrid + cross-encoder and Tier-2 C-RAG (no
-    #      re-trigger; probe rescue of low chunks)
-    #   4. Generator over the best chunks across TODOs
+    # Full run of the pipeline:
+    # 1. split the question into TODOs
+    # 2. run the chain of each TODO in parallel (graph, prior, Layer 2, Tier 2)
+    # 3. generate the answer from the best chunks
     # ------------------------------------------------------------------ #
     def run(
         self, query: str, use_langgraph: bool = True,
@@ -1445,10 +1223,10 @@ class AgenticPipeline:
         import concurrent.futures as cf
 
         t_start = time.perf_counter()
-        self._cancel_event.clear()   # fresh run — a stale cancel must not leak
+        self._cancel_event.clear()   # new run, clear an old cancel
         self._emit({"type": "query", "query": query})
 
-        # 1) decomposition (follow-up-aware through the session history)
+        # 1) split the question (uses the chat history)
         self._check_cancelled("decompose")
         t0 = time.perf_counter()
         self._stage("decompose")
@@ -1458,11 +1236,7 @@ class AgenticPipeline:
         dmap = self._direction_map(decomp.todos, decomp.causal_directions)
         directions = [dmap.get(t) or causal_direction(t) for t in todos]
         decomp.causal_directions = directions
-        # Invariant: every downstream consumer (Graph_Retriever via
-        # prepare_batch / retrieve_todo, Vector_Retriever via the LangGraph
-        # fan-out, and
-        # the todos_created SSE event) receives EXACTLY this list — no
-        # agent generates or drops TODOs on its own.
+        # every agent and the UI get exactly this TODO list
         self._emit(
             {"type": "todos_created",
              "todos": todos,
@@ -1470,18 +1244,8 @@ class AgenticPipeline:
              "decompose_ms": round((time.perf_counter() - t0) * 1000, 1)}
         )
 
-        # 2) one chain per TODO, the chains overlapping (2026-10-19, user
-        #    directive): the TODO's graph phase → prior → Layer 2 → Tier 2
-        #    + triage. A TODO's hybrid search starts as soon as its own
-        #    graph picks are ready, never waiting on another TODO's graph
-        #    phase. The orchestrator's LLM-extracted person names gate the
-        #    graph traversal as an additional Tier-1 filter (top_authors
-        #    node property), exactly like the decade filter: only parents
-        #    whose `top_authors` mention a query name reach the
-        #    nomination/reflection stages, and non-matching walk masses are
-        #    zeroed after the walk. (Name extraction is the orchestrator's
-        #    SOLE authority — deterministic fallback mode applies no author
-        #    filter.)
+        # 2) one chain per TODO (graph phase, prior,
+        # Layer 2, Tier 2), the chains run in parallel
         self._check_cancelled("todo_fanout")
         batch = None
         if self.graph_lane:
@@ -1507,9 +1271,8 @@ class AgenticPipeline:
                   else self._no_graph_result(todo, directions[i]))
             graph_results[i] = gr
             graph_ms = round((time.perf_counter() - t_g) * 1000, 1)
-            # live: the TODO's traversed ontology path (seeds, masses,
-            # reflected children, ranked files) as soon as ITS graph phase
-            # completes — the other TODOs' chains keep running
+            # live update: send the TODO's ontology
+            # path as soon as its graph phase is done
             self._emit({"type": "todo_status", "todo": todo,
                         "status": "graph_done", "graph_ms": graph_ms})
             self._emit({"type": "graph_done", "todo": todo,
@@ -1526,9 +1289,7 @@ class AgenticPipeline:
             self._check_cancelled("todo_chain")
             return self.run_todo(todo, gr)
 
-        # 3) the fan-out (LangGraph super-step, or a thread pool); the join
-        #    is the evidence-set construction below — the only step that
-        #    needs every TODO's chunks
+        # 3) fan out (LangGraph or a thread pool), then join all chunks
         if use_langgraph and len(todos) > 0:
             todo_results = self._run_langgraph(todos, chain)
         else:
@@ -1545,9 +1306,7 @@ class AgenticPipeline:
                          "stage_ms": res.get("stage_ms", {})}
                     )
             todo_results.sort(key=lambda r: todos.index(r["todo"]))
-        # TODO dependencies (ORCH_TODO_DEPENDENCIES): a dependent TODO's
-        # result names the sub-question whose answer it needs, for the
-        # Generator's reasoning context
+        # TODO dependencies: tell the Generator which sub-question a TODO needs
         by_todo = {r.get("todo"): r for r in todo_results}
         for d in getattr(decomp, "dependencies", None) or []:
             if max(d.todo, d.needs) <= len(todos) and todos[d.todo - 1] in by_todo:
@@ -1567,8 +1326,8 @@ class AgenticPipeline:
             }
             gen = {"answer": "", "citations": []}
         else:
-            # 4) generation over the union of the best chunks — streamed live
-            #    (answer_token events) whenever a progress callback is wired
+            # 4) generate the answer from the best
+            # chunks, streamed live if possible
             self._check_cancelled("generation")
             t0 = time.perf_counter()
             self._stage("generation",
@@ -1591,12 +1350,9 @@ class AgenticPipeline:
             "todo_results": todo_results,
             "answer": gen["answer"],
             "citations": gen["citations"],
-            # author-filter audit (2026-09-11): the names that gated the
-            # graph traversal (empty list = no filter applied)
+            # names used by the author filter ([] = no filter)
             "person_names": list(decomp.person_names or []),
-            # causal steering audit (2026-10-04): per-TODO intent, the
-            # causal links the walk crossed, whether they reached the
-            # Generator as a hint
+            # causal intent per TODO and the causal links the walk crossed
             "causal_directions": directions,
             "causal_links": causal_links,
             "causal_hints": bool(self.causal_hints),
@@ -1607,10 +1363,8 @@ class AgenticPipeline:
 
     @staticmethod
     def _no_graph_result(todo: str, direction: str = "none"):
-        """Empty Graph_Retriever result for GRAPH_LANE=0 (the Layer-1
-        alternate): no seeds, walk, children, files or probe chunks — only
-        the TODO's S0 decade buckets (deterministic regex), which gate
-        Layer 1."""
+        """Empty graph result for GRAPH_LANE=0,
+        with only the decade buckets of the TODO."""
         from agents.graph_retriever_agent import (
             GraphRetrievalResult, extract_decades,
         )
@@ -1633,17 +1387,7 @@ class AgenticPipeline:
     # LangGraph wiring
     # ------------------------------------------------------------------ #
     def _run_langgraph(self, todos: list[str], chain) -> list[dict]:
-        """Fan out the per-TODO chains through a StateGraph.
-
-        Latency-critical design: each TODO gets its OWN graph node
-        (``run_todo_0..n``) — LangGraph executes all pending nodes of one
-        super-step **concurrently**. Each node runs the TODO's whole chain
-        (``chain(i)``: its graph phase, then the graph picks as the prior —
-        Layer 1 only as the alternate — Layer 2 and the Tier-2 C-RAG
-        triage; no retrieval is re-triggered), so no TODO waits on another
-        before the join. The ``todo_results`` channel uses a list-reducer so
-        the parallel nodes merge their outputs without races.
-        """
+        """Run the TODO chains as parallel nodes of a LangGraph StateGraph."""
         from langgraph.graph import END, START, StateGraph
 
         def make_node(i: int):

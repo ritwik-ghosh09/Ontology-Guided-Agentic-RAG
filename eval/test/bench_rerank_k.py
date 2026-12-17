@@ -1,26 +1,7 @@
-"""rerank_k benchmark for the local jina-reranker-v2 (2026-10-09).
+"""rerank_k benchmark for the local jina-reranker-v2.
 
-How many RRF-fused Layer-2 candidates should the local cross-encoder see?
-More candidates can surface better chunks but cost CPU on every Layer-2
-call. For ~20 real sub-questions (the 12 causal-probe TODOs of
-``results/ab_causal_hints/runs.jsonl`` + 8 eval questions with gold files),
-the hybrid dense+BM42 RRF top-100 is fetched once per question, and for each
-k in K the first k candidates are reranked locally:
-
-- latency     wall time per rerank call, single-threaded and with 4 TODOs
-              reranking at once (the pipeline's LangGraph fan-out)
-- overlap@20  |top-20(k) ∩ top-20(k=100)| / 20 (k = 100 is the reference)
-- gold hits   distinct gold files among the top-20 chunks (eval rows)
-
-Rule (plan §4): the smallest k with mean overlap@20 >= 0.9 and total gold
-hits >= those of k = 100 minus 1, provided its p90 latency with 4
-concurrent calls is <= 3 s; otherwise the largest k within that latency.
-If no k fits the latency budget at all (CPU-bound host), the smallest k
-that meets the quality bar is taken and the budget is reported as
-infeasible.
-
-Run:  .venv/bin/python eval/test/bench_rerank_k.py
-Out:  eval/test/results/bench_rerank_k.json
+How many fused Layer-2 candidates should the cross-encoder
+see? More candidates can find better chunks but cost CPU time.
 """
 
 from __future__ import annotations

@@ -1,30 +1,10 @@
-"""Layer 1 as files of the repository, so that no Qdrant Cloud access is needed.
+"""Layer 1 stored as files in the repository,
+so no Qdrant Cloud access is needed.
 
-Layer 1 is what the chat reads from the Qdrant collections
+The descriptions and metatheme_concepts collections are kept
+in data/layer1/ as gzipped JSON lines plus a config file.
 
-  descriptions        one jina-embeddings-v3 vector per corpus file (3,337)
-  metatheme_concepts  the concept vectors of the ontology (243; dense, dense_de)
-
-Both are stored in data/layer1/:
-
-  <collection>.points.jsonl.gz   one JSON line per point: id, named vectors,
-                                 payload
-  <collection>.config.json       point count, vector parameters, HNSW config,
-                                 payload indexes
-
-  python docker/layer1.py export [--out data/layer1]
-      maintainer: read-only scroll of the collections at QDRANT_URL (the
-      Qdrant Cloud cluster of the evaluation runs) into the files
-  python docker/layer1.py load [--url URL] [--force]
-      create the collections at URL (default L2_QDRANT_URL, else
-      http://127.0.0.1:6343) from the files; complete ones are skipped
-
-docker/build_layer2.py runs the load step on first start, and
-docker-compose.yml points the chat's QDRANT_URL at that Qdrant. A copy loaded
-from these files answers like the Cloud collections: on 2026-12-17, 45 of 45
-top-20 searches had the same ids in the same order (score differences up to
-1.2e-7), and concept_scores() and description_matrix() returned the same
-values.
+export: read them from a Qdrant. load: create them in a Qdrant.
 """
 
 from __future__ import annotations
@@ -60,8 +40,8 @@ def is_complete(client, name: str, src: Path = DATA_DIR) -> bool:
 
 def export(client, out: Path = DATA_DIR, names=COLLECTIONS,
            log: Callable[[str], None] = _print) -> None:
-    """Scroll every point of ``names`` (vectors + payload) into ``out``.
-    Only reads from the source Qdrant."""
+    """Read every point of the collections (vectors
+    and payload) into out. Only reads from the source."""
     out.mkdir(parents=True, exist_ok=True)
     for name in names:
         t0 = time.time()

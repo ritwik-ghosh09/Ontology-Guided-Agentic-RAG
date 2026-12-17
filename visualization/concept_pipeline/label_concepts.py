@@ -1,25 +1,7 @@
-"""Stage 6 (v2): self-consistent labeling with validation.
+"""Stage 6: label each cluster with the LLM and check the labels.
 
-For every accepted cluster in ``concepts.json`` (v2):
-
-1. c-TF-IDF keyphrases: concatenated member
-   descriptions, German stoplist, uni+bigrams, top 12 — also reused as node
-   keyphrases. Amended (data-driven): runs on template-stripped descriptions
-   (see run()), else template openers dominate the keyphrases.
-2. k=3 label samples from ``deepseekv4`` at temperature 0.5; the prompt
-   (domain ontologist, genus-level concept subsuming every member) carries the
-   c-TF-IDF keyphrases and the 8 representative passages. Samples run fully concurrent through the §9 LLM worker pool.
-3. Validation per sample: StructuredResponse schema + English-dominance
-   language check (ASCII ratio + function-word/suffix hits — catches German
-   compounds such as ``Zeitungsthema``/``Zeitungsausgabe``); ≤2 retries per failed
-   sample, inside the task.
-4. Candidate pool: all validated sampled concepts + their alternatives +
-   top-3 c-TF-IDF phrases → whitening-aware ``embed_phrases`` → select by
-   cosine to the (whitened) cluster centroid. ``subsumption_mean`` /
-   ``subsumption_min`` are recorded as secondary statistics in the
-   baseline-relative (whitened, b₀ ≈ 0) space — never a gate here.
-5. Output: ``out/labeled_concepts.json`` (v2), including all raw samples
-   (auditability per §9.1).
+Each cluster gets c-TF-IDF keyphrases and several LLM label
+samples; the label closest to the cluster centroid is picked.
 """
 
 from __future__ import annotations
@@ -54,10 +36,9 @@ LABEL_TEMPERATURE = 0.5
 MAX_VALIDATION_RETRIES = 2
 KEYPHRASE_CANDIDATES = 3
 MAX_CONCEPT_WORDS = 8          # lenient bound for the 1-4-word instruction
-TRANSPORT_ATTEMPTS = 4         # §9.1 max attempts per call (for budget guard)
+TRANSPORT_ATTEMPTS = 4         # max attempts per call (for the budget guard)
 
-# Minimal German + Latin-ish stopword set for c-TF-IDF (corpus is historical
-# German). Kept local so this file has no dependency on spaCy/NLTK models.
+# small German and Latin stopword list for c-TF-IDF (no spaCy or NLTK needed)
 _STOPWORDS = {
     "der", "die", "das", "und", "in", "im", "zu", "den", "von", "mit", "auf",
     "ein", "eine", "einen", "einem", "einer", "eines", "ist", "sich", "des",
@@ -90,18 +71,13 @@ _GERMAN_SUFFIXES = ("heit", "keit", "schaft", "tum", "isch", "ische",
                     "ischen", "ischer", "isches", "ischem", "liche",
                     "lichem", "lichen", "licher", "liches", "lich",
                     "sch", "sche")
-# English words that contain the German compound morpheme "ung" by accident.
+# English words that contain "ung" by chance
 _UNG_WHITELIST = {"young", "sung", "rung", "flung", "clung", "stung", "swung"}
 
 
 def _language_check(text: str) -> tuple[bool, str]:
-    """English-dominance heuristic: umlaut/ASCII ratio + function-word/suffix hits.
-
-    German labels fail on umlauts/ß, German function words, or German
-    derivational/inflectional suffixes — including the compound morpheme
-    ``-ung-`` which catches pure-ASCII compounds such as ``Zeitungsthema`` /
-    ``Zeitungsausgabe``.
-    """
+    """Check that a label is English (no umlauts,
+    German function words or German suffixes)."""
     if not text or not any(c.isalpha() for c in text):
         return False, "no letters"
     if any(c in "äöüÄÖÜß" for c in text):
@@ -123,14 +99,10 @@ def _language_check(text: str) -> tuple[bool, str]:
 
 
 # --------------------------------------------------------------------------- #
-# c-TF-IDF (input: template-stripped descriptions — see run())
+# c-TF-IDF (input: descriptions without the template words, see run())
 # --------------------------------------------------------------------------- #
 def _stripped_description(row: dict) -> str:
-    """Recover Stage 1's template-stripped description from the fused v2 text.
-
-    ``text`` is ``"<stripped description> | Themen: <topics>"`` (or, when the
-    stripped description is empty, ``"Themen: <topics>"``).
-    """
+    """Get the template-stripped description back from the fused v2 text."""
     t = row.get("text", "")
     if " | Themen: " in t:
         return t.split(" | Themen: ", 1)[0]
@@ -140,10 +112,8 @@ def _stripped_description(row: dict) -> str:
 
 
 def _c_tfidf_keyphrases(cluster_docs: dict[int, str]) -> dict[int, list[str]]:
-    """Rank top keyphrases per cluster via class-based TF-IDF.
-
-    Each cluster is one 'class document'. Returns ``cluster_id -> [phrase,...]``.
-    """
+    """Top keyphrases per cluster with class-based
+    TF-IDF: cluster_id -> [phrase, ...]."""
     from sklearn.feature_extraction.text import CountVectorizer
     import numpy as _np
 
@@ -194,7 +164,8 @@ _SYSTEM = (
 
 
 def _label_sample_task(pool, model: str, user_prompt: str, sample_index: int) -> dict:
-    """One sample slot: LLM call + schema/language validation, ≤2 retries."""
+    """One label sample: LLM call plus schema
+    and language check, up to 2 retries."""
     ConceptLabel = _concept_label_model()
     rec = {"sample_index": sample_index, "valid": False, "attempts": 0,
            "concept": None, "definition": None, "alternatives": [],
@@ -240,18 +211,11 @@ def _label_sample_task(pool, model: str, user_prompt: str, sample_index: int) ->
 # --------------------------------------------------------------------------- #
 def _select_label(cand: dict, samples: list[dict], keyphrases: list[str],
                   rep_vecs: np.ndarray) -> dict:
-    """Embed the candidate pool, select by centroid cosine, bookkeep provenance.
+    """Embed the candidate labels and pick
+    the one closest to the cluster centroid.
 
-    Amended (data-driven): the primary label is restricted to LLM-generated
-    candidates (validated concepts + alternatives). Top-3 c-TF-IDF keyphrases
-    are still embedded and logged (subsumption stats + auditability) and remain
-    the fallback when a cluster has no valid LLM sample, but they may no longer
-    win the selection: on this German corpus centroid cosine systematically
-    prefers surface keyphrases, which promoted 13/70 keyphrases to concept —
-    8 of them German (against the English-only label rule) and 5 bare
-    proper nouns — contradicting the prompt's "genuine generalization, not a
-    surface keyword" instruction. A valid English LLM generalization existed
-    for every one of those clusters.
+    Only LLM labels can win; keyphrases are
+    the fallback when no LLM sample is valid.
     """
     valid = [s for s in samples if s["valid"]]
     by_index = {s["sample_index"]: s for s in valid}
@@ -271,7 +235,7 @@ def _select_label(cand: dict, samples: list[dict], keyphrases: list[str],
         for a in s["alternatives"]:
             add(llm_entries, a,
                 {"kind": "sample_alternative", "sample_index": s["sample_index"]})
-    # Keyphrases: embedded for stats/audit and as zero-LLM fallback only.
+    # keyphrases: embedded for stats and as a fallback without LLM
     kp_entries: list[tuple[str, dict]] = []
     for kp in keyphrases[:KEYPHRASE_CANDIDATES]:
         add(kp_entries, kp, {"kind": "keyphrase"})
@@ -292,8 +256,8 @@ def _select_label(cand: dict, samples: list[dict], keyphrases: list[str],
     cos_centroid = vecs @ centroid
     if llm_entries:
         eligible = range(len(llm_entries))
-    else:  # no valid LLM sample -> keyphrase fallback wins among keyphrases
-        # (prefer English-passing keyphrases to keep the English-only invariant)
+    else:  # no valid LLM sample -> keyphrase fallback
+        # (prefer English keyphrases)
         logger.warning("cluster %d: no valid label sample — keyphrase fallback",
                        cand["cluster_id"])
         kp_range = list(range(len(llm_entries), len(entries)))
@@ -345,12 +309,8 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> list[dict]:
                 "planned calls ≤ %d", len(candidates), K_SAMPLES,
                 LABEL_TEMPERATURE, workers, planned_calls)
 
-    # c-TF-IDF over concatenated member descriptions (dedup-expanded).
-    # Amended (data-driven): template-stripped descriptions — with the raw
-    # opener-bearing texts, 63/70 clusters carried template words ("werk",
-    # "ausgabe", ...) in their top-12 keyphrases and 37/70 even in the top-3
-    # that feed the candidate pool; stripping (Stage 1's fused-text head)
-    # removes the template pathology from prompts and candidate pools.
+    # c-TF-IDF over the member descriptions without
+    # template words (they flooded the keyphrases)
     cluster_docs: dict[int, str] = {}
     for cand in candidates:
         texts = [_stripped_description(cache.rows[pid_to_idx[p]])
@@ -358,7 +318,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> list[dict]:
         cluster_docs[cand["cluster_id"]] = " ".join(t for t in texts if t)
     keyphrases_by_cluster = _c_tfidf_keyphrases(cluster_docs)
 
-    # One task per (cluster, sample slot); order-independent collection.
+    # one task per (cluster, sample slot)
     tasks, task_keys = [], []
     for cand in candidates:
         cid = cand["cluster_id"]

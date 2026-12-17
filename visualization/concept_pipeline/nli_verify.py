@@ -1,46 +1,7 @@
-"""Stage 7 (v2): NLI-based subsumption verification — the primary quality gate.
+"""Stage 7: NLI check that the members of a cluster fit its label.
 
-Zero-shot entailment with ``MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7``
-(compatible with the pinned ``transformers==4.44.2``; one-time ~1.1 GB
-download; CPU batch inference). The spec's originally named model
-(``...-xnli-mnli-anli``) does not exist on the Hub; this is the same
-mDeBERTa-v3-base multilingual NLI model trained on XNLI+MNLI+ANLI+LingNLI
-(amendment recorded in Enhanced-Ontology.md). Per member: premise = member description
-(German), hypothesis = ``"Dieser Text beschreibt ein Werk über <concept_de>."``
-(Stage 6b German equivalent; English ``concept`` fallback when empty) → 3-way
-softmax → ``p_ent``.
-
-**Hypothesis amendment (2026-08-27):** member descriptions are all *descriptions
-of works* ("Das Werk ist…/Der Bericht…"), so the is-about template
-``"Dieser Text handelt von …"`` under-entails genre/document-type clusters.
-``"Dieser Text beschreibt ein Werk über …"`` was A/B-tested: it lifts genre
-clusters (e.g. 0.12→0.54) with **zero regressions** on 14 topical clusters
-(several improve), mean rate 0.65 vs 0.51. Embedding ``alternatives_de`` in the
-hypothesis did NOT help and was dropped.
-
-Gate (spec): accept if ``nli_entailment_rate >= 0.80`` (share of members with
-``p_ent > 0.5``).
-
-- rate >= 0.80 → accept; failing minority (<=20%) excluded with provenance
-  (``excluded_point_ids`` + reasons); stats recomputed.
-- rate <  0.80 → **one relabel retry** (LLM, failing members shown as
-  counter-examples, structured EN+DE label in one call) → re-test all members.
-  Re-test >= 0.80 → ``accepted_relabel`` (a bad label was fixed, adopt it).
-
-**Hybrid no-drop amendment (user decision, 2026-08-27):** a cluster still below
-the gate after relabel (or whose relabel failed) is **kept, not dropped** —
-status ``kept_flagged``. Coherence proved unable to distinguish bad clusters from
-diverse-but-legitimate genre digests (several negative-``coherence_min`` clusters
-pass NLI), so no coherence-based drop is applied. ``nli_entailment_rate`` is
-retained as a quality property for downstream filtering/review.
-
-Output: ``out/nli_report.json`` — the authoritative Stage 7 artifact. Join
-contract for Stages 8–9: effective members = ``member_point_ids`` minus
-``excluded_point_ids``; effective label = ``relabel`` block when
-``status == "accepted_relabel"``; ``kept_flagged`` clusters are retained (all
-members) and may be weighted/filtered by ``nli_entailment_rate`` downstream.
-Cosine subsumption (Stage 6) is retained on the records as a secondary
-statistic, never a gate.
+Uses the multilingual mDeBERTa NLI model on the CPU. Clusters below the gate
+get a new label from the LLM and are kept (flagged) if they still fail.
 """
 
 from __future__ import annotations
@@ -97,7 +58,7 @@ def _nli_model():
 
 
 def _p_entailment(premises: list[str], hypothesis: str) -> np.ndarray:
-    """Batched 3-way softmax → p(entailment) per premise."""
+    """Batched 3-way softmax -> p(entailment) per premise."""
     import torch
 
     tok, model, label2id = _nli_model()
@@ -224,7 +185,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
                      * TRANSPORT_ATTEMPTS)
     pool.check_budget(planned_calls)
 
-    # ---- pass 1: batched NLI over all members of all clusters ------------- #
+    # ---- pass 1: batched NLI over all members of all clusters ----
     t_nli = time.time()
     pids_all: list[str] = []
     for cand in concepts:
@@ -246,7 +207,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
     logger.info("NLI inference done in %.1fs (%.1f pairs/s)",
                 nli_wall, len(premises) / max(nli_wall, 1e-9))
 
-    # ---- gating ------------------------------------------------------------ #
+    # ---- gating ----
     report_concepts = []
     n_accept = n_relabel = n_flagged = n_excluded = 0
     relabel_tasks, relabel_index = [], {}
@@ -289,7 +250,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
             rec["status"] = "pending_relabel"
         report_concepts.append(rec)
 
-    # ---- relabel retries (concurrent LLM) ---------------------------------- #
+    # ---- relabel retries (parallel LLM calls) ----
     if relabel_tasks:
         logger.info("%d clusters below the %.2f gate — relabel retry",
                     len(relabel_tasks), ACCEPT_RATE)
@@ -306,8 +267,8 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
             cand = next(c for c in concepts if c["cluster_id"] == cid)
             members = [p for p in cand["member_point_ids"] if p in pid_to_idx]
             if not res.get("valid"):
-                # relabel failed -> keep flagged (hybrid no-drop): a coherent
-                # genre cluster must not be lost; NLI rate stays as quality signal
+                # relabel failed: keep the cluster flagged,
+                # the NLI rate stays as a quality signal
                 rec["status"] = "kept_flagged"
                 rec["relabel"] = {"attempted": True, "valid": False,
                                   "adopted": False, "error": res.get("error")}
@@ -357,10 +318,8 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
                             cid, res["concept"], res["concept_de"],
                             rate_before, rate2)
             else:
-                # still below the gate -> keep flagged (hybrid no-drop). Adopt
-                # the relabel label only if it actually raised the entailment
-                # rate; otherwise keep the original (relabel often worsens
-                # coherent genre clusters: 25/48 worse vs 19/48 better).
+                # still below the gate: keep it flagged, and use the
+                # new label only if it raised the entailment rate
                 rec["status"] = "kept_flagged"
                 rec["relabel"]["nli_entailment_rate_after"] = round(rate2, 4)
                 rec["relabel"]["member_p_ent_after"] = {
@@ -385,7 +344,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
                     logger.info("cluster %3d KEPT_FLAGGED (kept original, relabel %.2f <= %.2f): '%s' / '%s'",
                                 cid, rate2, rate_before, rec["concept"], rec["concept_de"])
 
-    # ---- finalize accepted-cluster stats ------------------------------------ #
+    # ---- final stats of the accepted clusters ----
     for rec in report_concepts:
         if rec["status"] not in ("accepted", "accepted_relabel"):
             continue

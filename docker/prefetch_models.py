@@ -1,10 +1,6 @@
-"""Download the chat's local models into the image at build time.
+"""Download the local models into the image at build time.
 
-The query-time pipeline runs four models on the CPU (retrieval/embeddings.py,
-retrieval/reranker.py). Baking them into their own image layer means the
-container starts without network downloads and runs with HF_HUB_OFFLINE=1.
-Each model is loaded once and used once, so a broken download fails the build
-rather than the first question.
+The container then starts without downloads and runs with HF_HUB_OFFLINE=1.
 """
 
 from __future__ import annotations
@@ -19,7 +15,7 @@ def step(name: str, fn) -> None:
 
 
 def jina_v3() -> None:
-    # Layer 1 + ontology query vectors (retrieval.embeddings.DenseEmbedder)
+    # Layer 1 and ontology query vectors (DenseEmbedder)
     from sentence_transformers import SentenceTransformer
 
     model = SentenceTransformer("jinaai/jina-embeddings-v3",
@@ -47,7 +43,7 @@ def bm25() -> None:
 
 
 def reranker() -> None:
-    # Layer-2 cross-encoder (retrieval.reranker, local ONNX backend)
+    # Layer-2 cross-encoder (local ONNX)
     from fastembed.rerank.cross_encoder import TextCrossEncoder
 
     model = TextCrossEncoder("jinaai/jina-reranker-v2-base-multilingual")

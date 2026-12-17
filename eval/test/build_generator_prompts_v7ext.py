@@ -1,29 +1,12 @@
-"""Render the Generator's prompts over a finished v7_ext run's final evidence,
-for answering outside the pipeline (no LLM call).
+"""Build the Generator prompts over the final evidence of a finished
+v7_ext run, to answer them outside the pipeline (no LLM call).
 
-The retrieval runs stop before the Generator (``stop_after="evidence"``), and
-the session bridge takes no text calls, so the answers are written from files:
+The evidence is rebuilt like in gated_triage_replay.py and checked
+against the run's CSV first. Writes <run>.genprompts/<id>.request.json
+and index.json; --collect gathers the answers.
 
-1. The evidence is rebuilt as ``gated_triage_replay.py`` built the run's CSV:
-   the recorded ``todo_results`` (raw.jsonl, the capture the pre-gated CSV
-   row came from), unjudged chunks marked, the gated triage, then the
-   pipeline's own ``prepare_evidence`` with the run's recorded excerpt budget.
-2. The prompt is the pipeline's own ``_generation_prompts`` with that
-   reasoning context and an empty history (the runner calls ``run`` with
-   ``history=[]``), plus ``run_v7.CONCISE_INSTRUCTION`` as in the v7 test runs
-   and the v7_ext gold answers (``--no-concise`` leaves it out).
-3. Validation first: the rebuilt evidence (chunks, order, excerpt sizes,
-   graph anchors) must equal every row of the run's CSV; nothing is written
-   otherwise.
-
-Writes ``<run>.genprompts/<id>.request.json`` ({"id", "system", "user"}: what
-the Generator sees, nothing else) and ``index.json`` (the [n] -> chunk map and
-the shown excerpts, for scoring). An item without evidence gets the pipeline's
-``NO_EVIDENCE_ANSWER`` as its response directly (the Generator makes no call).
-Answers go to ``<id>.response.txt``; ``--collect`` gathers them into
-``<run>.answers.jsonl``.
-
-Usage: build_generator_prompts_v7ext.py --run gpt-6-1-sol [--no-concise] [--collect]
+Usage: build_generator_prompts_v7ext.py
+--run gpt-6-1-sol [--no-concise] [--collect]
 """
 from __future__ import annotations
 

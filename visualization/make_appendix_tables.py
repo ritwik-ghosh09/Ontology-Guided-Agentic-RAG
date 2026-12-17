@@ -1,35 +1,10 @@
-"""Chapter 4 appendix tables that make the numbers of the results prose
-verifiable without the code base (user, 2026-11-14: a reviewer must be able
-to check each number and score in the text against a figure, a table or the
-appendix, and see how it was obtained).
+"""Chapter 4 appendix tables, so every number in
+the results text can be checked without the code.
 
-Writes, into thesis-templates-master/figures/ (tabulars only; captions and
-the prose before each table live in the plan fragments):
+Writes the LLM run tables (A4.1, A4.2) and the answer tables (A4.3, A4.4) as
+LaTeX. Every value is computed from the result files in eval/test/results/.
 
-  tab-app-llm-runs.tex      A4.1  per LLM: what it keeps per question,
-                                  questions without a gold document, median
-                                  time per question (4.3.1)
-  tab-app-stage-time.tex    A4.2  mean time per sub-question and stage,
-                                  gpt-oss-120b (4.3.1)
-  tab-app-answers-type.tex  A4.3  per question type: gold facts, statements,
-                                  unsupported claims, questions with the
-                                  higher Answer Correctness; the Boolean
-                                  verdicts and the questions without re-runs
-                                  as notes (4.3.2)
-  tab-app-answers-group.tex A4.4  Coverage and unsupported claims by kind of
-                                  path and by whether the evidence set holds
-                                  every gold chunk (4.3.2)
-
-The appendix is kept lean (user, 2026-11-14): only columns the prose reads;
-no list of the failed claims, no table of grade shares (Figure 4.6b shows
-them) and no trace table of Tier 2. The chunk recall of the ablation by kind
-of path is a block of tab-abl-contrasts (make_ablation_figures.py).
-
-Every value is computed here from the result files of eval/test/results/
-(frozen 2026-11-13; answer judgings of 2026-11-13/14) and, where a stored
-summary exists, checked against it. Reader terms only; no repository ids.
-
-    .venv/bin/python visualization/make_appendix_tables.py
+Run: .venv/bin/python visualization/make_appendix_tables.py
 """
 from __future__ import annotations
 
@@ -83,7 +58,7 @@ def f2(x: float) -> str:
     return f"{x:.2f}"
 
 
-# ---------------------------------------------------------------- A4.1, A4.2
+# ---------------- A4.1, A4.2 ----------------
 def tab_llm_runs() -> str:
     lines = [HEADER, "\\setlength{\\tabcolsep}{5pt}",
              "\\begin{tabular}{l c c c c c c}", "\\toprule",
@@ -156,7 +131,7 @@ def tab_stage_time() -> str:
     return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------- A4.3, A4.4
+# ---------------- A4.3, A4.4 ----------------
 def answers():
     rag = json.load(open(RES / f"{STEM}.answer_metrics.json"))
     cb = json.load(open(RES / f"{STEM}.hallucinated_answer_metrics.json"))
@@ -204,7 +179,7 @@ def tab_answers_type() -> str:
                      ("cbc", ct[t]["contradicted_statements"]),
                      ("cbs", cb_st), ("hi", hi_a)):
             tot[k] += v
-    # the questions whose retrieval ran without a re-run: item means
+    # questions whose retrieval ran without a re-run: item means
     keep = [i for i in rag["items"] if not i.get("rerun")]
     cbi = {i["id"]: i for i in cb["items"]}
     ac = (st.mean(i["answer_correctness"] for i in keep),

@@ -1,32 +1,7 @@
-"""v2 (flat ablation arm) vs v4.3: offline replay (Enhanced-Ontology.md §14).
+"""v2 (flat ablation arm) vs v4.3: offline replay.
 
-The recorded v4.3 TODOs of the v7 runs (seeds, causal intent, decade and
-author filters, the prior and the chunks the live pipeline used) are walked
-again on the flat v2 graph — no LLM call. The seeds are parent concepts,
-which v2 shares with v4.3 (same ids and member files).
-
-(a) Which v2 prior differs most from v4.3's (the arm's design criterion)?
-    Arms per TODO:
-      walk_<links>  the v2 walk's top-30 files (live v2 path: no sub-theme,
-                    so Stage 5 is skipped and the walk's files are the prior)
-      rrf_<links>   RRF (k = 60) of Layer 1 (exact cosine over the 3,337
-                    Descriptions, S0-gated, top 50) and the walk, top 40
-      z_own23       the magnitude-aware z-fusion of the same lanes, top 40
-      L1top40       Layer 1 alone, top 40 (the no-ontology reference)
-    with <links> = own23 (v2's own links), v34links (the 18 v3.4 links),
-    v43links (the 39 v4.3 links) on the 66 v2 parents.
-    Metrics: share of v4.3's prior files and of the files of v4.3's chunks
-    that the arm's prior contains (lower = more different; a file outside
-    the prior cannot yield a chunk), Jaccard with v4.3's prior, prior size.
-(b) Dissipation granularity (user directive: an ablation advantage of
-    v4.3). A link passes d × agreement_score of its share of the source's
-    out-flow and dissipates the rest. Per walk (recorded seeds, v2 vs the
-    v4.3 graph with its sub-themes): the share of the link-borne mass that
-    dissipates, and the number of distinct loss levels (1 − agreement)
-    among the links that carried mass; plus the levels each graph offers.
-
-Run:  .venv/bin/python eval/test/ab_walk_v2.py
-Out:  eval/test/results/ab_walk_v2.json
+Replays the recorded v4.3 TODOs of the v7
+runs on both graphs and compares the walks.
 """
 import argparse
 import json
@@ -128,9 +103,8 @@ def gated_walk(s, todo, qcos, seeds, direction, decades, authors):
 
 
 def link_loss(s, masses, child_w, rel_w, direction):
-    """(dissipated, carried, loss levels) over the links (not HAS_SUBTHEME)
-    of one walk: a source u sends d · m_u · w / W along each out-edge, of
-    which the share (1 − t) dissipates."""
+    """(dissipated, carried, loss levels) over the links of one
+    walk; each link loses the share (1 - t) of what it carries."""
     out = GraphWalker._out_edges(s, child_w or {}, 1.0, direction=direction,
                                  related_relevance=rel_w)
     lost = carried = 0.0

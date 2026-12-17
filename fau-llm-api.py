@@ -18,184 +18,85 @@ load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
 logger = logging.getLogger("fau_llm_api")
 
-# Generic TypeVar so chat_completions_api can return a typed Pydantic instance
+# TypeVar so chat_completions_api can return a typed pydantic object
 T = TypeVar("T", bound=BaseModel)
 
 
 class StructuredResponse(BaseModel):
-    """Base Pydantic model for structured LLM responses.
+    """Base class for structured LLM replies.
 
-    Subclass this and define your fields to extract typed data from the API.
-    Example::
-
-        class MyResult(StructuredResponse):
-            name: str
-            score: float
-            tags: list[str]
-
-        result = api.chat_completions_api(..., response_model=MyResult)
+    Subclass it, add your fields and pass it
+    as response_model to chat_completions_api.
     """
 
 
 # --------------------------------------------------------------------------- #
-# Multi-provider fallback layer (2026-08-28)
+# Multi-provider fallback
 # --------------------------------------------------------------------------- #
-# The FAU gateway sustains ~32 concurrent calls and intermittently enters
-# `Retry-After: 60` 429 regimes (Enhanced-Ontology.md §9, Stage 6/8 findings).
-# When the 32 in-flight calls of the §9 pool error at FAU, the load is
-# dissipated across every other provider with (free) endpoint access:
-# OpenRouter, Zenmux, TokenRouter, NVIDIA NIM, Cerebras.
-#
-# Dispatch: least-utilization-first across healthy providers (load spreading),
-# with immediate failover to the next provider on error. Per-provider circuit
-# breakers classify failures (user directive 2026-09-05):
-#   * 429 "per-day"/"daily" quota  -> cooldown until next 00:00 UTC
-#   * 429 Retry-After <= 2 min     -> honor the wait: cooldown for Retry-After
-#   * 429 Retry-After > 2 min      -> cooldown for the FULL Retry-After; the
-#     call switches to the next provider automatically
-#   * 429 without Retry-After     -> NO re-attempt: provider quarantined
-#     until 00:00 UTC; the call switches to the next provider
-#   * 401/403 credit/permission    -> provider disabled for hours (no credits)
-#   * 404 unknown model            -> that model disabled on that provider
-#   * 500                          -> server-side outage: provider PERMANENTLY
-#     disabled, never re-attempted
-#   * other 5xx/timeout/connection/empty -> transient; streak cooldowns
-#
-# Cerebras-first models (user directive 2026-09-13): while the $5 free
-# credit on CEREBRAS_API_KEY lasts, ``gpt-oss-120b`` and ``qwen-3.8-27b``
-# are served by Cerebras FIRST (see _CEREBRAS_FIRST_MODELS / _pick_order)
-# — the free credit is burned before any other provider is touched. The
-# per-model RPM gates are NON-BLOCKING (try_acquire): a call that cannot
-# get a gate slot fails over IMMEDIATELY with no health penalty (bursts
-# spill to the next provider instead of queueing at the 4 req/min wall),
-# so Cerebras always runs at its maximum allowed rate. When the credit
-# runs out (401/402/403), the breaker disables cerebras for 6 h and the
-# chain falls back to FAU -> NIM -> ... automatically.
-#
-# FAU-first models (user directive 2026-09-09):
-# ``deepseek-ai/DeepSeek-V4-Flash-0731`` always tries the FAU gateway
-# first (see _FAU_FIRST_MODELS / _pick_order). When FAU returns 500 or
-# any other server-side outage, the breaker disables it and each call
-# falls over to the remaining providers ASSOCIATED with the
-# model in the rosters below — association-based fallback; a provider not
-# associated with the called model is never tried or probed.
-#
-# A call surfaces to the caller's retry logic only when *every* candidate
-# provider failed, so common.LlmPool backoff fires on true outages only.
-#
-# NVIDIA NIM specifics (2026-08-29):
-#   * Contractual 40 requests/minute enforced client-side by a hard-coded
-#     sliding-window gate (NVIDIA_RPM_LIMIT): no more than 40 sends in any
-#     rolling 60 s; the next batch of up to 40 fires automatically once the
-#     oldest send ages out — no more than 40 concurrent requests per minute.
-#   * deepseek-ai/deepseek-v4-flash-0731 responds ONLY to SSE streaming
-#     requests (non-stream buffers indefinitely: the §13.4 "unresponsive"
-#     root cause); it is served with stream=True.
-#
-# Toggles (.env or environment):
-#   LLM_PROVIDERS=fau,nvidia,openrouter,tokenrouter,zenmux,cerebras
-#                                              (default: all keyed)
-#   LLM_FAILOVER=0   -> FAU gateway only (debug; disables dissipation)
+# If the FAU gateway fails or is overloaded, the call goes to the next
+# provider that serves the model. Each provider has a circuit breaker: rate
+# limits and errors put it on cooldown, and permanent errors disable it.
+# Settings: LLM_PROVIDERS=fau,nvidia,... (default: all
+# with a key), LLM_FAILOVER=0 for the FAU gateway only
 
-_RETRY_AFTER_PROVIDER_SWITCH = 120.0  # Retry-After > 2 min: full-window
-                                       # cooldown; switch to next provider
-_COOLDOWN_429_CAP = 480.0              # fallback quarantine when the midnight
-                                       # flag is off (see
-                                       # _429_no_retry_after_seconds)
+_RETRY_AFTER_PROVIDER_SWITCH = 120.0  # Retry-After > 2 min: switch provider
+_COOLDOWN_429_CAP = 480.0              # quarantine if the midnight flag is off
 _COOLDOWN_STREAK = 60.0               # cooldown after consecutive 5xx/timeouts
 _STREAK_THRESHOLD = 6
 _DISABLE_HOURS = 6.0                  # 401/403 credit/permission blocks
 _CLIENT_TIMEOUT = 300.0               # client-level safety net (per-call wins)
 _NVIDIA_DEFAULT_MAX_TOKENS = 3000     # NIM endpoints hang without max_tokens
-_MAX_FAILOVER_WAIT = 150.0            # in-call budget for cooldown waits (s);
-                                        # covers two FAU Retry-After-60 cycles,
-                                        # then the §9 pool backoff takes over
+_MAX_FAILOVER_WAIT = 150.0            # max cooldown wait in one call (s)
 
-# FAU-first dispatch (user directive 2026-09-09): these logical models always
-# try the FAU gateway before any other provider — the spread rotation in
-# _pick_order is skipped for them. ("openai/gpt-oss-120b" is the NIM alias
-# of the FAU id "gpt-oss-120b" — both kept for safety.) NOTE: the plain
-# "gpt-oss-120b" id is NOT here — it is cerebras-first (see above; user
-# directive 2026-09-13: burn the $5 Cerebras free credit first).
+# these models always try the FAU gateway first
 _FAU_FIRST_MODELS = {
     "openai/gpt-oss-120b",
     "deepseek-ai/DeepSeek-V4-Flash-0731",
 }
 
-# Cerebras-first dispatch (user directive 2026-09-13): these logical models
-# always try Cerebras before any other provider while the $5 free credit
-# lasts — the _pick_order spread rotation is skipped for them. On credit
-# exhaustion (401/402/403 -> 6 h breaker disable) the chain automatically
-# degrades to the remaining associated providers.
+# these models always try Cerebras first; if its
+# credit is used up, the other providers take over
 _CEREBRAS_FIRST_MODELS = {
     "gpt-oss-120b",
     "qwen-3.8-27b",
 }
 
-# Strict second tier after cerebras (user directive 2026-09-13): the qwen
-# lane falls to unorouter's qwen3.8-27b:free (1 req/min per account) before
-# any other provider — openrouter's paid qwen/qwen3.8-27b stays LAST resort
-# (credit-capped at 1500 max_tokens, live-measured 2026-09-13).
+# after Cerebras, the qwen model tries the free
+# unorouter tier before any other provider
 _STRICT_ORDER_AFTER_CEREBRAS: dict[str, list[str]] = {
     "qwen-3.8-27b": ["unorouter"],
 }
 
-# 429 without Retry-After: never re-attempt that provider (user directive
-# 2026-09-05). Quarantine until the next UTC midnight (evaluated lazily in
-# record_failure — see _429_no_retry_after_seconds); long enough that no
-# in-call failover loop or caller retry ever hits it again this run; the call
-# itself fails over to the next provider immediately.
+# 429 without Retry-After: skip that provider until the next UTC midnight
 _429_NO_RETRY_AFTER_QUARANTINE_UNTIL_MIDNIGHT = True
 
-# NVIDIA NIM hard rate limit: 40 requests per minute. Enforced client-side
-# with a sliding 60 s window so no more than 40 requests hit NVIDIA in any
-# 1-minute period; the 41st caller blocks until the oldest send in the
-# window ages out (~60 s after the burst), then the next batch of up to 40
-# fires automatically. No env override — the limit is contractual.
+# NVIDIA NIM allows 40 requests per minute; a
+# sliding window makes callers wait when it is full
 NVIDIA_RPM_LIMIT = 40
 NVIDIA_RATE_WINDOW = 60.0             # seconds
-_RATE_WINDOW_EPSILON = 0.05           # over-hold so the bound holds under any
-                                        # 60 s boundary convention (open/closed
-                                        # window) and float-clock jitter
+_RATE_WINDOW_EPSILON = 0.05           # small extra wait for clock jitter
 
-# Cerebras free-tier rate limits (live-verified 2026-09-12, smoke test
-# against https://api.cerebras.ai/v1 with x-ratelimit headers + wall trips):
-#   gpt-oss-120b : 5 RPM / 30K TPM (uncached; prompt caching ON — repeat
-#                  prompts charge ~0.5%) / 150 RPH / 2,400 RPD / 1M TPH+TPD;
-#                  429 carries Retry-After: 59 (rolling window, observed
-#                  recovery ~10 s).
-#   qwen-3.8-27b : 450 RPM / 150K TPM / 27K RPH / 648K RPD / 9M TPH
-#                  (90x the gpt-oss lane — the free-trial table does NOT
-#                  apply to it); same Retry-After: 59 on 429.
-# The two models share ONE key but have DIFFERENT RPM walls, so the gates
-# are PER-MODEL (model_gates), not provider-wide. Both are kept below the
-# contractual walls so no request is ever wasted on a 429.
+# Cerebras free-tier limits per model (one key, different
+# limits per model), kept a bit below the real limits
 CEREBRAS_RATE_GATES = {               # model id -> (limit, window_s)
-    "gpt-oss-120b": (4, 60.0),        # wall 5 RPM — stay under by one
-    "qwen-3.8-27b": (300, 60.0),      # wall 450 RPM — headroom for fan-out
+    "gpt-oss-120b": (4, 60.0),        # limit is 5 RPM, stay one below
+    "qwen-3.8-27b": (300, 60.0),      # limit is 450 RPM, leave room for bursts
 }
-# Cerebras 429s Retry-After 59 s: the standard breaker cooldown path
-# (Retry-After <= 2 min honored) already covers them — no special-casing.
+# Cerebras 429s come with Retry-After 59 s, the normal cooldown handles them
 
 
 class _GateBusy(Exception):
-    """Per-model rate gate full and non-blocking mode requested.
+    """A per-model rate gate is full (non-blocking mode).
 
-    Raised by _Provider.rate_gate_acquire(non_blocking=True) when the
-    model's RPM window is spent. NOT a provider-health signal: the caller
-    fails over to the next provider instantly (record_gate_skip keeps the
-    stats clean — no streak, no cooldown, no breaker state touched).
+    Not a provider error: the caller just moves on to the next provider.
     """
 
 
 class _SlidingWindowRateGate:
-    """Thread-safe sliding-window limiter (max `limit` sends per `window` s).
+    """Thread-safe sliding-window limiter:
+    at most limit sends per window seconds.
 
-    `acquire()` blocks until a send slot is free: when the window is full,
-    it sleeps until the oldest recorded send has aged out (window + a small
-    epsilon, so no 60 s interval — however its boundaries are defined — can
-    ever contain more than `limit` sends), then the next batch releases
-    automatically right after the period cools down.
+    acquire() blocks until a slot is free.
     """
 
     def __init__(self, limit: int, window: float):
@@ -222,14 +123,7 @@ class _SlidingWindowRateGate:
                 self._wake.wait(max(wait, 0.01))
 
     def try_acquire(self) -> bool:
-        """Non-blocking acquire: takes a slot if one is free, else False.
-
-        Cerebras-first lane (user directive 2026-09-13): with cerebras
-        strictly first, a BLOCKING gate would queue every excess call for
-        up to 60 s at the 4 req/min gpt-oss wall — the lane must fail over
-        to the next provider instantly instead, so cerebras runs at its
-        max allowed rate and bursts spill.
-        """
+        """Take a slot if one is free, else return False (does not block)."""
         with self._wake:
             now = time.monotonic()
             while self._send_times and now - self._send_times[0] >= self.horizon:
@@ -262,12 +156,13 @@ def _one_day():
 
 
 class CallAborted(BaseException):
-    """The caller cancelled this call (UI Stop) — no further request is
-    sent. A BaseException so no broad ``except Exception`` failover or
-    agent fallback swallows it."""
+    """The caller cancelled this call (UI Stop), so no more requests are sent.
+
+    It is a BaseException so the failover code does not catch it.
+    """
 
 
-# per-thread abort predicate, set by the caller (LlmClient) around one call
+# abort check per thread, set by the caller around one call
 _ABORT = threading.local()
 
 
@@ -293,34 +188,23 @@ class _Provider:
         self.api_key = api_key
         self.priority = priority
         self.max_concurrent = max(1, max_concurrent)
-        # logical model (FAU gateway id) -> candidate provider model ids,
-        # in preference order (free variants first where available).
+        # logical model (FAU id) -> provider model ids, in order of preference
         self.models = models
         self.extra_headers = extra_headers or {}
         self.force_max_tokens = force_max_tokens
-        # Optional client-side rate cap (NVIDIA: 40 requests / 60 s). When
-        # set, every send first passes through the sliding-window gate, so
-        # no more than `limit` requests hit the endpoint in any 1-minute
-        # period; excess callers block until the window cools down.
+        # optional rate limit for the whole
+        # provider (NVIDIA: 40 requests / 60 s)
         self.rate_gate = (_SlidingWindowRateGate(*rate_limit)
                           if rate_limit else None)
-        # Model ids that only respond over SSE streaming (NIM
-        # deepseek-v4-flash-0731 buffers indefinitely without stream=True).
+        # models that only answer with SSE streaming
         self.stream_models = stream_models or set()
-        # Per-model RPM gates (Cerebras: one key, two models, 5 vs 450 RPM
-        # walls — a provider-wide gate would throttle qwen to gpt-oss's
-        # budget). Keyed by provider model id; acquire() blocks until that
-        # model's own window has a slot.
+        # rate gates per model (Cerebras has different limits per model)
         self.model_rate_gates = {
             m: _SlidingWindowRateGate(*lim)
             for m, lim in (model_rate_gates or {}).items()
         }
-        # Per-model max_tokens cap (provider model id -> cap). OpenRouter
-        # PRE-AUTHORIZES the requested max_tokens against remaining credit
-        # (402 when the cap exceeds the balance: live-measured 2026-09-13 —
-        # cap 2000 rejected, 1500 passed on a ~$0.18-spent account); the
-        # default _NVIDIA_DEFAULT_MAX_TOKENS (3000) does not always fit.
-        # When set, it overrides the provider-wide force_max_tokens value.
+        # max_tokens cap per model; OpenRouter rejects a
+        # request when max_tokens is more than the credit left
         self.model_max_tokens = dict(model_max_tokens or {})
 
         self._client: Optional[OpenAI] = None
@@ -331,14 +215,14 @@ class _Provider:
         self.cooldown_until = 0.0          # monotonic
         self.cooldown_reason = ""
         self.consecutive_failures = 0
-        # Permanent disable (HTTP 500 server-side outage: never re-attempted).
+        # disabled for good (after an HTTP 500 outage)
         self.disabled = False
         self.disabled_models: set[str] = set()        # permanent (404)
         self.model_cooldown: dict[str, float] = {}    # model -> monotonic expiry
         self.stats = {"calls": 0, "ok": 0, "transient": 0, "hard": 0,
                       "cooldowns": 0, "skipped_cooldown": 0}
 
-    # -- client ------------------------------------------------------------- #
+    # -- client --
     def client(self) -> OpenAI:
         with self._client_lock:
             if self._client is None:
@@ -346,15 +230,12 @@ class _Provider:
                     api_key=self.api_key,
                     base_url=self.base_url,
                     timeout=_CLIENT_TIMEOUT,
-                    max_retries=0,  # 429 Retry-After 60s SDK sleeps hold the
-                                   # provider semaphore slot hostage while
-                                   # healthy fallback providers (NIM) starve;
-                                   # failover owns retries (breakers + §9 pool)
+                    max_retries=0,  # no SDK retries, failover retries
                     default_headers=self.extra_headers or None,
                 )
             return self._client
 
-    # -- capacity ----------------------------------------------------------- #
+    # -- capacity --
     def utilization(self) -> float:
         with self._lock:
             return self.in_flight / self.max_concurrent
@@ -375,19 +256,10 @@ class _Provider:
 
     def rate_gate_acquire(self, model: Optional[str] = None,
                           non_blocking: bool = False) -> None:
-        """Pass the rate gates before a send (no-op when none apply).
+        """Pass the rate gates before sending (does nothing if there are none).
 
-        Provider-wide gate first (NVIDIA 40/60s — always BLOCKING: the NIM
-        contract is hard, queueing is the intended backpressure), then the
-        per-model gate (Cerebras: gpt-oss-120b 4/60s vs qwen-3.8-27b
-        300/60s — one key, two different contractual walls). Per-model
-        gates honor ``non_blocking``: with cerebras strictly first
-        (user directive 2026-09-13) a full window must not queue the call
-        for 60 s — it raises _GateBusy and the caller fails over instantly
-        so bursts spill while cerebras serves at its max allowed rate.
-
-        Raises:
-            _GateBusy: window full and non_blocking=True.
+        The provider gate (NVIDIA) always blocks. Per-model gates (Cerebras)
+        raise _GateBusy when non_blocking is set and the window is full.
         """
         if self.rate_gate is not None:
             self.rate_gate.acquire()
@@ -412,7 +284,7 @@ class _Provider:
             self.in_flight = max(0, self.in_flight - 1)
         self._sem.release()
 
-    # -- circuit breaker ------------------------------------------------------ #
+    # -- circuit breaker --
     def cooldown_remaining(self) -> float:
         with self._lock:
             if self.disabled:
@@ -444,14 +316,10 @@ class _Provider:
             self.stats["ok"] += 1
 
     def record_failure(self, exc: BaseException, model: str) -> None:
-        """Classify the failure and apply the breaker policy.
+        """Sort the failure into a type and update the breaker.
 
-        Returns nothing; the caller fails over regardless. Classification:
-        quota-daily (free models only) / retry-after (<=2 min honored, >2 min
-        full-window + provider switch) / 429-no-retry-after (quarantined
-        until 00:00 UTC, never re-attempted) / credit-disabled /
-        auth-disabled / model-disabled / 500-outage (provider permanently
-        disabled, never re-attempted) / transient-streak.
+        Rate limits and transient errors set a cooldown. Credit, auth,
+        unknown model and 500 errors disable the provider or the model.
         """
         import openai
 
@@ -460,9 +328,8 @@ class _Provider:
         msg = str(exc).lower()
         status = getattr(exc, "status_code", None)
 
-        # Schema-validation garbage (model echoed the schema instead of
-        # answering): fail over, but this is not a provider-health signal —
-        # no streak, no cooldown.
+        # the model echoed the schema instead of an answer:
+        # fail over, but it is not a provider error
         try:
             import pydantic
 
@@ -478,9 +345,8 @@ class _Provider:
                 self.consecutive_failures += 1
                 self.stats["transient"] += 1
             if "per-day" in msg or "per day" in msg or "daily" in msg:
-                # Shared free-tier daily quota: only the free variants are
-                # blocked until the next UTC midnight reset; paid models on
-                # this provider remain available.
+                # free daily quota used up: only the free
+                # models are blocked until midnight UTC
                 until = time.monotonic() + _seconds_until_utc_midnight()
                 free_models = {m for ms in self.models.values() for m in ms
                                if ":free" in m or m.endswith("-free")}
@@ -501,18 +367,15 @@ class _Provider:
                         self.cooldown(retry_after,
                                       f"429 Retry-After={retry_after}")
                     else:
-                        # Retry-After beyond 2 min (user directive 2026-09-05):
-                        # cool down for the FULL server-requested window and
-                        # switch this call (and every concurrent/queued one)
-                        # to the next provider automatically.
+                        # Retry-After over 2 min: cool down for the full
+                        # time, the call moves to the next provider
                         self.cooldown(retry_after,
                                       f"429 Retry-After={retry_after} > "
                                       f"{_RETRY_AFTER_PROVIDER_SWITCH:.0f}s — "
                                       "full-window cooldown, next provider")
                 else:
-                    # 429 WITHOUT Retry-After (user directive 2026-09-05):
-                    # never re-attempt this provider — quarantine until the
-                    # next UTC midnight; the call fails over immediately.
+                    # 429 without Retry-After: block this
+                    # provider until the next UTC midnight
                     self.cooldown(
                         _429_no_retry_after_seconds(),
                         "429 without Retry-After — provider quarantined "
@@ -522,8 +385,8 @@ class _Provider:
 
         if status == 402:
             if "in_flight" in msg or "in-flight" in msg:
-                # OpenRouter in-flight budget: settles within seconds — a short
-                # cooldown, not a credit block.
+                # OpenRouter in-flight budget: settles
+                # in seconds, so only a short cooldown
                 self.cooldown(45.0, "402 in-flight budget exhausted (settling)")
                 with self._lock:
                     self.stats["transient"] += 1
@@ -537,10 +400,8 @@ class _Provider:
         if (isinstance(exc, (openai.AuthenticationError,
                              openai.PermissionDeniedError))
                 or status in (401, 403)):
-            # Unorouter "model busy" 403s (free providers hit their rate
-            # limit) are saturation, NOT permission denials — short
-            # cooldown so the failover chain revisits it (user directive
-            # 2026-09-09: deepseek lane falls back to unorouter).
+            # unorouter 403 "model busy" means
+            # overloaded, not forbidden: short cooldown
             if status == 403 and ("busy" in msg or "rate limit" in msg):
                 self.cooldown(60.0, "403 model busy (provider saturated)")
                 with self._lock:
@@ -552,10 +413,8 @@ class _Provider:
                 self.stats["hard"] += 1
             return
 
-        # 404 unknown model, 410 model retired (e.g. NVIDIA NIM's
-        # deepseek-v4-flash-0731 since 2026-09-21): permanent for this
-        # provider, so the model is disabled there instead of re-tried after
-        # streak cooldowns
+        # 404 unknown model, 410 model retired:
+        # disable the model on this provider
         if isinstance(exc, openai.NotFoundError) or status in (404, 410):
             self.disabled_models.add(model)
             logger.warning("provider %s: model %s not found or retired (%s) — "
@@ -564,14 +423,9 @@ class _Provider:
                 self.stats["hard"] += 1
             return
 
-        # 5xx / timeouts / connection errors / empty choices -> transient,
-        # BUT a 500 is a server-side outage (user directive 2026-09-05):
-        # the provider is PERMANENTLY disabled and never re-attempted —
-        # the call switches to the next provider. The empty-stream/empty-
-        # choices pseudo-errors this module raises itself (APIConnectionError
-        # with request=None) are NOT outages — stream-only NIM models
-        # occasionally yield empty completions under load — and TIMEOUTS are
-        # slow-load, not dead endpoints; both stay on the streak path.
+        # 5xx, timeouts, connection errors and empty replies are transient,
+        # but a 500 disables the provider for good. The empty-reply errors
+        # raised by this module and timeouts stay transient.
         own_empty_signal = (
             "empty stream" in msg or "empty choices" in msg
             or "empty content" in msg
@@ -594,7 +448,7 @@ class _Provider:
         if streak >= _STREAK_THRESHOLD:
             self.cooldown(_COOLDOWN_STREAK, f"error streak {streak}")
 
-    # -- model resolution ----------------------------------------------------- #
+    # -- model resolution --
     def resolve(self, logical_model: str) -> Optional[str]:
         """Provider model id for a logical (FAU) model, or None if not served."""
         with self._lock:
@@ -653,12 +507,8 @@ def _retry_after_seconds(exc: BaseException) -> Optional[float]:
             return max(float(str(raw).strip()), 1.0)
         except ValueError:
             pass
-    # UNOROUTER free-tier 429s carry NO Retry-After header — the wait is
-    # only in the BODY ("...retry in 60s." — qwen3.8-27b:free 1 req/min,
-    # live-verified 2026-09-13). Without this parse the breaker would hit
-    # the 429-without-Retry-After rule and quarantine ALL of unorouter
-    # (incl. the glm lanes) until midnight; with it the cooldown is the
-    # stated 60 s and the provider stays healthy.
+    # unorouter free-tier 429s have no Retry-After header, the wait is in the
+    # body ("retry in 60s"). Parse it so the provider gets a normal cooldown.
     msg = str(exc)
     import re as _re
 
@@ -676,12 +526,10 @@ def _429_no_retry_after_seconds() -> float:
 
 
 def _default_providers() -> list[_Provider]:
-    """Registry of every provider with a configured key, FAU first.
+    """Build every provider that has a key, FAU first.
 
-    Model maps are keyed by the FAU gateway model id (the logical model the
-    pipeline passes). Candidate order prefers free endpoint access, then the
-    closest equivalent model family (verified against live catalogs
-    2026-08-28).
+    Model maps are keyed by the FAU model id and
+    list the candidates in order of preference.
     """
     providers: list[_Provider] = []
     enabled = os.getenv("LLM_PROVIDERS", "").strip().lower()
@@ -694,18 +542,17 @@ def _default_providers() -> list[_Provider]:
 
     fau_key = os.getenv("OPENAI_API_KEY", "")
     if fau_key and want("fau"):
-        # FAU gateway: every FAU model id serves itself (primary endpoint).
+        # FAU gateway: every FAU model id serves itself
         fau_models = {
             "RedHatAI/gemma-4-31B-it-FP8-block": ["RedHatAI/gemma-4-31B-it-FP8-block"],
             "mistralai/Mistral-Medium-3.5-128B": ["mistralai/Mistral-Medium-3.5-128B"],
             "MiniMaxAI/MiniMax-M3-MXFP8": ["MiniMaxAI/MiniMax-M3-MXFP8"],
             "gpt-oss-120b": ["gpt-oss-120b"],
-            # renamed 2026-09-09 (user directive): FAU gateway id is now the
-            # -0731 revision; the old id is no longer served
+            # the FAU id is now the -0731 version
             "deepseek-ai/DeepSeek-V4-Flash-0731": [
                 "deepseek-ai/DeepSeek-V4-Flash-0731",
             ],
-            # fast lane (2026-09-01 live benchmark: 2 s vs 120 s+ under load)
+            # fast model
             "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-FP8": [
                 "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-FP8",
             ],
@@ -723,34 +570,21 @@ def _default_providers() -> list[_Provider]:
         providers.append(_Provider(
             name="nvidia", base_url="https://integrate.api.nvidia.com/v1",
             api_key=nvidia_key, priority=1,
-            # NIM contract: 40 requests/minute. The sliding-window gate
-            # (hard-coded NVIDIA_RPM_LIMIT) is the primary cap — it admits
-            # at most 40 sends per rolling 60 s and automatically releases
-            # the next batch once the window cools down (~60 s after the
-            # burst). The 20-slot semaphore is the second layer: measured
-            # 2026-08-29 (burst ladder), the server additionally rejects
-            # ~30+ concurrent in-flight streams per key with bare 429s —
-            # 20-wide bursts ran clean twice, 30-40-wide were borderline.
-            # Together: never more than 40 requests in any 1-minute period
-            # (the contract), never more than 20 in flight (the server's
-            # real burst tolerance) — the Stage 6 "never burst NIM" lesson
-            # enforced structurally.
+            # NIM allows 40 requests per minute (sliding window gate). At
+            # most 20 requests are in flight at once, more cause 429s.
             max_concurrent=20,
             models={
                 "deepseek-ai/DeepSeek-V4-Flash-0731": [
-                    # Target model for this integration. Serves ONLY via SSE
-                    # streaming — non-stream requests buffer indefinitely
-                    # (§13.4 "unresponsive" finding, root-caused 2026-08-29).
+                    # serves only with SSE streaming (non-stream requests hang)
                     "deepseek-ai/deepseek-v4-flash-0731",
                     # Verified fallback if flash-0731 is pulled from catalog.
                     "deepseek-ai/deepseek-v4-pro-0813",
                 ],
-                # NIM gpt-oss-120b requires temperature=1.0 + max_tokens (§13.4);
-                # the NIM-only temperature override lives in _provider_kwargs.
+                # NIM gpt-oss-120b needs temperature=1.0
+                # and max_tokens (see _provider_kwargs)
                 "gpt-oss-120b": ["openai/gpt-oss-120b"],
                 "MiniMaxAI/MiniMax-M3-MXFP8": ["minimaxai/minimax-m3"],
-                # fast lane: NIM fallback = gpt-oss-120b (7 s live
-                # benchmark 2026-09-01; nemotron/llama NIM ids hang)
+                # fast lane: the NIM fallback is gpt-oss-120b
                 "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-FP8": [
                     "openai/gpt-oss-120b",
                 ],
@@ -766,8 +600,7 @@ def _default_providers() -> list[_Provider]:
             name="openrouter", base_url="https://openrouter.ai/api/v1",
             api_key=or_key, priority=2, max_concurrent=8,
             models={
-                # free frontier model first (50 req/day free tier), then the
-                # paid same-family equivalents once the daily cap trips.
+                # free model first (50 requests a day), then the paid versions
                 "deepseek-ai/DeepSeek-V4-Flash-0731": [
                     "nvidia/nemotron-3-ultra-550b-a55b:free",
                     "deepseek/deepseek-v4-flash",
@@ -777,24 +610,20 @@ def _default_providers() -> list[_Provider]:
                     "openai/gpt-oss-120b",
                     "minimax/minimax-m3:free",
                 ],
-                # qwen-3.8-27b fallback lane (live-verified 2026-09-13):
-                # cerebras is primary (_CEREBRAS_FIRST_MODELS — $5 free
-                # credit); when it 402s (credit exhausted), this lane keeps
-                # the qwen model alive. Same model id, paid tier.
+                # qwen fallback lane: Cerebras goes first; when its
+                # credit is gone, this paid lane keeps qwen working
                 "qwen-3.8-27b": ["qwen/qwen3.8-27b"],
                 "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-FP8": [
                     "mistralai/mistral-small-3.2-24b-instruct",
                 ],
             },
-            # OpenRouter pre-authorizes max_tokens against remaining credit
-            # (402 above the balance): cap the qwen fallback lane so it
-            # fits — live-measured 2026-09-13 (2000 rejected, 1500 OK).
+            # OpenRouter checks max_tokens against the
+            # credit left, so cap the qwen lane at 1500
             model_max_tokens={"qwen/qwen3.8-27b": 1500},
         ))
 
-    # ORCAROUTER — OpenAI-compatible router (ORCAROUTER_API_KEY in .env).
-    # Free lane = ids suffixed "-free" / named "free" (live-verified
-    # 2026-09-03: base https://api.orcarouter.ai/v1, 194 models, 4 free).
+    # ORCAROUTER: OpenAI-compatible router
+    # (ORCAROUTER_API_KEY); free models have "free" in their id
     orca_key = os.getenv("ORCAROUTER_API_KEY", "")
     if orca_key and want("orcarouter"):
         providers.append(_Provider(
@@ -844,65 +673,29 @@ def _default_providers() -> list[_Provider]:
             },
         ))
 
-    # CEREBRAS — OpenAI-compatible endpoint (CEREBRAS_API_KEY in .env).
-    # Free tier, live-verified 2026-09-12 (smoke test: model discovery,
-    # RPM/TPM wall trips, Retry-After semantics, prompt caching):
-    #   * gpt-oss-120b: 5 RPM / 30K uncached TPM / 1M TPH — matches the
-    #     free-trial table exactly. Prompt caching is ON (repeat prompts
-    #     charge ~0.5% of TPM), so the schema-injected structured calls
-    #     (large, mostly-identical system prompts) fit the 30K uncached
-    #     budget far better than raw token counts suggest.
-    #   * qwen-3.8-27b: 450 RPM / 150K TPM / 9M TPH — 90x the gpt-oss
-    #     lane; the free-trial table does NOT apply to this model.
-    #   * Every 429 carries Retry-After: 59 (rolling window; observed
-    #     recovery ~10 s) — the standard breaker cooldown path honors it.
-#   * Cloudflare blocks the raw Python-urllib UA (HTTP 403, error
-#     1010) but the OpenAI SDK default UA passes — no extra headers
-#     needed on the OpenAI client path.
-    #   * CRITICAL (smoke-test root cause 2026-09-12): WITHOUT
-    # max_completion_tokens every gpt-oss-120b call charges the model's
-    # default completion budget (~16,384 tokens) against the 30K TPM —
-    # TWO uncapped calls exhaust the minute. With the cap, actual usage
-    # is charged (~500 tokens/call). force_max_tokens sets the cap for
-    # every cerebras model (see _provider_kwargs).
-    #   * Rate gates are PER-MODEL (model_rate_gates): one key, two
-    # models, 5 vs 450 RPM walls — a provider-wide gate would throttle
-    # qwen-3.8 to the gpt-oss budget or let gpt-oss 429-storm under
-    # fan-out.
+    # CEREBRAS: OpenAI-compatible endpoint (CEREBRAS_API_KEY), free tier.
+    # Every 429 has Retry-After 59, the normal cooldown handles it.
+    # max_completion_tokens must be set, otherwise every call
+    # is charged the full default budget. Rate gates are per
+    # model (one key, two models with different limits).
     cb_key = os.getenv("CEREBRAS_API_KEY", "")
     if cb_key and want("cerebras"):
         providers.append(_Provider(
             name="cerebras", base_url="https://api.cerebras.ai/v1",
-            # priority -1: above FAU (0) in every utilization/priority sort
-            # — user directive 2026-09-13: burn the $5 free credit first for
-            # the _CEREBRAS_FIRST_MODELS lanes. The strict-first override in
-            # _pick_order enforces it regardless of priority, but the sort
-            # keeps cerebras first for NON-cerebras-first models too.
+            # priority -1: Cerebras is sorted before FAU
             api_key=cb_key, priority=-1, max_concurrent=8,
             models={
                 # logical FAU id -> Cerebras id (serves itself)
                 "gpt-oss-120b": ["gpt-oss-120b"],
-                # qwen-3.8-27b is a Cerebras-native model: registered as a
-                # first-class logical id (id serves itself)
+                # qwen-3.8-27b is a Cerebras model (its id serves itself)
                 "qwen-3.8-27b": ["qwen-3.8-27b"],
             },
             force_max_tokens=True,   # TPM budget: cap completions (see above)
             model_rate_gates=CEREBRAS_RATE_GATES,
         ))
 
-    # UNOROUTER — OpenAI-compatible router (UNOROUTER_API_KEY in .env).
-    # Free lane = ids suffixed ":free" (live-verified 2026-09-06: base
-    # https://api.unorouter.com/v1, 247 models, 151 free). Healthy free
-    # candidates verified by probe: glm-5.3-thinking:free (slow, streams
-    # reasoning tokens); kimi-k3:free 503-storms and qwen3.8-max-preview:free
-    # 429-storms (gpt-5.6-sol:free removed 2026-09-09 — no longer served).
-    # qwen3.8-27b:free added 2026-09-13 (user directive): STRICT second
-    # tier after cerebras for the qwen lane (see
-    # _STRICT_ORDER_AFTER_CEREBRAS). Free tier = 1 req/min per account
-    # (429 body says "retry in 60s", NO Retry-After header — parsed in
-    # _retry_after_seconds so the provider is never quarantined); the
-    # client-side 1/min gate keeps the lane clean; non-blocking spill so
-    # a busy window never queues a call.
+    # UNOROUTER: OpenAI-compatible router
+    # (UNOROUTER_API_KEY); free models end with ":free"
     uno_key = os.getenv("UNOROUTER_API_KEY", "")
     if uno_key and want("unorouter"):
         providers.append(_Provider(
@@ -910,30 +703,23 @@ def _default_providers() -> list[_Provider]:
             api_key=uno_key, priority=3, max_concurrent=8,
             models={
                 "glm-5.3:free": ["glm-5.3:free"],
-                # SSE-streaming reasoning model: buffers indefinitely on
-                # non-streaming calls (524s) — force stream=True for it.
+                # streams reasoning tokens and hangs without stream=True
                 "glm-5.3-thinking:free": ["glm-5.3-thinking:free"],
-                # qwen lane (user directive 2026-09-13, updated 2026-09-13
-                # evening after cerebras credit exhaustion): FREE variant
-                # ONLY — the paid variant was dropped from the roster so a
-                # busy free window can never silently spend credit.
+                # qwen lane: free model only, so a
+                # busy window never spends credit
                 "qwen-3.8-27b": [
                     "qwen3.8-27b:free",
                 ],
-                # deepseek lane fallback (user directive 2026-09-09): FAU
-                # serves -0731 first (_FAU_FIRST_MODELS); on FAU 500 /
-                # outage these take over. Paid pooled id first, then the
-                # 1-req/min free tier.
+                # deepseek fallback: FAU goes first; if FAU fails
+                # these take over (paid id first, then the free tier)
                 "deepseek-ai/DeepSeek-V4-Flash-0731": [
                     "deepseek-v4-flash-0731",
                     "deepseek-v4-flash:free",
                 ],
             },
             stream_models={"glm-5.3-thinking:free"},
-            # client-side free-tier gate: 1 req/65 s window (1/min wall,
-            # epsilon headroom), NON-BLOCKING per model — a busy window
-            # spills to the next provider instantly (same doctrine as the
-            # cerebras per-model gates, user directive 2026-09-13).
+            # free-tier gate: 1 request per 65 s, non-blocking
+            # (a full window moves on to the next provider)
             model_rate_gates={
                 "qwen3.8-27b:free": (1, 65.0),
                 "glm-5.3:free": (1, 65.0),
@@ -951,47 +737,29 @@ def _provider_kwargs(provider: _Provider, model: str, temperature: float,
     if timeout is not None:
         kwargs["timeout"] = timeout
     if provider.force_max_tokens:
-        # NIM hangs without max_tokens; Cerebras charges the model's full
-        # default completion budget (~16K tokens for gpt-oss-120b) against
-        # the 30K TPM wall without a cap (live-verified 2026-09-12).
+        # NIM hangs without max_tokens, and Cerebras
+        # charges the full default budget without a cap
         kwargs["max_tokens"] = _NVIDIA_DEFAULT_MAX_TOKENS
     if model in provider.model_max_tokens:
-        # per-model cap wins (OpenRouter PRE-AUTHORIZES the requested
-        # max_tokens against remaining credit and 402s when it exceeds the
-        # balance — live-measured 2026-09-13: cap 2000 rejected, 1500
-        # passed; the provider-wide 3000 default does not always fit)
+        # a per-model cap wins (OpenRouter rejects
+        # a max_tokens above the credit left)
         kwargs["max_tokens"] = provider.model_max_tokens[model]
     if "gpt-oss" in model.lower() and provider.name == "nvidia":
-        # NIM gpt-oss-120b hangs at any other temperature (§13.4) —
-        # NIM-specific quirk; other providers keep the caller's value.
+        # NIM gpt-oss-120b hangs with any other temperature
         kwargs["temperature"] = 1.0
     if provider.name == "cerebras" and "qwen" in model.lower():
-        # Cerebras qwen-3.8-27b is a REASONING model: with reasoning on,
-        # it burns the ENTIRE max_tokens budget on hidden reasoning tokens
-        # and returns 200 with EMPTY content (finish_reason=length) —
-        # live-verified 2026-09-13: catalog-sized prompts empty at
-        # max_tokens 3000 AND 16000, while reasoning_effort=none answers
-        # the same prompt in 0.4 s with valid JSON. The pipeline's calls
-        # are all extraction/grading tasks that don't need CoT.
+        # Cerebras qwen-3.8-27b is a reasoning model: with
+        # reasoning on, it can spend all of max_tokens on hidden
+        # reasoning and return empty content, so turn reasoning off
         kwargs["extra_body"] = {"reasoning_effort": "none"}
     return kwargs
 
 
 def _strip_json_fences(content: str) -> str:
-    """Tolerant structured-output extraction (2026-09-01).
-
-    Smaller instruct models (e.g. Mistral-Small-3.2) frequently wrap the
-    JSON in markdown fences or prepend prose despite the raw-JSON
-    instruction; a ```json fence must not burn a full failover cycle +
-    wall-clock budget. Extract the outermost JSON object instead.
-    """
+    """Get the JSON object out of a reply
+    with markdown fences or extra text."""
     if not content:
-        # Empty completion (e.g. Cerebras qwen under TPM pressure returns
-        # 200 with empty content): treat as a TRANSIENT, retryable error
-        # — raising here (instead of returning None into pydantic's
-        # model_validate_json, which crashes with an opaque json_type
-        # error) lets the failover layer retry the same provider and fall
-        # over to the next one cleanly.
+        # empty reply: raise a transient error so the failover can retry
         raise ValueError(
             "empty completion from provider (content=None) — transient"
         )
@@ -1009,17 +777,9 @@ def _strip_json_fences(content: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Tolerant structured-output parsing (2026-10-20)
-#
-# Some models (NIM meta/muse-glimmer-30b, GLM, small instruct models) return
-# replies that are almost — but not exactly — the requested JSON: cut off
-# mid-string at the output cap, wrapped in prose / <think> blocks, with
-# trailing commas, smart quotes, Python literals, single quotes, a wrapper
-# object, a bare list, or values of the wrong JSON type ("4" for 4, one id
-# instead of a list, {"3": 4} instead of [{"chunk": 3, "score": 4}]).
-# ``_parse_structured`` turns every such reply into the response model when
-# its content allows it; only a reply with no recoverable content still
-# raises the pydantic ValidationError (the caller's fallback then applies).
+# Tolerant parsing of structured replies
+# Some models return almost valid JSON (cut off, wrapped in text, trailing
+# commas, wrong quotes). The helpers below try to repair it before giving up.
 # --------------------------------------------------------------------------- #
 import ast as _ast
 import re as _re
@@ -1080,8 +840,8 @@ def _fix_syntax(s: str) -> str:
 
 
 def _close_truncated(s: str):
-    """Parse a reply cut off mid-way (output cap): close the open string and
-    brackets; if that does not parse, cut back to the last complete element."""
+    """Parse a reply that was cut off: close the open string
+    and brackets, or cut back to the last complete element."""
     stack, in_str, esc, cuts = [], False, False, []
     for i, ch in enumerate(s):
         if in_str:
@@ -1113,7 +873,7 @@ def _close_truncated(s: str):
     attempts = [close(s, stack, in_str)]
     attempts += [close(s[:i], st, False) for i, st in reversed(cuts[-12:])]
     if in_str and stack and stack[-1] == "[":
-        # cut inside a list item (e.g. half an id): drop it, keep the rest
+        # cut inside a list item: drop it and keep the rest
         attempts = attempts[1:] + attempts[:1]
     for a in attempts:
         try:
@@ -1124,8 +884,8 @@ def _close_truncated(s: str):
 
 
 def _loads_lenient(s: str):
-    """JSON value from ``s`` or None: strict, fixed syntax, Python literal,
-    truncated."""
+    """Parse a JSON value from s (strict, fixed
+    syntax, Python literal or truncated), or None."""
     for attempt in (lambda: json.loads(s),
                     lambda: json.loads(_fix_syntax(s)),
                     lambda: _ast.literal_eval(s.strip())):
@@ -1141,8 +901,7 @@ def _loads_lenient(s: str):
 def _json_candidates(text: str) -> list[str]:
     """Substrings that may hold the answer object, most likely first."""
     cands: list[str] = []
-    # every complete object / array, longest first (a reply may carry an
-    # example object in its prose before the real one)
+    # every complete object or array, longest first
     found = []
     for m in _re.finditer(r"[{\[]", text):
         try:
@@ -1254,9 +1013,7 @@ def _coerce_value(v, tp):
 
 
 def _dict_to_items(d: dict, item) -> list:
-    """{"3": {"score": 4}} or {"3": 4} as a list of ``item`` objects: the key
-    fills the first required field the value does not carry, a scalar value
-    the next required field."""
+    """Turn {"3": {"score": 4}} or {"3": 4} into a list of item objects."""
     required = [n for n, f in item.model_fields.items() if f.is_required()]
     out = []
     for k, val in d.items():
@@ -1276,17 +1033,17 @@ def _dict_to_items(d: dict, item) -> list:
 
 
 def _coerce_obj(obj, model):
-    """Map a parsed JSON value onto ``model``'s fields (key spelling, wrapper
-    objects, bare lists / scalars, field types)."""
+    """Map a parsed JSON value onto the model's fields
+    (names, wrappers, bare lists or scalars, types)."""
     fields = model.model_fields
     if not isinstance(obj, dict):
         lists = [n for n, f in fields.items()
                  if _typing.get_origin(_unwrap_optional(f.annotation)) in (list, tuple, set)]
         required = [n for n, f in fields.items() if f.is_required()]
         if isinstance(obj, list) and len(lists) == 1:
-            obj = {lists[0]: obj}                       # bare list → the list field
+            obj = {lists[0]: obj}                       # bare list -> list field
         elif not isinstance(obj, list) and len(required) == 1:
-            obj = {required[0]: obj}                    # bare scalar → the one field
+            obj = {required[0]: obj}                    # bare scalar -> the field
         else:
             return obj
     by_norm = {_norm_key(n): n for n in fields}
@@ -1294,7 +1051,7 @@ def _coerce_obj(obj, model):
         if f.alias:
             by_norm.setdefault(_norm_key(f.alias), n)
     if not (set(map(_norm_key, obj)) & set(by_norm)):
-        # wrapper object: {"result": {...}} / {"ChildReflection": {...}}
+        # wrapper object like {"result": {...}}
         inner = [v for v in obj.values() if isinstance(v, dict)]
         if len(inner) == 1 and set(map(_norm_key, inner[0])) & set(by_norm):
             obj = inner[0]
@@ -1313,14 +1070,16 @@ def _coerce_obj(obj, model):
         f = fields[name]
         v = _coerce_value(v, f.annotation)
         if v is None and not f.is_required():
-            continue                                   # null → the field default
+            continue                                   # null -> field default
         out[name] = v
     return out
 
 
 def _parse_structured(response_model, content: str):
-    """Reply text → ``response_model`` instance, as tolerant as the content
-    allows. Raises the strict ValidationError when nothing is recoverable."""
+    """Parse the reply into response_model as tolerantly as possible.
+
+    Raises the strict ValidationError if nothing works.
+    """
     if not content:
         raise ValueError("empty completion from provider (content=None) — transient")
     from pydantic import ValidationError
@@ -1330,8 +1089,6 @@ def _parse_structured(response_model, content: str):
     names |= {f.alias for f in response_model.model_fields.values() if f.alias}
     cands = _json_candidates(text)
     # 1) strict, but only for an object that names a field of the model
-    #    exactly — {"result": {...}} or {"childConceptIds": [...]} would
-    #    validate as an all-default (empty) model and lose the answer
     for cand in cands:
         try:
             obj = json.loads(cand)
@@ -1342,9 +1099,8 @@ def _parse_structured(response_model, content: str):
                 return response_model.model_validate(obj)
             except ValidationError:
                 pass
-    # 2) lenient: repaired syntax / truncation + field coercion; of all
-    #    candidates the one filling the most model fields wins (an inner
-    #    list or sub-object also validates, but carries less of the answer)
+    # 2) lenient: repair the syntax and map the fields;
+    # the candidate that fills the most fields wins
     best, best_key = None, None
     for cand in cands:
         obj = _loads_lenient(cand)
@@ -1363,21 +1119,13 @@ def _parse_structured(response_model, content: str):
     if best is not None:
         logger.info("structured reply repaired into %s", response_model.__name__)
         return best
-    # strict path (also the models' own prose handling, e.g. an empty
-    # selection written as a sentence); raises when nothing fits
+    # strict path, raises if nothing fits
     return response_model.model_validate_json(_strip_json_fences(content))
 
 
 def _openrouter_afford_tokens(exc: BaseException) -> Optional[int]:
-    """OpenRouter 402 afford-retry: parse "can only afford N" from the body.
-
-    OpenRouter PRE-AUTHORIZES max_tokens against remaining credit; a 402
-    self-reports the affordable cap ("...you requested up to 1500 tokens,
-    but can only afford 874" — live-measured 2026-09-13). The balance
-    shrinks as the account spends, so a static cap grows stale; parsing N
-    and resending once at cap N keeps the qwen fallback lane alive down
-    to the last cent. None for any other error shape.
-    """
+    """Parse "can only afford N" from an
+    OpenRouter 402 error, or return None."""
     import re as _re
 
     m = _re.search(r"can only afford (\d+)", str(exc))
@@ -1390,26 +1138,22 @@ def _openrouter_afford_tokens(exc: BaseException) -> Optional[int]:
 
 class FauLlmApi:
     def __init__(self):
-        # Provider registry: FAU gateway primary + free-tier fallbacks
-        # (OpenRouter, Zenmux, TokenRouter, NVIDIA NIM). Load is dissipated
-        # across all healthy providers when FAU errors under concurrency.
+        # providers: the FAU gateway first, then the fallbacks
         self.providers = _default_providers()
         if not self.providers:
             raise RuntimeError("No LLM provider configured (missing API keys?)")
 
-        # Primary client kept for backwards compatibility (= FAU provider).
+        # primary client kept for old code (the FAU provider)
         self.client = self.providers[0].client()
 
-        # Available models — identifiers are FAU gateway ids and double as the
-        # logical model names resolved per provider (see self.providers).
+        # model ids are FAU gateway ids, also used
+        # as logical names for the other providers
         self._rr_call = 0   # per-call rotation for _pick_order (spread)
-        # Pinned models (UI selection, 2026-10-20): logical id -> provider
-        # name. A pinned id is served ONLY by that provider under its exact
-        # id — no cross-provider failover, no fallback model ids.
+        # pinned models (UI choice): logical
+        # id -> provider, no failover for them
         self.pins: dict[str, str] = {}
-        #revoked self.kimi       = "moonshot/Kimi-K2.6"                        # 1T  8x RTX Pro 6000 BSE (MoE)
-        #revoked self.nemotron   = "NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4"   # 550B 8x RTX Pro 6000 BSE
-        #revoked self.qwen36     = "Qwen/Qwen3.6-35B-A3B-FP8"                  # 35B  1x H100 (MoE)
+        # revoked: Kimi-K2.6, Nemotron-3-Ultra-550B-A55B-NVFP4,
+        # Qwen3.6-35B-A3B-FP8
         self.gemma4     = "RedHatAI/gemma-4-31B-it-FP8-block"         # 31B  1x H100 (MoE)
         self.mistral    = "mistralai/Mistral-Medium-3.5-128B"          # 128B 4x H100
         self.minimax    = "MiniMaxAI/MiniMax-M3-MXFP8"                # 440B 8x RTX Pro 6000 BSE (MoE)
@@ -1417,17 +1161,15 @@ class FauLlmApi:
         self.deepseekv4 = "deepseek-ai/DeepSeek-V4-Flash-0731"      # 284B 4x H100  (MoE)
         self.nemotron = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
         self.nemotron_ultra = "nvidia/nemotron-3-ultra-550b-a55b:free"  # 550B-A55B frontier reasoning (OpenRouter free)
-        # Cerebras free-tier lane (live-verified 2026-09-12): 450 RPM /
-        # 150K TPM — 90x the gpt-oss-120b lane on the same key; ultra-fast
-        # inference (~0.2-0.4 s trivial probes). Logical id = Cerebras id.
+        # Cerebras free-tier model (fast, 450 RPM)
         self.qwen38 = "qwen-3.8-27b"
 
-    # -- provider introspection --------------------------------------------- #
+    # -- provider introspection --
     def provider_stats(self) -> dict:
         """Per-provider health/usage snapshot (persisted by LLM stages)."""
         return {p.name: p.snapshot() for p in self.providers}
 
-    # -- dynamic model registration (user model selection, 2026-09-02) ---- #
+    # -- dynamic model registration (UI model choice) --
     def _provider_by_name(self, name: str) -> Optional[_Provider]:
         for p in self.providers:
             if p.name == name:
@@ -1435,13 +1177,13 @@ class FauLlmApi:
         return None
 
     def list_provider_models(self, provider: str) -> list[str]:
-        """Live /v1/models of ONE named provider (faux-generic; sorted)."""
+        """Return the live /v1/models of one provider (sorted)."""
         p = self._provider_by_name(provider)
         if p is None:
             return []
         try:
-            # a short limit: the client's 300 s default stalled the chat
-            # server's start while the FAU gateway hung (2026-11-12)
+            # short timeout so a hanging gateway
+            # does not block the server start
             r = p.client().models.list(timeout=20.0)
             return sorted(m.id for m in r.data)
         except Exception as exc:  # noqa: BLE001
@@ -1451,14 +1193,9 @@ class FauLlmApi:
     def register_model(self, logical_model: str, provider: str,
                        provider_model: Optional[str] = None,
                        validate: bool = True) -> bool:
-        """Register/refresh a model mapping at runtime (user UI selection).
+        """Add or refresh a model mapping at runtime (UI choice).
 
-        ``logical_model`` is the id the pipeline calls with; it is added to
-        the named provider's ``models`` map (id serves itself by default).
-        With ``validate=True`` the id must appear in the provider's LIVE
-        /v1/models catalog (or already be served) — a typo/garbage id must
-        never poison the roster (the pipeline would call it and fail).
-        Thread-safe; idempotent.
+        With validate=True the id must be in the provider's live model list.
         """
         p = self._provider_by_name(provider)
         if p is None:
@@ -1489,9 +1226,8 @@ class FauLlmApi:
 
     def resolve_for(self, provider: "_Provider",
                     model: str) -> Optional[str]:
-        """``provider.resolve`` honoring pins: a pinned model resolves
-        only on its pinned provider and only to its own id (a cooled or
-        disabled exact id is NOT replaced by a roster fallback id)."""
+        """Like provider.resolve, but a pinned
+        model only resolves on its own provider."""
         pin = self.pins.get(model)
         if pin is None:
             return provider.resolve(model)
@@ -1500,8 +1236,7 @@ class FauLlmApi:
         return model if provider.resolve(model) == model else None
 
     def close_clients(self) -> None:
-        """Close every provider's HTTP client (UI Stop): requests in flight
-        on them fail immediately; the next call opens a fresh client."""
+        """Close all HTTP clients (UI Stop); the next call opens new ones."""
         for p in self.providers:
             with p._client_lock:
                 c, p._client = p._client, None
@@ -1517,36 +1252,24 @@ class FauLlmApi:
                 with p._lock:
                     p.models.pop(logical_model, None)
 
-    # -- live model catalogs (user model selection) ------------------------- #
+    # -- live model catalogs (UI model choice) --
     def list_fau_models(self) -> list[str]:
-        """Live FAU gateway /v1/models (sorted) — the FAU provider only."""
+        """Return the live FAU gateway /v1/models (sorted)."""
         p = self._provider_by_name("fau")
         return self.list_provider_models("fau") if p else []
 
     @staticmethod
     def list_nvidia_free_models(api_key: Optional[str] = None) -> list[dict]:
-        """NVIDIA NIM **free inference** models — the live catalog behind
-        https://build.nvidia.com/models?filters=nimType%3Anim_type_preview.
+        """Return the free NVIDIA NIM models.
 
-        Two sources are merged (both live, no hard-coding):
-        1. The build.nvidia.com page payload (RSC chunks) — carries the
-           nim_type_preview ("Free Endpoint") records with display names +
-           descriptions; every record is cross-checked against the
-           **inference API /v1/models** so only models the key can actually
-           call are offered.
-        2. The API catalog alone (fallback when the HTML shape changes) —
-           chat-capable inference ids.
-
-        Returns [{"id": "deepseek-ai/deepseek-v4-flash-0731",
-                  "display": "DeepSeek V4 Flash", "description": "..."}]
-        sorted by id. The UI's Refresh button calls this live — the list
-        always reflects NVIDIA's current free-model roster.
+        Merges the live API model list with the
+        build.nvidia.com catalog page (names and free status).
         """
         import re as _re
         import urllib.request
 
         key = api_key or os.getenv("NVIDIA_API_KEY", "")
-        # ---- 1) live inference API catalog (authoritative for the key) -- #
+        # ---- 1) live API model list ----
         api_ids: set[str] = set()
         try:
             req = urllib.request.Request(
@@ -1559,12 +1282,9 @@ class FauLlmApi:
         except Exception as exc:  # noqa: BLE001
             logger.warning("NVIDIA /v1/models failed: %s", exc)
 
-        # ---- 2) build.nvidia.com catalog page (names + free-status) ------ #
-        # The ?filters= query trips a persistent bot-challenge (202, empty)
-        # from datacenter IPs, but the UNFILTERED /models page serves the
-        # full catalog — each ENDPOINT record carries its nimType labels
-        # ("Free Endpoint" == the nim_type_preview free-inference tier),
-        # so the free roster is derived client-side from the same data.
+        # ---- 2) build.nvidia.com catalog page (names and free status) ----
+        # The filtered URL gets a bot check, but the
+        # unfiltered /models page has the full catalog.
         meta: dict[str, tuple[str, str]] = {}
         try:
             import requests as _requests
@@ -1607,22 +1327,22 @@ class FauLlmApi:
         except Exception as exc:  # noqa: BLE001
             logger.warning("build.nvidia.com catalog parse failed: %s", exc)
 
-        # publisher prefixes known from the org/model naming (API ids are
-        # <org>/<model>; the page records carry the bare <model> name)
+        # publisher prefixes from the org/model ids
+        # (the page only has the bare model name)
         api_by_bare = {}
         for aid in api_ids:
             if "/" in aid:
                 api_by_bare[aid.split("/", 1)[1]] = aid
 
         out: dict[str, dict] = {}
-        # specialty non-chat services never belong in a pipeline-model menu
+        # skip non-chat services (embeddings, safety, ...)
         _EXCL = ("embed", "nemoretriever", "nvclip", "safety", "guard",
                  "translate", "detector", "vila", "neva", "deplot", "kosmos",
                  "fuyu", "ocr", "parse", "clip", "riva", "cosmos",
                  "diffusion", "voicechat", "vlm", "calibration",
                  "synthetic", "speaker")
         if meta and api_ids:
-            # both live: page metadata ∩ API-catalog ids (callable set)
+            # keep the models that are on both lists
             for bare, (disp, desc) in meta.items():
                 aid = api_by_bare.get(bare)
                 if aid and not any(x in aid.lower() for x in _EXCL):
@@ -1657,47 +1377,19 @@ class FauLlmApi:
 
     def _pick_order(self, cands: list[_Provider],
                     model: Optional[str] = None) -> list[_Provider]:
-        """Capacity-weighted rotating dispatch = sustained multi-provider use.
+        """Order the providers for one call.
 
-        User directive (2026-08-31): concurrent requests must ALWAYS be sent
-        via multiple providers at each provider's max allowed concurrency —
-        never pile onto one provider until it trips. Two mechanisms:
-
-        1. **Utilization-ascending sort** (unchanged): under load, a call
-           lands on the least-utilized healthy provider, so each provider
-           fills toward its own ``max_concurrent`` in parallel.
-        2. **Per-call rotation of the start position**, weighted by each
-           provider's capacity share: even under LIGHT load, consecutive
-           calls start walking the order at different providers, so traffic
-           is spread across every healthy provider from the first call
-           (previously all calls shared one order and stampeded the
-           priority-0 provider until it saturated/429'd).
-
-        FAU-first override (user directive 2026-09-09): for the FAU-first
-        models (``deepseek-ai/DeepSeek-V4-Flash-0731``) the spread rotation
-        is SKIPPED — FAU is always tried first, and the remaining
-        ASSOCIATED providers follow by utilization/priority. On a FAU 500 /
-        server-side outage the breaker permanently disables it, so the
-        very next candidate (an associated provider) serves the call.
-        Cerebras-first override (user directive 2026-09-13) takes
-        precedence over both for ``gpt-oss-120b`` / ``qwen-3.8-27b``:
-        cerebras strictly first while the $5 free credit lasts.
+        Usually the least busy provider comes first and the start rotates
+        per call. Cerebras-first and FAU-first models skip the rotation.
         """
         order = sorted(cands, key=lambda p: (p.utilization(), p.priority))
         if model in _CEREBRAS_FIRST_MODELS:
-            # Cerebras-first (user directive 2026-09-13): no spread
-            # rotation — cerebras strictly first while the $5 free credit
-            # lasts; the other associated providers follow in
-            # utilization/priority order as the failover chain. Credit
-            # exhaustion (401/402/403) breaker-disables cerebras for 6 h,
-            # so the chain degrades automatically; a full per-model RPM
-            # window fails over instantly (_GateBusy, no queueing).
+            # Cerebras-first: Cerebras strictly first,
+            # then the others by load and priority
             cb = [p for p in order if p.name == "cerebras"]
             rest = [p for p in order if p.name != "cerebras"]
             if model in _STRICT_ORDER_AFTER_CEREBRAS:
-                # Strict second tier (user directive 2026-09-13): unorouter
-                # qwen3.8-27b:free (1 req/min) right after cerebras — before
-                # any other provider; then the rest by priority.
+                # then the free unorouter qwen, then the rest by priority
                 second = [p for p in rest
                           if p.name in _STRICT_ORDER_AFTER_CEREBRAS[model]]
                 others = [p for p in rest
@@ -1705,17 +1397,13 @@ class FauLlmApi:
                 return cb + second + others
             return cb + rest
         if model in _FAU_FIRST_MODELS:
-            # FAU-first (user directive 2026-09-09): no spread rotation —
-            # FAU strictly first; the other associated providers follow in
-            # utilization/priority order as the failover chain.
+            # FAU-first: FAU strictly first, then
+            # the others by load and priority
             fau = [p for p in order if p.name == "fau"]
             rest = [p for p in order if p.name != "fau"]
             return fau + rest
         if len(order) > 1:
-            # strict per-call round-robin of the start position: every
-            # consecutive group of len(order) calls hits every healthy
-            # provider exactly once as first choice (capacity differences
-            # are absorbed by the utilization sort + per-provider caps)
+            # round robin of the first provider per call
             start = self._rr_call % len(order)
             self._rr_call += 1
             order = order[start:] + order[:start]
@@ -1730,30 +1418,10 @@ class FauLlmApi:
         response_model: Optional[Type[T]] = None,
         timeout: Optional[float] = None,
     ) -> Union[str, T]:
-        """Create a chat completion request with multi-provider failover.
+        """Send a chat completion with multi-provider failover.
 
-        Args:
-            model:          Model identifier (use one of the ``self.*`` constants;
-                            FAU gateway ids act as logical names resolved per
-                            provider).
-            system_prompt:  System-role message.
-            user_prompt:    User-role message.
-            temperature:    Sampling temperature (default 0.1).
-            response_model: Optional subclass of ``StructuredResponse``.  When
-                            provided, the JSON schema is injected into the system
-                            prompt and the response is parsed into a validated
-                            instance of that model.
-            timeout:        Optional per-request timeout in seconds. ``None``
-                            (default) uses the client default; a float bounds
-                            the wait so a stalled model can be failed over.
-
-        Returns:
-            ``str`` when *response_model* is ``None``, otherwise a validated
-            instance of *response_model*.
-
-        Raises:
-            The last provider's exception when **every** candidate provider
-            failed (callers' transient-retry logic then fires).
+        Returns the text, or a response_model instance if response_model
+        is given. Raises the last error only if every provider failed.
         """
         if response_model is not None:
             schema = response_model.model_json_schema()
@@ -1772,10 +1440,8 @@ class FauLlmApi:
         cands = self._candidates(model)
         last_exc: Optional[BaseException] = None
         deadline = time.monotonic() + _MAX_FAILOVER_WAIT
-        # providers whose reply failed to parse into response_model: out for
-        # the rest of this call — resending the identical prompt returns the
-        # same unparseable reply (2026-10-19: one Stage-5 call re-sent ~30
-        # times in 150 s windows on the v7 qwen run)
+        # providers whose reply could not be parsed
+        # are skipped for the rest of this call
         unparsed: set[str] = set()
 
         def _parse_failure(exc: BaseException) -> bool:
@@ -1786,16 +1452,9 @@ class FauLlmApi:
             return isinstance(exc, pydantic.ValidationError)
 
         def _others_unavailable(provider: "_Provider") -> bool:
-            """True when every OTHER candidate is cooling down or disabled.
+            """True when every other provider is cooling down or disabled.
 
-            Live breaker state (not the static roster): a provider hit by a
-            402/429-regime is disabled for hours, so the roster may list
-            three candidates while only one lane actually serves traffic.
-            In that state a full per-model rate gate MUST queue (blocking)
-            — a _GateBusy skip would have nowhere to spill and the loop
-            would burn the caller's wall budget in "all providers
-            unavailable" spins (measured 2026-09-13 evening, qwen
-            unorouter free tier after cerebras credit exhaustion).
+            Then a full rate gate has to wait instead of skipping.
             """
             for other in cands:
                 if other is provider:
@@ -1806,34 +1465,12 @@ class FauLlmApi:
 
         def _attempt(provider: "_Provider", provider_model: str,
                      max_tokens_override: Optional[int] = None):
-            """One request on one provider; raises on failure.
-
-            Sends on rate-gated providers (NVIDIA: 40 req/min hard cap) only
-            after the sliding window admits them; stream-only models (NIM
-            deepseek-v4-flash-0731 buffers indefinitely without SSE) are
-            read via stream=True. Per-model gates (Cerebras) are
-            NON-BLOCKING in the failover loop — a full window raises
-            _GateBusy so the call instantly spills to the next provider
-            instead of queueing at the 4 req/min wall (user directive
-            2026-09-13: cerebras first at max rate, never a queue).
-            ``max_tokens_override`` serves the OpenRouter afford-retry
-            (402 "can only afford N" -> one immediate resend at cap N).
-            """
+            """Send one request to one provider; raises on failure."""
             provider.rate_gate_acquire(
                 provider_model,
-                # NON-BLOCKING per-model gates (cerebras RPM walls; unorouter
-                # 1/min free tiers): a full window raises _GateBusy so the
-                # call instantly spills to the next provider instead of
-                # queueing (user directive 2026-09-13: first-priority lanes
-                # run at max allowed rate, never a queue). The NVIDIA
-                # provider-WIDE gate (when present) stays blocking — NIM
-                # queueing is the intended backpressure. LAST-LANE gates
-                # (unorouter free tiers, 2026-09-13 evening) BLOCK: when
-                # every other candidate is cooling down or disabled, a
-                # _GateBusy skip cannot spill anywhere — the loop would
-                # spin through "all providers unavailable" and the caller
-                # wall budget dies before the 1/min window cools. Queueing
-                # the send (up to ~65 s) is the only forward-progress path.
+                # per-model gates do not block, a full window
+                # moves on to the next provider. They do
+                # block when no other provider is available.
                 non_blocking=(
                     provider_model in provider.model_rate_gates
                     and not _others_unavailable(provider)
@@ -1858,8 +1495,7 @@ class FauLlmApi:
                         chunks.append(event.choices[0].delta.content)
                 content = "".join(chunks)
                 if not content:
-                    # Empty completion under load; treated as transient so
-                    # failover/retry logic fires.
+                    # empty reply under load, treated as transient
                     import openai
                     raise openai.APIConnectionError(
                         message=(f"empty stream from model {provider_model} "
@@ -1872,8 +1508,7 @@ class FauLlmApi:
                 **kwargs,
             )
             if not getattr(response, "choices", None):
-                # Empty completion under load; treated as transient so
-                # failover/retry logic fires.
+                # empty reply under load, treated as transient
                 import openai
                 raise openai.APIConnectionError(
                     message=(f"empty choices from model {provider_model} "
@@ -1881,10 +1516,8 @@ class FauLlmApi:
                     request=None)
             content = response.choices[0].message.content
             if not content:
-                # 200-with-empty-content (observed on Cerebras qwen-3.8
-                # under TPM pressure): transient, retryable — must NOT
-                # flow into _strip_json_fences/pydantic (opaque json_type
-                # crash) or the caller's text path as None.
+                # 200 with empty content: transient,
+                # retry instead of passing None on
                 import openai
                 raise openai.APIConnectionError(
                     message=(f"empty content from model {provider_model} "
@@ -1893,13 +1526,8 @@ class FauLlmApi:
                     request=None)
             return content
 
-        # Deadline-bounded failover loop. Non-blocking slot acquisition first
-        # (a saturated provider is skipped so the call lands elsewhere); when
-        # every candidate is in cooldown the loop WAITS for the earliest
-        # recovery instead of failing fast (the FAU Retry-After-60 regime),
-        # and when all providers are merely saturated it blocks on the least
-        # utilized one. The call surfaces to the caller's retry logic only
-        # after the wait budget is exhausted.
+        # failover loop with a deadline: skip busy providers, and wait
+        # for the earliest cooldown if all of them are cooling down
         while True:
             _check_abort()
             cooldowns: list[float] = []
@@ -1930,24 +1558,16 @@ class FauLlmApi:
                     provider.record_success()
                     return content
                 except _GateBusy:
-                    # Cerebras per-model RPM window full: NOT a failure —
-                    # fail over instantly, no breaker penalty, no streak
-                    # (the provider stays healthy; the next batch fires
-                    # when the window cools). If every OTHER provider also
-                    # fails, the loop's not-attempted/all-cooled logic
-                    # handles the wait.
+                    # per-model window full: not a
+                    # failure, move on without a penalty
                     provider.record_gate_skip(provider_model)
                 except Exception as exc:  # noqa: BLE001 — fail over
                     _check_abort()   # closed by a cancel: not a failure
                     afford = (_openrouter_afford_tokens(exc)
                              if provider.name == "openrouter" else None)
                     if afford is not None:
-                        # OpenRouter 402 afford-retry (qwen fallback lane):
-                        # the 402 body self-reports the affordable cap; ONE
-                        # immediate resend at that cap (provider+model are
-                        # still held — semaphore not released) keeps the
-                        # lane alive as the credit balance shrinks. Failure
-                        # of the resend falls through to record_failure.
+                        # OpenRouter 402: resend once
+                        # with the affordable max_tokens
                         try:
                             content = _attempt(
                                 provider, provider_model,
@@ -1974,27 +1594,21 @@ class FauLlmApi:
             if now >= deadline:
                 break
             if cooldowns:
-                # All serving candidates are cooling down (or the failed ones
-                # are): wait for the earliest recovery — but when another
-                # provider is merely saturated, poll briefly instead so a
-                # freed slot is picked up immediately. Permanently disabled
-                # (500-outage) providers report inf and are never waited on.
+                # all candidates are cooling down: wait for the
+                # earliest one (poll if another one is only busy)
                 finite = [c for c in cooldowns if c != float("inf")]
                 if finite:
                     wait = min(finite) + 0.05 if not saturated else 1.0
                     time.sleep(min(wait, deadline - now))
                     continue
                 if not saturated:
-                    # Only permanently-disabled candidates remain: no provider
-                    # to switch to — surface to the caller now.
+                    # only disabled providers are left: give up
                     break
                 time.sleep(min(1.0, deadline - now))
                 continue
             if not attempted:
-                # No cooldown but every provider is saturated: block on the
-                # least-utilized one for guaranteed forward progress. (A
-                # provider disabled mid-call by a concurrent 500 is skipped —
-                # it no longer resolves the model.)
+                # no cooldown but all providers are
+                # busy: wait on the least busy one
                 provider = next((p for p in self._pick_order(cands, model)
                                   if p.name not in unparsed
                                   and self.resolve_for(p, model) is not None),
@@ -2013,8 +1627,7 @@ class FauLlmApi:
                     provider.record_success()
                     return content
                 except _GateBusy:
-                    # per-model RPM window full (see above): skip, no
-                    # breaker penalty; the loop retries after a settle.
+                    # per-model window full: skip without a penalty
                     provider.record_gate_skip(provider_model)
                 except Exception as exc:  # noqa: BLE001 — fail over
                     _check_abort()   # closed by a cancel: not a failure
@@ -2025,8 +1638,8 @@ class FauLlmApi:
                 finally:
                     provider.exit()
                 continue
-            # Attempted everywhere, all failed, no cooldowns active: brief
-            # settle before the next round (streak breaker will cool offenders).
+            # every provider failed and none is cooling
+            # down: short pause before the next round
             time.sleep(min(1.0, max(deadline - now, 0.05)))
 
         if last_exc is not None:

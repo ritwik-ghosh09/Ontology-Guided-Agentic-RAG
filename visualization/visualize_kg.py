@@ -1,8 +1,7 @@
-"""
-Visualize the DTA ontology as an interactive HTML graph using pyvis.
+"""Show the DTA ontology as an interactive HTML graph with pyvis.
 
-Nodes: categories (large), subcategories (medium), documents (small)
-Edges: rdfs:subClassOf, belongsToSubcategory
+Nodes: categories, subcategories and documents.
+Edges: rdfs:subClassOf and belongsToSubcategory.
 """
 
 import sys
@@ -29,13 +28,10 @@ def build_graph(
     max_docs_per_subcat: int = 5,
     output_path: Path = OUTPUT_HTML,
 ):
-    """
-    Build a pyvis interactive graph from the DTA ontology.
+    """Build the pyvis graph of the DTA ontology and save it as HTML.
 
-    Args:
-        show_documents: If True, include document nodes (can be very large)
-        max_docs_per_subcat: Max document nodes per subcategory (if show_documents)
-        output_path: Where to save the HTML file
+    Document nodes are optional (show_documents),
+    at most max_docs_per_subcat per subcategory.
     """
     mgr = OntologyManager()
     net = Network(
@@ -157,8 +153,7 @@ def _inject_controls(html_path: Path) -> None:
     """Inject the floating controls panel and expose the vis network globally."""
     html = html_path.read_text(encoding="utf-8")
 
-    # Expose pyvis's local `network` variable on window so the sliders can reach it.
-    # pyvis assigns: `var network = new vis.Network(...)`
+    # make pyvis's network variable global so the sliders can use it
     html = html.replace(
         "var network = new vis.Network(",
         "window._dtaNetwork = new vis.Network(",

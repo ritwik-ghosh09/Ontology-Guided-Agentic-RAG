@@ -1,27 +1,9 @@
-"""Replay the retrieval pipeline's hard filters on the v6 eval sets.
+"""Replay the pipeline's hard filters on the v6 eval sets (no LLM).
 
-For every item the two deterministic Tier-1 gates of the Graph_Retriever
-(agents/graph_retriever_agent.py) are run exactly as the pipeline runs them,
-against the item's gold seeds (parents) and gold children:
+Runs the decade gate (S0) and the author gate (S0b) on each item's gold seeds
+and children, like the pipeline does, and writes eval/_v6_filter_replay.json.
 
-- **S0 decade gate** — ``extract_decades(question)`` → decade buckets; a node
-  passes when its ``decades`` property intersects them (``_decades_intersect``).
-  The catalog / nomination gate checks the parents, the post-walk mass gate
-  checks parents and children.
-- **S0b author gate** — the person names the Orchestrator's LLM would extract
-  gate parents family-wise (``_family_author_match``) and children node-wise
-  (``_node_author_match``: ``top_authors``, then ``persons``). Names come
-  from ``--names`` (JSON {item id: [names]}) when given, else from the row's
-  ``person_names`` (the reviewer's reading of the question, written by the
-  builder), else from the gazetteer proxy ``question_persons``.
-  The pipeline skips the post-walk author gate only when it would zero EVERY
-  positive mass, and falls back to the full catalog only when NO parent
-  passes — neither rescues a gold seed while some other family matches.
-
-Pure string math, no LLM. Writes ``eval/_v6_filter_replay.json`` and prints a
-summary.
-
-    python eval/filter_replay_v6.py [--nodes PATH] [--sets main diagnostic]
+Usage: python eval/filter_replay_v6.py [--nodes PATH] [--sets main diagnostic]
 """
 from __future__ import annotations
 
@@ -81,9 +63,8 @@ _PATS: list | None = None
 
 
 def question_persons(question: str) -> list[str]:
-    """Person names a question explicitly names — the stand-in for the
-    Orchestrator LLM's ``person_names`` (gazetteer persons + vetted corpus
-    authors, matched on the question text)."""
+    """Person names the question names (a stand-in
+    for the Orchestrator's person_names)."""
     global _PATS
     if _PATS is None:
         _PATS = _person_patterns()
@@ -105,9 +86,8 @@ def replay_item(snap, row: dict, names: list[str] | None = None) -> dict:
     def dec_ok(cid):
         return _decades_intersect(snap.nodes.get(cid, {}).get("decades"), dl or None)
 
-    # the pipeline drops the author gate when it matches nothing at all
-    # (empty catalog → full catalog; post-walk gate that would zero every
-    # mass → skipped): a name no node knows is recall-safe
+    # the pipeline drops the author gate when it
+    # matches nothing, so an unknown name is safe
     if names and not any(_family_author_match(snap, p, names)
                          for p in snap.parents):
         names_effective: list[str] = []
@@ -121,7 +101,7 @@ def replay_item(snap, row: dict, names: list[str] | None = None) -> dict:
     child_auth = {c: (_node_author_match(snap.nodes.get(c), names_effective)
                       if names_effective else True)
                   for c in children}
-    # catalog gate: which parents pass both filters (empty → full catalog)
+    # catalog gate: parents that pass both filters (empty -> full catalog)
     passing = [p for p in snap.parents
                if _decades_intersect(snap.nodes[p].get("decades"), dl or None)
                and (not names_effective

@@ -1,45 +1,7 @@
-"""Ontology v2 vs v4.3 vs the vector-only lane, scored on the eval_v7 gold
-(Enhanced-Ontology.md §14.9).
+"""Ontology v2 vs v4.3 vs the vector-only lane, scored on the eval_v7 gold.
 
-The recorded v4.3 run of one model (default gpt-oss-120b_v7, 24 questions)
-fixes the sub-questions (TODOs) and, for the graph arms, each TODO's seeds,
-causal direction and decade + author filters. Every arm's prior goes through
-the live Layer 2 (hybrid + rerank + prior soft boost, top 20); the per-
-question selection is the orchestrator's ``_best_chunks`` (fair select, top
-20). Scored with the v7 scorer's own functions (``file_match_scores`` /
-``chunk_match_scores``, k = 10) — on the CSV's selections they reproduce
-every retrieval column of ``<model>_v7.csv``.
-
-Arms (per TODO prior → Layer 2; labels in ``LABELS``):
-  v2 — flat, 66 parents, no sub-themes (so no child selection):
-    v2-walk-own-links    the v2 walk's top 30 files (the live v2 arm)
-    v2-walk-v34-links    the same walk over the 18 v3.4 links
-    v2-walk-v43-links    the same walk over the 39 v4.3 links
-    v2-walk-cut          v2-walk-own-links cut to v4.3's live prior size
-    v2-walk+L1-rrf       RRF (k = 60) of Layer 1 (top 50) and the walk, top 40
-    v2-walk+L1-z         z-fusion of the same lanes, top 40
-  v4.3 — 66 parents + 191 sub-themes:
-    v43-walk             the live walk's file ranking, top 30 (before the
-                         Reflector's child selection)
-    v43-walk-cut         v43-walk cut to v4.3's live prior size
-    v43-graph-lane       the live prior: the Reflector's per-sub-theme file
-                         picks (Stage 5), or the Layer-1 alternate when it
-                         picked none
-    v43-graph-lane+T2    the recorded live selection (``<model>_v7.csv``)
-  no graph lane (GRAPH_LANE=0):
-    vector-only          the Layer-1 alternate (exact cosine over the 3,337
-                         Descriptions, S0-decade-gated, top 40) is the prior
-    vector-only+T2       vector-only plus Tier 2 and triage (no graph probe,
-                         so only the BM25 rescue); the selection orders by
-                         Tier-2 quality
-All other arms skip Tier 2 (an LLM), so they compare on equal footing.
-
-Tier 2 runs on the capture's model and provider; its scores and the Layer-2
-hits are cached (``ab_walk_gold_v2.cache.json``), so a rerun makes no LLM
-call.
-
-Run:  .venv/bin/python eval/test/ab_walk_gold_v2.py
-Out:  eval/test/results/ab_walk_gold_v2.json
+The recorded v4.3 run fixes the sub-questions; each arm
+builds its own prior and runs Layer 2 and Tier 2 on it.
 """
 from __future__ import annotations
 
@@ -113,8 +75,8 @@ def _round_robin(lists: list[list[str]]) -> list[str]:
 
 
 class Lanes:
-    """Layer 2 + Tier 2 with a JSON cache (hits without text, Tier-2
-    scores by chunk key)."""
+    """Layer 2 + Tier 2 with a JSON cache (hits
+    without text, Tier-2 scores by chunk key)."""
 
     def __init__(self, pipe):
         self.pipe = pipe
@@ -146,8 +108,8 @@ class Lanes:
         return self.cache[key]
 
     def tier2(self, todo: str, prior: list[str]) -> list[dict]:
-        """The live run_todo tail: Tier 2 on the 20 chunks, then triage
-        (no graph probe chunks on the vector-only lane)."""
+        """The end of the live run_todo: Tier
+        2 on the 20 chunks, then the triage."""
         key = "t2:" + _key(todo, prior)
         if key not in self.cache or _key(todo, prior) not in self.cache:
             full = self._hits(todo, prior)
@@ -166,8 +128,8 @@ class Lanes:
 
 
 def build_priors(recs, pipe):
-    """Per TODO: the graph arms' priors (recorded seeds and filters) and the
-    vector-only prior (the live GRAPH_LANE=0 path)."""
+    """Per TODO: the priors of the graph arms (recorded
+    seeds and filters) and the vector-only prior."""
     import numpy as np
     from qdrant_client import QdrantClient
 
@@ -194,7 +156,7 @@ def build_priors(recs, pipe):
             q = np.asarray(qvec, dtype=np.float32)
             cos = mat @ (q / (np.linalg.norm(q) or 1.0))
             order = list(np.argsort(-cos))
-            if decades:          # Layer 1 for the fusion arms (§14.4)
+            if decades:          # Layer 1 for the fusion arms
                 order = [j for j in order if ab._in_decades(
                     (meta.get(ids[j]) or {}).get("Year"), decades)] or order
             l1 = [ids[j] for j in order[:ab.L1_K]]
@@ -373,8 +335,8 @@ def main() -> None:
 
     plan = build_priors(recs, pipe)
     lanes = Lanes(pipe)
-    # the vector-only lane's Layer 2 runs inside its Tier-2 job (Tier 2
-    # needs the chunk texts the cache does not keep)
+    # the vector-only lane runs Layer 2 inside its
+    # Tier-2 job (Tier 2 needs the chunk texts)
     jobs = list(dict.fromkeys(
         (p["todo"], tuple(pri)) for p in plan
         for arm, pri in p["priors"].items() if arm != "vector-only"))

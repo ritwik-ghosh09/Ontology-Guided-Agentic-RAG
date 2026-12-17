@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ontology-Guided Agentic RAG</title>
 <script>
-  // colour theme before the first paint (light / grey / dark; dark = default)
+  // color theme before the first paint (light,
+  // grey or dark; dark is the default)
   try { document.documentElement.dataset.theme =
           ['light', 'grey', 'dark'].includes(localStorage.getItem('ui-theme'))
             ? localStorage.getItem('ui-theme') : 'dark'; }
@@ -13,8 +14,8 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  // Tailwind's palette for every colour family the page uses comes from CSS
-  // variables, so a theme switch only swaps the variable set below
+  // Tailwind colors come from CSS variables, so a
+  // theme switch only swaps the variables below
   tailwind.config = { theme: { extend: { colors: Object.fromEntries(
     ['gray', 'blue', 'green', 'red', 'amber', 'emerald'].map(f => [f, Object.fromEntries(
       [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(
@@ -197,13 +198,13 @@ function chip(text, color) {
 }
 // all UI timings in seconds
 function fmtS(ms) { return ms == null || isNaN(ms) ? '–' : `${(ms/1000).toFixed(1)} s`; }
-// backend log text: "1234 ms" / "1234.5ms" → "1.2 s"
+// backend log text: "1234 ms" -> "1.2 s"
 function msToS(t) { return String(t).replace(/(\d+(?:\.\d+)?)\s?ms\b/g, (m, v) => `${(+v/1000).toFixed(1)} s`); }
 // one key per TODO string (whitespace-insensitive) for every lookup
 function tkey(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
 function esc(s) { return (s??'').toString().replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 
-// ---- colour theme (header switch; remembered per browser) ----------------- //
+// ---- color theme (header switch, saved per browser) ----
 const THEME_KEY = 'ui-theme';
 function applyTheme(t) {
   if (!['light', 'grey', 'dark'].includes(t)) t = 'dark';
@@ -227,12 +228,10 @@ $('chat-form').addEventListener('submit', async (e) => {
   runQuery(q);
 });
 
-// ---- pipeline model selection (beside Senden) ------------------------ //
-// FAU gateway (chat models only), NVIDIA NIM (free tier), AcademicCloud
-// (its live catalog) and Groq — each model only while its last probe passed
-// (server: api/model_health.py). The chosen model drives EVERY pipeline LLM
-// call through its provider only (no failover) — a selection is
-// (provider, model).
+// ---- model selection (next to Senden) ----
+// FAU, NVIDIA NIM, AcademicCloud and Groq models, each only
+// while its last probe passed. The chosen model runs every
+// pipeline LLM call on its provider only (no failover).
 let modelCatalog = {fau: [], nvidia: [], academiccloud: [], groq: []};
 let menuState = {checking: 0, removed: [], limits: {}, selection_note: ''};
 let menuPoll = null;
@@ -292,7 +291,7 @@ function pollMenuWhileChecking() {
   }, 5000);
 }
 
-// why a model left the menu, in short (the raw error stays in the tooltip)
+// why a model left the menu, in short (the raw error is in the tooltip)
 function explainError(e) {
   e = e || '';
   if (/404|not found|does not exist/i.test(e)) return 'Modell beim Anbieter nicht (mehr) vorhanden (404)';
@@ -365,7 +364,7 @@ function renderModelMenu(selected) {
 }
 
 async function initModels() {
-  // saved-by-default selection: server-persisted first, localStorage mirror
+  // saved selection: from the server first, localStorage as a mirror
   let selected = null;
   try {
     const d = await fetchModels();
@@ -380,8 +379,7 @@ async function initModels() {
   const known = local && Object.entries(modelCatalog).some(([k, items]) =>
     items.some(m => isSel(local, k, m.id)));
   if (local && known && !(local.model === selected.model && local.provider === selected.provider)) {
-    // re-apply the user's saved choice if the server lost it (restart) —
-    // its provider, or the first catalog that lists the model
+    // re-apply the saved choice if the server lost it (restart)
     let prov = local.provider;
     if (!prov) for (const [k, items] of Object.entries(modelCatalog)) {
       if (items.find(m => m.id === local.model)) { prov = k; break; }
@@ -451,17 +449,15 @@ async function runQuery(query) {
     setStatus('error', 'Fehler');
     return;
   }
-  sessionId = session_id;   // stable across the chat session → agent memory
+  sessionId = session_id;   // same for the whole chat session (agent memory)
   currentRun(run_id, query);
 }
 
-// "Neue Sitzung": back to the state the UI opened in — any running chain
-// is stopped (server: pipeline + all LLM calls; queued runs never start),
-// the session memory is dropped server-side, and every panel is cleared.
-// The chosen model stays (it is a saved setting, not session state).
+// "Neue Sitzung": stop any running chain, drop the session memory
+// on the server and clear every panel. The chosen model stays.
 $('new-session').addEventListener('click', async () => {
   const sid = sessionId, runId = activeRunId;
-  // local teardown first: no event of the old run may paint the new state
+  // local teardown first, so no event of the old run paints the new state
   if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
   setActiveRun(null);
   sessionId = null;
@@ -503,19 +499,19 @@ let todoItems = {};
 let todoNums = {};
 let renderedKeys = new Set();   // sections already live-rendered this run
 let sessionId = null;          // agent-memory session (server-side Q/A turns)
-let citeSets = {};              // run id → {n: citation chunk} (each answer keeps its own)
-let autoCites = {};             // run id → [{pos, nums}] backfilled for uncited paragraphs
+let citeSets = {};              // run id -> {n: citation chunk}
+let autoCites = {};             // run id -> [{pos, nums}] backfilled citations
 let curCites = null;            // run id of the answer being written
 let renderPending = false;      // streamed answer: one re-render per frame
 let streamingEl = null;        // live answer bubble
 let streamBuf = '';
 let activeEventSource = null;   // the run's SSE (closed on cancel/Esc)
-let todoSections = {};          // todo → its right-panel <details> section
-let chatErrors = new Map();     // error text → its chat line (dedup ×n)
+let todoSections = {};          // todo -> its right-panel <details> section
+let chatErrors = new Map();     // error text -> its chat line (dedup)
 
-// ---- Stop button / Esc = stop the running retrieval chain ------------- //
-// The server cancels the pipeline AND aborts every LLM request in flight;
-// a new prompt (optionally with another model) can be sent right away.
+// ---- Stop button / Esc: stop the running retrieval chain ----
+// The server cancels the pipeline and all LLM requests
+// in flight; a new prompt can be sent right away.
 function setActiveRun(id) {
   activeRunId = id;
   $('stop-btn').disabled = !id;
@@ -534,7 +530,7 @@ async function stopRun() {
     const d = await r.json();
     if (!d.ok) { $('stop-btn').disabled = false; setStatus('running', 'weiter'); return; }
   } catch (err) { /* server unreachable — local abort anyway */ }
-  // local teardown: close the stream, mark TODOs, hint at the model menu
+  // local teardown: close the stream, mark the TODOs, hint at the model menu
   if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
   setActiveRun(null);
   document.querySelectorAll('.todo-running').forEach(el => {
@@ -546,9 +542,8 @@ async function stopRun() {
   endRunLog('stop', 'Lauf gestoppt — alle API-Anfragen abgebrochen');
 }
 
-// ---- live pipeline log (below the sent query) -------------------------- //
-// Built ONLY from the run's SSE events and forwarded backend log lines —
-// no extra LLM call.
+// ---- live pipeline log (below the sent query) ----
+// built only from the run's SSE events and backend log lines
 let runLog = null;   // {box, l1, l2, t0, timer}
 function startRunLog() {
   if (runLog) endRunLog('stop', 'abgelöst');
@@ -562,8 +557,7 @@ function startRunLog() {
     if (runLog) runLog.box.querySelector('.el').textContent = `${((Date.now() - runLog.t0)/1000).toFixed(1)} s`;
   }, 200);
 }
-// Two lines at a time: line 1 = current pipeline stage / milestone,
-// line 2 = latest backend activity (log line, warning, error).
+// two lines: line 1 = current pipeline stage, line 2 = latest backend activity
 function logLine(text, cls = '') {
   if (!runLog) return;
   if (cls === 'stage' || cls === 'ok') {
@@ -574,7 +568,7 @@ function logLine(text, cls = '') {
     runLog.l2.className = 'l2' + (cls === 'warn' ? ' warn' : cls === 'err' ? ' err' : '');
   }
 }
-// Run over: the indicator collapses to one status line.
+// run over: the indicator becomes one status line
 function endRunLog(state, text) {
   if (!runLog) return;
   const L = runLog; runLog = null;
@@ -645,9 +639,8 @@ function currentRun(runId, query) {
     if (d.type !== 'answer_token') logEvent(d);
     switch (d.type) {
       case 'todos_created': {
-        // The Orchestrator's decomposition is the ONE TODO source — render
-        // EXACTLY that list (order-preserving dedup, one card per TODO; no
-        // additional TODOs are ever created or assigned here).
+        // the Orchestrator's decomposition is the only TODO
+        // source: render exactly that list, one card per TODO
         const todos = [...new Set((d.todos||[]).map(tkey).filter(Boolean))];
         todos.forEach((t,i) => { addTodo(t, i+1); todoSection(t); });
         setStatus('running', `${todos.length} TODO${todos.length>1?'s':''}`);
@@ -661,7 +654,7 @@ function currentRun(runId, query) {
       case 'citations': setCitations(runId, d.citations); break;
       case 'answer_start': startStreamBubble(); setStatus('running','Antwort…'); break;
       case 'answer_token': appendStreamToken(d.token); break;
-      case 'answer_replace': replaceStreamText(d.text); break;     // reasoning turned out to precede the answer
+      case 'answer_replace': replaceStreamText(d.text); break;     // reasoning came first
       case 'auto_cite': (autoCites[runId] = autoCites[runId] || []).push({pos: d.pos, nums: d.nums}); scheduleStreamRender(); break;
       case 'auto_cite_reset': autoCites[runId] = []; scheduleStreamRender(); break;
       case 'generated': setStatus('running', 'Antwort…'); break;
@@ -681,8 +674,8 @@ function currentRun(runId, query) {
         setActiveRun(null);
         if (streamingEl) finishStream();
         fetch(`${API}/api/run/${runId}`).then(r=>r.json()).then(rec => {
-          // the stream closes here, so a 'result' event behind 'final'
-          // may never arrive — render the stored result instead
+          // the stream closes here, so render the stored
+          // result (a 'result' event may never arrive)
           if (rec.status === 'done' && rec.result && !resultShown) {
             resultShown = true; logEvent({type: 'result', result: rec.result}); renderResult(rec.result, runId);
           }
@@ -732,7 +725,7 @@ function updateTodo(d) {
   if (d.status === 'done') { st.textContent = '✓'; st.className = 'state text-green-400 shrink-0'; sub.textContent = fmtS(d.elapsed_ms); paneSt.textContent = `✓ ${fmtS(d.elapsed_ms)}`; paneSt.classList.add('done'); }
 }
 
-// ---- live answer streaming ------------------------------------------- //
+// ---- live answer streaming ----
 function startStreamBubble() {
   if (streamingEl) return;
   $('chat').insertAdjacentHTML('beforeend',
@@ -752,9 +745,8 @@ function replaceStreamText(text) {
   streamBuf = text || '';
   scheduleStreamRender();
 }
-// One re-render per animation frame: citation numbers become hoverable chips
-// while the answer streams; a popup that is open on a chip of this bubble
-// stays bound to the same chip after the re-render.
+// one re-render per animation frame; citation numbers
+// become hoverable chips while the answer streams
 function scheduleStreamRender() {
   if (renderPending || !streamingEl) return;
   renderPending = true;
@@ -775,12 +767,10 @@ function finishStream() {
   streamingEl = null; streamBuf = ''; renderPending = false;
 }
 
-// Citation markers → hoverable chips. Each answer bubble carries its run
-// id (data-cites); the chip looks its source up in that run's set, which
-// arrives with the 'citations' event before the answer streams.
-// Every citation form the Generator writes becomes one chip per number:
-// [3] · [1, 2] · [1; 4] · [2-4] / [2–4] (ranges) · [Quelle 3] · [Nr. 3]
-// · [^3] · 【3】.
+// citation markers -> hoverable chips; each answer
+// bubble looks up its sources by its run id (data-cites)
+// every citation form the Generator writes becomes one chip
+// per number, e.g. [3], [1, 2], [2-4], [Quelle 3], [^3]
 const CITE_RE = /(?:\[\^?|【)\s*((?:(?:Quellen?|Nr\.?|Chunks?|Belege?|Q)\s*)?\d+(?:\s*(?:[,;]|[-–—]|und|&)\s*(?:(?:Quelle|Nr\.?|Q)\s*)?\d+)*)\s*(?:\]|】)/gi;
 function citeNums(group) {
   const out = [];
@@ -795,16 +785,16 @@ function citeNums(group) {
   }
   return out;
 }
-// backfilled citations travel as private-use markers  n,m  until here
+// backfilled citations come as private-use markers until here
 const AUTO_RE = /\uE000([\d,]+)\uE001/g;
 const AUTO_TITLE = 'automatisch zugeordnet (Textübereinstimmung) — vom Modell nicht selbst zitiert';
 function renderRefs(text) {
-  // the model's own citations first: the backfilled chips inserted after
-  // them carry "[n]" text that must not be matched a second time
+  // the model's own citations first, so the
+  // backfilled chips are not matched twice
   return esc(text)
     .replace(CITE_RE, (m, group) => {
       const nums = citeNums(group);
-      // a bracketed year ("[1848–1849]") is not a source number
+      // a bracketed year ("[1848-1849]") is not a source number
       if (!nums.length || nums.some(n => n > 300)) return m;
       return nums.map(n => `<span class="ref-chip" data-ref="${n}">[${n}]</span>`).join('');
     })
@@ -821,11 +811,9 @@ function withAutoMarks(text, autos) {
   return out;
 }
 
-// Answer text → HTML: Markdown (bold, italics, strikethrough, headings,
-// lists, quotes, code, tables, line breaks) rendered by marked and
-// sanitised by DOMPurify, then [n] markers outside code/links become
-// citation chips. Without the libraries (offline) a minimal inline
-// fallback still renders **bold**, *italic*, `code` and line breaks.
+// answer text -> HTML: Markdown rendered by marked and cleaned by
+// DOMPurify, then [n] markers become citation chips; without the
+// libraries a small fallback renders bold, italic, code and line breaks
 function renderAnswer(text, autos) {
   let html;
   text = withAutoMarks(text, autos);
@@ -858,11 +846,9 @@ function renderAnswer(text, autos) {
   return box.innerHTML;
 }
 
-// ---- reference hover popover ------------------------------------------- //
-// Opens on hovering a [n] chip and STAYS while the cursor is on the chip or
-// on the popover itself (so its text can be scrolled); it closes only after
-// the cursor has left both — a short grace delay bridges the gap between
-// chip and popover.
+// ---- reference hover popover ----
+// opens on hovering a [n] chip and stays while the cursor is on the chip
+// or the popover; closes after a short delay when the cursor has left both
 let refPop = null, refPopChip = null, refHideTimer = null;
 const REF_HIDE_DELAY = 350;   // ms to move from the chip onto the popover
 function showRefPop(el, n) {
@@ -926,9 +912,8 @@ function renderResult(r, runId = curCites) {
   setStatus('done', 'fertig');
   // register this answer's citations for its [n] chips
   setCitations(runId, r.citations);
-  // final answer bubble: replaces the live streaming bubble (re-renders
-  // its text so any [n] markers that arrived before the citations are
-  // now hoverable) — no separate reference rows below the answer
+  // final answer bubble: replaces the live streaming
+  // bubble so all [n] markers become hoverable
   const liveBubble = document.querySelector(`.stream-msg[data-cites="${CSS.escape(runId || '')}"]`);
   if (liveBubble) liveBubble.remove();
   if (refPopChip && !document.body.contains(refPopChip)) hideRefPop();
@@ -943,13 +928,11 @@ function renderResult(r, runId = curCites) {
 }
 
 function renderOntology(r) {
-  // Re-derive the TODO numbering from the final result — identical list to
-  // the todos_created event (the backend's canonical decomposition).
+  // take the TODO numbering from the final result (same list as todos_created)
   const finalTodos = [...new Set((r.todos||[]).map(tkey).filter(Boolean))];
   finalTodos.forEach((t, i) => todoNums[t] = i+1);
-  // Only the canonical TODOs may render artifacts: ignore any todo_result
-  // whose 'todo' string is not in that exact list (defensive — the backend
-  // guarantees identity, the UI never invents TODO cards/headers itself).
+  // only the canonical TODOs may render
+  // artifacts; ignore any other todo_result
   const resultsByTodo = new Map((r.todo_results||[]).map(tr => [tkey(tr.todo), tr]));
   for (const t of finalTodos) {
     const tr = resultsByTodo.get(t);
@@ -960,10 +943,8 @@ function renderOntology(r) {
   }
 }
 
-// One right-panel section per TODO (created in decomposition order when
-// todos_created arrives), with fixed sub-section slots — every artifact of
-// a TODO lands inside its own section in pipeline order, whenever it
-// arrives (live or final), so nothing interleaves across TODOs.
+// one right-panel section per TODO with fixed sub-section
+// slots, so the artifacts of different TODOs never mix
 const SUB_SLOTS = ['seeds', 'walk', 'path', 'children', 'files', 'l1', 'l2'];
 function todoSection(todo) {
   todo = tkey(todo);
@@ -986,7 +967,7 @@ function subSlot(todo, slot) {
   return todoSection(todo).querySelector(`.sub-slot[data-slot="${slot}"]`);
 }
 
-// Errors stream to the bottom of the chat (identical messages collapse ×n).
+// errors go to the bottom of the chat (identical messages collapse to xn)
 function chatError(title, msg) {
   const key = title + '\n' + msg;
   const prev = chatErrors.get(key);
@@ -1004,16 +985,15 @@ function chatError(title, msg) {
   $('chat').scrollTop = $('chat').scrollHeight;
 }
 
-// One TODO's Graph_Retriever artifacts — seeds → walk masses → traversed
-// path edges → reflected children → final ranked files (final rank order).
-// `live` = arrived via the graph_done SSE event (right pane fills as soon
-// as the graph phase completes, not only with the final result).
+// artifacts of one TODO's Graph Retriever: seeds -> walk
+// masses -> path edges -> reflected children -> ranked files
+// live = sent by the graph_done event, as soon as the graph phase is done
 function renderGraph(g, live, todo) {
   if (!g) return;
   const key = 'g:' + tkey(todo || g.sub_query);
   if (renderedKeys.has(key)) return;   // live event already painted it
   renderedKeys.add(key);
-  // deterministic decade filter chip (query time period → decades)
+  // decade filter chip (query period -> decades)
   if (g.decade_filter?.decades?.length) {
     subSlot(todo || g.sub_query, 'seeds').insertAdjacentHTML('beforeend',
       `<div class="mb-2"><div class="sub-h">Zeitfilter (deterministisch)</div>
@@ -1021,7 +1001,7 @@ function renderGraph(g, live, todo) {
          title="Abgeleitete Jahrzehnte aus der Frage (${g.decade_filter.source}: ${esc(g.decade_filter.raw||'')}) — filtert Katalog &amp; Traversierung über die decades-Eigenschaft">
          🕰 ${g.decade_filter.decades.map(d=>d+'er').join(' · ')}</span></div>`);
   }
-  // seeds (Reflector-arbitrated parents, < 4; low confidence ≤ 4)
+  // seeds (parents picked by the Reflector)
   if (g.seeds?.length) {
     subSlot(todo || g.sub_query, 'seeds').insertAdjacentHTML('beforeend',
       `<div class="mb-2"><div class="sub-h">Seeds (Reflektor, ≤4)${liveTag(live)}</div>
@@ -1035,7 +1015,8 @@ function renderGraph(g, live, todo) {
        <div class="grid grid-cols-1 gap-0.5 text-[11px]">${masses.map(([cid,m])=>
          `<div class="flex justify-between bg-gray-800/60 rounded px-2 py-0.5"><span class="truncate">${esc(cid)}</span><span class="text-gray-500">${m.toFixed(4)}</span></div>`).join('')}</div></div>`);
   }
-  // traversed path: parent→child hierarchy + causal edges actually taken
+  // traversed path: parent -> child hierarchy
+  // plus the causal edges actually taken
   if (g.walk?.trajectory?.length) {
     // causal intent of the TODO decides which way causal links are walked
     const dirDe = {causes:'Ursachen (rückwärts)', preconditions:'Voraussetzungen (rückwärts)',
@@ -1055,13 +1036,13 @@ function renderGraph(g, live, todo) {
             ${e.agreement_score!=null?`<span class="text-gray-600 ml-auto shrink-0">a=${(+e.agreement_score).toFixed(2)}</span>`:''}
           </div>`).join('')}</div></div>`);
   }
-  // reflected children (γ boost)
+  // reflected children (boost)
   if (g.reflected_children?.length) {
     subSlot(todo || g.sub_query, 'children').insertAdjacentHTML('beforeend',
       `<div class="mb-2"><div class="sub-h">Reflektierte Sub-Themes (&lt;10, γ-Boost)${liveTag(live)}</div>
        ${g.reflected_children.map(c=>chip(esc(c.concept_de||c.concept), c.theme_color)).join('')}</div>`);
   }
-  // final ranked files (Stage-5 Reflector picks, final-rank order)
+  // final ranked files (Stage-5 Reflector picks, in final rank order)
   if (g.ranked_files?.length) {
     subSlot(todo || g.sub_query, 'files').insertAdjacentHTML('beforeend',
       `<div class="mb-3"><div class="sub-h">Graph_Retriever — Dateien (Endrangement)${liveTag(live)}</div>
@@ -1075,9 +1056,8 @@ function renderGraph(g, live, todo) {
   }
 }
 
-// Vector_Retriever's Layer-1 ranked files — only when they are the prior
-// (the alternate to the graph phase: graph lane off or no graph picks for
-// the TODO) — rendered live via vector_l1_done.
+// Layer-1 ranked files of the Vector Retriever, only when they are the prior
+// (graph lane off or no graph picks); rendered live via vector_l1_done
 function renderL1(todo, hits, live) {
   if (!hits?.length) return;
   const key = 'l1:' + tkey(todo);

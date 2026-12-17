@@ -1,25 +1,7 @@
-"""Chat-only answer handling: citation reminder, reasoning-tag filter and
-lexical citation backfill (no LLM call; the eval pipeline is untouched).
+"""Citation handling for the chat only (no LLM call).
 
-The Generator's rules already demand a ``[n]`` after every statement, but
-models comply unevenly: some cite once per answer, some use other formats,
-some (small models) not at all. The chat UI therefore
-
-1. appends a short citation-format reminder to the Generator prompts
-   (``with_citation_reminder``; the server's pipeline instance only — the
-   eval runners call ``_generation_prompts`` unchanged),
-2. hides reasoning (``<think>…</think>``, or reasoning that ends in a bare
-   ``</think>``) from the streamed and the final answer (``AnswerFilter``,
-   ``strip_reasoning``), and
-3. backfills citations for passages the model left uncited
-   (``auto_citations``): the sentences of a paragraph or list item WITHOUT
-   any citation of the model's — and runs of ``MIN_RUN`` or more uncited
-   sentences inside a cited paragraph (a model that cites once at the end
-   of a long paragraph) — get, per group of sentences, the chunk whose text
-   covers their content words best (idf-weighted overlap over the evidence
-   chunks). Sentences the model cited are never touched, and a backfilled
-   citation is marked as such in the UI ("automatisch zugeordnet") — it is
-   a lexical match, not the model's attribution.
+Adds a citation reminder to the Generator prompt, hides the <think> reasoning,
+and adds [n] citations to uncited paragraphs by word overlap with the chunks.
 """
 
 from __future__ import annotations
@@ -44,8 +26,8 @@ CITE_USER = ("\n\nAnswer in German and cite every statement with the [n] of "
 
 
 def with_citation_reminder(prompts_fn):
-    """Wrap a pipeline's ``_generation_prompts`` so the chat's Generator
-    sees the citation-format reminder (system end + user end)."""
+    """Wrap _generation_prompts so the chat's
+    Generator also gets the citation reminder."""
     def wrapped(query, best, *args, **kwargs):
         system, user = prompts_fn(query, best, *args, **kwargs)
         n = max(1, len(best or []))
@@ -64,9 +46,7 @@ _THINK_TAGS = ("<think>", "<thinking>", "<reasoning>",
 
 
 def strip_reasoning(text: str) -> str:
-    """The answer without the model's reasoning: ``<think>…</think>``
-    blocks (an unclosed one runs to the end) and, when the reasoning was
-    opened by the chat template, everything up to a bare ``</think>``."""
+    """Remove the model's <think> reasoning from the answer."""
     if not text:
         return text or ""
     closes = list(_THINK_CLOSE.finditer(text))
@@ -78,11 +58,11 @@ def strip_reasoning(text: str) -> str:
 
 
 class AnswerFilter:
-    """Streaming counterpart of ``strip_reasoning``: ``feed`` returns the
-    events that bring the client's text to the cleaned answer so far — an
-    ``answer_token`` delta, or ``answer_replace`` when a late ``</think>``
-    turns already streamed text into reasoning. A trailing fragment that may
-    still become a tag (``<thi``) is held back until it resolves."""
+    """Streaming version of strip_reasoning.
+
+    feed() returns answer_token or answer_replace events. A
+    trailing piece that may still become a tag is held back.
+    """
 
     def __init__(self):
         self.raw = ""
@@ -114,7 +94,7 @@ class AnswerFilter:
 
 
 # --------------------------------------------------------------------------- #
-# 3) citation detection (same forms as the UI's CITE_RE) + backfill
+# 3) find citations (same forms as the UI's CITE_RE) and backfill missing ones
 # --------------------------------------------------------------------------- #
 CITE_RE = re.compile(
     r"(?:\[\^?|【)\s*((?:(?:Quellen?|Nr\.?|Chunks?|Belege?|Q)\s*)?\d+"
@@ -134,8 +114,7 @@ _MARKER_WS = re.compile(r"[ \t\u00a0\u202f]*" + CITE_RE.pattern, re.I)
 
 
 def strip_citations(text: str) -> str:
-    """The answer without its [n] markers (session memory: the numbers of
-    one run mean nothing to the next run's Generator)."""
+    """Remove the [n] markers from an answer (for the session memory)."""
     def drop(m):
         nums = [int(x) for x in re.findall(r"\d+", m.group(1))]
         return "" if nums and all(n <= 300 for n in nums) else m.group(0)
@@ -168,7 +147,7 @@ _SUFFIXES = ("ungen", "ung", "heiten", "heit", "keiten", "keit", "lichen",
 def _norm_word(w: str) -> str:
     w = w.lower().replace("ſ", "s").replace("ß", "ss")
     w = unicodedata.normalize("NFKD", w)
-    w = w.replace("ͤ", "e")                         # aͤ = ä
+    w = w.replace("ͤ", "e")                         # old umlaut (e above)
     w = "".join(c for c in w if not unicodedata.combining(c))
     w = w.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
     w = w.replace("th", "t").replace("ey", "ei").replace("ay", "ai")
@@ -198,10 +177,7 @@ def content_words(text: str) -> list[str]:
 class Attributor:
     """idf-weighted coverage of a passage by each evidence chunk."""
 
-    # calibrated 2026-11-12 on the 1,663 single-cited sentences / clauses of
-    # 120 recorded v7 answers (gpt-oss, Qwen, GLM): with the model's [k]
-    # removed, 81 % get a chunk and 85 % of those are the model's own [k]
-    # (0.25 → 86 % / 84 %; 0.35 → 75 % / 86 %)
+    # threshold tuned on the cited sentences of 120 recorded answers
     MIN_SCORE = 0.30          # share of the passage's idf mass a chunk covers
     MIN_SHARED = 3            # distinct content words shared at least
     SECOND = 0.85             # a second chunk within 85 % of the best one
@@ -235,7 +211,7 @@ class Attributor:
         return sorted(picks)
 
 
-# a passage that talks about the evidence's gaps is not itself a claim
+# a passage about gaps in the evidence is not a claim
 _META = re.compile(r"(auszüg|auszueg|textstell|chunk|beleg|quellenlage|"
                    r"vorliegend\w* (text|material|quell))", re.I)
 _NEG = re.compile(r"\b(keine?[nrms]?|nicht|fehl\w*|weder)\b", re.I)
@@ -245,8 +221,8 @@ _ABBREV = re.compile(r"\b(z|u|d|v|s|vgl|bzw|ca|Nr|Jh|Jhd|Bd|Hg|Dr|St|Abs|Art|"
 
 
 def _blocks(text: str):
-    """(start, end) of each paragraph / list item / quote line; headings,
-    table rows and code are skipped."""
+    """Return (start, end) of each paragraph, list item
+    or quote line; skip headings, tables and code."""
     pos, start, in_code = 0, None, False
     for line in text.splitlines(keepends=True):
         s = line.strip()
@@ -275,8 +251,8 @@ _CLAUSE_END = re.compile(r"(?<=;)\s+")
 
 
 def _sentences(text: str, start: int, end: int):
-    """(start, end) spans of the sentences in text[start:end], a sentence
-    split further at semicolons (models cite such clauses separately)."""
+    """Return (start, end) of each sentence in
+    text[start:end], also split at semicolons."""
     seg, spans, s0 = text[start:end], [], 0
     for m in _SENT_END.finditer(seg):
         if _ABBREV.search(seg[s0:m.start()]):
@@ -296,8 +272,8 @@ def _sentences(text: str, start: int, end: int):
 
 
 def _insert_at(text: str, s: int, e: int) -> int:
-    """Where a citation goes in sentence text[s:e]: before its final
-    punctuation (and closing quotes), else at its end."""
+    """Return where a citation goes in a sentence:
+    before the final punctuation, else at the end."""
     j = e
     while j > s and text[j - 1] in " \t\n":
         j -= 1
@@ -315,9 +291,8 @@ MIN_RUN = 3     # uncited sentences in a row that count as left uncited
 def auto_citations(answer: str, chunks: list[dict],
                    attributor: Attributor | None = None,
                    upto: int | None = None) -> list[dict]:
-    """``[{"pos", "nums"}]``: backfilled citations for the uncited passages
-    of ``answer`` (positions index ``answer``; only blocks that end before
-    ``upto`` when streaming)."""
+    """Return [{"pos", "nums"}] citations
+    for the uncited passages of the answer."""
     if not answer or not chunks:
         return []
     att = attributor or Attributor(chunks)
@@ -355,9 +330,8 @@ def auto_citations(answer: str, chunks: list[dict],
 
 
 class AutoCiter:
-    """Streaming backfill: called with the cleaned answer so far, returns
-    the citations of blocks completed since the last call (a block is
-    complete once a blank line or a new list item follows it)."""
+    """Streaming backfill: returns the citations
+    of the blocks completed since the last call."""
 
     def __init__(self, chunks: list[dict]):
         self.chunks = chunks

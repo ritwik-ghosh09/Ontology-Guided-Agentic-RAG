@@ -1,7 +1,8 @@
-"""Freeze link golds, shortlist sibling candidates, and publish checked items.
+"""Freeze the link golds, shortlist sibling
+candidates and publish checked items.
 
-This controller reuses the existing generator and never relaxes its checks.
-Run from the repository root with .venv/bin/python eval/v7ext_workflow.py.
+Reuses the generator and never relaxes its checks. Run from
+the repo root: .venv/bin/python eval/v7ext_workflow.py
 """
 from __future__ import annotations
 
@@ -77,8 +78,8 @@ def publish(initial=False, require_complete=False):
         siblings = [s for s in sids if ext._get(s, "slot")["mode"] == "single-hop"]
         if len(sids) != 50 or len(siblings) != 33:
             raise SystemExit(f"Need 17 links + 33 checked siblings; have {len(sids)} total / {len(siblings)} siblings")
-    # The generator validates fingerprints again. Publish only after every
-    # frozen row has been compared, keeping existing exports intact on failure.
+    # the generator checks the fingerprints again; publish only
+    # after all frozen rows match, keep the old exports on failure
     with tempfile.TemporaryDirectory(prefix="v7ext-", dir=ext.EVAL_DIR) as tmp:
         target = Path(tmp)
         with selected_emission(sids, target):

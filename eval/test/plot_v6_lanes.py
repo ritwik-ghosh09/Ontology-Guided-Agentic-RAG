@@ -1,16 +1,10 @@
-"""Bar charts of score_v6_captures.py output, aggregated by question type.
+"""Bar charts of the score_v6_captures.py output, by question type.
 
-v6: gpt-oss-120b upgraded run with vs. without the Ontology (graph) lane, PNGs
-in eval/test/results/v6/ontology_ablation_plots/. v7: gpt-oss-120b, qwen3.8-27b
-and glm-5.3-flash side by side (all Ontology lane; the concise-Generator
-captures of 2026-10-20), SVGs in eval/test/results/v7/. Reads the *.coverage.scores.csv files (retrieval,
-coverage/faithfulness and evidence-relation columns) and takes answer
-correctness from the plain *.scores.csv.
+v6: PNGs in eval/test/results/v6/ontology_ablation_plots/,
+v7: SVGs in eval/test/results/v7/.
 
-    .venv/bin/python eval/test/plot_v6_lanes.py [--version v6|v7] [--models gpt-oss-120b ...]
-
---models plots a subset of the version's runs; the files then carry the model
-names as a prefix (e.g. gpt-oss-120b_answer_quality.svg).
+Usage: .venv/bin/python eval/test/plot_v6_lanes.py
+[--version v6|v7] [--models gpt-oss-120b ...]
 """
 import argparse
 from pathlib import Path
@@ -83,7 +77,8 @@ def auto_ymax(frames, cols, series):
 
 
 def by_type(df, col, types):
-    """Mean per question type (NaN rows skipped) plus an all-items mean, with n used."""
+    """Mean per question type (NaN rows skipped)
+    plus the mean over all items, with n."""
     g = df.groupby("question_type")[col]
     means = [g.mean().get(t, np.nan) for t in types] + [df[col].mean()]
     ns = [int(g.count().get(t, 0)) for t in types] + [int(df[col].count())]
@@ -98,7 +93,7 @@ def xlabels(ns, types):
 
 def panel(ax, frames, col, title, ymax, series=None):
     series = series or list(frames)
-    # Drop question types with no scored item in any series (e.g. answer metrics on Unbeantwortbar)
+    # drop question types without any scored item
     types = [t for t in TYPES
              if any(frames[s].loc[frames[s].question_type == t, col].notna().any() for s in series)]
     k = len(series)

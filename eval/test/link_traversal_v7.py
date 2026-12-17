@@ -1,26 +1,10 @@
 """Did a run cross the gold parent link to reach the target-side evidence?
-(eval_v7_ext rule 6, 2026-11-07; also reads the eval_v7 cross-link items.)
 
-Per cross-link item (gold relation ``source -REL-> target`` in
-``gold_evidence_relations``) and per TODO of the capture:
-  walked     the TODO's walk trajectory holds the link (source → target)
-  seeded     which link ends the TODO seeded
-  delivered  the TODO's Tier-2-passed chunks hold a gold chunk of the
-             target-side document
+For each cross-link item it checks if a TODO walked the link,
+delivered target-side gold, and needed the link for it (no LLM call).
 
-Item level:
-  link_walked     some TODO walked the link
-  link_delivered  a TODO walked the link and delivered target-side gold
-  link_required   ... and that TODO did not seed the target parent: the
-                  evidence came through the link alone
-  target_found    a target-side gold chunk is in the final selection
-
-No LLM call; reads the raw captures of ``run_v7.py``.
-
-Usage:
-  .venv/bin/python eval/test/link_traversal_v7.py \\
-      --captures eval/test/results/gpt-oss-120b_v7_ext.raw.jsonl \\
-      [--dataset eval/eval_v7_ext.jsonl]
+Usage: .venv/bin/python eval/test/link_traversal_v7.py
+--captures <run>.raw.jsonl [--dataset eval/eval_v7_ext.jsonl]
 """
 
 from __future__ import annotations

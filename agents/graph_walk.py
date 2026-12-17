@@ -1,55 +1,7 @@
-"""
-Graph traversal for the Graph_Retriever agent — Ingestion-and-Retrieval.md §B.5.
+"""Personalized PageRank walk over the ontology graph.
 
-Implements the **single unified Personalized PageRank walk** over the v3 union
-graph (66 parent :MetaTheme + 177 children, HAS_SUBTHEME + causal DAG), with
-query-scoped edge weights (v3.3, 2026-10-09):
-
-- causal edges      → a neutral unit (``CAUSAL_EDGE_UNIT``) in the per-node
-  normalization, and ``agreement_score`` as the edge's DAMPING factor: mass
-  passed = d × agreement × unit / total out-weight, so a less certain link
-  loses mass instead of only losing share (the rest leaks). Crossed in the
-  way the TODO's causal intent asks: forward (cause → effect) for effect
-  and non-causal questions, backward for "what caused X", backward along
-  PRECONDITION_OF / ENABLES only for "what were the preconditions of X"
-- hierarchy edges   → the child's relevance to the query: mean of the top-3
-  cos(query, member file Description) (``child_file_relevance``), used raw
-  (default) so children compete with the parent's causal links — a parent
-  whose children don't fit the query sends more mass along its links;
-  ``sibling_relative`` keeps the children's neutral total (A/B)
-
-The walk runs locally over the in-memory snapshot (2026-10-04). The graph is
-tiny (243 nodes, acyclic), so the exact computation takes milliseconds. With
-``CAUSAL_WEIGHT_MODE=share`` and ``HIERARCHY_WEIGHT_MODE=sibling_relative``
-it reproduces Neo4j GDS ``gds.pageRank`` with ``sourceNodes`` (the pre-v3.3
-walk); agreement-scaled damping has no GDS equivalent, so the default walk
-no longer matches GDS — by design.
-
-v4 (2026-10-18, Ontology_v4.md §9): parent-only ``RELATES_TO`` links are
-walked for the causal intents none / effects and never for causes /
-preconditions; their transmission is the link's ``agreement_score`` and
-their normalization weight the target parent's query relevance
-(``RELATED_WEIGHT_MODE``). v4.1 (Ontology_v4.md §16): every link points from
-the parent with the earlier timeline to the later one and RELATES_TO is
-walked along its direction only, so the union graph is acyclic again; a
-v4.0 link stored with ``symmetric: true`` is still walked both ways (2-cycles
-that the delta propagation damps). The walk reads the separate Aura
-instance "Ontology_v4" (NEO4J_URI2) by default; ``ONTOLOGY_GRAPH=v3`` reads
-DTA-Corpus (the v3.4 graph). v4.3 (Ontology_v4.md §18): the
-agreement_score is graded by the link's evidence; the untransmitted share
-of a link dissipates (``LINK_LOSS_MODE``; ``redistribute`` hands it to the
-sending parent's own children — tied on v6, §18.5, so not the default).
-
-v2 (2026-10-25, Enhanced-Ontology.md §14): ``ONTOLOGY_GRAPH=v2`` walks the
-flat v2 snapshot (66 parents, 23 causal links, no children) with the same
-code. Every causal link passes d × agreement_score of its share and
-dissipates the rest (21 links at 0.667, 2 at 1.0); without children
-``redistribute`` equals ``dissipate``.
-
-The walk returns node masses; the analytic reflection boost (γ) and file
-inheritance run afterwards — children are pure sinks, so no second walk is
-needed (B.5 evidence). File inheritance (v3.3): score(f) = max(child mass,
-parent mass) × cos(query, f's Description) (+ β·parent bonus).
+Mass starts at the seed themes and flows to their sub-themes and along the
+theme links. Files are then scored from the masses of the nodes that hold them.
 """
 
 from __future__ import annotations
@@ -69,86 +21,44 @@ PPR_MAX_ITERATIONS = 20
 PPR_TOLERANCE = 1e-7
 PPR_MIN_SCORE = 1e-6      # masses at or below this are dropped
 
-# HAS_SUBTHEME weights from the query-child relevances:
-#   raw (default since v3.3, user decision 2026-10-09) — the relevances
-#     themselves are the weights; they compete with the causal links' units
-#     for the parent's outflow
-#   sibling_relative — each parent's children keep the neutral total
-#     weight (neutral × n_children), split among the siblings in proportion
-#     to their relevances: they decide which sibling gets how much, never
-#     how much a parent sends down vs along causal edges (pre-v3.3 default)
+# Sub-theme edge weights: raw (default) = the child's query relevance,
+# sibling_relative = a fixed total split among the siblings
 HIERARCHY_WEIGHT_MODE = os.getenv("HIERARCHY_WEIGHT_MODE", "raw").lower()
 
-# Causal edges (v3.3, user decision 2026-10-09):
-#   damping (default) — every causal link counts CAUSAL_EDGE_UNIT in the
-#     per-node normalization and its agreement_score scales the damping:
-#     mass passed = d × agreement × unit / W; (1 − agreement) of the link's
-#     share leaks, so the score acts outside the normalization
-#   share — agreement_score is the normalization weight (pre-v3.3; with
-#     every out-edge of a node normalized, it only set relative shares)
+# Causal edges: damping (default) = agreement_score scales the
+# mass passed on, share = agreement_score is the edge weight
 CAUSAL_WEIGHT_MODE = os.getenv("CAUSAL_WEIGHT_MODE", "damping").lower()
 CAUSAL_EDGE_UNIT = 1.0
 
-# File inheritance weights (v3.3, user decision 2026-10-09):
-#   query (default) — cos(query, file Description) from the stored jina-v3
-#     ``descriptions`` vectors, so score(f) = max(child, parent mass) × cos
-#   concept_align — cos(concept definition, file Description), the
-#     query-independent member alignment (2026-09-11, kept for A/B)
+# File weights: query (default) = cos(query, file description),
+# concept_align = cos(concept definition, file description)
 FILE_WEIGHT_MODE = os.getenv("FILE_WEIGHT_MODE", "query").lower()
 CHILD_RELEVANCE_TOPK = 3      # child relevance = mean of its top-3 file cosines
 QUERY_COS_FLOOR = 0.01        # keeps every file / child weight positive
 
-# Intent-directed causal walk (2026-10-04, user directive): the TODO's
-# causal intent decides which way mass crosses the causal links. Causal
-# links point cause -> effect, so a walk seeded at the event X itself can
-# reach X's causes only against the link direction.
-#   none / effects — forward, cause -> effect, every relation type (the
-#                    pre-2026-10-04 behaviour)
-#   causes         — backward, effect -> cause, every relation type
-#   preconditions  — backward along PRECONDITION_OF and ENABLES only (the
-#                    two types that name a condition the target needed)
-# Hierarchy edges always run parent -> child. Reversing the causal DAG
-# keeps the union graph acyclic.
+# The causal intent of a sub-question sets the walk direction: none
+# and effects walk forward (cause -> effect), causes walks backward,
+# preconditions walks backward on PRECONDITION_OF and ENABLES only
 CAUSAL_DIRECTIONS = ("none", "effects", "causes", "preconditions")
 
-# v4 RELATES_TO (2026-10-18, Ontology_v4.md §9): an association, not a
-# cause — walked only under these intents; along its direction (earlier ->
-# later parent, v4.1), both ways only for a v4.0 link stored symmetric.
-#   query (default) — normalization weight = the target parent's query
-#     relevance (mean of its top-k member-file query cosines), so a related
-#     parent competes with the seed's children on equal terms
-#   unit — CAUSAL_EDGE_UNIT, like a causal link (A/B)
-#   off  — RELATES_TO not walked (A/B, and the v3.3 formula checks)
+# RELATES_TO links are walked only for these intents, along the link direction.
+# Weight mode: query (default) = the target theme's
+# relevance, unit = same as a causal link, off = not walked
 RELATED_REL = "RELATES_TO"
 RELATED_WALK_DIRECTIONS = frozenset({"none", "effects"})
 RELATED_WEIGHT_MODE = os.getenv("RELATED_WEIGHT_MODE", "query").lower()
 
-# v4.3 (2026-10-18, Ontology_v4.md §18.6): what happens to the share a link
-# does not transmit — (1 − agreement_score) of the link's share of its
-# source parent's out-flow:
-#   dissipate (default) — it leaves the walk (the mass is lost)
-#   redistribute — it goes to the source parent's own children, in
-#     proportion to their HAS_SUBTHEME weights (their query relevance); a
-#     parent without children still loses it
+# What happens to the share a link does not pass on: dissipate (default)
+# = it is lost, redistribute = it goes to the source theme's children
 LINK_LOSS_MODE = os.getenv("LINK_LOSS_MODE", "dissipate").lower()
 
-# Graph read by GraphStore: v4 (default since 2026-10-18, user directive) =
-# NEO4J_URI2, the Ontology_v4 instance (v4.3); v3 = NEO4J_URI, DTA-Corpus
-# (the v3.4 graph); v2 (2026-10-25, Enhanced-Ontology.md §14) = the flat
-# ablation arm — the frozen snapshot out/v2 (66 parents, their 23 causal
-# links, no children), read from the local files: v2 lives in no Aura
-# instance
+# Which graph to read: v4 (default, NEO4J_URI2), v3
+# (NEO4J_URI) or v2 (flat graph from local files)
 ONTOLOGY_GRAPH = os.getenv("ONTOLOGY_GRAPH", "v4").lower()
 V2_SNAPSHOT_DIR = (Path(__file__).resolve().parent.parent
                    / "visualization/concept_pipeline/out/v2")
-# v4 without a reachable Aura instance (the Ontology_v4 instance no longer
-# resolves, 2026-11-22): out/v4_3/aura_export.json is the GraphStore
-# snapshot every v7_ext run recorded from Aura
-# (eval/test/results/*-eval_v7_ext.graph.json, 2026-11-10/11, identical in
-# all eight runs) — the same node and edge rows, in Neo4j's order.
-# ONTOLOGY_SOURCE: auto (default) = Neo4j, the export when NEO4J_URI2 is
-# unset or Neo4j cannot be reached; neo4j = never the export; local =
-# always the export
+# Where v4 is read from: auto (default) = Neo4j, or the local export if Neo4j
+# is not set or not reachable; neo4j = always Neo4j; local = always the export
 ONTOLOGY_SOURCE = os.getenv("ONTOLOGY_SOURCE", "auto").lower()
 V4_EXPORT = (Path(__file__).resolve().parent.parent
              / "visualization/concept_pipeline/out/v4_3/aura_export.json")
@@ -165,14 +75,8 @@ def causal_walk_spec(direction: str | None) -> tuple[str, frozenset | None]:
     return _CAUSAL_WALK.get((direction or "none").lower(), _CAUSAL_WALK["none"])
 
 # --------------------------------------------------------------------------- #
-# Member-alignment cache (2026-09-11): cosine(concept def, file description)
-# from the ALREADY-STORED jina-v3 vectors — metatheme_concepts points (all
-# 243 concept nodes, ingestion stage "concepts") × descriptions points (one
-# per file). Computed locally (L2-normalized → dot == cosine); no
-# re-embedding. Weights the per-file inheritance inside files_from_masses so
-# the graph lane discriminates the concept's most-aligned members (the same
-# signal the eval dataset's gold_files are drawn by — jina-v3 best-fit)
-# instead of giving every member the same mass.
+# Member alignment cache: cos(concept definition, file description)
+# from the stored vectors, used to weight the files inside a concept
 # --------------------------------------------------------------------------- #
 _MEMBER_ALIGN: dict[tuple[str, str], float] | None = None
 _MEMBER_ALIGN_LOCK = threading.Lock()
@@ -190,10 +94,8 @@ def _unit(vec: list[float]) -> "np.ndarray":
 def _scroll_all(client, collection_name: str, max_points: int,
                 vector_names: tuple[str, ...] = ("dense",)
                 ) -> dict[str, list[float]]:
-    """Scroll a collection's id -> dense vector map (paginated; Qdrant
-    scroll caps at 1000 points per call). ``vector_names`` is a preference
-    order: per point, the first named vector present wins (concepts:
-    ``dense_de`` then the heterogeneous ``dense`` fallback)."""
+    """Scroll a collection into {id: vector},
+    using the first vector name a point has."""
     out: dict[str, list[float]] = {}
     offset = None
     while len(out) < max_points:
@@ -216,12 +118,9 @@ def _scroll_all(client, collection_name: str, max_points: int,
 
 
 def _load_member_alignment() -> dict[tuple[str, str], float]:
-    """Populate the (concept_id, filepath) -> cosine cache from Qdrant.
+    """Fill the (concept_id, filepath) -> cosine cache from Qdrant.
 
-    Recall-safe by design: any concept or description vector that is
-    missing/unreadable simply contributes no cache entry — files_from_masses
-    falls back to weight 1.0 for those members (the pre-W2 equal-mass
-    behavior for that pair).
+    Missing vectors are skipped, so those pairs fall back to weight 1.0.
     """
     global _MEMBER_ALIGN
     with _MEMBER_ALIGN_LOCK:
@@ -229,7 +128,7 @@ def _load_member_alignment() -> dict[tuple[str, str], float]:
             return _MEMBER_ALIGN
         import os
 
-        # eval/standalone callers may reach this before any dotenv load
+        # standalone callers may get here before .env is loaded
         try:
             from dotenv import load_dotenv
 
@@ -237,9 +136,8 @@ def _load_member_alignment() -> dict[tuple[str, str], float]:
         except Exception:  # noqa: BLE001
             pass
 
-        # concept side follows CONCEPT_VECTOR_MODE: homogeneous German
-        # ``dense_de`` (de / de_margin — no query here, so no margin gate)
-        # or the heterogeneous ``dense`` baseline (hetero, A/B)
+        # concept vectors follow CONCEPT_VECTOR_MODE:
+        # German dense_de, or dense for hetero
         hetero = os.getenv("CONCEPT_VECTOR_MODE", "de_margin").lower() == \
             "hetero"
         concept_vector_names = ("dense",) if hetero else ("dense_de", "dense")
@@ -275,9 +173,8 @@ def _load_member_alignment() -> dict[tuple[str, str], float]:
             api_key=os.getenv("QDRANT_API_KEY") or None,
             timeout=120,
         )
-        # concept side: homogeneous German ``dense_de`` (2026-10-02) — the
-        # file Descriptions are German, so DE<->DE is the faithful
-        # alignment; heterogeneous ``dense`` only where no DE vector exists
+        # use the German dense_de vectors since
+        # the descriptions are German, else dense
         concept_vecs = _scroll_all(
             client,
             os.getenv("QDRANT_METATHEME_COLLECTION", "metatheme_concepts"),
@@ -289,8 +186,7 @@ def _load_member_alignment() -> dict[tuple[str, str], float]:
             os.getenv("QDRANT_DESCRIPTIONS_COLLECTION", "descriptions"),
             max_points=10000,
         )
-        # member pair cosines (only (cid, fp) pairs in the ontology's
-        # member lists — never the full 243 x 3337 cross product)
+        # only score (concept, file) pairs from the member lists
         snap = GraphStore().snapshot()
         align: dict[tuple[str, str], float] = {}
         missing = 0
@@ -328,8 +224,7 @@ def _load_member_alignment() -> dict[tuple[str, str], float]:
 
 
 def member_alignment() -> dict[tuple[str, str], float]:
-    """Public accessor — returns {} when the cache cannot be built (e.g. no
-    Qdrant env): files_from_masses then keeps equal masses (recall-safe)."""
+    """Return the member alignment cache, or {} if it cannot be built."""
     try:
         return _load_member_alignment() or {}
     except Exception as exc:  # noqa: BLE001
@@ -338,18 +233,15 @@ def member_alignment() -> dict[tuple[str, str], float]:
 
 
 # --------------------------------------------------------------------------- #
-# Query-driven weights (v3.3, 2026-10-09): cos(query, file Description) from
-# the stored jina-v3 ``descriptions`` vectors (retrieval.passage — the same
-# space Layer 1 searches), loaded ONCE per process (3,337 x 1024, ~14 MB) and
-# compared with the sub-query's retrieval.query vector by one matrix-vector
-# product. Drive both the file inheritance and the HAS_SUBTHEME weights.
+# Query weights: cos(query, file description). The
+# description vectors are loaded once per process.
 # --------------------------------------------------------------------------- #
 _DESC_MATRIX: tuple[list[str], "np.ndarray"] | None = None
 _DESC_LOCK = threading.Lock()
 
 
 def description_matrix() -> tuple[list[str], "np.ndarray"]:
-    """(file ids, L2-normalized Description vectors) — cached per process."""
+    """Return the file ids and the normalized description vectors (cached)."""
     global _DESC_MATRIX
     with _DESC_LOCK:
         if _DESC_MATRIX is not None:
@@ -384,9 +276,8 @@ def description_matrix() -> tuple[list[str], "np.ndarray"]:
 
 
 def query_file_cosines(query_vec) -> dict[str, float]:
-    """cos(query, file Description) for every file, floored at
-    QUERY_COS_FLOOR; {} when the vectors are unavailable (callers then fall
-    back to the concept alignment)."""
+    """Return cos(query, description) for
+    every file, or {} if vectors are missing."""
     if query_vec is None:
         return {}
     try:
@@ -403,9 +294,7 @@ def child_file_relevance(
     snap: "GraphSnapshot", query_cos: dict[str, float],
     topk: int = CHILD_RELEVANCE_TOPK,
 ) -> dict[str, float]:
-    """Per child: mean of its top-k member-file query cosines — the
-    HAS_SUBTHEME weight (a child with fewer files averages all of them;
-    a child without any cached file gets no entry → neutral weight)."""
+    """Score each child by the mean of its top-k file cosines."""
     if not query_cos:
         return {}
     out: dict[str, float] = {}
@@ -424,10 +313,7 @@ def parent_file_relevance(
     snap: "GraphSnapshot", query_cos: dict[str, float],
     topk: int = CHILD_RELEVANCE_TOPK,
 ) -> dict[str, float]:
-    """Per parent on a RELATES_TO link (either end): mean of its top-k
-    member-file query cosines — the normalization weight of a RELATES_TO link
-    into it under RELATED_WEIGHT_MODE=query (the same measure as
-    child_file_relevance)."""
+    """Score each linked parent by the mean of its top-k file cosines."""
     if not query_cos:
         return {}
     out: dict[str, float] = {}
@@ -457,15 +343,12 @@ class GraphSnapshot:
     file_to_nodes: dict[str, list[str]]          # filepath -> [concept_ids]
     node_to_files: dict[str, list[str]]          # concept_id -> member_filepaths
     edges: list[dict] = field(default_factory=list)
-    # v4 RELATES_TO out-adjacency: parent -> [(parent, agreement, edge)];
-    # source -> target (v4.1 timeline-directed), plus the reverse for a v4.0
-    # link stored with symmetric = true
+    # RELATES_TO links per parent: parent -> [(target, agreement, edge)]
     related: dict[str, list[tuple[str, float, dict]]] = field(
         default_factory=dict)
 
 
-# Node / link properties GraphStore reads — one list for the Neo4j queries
-# and the local v2 snapshot (a property a node or link lacks is None)
+# node and link properties read from Neo4j or the local snapshot
 _NODE_PROPS = (
     "concept_id", "concept", "definition", "concept_de", "alternatives",
     "alternatives_de", "granularity", "parent_concept", "member_filepaths",
@@ -483,30 +366,28 @@ _EDGE_PROPS = (
 
 
 class GraphStore:
-    """Loads the :MetaTheme union graph once, in memory — from Neo4j Aura,
-    for ONTOLOGY_GRAPH=v2 from the local snapshot ``out/v2``, and for v4
-    from the Aura export ``out/v4_3/aura_export.json`` when Neo4j is unset
-    or unreachable (``ONTOLOGY_SOURCE``)."""
+    """Loads the ontology graph once and keeps it in memory.
+
+    Sources: Neo4j, the local v2 snapshot, or
+    the v4 export when Neo4j is not reachable.
+    """
 
     def __init__(self, driver=None, database: str | None = None):
         self._snapshot: GraphSnapshot | None = None
         self._lock = threading.Lock()
         self.driver, self.database = driver, database
         if ONTOLOGY_GRAPH == "v2":
-            return              # local snapshot: v2 lives in no Aura instance
+            return              # v2 is only stored locally
         import os
 
         from dotenv import load_dotenv
         from neo4j import GraphDatabase
 
         load_dotenv()
-        # Neo4j emits advisory notifications (id() deprecation, gds.graph.drop
-        # schema deprecation, etc.) on every query; they pollute the server
-        # log without carrying action items. Keep the logger for real errors.
+        # hide Neo4j notifications, they only spam the log
         logging.getLogger("neo4j.notifications").setLevel(logging.ERROR)
         if ONTOLOGY_GRAPH == "v4":
-            # Ontology_v4 instance (Ontology_v4.md §10): its own credentials
-            # and database (the instance id unless NEO4J_DATABASE2 is set)
+            # the v4 graph has its own Neo4j instance and credentials
             uri = os.getenv("NEO4J_URI2", "")
             user, password = os.getenv("NEO4J_USER2"), os.getenv("NEO4J_PASSWORD2")
             default_db = os.getenv("NEO4J_DATABASE2") or (
@@ -516,13 +397,13 @@ class GraphStore:
             user, password = os.getenv("NEO4J_USER"), os.getenv("NEO4J_PASSWORD")
             default_db = os.getenv("NEO4J_DATABASE", "neo4j")
         self.database = database or default_db
-        # v4 without NEO4J_URI2 reads the local export (ONTOLOGY_SOURCE)
+        # without NEO4J_URI2, v4 is read from the local export
         if driver is None and not (ONTOLOGY_GRAPH == "v4" and not uri):
             driver = GraphDatabase.driver(uri, auth=(user, password))
         self.driver = driver
 
     def close(self) -> None:
-        """Close the Neo4j driver (nothing to close for the local v2)."""
+        """Close the Neo4j driver if there is one."""
         if self.driver is not None:
             self.driver.close()
 
@@ -534,8 +415,8 @@ class GraphStore:
 
     @staticmethod
     def _rows_from_snapshot(d: Path) -> tuple[list[dict], list[dict]]:
-        """Node and link rows of a snapshot directory, shaped like the
-        Neo4j query rows (``relation`` becomes ``rel``)."""
+        """Read node and link rows from a
+        snapshot folder, in the Neo4j row format."""
         import json
 
         manifest = json.loads((d / "manifest.json").read_text())
@@ -549,9 +430,7 @@ class GraphStore:
 
     @staticmethod
     def _rows_from_export(path: Path) -> tuple[list[dict], list[dict]]:
-        """Node and edge rows of a GraphStore export ({"nodes": {id: row}
-        | [row], "edges": [row]}), exactly as the Neo4j queries return
-        them."""
+        """Read node and edge rows from a GraphStore export file."""
         import json
 
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -695,8 +574,7 @@ class GraphWalker:
                           direction=direction,
                           related_relevance=related_relevance)
 
-        # analytic reflection boost on chosen children (no second walk:
-        # children are pure sinks — B.5 verified)
+        # boost the chosen children (no second walk needed)
         boosted: list[str] = []
         for cid in reflected_children:
             if cid in masses:
@@ -718,24 +596,9 @@ class GraphWalker:
         )
 
     # ------------------------------------------------------------------ #
-    # file inheritance — score(f) = max(child mass, parent mass) [+ β·parent]
-    # (pure local computation; reusable after the analytic reflection boost)
-    #
-    # 2026-10-09 (v3.3, FILE_WEIGHT_MODE=query, default): each member
-    # file's contribution is scaled by cos(query, file Description)
-    # (``file_weight``). The weight is the same for every node holding the
-    # file, so score(f) = max(child mass, parent mass) × cos(q, f). Without
-    # a query weight map (or under concept_align) the member alignment
-    # below applies.
-    #
-    # 2026-09-11 (member-alignment weighting): each member file's
-    # contribution is scaled by its semantic alignment with the
-    # contributing concept — cos(concept def, file description) from the
-    # stored jina-v3 vectors (member_alignment() cache; weight 1.0 when
-    # the pair has no cached cosine — recall-safe). This breaks the
-    # equal-mass tie inside a concept's member set so the graph lane
-    # prefers each concept's most-representative members, mirroring how
-    # gold files are defined in the eval dataset (jina-v3 best-fit).
+    # File scores: score(f) = max(child mass, parent mass) * file weight.
+    # The file weight is cos(query, file description), or
+    # the member alignment when there is no query weight.
     # ------------------------------------------------------------------ #
     @staticmethod
     def files_from_masses(
@@ -759,7 +622,7 @@ class GraphWalker:
                 )
                 align = {}
         file_scores: dict[str, float] = {}
-        # two passes so parent β-bonuses see child contributions first
+        # two passes so parent bonuses see the child scores first
         for cid, m in sorted(
             masses.items(),
             key=lambda kv: (
@@ -791,8 +654,7 @@ class GraphWalker:
                     if cur is None:
                         file_scores[fp] = m_eff * w
                     elif child_bonus and m_eff * w * beta > cur:
-                        # a strong parent hit still lifts files only carried
-                        # by weak child themes (max semantics with β bonus)
+                        # a strong parent can still lift files of weak children
                         file_scores[fp] = max(cur, m_eff * w * beta)
                     elif m_eff * w > cur:
                         file_scores[fp] = m_eff * w
@@ -812,18 +674,11 @@ class GraphWalker:
         related_relevance: dict[str, float] | None = None,
         related_mode: str | None = None,
     ) -> dict[str, list[tuple[str, float, float]]]:
-        """Query-scoped out-edges as (target, normalization weight,
-        transmission factor). Causal links are crossed in the way the causal
-        intent asks (``causal_walk_spec``): under CAUSAL_WEIGHT_MODE=damping
-        they weigh CAUSAL_EDGE_UNIT and transmit agreement_score; under
-        share they weigh agreement_score and transmit fully. HAS_SUBTHEME
-        weights are max(child relevance, 0.01) per HIERARCHY_WEIGHT_MODE, or
-        the neutral weight for a child without one; they transmit fully.
-        RELATES_TO links (v4) are added along ``snap.related`` (their
-        direction; both ways for a symmetric v4.0 link) under the intents in
-        RELATED_WALK_DIRECTIONS, transmitting agreement_score; their weight
-        is the target parent's query relevance under RELATED_WEIGHT_MODE=
-        query (CAUSAL_EDGE_UNIT when no relevance is known) or the unit."""
+        """Return the out-edges of a node as (target, weight, transmission).
+
+        Causal links follow the causal intent, sub-theme edges use the child
+        relevance, and RELATES_TO links are added for the allowed intents.
+        """
         mode = (mode or HIERARCHY_WEIGHT_MODE).lower()
         damping = (causal_mode or CAUSAL_WEIGHT_MODE).lower() == "damping"
         way, types = causal_walk_spec(direction)
@@ -852,9 +707,8 @@ class GraphWalker:
                 for ch in kids if ch in child_cosine
             }
             if mode == "sibling_relative" and cos:
-                # siblings with a cosine share their neutral total in
-                # proportion to their cosines (ratios between siblings
-                # are exactly the cosine ratios)
+                # siblings split their neutral total
+                # in proportion to their cosines
                 scale = hierarchy_neutral_weight * len(cos) / sum(cos.values())
                 cos = {ch: c * scale for ch, c in cos.items()}
             for ch in kids:
@@ -875,31 +729,11 @@ class GraphWalker:
         related_mode: str | None = None,
         link_loss: str | None = None,
     ) -> dict[str, float]:
-        """Weighted Personalized PageRank from the seeds -> {concept_id: mass}.
+        """Run the weighted Personalized PageRank from the seeds.
 
-        ``causal_mode`` / ``hierarchy_mode`` override CAUSAL_WEIGHT_MODE /
-        HIERARCHY_WEIGHT_MODE for one walk (A/B; ``share`` +
-        ``sibling_relative`` is the pre-v3.3 GDS-equivalent walk).
-
-        ``direction`` is the TODO's causal intent (``CAUSAL_DIRECTIONS``):
-        it decides which way the causal links are crossed (None = forward).
-
-        Delta propagation as in ``gds.pageRank`` with ``sourceNodes``:
-        every seed starts with 1 − d; a node passes d × t × its newly
-        received mass along each out-edge in proportion weight / total
-        out-weight, where t is the edge's transmission factor (a causal
-        link's agreement_score under CAUSAL_WEIGHT_MODE=damping, else 1);
-        mass reaching a node without out-edges stays there. The
-        untransmitted (1 − t) part of a link's share leaves the walk, or
-        under ``link_loss`` / LINK_LOSS_MODE=redistribute goes to the
-        sending parent's own children in proportion to their weights.
-        Deltas ≤
-        PPR_TOLERANCE stop propagating, at most PPR_MAX_ITERATIONS rounds,
-        masses ≤ PPR_MIN_SCORE are dropped. With timeline-directed links
-        (v4.1) the union graph is acyclic, so propagation ends after its
-        longest path; symmetric v4.0 RELATES_TO links add 2-cycles, along
-        which deltas shrink by ≤ d · t per hop until the tolerance or the
-        round limit stops them.
+        Returns {concept_id: mass}. Each seed starts with 1 - d, and new mass
+        is passed on along each edge, split by edge weight and scaled by d *
+        t. Stops when the changes are tiny or after PPR_MAX_ITERATIONS rounds.
         """
         snap = self.store.snapshot()
         out = self._out_edges(
@@ -944,16 +778,9 @@ class GraphWalker:
         self, snap: GraphSnapshot, seed_ids: list[str],
         masses: dict[str, float], direction: str | None = None,
     ) -> list[dict]:
-        """Edge-level trajectory records (UI ontology-path pane; the
-        traversed causal links also feed the Generator's structuring hint).
+        """Build the edge records of the walk for the UI path view.
 
-        A causal link is recorded only when the walk crossed it: its type
-        is walked under the TODO's causal intent, and the end the mass came
-        from and the end it reached both hold mass. ``walked`` records the
-        way it was crossed; source/target keep the link's own cause ->
-        effect direction. A RELATES_TO link (v4) is recorded when its intent
-        allows it and both ends hold mass: walked = "forward" (v4.1,
-        earlier -> later parent) or "both" (a symmetric v4.0 link).
+        A link is recorded only if the walk crossed it and both ends hold mass.
         """
         traj: list[dict] = []
         masses = masses or {}
@@ -966,9 +793,7 @@ class GraphWalker:
                 keep = src in seed_set or (src in masses and tgt in masses
                                            and masses.get(tgt, 0) > 0)
             elif e["rel"] == RELATED_REL:
-                # v4: an association, walked under the intents that walk it
-                # (forward along the timeline in v4.1, both ways when a v4.0
-                # link is symmetric), recorded when both ends hold mass
+                # RELATES_TO: recorded when both ends hold mass
                 walked = "both" if e.get("symmetric") else "forward"
                 keep = ((direction or "none").lower() in RELATED_WALK_DIRECTIONS
                         and masses.get(src, 0) > 0 and masses.get(tgt, 0) > 0)

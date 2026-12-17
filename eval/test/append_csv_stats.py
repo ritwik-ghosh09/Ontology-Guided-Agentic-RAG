@@ -1,8 +1,9 @@
-"""Append AVERAGE and MEDIAN rows of the 20 retrieval metric columns to a
-finished v7_ext result CSV (run_v7_ext_retrieval.py output). Idempotent:
-existing stats rows are dropped and recomputed. Refuses a CSV with fewer
-item rows than --expected or with failed items, so an unfinished run is
-left untouched."""
+"""Add AVERAGE and MEDIAN rows of the 20 retrieval
+metrics to a finished v7_ext result CSV.
+
+Old stats rows are replaced. An unfinished run
+(too few rows or failed items) is left alone.
+"""
 import argparse, csv, os, statistics, sys
 from pathlib import Path
 

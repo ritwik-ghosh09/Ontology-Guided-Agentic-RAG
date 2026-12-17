@@ -1,11 +1,8 @@
-"""Retrieval + answer metrics for the GraphRAG evaluation dataset (v2).
+"""Retrieval and answer metrics for the
+evaluation (pure functions, no pipeline imports).
 
-Consumed by eval/test/run_retrieval_eval.py (stage-wise S0–S6 scoring),
-eval/test/run_generation_eval.py (answer/citation scoring) and
-eval/test/bench_metrics.py — pure functions over ranked lists, no pipeline
-imports, fully testable offline:
-  hit_rate@k, recall@k, precision@k, MRR@k, nDCG@k (graded by gold-file rank
-  position), ROUGE-L (answer vs gold answer + evidence), citation hit-rate.
+hit_rate@k, recall@k, precision@k, MRR@k,
+nDCG@k, ROUGE-L and citation hit rate.
 """
 
 from __future__ import annotations
@@ -24,7 +21,7 @@ def hit_rate_at_k(ranked: list[str], gold: list[str], k: int) -> float:
 
 
 def recall_at_k(ranked: list[str], gold: list[str], k: int) -> float:
-    """|gold ∩ top-k| / |gold| — file-level coverage."""
+    """|gold & top-k| / |gold|: file-level coverage."""
     if not gold:
         return 0.0
     top = set(ranked[:k])
@@ -48,11 +45,7 @@ def mrr_at_k(ranked: list[str], gold: list[str], k: int) -> float:
 
 
 def ndcg_at_k(ranked: list[str], gold: list[str], k: int) -> float:
-    """nDCG with graded gains: earlier gold files (author intent) count more.
-
-    Gain for the j-th gold file = 1/log2(j+2) (position-graded like nDCG's
-    discount), ideal DCG = the same gains sorted best-first.
-    """
+    """nDCG with graded gains: earlier gold files count more."""
     if not gold:
         return 0.0
     gains = {g: 1.0 / math.log2(j + 2) for j, g in enumerate(gold)}
@@ -133,11 +126,10 @@ def boolean_polarity(text: str) -> bool | None:
 
 
 def boolean_accuracy(pred_answer: str, gold_answer: str) -> float:
-    """Exact yes/no agreement for Boolesche-Logik samples (de + en).
+    """Exact yes/no match for Boolean samples (German and English).
 
-    Returns 0.0 when the prediction carries no explicit polarity token —
-    callers (run_eval) fall back to SEMANTIC judge classification for
-    those (user directive 2026-09-12: form-free verdict scoring).
+    Returns 0.0 if the prediction has no explicit
+    yes/no; run_eval then asks the judge.
     """
     a, b = boolean_polarity(pred_answer), boolean_polarity(gold_answer)
     if a is None or b is None:
@@ -154,7 +146,7 @@ def macro(rows: dict[str, list[float]]) -> dict[str, float]:
 
 
 # --------------------------------------------------------------------------
-# v6: abstention (Unbeantwortbar) and year citation (Zeitlicher Vergleich)
+# abstention (Unbeantwortbar) and year citation (Zeitlicher Vergleich)
 # --------------------------------------------------------------------------
 
 _ABSTAIN_RE = re.compile(
@@ -171,25 +163,21 @@ _ABSTAIN_RE = re.compile(
 
 
 def _opening(text: str, max_chars: int = 350) -> str:
-    """The first two sentences (at most ``max_chars``): where an answer
-    states whether it answers at all."""
+    """The first two sentences (at most max_chars),
+    where an answer says if it answers at all."""
     t = " ".join((text or "").replace("*", " ").split())
     parts = re.split(r"(?<=[.!?])\s+", t)
     return " ".join(parts[:2])[:max_chars]
 
 
 def abstains(answer: str) -> bool:
-    """Does the answer decline the question as a whole (the sources do not
-    support its premise)? Deterministic German/English phrase check on the
-    opening only — a long answer that compares what it can and notes a gap
-    further down is not an abstention; callers may add a judge call for
-    paraphrases the patterns miss."""
+    """True if the answer declines the whole
+    question (checks phrases in the opening only)."""
     return bool(_ABSTAIN_RE.search(_opening(answer)))
 
 
 def years_cited(answer: str, years: list[int]) -> float | None:
-    """Share of the evidence documents' years the answer names (Zeitlicher
-    Vergleich: the comparison is anchored in both time points)."""
+    """Share of the evidence documents' years that the answer names."""
     ys = sorted({int(y) for y in years or []})
     if not ys:
         return None

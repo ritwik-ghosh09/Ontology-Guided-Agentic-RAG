@@ -1,12 +1,5 @@
-"""
-LLM-based metadata generation for DTA corpus chunks.
-
-Uses qwen2.5:7b via Ollama to generate:
-- Per chunk: chunk_summary (2-3 sentences) + keywords (5-10)
-- Per file: file_summary (3-5 sentences) aligned with opening passage
-
-All LLM calls use structured JSON output for chunk metadata.
-"""
+"""LLM metadata for the corpus chunks (qwen2.5:7b via
+Ollama): chunk summaries, keywords and file summaries."""
 
 import json
 import logging
@@ -50,11 +43,9 @@ class ChunkMetadata:
 
 
 def generate_chunk_metadata(chunk_text: str, model: str = LLM_MODEL) -> ChunkMetadata:
-    """
-    Generate summary and keywords for a single chunk via LLM.
+    """Generate a summary and keywords for one chunk with the LLM.
 
-    Returns ChunkMetadata with chunk_summary and keywords.
-    Falls back to extractive approach if LLM JSON parsing fails.
+    Falls back to the first sentences if the JSON cannot be parsed.
     """
     prompt = CHUNK_METADATA_PROMPT.format(chunk_text=chunk_text)
 
@@ -66,8 +57,7 @@ def generate_chunk_metadata(chunk_text: str, model: str = LLM_MODEL) -> ChunkMet
         )
         raw = response.message.content.strip()
 
-        # Try to extract JSON from the response
-        # Handle cases where LLM wraps in ```json ... ```
+        # strip ```json fences if the LLM added them
         if raw.startswith("```"):
             raw = raw.split("```")[1]
             if raw.startswith("json"):
@@ -81,7 +71,7 @@ def generate_chunk_metadata(chunk_text: str, model: str = LLM_MODEL) -> ChunkMet
         )
     except (json.JSONDecodeError, KeyError) as e:
         logger.warning(f"LLM JSON parse failed: {e}. Using extractive fallback.")
-        # Extractive fallback: first 2 sentences as summary, no keywords
+        # fallback: first 2 sentences as summary, no keywords
         sentences = chunk_text.split(".")
         summary = ". ".join(s.strip() for s in sentences[:2] if s.strip())
         if summary and not summary.endswith("."):
@@ -94,10 +84,8 @@ def generate_file_summary(
     first_500_chars: str,
     model: str = LLM_MODEL,
 ) -> str:
-    """
-    Generate a cohesive file-level summary from all chunk summaries
-    and the document's opening passage.
-    """
+    """Write a file summary from the chunk
+    summaries and the opening passage."""
     summaries_text = "\n".join(
         f"- {s}" for s in chunk_summaries if s
     )

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# v7_ext retrieval-only FAU epochs in sequence (2026-11-10):
-#   oss (gpt-oss-120b, TIER2_CALLS=2) -> phi (Phi-4-mini, TIER2_CALLS=4) -> deepseek (TIER2_CALLS=4)
-# Each epoch is the full 50-item dataset; a crashed epoch is resumed once
-# (same fingerprint), then the chain moves on. Logs: <model>.run.log here.
+# v7_ext retrieval runs on FAU, one after another: oss
+# (gpt-oss-120b), phi (Phi-4-mini), then deepseek.
+# Each run covers all 50 items; a crashed run
+# is resumed once. Logs: <model>.run.log here.
 cd /home/ubuntu/Thesis/Ontology-Guided-Agentic-RAG || exit 1
 LOGS=eval/test/results/fau_chain_logs
 run_epoch() {  # $1 = --model key, $2 = TIER2_CALLS

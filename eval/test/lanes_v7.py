@@ -1,25 +1,5 @@
-"""Groq / AcademicCloud lanes for the v7 live runs, plugged into the
-pipeline's failover client as one pseudo-provider.
-
-The pipeline's ``FauLlmApi`` has no Groq or AcademicCloud provider; the
-dataset builder's ``eval/llm_lanes_v6.py`` router already implements both
-under the user's rules (Groq keys least usage → least busy, per-key RPM /
-TPM / OTPM / TPD windows, AcademicCloud only once every Groq key is spent
-for the day or the request is too large for Groq, every AcademicCloud
-request counted in ``eval/_llm_usage_v6.json`` against
-``ACADEMIC_TOTAL_CAP``). ``LaneProvider`` wraps that router in a
-``_Provider`` whose ``client()`` speaks the OpenAI ``chat.completions``
-shape, so the pipeline's own failover loop, JSON-schema injection and
-parsing stay untouched.
-
-Lane sets:
-    qwen      — groq1..N (``qwen/qwen3.8-27b``), then AcademicCloud
-                ``qwen3.8-27b`` (no GLM)
-    qwen-peer — the same lanes as peers (``PeerRouter``, v7_ext runs from
-                2026-11-10): every call goes to the fitting lane with the
-                least usage, then the least busy one
-    glm       — AcademicCloud ``glm-5.3-flash`` only (no qwen fallback)
-"""
+"""Groq and AcademicCloud lanes for the v7 live runs, plugged
+into the pipeline's failover client as one pseudo-provider."""
 
 from __future__ import annotations
 
@@ -41,30 +21,22 @@ LANE_SETS = {
     "qwen3.8-27b": "qwen",
     "glm-5.3-flash": "glm",
 }
-# output budget per request: the Groq OTPM cap for the qwen lanes (the
-# AcademicCloud qwen fallback gets the same budget, so both lanes answer
-# alike); GLM gets ACADEMIC_GLM_EXTRA_OUT on top inside llm_lanes_v6._post
+# output budget per request: the Groq output
+# cap for the qwen lanes; GLM gets more
 MAX_TOKENS = {"qwen": L.GROQ_MAX_OUT, "qwen-peer": L.GROQ_MAX_OUT, "glm": 3000}
 TIMEOUT = {"qwen": 180.0, "qwen-peer": 180.0, "glm": L.ACADEMIC_TIMEOUT}
-# qwen-peer: AcademicCloud requests kept below ACADEMIC_TOTAL_CAP for the
-# prompts no Groq key takes (input + output over the 8k TPM); above it the
-# lane is an ordinary peer
+# qwen-peer: AcademicCloud requests kept in
+# reserve for prompts that no Groq key can take
 AC_RESERVE = 100
-# per-item gate (wait_for_item): calls one v7_ext item may need (session
-# max 32) and Groq tokens one call spends (prompt + reply, conservative)
+# per-item gate: calls one item may need,
+# and Groq tokens per call (conservative)
 ITEM_CALLS = 35
 GROQ_CALL_TOKENS = 6000
 
 
 class PeerRouter(L.LaneRouter):
-    """Groq keys and AcademicCloud as peers: the fitting lane with the
-    least usage — the share of its daily budget spent (Groq: tokens incl.
-    in-flight reservations / TPD, or requests / RPD; AcademicCloud:
-    requests / the day's requests, at most what is left above
-    ``AC_RESERVE`` under ``ACADEMIC_TOTAL_CAP``) — then the least busy one
-    (in flight / capacity); no tiers, no round robin. The cap check of
-    ``_fits`` stays; at or below the reserve AcademicCloud takes only the
-    requests every Groq key rejected as too large."""
+    """Groq keys and AcademicCloud as peers: pick the fitting
+    lane with the smallest share of its daily budget used."""
 
     def _ac_left(self) -> int:
         """AcademicCloud requests left under the total and monthly caps."""
@@ -107,8 +79,8 @@ class PeerRouter(L.LaneRouter):
                 self._cv.wait(max(0.1, min(min(waits), 5.0)))
 
     def calls_left(self) -> tuple[int, int]:
-        """(Groq calls, AcademicCloud requests above the reserve) the
-        day's ledger still admits."""
+        """(Groq calls, AcademicCloud requests above the
+        reserve) that the day's ledger still allows."""
         now = time.monotonic()
         with self._cv:
             groq = sum(max(0, l.tpd - self._day(l)["tokens"]
@@ -123,9 +95,8 @@ class PeerRouter(L.LaneRouter):
 
 
 def wait_for_item(router: PeerRouter) -> None:
-    """Start no item the day's budgets could cut short: below ITEM_CALLS
-    calls, sleep to the UTC day change (the ledger's per-date counts reset
-    there) and check again."""
+    """Wait for the next UTC day if the day's
+    budgets could run out during the next item."""
     while True:
         groq, ac = router.calls_left()
         if groq + ac >= ITEM_CALLS:
@@ -137,10 +108,8 @@ def wait_for_item(router: PeerRouter) -> None:
               f"(< {ITEM_CALLS}) — sleeping to {nxt:%Y-%m-%d %H:%M} UTC",
               flush=True)
         time.sleep((nxt - now).total_seconds())
-# input limits the pipeline sizes its Tier-2 batches by (LlmClient.
-# context_window): Groq's catalog states 131,072 for qwen/qwen3.8-27b
-# (2026-10-19); glm-5.3-flash serves a 1M context — listing AcademicCloud's
-# catalog would spend ledger requests, so both are fixed here
+# input limits used to size the Tier-2 batches
+# (qwen3.8-27b: 131072, glm-5.3-flash: 1M)
 CONTEXT = {"qwen3.8-27b": 131072, "glm-5.3-flash": 1_000_000}
 
 
@@ -171,8 +140,8 @@ def build_router(kind: str) -> L.LaneRouter:
     if not (akey and ab):
         raise RuntimeError("ACADEMICCLOUD_BASE_URL / _API_KEY not configured")
     model = L.ACADEMIC_MODEL if kind == "glm" else L.ACADEMIC_FALLBACK_MODEL
-    # no alt_model: the GLM run never switches to qwen, the qwen run never
-    # tries GLM (llm_lanes_v6 takes the GLM-first branch only with one)
+    # no alt_model: the GLM run never switches
+    # to qwen and the qwen run never tries GLM
     lanes.append(L.Lane("academiccloud", "academiccloud", 3, ab, akey, model,
                         capacity=L.ACADEMIC_CAPACITY, rpm=L.ACADEMIC_RPM,
                         rpd=L.ACADEMIC_RPD, rph=L.ACADEMIC_RPH))
@@ -189,11 +158,8 @@ _DECODER = json.JSONDecoder()
 
 
 def last_json_object(text: str) -> str:
-    """GLM writes English reasoning before its JSON; the pipeline's
-    ``_strip_json_fences`` slices first ``{`` .. last ``}``, which breaks
-    when the reasoning itself contains braces. Return the longest object
-    that parses, preferring the later one on ties; the text unchanged when
-    none parses."""
+    """Return the longest JSON object in the text
+    (GLM writes reasoning with braces first)."""
     best = None
     for m in re.finditer(r"\{", text):
         try:
@@ -233,9 +199,8 @@ class _Completions:
 
 def make_provider(mod, logical_model: str, deadline_s: float = 1800.0,
                   kind: str | None = None):
-    """A ``_Provider`` (class from the loaded fau-llm-api module ``mod``)
-    serving ``logical_model`` through the lane router (``kind``: the lane
-    set, default ``LANE_SETS[logical_model]``)."""
+    """A _Provider of the loaded fau-llm-api module
+    that serves logical_model through the lane router."""
     import threading
 
     kind = kind or LANE_SETS[logical_model]

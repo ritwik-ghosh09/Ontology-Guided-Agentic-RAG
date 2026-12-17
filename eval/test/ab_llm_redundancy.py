@@ -1,58 +1,8 @@
-"""Redundancy ablation of the retrieval pipeline's LLM calls.
+"""Which LLM calls of the retrieval pipeline can be
+removed without changing the chunks the Generator gets?
 
-Question: which LLM calls of the retrieval pipeline (everything before the
-Generator) can be removed without changing the list of chunks the Generator
-receives?
-
-Call sites, each identified by its Pydantic response model:
-
-  site              response model       agent                 calls
-  decompose         QueryDecomposition   Orchestrator          1 per question
-  nominate          ParentNominations    Graph_Retriever       1 per TODO
-  arbitrate         SeedArbitration      Reflector             1 per TODO
-  reflect_children  ChildReflection      Reflector             1 per TODO
-  select_files      ChildFileSelection   Reflector (Stage 5)   1 per kept child
-  tier1             QualityScores        Reflector (C-RAG)     1 per TODO
-  tier2             ChunkScores          Reflector (C-RAG)     <= 2 per TODO
-
-tier1 was removed from the pipeline on 2026-10-12 as a result of this
-ablation (60/60 identical chunk lists and Generator prompts without it); the
-site and the ``no_tier1`` arm stay so the recorded 2026-10-12 results remain
-reproducible against the pipeline version that still made the call.
-
-Removing a call: its ``structured()`` returns None, the pipeline's own
-failure path, so the call site's deterministic fallback runs — decompose:
-one TODO per asked question, no person names (no author filter); nominate:
-no LLM nominations; arbitrate: the nominators' consensus order, <= 4 seeds;
-reflect_children: the pool's top 5 by walk mass; select_files: each kept
-child's 2 shortlisted files with the highest walk score; tier1: no scores;
-tier2: every chunk scored 4 (kept), so the chunks keep their Layer-2 order.
-
-Record and replay. ``full`` records every LLM reply. ``replay`` runs the full
-pipeline again from the recording: it re-calls only what failed in ``full``,
-checks that the non-LLM stages are deterministic, and is the reference for
-every other arm. An ablation arm replays a recorded reply whenever a call's
-prompt is byte-identical to a recorded one and calls the LLM only for the
-prompts the removal changed. A difference in the final chunks is therefore
-caused by the removed call and what it changed downstream — never by
-sampling noise or by which provider served a call. Tier 2 is replayed per
-(sub-question, chunk): its prompt asks for an independent verdict per chunk,
-so a chunk keeps its recorded score when an ablation only changes its batch
-neighbours. ``fresh`` runs the full pipeline with no replay at all: the
-run-to-run noise, for scale.
-
-Final chunks = ``AgenticPipeline._best_chunks()``, the list ``generate()``
-hands the Generator. The Generator is not called; its prompt (chunks plus
-the graph reasoning context, which carries walk masses and kept children)
-is built and hashed, as a stricter second criterion.
-
-    python eval/test/ab_llm_redundancy.py                    # all arms, 60 q
-    python eval/test/ab_llm_redundancy.py --limit 3 --arms full replay no_tier1
-    python eval/test/ab_llm_redundancy.py --arms no:tier1+select_files
-    python eval/test/ab_llm_redundancy.py --report           # tables only
-
-Writes eval/test/results/ab_llm_redundancy/: llm_cache.jsonl (recorded
-replies), <arm>.json (per question), summary.json.
+Records the replies of a full run, replays them in arms that
+remove one kind of call each, and compares the chunk lists.
 """
 
 from __future__ import annotations
@@ -140,8 +90,8 @@ def ckey(c) -> str:
 # LLM record / replay / removal
 # --------------------------------------------------------------------------- #
 class LlmRecorder:
-    """Replaces the shared LlmClient's ``structured()``: removes the call
-    sites of the current arm, replays recorded replies, records new ones."""
+    """Replaces LlmClient.structured(): drops the call sites of the
+    current arm, replays recorded replies and records new ones."""
 
     def __init__(self, llm, cache_path: Path):
         self._call = llm.structured
@@ -223,8 +173,8 @@ class LlmRecorder:
 
 
 class Tier2Memo:
-    """Per-(sub-question, chunk) Tier-2 replay + capture of the Layer-2
-    chunks each sub-question sent to Tier 2."""
+    """Replay of the Tier-2 grades per (sub-question,
+    chunk), and capture of the chunks sent to Tier 2."""
 
     def __init__(self, reflector, recorder: LlmRecorder):
         self.rec = recorder
@@ -243,7 +193,7 @@ class Tier2Memo:
 
     def score_batch(self, todo: str, batch: list[dict],
                     texts: list[str]) -> list[int]:
-        # 2026-10-18: Tier 2 judges the raw text (``texts``, windowed)
+        # Tier 2 judges the raw text (windowed)
         if not self.rec.replay or "tier2" in self.rec.ablate:
             return self._batch(todo, batch, texts)
         with self._lock:
@@ -268,8 +218,7 @@ class Tier2Memo:
 
 
 def memoize_layer2() -> None:
-    """Layer-2 / chunk-probe searches are deterministic (Qdrant + local
-    cross-encoder): memoize them so unchanged searches cost nothing."""
+    """Cache the Layer-2 and chunk probe searches (they are deterministic)."""
     from retrieval.layer2_retriever import Layer2Retriever
 
     orig = Layer2Retriever.retrieve
@@ -554,8 +503,8 @@ def report(arms: list[str]) -> dict:
 
 
 def _all_arms(extra: list[str]) -> list[str]:
-    """Every named arm, then the custom ``no:`` arms (saved ones only are
-    reported)."""
+    """Every named arm, then the custom no:
+    arms (only saved ones are reported)."""
     custom = sorted(p.stem for p in OUT_DIR.glob("no:*.json"))
     return list(dict.fromkeys([*DEFAULT_ARMS, *extra, *custom]))
 
@@ -582,8 +531,8 @@ def main() -> None:
     if args.limit:
         rows = rows[: args.limit]
     arms = list(args.arms)
-    # the reference is rebuilt in-process first: it refills the Tier-2 and
-    # Layer-2 memos the ablation arms replay (cheap once full is recorded)
+    # rebuild the reference in-process first,
+    # it fills the memos that the arms replay
     if any(a not in ("full", "replay", "fresh") for a in arms) \
             and "replay" not in arms:
         arms.insert(0, "replay")

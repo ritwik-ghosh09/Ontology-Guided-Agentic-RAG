@@ -1,22 +1,8 @@
-"""Prepend each chunk's raw index to its ``### `` heading in dta_corpus.
+"""Add each chunk's index to its ### heading
+in dta_corpus (### Title -> ### #0 Title).
 
-    ### Einleitung und Figurenbeschreibung …   ->   ### #0 Einleitung und Figurenbeschreibung …
-
-The number is the Layer-2 ``chunk_index`` — the ``#<n>`` suffix of the chunk
-ids ``<file>#<n>`` used by the pipeline and the eval datasets (eval_v7
-``gold_chunk_ids``, captures' ``selected_chunks``). It is 0-based and counts
-only the headings ``ingestion.run_ingestion.parse_markdown`` turns into a
-chunk: a ``### `` heading without body lines yields no chunk and stays
-unnumbered. The scan below mirrors ``parse_markdown`` line by line (same
-``str.splitlines``, same header / description handling) and is checked
-against it per file; ``parse_markdown`` strips the prefix again, so chunk
-summaries, ingestion and retrieval are unchanged.
-
-Bytes outside the numbered headings are kept as they are (line endings
-included). Idempotent: an existing ``#<n> `` prefix is replaced.
-
-    .venv/bin/python data-processing/number_chunk_headings.py [--dry-run] [--limit N]
-    .venv/bin/python data-processing/number_chunk_headings.py --strip   # undo
+The number is the Layer-2 chunk_index, as in the chunk
+ids <file>#<n>. Use --strip to remove the numbers again.
 """
 from __future__ import annotations
 
@@ -33,9 +19,8 @@ CORPUS = REPO / "dta_corpus"
 
 
 def chunk_heading_lines(lines: list[str]) -> dict[int, int]:
-    """Line number -> chunk index for the ``### `` lines that become chunks:
-    ``parse_markdown``'s loop verbatim, recording where each chunk's heading
-    sits instead of collecting its text."""
+    """Map line number -> chunk index for the ### lines
+    that start a chunk (same loop as parse_markdown)."""
     out: dict[int, int] = {}
     in_description = False
     cur: int | None = None          # line number of the open heading
@@ -99,8 +84,8 @@ def number_file(path: Path, strip: bool = False) -> tuple[str | None, int, int]:
 
 
 def check(rel: str, path: Path, text: str, n: int) -> None:
-    """The numbered file parses into the same chunks, each heading carrying
-    its own chunk index."""
+    """Check that the numbered file gives the
+    same chunks, each heading with its own index."""
     before = parse_markdown(rel)
     tmp = path.with_suffix(".md.numbering-check")
     tmp.write_bytes(text.encode("utf-8"))
@@ -111,7 +96,7 @@ def check(rel: str, path: Path, text: str, n: int) -> None:
     assert before and after and n == len(before.chunks), (rel, n, len(before.chunks))
     assert [(c.index, c.summary, c.text) for c in before.chunks] == \
         [(c.index, c.summary, c.text) for c in after.chunks], rel
-    # the numbered headings, in order, are chunks 0..n-1 with their summaries
+    # the numbered headings must be chunks 0..n-1 in order
     heads = [ln[4:].strip() for ln in text.splitlines() if ln.startswith("### #")]
     assert [int(h[1:].split(None, 1)[0]) for h in heads] == list(range(n)), rel
     assert [CHUNK_NO_RE.sub("", h, count=1) for h in heads] == \

@@ -1,49 +1,8 @@
-"""Live run of the v7 graph-traversal set (eval/eval_v7.jsonl, 24 items)
-through the pipeline as the Chat UI backend runs it, scored against the
-v7 gold on ontology v4.3.
+"""Live run of the v7 graph traversal set (eval/eval_v7.jsonl,
+24 items) through the pipeline, as the chat backend runs it.
 
-Pipeline: ``capture_v6`` (one ``AgenticPipeline()`` with its default
-flags, ``use_llm_orchestration=True``, a fresh session per question, every
-LLM role on the selected model). Models and lanes:
-
-    gpt-oss-120b   FAU gateway only (``LLM_PROVIDERS=fau``), the pipeline's
-                   default call timeouts — as the v6 captures
-    qwen3.8-27b    Groq keys (least usage → least busy), AcademicCloud
-                   qwen3.8-27b once every key is spent for the day or the
-                   request is too large for Groq (``lanes_v7``)
-    glm-5.3-flash  AcademicCloud only (``lanes_v7``)
-
-The lane models get longer call budgets (``LANE_TIMEOUTS``): their queues
-(Groq per-minute windows, AcademicCloud 10 RPM) would otherwise turn
-waiting into the agents' deterministic fallbacks.
-
-Scores (``run_eval.score_sample``, Evaluation.md §V6.10) need no judge:
-seeds / children / relations (v4.3 graph, RELATES_TO links included),
-files and chunks of the generator's final selection, hop support, Boolean
-polarity (explicit Ja / Nein only), years cited, S0 / S0b (the author gate
-replayed on v4.3). The answer grades (``answer_correctness``, ``coverage``,
-``faithfulness``) are Claude's (user decision 2026-10-19); they are merged
-from a JSON file with ``--merge-grades``.
-
-``--concise`` (test runs from 2026-10-20, user): a temporary instruction
-appended to the Generator's system prompt asks for a precise, to-the-point
-answer in 4–8 sentences covering every facet instead of long paragraphs
-(``CONCISE_INSTRUCTION``; the pipeline code is unchanged).
-
-Outputs: ``eval/test/results/<model>_v7.csv`` (one row per item: gold
-columns, the run's output, scores) and ``<model>_v7.raw.jsonl`` (capture +
-full ``pipeline.run`` result). Resumable: ids with a non-error row are
-skipped. A run on another graph than the default v4.3 writes its own files:
-``ONTOLOGY_GRAPH=v2`` (the flat ablation arm) → ``<model>_v7_ontology_v2.*``.
-
-Usage:
-    .venv/bin/python eval/test/run_v7.py --model gpt-oss-120b
-    .venv/bin/python eval/test/run_v7.py --model qwen3.8-27b [--ids ...]
-    .venv/bin/python eval/test/run_v7.py --model glm-5.3-flash [--concise]
-    .venv/bin/python eval/test/run_v7.py --model gpt-oss-120b --concise --dataset v7_ext
-    .venv/bin/python eval/test/run_v7.py --model qwen3.8-27b --rescore
-    .venv/bin/python eval/test/run_v7.py --model glm-5.3-flash \\
-        --merge-grades eval/test/results/v7_grades.json
+Scores against the v7 gold on ontology v4.3.
+--dataset v7_ext runs the extension set.
 """
 
 from __future__ import annotations
@@ -64,9 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 csv.field_size_limit(sys.maxsize)
 
-# --dataset (2026-11-07): v7 = eval/eval_v7.jsonl (24 items); v7_ext = the
-# extension eval/eval_v7_ext.jsonl (generate_dataset_v7_ext.py), whose
-# results go to <model>_v7_ext.*
+# --dataset: v7 = eval/eval_v7.jsonl (24
+# items), v7_ext = eval/eval_v7_ext.jsonl
 DATASETS = {"v7": REPO_ROOT / "eval" / "eval_v7.jsonl",
             "v7_ext": REPO_ROOT / "eval" / "eval_v7_ext.jsonl"}
 DATASET_TAG = "v7"
@@ -78,14 +36,14 @@ MODELS = {                      # model -> provider
     "glm-5.3-flash": "lanes",
 }
 LANE_TIMEOUTS = (300.0, 1200.0)  # (per-call timeout, wall budget) s
-# the graph the pipeline reads (agents/graph_walk.ONTOLOGY_GRAPH); a run on
-# another graph than v4 must not overwrite the v4.3 captures
+# graph the pipeline reads; a run on another
+# graph must not overwrite the v4.3 captures
 ONTOLOGY_GRAPH = os.getenv("ONTOLOGY_GRAPH", "v4").lower()
 
 
 def results_csv(model: str) -> Path:
-    """``<model>_v7.csv`` (``_v7_ext`` for the extension set);
-    ``<model>_v7_ontology_<graph>.csv`` off v4."""
+    """Results CSV path: <model>_v7.csv (_v7_ext for the
+    extension), <model>_v7_ontology_<graph>.csv off v4."""
     tag = "" if ONTOLOGY_GRAPH == "v4" else f"_ontology_{ONTOLOGY_GRAPH}"
     return RESULTS / f"{model}_{DATASET_TAG}{tag}.csv"
 K = 10
@@ -139,8 +97,7 @@ def load_rows() -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# Scoring context: the v4.3 graph (parent_of, causal + RELATES_TO links) and
-# the v4.3 gate view for the S0b replay
+# Scoring context: the v4.3 graph and its gate view for the author gate replay
 # --------------------------------------------------------------------------- #
 class Scorer:
     def __init__(self) -> None:
@@ -288,8 +245,8 @@ CONCISE_INSTRUCTION = (
 
 
 def _inject_concise() -> None:
-    """Test-run only: append ``CONCISE_INSTRUCTION`` to the Generator's
-    system prompt (every generation path builds it in ``_generation_prompts``)."""
+    """Test runs only: add CONCISE_INSTRUCTION
+    to the Generator's system prompt."""
     from agents.orchestrator import AgenticPipeline
 
     orig = AgenticPipeline._generation_prompts
@@ -302,9 +259,8 @@ def _inject_concise() -> None:
 
 
 def build_pipeline(model: str, provider: str, concise: bool = False):
-    # pin the providers before the LLM client singleton is built; the lane
-    # models are served by the lanes provider alone (FAU stays listed for
-    # nothing but its own ids, none of which these models are)
+    # pin the providers before the LLM client is built; the
+    # lane models are only served by the lanes provider
     os.environ["LLM_PROVIDERS"] = "fau"
     if provider == "lanes":
         _apply_lane_timeouts()
@@ -342,9 +298,8 @@ AC_DAY_RESERVE = 45   # AcademicCloud requests one question may need (GLM)
 
 
 def _wait_ac_day(lane_p) -> None:
-    """Start no question that AcademicCloud's 400 requests/day could cut
-    short: below the reserve, sleep to the UTC day change (the router's
-    per-date ledger resets there)."""
+    """Wait for the next UTC day if AcademicCloud's
+    daily requests could run out during the question."""
     import datetime as dt
     import llm_lanes_v6 as L
 
@@ -447,8 +402,8 @@ def run(model: str, ids: list[str] | None, limit: int | None,
 
 
 def rescore(model: str) -> None:
-    """Recompute the scores from the raw captures (no pipeline calls);
-    grades already merged are kept."""
+    """Recompute the scores from the raw captures
+    (no pipeline calls); merged grades are kept."""
     out = results_csv(model)
     raw = out.with_suffix(".raw.jsonl")
     rows = {r["id"]: r for r in load_rows()}
@@ -489,8 +444,8 @@ def merge_grades(model: str, path: Path) -> None:
             for c in GRADE_COLS:
                 if c in g:
                     r[c] = _cell(g[c])
-            # Boolean rows whose answer carries no explicit Ja / Nein: the
-            # grader's polarity verdict fills the score
+            # Boolean rows without an explicit Ja / Nein:
+            # the grader's polarity verdict fills the score
             if g.get("boolean_accuracy") is not None \
                     and r["question_type"] == "Boolesche Logik" \
                     and r["boolean_accuracy"] in ("", "judge_unklar"):

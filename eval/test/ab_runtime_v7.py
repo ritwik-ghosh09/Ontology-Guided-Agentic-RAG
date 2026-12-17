@@ -1,52 +1,6 @@
-"""Runtime ablation on eval_v7 (user directive 2026-10-31): the time the live
-pipeline takes per question and per stage, in three arms, on gpt-oss-120b
-(FAU), measured in one interleaved session:
-
-    v4.3      Ontology v4.3, graph lane on: seeds -> PPR walk -> sub-theme
-              reflection -> Stage-5 picks -> Layer 2 -> Tier 2 -> Generator
-              (the full traversal; the pipeline as the chat UI runs it)
-    v2        the flat v2 snapshot (ONTOLOGY_GRAPH=v2, Enhanced-Ontology.md
-              §14): seeds -> walk, top 30 as the prior -> Layer 2 -> Tier 2
-    no-graph  GRAPH_LANE off: the Layer-1 alternate (cosine over the 3,337
-              descriptions, top 40) is every sub-question's prior ->
-              Layer 2 -> Tier 2
-
-Why one driver and two workers: ``ONTOLOGY_GRAPH`` is read at import
-(agents/graph_walk.py, agents/reasoning_context.py), so v2 and v4.3 cannot
-share a process; v4.3 and no-graph can (``pipeline.graph_lane`` is set per
-question), which keeps the memory to two resident pipelines. Each worker has
-warm caches and one warm-up question that is not recorded; the driver sends
-one question at a time and waits, so the arms never compete for the LLM
-gateway, and it rotates the arm order per question (Latin square over 3 arms)
-so slow and fast gateway periods fall on every arm alike.
-
-Recorded per question and arm (``eval/test/results/ab_runtime_v7/<arm>.raw.jsonl``):
-total, decomposition, graph phase (phase 1 = nomination + seed arbitration,
-walk, phase 3 = sub-theme reflection + Stage 5), per sub-question prior /
-Layer 2 / Tier 2, generation, LLM calls, attempts. Retrieval scores come from
-the v4.3 scorer of run_v7.py (driver process), so all arms are scored against
-the same eval_v7 gold.
-
-Gateway cache (probed 2026-10-31): the FAU gateway answers a repeated
-identical request from a cache (1.8 s first call, 0.02-0.4 s repeats, also
-across processes). The decomposition prompt is the same in all three arms,
-so only the first arm of each question pays it (slot 0); Tier-2 and theme
-nomination prompts can repeat across arms too. The Latin square puts every
-arm in every slot 8 times, and the report adds the contrasts without the
-decomposition and the totals per slot, so the arm ranking can be checked
-against the order.
-
-Retrieval quality of the same session (user directive 2026-11-02, the Ch.4
-ablation with Tier 2 in every arm): document and chunk P / R / F1 / Hit@10 /
-MRR at k = 10 per arm, and paired contrasts with a bootstrap 95% CI, the
-Wilcoxon signed-rank p and the Holm correction over the 10 metrics of a
-contrast, as ``ab_walk_gold_v2.py`` does for the replay arms (``quality``
-in ``summary.json``).
-
-Usage (repo root):
-    .venv/bin/python eval/test/ab_runtime_v7.py            # run / resume
-    .venv/bin/python eval/test/ab_runtime_v7.py --report   # summary only
-"""
+"""Runtime ablation on eval_v7: time per question and
+per stage of the live pipeline in three arms, on
+gpt-oss-120b (FAU), measured in one interleaved session."""
 
 from __future__ import annotations
 
@@ -282,10 +236,8 @@ def _stage_sums(rec: dict) -> dict:
     s = lambda key: sum((x.get("stage_ms") or {}).get(key) or 0 for x in todo)
     total = (t.get("total_ms") or 0) / 1000
     decompose = (t.get("decompose_ms") or 0) / 1000
-    # seconds, except walk_ms (the PPR walk takes milliseconds); layer1_prior,
-    # layer2 and tier2 are summed over the sub-questions, which run
-    # concurrently, so subq_wall (the slowest sub-question chain after the
-    # graph phase) is the wall-clock share of that phase
+    # seconds, except walk_ms; layer1_prior, layer2 and tier2
+    # are summed over the sub-questions, which run in parallel
     return {
         "total": total,
         "total_excl_decompose": total - decompose,

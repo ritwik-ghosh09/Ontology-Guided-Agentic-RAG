@@ -1,43 +1,8 @@
-"""Tier 2 in 2 calls instead of 5: do larger batches change chunk recall or
-precision? (user, 2026-11-10: size the batches by the model's context
-window, aim at 2 calls per sub-question)
+"""Tier 2 in 2 calls instead of 5: do bigger
+batches change chunk recall or precision?
 
-Inputs (fixed, no retrieval): the 20 Layer-2 chunks of
-  v7       42 sub-questions of the v4.3 graph lane (ab_tier2_judges_v7
-           batches: keys + texts at TIER2_CHUNK_MAX_CHARS, Layer-2 order
-           from the ab_walk_gold_v2 cache)
-  v7_ext   49 sub-questions of the GPT-6.1-Sol session run (texts exactly as
-           recorded in its Tier-2 requests, mapped back to chunk ids through
-           the corpus; Layer-2 order unknown for dropped chunks, so the
-           recorded order stands in — identical in every arm)
-Arms, one model at a time (pinned to FAU like run_v7_ext_retrieval.py), the
-live prompt, schema and temperature:
-  c5    the live plan: ``_tier2_batches`` with ceil(n / ceil(n / 6)) = 5 calls
-  c2    the same planner with 2 calls (split further when a batch would
-        exceed the model's budget, as live)
-  c5r   5 calls of the same sizes, chunks shuffled into other batches
-        (seeded): the re-batching noise floor at the live size
-Each arm's scores go through the live strict triage (>= 4, floor 2 at 3;
-a missing verdict = the optimistic fallback 4) and ``_best_chunks``
-(fair select, file cap 2), scored with the runner's chunk_match_scores.
-
-Result (2026-11-10). The user stopped the run partway:
-  gpt-oss-120b, c5 and c2 on all 91 sub-questions, c5r on 11 sub-questions:
-    chunk P .358 → .375 and R .531 → .548 (both CIs span 0), gold AUC
-    .847 → .869, 0 null replies, 22 s a call against 12 s. Agreement
-    with c5 is QWK .76 (c5r vs c5: .74), so c2 differs from c5 no more
-    than re-batching does.
-  DeepSeek-V4-Flash, 11 sub-questions: the 10-chunk calls took a median
-    131 s, over the client's 90 s call timeout; 13 % null replies
-    against 8.5 %.
-  Phi-4-mini: not reached.
-  Adopted: TIER2_CALLS_BY_MODEL = {gpt-oss-120b: 2}; every other model
-  keeps 5 calls.
-
-Commands:
-  build                 inputs → RESULTS/ab_tier2_calls.inputs.json
-  run --model oss|deepseek|phi   score every arm (cached per batch)
-  eval                  tables → RESULTS/ab_tier2_calls.json
+Replays the recorded Tier-2 requests with
+batches sized by the model's context window.
 """
 from __future__ import annotations
 
@@ -95,10 +60,8 @@ def _v7_inputs() -> list[dict]:
 
 
 def _v7ext_inputs() -> list[dict]:
-    """The session run's Tier-2 requests: texts as recorded, chunk ids by
-    the chunk's whitespace-normalised text (a windowed chunk by its first
-    window inside the long chunks); a duplicate text resolves to the id the
-    run kept."""
+    """The Tier-2 requests of the session run,
+    with chunk ids matched by their text."""
     sys.path.insert(0, str(REPO / "ingestion"))
     from run_ingestion import parse_markdown
 
@@ -169,10 +132,8 @@ def build() -> None:
 # run
 # --------------------------------------------------------------------- #
 def shown(todo: dict, budget: int) -> list[str]:
-    """The chunk texts at the model's cap, min(TIER2_CHUNK_MAX_CHARS,
-    budget) — the recorded 12k texts unchanged for gpt-oss / DeepSeek; for
-    a smaller window (Phi-4-mini) their best windows (the live code windows
-    the full chunk)."""
+    """The chunk texts at the model's cap: the recorded texts,
+    or their best windows for a smaller context window."""
     from agents.reflector_agent import TIER2_CHUNK_MAX_CHARS
     from retrieval.text_windows import best_windows
 
@@ -188,8 +149,7 @@ def plans(refl, todo: dict, budget: int) -> dict[str, list[list[int]]]:
     c5 = refl._tier2_batches(lens, budget, math.ceil(
         n / math.ceil(n / TIER2_MAX_CONCURRENT)))
     c2 = refl._tier2_batches(lens, budget, 2)
-    # same batch sizes as c5, other neighbours (the first seeded shuffle
-    # whose batches stay within the budget)
+    # same batch sizes as c5, but other neighbors
     rnd = random.Random(_h("c5r", todo["id"], todo["todo"]))
     c5r = c5
     for _ in range(500):
@@ -222,8 +182,8 @@ def run(which: str) -> None:
     cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
     lock = threading.Lock()
     jobs, seen = [], set()
-    # the live and the 2-call arm first (rotating per sub-question), then
-    # the noise floor
+    # the live arm and the 2-call arm first (rotating
+    # per sub-question), then the noise floor
     for phase in (("c5", "c2"), ("c5r",)):
         for ti, t in enumerate(data["todos"]):
             p = plans(refl, t, budget)
@@ -338,8 +298,7 @@ def evaluate() -> None:
             continue
         rep = {"model": model, "context_window": ctx, "budget_chars": budget,
                "sub_questions_scored": {a: len(arms[a]) for a in ARMS}}
-        # calls, latency, failures (over every call made; a stopped run
-        # leaves some sub-questions incomplete)
+        # calls, latency and failures over every call made
         rep["calls"] = {a: {
             "chunks_per_call_median": st.median(len(r["scores"]) for r in calls[a]),
             "calls_made": len(calls[a]),
@@ -389,8 +348,8 @@ def evaluate() -> None:
                     "gold_>=4": round(sum(x >= 4 for x in pos) / len(pos), 3) if pos else None,
                     "other_>=4": round(sum(x >= 4 for x in neg) / len(neg), 3) if neg else None,
                     "n_gold": len(pos)}
-            # selection → chunk metrics per item (every sub-question of the
-            # item scored in both arms), per set
+            # chunk metrics per item (every sub-question
+            # scored in both arms), per set
             blk["chunks"] = {}
             for sname in ("v7", "v7_ext", "all"):
                 items = collections.defaultdict(list)

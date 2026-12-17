@@ -1,24 +1,7 @@
-"""
-Character windows over raw chunk text (2026-10-18).
+"""Character windows over the raw chunk text.
 
-The Layer-2 stages read the raw ``Text_Chunk`` (not its ``### `` summary),
-and raw chunks are long-tailed: median 1,134 chars, p95 3,778, p99 10,909,
-max 3.4 M (a few files carry whole books under one heading). Every stage
-with a length limit windows the text the same way instead of truncating
-its head, so an incidental mention deep inside a long chunk stays
-reachable:
-
-- ingestion — one dense vector per window (multivector, MaxSim);
-- the cross-encoder — one score per window, the chunk keeps its best
-  (MaxP);
-- the Tier-2 Reflector — an over-budget chunk is shown by its windows
-  that share the most terms with the sub-question, in text order;
-- the Generator (2026-11-08) — the chunks share one evidence budget
-  (``share_budget``); an over-budget chunk is shown by its windows that
-  share the most terms with the question.
-
-Windows break at whitespace, overlap by ``overlap`` chars, and are capped
-at ``max_windows`` (evenly spaced over the text when it is longer).
+Some chunks are very long, so every step with a length limit
+cuts the text into windows instead of cutting off the end.
 """
 
 from __future__ import annotations
@@ -38,8 +21,8 @@ def windows(
     overlap: int = WINDOW_OVERLAP,
     max_windows: int = MAX_WINDOWS,
 ) -> list[str]:
-    """``text`` cut into whitespace-aligned windows of at most ``size``
-    chars; a text that fits is returned whole (one window)."""
+    """Cut text into windows of at most size
+    chars at whitespace (one window if it fits)."""
     text = text or ""
     if len(text) <= size:
         return [text]
@@ -70,9 +53,8 @@ def best_windows(
     text: str, query: str, budget_chars: int,
     size: int = WINDOW_CHARS, overlap: int = WINDOW_OVERLAP,
 ) -> str:
-    """The text itself when it fits ``budget_chars``; else its windows that
-    share the most query terms (ties: earlier first), as many as fit,
-    rejoined in text order with an elision mark between them."""
+    """Return the text if it fits the budget, else
+    its windows that share the most query words."""
     text = text or ""
     if len(text) <= budget_chars:
         return text
@@ -95,10 +77,11 @@ def best_windows(
 
 
 def share_budget(lengths: list[int], total: int, floor: int = 0) -> list[int]:
-    """``total`` chars split over texts of ``lengths``: from the shortest
-    up, a text within its fair share (budget left / texts left) is kept
-    whole and leaves the rest to the longer ones, which split what remains
-    evenly. No text gets less than ``floor`` (or its own length)."""
+    """Split total chars over texts of the given lengths.
+
+    Short texts are kept whole and the longer ones share the rest
+    evenly. No text gets less than floor (or its own length).
+    """
     out = [0] * len(lengths)
     left, rest = total, len(lengths)
     for i in sorted(range(len(lengths)), key=lambda i: lengths[i]):

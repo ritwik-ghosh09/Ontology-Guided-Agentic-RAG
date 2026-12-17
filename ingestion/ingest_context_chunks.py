@@ -1,71 +1,10 @@
-"""
-Contextual Layer-2 index (2026-11-09): every chunk is indexed together with
-its context, and a modern-German summary lane is added.
+"""Build the contextual Layer-2 index (chunks_ctx).
 
-The v7_ext rank diagnostic (2026-11-09) traced the gold chunks the raw
-lanes rank low to three causes this index addresses:
+Every chunk is indexed together with its context (work, summary
+and names from the previous chunk), and a summary lane is added.
 
-- pre-1800 orthography, dialect and OCR forms ("Zvvinglius", "Raspelhus"):
-  gold coverage of the raw dense top 100 is 0.64 before 1750 against 1.00
-  for 1800-1849 — the ``### `` summaries are modern German, so a lane
-  over them is blind to none of these forms;
-- coreference: Ranke 1840 #207 calls Zwingli only "er", its summary names
-  him ("... gegen Zwinglis Symbolismus");
-- implicit passages: Wagner 1776 #105 states the event only implicitly,
-  its summary states it.
-
-Builds the ``chunks_ctx`` collection on the LOCAL Qdrant (``L2_QDRANT_URL``)
-with the point ids of ``chunks_raw`` (uuid5 of "<ID>#<chunk_index>"), so the
-lanes of both collections fuse by id. Per point:
-
-- ``summary`` — ONE Qwen3-Embedding-4B vector (same model and dim as the
-  raw lane) of the chunk's context header (below): the summary lane;
-- ``dense`` — a MULTIVECTOR (MaxSim): the header + each
-  ``retrieval.text_windows`` window of the raw text, so every window is
-  embedded situated in its work and section (contextual retrieval);
-- ``bm25`` — BM25 (German stemmer) over the header + the raw text. The
-  work line is a measured trade-off (2026-11-09, 136 v7 / v7_ext gold
-  chunks, RRF ranks): it floods a prior when the query names a work's
-  title — "chymische Werke" lifted all ~700 Glauber chunks over the Woyt
-  lexicon's gold entry (in-prior rank 4 → beyond 20) — but without it the
-  contextual lane lost its gain (probe MRR 0.407 with the work line, 0.383
-  without, 0.379 raw; in-prior MRR 0.446 / 0.431 / 0.436).
-
-The context header (``context_header``)::
-
-    Werk: <Title> (<Author>, <Year>)
-    Abschnitt: <### summary of this chunk>
-    Zuvor genannt: <names in the previous chunk's summary>
-
-"Zuvor genannt" carries the persons, places and organisations (spaCy
-``de_core_news_md`` NER over the modern-German summary of chunk i-1, at most
-``PREV_NAMES``, minus names already in this chunk's summary) — the referents
-of a passage that continues the previous one with "er" or "dieser".
-
-The payload holds the filter fields of ``chunks_raw`` plus ``n_windows``
-(the MaxSim length normalization reads it); text and title stay in
-``chunks_raw``. Index parameters go to ``config/l2_ctx_index.json``.
-
-Two phases, because the windows cost ~260 M embedding tokens (~2.5 h on
-the FAU gateway, measured 2026-11-09) and the rest ~30 M:
-
-- ``--phase light`` creates the points with ``summary`` + ``bm25`` and the
-  payload (config: ``light_built_at``, ``n_points``);
-- ``--phase dense`` adds the contextual ``dense`` multivector to every
-  point (``update_vectors``; config: ``dense_built_at``);
-- ``--phase bm25`` rebuilds only the BM25 vectors in place (local CPU;
-  config: ``bm25_built_at``).
-
-Layer 2 uses each part only once its phase is complete. Resumable:
-finished files are checkpointed per phase in
-``ingestion/checkpoints/chunks_ctx_<phase>_done.json``; the NER pass is
-cached in ``ingestion/checkpoints/summary_names.json``.
-
-Usage:
-    .venv/bin/python ingestion/ingest_context_chunks.py --phase light
-        [--workers 8] [--limit N] [--recreate]
-    .venv/bin/python ingestion/ingest_context_chunks.py --phase dense
-        [--workers 8] [--limit N]
+Phases: light (summary vector and contextual
+BM25), dense (contextual MaxSim windows).
 """
 
 from __future__ import annotations
@@ -137,8 +76,8 @@ def collection_name() -> str:
 
 def context_header(title: str, author: str | None, year: int | None,
                    summary: str, prev_names: list[str]) -> str:
-    """The chunk's context: its work, its own summary, and the names the
-    previous chunk's summary mentions (not already in its own)."""
+    """Build the context of a chunk: its work, its summary
+    and the names from the previous chunk's summary."""
     meta = ", ".join(str(x) for x in (author, year) if x)
     lines = [f"Werk: {title}" + (f" ({meta})" if meta else "")]
     if summary:
@@ -157,8 +96,8 @@ def doc_bm25_texts(doc, names: dict[str, list[str]]) -> list[str]:
 
 
 def summary_names(files: list[str], n_process: int = 6) -> dict[str, list[str]]:
-    """{"<ID>#<chunk_index>": [names]} — NER over every chunk summary
-    (cached; computed for the files not in the cache)."""
+    """Run NER over every chunk summary:
+    {"<ID>#<chunk_index>": [names]} (cached)."""
     cache: dict[str, list[str]] = (
         json.loads(NAMES_CACHE.read_text()) if NAMES_CACHE.exists() else {})
     keys, texts = [], []
@@ -253,8 +192,8 @@ def write_config(**kw) -> None:
 
 def light_points(doc, names, dense: RawDenseEmbedder,
                  sparse: RawSparseEmbedder) -> list[PointStruct]:
-    """Phase light: the points with the summary vector, the contextual
-    BM25 vector and the payload."""
+    """Phase light: points with the summary vector,
+    the contextual BM25 vector and the payload."""
     heads = doc_headers(doc, names)
     svecs: list[list[float]] = []
     for i in range(0, len(heads), REQUEST_SUMMARIES):

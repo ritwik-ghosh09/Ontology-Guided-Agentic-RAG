@@ -1,68 +1,8 @@
-"""
-Graph_Retriever agent — Ingestion-and-Retrieval.md §B.4/B.5 + Agentic_Pipeline.md.
+"""Graph Retriever agent.
 
-Flow per (sub-)query:
-0. **Deterministic decade filter (B.4 step 0)** — the query's time period
-   (explicit years, ranges, "1840er", named periods like *Vormärz*) is
-   parsed by pure string math (``extract_decades``, no LLM) and applied to
-   the ``decades`` node property BEFORE the LLM nominates parents: the
-   66-parent catalog shown to the LLM and the vector-nomination candidates
-   contain only period-matching parents, and after the walk every
-   non-matching node's mass is zeroed — the graph traversal is gated by
-   the query's time period deterministically, everything downstream
-   proceeds as-is. A query without an explicit period applies no filter
-   (recall-safe).
-0b. **Author filter (additional Tier-1 filter, 2026-09-05)** — person
-   names mentioned in the original query (extracted SOLELY by the
-   Orchestrator's LLM — never a regex; deterministic fallback mode
-   extracts nothing and applies no filter) gate the traversal on the
-   ``top_authors`` node property, mirroring the decade filter end-to-end:
-   the parent catalog and both nomination paths contain only parents
-   whose ``top_authors`` mention a query name, and after the walk every
-   non-matching node's mass is zeroed. A query naming no person applies
-   no filter (recall-safe). Fuzzy token matching (last-name core ≥ 4
-   chars) absorbs historic orthography variants and title prefixes
-   ("Herrn von Hoffmannswaldau" → "Hoffmannswaldau"). Since ontology
-   v3.4 (2026-10-15) a node also matches on its ``persons`` property —
-   every member document's author plus the persons its documents
-   mention — so a named person reaches documents about him as well as
-   his own (Stage C10 filter_vocab; only widens the gate).
-1. **Parent nomination** — LLM reads a compact catalog of the 66 parent
-   concepts (concept/definition + German equivalents ONLY — no children, no
-   histograms) and returns candidate parent concept_ids; optional parallel
-   jina-v3 vector nomination against the 66 parent points of
-   ``metatheme_concepts`` (user preference, default ON when the collection
-   is populated).
-2. The **Reflector** arbitrates the top-10 of the three nominators into < 4
-   faithful parent seeds (handled by the Reflector agent module); since
-   2026-10-18 (user directive) each candidate shows its concept-vector
-   score and its chunk-probe hits (there is no walk mass before the walk).
-3. **Child cosine precompute** — the query vector is matched against the
-   child points of ``metatheme_concepts`` → cos(q, child text) per child,
-   which becomes the HAS_SUBTHEME edge weight of the unified PPR walk.
-4. **Single unified PPR walk** (agents.graph_walk.GraphWalker) + Reflector
-   child reflection with analytic γ boost + file inheritance
-   (max(child, parent)). The Reflector sees the 8 heaviest children by walk
-   mass plus the 5 children the chunk probe hit most among the rest
-   (2026-10-10; 5 + 3 until 2026-11-04), with their definitions and — since
-   2026-10-18 (user directive) — each child's walk mass and chunk-probe
-   hits, listed by concept_id, and keeps at most 9 of them.
-5. **Reflector file selection (Stage 5, 2026-10-10)** — for each FINALLY
-   selected (reflected) child, the member files are shortlisted (the top 5
-   by walk score + the top 5 other files by chunk-probe hits), and ONE
-   Reflector call sees that shortlist (title, author, year, corpus
-   ``## Description``, and since 2026-10-18 each file's walk score and
-   chunk-probe hits; path order) and picks at most ``FILE_SELECT_MAX`` = 6
-   (2 until 2026-10-18) by relevance and facet coverage; the children's
-   calls run concurrently, never one call per file. The graph lane's files
-   are exactly those picks, ordered by walk score (shortlisted files that
-   were not picked are dropped). Fallback per child (call failed): its 6
-   shortlisted files with the highest walk score. Scope: only the finally
-   ranked child nodes' files — never every initially traversed node's.
-
-Everything degrades to deterministic fallbacks: vector nomination's top < 4
-parents seed the walk when the LLM/Reflector are unavailable; child
-reflection falls back to top-k children by walk mass.
+For each sub-question it filters the themes by time and author, nominates
+seed themes (LLM, vectors and a chunk probe), walks the ontology graph, lets
+the Reflector pick sub-themes and files, and returns the candidate files.
 """
 
 from __future__ import annotations
@@ -90,27 +30,13 @@ MAX_SEEDS = 3          # hard "< 4" parent-seed cap (schema-enforced)
 MAX_REFLECT = 10       # hard "< 10" child-reflection cap
 VECTOR_NOMINATION_K = 10
 
-# HAS_SUBTHEME weight source (v3.3, user decision 2026-10-09):
-#   files (default) — the child's member files: mean of the top-3
-#     cos(query, file Description) (graph_walk.child_file_relevance)
-#   definition — cos(query, child concept text) from metatheme_concepts
-#     (concept_scores, pre-v3.3; kept for A/B)
+# Sub-theme edge weights: files (default) = relevance of the
+# child's files, definition = cos(query, child definition)
 CHILD_WEIGHT_SOURCE = os.getenv("CHILD_WEIGHT_SOURCE", "files").lower()
 
 # --------------------------------------------------------------------------- #
-# Concept-vector space selection (2026-10-02): ``metatheme_concepts`` carries
-# two named jina-v3 vectors — ``dense_de`` (homogeneous German:
-# concept_de + definition_de + alternatives_de) and ``dense`` (heterogeneous
-# EN+DE concept text). Queries are German, so concepts are scored against
-# ``dense_de``; the heterogeneous vector wins for ONE concept only when it is
-# measurably more relevant: its z-score (within its own space, over the full
-# filtered candidate set) beats the DE z-score by CONCEPT_EN_MARGIN sigma.
-# Raw cosines across the two spaces are NOT comparable (different text
-# lengths/languages), hence the z-normalization; the final score is mapped
-# back onto the DE cosine scale (mu_de + sigma_de * z) so PPR hierarchy
-# weights stay positive and on the familiar cosine range.
-#   CONCEPT_VECTOR_MODE = de_margin (default) | de | hetero   (A/B switch)
-#   CONCEPT_EN_MARGIN   = 0.5                                 (delta, sigma)
+# Concept vectors: the German dense_de vector by default. The mixed dense
+# vector is only used for a concept if it scores clearly better (margin).
 # --------------------------------------------------------------------------- #
 CONCEPT_VECTOR_MODE = os.getenv("CONCEPT_VECTOR_MODE", "de_margin").lower()
 CONCEPT_EN_MARGIN = float(os.getenv("CONCEPT_EN_MARGIN", "0.5"))
@@ -134,13 +60,7 @@ def _zstats(vals: list[float]) -> tuple[float, float]:
 def concept_scores(query_vec, granularity: str,
                    mode: str | None = None,
                    margin: float | None = None) -> ConceptScores:
-    """Margin-gated DE/heterogeneous similarity of a query vs concept points.
-
-    One ``query_batch_points`` round trip (``dense_de`` + ``dense``) over the
-    WHOLE filtered set (66 parents / 177 children) so the z-statistics see
-    every candidate. A concept absent from the ``dense_de`` results (no
-    German vector) falls back to its heterogeneous score.
-    """
+    """Score all concepts of one level against the query vector."""
     from qdrant_client import QdrantClient
     from qdrant_client.models import (
         FieldCondition, Filter, MatchValue, QueryRequest,
@@ -207,43 +127,27 @@ def concept_scores(query_vec, granularity: str,
         out[cid] = max(mu_de + sd_de * z, 1e-3)
         out.vector_used[cid] = used
     return out
-# Reflection pool (2026-10-10): the heaviest children by walk mass plus the
-# children the chunk probe hit most among the rest. 2026-11-04 (user
-# directive): 8 + 5 (was 5 + 3), so the pool of up to 13 can exceed the
-# child-reflection cap of 9 (reflector_agent.MAX_CHILDREN) and the cap acts
-# as a filter (offline on the stored v7 runs: the same gold sub-themes in
-# the pool; the walk reaches ~3 sub-themes, so a pool above 9 is rare)
+# Reflection pool: the heaviest children by walk
+# mass plus the children the chunk probe hit most
 CHILD_REFLECT_POOL = 8   # heaviest children by walk mass
 CHUNK_PROBE_K = 20      # chunk-probe nominator: top chunks probed per TODO
-CHUNK_PROBE_ENABLED = True  # module-level default (eval A/B can disable)
+CHUNK_PROBE_ENABLED = True  # eval scripts can turn this off
 PROBE_CHILD_POOL = 5     # + most chunk-probe-hit children beyond those
-# Stage-5 shortlist per kept child (2026-10-10): the top files by walk score
-# plus the top other files by chunk-probe hits (up to 10 in all)
+# files shown per kept child: top files by
+# walk score plus top files by probe hits
 FILE_SCORE_SLOTS = 5
 FILE_PROBE_SLOTS = 5
-# Probe pins (2026-11-09, user directive): the sub-themes holding the chunk
-# probe's top PROBE_PIN_TOP chunks are kept without child reflection, and
-# those chunks' files are picked without Stage-5 judgment; the Reflector
-# then judges only the CHILD_REFLECT_POOL heaviest sub-themes (the probe
-# children leave its pool). Offline on the v7_ext session run at 3: child
-# P 0.508 → 0.568, R 0.750 → 0.942, 5 of 10 missed gold files back.
-# 0 = the former pool (8 heaviest + 5 probe children, all reflected).
-# Default 3 since 2026-11-09 (user: defaults on for the v7_ext rounds).
+# Probe pins: sub-themes that hold the probe's top chunks are kept without
+# reflection and their files are picked directly. 0 turns this off.
 PROBE_PIN_TOP = int(os.getenv("PROBE_PIN_TOP", "3"))
-# Author filter (2026-11-09, user directive): only names that some node
-# matches POSITIVELY (non-empty top_authors / persons) filter. A node
-# without authorship metadata passes any name (recall-safe), so a name no
-# node knows — a fictional character, a person the ontology never records —
-# left only the author-less newspaper families in every nominator's
-# catalog. 0 = every extracted name filters (the former behaviour).
-# Default on since 2026-11-09.
+# Only names that match the author or person list of some
+# node are used as filters. 0 = every extracted name filters.
 AUTHOR_FILTER_POSITIVE = os.getenv("AUTHOR_FILTER_POSITIVE", "1").strip() \
     .lower() in ("1", "true", "on", "yes")
 
 # ---------------------------------------------------------------------------
-# Deterministic decade filter (B.4 step 0) — the query's time period gates
-# the whole graph traversal BEFORE any LLM runs. Pure regex/keyword parsing,
-# German + numeric; no LLM, no embedding — the filter must be reproducible.
+# Decade filter: read the time period of the query
+# with regex (no LLM) and use it to filter the graph
 # ---------------------------------------------------------------------------
 _YEAR_RE = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})\b")
 _DECADE_RE = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})er\b")
@@ -297,12 +201,8 @@ _NUM_WORD_DECADES: dict[str, int] = {
 }
 
 
-# open ranges (2026-10-11): "bis / vor <year>" runs back to the corpus start
-# (v3_nodes.json's first decade bucket is the 1520s: "bis 1900" →
-# 1520..1900); "seit / ab / frühestens / nach <year>" looks only
-# AFTER_YEAR_WINDOW years ahead (user: 5–8 years; 8 = the upper end, so a
-# year late in a decade still reaches the next one: "seit 1850" →
-# 1850..1858, "nach 1847" → 1848..1855)
+# open ranges: "bis/vor <year>" goes back to the corpus start,
+# "seit/ab/nach <year>" only looks AFTER_YEAR_WINDOW years ahead
 CORPUS_FIRST_YEAR = 1520
 AFTER_YEAR_WINDOW = 8
 _CENTURY_WORDS = {
@@ -317,8 +217,7 @@ def _period_alt() -> str:
 
 
 def _endpoint(tag: str) -> str:
-    """A range endpoint: a year ("1848", "dem Jahr 1848") or a named period
-    ("der Romantik", "zum Ersten Weltkrieg")."""
+    """Regex for a range endpoint: a year or a named period."""
     return (r"(?:(?:zum|zur|dem|der|den|die|das)\s+)?"
             r"(?:(?:jahre?s?\s+)?\b(?P<y" + tag + r">1[0-9]{3}|20[0-9]{2})\b"
             r"|(?:[a-zäöüß]+\s+)?(?<!\w)(?P<p" + tag + r">" + _period_alt()
@@ -361,35 +260,10 @@ def _century_span(m) -> tuple[int, int]:
 
 
 def extract_decades(query: str) -> dict | None:
-    """Deterministically parse the query's time period into decade buckets.
+    """Parse the time period of a query into decade buckets.
 
-    Returns ``None`` when the query carries NO explicit period (→ no
-    filtering — recall-safe). Otherwise ``{"decades": [...], "source":
-    "...", "raw": "..."}`` — the DECADE BUCKETS the query touches. Every
-    period expression in the query is read and the union is taken
-    (2026-10-11; before, the first named period won and hid any years):
-
-    - closed ranges — "1848-1850", "von 1848 bis 1850", "zwischen 1789 und
-      1815", "1840-70", "1848/49"; an endpoint may be a named period
-      ("von 1800 bis zum Ersten Weltkrieg": a period gives its start on
-      the left, its end on the right);
-    - open ranges — "bis 1900" / "spätestens" (→ CORPUS_FIRST_YEAR..1900),
-      "vor 1800" (..1799); "after" phrasings look only AFTER_YEAR_WINDOW
-      (8) years ahead: "seit / ab / frühestens 1850" → 1850..1858, "nach
-      1850" → 1851..1858 (a period endpoint: "seit der Romantik" → the
-      whole period + 8 years, "nach der Romantik" → its end + 1..+8);
-    - centuries — "19. Jahrhundert" / "19. Jh." / "neunzehnten
-      Jahrhundert" (1800–1899), narrowed by Anfang / Beginn / früh (first
-      third), Mitte (middle third), Ende / spät (last third), erste /
-      zweite Hälfte;
-    - named literary-historical periods (whole words only: "1820er" is no
-      "20er");
-    - single years, "um 1848" (±5 years);
-    - decade suffixes ("1840er") and number-word decades only when nothing
-      else matched.
-
-    Pure string math: no LLM, no vector — the traversal filter must be
-    deterministic and reproducible.
+    Returns None if the query has no time period, else
+    {"decades": [...], "source": ..., "raw": ...}.
     """
     q = (query or "").lower()
     for dash in ("‑", "–", "—"):
@@ -449,14 +323,14 @@ def extract_decades(query: str) -> dict | None:
     for m in list(_CENTURY_RE.finditer(w)):
         take(m, "century", *_century_span(m))
 
-    # -- named literary-historical periods (whole words, longest first) -- #
+    # named periods (whole words, longest first)
     for name, (y0, y1) in sorted(
         _GERMAN_PERIODS.items(), key=lambda kv: -len(kv[0])
     ):
         for m in list(re.finditer(r"(?<!\w)" + re.escape(name), w)):
             take(m, "period_word", y0, y1)
 
-    # -- single years; "um <year>" widens to ±5 years -- #
+    # single years, "um <year>" means +/- 5 years
     for m in list(re.finditer(
             r"\bum\s+(?:das\s+jahr\s+)?(?P<y>1[0-9]{3}|20[0-9]{2})\b", w)):
         y = int(m.group("y"))
@@ -492,7 +366,7 @@ def extract_decades(query: str) -> dict | None:
 def _decades_intersect(node_decades, query_decades: list[int]) -> bool:
     """True when the node's `decades` property overlaps the query's buckets."""
     if not query_decades:
-        return True   # no filter → everything matches
+        return True   # no filter, everything matches
     if not node_decades:
         return False  # a node without temporal coverage never matches
     nd = {int(d) for d in node_decades}
@@ -500,25 +374,16 @@ def _decades_intersect(node_decades, query_decades: list[int]) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Author filter (additional Tier-1 filter, 2026-09-05) — person names
-# mentioned in the original query gate the traversal on the `top_authors`
-# node property. The names are extracted SOLELY by the Orchestrator's LLM
-# (user directive — never a regex); this module only MATCHES them against
-# the graph, deterministically and reproducibly (same role as
-# extract_decades for the time filter: pure string math downstream of the
-# LLM-only extraction).
+# Author filter: person names from the query (found by the
+# Orchestrator's LLM) are matched against the authors of each node
 # ---------------------------------------------------------------------------
 _AUTHOR_NAME_MIN = 4  # last-name cores shorter than this are too ambiguous
 
 
 def _author_tokens(author: str) -> set[str]:
-    """Normalized tokens of one `top_authors` entry.
+    """Split one author entry into normalized tokens.
 
-    Strips nobility/clerical prefixes ("von", "Freiherr", "Freiin",
-    "Graf", "Dr.", "Herr", …) so "Herrn von Hoffmannswaldau" ≈
-    "Hoffmannswaldau". Umlauts fold to their base letters ("Hölderlin"
-    ≈ "Hoelderlin" — the DTA file ids use the folded spelling); hyphens
-    split ("Droste-Hülshof" → "droste", "huelshof").
+    Drops prefixes like "von" or "Graf", folds umlauts and splits hyphens.
     """
     _PREFIXES = {
         "von", "v", "de", "der", "den", "dem", "und", "freiherr",
@@ -533,12 +398,8 @@ def _author_tokens(author: str) -> set[str]:
 
 
 def _name_core(name: str) -> str:
-    """The matching core of an orchestrator-extracted person name: the
-    LAST token (the surname position in Western naming), umlaut-folded,
-    with a length floor — first names ("Heinrich") are common words in
-    German queries, so the surname ("Heine") carries the identity. A too-
-    short last name falls back to the longest usable token; an all-short
-    name yields "" (no match — recall-safe)."""
+    """Return the matching core of a name: the
+    last name, or the longest usable token."""
     name = (name or "").lower()
     name = name.replace("ö", "oe").replace("ü", "ue").replace(
         "ä", "ae").replace("ß", "ss")
@@ -553,12 +414,7 @@ def _name_core(name: str) -> str:
 
 
 def _node_author_match(node: dict | None, query_names: list[str]) -> bool:
-    """Node-level author gate: ``top_authors`` (the top-10 member authors)
-    first, then ``persons`` (ontology v3.4, Stage C10 filter_vocab: every
-    member document's author plus the persons the member documents
-    mention) — a query naming Luther reaches documents ABOUT Luther, not
-    only his own. ``persons`` only widens the gate: a node that passed on
-    ``top_authors`` alone still passes."""
+    """Check the top_authors and persons of a node against the query names."""
     node = node or {}
     if _author_matches(node.get("top_authors"), query_names):
         return True
@@ -567,11 +423,8 @@ def _node_author_match(node: dict | None, query_names: list[str]) -> bool:
 
 
 def _family_author_match(snap, parent_cid: str, query_names: list[str]) -> bool:
-    """Parent-level author match for the catalog gate: a parent family
-    covers an author when the parent's own ``top_authors`` / ``persons``
-    OR any of its children's mention him (the parent's top-10 is sparse;
-    children hold the tight author→file sets — e.g. Körner lives in
-    patriotic-poetry's list, not the parent's top-10)."""
+    """True if a parent or any of its
+    children mentions one of the query names."""
     if _node_author_match(snap.nodes.get(parent_cid), query_names):
         return True
     for cid, node in snap.nodes.items():
@@ -583,23 +436,18 @@ def _family_author_match(snap, parent_cid: str, query_names: list[str]) -> bool:
 
 
 def _author_matches(node_top_authors, query_names: list[str]) -> bool:
-    """True when any `top_authors` entry mentions any query person name.
+    """True if any author entry matches any query name.
 
-    Token match is prefix-tolerant in BOTH directions (``t.startswith(c)
-    or c.startswith(t)``) so spelling variants still meet ("Hoffmann" ≈
-    "Hoffmannswaldau" family, "Droste-Hülshoff" ≈ "Droste-Hülshof") —
-    erring toward recall on the gate.
-
-    A node without `top_authors` (or with an empty list) still matches —
-    authorship is sparse top-K metadata; excluding such nodes would
-    silently drop half the ontology for author-questions (recall-safe)."""
+    Matching is prefix based in both directions.
+    Nodes without authors always match.
+    """
     if not query_names:
-        return True   # no filter → everything matches
+        return True   # no filter, everything matches
     cores = {c for c in (_name_core(n) for n in query_names) if c}
     if not cores:
-        return True   # nothing usable extracted → recall-safe
+        return True   # no usable name, keep everything
     if not node_top_authors:
-        return True   # sparse metadata → recall-safe
+        return True   # no author data, keep the node
     for author in node_top_authors:
         for t in _author_tokens(author):
             if len(t) < _AUTHOR_NAME_MIN:
@@ -611,15 +459,10 @@ def _author_matches(node_top_authors, query_names: list[str]) -> bool:
 
 
 def _positive_author_names(snap, query_names: list[str]) -> list[str]:
-    """The query names that some node matches POSITIVELY — through a
-    non-empty ``top_authors`` or ``persons`` list (2026-11-09).
+    """Return the query names that match at least one node with author data.
 
-    ``_author_matches`` lets a node without authorship metadata pass any
-    name (recall-safe), so a name no node knows would gate every catalog
-    down to the author-less families (the newspapers): measured on the
-    v7_ext session run, 'Guieysse' / 'Dupuy de Lome' left 18 newspaper
-    parents and dropped both gold works. Such a name is no filter; a name
-    without a usable core never was one."""
+    A name that no node knows would otherwise filter out almost everything.
+    """
     out = []
     for name in query_names or []:
         if not _name_core(name):
@@ -652,35 +495,27 @@ class GraphRetrievalResult:
     ranked_files: list[dict]              # filepath, score, contributing nodes
     elapsed_ms: float
     entangled: bool = False               # cross-domain entanglement flag
-    # Stage-5 description-level analysis: filepath -> {relevance, reason}
+    # Stage 5 results: filepath -> {relevance, reason}
     file_analysis: dict[str, dict] = field(default_factory=dict)
-    # Step-0 deterministic decade filter (audit): {"decades": [...],
-    # "source": "...", "raw": "..."} or None when no period was expressed
+    # decade filter used for this TODO, or None
     decade_filter: dict | None = None
-    # Author filter (audit): the orchestrator-extracted person names that
-    # gated this TODO's traversal on `top_authors` ([] = no filter)
+    # person names used as a filter ([] = none)
     author_filter: list[str] = field(default_factory=list)
-    # latency trace of this TODO's chain: {"phase1_ms", "walk_ms",
-    # "phase3_ms", "reflect_ms", "stage5_ms"}
+    # time spent in each phase (ms)
     phase_ms: dict = field(default_factory=dict)
-    # the TODO's causal intent (graph_walk.CAUSAL_DIRECTIONS) — decides
-    # which way the walk crossed the causal links
+    # causal intent of the TODO, sets the walk direction
     causal_direction: str = "none"
-    # the chunk probe's chunks for this TODO: "<ID>#<chunk_index>" → rank
-    # (1 = best) — Tier-2 C-RAG rescues low-scored chunks by it
+    # chunk probe hits: "<ID>#<chunk_index>" -> rank (1 = best)
     probe_chunks: dict[str, int] = field(default_factory=dict)
-    # HAS_SUBTHEME edge weights the walk used (child → query relevance) —
-    # the Generator's reasoning context shows them (2026-10-11)
+    # sub-theme edge weights used by the walk
     child_weights: dict[str, float] = field(default_factory=dict)
-    # probe pins (PROBE_PIN_TOP, 2026-11-09): the sub-themes kept without
-    # reflection because they hold one of the probe's top chunks
+    # sub-themes kept because they hold a top probe chunk
     probe_pins: list[str] = field(default_factory=list)
 
 
 @dataclass
 class GraphBatch:
-    """One question's shared Graph_Retriever setup (``prepare_batch``):
-    every TODO's chain (``retrieve_todo``) reads it, none writes it."""
+    """Shared setup for all TODOs of one question (read only)."""
     snap: object
     sub_queries: list[str]
     decade_filters: list[dict | None]
@@ -717,10 +552,8 @@ class GraphRetrieverAgent:
         self, decade_filter: list[int] | None = None,
         author_filter: list[str] | None = None,
     ) -> list[dict]:
-        """The 66-parent prompt catalog — restricted to the query's decades
-        (deterministic time filter) AND to parents whose ``top_authors``
-        mention an orchestrator-extracted person name (author filter);
-        unfiltered when either filter is empty."""
+        """The parent catalog for the prompt, filtered by
+        the decade and author filters if they are set."""
         key = tuple(decade_filter or []) + ("#",) + tuple(author_filter or [])
         with self._catalog_lock:
             if self._catalog is None:
@@ -761,16 +594,16 @@ class GraphRetrieverAgent:
             ]
 
     # ------------------------------------------------------------------ #
-    # Stage 0 — deterministic decade extraction (no LLM)
+    # Stage 0: decade filter (no LLM)
     # ------------------------------------------------------------------ #
     @staticmethod
     def extract_decade_filter(sub_query: str) -> list[int] | None:
-        """Query time period → decade buckets (None = no explicit period)."""
+        """Query time period -> decade buckets (None = no period)."""
         parsed = extract_decades(sub_query)
         return parsed["decades"] if parsed else None
 
     # ------------------------------------------------------------------ #
-    # Stage 1.1 — LLM nomination
+    # Stage 1.1: LLM nomination
     # ------------------------------------------------------------------ #
     def nominate_parents_llm(
         self, sub_query: str, decade_filter: list[int] | None = None,
@@ -779,7 +612,7 @@ class GraphRetrieverAgent:
         llm = get_llm()
         catalog = self.catalog(decade_filter, author_filter)
         if not catalog:
-            # time/author filter excludes every parent → unfiltered recall
+            # if the filters remove every parent, use the full catalog
             catalog = self.catalog()
         catalog_txt = "\n".join(
             f"- {c['concept_id']} | {c['concept']} | {c['concept_de']} | "
@@ -815,7 +648,7 @@ class GraphRetrieverAgent:
         return []
 
     # ------------------------------------------------------------------ #
-    # Stage 1.2 — vector nomination (66 parent points)
+    # Stage 1.2: vector nomination
     # ------------------------------------------------------------------ #
     def nominate_parents_vector(
         self, sub_query: str, query_vec=None,
@@ -828,8 +661,7 @@ class GraphRetrieverAgent:
 
         if query_vec is None:
             query_vec = get_dense_embedder().embed_query(sub_query)
-        # parents only (granularity "parent"); margin-gated dense_de /
-        # heterogeneous scoring over all 66 parents, best first
+        # score all 66 parents, best first
         scores = concept_scores(query_vec, "parent")
         ranked = sorted(scores.items(), key=lambda kv: -kv[1])
         snap = self.store.snapshot()
@@ -854,19 +686,17 @@ class GraphRetrieverAgent:
             )
             if len(out) >= VECTOR_NOMINATION_K:
                 break
-        # every parent's score too: the Reflector sees it for each seed
-        # candidate, whichever nominator proposed it (2026-10-18)
+        # also return every parent's score for the Reflector
         return out, query_vec, dict(scores)
 
     # ------------------------------------------------------------------ #
-    # Stage 1.3b — child cosine precompute (hierarchy edge weights)
+    # Stage 1.3b: child weights for the walk
     # ------------------------------------------------------------------ #
     def child_weights(
         self, sub_query: str, query_vec, query_cos: dict[str, float]
     ) -> dict[str, float]:
-        """HAS_SUBTHEME weights for one sub-query: the children's member-file
-        relevance (CHILD_WEIGHT_SOURCE=files, default) or the query-child
-        definition cosines (definition, or when no file cosines exist)."""
+        """Sub-theme edge weights for one sub-query
+        (file relevance or definition cosine)."""
         if CHILD_WEIGHT_SOURCE == "files" and query_cos:
             return child_file_relevance(self.store.snapshot(), query_cos)
         if query_vec is None:
@@ -874,12 +704,7 @@ class GraphRetrieverAgent:
         return self.child_cosines(sub_query, query_vec)
 
     def child_cosines(self, sub_query: str, query_vec) -> dict[str, float]:
-        """cos(q, child text) per child — the HAS_SUBTHEME PPR weights.
-
-        Margin-gated dense_de / heterogeneous (see concept_scores); the
-        returned ConceptScores is a plain {cid: weight} dict to callers and
-        carries ``vector_used`` for the audit trail.
-        """
+        """Return cos(query, child text) for every child."""
         scores = concept_scores(query_vec, "child")
         n_het = sum(1 for v in scores.vector_used.values() if v == "dense")
         if n_het:
@@ -889,10 +714,7 @@ class GraphRetrieverAgent:
         return scores
 
     # ------------------------------------------------------------------ #
-    # Member-alignment accessor (2026-09-11, W2) — the (cid, fp) -> cosine
-    # cache from graph_walk.member_alignment(); shared per-process, built
-    # lazily from the stored Qdrant vectors the first time a walk needs
-    # file scores. Returns {} when unavailable → equal masses (recall-safe).
+    # Member alignment cache (see graph_walk.member_alignment)
     # ------------------------------------------------------------------ #
     @staticmethod
     def _member_align() -> dict[tuple[str, str], float]:
@@ -901,57 +723,20 @@ class GraphRetrieverAgent:
         return member_alignment()
 
     # ------------------------------------------------------------------ #
-    # Stage 1.4 — chunk-probe nomination (2026-09-11, W4)
-    #
-    # A THIRD, deterministic nominator for entity-heavy TODOs: one hybrid
-    # (raw-text dense + BM25 RRF, 2026-10-18; before: dense+BM42 over the
-    # chunk summaries) query against the Layer-2 chunk index, decade- and
-    # author-gated, then the top chunks' files are mapped back through the
-    # ontology (file → child
-    # concepts → parent concepts). Rationale (verified on the v5 eval
-    # Faktentreue rows): fact questions name entities (persons, places,
-    # honors) that appear in NO concept definition and NO file Description
-    # — only in raw chunk text — so the LLM/vector catalog nominators
-    # pick plausible-but-wrong thematic parents. The probe gives the
-    # Reflector's seed arbitration the parents that actually index the
-    # entity-bearing documents.
+    # Stage 1.4: chunk probe nomination.
+    # Search the Layer-2 chunks and map the files of the
+    # top chunks back to their themes. This helps for
+    # questions about names, places and other details.
     # ------------------------------------------------------------------ #
     def nominate_parents_chunk_probe(
         self, sub_query: str, top_k: int = CHUNK_PROBE_K,
         decade_filter: list[int] | None = None,
         author_filter: list[str] | None = None,
     ) -> tuple[list[dict], dict[str, int], dict[str, int], dict[str, int]]:
-        """Hybrid chunks-collection probe → (parent nominations, child hits,
-        file hits, chunk ranks).
+        """Search the chunks and return (parent
+        nominations, child hits, file hits, chunk ranks).
 
-        2026-10-18: the probe matches the RAW chunk text (Layer-2 raw lanes:
-        Qwen3 dense over windows + BM25) and is gated like the other two
-        nominators — S0: only chunks whose work's ``Year`` falls in the
-        TODO's decade buckets are probed, and a nominated parent / hit child
-        must itself cover those decades; S0b: it must pass the author gate
-        (``_family_author_match`` for parents, ``_node_author_match`` for
-        children). Recall-safe like the walk's author filter: when the
-        author gate would leave no parent, the probe keeps its decade-gated
-        nominations. (Traced on v6: an ungated probe nominee without a
-        1900s decade became the only seed of a 1903 TODO and the decade
-        filter then zeroed the whole walk.)
-
-        Returns:
-          parents: [{concept_id, nominator, score, rank}] — frequency-
-            ranked parents of the children indexing the probe's files
-            (unchanged external behavior for the seed arbitration).
-          children: {child_cid: n_probe_files} — the granular children
-            whose MEMBER FILES the probe actually hit. Fix 2 (2026-09-12)
-            feeds these into the child-reflection pool: evidence-based
-            recall repair for entity-heavy TODOs whose gold children never
-            receive walk mass (measured: 34/78 gold children had no
-            seeded parent at all).
-          files: {filepath: n_probe_chunks} — how many probe chunks each
-            file contributed; ranks a kept child's files for the Stage-5
-            shortlist (2026-10-10).
-          chunks: {"<ID>#<chunk_index>": rank} — the probe's own chunks,
-            1 = best; Tier-2 C-RAG rescues low-scored Layer-2 chunks by it
-            (2026-10-11).
+        Uses the same decade and author filters as the other nominators.
         """
         try:
             import os
@@ -959,10 +744,8 @@ class GraphRetrieverAgent:
             from agents.llm import get_raw_dense_embedder, get_raw_sparse_embedder
             from retrieval.layer2_retriever import Layer2Retriever, decade_filter as year_filter
 
-            # shared process-wide embedders: a private Layer2Retriever()
-            # would build its own per call — under the parallel TODO
-            # fan-out that is one model copy per thread (OOM-killed at
-            # ~28 GB RSS, measured 2026-10-02)
+            # use the shared embedders, one copy
+            # per thread would run out of memory
             retriever = Layer2Retriever(
                 dense=get_raw_dense_embedder(), sparse=get_raw_sparse_embedder()
             )
@@ -1031,11 +814,8 @@ class GraphRetrieverAgent:
     def _seed_scores(snap, vector_scores: dict[str, float] | None,
                      probe_file_hits: dict[str, int] | None
                      ) -> dict[str, dict]:
-        """Per parent, what the Reflector sees at seed arbitration
-        (2026-10-18, user directive): the concept-vector score and the
-        probe hits — how many of the chunk probe's top chunks lie in the
-        parent's member works. There is no walk mass yet: the seeds start
-        the walk."""
+        """Per parent: the vector score and the
+        number of top probe chunks in its works."""
         hits = probe_file_hits or {}
         return {
             pid: {"vector_score": (vector_scores or {}).get(pid),
@@ -1045,7 +825,7 @@ class GraphRetrieverAgent:
         }
 
     # ------------------------------------------------------------------ #
-    # Child-reflection pool (2026-10-10)
+    # Child reflection pool
     # ------------------------------------------------------------------ #
     @staticmethod
     def _reflection_pool(
@@ -1053,19 +833,10 @@ class GraphRetrieverAgent:
         probe_child_hits: dict[str, int] | None = None,
         add_probe_children: bool = True,
     ) -> list[dict]:
-        """The children shown to the Reflector, heaviest first.
+        """Return the children shown to the Reflector, heaviest first.
 
-        The ``CHILD_REFLECT_POOL`` heaviest children by walk mass (their
-        mass is the parent's damped mass split by the children's query
-        relevance), then — with ``add_probe_children`` — the
-        ``PROBE_CHILD_POOL`` children with the most chunk-probe hits among
-        the rest (Fix 2, 2026-09-12: evidence-based recall repair for
-        children the walk misses). The order is the fallback when
-        reflection fails; an un-walked probe child gets a floor ``mass``
-        for that order (the smallest heaviest-child mass). Every entry
-        carries its true ``walk_mass`` and its ``probe_hits`` (probe chunks
-        in its member works), which the Reflector sees (2026-10-18, user
-        directive).
+        The heaviest children by walk mass, plus
+        the children with the most probe hits.
         """
         hits_of = probe_child_hits or {}
 
@@ -1111,12 +882,11 @@ class GraphRetrieverAgent:
         snap, probe_chunks: dict[str, int] | None,
         probe_child_hits: dict[str, int] | None, top: int,
     ) -> tuple[list[str], set[str]]:
-        """The sub-themes and files of the chunk probe's top ``top`` chunks
-        (``PROBE_PIN_TOP``, 2026-11-09): the sub-themes are kept without
-        child reflection, the files picked without Stage-5 judgment. Only
-        sub-themes that passed the probe's decade and author gates
-        (``probe_child_hits``) pin, so a pinned file always belongs to a
-        kept sub-theme. Sub-themes in probe-rank order."""
+        """Return the sub-themes and files of the probe's top chunks.
+
+        These sub-themes are kept without reflection
+        and their files are picked directly.
+        """
         children: list[str] = []
         files: set[str] = set()
         gated = probe_child_hits or {}
@@ -1132,17 +902,15 @@ class GraphRetrieverAgent:
         return children, files
 
     # ------------------------------------------------------------------ #
-    # Stage 5 — the Reflector selects the finally selected children's
-    # files by their Descriptions, one call per child (B.4 step 5)
+    # Stage 5: the Reflector picks the files of each kept child
     # ------------------------------------------------------------------ #
     _CARD_CACHE: dict[str, dict] = {}
     _CARD_CACHE_LOCK = __import__("threading").Lock()
 
     @staticmethod
     def file_card(filepath: str) -> dict:
-        """Header of a corpus markdown (cached): filepath, title, author,
-        year, category and the '## Description:' text — what an LLM judge
-        needs to assess a file instead of its bare path."""
+        """Read the header of a corpus file (cached):
+        title, author, year, category and description."""
         import re
         from pathlib import Path
 
@@ -1189,13 +957,9 @@ class GraphRetrieverAgent:
         file_scores: dict[str, float],
         probe_file_hits: dict[str, int] | None = None,
     ) -> list[str]:
-        """A kept child's files shown to the Reflector (2026-10-10).
+        """Return the files of a kept child that the Reflector sees.
 
-        The ``FILE_SCORE_SLOTS`` member files with the highest walk score,
-        max(child, parent mass) × cos(q, Description), plus up to
-        ``FILE_PROBE_SLOTS`` OTHER member files the chunk probe hit (most
-        hit chunks first) — at most 10. Slots the probe cannot fill stay
-        empty.
+        Top files by walk score plus other files hit by the probe, at most 10.
         """
         hits = probe_file_hits or {}
         score = lambda fp: (-file_scores.get(fp, 0.0), fp)  # noqa: E731
@@ -1215,27 +979,10 @@ class GraphRetrieverAgent:
         probe_file_hits: dict[str, int] | None = None,
         pinned_files: set[str] | None = None,
     ) -> tuple[dict[str, dict], str]:
-        """Stage 5 (2026-10-10): the Reflector picks each kept child's files.
+        """Stage 5: the Reflector picks the files of each kept child.
 
-        For every finally selected (reflected) child, the member files are
-        shortlisted (``_file_shortlist``: top 5 by walk score + top 5 other
-        files by chunk-probe hits) and ONE Reflector call sees the shortlist — title, author,
-        year, the corpus ``## Description``, and since 2026-10-18 (user
-        directive) each file's walk score and chunk-probe hits, listed in
-        path order — and picks at most ``FILE_SELECT_MAX`` (6) files by
-        relevance and facet coverage. The calls for the children run
-        concurrently; there is never one call per file.
-
-        Fallback for a child whose call failed (or with no Reflector): the
-        ``FILE_SELECT_MAX`` shortlisted files with the highest walk score.
-
-        ``pinned_files`` (probe pins, 2026-11-09): a kept child's member
-        files among them join its shortlist and are picked after the
-        Reflector's (or the fallback's) picks, source ``probe_pin`` — they
-        hold one of the chunk probe's top chunks.
-
-        Returns ({filepath: {selected, child, reason, rank, source}} over
-        every shortlisted file, method).
+        One call per child with its shortlist. At
+        most FILE_SELECT_MAX files are picked.
         """
         import concurrent.futures as cf
 
@@ -1267,8 +1014,8 @@ class GraphRetrieverAgent:
             picks = None
             if self.reflector is not None:
                 try:
-                    # path order; every file shows its walk score and its
-                    # chunk-probe hits (2026-10-18, user directive)
+                    # files in path order, each with
+                    # its walk score and probe hits
                     picks = self.reflector.select_child_files(
                         sub_query, snap.nodes.get(cid) or {},
                         [dict(cards[fp],
@@ -1293,8 +1040,8 @@ class GraphRetrieverAgent:
         out: dict[str, dict] = {}
         methods: set[str] = set()
         with cf.ThreadPoolExecutor(max_workers=len(short)) as ex:
-            # children in reflection order (best first): a file picked by
-            # two children keeps the first child's pick
+            # children in reflection order; if two
+            # children pick a file, the first one wins
             for cid, picks, src in ex.map(_judge, list(short)):
                 methods.add(src)
                 chosen = {p["filepath"]: p for p in picks}
@@ -1311,10 +1058,7 @@ class GraphRetrieverAgent:
         return out, "+".join(sorted(methods))
 
     # ------------------------------------------------------------------ #
-    # Step-0 helper — apply the decade filter to walk masses (post-walk
-    # traversal gate: non-matching nodes lose ALL their mass, so they can
-    # neither be reflected nor inherit files). Seeds are already filtered
-    # pre-nomination; this catches causal-neighbor expansion.
+    # Step 0 helper: remove the walk mass of nodes outside the decade filter
     # ------------------------------------------------------------------ #
     @staticmethod
     def _filter_masses_by_decades(
@@ -1337,11 +1081,10 @@ class GraphRetrieverAgent:
         cls, snap, masses: dict[str, float], decade_filter: list[int] | None,
         sub_query: str,
     ) -> int:
-        """The decade filter on walk masses with the author filter's
-        recall-safety (2026-10-18): if it would zero EVERY positive mass it
-        is skipped for this TODO — a seed that slipped past the gates must
-        not wipe out the walk (traced on v6: one off-decade seed, whole
-        walk zeroed, no graph files for the TODO)."""
+        """Apply the decade filter to the walk masses.
+
+        Skipped if it would remove every mass.
+        """
         if not decade_filter:
             return 0
         trial = dict(masses)
@@ -1361,10 +1104,7 @@ class GraphRetrieverAgent:
         return zeroed
 
     # ------------------------------------------------------------------ #
-    # Step-0 helper — apply the author filter to walk masses (post-walk
-    # traversal gate: non-matching nodes lose ALL their mass, so they can
-    # neither be reflected nor inherit files). Seeds are already filtered
-    # pre-nomination; this catches causal-neighbor expansion.
+    # Step 0 helper: remove the walk mass of nodes that fail the author filter
     # ------------------------------------------------------------------ #
     @staticmethod
     def _filter_masses_by_authors(
@@ -1377,9 +1117,8 @@ class GraphRetrieverAgent:
             node = snap.nodes.get(cid)
             if node is None:
                 continue
-            # node-level match for children; FAMILY-aware match for
-            # parents (a parent family covers an author through any of
-            # its children's top_authors — mirrors the catalog gate)
+            # children match on their own authors,
+            # parents also through their children
             if node.get("granularity") == "child":
                 ok = _node_author_match(node, author_filter)
             else:
@@ -1405,26 +1144,10 @@ class GraphRetrieverAgent:
         seed_trim: bool = True,
         causal_directions: list[str] | None = None,
     ) -> "GraphBatch":
-        """Shared setup of one question's TODOs for ``retrieve_todo``: the
-        graph snapshot, Phase 0 (deterministic decade extraction per TODO,
-        no LLM), the query-level author filter and each TODO's causal
-        walk direction. Nothing here waits on an LLM.
+        """Shared setup for all TODOs of a question.
 
-        ``person_names`` (query-level, applied to EVERY TODO): the
-        Orchestrator's LLM-extracted person names — the SOLE extraction
-        authority (user directive 2026-09-05; deterministic fallback
-        passes None/[] and no author filter is applied). Names come from
-        the ORIGINAL query, not the TODOs — a TODO rephrases the artifact
-        and may drop the name's surface form.
-
-        ``causal_directions`` — one causal intent per TODO (``none`` |
-        ``effects`` | ``causes`` | ``preconditions``, from the
-        Orchestrator): the walk crosses the causal links forwards for
-        effects / non-causal TODOs and backwards for causes /
-        preconditions. None = every TODO walks forwards.
-
-        With ``AUTHOR_FILTER_POSITIVE`` (2026-11-09) only the names some
-        node matches positively filter (``_positive_author_names``).
+        Loads the graph and finds the decades of each TODO, the
+        author filter and the causal direction. No LLM calls.
         """
         n = len(sub_queries)
         snap = self.store.snapshot()
@@ -1452,29 +1175,10 @@ class GraphRetrieverAgent:
 
     def retrieve_todo(self, batch: "GraphBatch", i: int
                       ) -> GraphRetrievalResult:
-        """The whole Graph_Retriever chain of TODO ``i`` — it waits on no
-        other TODO, so the Orchestrator starts the TODO's Layer 2 as soon
-        as its picks are ready (2026-10-19, user directive: the TODOs'
-        chains overlap; the only join is the Generator's evidence set).
+        """Run the whole Graph Retriever chain for TODO i.
 
-        Phase 1 — LLM nomination + vector nomination + chunk-probe
-        nomination (2026-09-11: deterministic chunks-collection probe for
-        entity-heavy TODOs) + child-cosine precompute + Reflector seed
-        arbitration, all gated by the TODO's decade + author filters
-        (B.4 step 0).
-        Phase 2 — one local unified PPR walk (milliseconds; the TODO's
-        child cosines weight its hierarchy edges).
-        Phase 3 — decade/author filter on walk masses + Reflector child
-        reflection + the analytic γ boost + local file inheritance
-        (children are sinks — no second walk, B.5) + Stage-5
-        description-level file analysis.
-
-        Recall-safety (2026-09-11): if the author filter would zero EVERY
-        positive mass (or every seed), it is skipped for this TODO — an
-        extraction mistake must not wipe out the walk.
-
-        ``phase_ms`` holds this TODO's own phase times (before 2026-10-19
-        phase1_ms / phase3_ms were the batch-wide wall times).
+        Phase 1: nominate seed themes. Phase 2: walk the graph. Phase 3:
+        filter, reflect on children and boost. Stage 5: pick the files.
         """
         import concurrent.futures as cf
 
@@ -1493,8 +1197,7 @@ class GraphRetrieverAgent:
         probe_child: dict[str, int] = {}
         probe_file: dict[str, int] = {}
         probe_chunk: dict[str, int] = {}
-        # cos(query, file Description) (v3.3): file inheritance +
-        # HAS_SUBTHEME weights
+        # cos(query, file description): file weights and sub-theme weights
         query_cos: dict[str, float] = {}
         child_cos: dict[str, float] = {}
         seeds: list[str] = []
@@ -1514,10 +1217,8 @@ class GraphRetrieverAgent:
                     if batch.llm_nomination
                     else None
                 )
-                # chunk-probe nominator (W4, 2026-09-11): entity-heavy
-                # TODOs name entities that live only in chunk text —
-                # deterministic chunks-collection probe feeds the
-                # arbitration with the parents actually indexing them
+                # chunk probe nominator, helps for
+                # TODOs that name people or places
                 f_probe = (
                     ex.submit(
                         self.nominate_parents_chunk_probe, sub_query,
@@ -1566,9 +1267,7 @@ class GraphRetrieverAgent:
             logger.warning("phase1 TODO %d failed: %s", i, exc)
         phase1_ms = round((time.perf_counter() - t0) * 1000, 1)
 
-        # ---------- Phase 2: the TODO's local PPR walk ---------- #
-        # (its own query-child cosines weight its hierarchy edges, its
-        # parents' query relevance its RELATES_TO links)
+        # ---------- Phase 2: graph walk ----------
         t_walk = time.perf_counter()
         seed_ids = [c for c in seeds if c in snap.nodes]
         direction = batch.directions[i]
@@ -1584,7 +1283,7 @@ class GraphRetrieverAgent:
         )
         walk_ms = round((time.perf_counter() - t_walk) * 1000, 1)
 
-        # ---------- Phase 3: decade filter + child reflection + boost ---- #
+        # ---------- Phase 3: filters, child reflection and boost ----------
         t_reflect = time.perf_counter()
         masses = walk.node_mass
         if dec:
@@ -1598,10 +1297,8 @@ class GraphRetrieverAgent:
             positive_after = sum(
                 1 for m in snapshot_masses.values() if m > 0
             )
-            # Recall-safety (2026-09-11): an extraction mistake must not
-            # wipe out the walk — if the author filter would zero EVERY
-            # positive mass (or every seed), skip it for this TODO
-            # (mirrors the catalog's empty-filter fallback).
+            # if the author filter would remove
+            # every mass, skip it for this TODO
             if positive_after == 0 and positive_before > 0:
                 logger.warning(
                     "TODO %r author filter %s would zero all %d "
@@ -1616,9 +1313,8 @@ class GraphRetrieverAgent:
                     sub_query, author_filter, zeroed_a,
                 )
         reflected: list[dict] = []
-        # probe pins (PROBE_PIN_TOP, 2026-11-09): the top probe chunks'
-        # sub-themes are kept unreflected and the Reflector judges only the
-        # heaviest sub-themes
+        # probe pins: keep the top probe
+        # sub-themes, the Reflector judges the rest
         pins, pin_files = ([], set())
         if PROBE_PIN_TOP > 0 and batch.chunk_probe:
             pins, pin_files = self._probe_pins(
@@ -1639,10 +1335,7 @@ class GraphRetrieverAgent:
             chosen = [c["concept_id"] for c in pool[:5]]
         extra = [c for c in pins if c not in chosen][: MAX_REFLECT - 1]
         chosen = chosen[: MAX_REFLECT - 1 - len(extra)] + extra
-        # epsilon mass floor for chosen probe children with no walk mass:
-        # 1/4 of the min positive mass — enough for the γ boost + aligned
-        # file inheritance to surface them, never enough to outweigh
-        # walked children
+        # small mass floor for probe children that the walk did not reach
         pool_floor = min(
             (c["mass"] for c in pool if c["mass"] > 0), default=0.0
         )
@@ -1675,9 +1368,7 @@ class GraphRetrieverAgent:
         )
         reflect_ms = round((time.perf_counter() - t_reflect) * 1000, 1)
 
-        # ---- Stage 5: Reflector file selection ---- #
-        # one call per finally selected (reflected) child over its
-        # shortlisted member files — not every traversed node's set
+        # ---------- Stage 5: the Reflector picks the files ----------
         t_stage5 = time.perf_counter()
         reflected_ids = [r["concept_id"] for r in reflected]
         analysis, method = self.select_files(
@@ -1739,11 +1430,7 @@ class GraphRetrieverAgent:
         seed_trim: bool = True,
         causal_directions: list[str] | None = None,
     ) -> list[GraphRetrievalResult]:
-        """Graph_Retriever results for all Orchestrator TODOs: each TODO's
-        ``retrieve_todo`` chain in its own thread (no barrier between the
-        TODOs' phases). The Orchestrator itself chains each TODO straight
-        into its Layer 2 (``prepare_batch`` + ``retrieve_todo``); this
-        wrapper serves callers that want the graph results alone."""
+        """Run retrieve_todo for every TODO, each in its own thread."""
         import concurrent.futures as cf
 
         batch = self.prepare_batch(
@@ -1763,12 +1450,7 @@ class GraphRetrieverAgent:
                      child_cos: dict[str, float],
                      query_cos: dict[str, float], direction: str
                      ) -> dict[str, float]:
-        """Phase-2 walk of one TODO with the weights of ``GraphWalker.run``:
-        HAS_SUBTHEME by the sub-themes' query relevance, RELATES_TO (v4) by
-        the target parent's query relevance — the mean of its top member-file
-        cosines (RELATED_WEIGHT_MODE=query). Before 2026-10-18 the batched
-        path passed no parent relevance, so RELATES_TO fell back to the unit
-        weight (Ontology_v4.md §18.7)."""
+        """Run the Phase 2 walk for one TODO with query based edge weights."""
         related_relevance = (parent_file_relevance(snap, query_cos)
                              if query_cos and snap.related else None)
         return self.walker.ppr(seed_ids, child_cos, direction=direction,
@@ -1803,7 +1485,7 @@ class GraphRetrieverAgent:
                 sub_query, dec["decades"], dec["source"], dec["raw"],
             )
 
-        # -- nominations (LLM + vector + chunk-probe in parallel threads) -- #
+        # nominations: LLM, vector and chunk probe in parallel
         query_vec = None
         vec_noms: list[dict] | None = None
         import concurrent.futures as cf
@@ -1855,9 +1537,8 @@ class GraphRetrieverAgent:
         except Exception as exc:  # noqa: BLE001
             logger.warning("seed arbitration failed: %s", exc)
         if not seeds:
-            # deterministic fallback: consensus-first, then union, cap 3
-            # (cap 2 when seed-trim is on — diluted seeds beat no seeds,
-            # but low-confidence floods dilute the walk)
+            # fallback: consensus first, then the
+            # rest, at most 3 seeds (2 with seed trim)
             order = self.reflector._consensus_order(
                 [n["concept_id"] for n in llm_noms],
                 [n["concept_id"] for n in (vec_noms or [])],
@@ -1871,8 +1552,7 @@ class GraphRetrieverAgent:
         if not seeds and vec_noms:
             seeds = [v["concept_id"] for v in vec_noms[:MAX_SEEDS]]
         if not seeds:
-            # nothing nominated: fall back to top-specificity parents? No —
-            # return empty result; the Orchestrator notes the miss.
+            # nothing nominated: return an empty result
             return GraphRetrievalResult(
                 sub_query=sub_query, seeds=[], seed_nominations=all_noms,
                 walk=WalkResult({}, [], [], {}, "no_seeds", 0.0, []),
@@ -1880,8 +1560,7 @@ class GraphRetrieverAgent:
                 elapsed_ms=round((time.perf_counter() - t0) * 1000, 1),
             )
 
-        # -- query-driven weights (needs the query vector): file cosines
-        #    for the inheritance, child relevance for HAS_SUBTHEME -- #
+        # query weights: file cosines and child relevance
         query_cos: dict[str, float] = {}
         child_cos: dict[str, float] = {}
         try:
@@ -1902,17 +1581,13 @@ class GraphRetrieverAgent:
             file_weight=query_cos,
         )
 
-        # -- deterministic decade gate on the traversal (Step 0, post-walk):
-        #    non-matching nodes lose ALL mass → cannot be reflected, cannot
-        #    inherit files. Seeds were already gated pre-nomination; this
-        #    catches causal-neighbor expansion. -- #
+        # decade filter after the walk: nodes
+        # outside the decades lose their mass
         if decade_list:
             self._decade_gate_masses(snap, walk.node_mass, decade_list,
                                      sub_query)
 
-        # -- Reflector child reflection (< 10) + ANALYTIC boost -- #
-        # (children are pure sinks — the γ boost is O(k) arithmetic on the
-        #  walk masses; NO second walk, per B.5's verified evidence)
+        # child reflection, then boost the chosen children (no second walk)
         reflected: list[dict] = []
         if reflect_children:
             pool = self._reflection_pool(
@@ -1957,9 +1632,7 @@ class GraphRetrieverAgent:
                 file_weight=query_cos,
             )
 
-        # -- Stage 5: the Reflector selects the FINALLY SELECTED (reflected)
-        #    children's shortlisted files, one call per child — not every
-        #    traversed node's member set -- #
+        # Stage 5: the Reflector picks the files of the reflected children
         reflected_ids = [r["concept_id"] for r in reflected]
         analysis, _method = self.select_files(
             sub_query, reflected_ids, snap, walk.file_scores,
@@ -2026,10 +1699,8 @@ class GraphRetrieverAgent:
         return [self._file_entry(snap, walk, fp) for fp, _ in ranked]
 
     # ------------------------------------------------------------------ #
-    # Stage-5 application (2026-10-10): the graph lane's files ARE the
-    # Reflector's picks, ordered by walk score (mass × cos(q, f)); judged
-    # files it did not pick are dropped. Only when no child was judged
-    # (no reflected children) does the walk's own top-k stand.
+    # Stage 5 result: the graph files are the
+    # Reflector's picks, sorted by walk score
     # ------------------------------------------------------------------ #
     @staticmethod
     def _order_selected(

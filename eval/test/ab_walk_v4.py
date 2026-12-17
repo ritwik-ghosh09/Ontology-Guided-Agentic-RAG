@@ -1,35 +1,6 @@
-"""v3.4 vs v4 parent links: offline graph-lane walk A/B (Ontology_v4.md §12).
+"""v3.4 vs v4 parent links: offline A/B of the graph lane walk.
 
-Same live v3.3 walk (raw child file relevance, agreement-scaled damping,
-query-cosine file weights); the arms differ in the parent links and, for
-v4.2, in the nodes (all other arms: v3_nodes.json):
-  v3.4      — the 18 v3.3 links (out/v3_4/causal_edges.json)
-  v4.0      — the round-1 v4 links (out/v4/causal_edges.json): 7 causal +
-              87 symmetric RELATES_TO, RELATED_WEIGHT_MODE=query
-  v4.1      — the strict-round links (out/v4_1/causal_edges.json): 6 causal
-              + 33 timeline-directed RELATES_TO at two levels (1.0 / 0.833),
-              RELATED_WEIGHT_MODE=query (default)
-  v4.1-unit — v4.1 with RELATES_TO at the causal unit weight
-  v4.1-causal — v4.1 with RELATES_TO switched off (its causal links only)
-  v4.2      — v4.1 links on the v4.2 nodes (out/v4_nodes.json): the 7
-              formerly childless parents pass their mass through their new
-              children
-  v4.3      — the current links (out/causal_edges.json): the v4.1 links
-              with the evidence-graded agreement_score, on the v4.2 nodes
-Question sets (seeds and causal intent as recorded, no LLM call):
-  probes — the 12 causal probe questions (results/ab_causal_hints/runs.jsonl)
-  v6     — every TODO of the 60 v6 items, seeds from the gpt-oss-120b v6
-           capture (results/gpt-oss-120b_v6_upgraded.raw.jsonl)
-Metrics: graph-lane top-30 Jaccard vs v3.4; parents reached beyond the
-seeds with a mass of at least REACH_MIN (RELATES_TO connects the parents,
-so a cut-off is needed: below it a parent holds a trace of mass); top-30
-files from outside the seed families; and on v6 the gold-file recall@30,
-the gold files among the outside-family top-30 files, and the gold-parent
-reach (union over an item's TODOs). The live pipeline's post-walk decade / author gates are
-not applied (identical for every arm).
-
-Run:  .venv/bin/python eval/test/ab_walk_v4.py
-Out:  eval/test/results/ab_walk_v4.json
+Same walk settings; the arms only differ in the parent links.
 """
 import json
 import sys
@@ -64,7 +35,7 @@ def load_nodes(path):
     return nodes, parents, children_of, node_to_files, file_to_nodes
 
 
-# the parents (and their files) are the same in both node artifacts
+# the parents (and their files) are the same in both node files
 NODES_V3, NODES_V42 = load_nodes(O / "v3_nodes.json"), load_nodes(O / "v4_nodes.json")
 nodes, parents, _, node_to_files, _ = NODES_V3
 
@@ -106,7 +77,7 @@ emb = get_dense_embedder()
 _qcache: dict[str, dict] = {}
 
 
-REACH_MIN = 1e-3     # ≈ 0.7 % of a seed's own mass (1 − d = 0.15)
+REACH_MIN = 1e-3     # about 0.7% of a seed's own mass (1 - d = 0.15)
 
 
 def top(fs, k=30):
@@ -134,7 +105,7 @@ def summarize(rows, keys):
     return {k: round(sum(r[k] for r in rows) / n, 3) for k in keys} | {"n": n}
 
 
-# ---- the 12 causal probes ------------------------------------------------- #
+# ---- the 12 causal probes ----
 probe_rows = []
 for line in open(R / "ab_causal_hints/runs.jsonl"):
     r = json.loads(line)
@@ -149,7 +120,7 @@ for line in open(R / "ab_causal_hints/runs.jsonl"):
         row[f"jacc_{a}"] = jacc(files, out["v3.4"][1])
     probe_rows.append(row)
 
-# ---- the v6 items --------------------------------------------------------- #
+# ---- the v6 items ----
 gold = {}
 for f in ("eval_main_v6.jsonl", "eval_diagnostic_v6.jsonl"):
     for line in open(REPO / "eval" / f):

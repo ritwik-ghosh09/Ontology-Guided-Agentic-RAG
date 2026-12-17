@@ -1,46 +1,9 @@
-"""Ch.4 ablations on eval_v7_ext with gpt-oss-120b, stopping at the evidence
-set (no Generator; user, 2026-11-11).
+"""Chapter 4 ablations on eval_v7_ext with
+gpt-oss-120b, up to the evidence set (no Generator).
 
-The recorded v4.3 run ``gpt-oss-120b-eval_v7_ext.*`` is setup A and is never
-re-run: its CSV holds A's scores, its decomposition fixes every setup's
-sub-questions, its seeds and prior sizes fix the flat setup, and its 176
-Tier-2 replies seed the grade cache.
-
-Setups (``--setup``), each against A:
-  flat_v2  Ontology v2 (66 parents, its own 23 links, no sub-themes) on the
-           live v2 code path, started from A's seeds (no nomination or seed
-           arbitration call); the walk's file ranking is cut to A's prior
-           size per sub-question, then prior → Layer 2 → Tier 2 → strict
-           triage → evidence set. Equal seeds and equal document count, so
-           A − flat_v2 is what the hierarchy (sub-theme walk, Reflector
-           sub-theme and file selection, probe pins) adds.
-  vector   GRAPH_LANE=0: Layer 1 (exact cosine over the 3,337 Descriptions,
-           decade-gated, top 40) is the prior, then the same tail. Compared
-           on the final records only (documents and triaged, ordered chunks).
-Both run the orchestrator's own ``run(stop_after='evidence')`` with A's
-decomposition replayed. The only LLM calls allowed are Tier-2 ChunkScores;
-any other call fails the item. Tier-2 grades are cached by (sub-question,
-judged chunk text): A's recorded grades first (a missing verdict counts as
-the fallback grade A used), then every new grade (``tier2.new.jsonl``), so a
-chunk is graded once for all setups and only a batch's uncached chunks go out.
-
-  --check  Layer 2 on A's own priors, no LLM call: the share of the top-20
-           chunks whose judged text is in A's grade cache (1.0 = Layer 2
-           reproduces A's Tier-2 inputs)
-  --trace  A | flat_v2: the Reflector's Tier 2 per sub-question (the 20
-           graded chunks with their grades, triage, gold) and the evidence
-           set without Tier 2, no LLM call (``trace``)
-  --stats  paired tests per contrast (fixed before the runs, 2026-11-11):
-           Δ = first − second per question, one-sided sign-flip
-           permutation test on the mean (H1: first better), 90% bootstrap
-           CI; fixed-sequence testing at α = 0.05 over doc P → doc F1 →
-           chunk F1 → chunk P → chunk R (stop at the first failure); the
-           other five measures are exploratory (raw p)
-
-Run:  .venv/bin/python eval/test/ab_ontology_v7ext.py --setup flat_v2
-      .venv/bin/python eval/test/ab_ontology_v7ext.py --setup vector
-      .venv/bin/python eval/test/ab_ontology_v7ext.py --stats
-Out:  eval/test/results/ab_ontology_v7ext/
+Setup A is the recorded v4.3 run and is never run again. flat_v2
+walks the flat v2 ontology and vector uses the vector route; Tier
+2 grades are cached. stats runs the paired tests per contrast.
 """
 from __future__ import annotations
 
@@ -57,16 +20,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
-# the v7_ext runner's scorer, capture and result writer (it sets
-# ONTOLOGY_GRAPH=v4 and LLM_PROVIDERS=fau and loads .env; main() sets the
-# graph per setup before any agents import)
+# scorer, capture and result writer of the v7_ext runner
+# (it sets ONTOLOGY_GRAPH and LLM_PROVIDERS and loads .env)
 import run_v7_ext_retrieval as rx  # noqa: E402
 
 A = rx.OUT / "gpt-oss-120b-eval_v7_ext"
 OUT = rx.OUT / "ab_ontology_v7ext"
 NEW = OUT / "tier2.new.jsonl"
 MODEL = "gpt-oss-120b"
-SETUPS = {"flat_v2": "v2", "vector": "v4"}       # setup → ONTOLOGY_GRAPH
+SETUPS = {"flat_v2": "v2", "vector": "v4"}       # setup -> ONTOLOGY_GRAPH
 LABELS = {"A": "Ontology-guided (v4.3, recorded)",
           "flat_v2": "Flat ontology (v2 walk from A's seeds, cut to A's prior size)",
           "vector": "Vector route (Layer 1 top 40)",
@@ -74,12 +36,8 @@ LABELS = {"A": "Ontology-guided (v4.3, recorded)",
           "A_noT2": "Ontology-guided without Tier 2",
           "flat_v2_T2strict": "Flat ontology, strict Tier 2 (rebuilt)",
           "flat_v2_noT2": "Flat ontology without Tier 2"}
-# (first, second): Δ = first − second, H1: first better. A, flat_v2 and
-# vector are the runs' records under the gated triage, the default since
-# 2026-11-11 (gated_triage_replay.py rewrites them from the recorded
-# grades; a run it has not rewritten yet is left out). The strict pairs
-# take both sides from one --trace rebuild (one Layer-2 list per
-# sub-question), so they differ in Tier 2 alone
+# (first, second): delta = first - second, H1:
+# first is better; all records use the gated triage
 CONTRASTS = [("A", "flat_v2"), ("A", "vector"),
              ("flat_v2", "flat_v2_noT2"), ("A", "A_noT2"),
              ("flat_v2_T2strict", "flat_v2_noT2"), ("A_T2strict", "A_noT2"),
@@ -112,9 +70,7 @@ def t2key(todo: str, text: str) -> str:
 
 
 def parse_tier2(user: str) -> tuple[str, list[str]]:
-    """(sub-question, judged texts) of one Tier-2 user message
-    (``ReflectorAgent.tier2_user_message``); the markers are matched in
-    sequence, so a "[n]" inside a text never splits it."""
+    """Get (sub-question, judged texts) from one Tier-2 user message."""
     if not user.startswith(_SUBQ) or _HEAD not in user:
         raise ValueError("not a Tier-2 message")
     todo, body = user[len(_SUBQ):].split(_HEAD, 1)
@@ -164,10 +120,11 @@ class Grades:
         self.counts = {"cached": 0, "new": 0}
 
     def install(self, setup: str, current: list[str]) -> None:
-        """Route ``ReflectorAgent._score_tier2_batch`` through the cache:
-        cached chunks keep their grade, the rest go out in one call. Every
-        graded list (Layer-2 order, with its grades) is logged to
-        ``<setup>.tier2.jsonl``."""
+        """Route the Tier-2 scoring through the cache: cached
+        chunks keep their grade, the rest go out in one call.
+
+        Every graded list is logged to <setup>.tier2.jsonl.
+        """
         from agents.reflector_agent import ReflectorAgent
 
         orig, g = ReflectorAgent._score_tier2_batch, self
@@ -208,8 +165,8 @@ class Grades:
 
 
 def build_pipeline(graph: str):
-    """The live pipeline on gpt-oss-120b (FAU, pinned), its switches checked
-    against A's manifest."""
+    """The live pipeline on gpt-oss-120b (FAU, pinned),
+    with its switches checked against A's manifest."""
     from agents.orchestrator import AgenticPipeline
 
     pipe = AgenticPipeline()
@@ -233,8 +190,8 @@ def provenance(setup: str, sw: dict) -> dict:
     seg = json.loads(A.with_suffix(".manifest.json").read_text())["segments"][-1]
     sources = {k: hashlib.sha256((ROOT / k).read_bytes()).hexdigest()
                for k in seg["sources"]}
-    # the runner itself changed after A's run (harness only); the agents,
-    # retrieval and the scorer must not have
+    # only the runner itself may have changed since
+    # A's run, not the agents, retrieval or scorer
     changed = [k for k in seg["sources"] if sources[k] != seg["sources"][k]
                and k != "eval/test/run_v7_ext_retrieval.py"]
     if changed:
@@ -378,8 +335,8 @@ def run(setup: str, limit: int | None = None) -> None:
         rec = {k: v for k, v in row.items() if not k.startswith("_")}
         rec.update(cap)
         rec.update(rx.score(cap, row))
-        # measures a setup does not have: no sub-themes in v2, no ontology
-        # at all on the vector route
+        # measures a setup does not have: no sub-themes
+        # in v2, no ontology on the vector route
         drop = ("children",) if setup == "flat_v2" else ("seeds", "children")
         for k in list(rec):
             if k.split("_", 1)[0] in drop and not k.startswith("retrieved"):
@@ -409,8 +366,8 @@ def run(setup: str, limit: int | None = None) -> None:
 
 
 def check(limit: int | None = None) -> None:
-    """Layer 2 on A's own priors (no LLM call): how many of each
-    sub-question's top-20 chunks A's grade cache already holds."""
+    """Layer 2 on A's priors (no LLM call): how many top-20
+    chunks per sub-question are already in A's grade cache."""
     from agents.orchestrator import AgenticPipeline as AP
     from agents.reflector_agent import TIER2_CHUNK_MAX_CHARS, TIER2_MAX_CHUNKS
     from retrieval.text_windows import best_windows
@@ -452,20 +409,8 @@ def check(limit: int | None = None) -> None:
 
 
 def trace(setup: str, limit: int | None = None) -> None:
-    """The Reflector's Tier 2 (chunk grading + strict triage) per
-    sub-question of a graph setup (A or flat_v2), and its evidence set
-    without Tier 2. No LLM call.
-
-    Layer 2 is re-queried on each sub-question's recorded prior (it returns
-    the graded chunks exactly, see --check) to recover the 20 chunks that
-    went to grading, in Layer-2 order; each takes its recorded grade from
-    the cache. "with Tier 2" = strict triage of those grades and the
-    pipeline's own evidence assembly (``prepare_evidence``: fair select,
-    2 chunks per file, top 20, display order); it must reproduce the
-    recorded evidence set. "without Tier 2" = all 20 chunks in Layer-2
-    order through the same assembly. Out: ``trace_<setup>.json`` and the
-    without-Tier-2 scores as ``<setup>_noT2.csv``.
-    """
+    """Trace Tier 2 per sub-question of a graph setup (A or
+    flat_v2), and the evidence set without Tier 2 (no LLM call)."""
     from agents.orchestrator import AgenticPipeline as AP
     from agents.reflector_agent import TIER2_CHUNK_MAX_CHARS, TIER2_MAX_CHUNKS
     from retrieval.text_windows import best_windows
@@ -495,7 +440,7 @@ def trace(setup: str, limit: int | None = None) -> None:
 
     if limit:
         results = dict(list(results.items())[:limit])
-    # one line per finished question, so an interrupted trace resumes
+    # one line per finished question, so an interrupted trace can resume
     done_path = OUT / f"trace_{setup}.items.jsonl"
     done = {}
     if done_path.exists():
@@ -584,7 +529,7 @@ def trace(setup: str, limit: int | None = None) -> None:
     all_g = [g for s in subs for g in s["grades"]]
     gold_g = [g["grade"] for s in subs for g in s["gold"]]
     non_g = len(all_g) - len(gold_g)
-    # AUC of the grade for "gold chunk" among the graded chunks (ties 1/2)
+    # AUC of the grade for gold chunks among the graded chunks (ties count 1/2)
     rest = sorted(all_g)
     for g in gold_g:
         rest.remove(g)
@@ -635,9 +580,8 @@ def _csv_rows(path: Path) -> dict[str, dict]:
 
 
 def _measures(name: str) -> dict[str, dict] | None:
-    """Per-question measures of a setup: the A CSV, a run's CSV, or a
-    --trace variant (``<setup>_T2`` / ``<setup>_noT2``); None if missing
-    or unfinished."""
+    """Per-question measures of a setup (A CSV,
+    run CSV or trace variant), or None if missing."""
     if name.endswith(("_T2strict", "_noT2")):
         setup, variant = name.rsplit("_", 1)
         path = OUT / f"trace_{setup}.json"
@@ -660,10 +604,7 @@ def _measures(name: str) -> dict[str, dict] | None:
 
 
 def stats(n_flip: int = 200_000, n_boot: int = 10_000) -> None:
-    """Paired tests per contrast (first − second, H1: the first is better).
-    The two A contrasts are the ablations; the without-Tier-2 contrasts
-    (added 2026-11-11 at the user's request, before any result was seen)
-    measure what the Reflector's Tier 2 adds to each setup."""
+    """Paired tests per contrast (first - second, H1: the first is better)."""
     import numpy as np
 
     rng = np.random.default_rng(0)
@@ -722,9 +663,8 @@ def stats(n_flip: int = 200_000, n_boot: int = 10_000) -> None:
                   f"{r['p_one_sided']:.4f} | {r['wins']}/{r['ties']}/"
                   f"{r['losses']} | {verdict} |")
 
-    # the grader's verdicts on each setup's own 20 chunks per sub-question,
-    # paired by question (mean over its sub-questions): a gold-free view of
-    # what each prior hands to Layer 2
+    # grader verdicts on each setup's own 20
+    # chunks per sub-question, paired by question
     ta, tb = OUT / "trace_A.json", OUT / "trace_flat_v2.json"
     if ta.exists() and tb.exists():
         qa = {it["id"]: it for it in json.loads(ta.read_text())["items"]}
@@ -778,8 +718,8 @@ if __name__ == "__main__":
     args = p.parse_args()
     import logging
     logging.basicConfig(level=logging.WARNING)
-    # A's run set TIER2_CALLS=2 (the per-model table gives gpt-oss-120b the
-    # same 2 calls); set alike so the switch fingerprint matches A's
+    # A's run used TIER2_CALLS=2; set the
+    # same so the switch fingerprint matches
     os.environ["TIER2_CALLS"] = "2"
     if args.stats:
         stats()

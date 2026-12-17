@@ -1,36 +1,8 @@
-"""Topic stage of the v6 sets (Evaluation.md §V6.3.2).
+"""Topic stage of the v6 sets: check that linked
+documents share a real topic, not only a name.
 
-A shared name is not a shared topic. On the stored jina-v3 chunk-summary
-vectors (Qdrant ``chunks``), the best of the 3×3 mention-chunk pairs of two
-documents that name the same entity reaches a median cosine of 0.50, while
-the best of 3×3 random chunk pairs from different files reaches 0.57
-(calibration 2026-10-15): an entity link alone says little about whether
-two passages talk about the same thing. This stage turns entity links into
-topic links in three steps:
-
-1. **Shortlist.** The entity pairs / temporal pairs / triples of
-   ``generate_dataset_v6._candidates`` are ranked by a topic score: the best
-   cross-document cosine of the mention chunks' summary vectors plus the
-   IDF-weighted overlap of their distinctive words (the entity's own name
-   left out).
-2. **Topic check.** Qwen reads every shortlisted link (chunk summaries and a
-   passage around the mention, in batches) and states whether the documents
-   treat one concrete common topic, names that topic, and lists the
-   multi-step shapes the material supports: Brücke (MuSiQue composition),
-   Vergleich and Schluss (2WikiMultiHopQA comparison / inference), Synthese
-   (fan-in over three documents).
-3. **Context expansion.** The named topic, embedded as a jina-v3 query, pulls
-   the most relevant chunks of every linked file from Qdrant — the
-   pipeline's own Layer-2 space: the anchor chunk plus up to two further
-   topic chunks per file.
-
-The same three steps serve the diagnostic set, whose links are ontology
-paths instead of entities (``generate_dataset_v6.plan_diagnostic``).
-
-Output: ``eval/_v6_topics.json`` (resumable; LLM replies are cached in
-``eval/_v6_llm_cache.json``).
-
-    .venv/bin/python eval/generate_dataset_v6.py --topics
+1. shortlist candidate links by vectors and word overlap, 2.
+LLM topic check, 3. expand the context to the topic chunks.
 """
 
 from __future__ import annotations
@@ -51,15 +23,15 @@ logger = logging.getLogger("topics_v6")
 EVAL_DIR = Path(__file__).resolve().parent
 TOPICS_JSON = EVAL_DIR / "_v6_topics.json"
 
-# shortlist: per entity, the best candidates of each kind by pair score
+# shortlist: best candidates of each kind per entity
 PER_ENTITY = {"pair": 6, "tpair": 4, "triple": 3}
-# how many of each kind go to the topic check (best topic score first)
+# how many of each kind go to the topic check (best first)
 CHECK_N = {"pair": 120, "tpair": 50, "triple": 45}
-# later rounds: only entities without a coherent link yet, one link per kind
+# later rounds: only entities without a coherent link, one link per kind
 EXTRA_N = {"pair": 110, "tpair": 45, "triple": 40}
 HUB_DF = 4                  # a document in this many coherent links is a hub
 COS_FLOOR = 0.50            # below this the mention chunks share no topic
-LEX_WEIGHT = 1.5            # lexical overlap is ~0–0.3; cosine ~0.45–0.8
+LEX_WEIGHT = 1.5            # overlap is about 0-0.3, cosine 0.45-0.8
 BATCH = 6                   # links per topic-check call (at most)
 BATCH_CHARS = 11000         # and at most this much link text per call
 
@@ -128,8 +100,8 @@ _LIST_RE = re.compile(
 
 
 def listlike(summary: str, text: str) -> bool:
-    """Tables of contents, registers, subscriber and book lists: no
-    statements a reasoning step could use."""
+    """True for tables of contents, registers
+    and lists (no usable statements)."""
     if _LIST_RE.search(summary or ""):
         return True
     t = text or ""
@@ -213,7 +185,7 @@ class ChunkStore:
 
 
 # --------------------------------------------------------------------------- #
-# 1 — Shortlist
+# 1: shortlist
 # --------------------------------------------------------------------------- #
 def _mention_window(store: ChunkStore, fp: str, row: list) -> str:
     summary, text = store.chunk(f"{fp}#{row[0]}")
@@ -301,7 +273,7 @@ def shortlist(index: dict, cands: dict, store: ChunkStore) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# 2 — Topic check (Qwen, batched)
+# 2: topic check (Qwen, batched)
 # --------------------------------------------------------------------------- #
 SYS_TOPIC = """\
 Du prüfst Kandidaten für einen Evaluationsdatensatz mit MEHRSCHRITTIGEN \
@@ -370,10 +342,10 @@ def _excerpts_main(store: ChunkStore, e: dict, ln: dict) -> list[list[tuple[str,
 
 
 def topic_check(blocks: dict[str, str], llm_call, workers: int = 6) -> dict[str, dict]:
-    """``blocks``: {link_id: rendered block whose heading carries the
-    placeholder ``{CID}``, replaced by the batch alias C1, C2 …}. Returns
-    {link_id: verdict}. ``llm_call(purpose, system, user, max_tokens, temp)``
-    must cache (generate_dataset_v6.Builder-style)."""
+    """Run the topic check: {link_id: block} -> {link_id: verdict}.
+
+    llm_call must cache its replies.
+    """
     batches, cur, size = [], [], 0
     for lid, b in blocks.items():
         if cur and (len(cur) >= BATCH or size + len(b) > BATCH_CHARS):
@@ -412,7 +384,7 @@ def topic_check(blocks: dict[str, str], llm_call, workers: int = 6) -> dict[str,
 
 
 # --------------------------------------------------------------------------- #
-# 3 — Context expansion
+# 3: context expansion
 # --------------------------------------------------------------------------- #
 def _topic_offset(text: str, topic: str, fallback: int | None) -> int | None:
     if fallback is not None:
@@ -430,10 +402,8 @@ def expand(store: ChunkStore, files: list[str], anchors: dict[str, str],
            topic_query: str, offsets: dict[str, int | None],
            docs_meta: dict[str, dict], prefer: dict[str, set[str]] | None = None
            ) -> list[dict]:
-    """The topic-relevant chunks of every file: the anchor (the mention or
-    concept chunk closest to the topic) plus up to N-1 further chunks whose
-    stored vector lies within TOPIC_SLACK of the anchor's topic score.
-    Returns context dicts labelled K1a, K1b, K2a … in file order."""
+    """Topic chunks of every file: the anchor chunk
+    plus up to N-1 chunks with a similar topic score."""
     qv = store.embed_query(topic_query)
     cap = CHUNKS_PER_DOC.get(len(files), 2)
     ctxs = []
@@ -501,10 +471,8 @@ def build_main_topics(llm_call) -> None:
         check = [ln for k, n in CHECK_N.items() for ln in by_kind[k][:n]]
         quota = CHECK_N
     else:
-        # a later round: entities without a coherent link, or whose coherent
-        # links all run through hub documents (broad surveys and lexicons
-        # that mention everyone; each document serves at most two items),
-        # get their best unchecked link of each kind — links through hubs last
+        # later round: entities without a coherent link (or only
+        # through hub documents) get their best unchecked candidates
         good = [ln for ln in prev if ln.get("contexts")]
         df = collections.Counter(f for ln in good for f in set(ln["files"]))
         hub = {f for f, n in df.items() if n >= HUB_DF}

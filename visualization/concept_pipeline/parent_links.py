@@ -1,44 +1,10 @@
-"""v4: Claude-reviewed parent links + RELATES_TO (Ontology_v4.md).
+"""v4 parent links: review of the causal links
+and new RELATES_TO links between parents.
 
-The 18 v3.3 causal links are re-judged and a parent-only ``RELATES_TO``
-relation is added. Every link is established by Claude's own judgment (no
-external LLM call anywhere in this module); the geometry that grounds the
-judgment is the HDBSCAN recipe of Stage C1 (UMAP-10D cosine + leaf-HDBSCAN
-in the whitened v2 space), run over all parent-member files at once.
-
-Stages (each ``--stage`` writes its own artifacts; no v2/v3 artifact is read
-for writing — the Ontology_v3.md §1.3 resume-cascade protection holds):
-
-  evidence  L1  6 HDBSCAN runs (3 UMAP seeds x 2 leaf configs); per parent
-                pair: co-clustered member files, support runs, bridge
-                children, bridge chronology  -> out/parent_link_evidence.json
-  packets   L2  review material for Claude: one parent dossier + pair
-                packets (existing links first, blind; then HDBSCAN-supported
-                pairs; then Claude's definition-first nominations), each pair
-                with its HDBSCAN evidence and its parent-node property
-                overlap (shared series, authors, persons, topics,
-                keyphrases, categories, decade overlap)
-                                              -> out/v4_review/*.md
-  (review)      Claude reads the packets and writes
-                out/v4_review/judgments/packet_NN.json by hand
-  strict    L4  v4.1 (user directive 2026-10-18): timeline order of every
-                link and the strict node-property gates for RELATES_TO
-                (category overlap, specific shared topics)
-                                              -> out/v4_review/strict_review.md,
-                                                 out/v4_review/strict_metrics.json
-  (review)      Claude re-reviews every round-1 link against them and writes
-                out/v4_review/judgments_strict.json by hand
-  assemble  L3  validate the judgments, build the link set (v4.1 when the
-                strict round exists: every link points from the parent with
-                the earlier timeline to the later one, RELATES_TO included;
-                v4.3: agreement_score graded by the evidence inside the band
-                of Claude's tier, graded_strength)
-                -> out/causal_edges.json (the loader's edge artifact),
-                   out/parent_links_report.json
-
-The v3.3 links are always read from the frozen snapshot
-``out/v3_4/causal_edges.json``, so every stage can be re-run after
-``out/causal_edges.json`` holds the v4 set.
+The evidence for each pair comes from repeated HDBSCAN runs
+and shared node properties. The judgments are read from review
+files (no LLM call in this module). Links point from the
+earlier to the later parent and get a graded agreement_score.
 """
 
 from __future__ import annotations
@@ -75,10 +41,9 @@ logger = logging.getLogger("parent_links")
 
 PIPELINE_VERSION = "4.0"
 PIPELINE_VERSION_STRICT = "4.1"
-NODES_ARTIFACT = "v3_nodes.json"          # v4.0 / v4.1 input
-NODES_ARTIFACT_V42 = "v4_nodes.json"      # v4.2: + children of the 7 formerly
-                                          # childless parents (complete_children)
-V33_LINKS = "v3_4/causal_edges.json"      # frozen v3.3 link set (v3.4 snapshot)
+NODES_ARTIFACT = "v3_nodes.json"          # nodes input for v4.0 and v4.1
+NODES_ARTIFACT_V42 = "v4_nodes.json"      # v4.2: + children of 7 parents
+V33_LINKS = "v3_4/causal_edges.json"      # old v3.3 links (v3.4 snapshot)
 EVIDENCE_ARTIFACT = "parent_link_evidence.json"
 REVIEW_DIR = "v4_review"
 DEFINITION_PAIRS = f"{REVIEW_DIR}/definition_pairs.json"
@@ -88,7 +53,7 @@ STRICT_METRICS = f"{REVIEW_DIR}/strict_metrics.json"
 STRICT_JUDGMENTS = f"{REVIEW_DIR}/judgments_strict.json"
 EDGES_ARTIFACT = "causal_edges.json"
 
-# --- Stage L1: HDBSCAN runs (C1 recipe; user decision 2026-10-18) ---------- #
+# --- Stage L1: HDBSCAN runs ---
 RUN_SEEDS = (42, 7, 123)                  # UMAP projections
 RUN_CONFIGS = ((5, 3), (8, 5))            # leaf-HDBSCAN (min_cluster_size, min_samples)
 SUPPORT_MIN_MEMBERS = 3                   # co-clustered members in one run ...
@@ -97,7 +62,7 @@ BRIDGE_MIN_RUNS = 3                       # a file co-clustered this often is a 
 BRIDGE_FILES_MAX = 6                      # bridge files per side on an edge
 PACKET_FILES_MAX = 4                      # co-clustered files per side in a packet
 
-# --- Stage L2 / review ------------------------------------------------------ #
+# --- Stage L2: review ---
 PACKET_SIZE = 15
 JUDGE = "claude-opus-5-5"
 CAUSAL_RELATIONS = ("CAUSES", "ENABLES", "PRECONDITION_OF", "INFLUENCES")
@@ -107,20 +72,11 @@ STRENGTH_SCORE = {"strong": 1.0, "standard": 0.833}   # v4.0/v4.1 agreement
 MAX_RELATED_PER_PARENT = 6
 BASES = ("definition+hdbscan", "definition+files")
 
-# --- v4.1 strict round (user directive 2026-10-18) -------------------------- #
-# Timeline: a parent's position is the interpolated median year of its member
-# decade histogram (decades / decade_counts); ties fall to the weighted mean
-# year, then to the concept_id. Every link must point from the earlier to the
-# later parent ("only parents of the past timeline can have out-edges towards
-# parents of the later timeline").
-# RELATES_TO gates on the parent-node properties:
-#   G1  category overlap — histogram intersection of the two source_categories
-#       distributions (category_counts), after mapping the DTA's per-section
-#       synonyms (CATEGORY_SYNONYMS) — at least GATE_CATEGORY_MIN
-#   G2  at least GATE_SPECIFIC_TOPICS_MIN shared specific topics — topics of
-#       topics_normalized ∪ the comma-split representative_topics that occur
-#       in at most GATE_TOPIC_DF_MAX of the 66 parents (more common ones,
-#       e.g. "truppenbewegungen" in 14 parents, are generic)
+# --- v4.1 strict round ---
+# Every link points from the earlier to the later parent (median year of
+# the member decades). RELATES_TO must pass two gates: G1 category
+# overlap >= GATE_CATEGORY_MIN, and G2 at least GATE_SPECIFIC_TOPICS_MIN
+# shared specific topics (topics in at most GATE_TOPIC_DF_MAX parents).
 GATE_CATEGORY_MIN = 0.20
 GATE_TOPIC_DF_MAX = 4
 GATE_SPECIFIC_TOPICS_MIN = 1
@@ -131,24 +87,12 @@ CATEGORY_SYNONYMS = {           # same subject, different DTA section vocabulary
 }
 STRICT_VERDICTS = ("keep", "drop")
 
-# --- v4.3 graded agreement (user directive 2026-10-18) ---------------------- #
-# The walk passes d × agreement_score of a link's share and dissipates the
-# rest (agents/graph_walk.py, CAUSAL_WEIGHT_MODE=damping and RELATES_TO), so
-# the score must grade the relational strength. Claude's tier fixes the band
-# (no standard link outranks a strong one); the measured evidence E ∈ [0, 1]
-# places the link inside it: agreement = lo + (hi − lo) · E. The bands are
-# the v3.3 k/6 scale: strong [5/6, 1], standard [4/6, 5/6]; the v4.1 values
-# (STRENGTH_SCORE) are the band tops, reached only with full evidence.
-#   G  geometry   ½ · HDBSCAN support runs / 6 + ½ · rank of the link's
-#                 co-clustered share among the HDBSCAN-supported pairs
-#   C  categories the G1 category overlap
-#   T  topics     shared specific topics weighted by specificity — a topic in
-#                 2 / 3 / 4 parents weighs 1 / ⅔ / ⅓ — summed and saturated at
-#                 TOPIC_SATURATION
-#   E  RELATES_TO: (G + C + T) / 3; causal links: G — a causal link joins two
-#      different subjects by design, so shared categories and topics are no
-#      evidence of its strength (its mechanism is judged in the tier)
-GRADED_AGREEMENT = True        # False reproduces the two-level v4.1 scores
+# --- v4.3 graded agreement ---
+# The tier sets the band (strong [5/6, 1], standard [4/6, 5/6]) and
+# the evidence E in [0, 1] places the link inside it: agreement = lo
+# + (hi - lo) * E. E uses geometry (G), categories (C) and topics
+# (T): (G + C + T) / 3 for RELATES_TO, only G for causal links.
+GRADED_AGREEMENT = True        # False gives the two-level v4.1 scores
 PIPELINE_VERSION_GRADED = "4.3"
 STRENGTH_BAND = {"strong": (5 / 6, 1.0), "standard": (4 / 6, 5 / 6)}
 TOPIC_SATURATION = 2.0
@@ -176,10 +120,8 @@ def _year(row: dict) -> int | None:
 
 
 def _load_parents() -> tuple[list[dict], dict[str, dict], dict[str, str]]:
-    """(parents, children by id, point_id -> child id) from the v4 nodes
-    artifact once v4.2 built it (the same 66 parents; its new children name
-    the bridge children of the formerly childless parents), else from
-    v3_nodes.json."""
+    """Return (parents, children by id, point_id -> child id)
+    from v4_nodes.json if it exists, else from v3_nodes.json."""
     name = (NODES_ARTIFACT_V42 if (OUT_DIR / NODES_ARTIFACT_V42).exists()
             else NODES_ARTIFACT)
     nodes = read_json(name)["nodes"]
@@ -196,8 +138,7 @@ def _v33_links() -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# Parent-node property overlap (user addition 2026-10-18: "additionally
-# consider parent node properties") — evidence next to the HDBSCAN geometry
+# Parent node property overlap: evidence next to the HDBSCAN geometry
 # --------------------------------------------------------------------------- #
 OVERLAP_MAX = 10                          # listed items per overlap field
 _KEYPHRASE_MIN_CHARS = 5                  # drops c-TF-IDF fragments ("zur", "oder")
@@ -218,8 +159,8 @@ def _member_profiles(parents: list[dict], cache) -> dict[str, dict[str, Counter]
 
 
 def _ranked_shared(a: list, ca: list | None, b: list, cb: list | None) -> list[str]:
-    """Items in both lists, ranked by the smaller of their two counts (list
-    position when there are no counts), then alphabetically."""
+    """Items in both lists, ranked by the smaller
+    count (or list position), then by name."""
     wa = {x: (ca[i] if ca else len(a) - i) for i, x in enumerate(a)}
     wb = {x: (cb[i] if cb else len(b) - i) for i, x in enumerate(b)}
     shared = set(wa) & set(wb)
@@ -227,7 +168,7 @@ def _ranked_shared(a: list, ca: list | None, b: list, cb: list | None) -> list[s
 
 
 def node_overlap(na: dict, nb: dict, profiles: dict) -> dict:
-    """Shared parent-node properties of two parents (Ontology_v4.md §4.7)."""
+    """Shared node properties of two parents."""
     pa, pb = profiles[na["concept_id"]], profiles[nb["concept_id"]]
 
     def shared_counter(key: str) -> list[str]:
@@ -257,11 +198,10 @@ def node_overlap(na: dict, nb: dict, profiles: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# v4.1 — timeline order and strict node-property gates
+# v4.1: timeline order and strict node property gates
 # --------------------------------------------------------------------------- #
 def timeline_year(node: dict) -> tuple[float, float]:
-    """(interpolated median year, weighted mean year) of a parent's member
-    decade histogram — its position on the corpus timeline."""
+    """(median year, mean year) of the member decade histogram of a parent."""
     hist = sorted((d, c) for d, c in zip(node.get("decades") or [],
                                          node.get("decade_counts") or []) if c)
     total = sum(c for _, c in hist)
@@ -309,7 +249,7 @@ def topic_df(parents: list[dict]) -> Counter:
 
 
 def strict_gate(a: dict, b: dict, df: Counter) -> dict:
-    """G1 / G2 of the v4.1 strict round for one parent pair."""
+    """G1 / G2 gates of the strict round for one parent pair."""
     shared = node_topics(a) & node_topics(b)
     specific = sorted(t for t in shared if df[t] <= GATE_TOPIC_DF_MAX)
     cat = category_overlap(a, b)
@@ -323,12 +263,12 @@ def strict_gate(a: dict, b: dict, df: Counter) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage L1 — HDBSCAN evidence
+# Stage L1: HDBSCAN evidence
 # --------------------------------------------------------------------------- #
 def parent_member_matrix(parents: list[dict], p2i: dict, W: np.ndarray
                          ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(cache rows, owning parent index, whitened vectors): one point per
-    parent-member file (the parents partition their members)."""
+    """(cache rows, parent index, whitened
+    vectors), one point per member file."""
     rows, owner = [], []
     for k, n in enumerate(parents):
         for p in n["member_point_ids"]:
@@ -362,7 +302,7 @@ def run_evidence() -> dict:
                 len(ids))
 
     runs = []
-    # per pair: per-run co-clustered member counts, per-file run counts
+    # per pair: co-clustered member counts per run, run counts per file
     co_counts: dict[tuple[int, int], list[int]] = defaultdict(
         lambda: [0] * (len(RUN_SEEDS) * len(RUN_CONFIGS)))
     file_runs: dict[tuple[int, int], Counter] = defaultdict(Counter)
@@ -480,7 +420,7 @@ def run_evidence() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage L2 — review packets
+# Stage L2: review packets
 # --------------------------------------------------------------------------- #
 def _empty_evidence(a: str, b: str) -> dict:
     lo, hi = sorted((a, b))
@@ -492,8 +432,8 @@ def _empty_evidence(a: str, b: str) -> dict:
 
 
 def _review_pairs() -> list[dict]:
-    """Review order: the 18 existing links (blind), then HDBSCAN-supported
-    pairs by co_frac, then Claude's definition-first nominations."""
+    """Review order: the 18 old links (blind), then HDBSCAN
+    pairs by co_frac, then the definition-based nominations."""
     ev = read_json(EVIDENCE_ARTIFACT)
     out, seen = [], set()
     for k, e in enumerate(_v33_links(), 1):
@@ -621,21 +561,22 @@ def run_packets() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage L4 — v4.1 strict review material
+# Stage L4: v4.1 strict review material
 # --------------------------------------------------------------------------- #
 def _round1_links(judgments: list[dict]) -> list[dict]:
     return [j for j in judgments if j["verdict"] != "NONE"]
 
 
 def topic_specificity(df_t: int) -> float:
-    """Weight of a shared specific topic: 1 in 2 parents, ⅓ in GATE_TOPIC_DF_MAX."""
+    """Weight of a shared topic: 1 if it is
+    in 2 parents, 1/3 at GATE_TOPIC_DF_MAX."""
     return (GATE_TOPIC_DF_MAX + 1 - df_t) / (GATE_TOPIC_DF_MAX - 1)
 
 
 def graded_strength(relation: str, tier: str, runs: int, co_frac: float,
                     category: float, topics: list[str], df: Counter,
                     supported_fracs: list[float]) -> dict:
-    """v4.3: the link's evidence components and its graded agreement_score."""
+    """Evidence parts of a link and its graded agreement_score."""
     n_runs = len(RUN_SEEDS) * len(RUN_CONFIGS)
     rank = (bisect.bisect_right(supported_fracs, co_frac) / len(supported_fracs)
             if co_frac > 0 and supported_fracs else 0.0)
@@ -658,8 +599,8 @@ def graded_strength(relation: str, tier: str, runs: int, co_frac: float,
 
 
 def run_strict() -> dict:
-    """Timeline order of every round-1 link and the RELATES_TO gates, as
-    review material for Claude's strict round (no LLM)."""
+    """Timeline order of every round-1 link and the RELATES_TO
+    gates, as material for the strict round (no LLM)."""
     _configure_logging()
     parents, _, _ = _load_parents()
     nodes = {n["concept_id"]: n for n in parents}
@@ -726,7 +667,7 @@ def _load_strict() -> dict[str, dict] | None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage L3 — assemble
+# Stage L3: assemble
 # --------------------------------------------------------------------------- #
 def _load_judgments() -> list[dict]:
     jdir = OUT_DIR / JUDGMENTS_DIR
@@ -847,7 +788,7 @@ def run_assemble() -> dict:
         sj = strict.get(key) if strict is not None else None
         if j["verdict"] == RELATED:
             src, tgt = sorted((j["a"], j["b"]))
-            if strict is not None:          # v4.1: from the earlier parent
+            if strict is not None:          # from the earlier parent
                 early, late = timeline_order(nodes[j["a"]], nodes[j["b"]])
                 src, tgt = early["concept_id"], late["concept_id"]
         elif j["verdict"] in CAUSAL_RELATIONS:

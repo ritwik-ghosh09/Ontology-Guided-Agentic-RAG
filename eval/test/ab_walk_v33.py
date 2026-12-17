@@ -1,19 +1,4 @@
-"""v3.2 vs v3.3 graph-lane top-30 on the 12 causal probes (offline walk, 2026-10-09).
-
-Arms per probe question (seeds and causal intent as recorded in
-results/ab_causal_hints/runs.jsonl):
-  v3.2  — the 14 v3.2 links (out/v3_2/causal_edges.json), agreement as the
-          normalization weight, sibling-relative definition cosines, member
-          alignment file weights (the pre-v3.3 walk)
-  v3.3  — the 18 v3.3 links, agreement-scaled damping, raw member-file
-          relevance, query-cosine file weights (the live walk)
-  w     — the v3.3 weights on the v3.2 links (isolates the weight change)
-Metrics: top-30 Jaccard, causal-neighbour files (outside the seed families)
-in the top 30, parents reached, top-30 files set by the beta branch.
-
-Run:  .venv/bin/python eval/test/ab_walk_v33.py
-Out:  eval/test/results/ab_walk_v33.json
-"""
+"""v3.2 vs v3.3 graph lane top-30 on the 12 causal probes (offline walk)."""
 import json
 import sys
 from pathlib import Path
@@ -59,7 +44,7 @@ def walker(s):
 
 
 S32, n32 = snap_for(O / "v3_2/causal_edges.json")
-S33, n33 = snap_for(O / "v3_3/causal_edges.json")   # out/causal_edges.json holds v4 since 2026-10-18
+S33, n33 = snap_for(O / "v3_3/causal_edges.json")   # v3.3 links
 print(f"edges v3.2={n32} v3.3={n33}")
 align = member_alignment()
 emb = get_dense_embedder()
@@ -70,7 +55,8 @@ def top(fs, k=30):
 
 
 def beta_hits(s, m, fs, t, qcos):
-    """top-30 files whose score came from the β branch (parent × w × β)."""
+    """Top-30 files whose score came from
+    the beta branch (parent * w * beta)."""
     n = 0
     for f in t:
         for cid in s.file_to_nodes.get(f, []):

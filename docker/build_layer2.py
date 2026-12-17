@@ -1,40 +1,11 @@
 """Fill the local Qdrant on first start (the l2-index service).
 
-docker-compose.yml runs this once before the chat. It checks the Qdrant at
-L2_QDRANT_URL for every collection the chat reads and adds only what is
-missing:
+Loads Layer 1 from data/layer1/ and restores Layer 2 from the
+release snapshots. Only if the restore fails is Layer 2 built
+from the corpus, which takes hours and needs the FAU key.
 
-  Layer 1   descriptions, metatheme_concepts
-            loaded from data/layer1/ (seconds; docker/layer1.py)
-  Layer 2   chunks_raw, chunks_ctx
-            restored from the release snapshots listed in
-            config/l2_snapshots.json: a ~7.4 GB download, then about a minute
-            (docker/l2_snapshots.py). Only if that fails, or with
-            L2_SNAPSHOT=off, the ingestion scripts of the thesis build them
-            from the corpus, in this order:
-
-  1. chunks_raw         ingestion/ingest_raw_chunks.py
-                        (Qwen3-Embedding-4B MaxSim windows + German BM25)
-  2. chunks_ctx light   ingestion/ingest_context_chunks.py --phase light
-                        (context-header summary vector + contextual BM25)
-  3. chunks_ctx dense   ingestion/ingest_context_chunks.py --phase dense
-                        (contextual MaxSim windows)
-
-The build takes about four hours and needs the FAU gateway (OPENAI_API_KEY)
-for the embeddings; BM25 and the index parameters (BM25 avg_len, windows,
-dimension) are those of config/l2_raw_index.json and config/l2_ctx_index.json,
-so a rebuilt index matches the one of the evaluation runs (dense cosine
->= 0.9999; a restored snapshot is identical). Downloads and builds resume
-after a stop. A complete index is detected in about a second, and the service
-exits at once.
-
-Environment: L2_QDRANT_URL, L2_QDRANT_API_KEY, L2_SNAPSHOT (auto = restore,
-build if that fails; off = always build), L2_SNAPSHOT_BASE_URL (a mirror of
-the release files), L2_SNAPSHOT_DIR (download directory, default
-<CHAT_STATE_DIR>/l2_snapshots), LAYER1_LOAD (auto | off), OPENAI_API_KEY,
-INGEST_CHECKPOINT_DIR, L2_INDEX_WORKERS (concurrent embedding requests of a
-build, default 8), L2_INDEX_LIMIT (build only the first N corpus files; for
-tests, never restores).
+Env: L2_QDRANT_URL, L2_SNAPSHOT (auto or off = always build),
+LAYER1_LOAD (auto or off), OPENAI_API_KEY (build only).
 """
 
 from __future__ import annotations
@@ -59,8 +30,7 @@ SNAPSHOT = (os.getenv("L2_SNAPSHOT") or "auto").lower()
 LAYER1 = (os.getenv("LAYER1_LOAD") or "auto").lower()
 ATTEMPTS = 3
 
-# (label, script + args, collection, vector every point must carry,
-#  checkpoint file of the script)
+# (label, script + args, collection, required vector, checkpoint file)
 PHASES = [
     ("chunks_raw", ["ingestion/ingest_raw_chunks.py"], RAW, "dense",
      "chunks_raw_done.json"),
@@ -136,8 +106,10 @@ def ensure_layer1(client) -> None:
 
 
 def restore_from_release(client, expected: int) -> None:
-    """Restore every incomplete Layer-2 collection from the release
-    snapshots; a failure is logged and leaves the collection to the build."""
+    """Restore every incomplete Layer-2 collection from the release snapshots.
+
+    On failure it logs the error and leaves the collection to the build.
+    """
     import l2_snapshots
 
     manifest = l2_snapshots.load_manifest()
@@ -162,8 +134,8 @@ def restore_from_release(client, expected: int) -> None:
 
 
 def seed_checkpoints(ckpt_dir: Path) -> None:
-    """The NER cache of the context headers ships with the repository;
-    without it the light phase would need spaCy and de_core_news_md."""
+    """Copy the shipped NER cache of the context
+    headers, so the light phase does not need spaCy."""
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     cache = REPO / "ingestion/checkpoints/summary_names.json"
     if cache.exists() and not (ckpt_dir / cache.name).exists():
@@ -176,8 +148,7 @@ def run_phase(client, label, cmd, coll, vec, ckpt, expected, ckpt_dir) -> None:
         if have >= expected:
             log(f"{label}: complete ({have} points)")
             return
-        # a checkpoint that lists files whose points are missing (wiped
-        # storage, or a run the scripts consider finished) is reset
+        # reset a checkpoint that lists files whose points are missing
         if have == 0 or attempt > 1:
             (ckpt_dir / ckpt).unlink(missing_ok=True)
         log(f"{label}: {have}/{expected} points, building "
@@ -203,7 +174,7 @@ def main() -> None:
     ckpt_dir = Path(os.getenv("INGEST_CHECKPOINT_DIR")
                     or REPO / "ingestion/checkpoints")
     if not LIMIT:
-        # fast path: the point count of the index config (the full corpus)
+        # fast path: point count of the full corpus from the index config
         cfg = json.loads((REPO / "config/l2_raw_index.json").read_text())
         n_points = int(cfg.get("n_points") or 0)
         if n_points and complete(client, n_points):

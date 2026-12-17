@@ -1,109 +1,9 @@
-"""Stages 10 / 11 / 11b / 14: stratified candidates, two-pass cascade
-arbitration, direction-dispute re-arbitration, DAG enforcement
-(``causal_edges.py`` rewrite).
+"""Links between the ontology themes (Stages 10, 11, 11b, 11c and 14).
 
-Stage 10 — stratified candidate generation
-    Per node, unordered pairs from three strata (deduplicated, global cap 400):
-      (a) within-parent: top-4 nearest centroids sharing the dominant parent;
-      (b) cross-domain:  top-4 nearest centroids with a *different* dominant
-          parent (forced diversity: no newspaper echo chamber);
-      (c) category co-occurrence: pairs sharing >= 2 member categories.
-    Output: ``out/candidate_pairs.json`` with the stratum tag per pair.
-
-Stage 11 — v3.1 order-balanced single-judge protocol (2026-10-04,
-    supersedes the v2 scoring described below). The v2 run let presentation
-    order decide the direction: with orders AB/BA/AB and "theme A ... theme
-    B" relation definitions, 56 of 57 gated decisions (and all 23 loaded
-    edges) pointed from the first-listed theme, and agreement = majority/3
-    could only be 2/3 or 1 above the gate. Now: neutral prompt wording
-    (unlabeled theme blocks, relations defined as source -> target, listing
-    order declared arbitrary); ONE judge model per run (a ``--judge-models``
-    list only adds stand-ins when that judge fails);
-    6 decision samples per pair, 3 per order; a direction passes only when
-    it is the strict majority within EACH order (agreement in steps of
-    1/6). Pairs are judged individually but several per call (triage 20,
-    decision 8; orders mixed within a call, batches reshuffled per sample,
-    a pair never twice in one call). No cross-model vote, no triage audit;
-    Stage 11b is retired (its single AB-order re-ask is exactly the evidence
-    this protocol rejects). Calls go to NVIDIA's free models on all keys
-    (``nim:`` lanes, least usage then least busy). Per-sample verdicts are
-    persisted in ``judges/<tag>/arbitration_raw.json`` for order-effect
-    audits.
-
-Stage 11c — two-judge consensus (v3.2, 2026-10-04)
-    Every judge in ``CONSENSUS_JUDGES`` (Nemotron-3-super-120B, Muse-Glimmer-
-    30B) runs Stage 11 on its own. A link is kept only when each judge's run
-    gates the pair (agreement >= 0.60, order-robust) in the SAME direction;
-    its scores are pooled over all 12 samples (agreement in steps of 1/12),
-    the relation is the majority type among the agreeing samples (an even
-    split goes to the less committal type). Pairs gated in opposite
-    directions or by one judge only are recorded for audit.
-    Output: ``out/arbitration_raw.json`` (input of Stages 11b-14).
-
-Stage 11 / 11c — v3.3 gate and judges (2026-10-09, supersedes the v3.1
-    gate and the v3.2 judge pair)
-    A judge gates a pair when its majority direction is asserted by at least
-    ``AGREEMENT_GATE`` = 0.55 of its 6 samples (in practice >= 4 of 6) and by
-    strictly more samples than the reverse direction. There is NO
-    presentation-order rule any more: the score is decided by the judges'
-    samples alone (sampling stays order-balanced, 3 AB + 3 BA, and
-    ``order_robust`` is still recorded for audit). Judges come from
-    ``JUDGE_SLOTS``: FAU/NHR ``gpt-oss-120b`` and NVIDIA ``muse-glimmer-30b``;
-    when Muse-Glimmer cannot be used, the healthy NIM stand-in with the best
-    measured throughput replaces it (``select_judge``; a complete checkpoint
-    is reused without calls). The choice is recorded in
-    ``judges/selection.json`` and Stage 11c intersects those judges.
-
-Stage 11 (v2) — evidence-grounded bidirectional self-consistent arbitration
-    Two-pass cascade (2026-08-28 amendment):
-      Pass 1 triage (s=1, light prompt, recall-biased) screens out pairs that
-      CLEARLY have no relation; Pass 2 decision (s=3, full evidence + few-shot
-      rubric, alternated A/B order) runs only on triage positives. Scoring:
-      ``agreement_score = assert_rate x direction_stability`` gates at 0.60;
-      shortlisted edges get one cross-model confirmation from ``gptoss``
-      (different model family; kept only on link-presence AND direction
-      agreement). An optional triage audit re-runs Pass 2 on N randomly chosen
-      triage-dropped pairs to bound the false-drop rate.
-    Long-run safety: triage verdicts / decision samples / cross-model verdicts
-    are checkpointed to ``out/.arbitration_ckpt.json`` every 25 completions so
-    a restarted run resumes instead of re-spending calls (Stage 11 must finish
-    within 4 hours).
-    Output: ``out/arbitration_raw.json`` (full audit trail).
-
-Stage 11b — direction-dispute re-arbitration (Phase A, 2026-08-30)
-    Inspection of the Stage 11 run found that 10 of the 16 cross-model drops
-    were not existence disagreements: gptoss asserted the same link in the
-    OPPOSITE direction. A link both models believe in is recoverable evidence,
-    so the flips whose gptoss direction also passes the strict Stage 12
-    temporal check are re-arbitrated: ONE ``deepseekv4`` call per pair (the
-    primary model that owns relation types per spec; NOT gptoss, which was the
-    confirming model in the original run). The pair is recovered iff the
-    re-call asserts a non-NONE relation in the gptoss direction; flips that are
-    temporally dead in the gptoss direction too are logged with ZERO LLM spend
-    (the strict veto stays authoritative — user decision 2026-08-30). Result
-    flags ``arbitration = "direction-dispute-rearbitrated"``; the Stage 4
-    ``edge_strength`` tier forces all recovered edges to ``weak`` (single
-    sample; the direction was genuinely disputed).
-    Output: ``out/rearbitration.json`` (merged into Stage 12 downstream;
-    ``arbitration_raw.json`` is never mutated — per-stage provenance).
-
-Stage 14 — DAG enforcement + edge-strength tiers
-    Greedy cycle removal (``reaches()`` DFS), edges processed in descending
-    ``agreement_score`` order (never by the uncalibrated verbalized
-    confidence).
-    Edges carry a tiered ``edge_strength`` derived only from already-persisted
-    mechanical signals (agreement / direction stability / Granger
-    corroboration / sample count) — tier labels instead of a composite float
-    (user decision 2026-08-30): ``strong`` (unanimous s>=3, or Granger
-    corroborated), ``standard`` (direction-stable s>=3 without dispute flag),
-    ``weak`` (everything else — single-sample recovered edges, unstable
-    directions).
-    Output: ``out/causal_edges.json`` (v2).
-
-Inputs:  ``out/meta_theme_nodes.json``, ``cache/description_v2``,
-          ``out/candidate_pairs.json``, ``out/judges/<tag>/arbitration_raw.json``,
-          ``out/arbitration_raw.json``,
-          ``out/granger_report.json`` (Stage 13)
+Stage 10 finds candidate theme pairs. Stage 11 lets an LLM judge
+decide the relation and its direction (several samples per pair,
+in both orders). Stage 11c keeps the links that all judges agree
+on, and Stage 14 removes cycles and adds strength tiers.
 """
 
 from __future__ import annotations
@@ -141,32 +41,23 @@ logger = logging.getLogger("causal_edges")
 
 def _configure_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
-    # The §9 pool issues hundreds of HTTP calls; keep transport logs quiet.
+    # keep the HTTP logs quiet (many calls)
     for noisy in ("httpx", "httpx2", "httpcore", "openai"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
-# --- Stage 10 parameters ---------------------------------------------------- #
+# --- Stage 10 parameters ---
 WITHIN_PARENT_K = 4
 CROSS_DOMAIN_K = 4
 SHARED_CATEGORIES_MIN = 2
 GLOBAL_PAIR_CAP = 400
 
-# --- Stage 11 parameters ---------------------------------------------------- #
-# v3.1 (2026-10-04): order-balanced, single-judge, batched protocol. The v2
-# run (3 samples, orders AB/BA/AB) let presentation order decide direction:
-# 56/57 gated decisions pointed from the first-shown theme, and the score
-# (= majority/3) could only be 2/3 or 1 above the gate. Now: ONE judge model
-# per run (stand-ins only when it is unavailable), 6 samples per
-# pair with 3 per presentation order, a direction counts only when it is the
-# majority in EACH order; several pairs are judged individually per call;
-# no cross-model vote, no triage audit; NVIDIA free models on all keys.
+# --- Stage 11 parameters ---
+# order-balanced, batched protocol: 6 samples
+# per pair, half of them show each theme first
 N_SAMPLES = 6
 TRIAGE_TEMPERATURE = 0.1
 DECISION_TEMPERATURE = 0.4
-# v3.3 (2026-10-09): 0.55 and no presentation-order rule — with 6 samples
-# per judge a direction needs >= 4 asserting samples (pooled over two
-# judges: >= 8/12). The v3.1 order rule (>= 2 of 3 per order) alone forced
-# >= 4/6, so a lower threshold without dropping it changed nothing.
+# a direction needs agreement >= 0.55 (at least 4 of 6 samples)
 AGREEMENT_GATE = 0.55
 TRIAGE_BATCH_SIZE = 20            # pairs per triage call
 DECISION_BATCH_SIZE = 8           # pairs per decision call
@@ -176,21 +67,7 @@ CHECKPOINT_NAME = ".arbitration_v31_ckpt.json"
 RELATION_TYPES = {"CAUSES", "ENABLES", "PRECONDITION_OF", "INFLUENCES"}
 PIPELINE_VERSION = "3.3"
 PROTOCOL = "order_balanced_single_judge_batched"
-# 2026-10-04 batched pilot (12 pairs x 6 samples): Nemotron-3-super 72/72
-# valid replies in 97 s, first-listed share 56 %, the most order-balanced
-# supports; Muse-Glimmer-30B 72/72 in 245 s; GLM-5.3-flash on NIM exceeded
-# 26 min for 12 calls (too slow).
-# v3.2 (2026-10-04): each judge runs the full Stage-11 protocol on its own
-# (one model per run — a --judge-models list only adds stand-ins for THAT
-# run); Stage 11c keeps a link only when EVERY judge gates it in the same
-# direction.
-# v3.3 (2026-10-09, user decision): the consensus judges are FAU/NHR
-# gpt-oss-120b and NVIDIA Muse-Glimmer-30B (Nemotron leaves the consensus).
-# One slot per judge; the slot's first model is the judge, the later ones
-# are stand-ins chosen by measured health and throughput only when it cannot
-# be used (select_judge). Stand-ins: free NVIDIA chat models under ~300B
-# from the live /v1/models list — no GLM (too slow), no gpt-oss-20b (same
-# family as the other judge).
+# two judge slots: gpt-oss-120b (FAU), and a NIM model with stand-ins
 JUDGE_SLOTS: tuple[tuple[str, ...], ...] = (
     ("fau:gpt-oss-120b",),
     ("nim:meta/muse-glimmer-30b",
@@ -205,26 +82,24 @@ JUDGE_PROBE_PAIRS = DECISION_BATCH_SIZE   # one representative decision batch
 JUDGE_SELECTION = "selection.json"        # under out/judges/
 CONSENSUS_PROTOCOL = "two_judge_consensus"
 JUDGES_DIR = "judges"
-# Relation tie-break when the pooled samples split evenly: the least
-# committal claim wins (INFLUENCES < ENABLES < PRECONDITION_OF < CAUSES).
+# relation tie-break: the least committal relation wins
+# (INFLUENCES < ENABLES < PRECONDITION_OF < CAUSES)
 _RELATION_COMMITMENT = ("INFLUENCES", "ENABLES", "PRECONDITION_OF", "CAUSES")
 
-# --- Stage 11b parameters (direction-dispute re-arbitration, 2026-08-30) ----- #
+# --- Stage 11b parameters (direction re-arbitration) ---
 REARBITRATION_CKPT_NAME = ".rearbitration_ckpt.json"
 REARBITRATION_TEMPERATURE = 0.1
 REARBITRATION_FLAG = "direction-dispute-rearbitrated"
 
-# --- Stage 14 parameters (edge-strength tiers, 2026-08-30) ------------------ #
-# Tier labels derived only from already-persisted mechanical signals; the
-# verbalized `confidence` stays analysis-only (uncalibrated per §2.3).
+# --- Stage 14 parameters (strength tiers) ---
+# tiers only come from stored signals, not from the model's confidence
 EDGE_TIERS = ("strong", "standard", "weak")
 
-# Balanced presentation order: half of the samples show each theme first.
+# balanced order: half of the samples show each theme first
 _SAMPLE_ORDERS = ("AB", "BA")
 _ORDERS = ("AB", "BA")
 
-# Morphological variants the models occasionally emit instead of the schema's
-# canonical relation names.
+# variants of the relation names that models sometimes write
 _REL_NORMALIZE = {
     "CAUSE": "CAUSES", "CAUSED": "CAUSES", "CAUSING": "CAUSES",
     "CAUSAL": "CAUSES", "CAUSALITY": "CAUSES",
@@ -332,8 +207,7 @@ _DECISION_SYSTEM = (
     "- confidence in [0,1]; rationale = one sentence grounded in the evidence."
 )
 
-# Few-shot rubric: one exemplar per relation type + one NONE exemplar
-# (counters a collapse of the answers onto one or two relation types).
+# few-shot rubric: one example per relation type plus one NONE example
 _RUBRIC = """
 Output format exemplars (one per relation type):
 {"source": "press-censorship-debates", "target": "revolutionary-periodical-reporting", "relation": "CAUSES", "confidence": 0.8, "rationale": "Censorship pressure provoked and shaped the surge of revolutionary reporting in 1848/49."}
@@ -366,9 +240,8 @@ def _theme_block(node: dict, full: bool) -> str:
 
 
 def _decision_user(a: dict, b: dict, order: str) -> str:
-    """Neutral presentation: unlabeled theme blocks (no "A"/"B" that the
-    relation definitions could bind to); ``order`` only decides which one is
-    printed first."""
+    """Build the prompt for one pair; order
+    only sets which theme is printed first."""
     first, second = (a, b) if order == "AB" else (b, a)
     return (
         f"Theme:\n{_theme_block(first, full=True)}\n\n"
@@ -400,8 +273,7 @@ def _triage_batch_user(items: list[tuple[str, dict, dict]]) -> str:
 
 
 def _decision_batch_user(items: list[tuple[str, dict, dict, str]]) -> str:
-    """Neutral presentation per pair (unlabeled theme blocks; ``order`` only
-    decides which theme is printed first); the rubric once at the end."""
+    """Build the prompt for several pairs, with the rubric once at the end."""
     blocks = []
     for label, a, b, order in items:
         first, second = (a, b) if order == "AB" else (b, a)
@@ -418,7 +290,7 @@ def _decision_batch_user(items: list[tuple[str, dict, dict, str]]) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Node + centroid loading (whitened space, §13.5.1)
+# Load nodes and centroids (whitened space)
 # --------------------------------------------------------------------------- #
 def _norm(v: np.ndarray) -> np.ndarray:
     n = np.linalg.norm(v)
@@ -426,8 +298,7 @@ def _norm(v: np.ndarray) -> np.ndarray:
 
 
 def _load_nodes() -> tuple[list[dict], np.ndarray]:
-    """Nodes from Stage 9 + recomputed whitened centroids (merged clusters get
-    fresh centroids from their member vectors, identical to Stage 8 method)."""
+    """Load the Stage 9 nodes and recompute their whitened centroids."""
     nodes = read_json("meta_theme_nodes.json")["nodes"]
     cache = load_cache("description_v2")
     p2i = index_by_point_id(cache)
@@ -445,7 +316,7 @@ def _dominant_parent(node: dict) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 10 — stratified candidate generation
+# Stage 10: candidate pairs
 # --------------------------------------------------------------------------- #
 def run_candidates() -> dict:
     _configure_logging()
@@ -493,8 +364,8 @@ def run_candidates() -> dict:
     for (i, j), rec in pairs.items():
         rec["shared_categories"] = len(cat_sets[i] & cat_sets[j])
 
-    # Global cap: keep all (a)/(b) pairs; fill remaining budget with (c) pairs
-    # ordered by shared categories desc, then cosine desc (deterministic).
+    # global cap: keep all (a)/(b) pairs, fill the rest
+    # with (c) pairs by shared categories, then cosine
     ab = [(k, r) for k, r in pairs.items() if r["strata"] != {"category_cooccurrence"}]
     c_only = [(k, r) for k, r in pairs.items() if r["strata"] == {"category_cooccurrence"}]
     c_only.sort(key=lambda kr: (-kr[1]["shared_categories"], -kr[1]["cosine"], kr[0]))
@@ -543,7 +414,7 @@ def run_candidates() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 11 — checkpointing
+# Stage 11: checkpoints
 # --------------------------------------------------------------------------- #
 def _ckpt_path(name: str = CHECKPOINT_NAME):
     from .common import OUT_DIR
@@ -552,7 +423,7 @@ def _ckpt_path(name: str = CHECKPOINT_NAME):
 
 
 def judge_tag(model: str) -> str:
-    """Short per-judge name: ``nim:meta/muse-glimmer-30b`` -> ``muse-glimmer-30b``."""
+    """Short judge name, e.g. nim:meta/muse-glimmer-30b -> muse-glimmer-30b."""
     return model.split(":", 1)[-1].rsplit("/", 1)[-1]
 
 
@@ -566,8 +437,7 @@ def judge_ckpt_name(tag: str) -> str:
 
 
 def _load_checkpoint(fresher_than: float, name: str = CHECKPOINT_NAME) -> dict:
-    """Load a checkpoint that is newer than the candidate-pair artifact (a
-    stale checkpoint refers to different pairs and must be discarded)."""
+    """Load a checkpoint only if it is newer than the candidate pairs file."""
     p = _ckpt_path(name)
     if not p.exists():
         return {}
@@ -586,12 +456,7 @@ def _load_checkpoint(fresher_than: float, name: str = CHECKPOINT_NAME) -> dict:
 
 
 class _Checkpointer:
-    """Atomic periodic persistence of the arbitration state.
-
-    Every task records its result here the moment it completes (not at pass
-    boundaries), so a crash or restart never loses more than ``CHECKPOINT_EVERY``
-    completed calls — the Stage 11 budget safeguard.
-    """
+    """Saves the arbitration state atomically as the tasks finish."""
 
     def __init__(self, name: str = CHECKPOINT_NAME):
         self._lock = __import__("threading").Lock()
@@ -640,7 +505,7 @@ class _Checkpointer:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 11 — tasks
+# Stage 11: tasks
 # --------------------------------------------------------------------------- #
 def _decision_task(pool, model: str, a: dict, b: dict, order: str,
                    temperature: float = DECISION_TEMPERATURE) -> dict:
@@ -663,8 +528,8 @@ def _decision_task(pool, model: str, a: dict, b: dict, order: str,
 
 
 def _order_for(pid: str, si: int) -> str:
-    """Balanced and mixed: each pair gets 3 AB + 3 BA samples, and within one
-    sample round half the pairs are shown each way (stable per pair id)."""
+    """Presentation order of one sample: 3 AB
+    + 3 BA per pair, mixed within a round."""
     parity = int(hashlib.md5(pid.encode()).hexdigest(), 16) % 2
     return _ORDERS[(si + parity) % 2]
 
@@ -687,9 +552,10 @@ def _call_judge(pool, judge_models, system: str, user: str,
 
 def _run_triage_batches(pool, judge_models, pairs: list[dict], nodes: dict,
                         ckptr: "_Checkpointer") -> None:
-    """Pass 1 in batches of TRIAGE_BATCH_SIZE pairs per call. Pairs a reply
-    missed are re-batched (BATCH_ROUNDS); never-judged pairs stay plausible
-    (recall-biased, as before)."""
+    """Pass 1: triage the pairs in batches.
+
+    Missed pairs are batched again; pairs that are never judged stay plausible.
+    """
     triage = ckptr.state["triage"]
     for rnd in range(BATCH_ROUNDS):
         todo = [p for p in pairs if p["pair_id"] not in triage]
@@ -735,9 +601,8 @@ def _has_sample(ckptr: "_Checkpointer", pid: str, si: int) -> bool:
 
 def _decision_batch(pool, judge_models, batch: list[tuple[str, int]],
                     by_id: dict, nodes: dict, ckptr: "_Checkpointer") -> None:
-    """One call judging several pairs individually; each judgment becomes
-    one sample of its pair. A judgment naming concept_ids outside its own
-    pair is discarded (the pair is re-batched next round)."""
+    """One call that judges several pairs;
+    each judgment is one sample of its pair."""
     labels, items = {}, []
     for i, (pid, si) in enumerate(batch, 1):
         p, order = by_id[pid], _order_for(pid, si)
@@ -769,10 +634,8 @@ def _decision_batch(pool, judge_models, batch: list[tuple[str, int]],
 
 def _run_decision_batches(pool, judge_models, pids: list[str], by_id: dict,
                           nodes: dict, ckptr: "_Checkpointer") -> None:
-    """Pass 2: N_SAMPLES samples per pair in batches of DECISION_BATCH_SIZE.
-    A batch holds one sample round, so a pair never appears twice in one
-    call; the batch makeup is reshuffled for every round. Samples still
-    missing after BATCH_ROUNDS count as failed (non-asserting)."""
+    """Pass 2: collect N_SAMPLES samples per pair
+    in batches (one sample round per batch)."""
     for rnd in range(BATCH_ROUNDS):
         batches = []
         for si in range(N_SAMPLES):
@@ -798,8 +661,8 @@ def _run_decision_batches(pool, judge_models, pids: list[str], by_id: dict,
 
 
 def _asserting(samples: list[dict], valid_ids: set[str]) -> list[dict]:
-    """Samples that assert a valid relation between two distinct known
-    concepts (relation names normalized)."""
+    """Samples that assert a valid relation
+    between two different known concepts."""
     out = []
     for s in samples:
         if not s.get("ok"):
@@ -816,22 +679,17 @@ def _asserting(samples: list[dict], valid_ids: set[str]) -> list[dict]:
 
 
 def _majority_relation(asserting: list[dict]) -> str:
-    """Most frequent relation type; an even split goes to the less
-    committal type (sample order must not decide)."""
+    """Most frequent relation type; a tie goes to the less committal type."""
     counts = Counter(s["relation"] for s in asserting)
     top = max(counts.values())
     return next(r for r in _RELATION_COMMITMENT if counts.get(r) == top)
 
 
 def _score_samples(samples: list[dict], valid_ids: set[str]) -> dict:
-    """Agreement scoring over order-balanced samples.
+    """Score the samples of one pair.
 
-    ``agreement_score`` = share of ALL samples asserting the majority
-    direction (steps of 1/6 with 6 samples); ``reverse_count`` = samples
-    asserting the opposite direction. ``order_robust`` (the direction is the
-    strict majority within EACH presentation order) is recorded for audit
-    only since v3.3 — it no longer gates. Failed samples count as
-    non-asserting.
+    agreement_score = share of all samples that assert the majority
+    direction; reverse_count = samples for the other direction.
     """
     n_by_order = Counter(s.get("order") for s in samples)
     asserting = _asserting(samples, valid_ids)
@@ -853,7 +711,7 @@ def _score_samples(samples: list[dict], valid_ids: set[str]) -> dict:
         return out
 
     dir_counts = Counter((s["source"], s["target"]) for s in asserting)
-    # most votes; ties broken by the more order-balanced direction, then id
+    # most votes; ties go to the more order-balanced direction, then the id
     def _balance(d):
         return min(sum(1 for s in asserting
                        if (s["source"], s["target"]) == d and s["order"] == o)
@@ -895,30 +753,21 @@ def _sample_audit(samples: list[dict]) -> list[dict]:
 
 
 def _gated(scored: dict) -> bool:
-    """v3.3: the judge's samples alone decide — agreement >= gate and a real
-    majority (strictly more samples than the reverse direction: a 3 : 3
-    split names no direction, and no tie-break invents one)."""
+    """Keep a link if agreement >= gate and
+    there is a real majority direction."""
     return (bool(scored["source"])
             and scored["agreement_score"] >= AGREEMENT_GATE
             and scored.get("majority_n", 0) > scored.get("reverse_count", 0))
 
 
 # --------------------------------------------------------------------------- #
-# Stage 11 — orchestration
+# Stage 11: main run
 # --------------------------------------------------------------------------- #
 def run_arbitration(workers: int = 64,
                     judge_models: tuple[str, ...] = CONSENSUS_JUDGES[:1]) -> dict:
-    """Stage 11 (v3.1 protocol) for ONE judge: batched triage +
-    order-balanced decision.
+    """Stage 11 for one judge: batched triage, then order-balanced decisions.
 
-    Pass 1 screens every candidate pair (TRIAGE_BATCH_SIZE pairs per call).
-    Pass 2 collects N_SAMPLES judgments per plausible pair, 3 per
-    presentation order, DECISION_BATCH_SIZE pairs per call. A pair becomes
-    an edge when its majority direction reaches AGREEMENT_GATE with strictly
-    more samples than the reverse (v3.3; no order rule). ``judge_models[0]``
-    is the judge
-    (later entries only stand in when it fails). Output and checkpoint are
-    per judge (``out/judges/<tag>/``); Stage 11c combines the judges.
+    A pair becomes a link when its majority direction passes the gate.
     """
     _configure_logging()
     t_start = time.time()
@@ -939,7 +788,7 @@ def run_arbitration(workers: int = 64,
     ckptr = _Checkpointer(judge_ckpt_name(tag))
     ckptr.load(ckpt)
 
-    # -- Pass 1: triage (batched, recall-biased) ----------------------------- #
+    # -- Pass 1: triage --
     logger.info("Pass 1 triage: %d pairs (%d resumed), %d per call",
                 len(pairs), len(ckptr.state["triage"]), TRIAGE_BATCH_SIZE)
     _run_triage_batches(pool, judge_models, pairs, nodes, ckptr)
@@ -949,12 +798,12 @@ def run_arbitration(workers: int = 64,
     dropped_ids = [p["pair_id"] for p in pairs if p["pair_id"] not in plausible_ids]
     logger.info("triage: %d plausible / %d dropped", len(plausible_ids), len(dropped_ids))
 
-    # -- Pass 2: decision (6 samples, balanced orders, batched) -------------- #
+    # -- Pass 2: decision (6 samples, balanced orders) --
     logger.info("Pass 2 decision: %d pairs x %d samples, %d pairs per call",
                 len(plausible_ids), N_SAMPLES, DECISION_BATCH_SIZE)
     _run_decision_batches(pool, judge_models, plausible_ids, by_id, nodes, ckptr)
 
-    # -- scoring -------------------------------------------------------------- #
+    # -- scoring --
     decisions: dict[str, dict] = {}
     for pid in plausible_ids:
         samples = [s for s in ckptr.state["decisions"].get(pid, {})
@@ -1050,7 +899,7 @@ def run_arbitration(workers: int = 64,
 
 
 # --------------------------------------------------------------------------- #
-# Stage 11 — judge selection per slot (v3.3, 2026-10-09)
+# Stage 11: judge selection per slot
 # --------------------------------------------------------------------------- #
 def _selection_path():
     from .common import OUT_DIR
@@ -1069,17 +918,16 @@ def _read_selection() -> dict:
 
 
 def consensus_judges() -> tuple[str, ...]:
-    """The judge chosen for every slot (``judges/selection.json``); a slot
-    without a recorded choice falls back to its first model."""
+    """The chosen judge of every slot (the
+    first model if none was recorded)."""
     chosen = {int(k): v["model"] for k, v in
               _read_selection().get("slots", {}).items()}
     return tuple(chosen.get(i, slot[0]) for i, slot in enumerate(JUDGE_SLOTS))
 
 
 def _checkpoint_complete(model: str) -> bool:
-    """True when the model's Stage-11 checkpoint already holds every triage
-    verdict and N_SAMPLES samples for every plausible pair — re-running it
-    then only re-scores (zero calls)."""
+    """True if the model's checkpoint already has every
+    verdict and sample (a re-run only re-scores)."""
     from .common import OUT_DIR
 
     cand_mtime = (OUT_DIR / "candidate_pairs.json").stat().st_mtime
@@ -1098,8 +946,7 @@ def _checkpoint_complete(model: str) -> bool:
 
 
 def _live_nim_models() -> set[str] | None:
-    """Model ids NVIDIA currently serves (None when the list is
-    unavailable — then no candidate is filtered out up front)."""
+    """Model ids that NVIDIA serves now (None if the list is not available)."""
     try:
         from dotenv import load_dotenv
         import requests
@@ -1117,9 +964,8 @@ def _live_nim_models() -> set[str] | None:
 
 
 def _probe_judge(model: str, items: list[tuple[str, dict, dict, str]]) -> dict:
-    """One representative decision batch (JUDGE_PROBE_PAIRS pairs) straight
-    to the model's router: healthy = valid JSON judging every pair within
-    JUDGE_MAX_PROBE_S; throughput = pairs per second."""
+    """Send one test batch to the model and
+    check if it is healthy and how fast it is."""
     t0 = time.time()
     try:
         value = route_chat(model, _DECISION_SYSTEM + _BATCH_RULES_DECISION,
@@ -1138,12 +984,10 @@ def _probe_judge(model: str, items: list[tuple[str, dict, dict, str]]) -> dict:
 
 
 def select_judge(slot_index: int) -> str:
-    """Choose the judge of one slot and record it in judges/selection.json.
+    """Choose the judge of one slot and save it in judges/selection.json.
 
-    The slot's first model is used as-is when its checkpoint is complete
-    (no calls). Otherwise every candidate NVIDIA still serves gets the same
-    probe batch, in parallel: the first model is kept when healthy;
-    otherwise the healthy stand-in with the best throughput is taken.
+    The first model is kept if it is healthy,
+    else the fastest healthy stand-in.
     """
     import concurrent.futures as cf
 
@@ -1199,12 +1043,11 @@ def select_judge(slot_index: int) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 11c — cross-judge consensus (v3.2, 2026-10-04)
+# Stage 11c: consensus of the judges
 # --------------------------------------------------------------------------- #
 def _judge_final(edges: list[dict], nodes: dict) -> list[dict]:
-    """Edges that survive the deterministic downstream checks: the Stage 12
-    temporal veto and Stage 14 cycle removal (Stage 13 Granger only
-    annotates, it never drops an edge)."""
+    """Links that pass the later checks: the Stage
+    12 temporal veto and the Stage 14 cycle removal."""
     from .temporal_veto import temporal_check
 
     alive = [e for e in edges
@@ -1215,8 +1058,8 @@ def _judge_final(edges: list[dict], nodes: dict) -> list[dict]:
 
 
 def _first_listed_share(run: dict, pairs: dict, valid_ids: set[str]) -> float:
-    """Share of asserting samples whose cause is the theme shown first —
-    0.5 means presentation order does not steer the direction."""
+    """Share of samples whose cause is the
+    theme shown first (0.5 = no order bias)."""
     first = total = 0
     for pid, d in run["decisions"].items():
         p = pairs[pid]
@@ -1229,13 +1072,10 @@ def _first_listed_share(run: dict, pairs: dict, valid_ids: set[str]) -> float:
 
 def _pooled_edge(pid: str, runs: dict[str, dict], pair: dict,
                  valid_ids: set[str]) -> dict:
-    """One edge from the samples of all judges that agree on its direction.
+    """Build one link from the samples of
+    all judges that agree on its direction.
 
-    Scores are pooled over every judge's samples (12 with two judges):
-    agreement = samples asserting the agreed direction / all samples, so the
-    weight moves in steps of 1/12 from 8/12 (both judges at the 4/6 gate) to
-    1. The relation is the majority type among the agreeing samples; an
-    even split goes to the less committal type.
+    The agreement is pooled over all samples of all judges.
     """
     tags = list(runs)
     src = runs[tags[0]]["decisions"][pid]["source"]
@@ -1252,8 +1092,7 @@ def _pooled_edge(pid: str, runs: dict[str, dict], pair: dict,
         n_assert += len(ass)
         hits_all += hits
         per_judge[t] = {
-            # recomputed with the commitment tie-break (runs scored before
-            # 2026-10-04 19:30 broke relation ties by sample order)
+            # recomputed with the commitment tie-break
             "relation": _majority_relation(hits),
             "agreement_score": d["agreement_score"],
             "direction_stability": d["direction_stability"],
@@ -1311,16 +1150,11 @@ def _judge_view(run: dict, pid: str) -> dict:
 
 
 def run_consensus(judges: tuple[str, ...] | None = None) -> dict:
-    """Stage 11c (v3.2): keep a link only when EVERY judge's own Stage 11
-    run gates it (v3.3 gate: agreement >= 0.55 with a majority direction)
-    in the SAME direction. ``judges`` defaults to the judges chosen per slot
-    (``judges/selection.json``).
+    """Stage 11c: keep a link only if every judge's
+    own run passes it in the same direction.
 
-    Reads ``out/judges/<tag>/arbitration_raw.json`` per judge and writes the
-    consensus edge set to ``out/arbitration_raw.json`` — the unchanged input
-    of Stages 11b/12/13/14. Disagreements are kept for audit: pairs gated
-    in opposite directions, and pairs only one judge gated (with what the
-    other judge concluded).
+    Reads out/judges/<tag>/arbitration_raw.json
+    for each judge and writes the consensus links.
     """
     _configure_logging()
     t_start = time.time()
@@ -1420,17 +1254,10 @@ def run_consensus(judges: tuple[str, ...] | None = None) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 11b — direction-dispute re-arbitration (Phase A, 2026-08-30)
+# Stage 11b: direction disputes (only for the old protocol)
 # --------------------------------------------------------------------------- #
 def _collect_direction_flips(arb: dict) -> list[dict]:
-    """Cross-model drops that are direction flips, not existence disagreements.
-
-    A flip = a shortlisted pair that gptoss answered with a valid relation in
-    the OPPOSITE direction of the primary model's shortlist assertion. Such a
-    link is believed by both models — only its direction is disputed — so it is
-    recoverable evidence. gptoss NONE answers and infra failures are not
-    flips (those are genuine disagreements / no verdicts).
-    """
+    """Find pairs where two models agree on a link but not on its direction."""
     final = {(e["source"], e["target"]) for e in arb.get("edges", [])}
     flips = []
     for s in arb.get("shortlist", []):
@@ -1459,14 +1286,10 @@ def _collect_direction_flips(arb: dict) -> list[dict]:
 
 
 def run_rearbitration(workers: int = 32) -> dict:
-    """Stage 11b: recover temporally-winnable direction disputes (one call each).
+    """Stage 11b: settle direction disputes with one fresh call each.
 
-    Acceptance rule (user-directed 2026-08-30): a flipped pair is recovered iff
-    ONE fresh ``deepseekv4`` call (the primary model, which owns relation
-    types per spec) asserts a non-NONE relation in the gptoss direction. The
-    strict Stage 12 temporal rule (``year_min`` margin 0) pre-filters which
-    flips are even worth a call — temporally-dead flips are logged with zero
-    LLM spend. Never mutates ``arbitration_raw.json``; emits its own artifact.
+    Retired under the order-balanced protocol;
+    then it only writes an empty report.
     """
     _configure_logging()
     t_start = time.time()
@@ -1474,10 +1297,7 @@ def run_rearbitration(workers: int = 32) -> dict:
 
     arb = read_json("arbitration_raw.json")
     if arb.get("params", {}).get("protocol") in (PROTOCOL, CONSENSUS_PROTOCOL):
-        # v3.1: retired. Stage 11b recovered a disputed link from ONE fresh
-        # call in AB order — exactly the single-order evidence the balanced
-        # protocol rejects. Direction disputes are now settled by the six
-        # order-balanced samples of the single judge.
+        # retired under the balanced protocol: write an empty report and stop
         payload = {
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "pipeline_version": PIPELINE_VERSION,
@@ -1498,7 +1318,7 @@ def run_rearbitration(workers: int = 32) -> dict:
                 "(of %d shortlist, %d edges)", len(flips),
                 len(arb.get("shortlist", [])), len(arb.get("edges", [])))
 
-    # -- temporal pre-filter (strict Stage 12 rule, margin 0) ---------------- #
+    # -- temporal pre-filter (strict Stage 12 rule) --
     winnable, dead = [], []
     for f in flips:
         gs, gt = nodes.get(f["gptoss"]["source"]), nodes.get(f["gptoss"]["target"])
@@ -1515,7 +1335,7 @@ def run_rearbitration(workers: int = 32) -> dict:
     logger.info("temporal pre-filter: %d winnable / %d dead (strict year_min rule)",
                 len(winnable), len(dead))
 
-    # -- one deepseekv4 call per winnable flip (checkpoint-resumable) --------- #
+    # -- one deepseekv4 call per winnable flip (resumable) --
     pool = llm_pool()
     api = llm_api()
     primary_model = api.deepseekv4
@@ -1537,9 +1357,7 @@ def run_rearbitration(workers: int = 32) -> dict:
                 return f
             a, b = nodes[f["primary"]["source"]], nodes[f["primary"]["target"]]
             try:
-                # Same evidence prompt as Pass 2 (full block + rubric), AB
-                # order, no direction hint, no temporal hint — an unbiased
-                # re-ask of the disputed pair.
+                # same prompt as Pass 2, AB order, no hints
                 res = _decision_task(pool, primary_model, a, b, "AB")
             except Exception as exc:  # noqa: BLE001 — logged, not recovered
                 res = {"order": "AB", "ok": False,
@@ -1552,7 +1370,7 @@ def run_rearbitration(workers: int = 32) -> dict:
         pool.run_tasks(tasks, desc="rearbitrate")
         ckptr.flush()
 
-    # -- verdicts ------------------------------------------------------------- #
+    # -- verdicts --
     recovered = []
     for f in flips:
         if f.get("outcome") == "temporal_dead":
@@ -1565,9 +1383,8 @@ def run_rearbitration(workers: int = 32) -> dict:
             f["outcome"] = "error"
         elif rel in RELATION_TYPES and same_dir:
             f["outcome"] = "recovered"
-            # Single fresh sample: assert_rate 1.0, direction 1.0 — honest only
-            # because `n_samples: 1` marks the provenance and the Stage 14
-            # tier rule forces these edges to `weak` regardless.
+            # a single fresh sample, marked by n_samples:
+            # 1; Stage 14 makes these links weak
             recovered.append({
                 "pair_id": f["pair_id"],
                 "source": f["gptoss"]["source"],
@@ -1640,7 +1457,7 @@ def run_rearbitration(workers: int = 32) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 14 — DAG enforcement + edge-strength tiers
+# Stage 14: remove cycles and add strength tiers
 # --------------------------------------------------------------------------- #
 def _acyclic(edges: list[dict]) -> tuple[list[dict], list[dict]]:
     """Greedily keep edges (highest agreement_score first) that form no cycle."""
@@ -1676,15 +1493,8 @@ def _acyclic(edges: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def _edge_strength(e: dict) -> str:
-    """Tiered edge-strength label from already-persisted mechanical signals.
-
-    strong   — unanimous multi-sample arbitration (agreement 1.0, direction
-               1.0, n_samples >= 3), or Granger-corroborated (p < 0.05).
-    standard — direction-stable multi-sample edges without any dispute flag.
-    weak     — everything else: single-sample edges (all Stage 11b recoveries,
-               forced here regardless of their scores — the direction was
-               genuinely disputed), and direction-unstable edges.
-    """
+    """Strength tier of a link (strong,
+    standard or weak) from the stored signals."""
     n = e.get("n_samples", 0)
     if e.get("corroborated"):
         return "strong"
@@ -1698,21 +1508,8 @@ def _edge_strength(e: dict) -> str:
 
 
 def _timeline(src: dict | None, tgt: dict | None) -> dict:
-    """Decade-timeline relation of a link's two themes (from the nodes'
-    ``decades`` / ``decade_counts`` member histograms).
-
-    shared_decades      decades in which BOTH themes have member documents
-                        (where the linked events co-occur in the corpus)
-    decade_overlap      histogram intersection of the two normalized decade
-                        profiles, 0 (disjoint eras) .. 1 (identical
-                        timelines)
-    co_peak_decades     the (up to 3) shared decades where both themes are
-                        most strongly documented together — highest
-                        min(share_source, share_target), in time order
-    *_peak_decade       each theme's most-documented decade
-    peak_lag_years      target peak - source peak (> 0: the effect theme
-                        peaks later)
-    """
+    """Decade timeline of the two themes of
+    a link (shared decades, overlap, order)."""
     def hist(n):
         return {d: c for d, c in zip((n or {}).get("decades") or [],
                                      (n or {}).get("decade_counts") or [])
@@ -1741,8 +1538,7 @@ def _timeline(src: dict | None, tgt: dict | None) -> dict:
 
 def run_dag() -> dict:
     _configure_logging()
-    # Input chain: granger_report.json (Stage 13) carries the fully annotated
-    # edges; fall back for out-of-band runs is documented in the orchestrator.
+    # input: granger_report.json from Stage 13 has the fully annotated links
     src = read_json("granger_report.json")
     edges = src["edges"]
 
@@ -1773,7 +1569,7 @@ def run_dag() -> dict:
             "granger_p": e.get("granger_p"),
             "corroborated": bool(e.get("corroborated", False)),
             "edge_strength": _edge_strength(e),
-            # decade timeline of the two themes (2026-10-04)
+            # decade timeline of the two themes
             **_timeline(nodes.get(e["source"]), nodes.get(e["target"])),
         })
 

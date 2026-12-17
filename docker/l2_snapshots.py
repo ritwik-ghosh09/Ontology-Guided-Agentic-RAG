@@ -1,30 +1,11 @@
-"""The Layer-2 index as GitHub release files, restored in minutes.
+"""Ship the Layer-2 index as GitHub release files.
 
-Embedding the corpus for Layer 2 (chunks_raw, chunks_ctx) takes about four
-hours on the FAU gateway. Instead, the collections of the evaluation runs are
-published as Qdrant snapshots, zstd-compressed and cut into parts below
-GitHub's 2 GiB limit per release file:
+The Qdrant snapshots of chunks_raw and chunks_ctx are
+zstd-compressed and split into parts below GitHub's 2 GiB limit.
+config/l2_snapshots.json lists the parts and their SHA-256.
 
-  <collection>.snapshot.zst.<NN>
-
-config/l2_snapshots.json (the manifest) lists the release, the parts and a
-SHA-256 for every part and for each whole snapshot.
-
-  python docker/l2_snapshots.py make --tag l2-index-v1 [--out dist/l2-index-v1]
-      maintainer: snapshot the collections of L2_QDRANT_URL (default
-      http://127.0.0.1:6343), compress, split and write the manifest; then
-      upload the parts to the GitHub release <tag>
-  python docker/l2_snapshots.py restore [--url URL] [collection ...]
-      download (resumable), verify, decompress and restore into URL; this is
-      what docker/build_layer2.py does on first start
-
-A restored collection is identical to the original: on 2026-12-17, the
-restored chunks_raw returned the same top-10 ids and scores as the original
-in 16 of 16 dense (MaxSim) and BM25 searches, with zero score difference.
-
-Disk: the parts and one decompressed snapshot are kept in the work directory
-(L2_SNAPSHOT_DIR, default <CHAT_STATE_DIR>/l2_snapshots) until the collection
-is restored; peak about 12 GB beyond the final index for chunks_ctx.
+make: create the files from a running Qdrant. restore: download,
+check and upload them (used by docker/build_layer2.py).
 """
 
 from __future__ import annotations
@@ -83,9 +64,8 @@ def _headers(api_key: str | None) -> dict:
 
 
 def exact_points(url: str, name: str, api_key: str | None = None) -> int:
-    """Exact point count. The collection info's points_count is approximate:
-    it can include overwritten point versions (chunks_ctx reported 474,044
-    for 471,594 points)."""
+    """Exact point count (the points_count of
+    the collection info is only approximate)."""
     import httpx
 
     r = httpx.post(f"{url}/collections/{name}/points/count",
@@ -98,8 +78,7 @@ def exact_points(url: str, name: str, api_key: str | None = None) -> int:
 # maintainer: snapshot -> compressed parts + manifest
 # --------------------------------------------------------------------------- #
 class _PartWriter:
-    """File-like sink that cuts a byte stream into numbered part files and
-    hashes each part."""
+    """Write a byte stream into numbered part files and hash each part."""
 
     def __init__(self, out: Path, prefix: str, part_bytes: int):
         self.out, self.prefix, self.limit = out, prefix, part_bytes

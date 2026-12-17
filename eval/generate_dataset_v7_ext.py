@@ -1,65 +1,9 @@
-"""Extend the v7 graph-traversal set: ``eval/eval_v7_ext`` (Evaluation.md,
-Part V7, user directives of 2026-11-07).
+"""Extend the v7 graph traversal set (eval_v7_ext).
 
-The v4.3 loader, packets and deterministic checks of
-``generate_dataset_v7.py`` are reused; this module adds:
-
-1. **Event anchors.** A slot names one event (or concept) and several anchor
-   term groups that belong to it. Every evidence chunk carries at least
-   ``CHUNK_ANCHORS`` groups, each document's evidence at least
-   ``DOC_ANCHORS``, and the two documents share at least ``SHARED_ANCHORS``
-   of them, so the event connects the passages (rules 1 and 6 together,
-   user 2026-11-08: a link is crossed only between documents that carry
-   three anchors of one event). No gold chunk reaches ``MAX_CHUNK_CHARS``.
-2. **Volume-specific evidence.** Every step lists the constraint term groups
-   the question states (events, actors, places, objects, never bare years).
-   The step's gold chunks carry them; no other chunk of the corpus, the other
-   volumes of the same work included, carries them all.
-3. **Gold answers under the Generator's own prompt.** ``--prompt`` renders
-   per item the Generator's system and user prompt over the gold chunks
-   (reasoning context; sub-questions = the decomposition steps) plus the test
-   runs' 4–8-sentence instruction (``run_v7.CONCISE_INSTRUCTION``). The
-   author answers under it with [n] citations and lists 3–6 key points.
-4. **Uniqueness.** Part of 2: a competitor anywhere in the corpus fails the
-   item.
-5. **Reachability.** The live v4.3 walk replayed offline from the step
-   document's parent puts its sub-theme into the Reflector's pool
-   (``CHILD_REFLECT_POOL``) and the document into the sub-theme's Stage-5
-   shortlist (``FILE_SCORE_SLOTS``). The sub-theme's definition must fit the
-   step question: rank among all sub-themes and among its siblings.
-6. **Link traversal.** Cross-link items use only strong parent links
-   (agreement in the strong band, not two clusters of one newspaper). The
-   first step reads the link's source side, the second its later target
-   side. The question names the source side's work or event and reaches the
-   target side only through the event (it names neither the target work's
-   title nor its author), and a walk seeded at the source ALONE, walked in
-   the link's direction, must carry the target's sub-theme into the pool
-   and the target document into its shortlist.
-
-Sibling items (``mode: "single-hop"``, user 2026-11-08: the 17 link items
-that passed are complemented by single-hop items) join two sub-themes of
-ONE parent under rules 1–5: one event anchors both documents (two
-different works; newspaper issues count as different), and the walk seeded
-at the parent must reach both sub-themes and both documents.
-
-``--events`` lists, per strong link, chunk pairs (source side → later target
-side, both under ``MAX_CHUNK_CHARS``) that share at least ``DOC_ANCHORS``
-rare proper-noun terms: the candidate events; ``--sibling-events`` does the
-same per parent for pairs from two of its sub-themes.
-
-State: one folder per slot, ``eval/_v7ext_parts/<slot_id>/`` with
-``slot.json`` (written by the author), ``contexts.json`` (--ground),
-``item.json`` (author), ``prompt.json`` (--prompt) and ``check.json``
-(--check; --emit refuses an item changed since its last check).
-
-Usage (repo root):
-  .venv/bin/python eval/generate_dataset_v7_ext.py --mine     # strong links + pairs → eval/_v7ext_review/candidates.md
-  .venv/bin/python eval/generate_dataset_v7_ext.py --events   # candidate events per strong link → eval/_v7ext_review/events_*.md
-  .venv/bin/python eval/generate_dataset_v7_ext.py --sibling-events  # ... per parent's sibling pairs → events_sib_*.md
-  .venv/bin/python eval/generate_dataset_v7_ext.py --ground [--only <slot> …]  # multi-anchor packets
-  .venv/bin/python eval/generate_dataset_v7_ext.py --prompt [--only …]  # Generator prompts over the gold chunks
-  .venv/bin/python eval/generate_dataset_v7_ext.py --check [--only …]   # all checks
-  .venv/bin/python eval/generate_dataset_v7_ext.py --emit     # eval/eval_v7_ext.csv + .jsonl + report
+Builds event-anchored items over strong ontology links and sibling
+sub-themes. Stages: --mine and --events find candidate chunk pairs,
+--ground finds the anchor chunks, --prompt renders the Generator prompt
+over the gold chunks, --check runs all checks and --emit writes the set.
 """
 
 from __future__ import annotations
@@ -92,8 +36,8 @@ from generate_dataset_v7 import Onto4, _doc, _node_line, _term_rx, _year  # noqa
 
 REVIEW_DIR = EVAL_DIR / "_v7ext_review"
 CANDIDATES_JSON = EVAL_DIR / "_v7ext_candidates.json"
-# one folder per slot (slot / contexts / item / prompt / check .json), so
-# slots can be authored in parallel without sharing a state file
+# one folder per slot, so slots can be written
+# in parallel without a shared state file
 PARTS_DIR = EVAL_DIR / "_v7ext_parts"
 OUT_CSV, OUT_JSONL = EVAL_DIR / "eval_v7_ext.csv", EVAL_DIR / "eval_v7_ext.jsonl"
 REPORT_JSON = EVAL_DIR / "_v7ext_build_report.json"
@@ -103,26 +47,25 @@ CORPUS_DIR = REPO_ROOT / "dta_corpus"
 CHUNK_ANCHORS = 2        # anchor groups every evidence chunk carries
 DOC_ANCHORS = 3          # ... each document's evidence carries
 SHARED_ANCHORS = 3       # ... both documents' evidence carries
-MAX_CHUNK_CHARS = 18000  # no gold chunk this long (user, 2026-11-08)
+MAX_CHUNK_CHARS = 18000  # no gold chunk may be longer than this
 MIN_CONSTRAINTS = 2      # constraint groups per step
 COOCCUR_CHARS = 2000     # a competitor carries all constraint groups within this span
 DEF_RANK_MAX = 25        # step question vs all 191 sub-theme definitions
 SIB_RANK_MAX = 2         # ... and vs the sibling sub-themes
-VEC_RANK_MAX = 10        # anchor side: the parent's vector-nomination rank (VECTOR_NOMINATION_K)
+VEC_RANK_MAX = 10        # parent's rank in the vector nomination
 SENTENCES = (4, 8)       # run_v7.CONCISE_INSTRUCTION
 KEY_POINTS = (3, 6)
 KEY_POINT_CHARS = 220
-# a live run fills the Generator's 20 slots: the gold chunks share its
-# evidence budget with chunks of the median run length (gpt-oss v7 runs:
-# 47,088 chars over 20 chunks)
+# a live run fills the Generator's 20 slots, so the gold
+# chunks share the budget with chunks of median length
 GEN_FILL_CHARS = 2350
 EVENT_DF_MAX = 120       # --events: a term in more corpus files is no anchor
-EVENT_CHUNK_DF = 50      # --events: ... or in more of the link's chunks (mastheads, formulas)
+EVENT_CHUNK_DF = 50      # or in more of the link's chunks
 EVENT_PAIRS = 60         # --events: chunk pairs listed per link
 TERM_DF_JSON = EVAL_DIR / "_v7ext_term_df.json"
-CHECK_SLOTS = 3          # concurrent --check runs machine-wide (each ~6 GB: jina-v3)
+CHECK_SLOTS = 3          # --check runs at once (about 6 GB each)
 CHUNK_MIN_CHARS = v7.CHUNK_MIN_CHARS
-# the v6 layout without draft_lane (no authoring lane in the data, as in v7)
+# the v6 layout without draft_lane
 FIELDS_EXT = [f for f in FIELDS if f != "draft_lane"] + [
     "gold_answer_cited", "gold_key_points", "anchor_event", "anchor_terms",
     "traversal_link"]
@@ -147,16 +90,16 @@ def _put(sid: str, name: str, obj) -> None:
 
 
 def _fingerprint(sid: str) -> str:
-    """What --check saw: slot, contexts, item and prompt; --emit refuses an
-    item edited after its last check."""
+    """Fingerprint of what --check saw; --emit refuses
+    an item that was edited after its last check."""
     blob = json.dumps([_get(sid, n) for n in ("slot", "contexts", "item", "prompt")],
                       ensure_ascii=False, sort_keys=True)
     return hashlib.md5(blob.encode()).hexdigest()
 
 
 def _groups(terms: list) -> list[list[str]]:
-    """Anchor / constraint groups: a string is a group of one; a list holds
-    alternatives (spellings, synonyms) of one group."""
+    """Anchor and constraint groups: a string is a
+    group of one, a list holds alternative spellings."""
     return [[t] if isinstance(t, str) else [x for x in t if x] for t in terms or []]
 
 
@@ -169,8 +112,7 @@ def _hit_groups(text: str, rxs: list[re.Pattern]) -> list[int]:
 
 
 def _fold_text(s: str) -> str:
-    """``_fold`` plus long s; lower() first and str.replace instead of
-    translate (30× faster on the 1.9 GB corpus scan, same result)."""
+    """Like _fold, plus long s; faster on the big corpus scan."""
     s = s or ""
     if "ẞ" in s:
         return _fold(s).replace("ſ", "s")
@@ -179,8 +121,8 @@ def _fold_text(s: str) -> str:
 
 
 def _variants(term: str) -> set[str]:
-    """Folded substrings a file must contain if ``_term_rx`` matches the term
-    in it (umlauts as 'ae' or bare vowel): the corpus scan's prefilter."""
+    """Folded substrings a file must contain if _term_rx
+    matches the term (prefilter for the corpus scan)."""
     f = _fold_text(term.strip())
     return {f, f.replace("ae", "a").replace("oe", "o").replace("ue", "u")}
 
@@ -193,7 +135,7 @@ def _corpus_files() -> tuple[str, ...]:
 
 @lru_cache(maxsize=None)
 def _series_files(fp: str) -> tuple[str, ...]:
-    """The other volumes / issues of fp's work (``v6._series`` key)."""
+    """The other volumes or issues of the same work."""
     key = v6._series(fp)
     top_sub = fp.split("/")[1:3]
     return tuple(f for f in _corpus_files()
@@ -206,8 +148,8 @@ def _chunk(cid: str):
 
 
 def _same_source(e: dict) -> bool:
-    """A link between two clusters of one newspaper (its rationale says so),
-    not a link between two subjects."""
+    """True for a link between two clusters of
+    one newspaper (not between two subjects)."""
     return bool(re.search(r"\bsame\b.*\bnewspaper\b",
                           e.get("generator_rationale") or "", re.I))
 
@@ -218,18 +160,17 @@ def _strong_band(onto: Onto4) -> float:
 
 
 def _walk_direction(e: dict) -> str:
-    """The intent under which the live walk crosses the link forward:
-    RELATES_TO only under none / effects, causal links forward for effects."""
+    """The intent under which the live walk crosses the link forward."""
     return "none" if e["relation"] == "RELATES_TO" else "effects"
 
 
 # --------------------------------------------------------------------------- #
-# Stage 1 — candidates (--mine)
+# Stage 1: candidates (--mine)
 # --------------------------------------------------------------------------- #
 def _entity_bridges(idx: dict, files_a: list[str], files_b: list[str],
                     k: int = 10) -> list[dict]:
-    """Gazetteer entities (events, works, persons) mentioned in member
-    documents of both sub-themes: candidate events for item 1."""
+    """Gazetteer entities mentioned in documents
+    of both sub-themes: candidate events."""
     fa, fb = set(files_a), set(files_b)
     out = []
     for key, e in idx["entities"].items():
@@ -336,14 +277,13 @@ def _candidates_md(onto: Onto4, band: float, links: list, single: list) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 1b — candidate events per strong link (--events)
+# Stage 1b: candidate events per strong link (--events)
 # --------------------------------------------------------------------------- #
 _NAME_RX = re.compile(r"(?<![\wÄÖÜäöüß])[A-ZÄÖÜ][\wäöüßſ]{3,}")
 
 
 def _names(text: str) -> dict[str, str]:
-    """Folded capitalised words (proper nouns and nouns) of a text → the
-    first spelling met."""
+    """Capitalised words of a text (folded) -> the first spelling found."""
     out: dict[str, str] = {}
     for m in _NAME_RX.finditer(text):
         out.setdefault(_fold_text(m.group(0)), m.group(0))
@@ -363,8 +303,8 @@ def _term_df() -> dict[str, int]:
 
 
 def _side_chunks(onto: Onto4, parent: str, df: dict[str, int], n_files: int):
-    """Usable chunks of a parent's sub-theme documents: (chunk id, child,
-    year, {rare term: idf}, spellings)."""
+    """Usable chunks of a parent's sub-theme documents:
+    (chunk id, child, year, {rare term: idf}, spellings)."""
     from math import log
     from topics_v6 import listlike
 
@@ -384,18 +324,15 @@ def _side_chunks(onto: Onto4, parent: str, df: dict[str, int], n_files: int):
 
 
 def _other_work(fa: str, fb: str) -> bool:
-    """Two documents of different works; issues of one newspaper count as
-    different (each reports its own day), volumes of one book do not."""
+    """True for two documents of different works (newspaper
+    issues count as different, book volumes do not)."""
     return v6._series(fa) != v6._series(fb) or all(
         f.split("/")[1] == "Zeitung" for f in (fa, fb))
 
 
 def _event_pairs(src: list, tgt: list, sibling: bool = False):
-    """(score, i, j) chunk pairs src[i] × tgt[j] of other works (newspaper
-    issues count as other works) that share ≥ DOC_ANCHORS rare words,
-    best first, plus the words' chunk counts. Link pairs keep the target's
-    year ≥ the source's; sibling pairs (src is tgt) join two different
-    sub-themes, each pair once."""
+    """Chunk pairs of different works that share
+    at least DOC_ANCHORS rare words, best first."""
     cdf = collections.Counter(t for side in ((src,) if sibling else (src, tgt))
                               for x in side for t in x[3])
     inv: dict[str, list[int]] = collections.defaultdict(list)
@@ -452,13 +389,8 @@ def _events_md(head: list[str], src: list, tgt: list, pairs: list, cdf,
 
 
 def events() -> None:
-    """Per strong link: chunk pairs (source side → target side of the same
-    or a later year, other works or newspaper issues, both under
-    MAX_CHUNK_CHARS) that share at least DOC_ANCHORS rare capitalised words
-    (in at most EVENT_DF_MAX corpus files and EVENT_CHUNK_DF of the link's
-    chunks), ranked by the summed idf of the shared words; at most two pairs
-    per document pair. The author reads them for events that connect the
-    passages and turns the shared words into anchor groups."""
+    """Per strong link: chunk pairs from both sides that
+    share rare capitalised words (candidate events)."""
     onto = Onto4()
     band = _strong_band(onto)
     df = _term_df()
@@ -482,11 +414,8 @@ def events() -> None:
 
 
 def sibling_events() -> None:
-    """Single-hop candidates (user, 2026-11-08: part of the set joins two
-    sibling sub-themes of one parent): per parent with ≥ 2 sub-themes, chunk
-    pairs from two different sub-themes under the --events rules (no year
-    order). Writes events_sib_<parent>.md and the per-parent counts to
-    events_sib_index.md."""
+    """Single-hop candidates: chunk pairs from
+    two sibling sub-themes of one parent."""
     onto = Onto4()
     df = _term_df()
     n_files = len(_corpus_files())
@@ -518,13 +447,12 @@ def sibling_events() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 2 — multi-anchor grounding (--ground)
+# Stage 2: grounding with several anchors (--ground)
 # --------------------------------------------------------------------------- #
 def _anchor_chunks(fp: str, rxs: list[re.Pattern], min_a: int
                    ) -> list[tuple[int, list[int], str, str]]:
-    """(chunk index, anchor groups hit, summary, text) of fp's chunks under
-    ``MAX_CHUNK_CHARS`` that carry at least ``min_a`` groups, most groups
-    first."""
+    """Chunks of fp under MAX_CHUNK_CHARS that
+    hit at least min_a anchor groups, most first."""
     out = []
     for ch in _doc(fp).chunks:
         if not CHUNK_MIN_CHARS <= len(ch.text) < MAX_CHUNK_CHARS:
@@ -549,12 +477,8 @@ def _volume_lines(fp: str, rxs: list[re.Pattern], min_a: int) -> list[str]:
 
 
 def ground(only: list[str] | None = None) -> None:
-    """Per slot (``<parts>/<slot>/slot.json``): the member documents' chunks
-    under MAX_CHUNK_CHARS that carry at least CHUNK_ANCHORS of the event's
-    anchor groups (most groups first; documents whose chunks carry fewer
-    than DOC_ANCHORS groups are left out) and the spread over the other volumes; once the slot lists
-    its ``chunks``, the packet shows the picks and ``--ground`` stores them
-    as the slot's contexts (v7 layout)."""
+    """Per slot: find the member chunks that
+    carry enough of the event's anchor groups."""
     onto = Onto4()
     sids = _sids(only)
     REVIEW_DIR.mkdir(exist_ok=True)
@@ -620,12 +544,12 @@ def ground(only: list[str] | None = None) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 3 — the Generator's prompt over the gold chunks (--prompt)
+# Stage 3: the Generator prompt over the gold chunks (--prompt)
 # --------------------------------------------------------------------------- #
 @lru_cache(maxsize=None)
 def _snapshot():
-    """The v4.3 graph as the live GraphStore holds it, from the build
-    artifacts (nodes, causal links, RELATES_TO)."""
+    """The v4.3 graph as the live GraphStore
+    holds it, built from the artifacts."""
     from agents.graph_walk import RELATED_REL, GraphSnapshot
 
     nodes = {}
@@ -661,8 +585,7 @@ def _snapshot():
 
 @lru_cache(maxsize=None)
 def _generator():
-    """The pipeline's Generator methods (prompt assembly, excerpts) without
-    building the pipeline."""
+    """The pipeline's Generator methods without building the whole pipeline."""
     from agents.orchestrator import AgenticPipeline
 
     class _Gen(AgenticPipeline):
@@ -679,10 +602,8 @@ def _topics_of(fp: str) -> list[str]:
 
 
 def render_prompt(item: dict, ctxs: list[dict]) -> dict:
-    """The Generator's system + user prompt over the item's gold chunks, as
-    the test runs build it (graph context on, ``CONCISE_INSTRUCTION``
-    appended). Sub-questions = the steps that read a document; a chunk
-    belongs to the first step that quotes it."""
+    """Build the Generator's system and user prompt
+    over the item's gold chunks, as the test runs do."""
     from agents.graph_retriever_agent import GraphRetrieverAgent
     from agents.reasoning_context import build_reasoning_context
     from run_v7 import CONCISE_INSTRUCTION
@@ -712,8 +633,7 @@ def render_prompt(item: dict, ctxs: list[dict]) -> dict:
                 "topics": _topics_of(c["file"]), "todo_index": ti, "_cid": cid})
     gen = _generator()
     query = d["question"].strip()
-    # a live run fills the Generator's slots with other chunks too: the gold
-    # chunks share the evidence budget with filler of the median run length
+    # add filler chunks of median length, like the other chunks of a live run
     filler = [{"text_chunk": "x" * GEN_FILL_CHARS}] * max(
         0, gen._BEST_CHUNKS_K - len(chunks))
     shown = dict(zip((c["_cid"] for c in chunks),
@@ -744,7 +664,7 @@ def prompt(only: list[str] | None = None) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 4 — checks (--check)
+# Stage 4: checks (--check)
 # --------------------------------------------------------------------------- #
 CITE_RX = re.compile(r"\[(\d+)\]")
 _ABBREV = re.compile(r"(?:\b(?:z|d|u|v|bzw|ca|Dr|S|Nr|vgl|St|Bd|Jh|Chr|geb|gest|"
@@ -768,10 +688,8 @@ def sentences(a: str) -> list[str]:
 
 
 def answer_problems(item: dict, prompt_rec: dict | None) -> list[str]:
-    """Item 3: the gold answer follows the Generator prompt — 4–8 sentences,
-    [n] citations into the prompt's numbering on (nearly) every sentence,
-    every gold chunk cited, 3–6 short key points with citations; every quote
-    lies in the excerpt the Generator sees."""
+    """Check the gold answer: 4-8 sentences, [n]
+    citations, every gold chunk cited, 3-6 key points."""
     errs = []
     if not prompt_rec:
         return ["no Generator prompt rendered (run --prompt)"]
@@ -808,9 +726,8 @@ def answer_problems(item: dict, prompt_rec: dict | None) -> list[str]:
 
 
 def anchor_problems(s: dict, ctxs: list[dict]) -> list[str]:
-    """Items 1 + 6: every evidence chunk stays under MAX_CHUNK_CHARS and
-    carries ≥ CHUNK_ANCHORS groups, each document's evidence ≥ DOC_ANCHORS,
-    and the two documents' evidence shares ≥ SHARED_ANCHORS groups."""
+    """Check the anchors: chunk size, anchor groups
+    per chunk and document, and shared groups."""
     groups = _groups(s["anchor_terms"])
     rxs = _group_rxs(groups)
     errs, per_doc = [], collections.defaultdict(set)
@@ -845,9 +762,8 @@ def _step_constraints(item: dict) -> list[tuple[int, list[list[str]]]]:
 
 
 def constraint_problems(item: dict, ctxs: list[dict]) -> list[str]:
-    """Item 2 (form): ≥ 2 constraint groups per document step, no bare
-    years, each stated in the question (a hidden bridge excepted) and found
-    in the step's gold chunks."""
+    """Check the constraints: at least 2 groups per document
+    step, no bare years, all found in the gold chunks."""
     errs = []
     d = normalize_draft(json.loads(json.dumps(item)))
     qf = _fold_text(d["question"])
@@ -873,8 +789,7 @@ def constraint_problems(item: dict, ctxs: list[dict]) -> list[str]:
 
 
 def _cooccur(text: str, rxs: list[re.Pattern], span: int = COOCCUR_CHARS) -> bool:
-    """All groups match within one window of ``span`` characters (a chunk
-    of 100k+ characters carries unrelated terms far apart)."""
+    """True if all groups match inside one window of span characters."""
     hits = [[m.start() for m in rx.finditer(text)] for rx in rxs]
     if not all(hits):
         return False
@@ -883,12 +798,8 @@ def _cooccur(text: str, rxs: list[re.Pattern], span: int = COOCCUR_CHARS) -> boo
 
 
 def uniqueness_scan(items: dict, ctxs: dict) -> dict[tuple[str, int], list[str]]:
-    """Items 2 + 4: for every document step, the chunks of the WHOLE corpus
-    (other volumes and issues included) that carry all its constraint groups
-    within ``COOCCUR_CHARS`` (tables of contents and registers do not count)
-    and are not the step's own gold chunks. One pass over the corpus: a
-    folded-substring prefilter per file, then the exact term patterns per
-    chunk."""
+    """For every document step, find other corpus chunks that
+    also match all its constraints (the item must be unique)."""
     jobs = []
     for sid, it in items.items():
         d = normalize_draft(json.loads(json.dumps(it)))
@@ -934,8 +845,7 @@ def _text_matching(texts: list[str]):
 
 
 def _replay(question: str, seeds: list[str], direction: str):
-    """The live v4.3 walk for one sub-question, offline: (node masses,
-    cos(question, file Description) per file, parent vector scores)."""
+    """Replay the live v4.3 walk for one sub-question offline."""
     from agents.graph_retriever_agent import concept_scores
     from agents.graph_walk import (GraphWalker, child_file_relevance,
                                    parent_file_relevance, query_file_cosines)
@@ -957,12 +867,8 @@ def _rank(scores: dict[str, float], key: str, pool) -> int | None:
 
 
 def reach_diagnostics(onto: Onto4, s: dict, item: dict, ctxs: list[dict]) -> tuple[list[str], list[dict]]:
-    """Items 5 + 6, per document step: the sub-theme's definition rank (all
-    sub-themes, siblings), the walk replay from the step's seed (its own
-    parent; for a link's target step the link's SOURCE alone): the
-    sub-theme's mass rank among all sub-themes (pool = CHILD_REFLECT_POOL)
-    and the document's rank in its sub-theme by cos(question, Description)
-    (shortlist = FILE_SCORE_SLOTS); the parent's vector-nomination rank."""
+    """Per document step: rank of the sub-theme by
+    definition and by walk mass from the step's seed."""
     from agents.graph_retriever_agent import CHILD_REFLECT_POOL, FILE_SCORE_SLOTS
 
     d = normalize_draft(json.loads(json.dumps(item)))
@@ -1021,8 +927,7 @@ def reach_diagnostics(onto: Onto4, s: dict, item: dict, ctxs: list[dict]) -> tup
 
 
 def _named_target(question: str, ctx: dict) -> list[str]:
-    """Item 6: the target side is reached through the event, so the question
-    names neither the target work's title (its main part) nor its author."""
+    """The question must not name the target work's title or author."""
     errs = []
     short = re.split(r"\s+[–—-]\s+|:\s|\.\s|,\s|\s\(", ctx["title"] or "")[0]
     if len(short) >= 6 and _fold_text(short) in _fold_text(question):
@@ -1035,11 +940,10 @@ def _named_target(question: str, ctx: dict) -> list[str]:
 
 def item_problems(onto: Onto4, s: dict, ctxs: list[dict], item: dict,
                   prompt_rec: dict | None) -> tuple[list[str], dict]:
-    """All checks of one item (the uniqueness scan runs corpus-wide in
-    ``check``)."""
+    """All checks of one item (the uniqueness scan runs in check)."""
     base = dict(item, answer=strip_cites(item.get("answer") or ""))
     errs = [e for e in v7.item_problems(onto, s, ctxs, base)
-            if not e.startswith("Antwort zu lang")]      # 4–8 sentences rule instead
+            if not e.startswith("Antwort zu lang")]      # 4-8 sentence rule instead
     if s["mode"] == "link":
         e = onto.link_between(*s["parents"])
         if e is None or e["source"] != s["parents"][0]:
@@ -1080,8 +984,8 @@ def _load(only: list[str] | None = None) -> tuple[Onto4, dict, dict, dict]:
 
 @contextlib.contextmanager
 def _check_slot():
-    """One of CHECK_SLOTS machine-wide slots: the checks of parallel authors
-    queue instead of exhausting the memory."""
+    """One of the CHECK_SLOTS machine-wide slots,
+    so parallel checks do not run out of memory."""
     import fcntl
     import time
 
@@ -1135,7 +1039,7 @@ def _check(only: list[str] | None = None) -> bool:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 5 — emission (--emit)
+# Stage 5: emit (--emit)
 # --------------------------------------------------------------------------- #
 def emit() -> None:
     onto, slots, ctxs, items = _load()

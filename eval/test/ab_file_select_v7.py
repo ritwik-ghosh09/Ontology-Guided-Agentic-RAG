@@ -1,36 +1,5 @@
-"""Stage-5 pick cap on eval_v7 (user request 2026-11-04): does a cap of 2
-documents per kept sub-theme (FILE_SELECT_MAX = 2, the value until
-2026-10-18) give a better document prior than the live 6?
-
-Truncating the stored v7 runs' picks to the Reflector's first 2 offline
-raised prior precision by +0.03 to +0.14 at unchanged recall on all three
-backbones; this run checks it live, because the Reflector may pick
-differently when its prompt says "AT MOST 2".
-
-Arms, in one process, gpt-oss-120b (FAU), one question at a time, the arm
-order alternating per question:
-    cap6   FILE_SELECT_MAX = 6 (live)
-    cap2   FILE_SELECT_MAX = 2
-Everything else is the live pipeline. The Generator is skipped (a stub
-answer): every measured quantity ends at the evidence set. The upstream LLM
-calls (decomposition, theme nomination, seed arbitration, sub-theme
-reflection) send the same requests in both arms, which the FAU gateway
-answers from its cache, so the arms differ from Stage 5 on.
-
-Recorded per question and arm (``eval/test/results/ab_file_select_v7/<arm>.raw.jsonl``):
-the capture (as run_v7.py), the full document prior of every sub-question
-(the argument Layer 2 receives; the capture keeps 15), the Stage-5 picks per
-kept sub-theme, and the v7 scores. Reported (``summary.json``): prior size,
-precision and recall against gold_files (union over the sub-questions),
-document and chunk P / R / F1 / Hit@10 / MRR at k = 10, sub-theme P / R and
-chunk hop recall per arm; paired cap2 - cap6 deltas with a bootstrap 95% CI,
-the Wilcoxon signed-rank p and the Holm correction over the quality metrics.
-
-Usage (repo root):
-    .venv/bin/python eval/test/ab_file_select_v7.py            # run / resume
-    .venv/bin/python eval/test/ab_file_select_v7.py --limit 1  # first question
-    .venv/bin/python eval/test/ab_file_select_v7.py --report   # summary only
-"""
+"""Stage-5 pick cap on eval_v7: does a cap of 2 documents per
+kept sub-theme give a better document prior than the live 6?"""
 
 from __future__ import annotations
 
@@ -72,8 +41,8 @@ DESCRIPTIVE = [("prior", "size", "prior_size"),
 
 
 def set_cap(k: int) -> None:
-    """The Stage-5 cap for the next question: the Reflector's prompt and
-    pick limit (a default argument) and the Graph Retriever's fallback."""
+    """Set the Stage-5 cap for the next question (the
+    Reflector's prompt, pick limit and the fallback)."""
     import agents.graph_retriever_agent as gra
     from agents.reflector_agent import ReflectorAgent
 
@@ -108,9 +77,8 @@ def _gold_files(row: dict) -> set[str]:
 
 
 def prior_scores(priors: dict[str, list[str]], row: dict) -> dict:
-    """The question's prior (union over its sub-questions) against
-    gold_files, and the mean size and precision of the sub-questions' own
-    priors (the sets Layer 2 searches)."""
+    """The question's prior (union over its sub-questions) vs gold_files,
+    plus the mean size and precision of the sub-question priors."""
     gold = _gold_files(row)
     prior = set().union(*map(set, priors.values())) if priors else set()
     tp = len(prior & gold)
@@ -124,8 +92,8 @@ def prior_scores(priors: dict[str, list[str]], row: dict) -> dict:
 
 
 def stage5(cap: dict) -> dict:
-    """Picks per kept sub-theme and the sub-questions whose prior fell back
-    to Layer 1 (no pick at all)."""
+    """Picks per kept sub-theme, and the
+    sub-questions whose prior fell back to Layer 1."""
     picks, fallback = [], 0
     for tr in cap.get("todo_results") or []:
         g = tr.get("graph") or {}

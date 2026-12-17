@@ -1,22 +1,8 @@
-"""Deterministic A/B of the concept-vector space (dense / dense_de / margin).
+"""A/B of the concept vector space (dense,
+dense_de, margin) with all LLM steps off.
 
-Isolates the effect of CONCEPT_VECTOR_MODE + CONCEPT_EN_MARGIN on the graph
-retriever: every LLM touch-point is OFF (no LLM nomination, no Reflector —
-seed arbitration falls back to the merged vector+probe nomination order,
-child reflection to top-k by walk mass — and Stage-5 takes its
-description-cosine fallback), so the only varying input is the concept
-vectors. Everything the mode touches is exercised: parent vector nomination,
-child cosines (HAS_SUBTHEME PPR weights) and member alignment (W2 masses).
-
-One subprocess per arm (the mode is read from the environment and the member
-alignment cache is per process):
-
-    python eval/test/ab_concept_vectors.py                      # default arms
-    python eval/test/ab_concept_vectors.py --arms hetero de de_margin:0.5
-    python eval/test/ab_concept_vectors.py --arm de_margin:0.5  # one arm (child)
-
-Writes eval/test/results/ab_concept_vectors.json (per-arm aggregates +
-per-row predictions).
+Isolates the effect of CONCEPT_VECTOR_MODE
+and CONCEPT_EN_MARGIN on the graph retriever.
 """
 
 from __future__ import annotations
@@ -51,9 +37,8 @@ def _rss_mb() -> int:
 
 
 def _start_mem_watchdog(limit_mb: int) -> None:
-    """Log RSS every 5 s; past ``limit_mb`` dump every thread's stack and
-    exit (the box has no swap — the kernel OOM killer would otherwise take
-    the process without a trace)."""
+    """Log the memory every 5 s; above limit_mb dump
+    all thread stacks and exit (the box has no swap)."""
     import faulthandler
     import threading
 

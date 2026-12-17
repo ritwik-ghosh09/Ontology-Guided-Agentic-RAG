@@ -1,30 +1,5 @@
-"""Capture-only live run of the v6 sets through the pipeline exactly as the
-Chat UI backend (api/main.py) runs it — no scoring.
-
-Mirrors ``api.main._run_pipeline``: one ``AgenticPipeline()`` singleton with
-its default flags, ``use_llm_orchestration=True``, every question in a fresh
-session (``history=[]``), all LLM roles on the selected model (the UI's
-``/api/model`` path with ``persist=False``). The provider list is pinned to
-the named provider (``LLM_PROVIDERS``) so no call leaves it — e.g. FAU's
-``gpt-oss-120b`` never goes through the cerebras-first lane.
-
-Per sample the CSV keeps the raw pipeline output the metrics need later
-(V6.10): per-TODO seeds / children / prior files / chunks, the generator's
-final chunk selection (``_best_chunks``, as the generator cites it), the
-live S0 decade buckets, the Orchestrator's person names, the answer and the
-citations; ``<out>.raw.jsonl`` keeps the full ``pipeline.run`` result.
-Resumable: ids with a non-error row in the CSV are skipped.
-
-``--no-graph-lane`` (2026-10-18 ablation): the pipeline skips the whole
-Graph_Retriever and the Part-C fusion — the Layer-2 prior is the Layer-1
-dense ranking alone (``AgenticPipeline.graph_lane = False``); everything
-downstream is unchanged.
-
-Usage:
-    .venv/bin/python eval/test/capture_v6.py --model gpt-oss-120b --provider fau \
-        --out eval/test/results/gpt-oss-120b_v6.csv [--set all] [--limit N] \
-        [--no-graph-lane]
-"""
+"""Capture-only live run of the v6 sets through the pipeline,
+exactly like the chat backend (api/main.py) runs it. No scoring."""
 
 from __future__ import annotations
 
@@ -41,8 +16,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# the todo_results / chunk-text columns exceed the csv module's 128 KiB
-# default field limit — readers of the output need the same line
+# the long columns exceed the default field limit
+# of the csv module; readers need this line too
 csv.field_size_limit(sys.maxsize)
 
 FAILED_GEN_MARK = "Die Antwortgenerierung ist fehlgeschlagen"
@@ -83,7 +58,7 @@ def capture(pipe, res: dict) -> dict:
         todo_results.append({
             "todo": tr.get("todo", ""),
             "graph": g,
-            "fusion_info": tr.get("fusion_info"),   # runs before 2026-10-18
+            "fusion_info": tr.get("fusion_info"),   # only in older runs
             "prior_info": tr.get("prior_info"),     # graph picks / Layer-1 alternate
             "prior_files": tr.get("prior_files"),
             "chunks": [{k: v for k, v in c.items() if k != "vector"}

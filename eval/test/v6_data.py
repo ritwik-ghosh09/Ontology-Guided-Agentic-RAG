@@ -1,14 +1,5 @@
-"""Loader for the v6 evaluation sets (Evaluation.md Part V6).
-
-Every scoring script reads the sets through ``load_v6``: the main set
-(corpus-first, topic-linked multi-hop items) and the diagnostic set
-(ontology-first traversal items), from their JSONL files (the CSVs carry
-the same columns; JSONL keeps the decomposition and contexts structured).
-
-    rows = load_v6("all")            # main + diagnostic
-    rows = load_v6("main")
-    rows = load_v6(path="my_subset.jsonl")
-"""
+"""Loader for the v6 evaluation sets (main
+and diagnostic) from their JSONL files."""
 
 from __future__ import annotations
 
@@ -43,8 +34,7 @@ def _read(path: Path) -> list[dict]:
 
 
 def _norm(r: dict) -> dict:
-    """Parsed list fields next to the raw strings (the raw columns stay as
-    in the files, so writers can echo them back)."""
+    """Add parsed list fields next to the raw strings."""
     decomp = r.get("decomposition") or []
     if isinstance(decomp, str):
         try:
@@ -73,8 +63,8 @@ def _norm(r: dict) -> dict:
 
 
 def load_v6(which: str = "all", path: str | Path | None = None) -> list[dict]:
-    """``which``: main | diagnostic | all. ``path`` overrides (one JSONL or
-    CSV file in the v6 schema)."""
+    """Load the v6 sets. which: main, diagnostic or
+    all; path overrides the file (JSONL or CSV)."""
     if path:
         return [_norm(r) for r in _read(Path(path))]
     names = list(SETS) if which == "all" else [which]

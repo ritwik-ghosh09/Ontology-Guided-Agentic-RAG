@@ -1,44 +1,8 @@
-"""
-Generator reasoning context (2026-10-11; layout 2026-11-04): the evidence
-chunks framed by their themes, and the relations among those themes.
+"""Reasoning context for the Generator.
 
-The context is built from the evidence chunks UP, not from the graph walk
-down: every chunk the Generator receives is traced to its file and the
-file to its themes, and only those themes are shown. Per sub-question the
-chunks are grouped
-
-    meta-theme (its name)  →  concept (the sub-theme: name, definition,
-    time period, authors, genres, topics/events)  →  work  →  chunks
-
-and every chunk is labelled «meta-theme» › «concept». A corpus file belongs
-to at most one sub-theme (2,340 files; 632 sit on a parent theme only, 365
-on no theme), so the mapping is unambiguous. Nothing of a theme that holds
-no chunk is shown: no sibling sub-theme, no meta-theme property pooled over
-its sub-themes, no walk mass or edge weight.
-
-The relations are the ontology's parent links (causal links and
-RELATES_TO) between two meta-themes that BOTH hold chunks, whether or not
-the walk crossed them; each comes with the meaning and direction of its
-type, the chunks it connects and a one-sentence rationale
-(``generator_rationale`` in the link artifact ``causal_edges.json``; v4
-only). They go to the system prompt, the grouped chunks to the user prompt.
-Chunks are numbered in display order (sub-question, meta-theme, concept,
-work, rank), which is also the citation order.
-
-A sub-question that needs another sub-question's answer first (the
-decomposition's ``dependencies``, ORCH_TODO_DEPENDENCIES, 2026-11-09) is
-marked under its heading with the sub-question it needs and the bridge it
-takes from that answer, and the system prompt then says to answer the
-needed sub-question first (``DEPENDENCY_RULE``). The traced case: a v7_ext
-question names Voltaire's "Henriade" only through Bodmer's praise of it
-(Bodmer 1742 #113) and asks for its value in Herder's letters (Herder 1796
-#36).
-
-Concepts carry their properties from the ontology build artifact
-``v4_nodes.json`` (``v3_nodes.json`` under ONTOLOGY_GRAPH=v3, the v2
-snapshot's ``meta_theme_nodes.json`` under v2 — parents only, so a chunk's
-frame there is its meta-theme alone), each work its author, year, category
-and topics.
+Each evidence chunk is traced to its work, sub-theme
+and theme. The chunks are grouped by sub-question and
+theme, and the links between those themes are listed.
 """
 
 from __future__ import annotations
@@ -52,10 +16,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 _PIPE_OUT = REPO_ROOT / "visualization/concept_pipeline/out"
-# v4.2: the Ontology_v4 graph (the default; ONTOLOGY_GRAPH=v3 selects
-# DTA-Corpus) also holds the children of the formerly childless parents,
-# recorded in v4_nodes.json; ONTOLOGY_GRAPH=v2 reads the flat v2 snapshot's
-# own nodes (parents only)
+# ontology graph: v4 (default), v3 or v2 (flat, parents only)
 _GRAPH = os.getenv("ONTOLOGY_GRAPH", "v4").lower()
 if _GRAPH == "v2":
     NODES_ARTIFACT = _PIPE_OUT / "v2/meta_theme_nodes.json"
@@ -63,7 +24,7 @@ elif _GRAPH == "v4" and (_PIPE_OUT / "v4_nodes.json").exists():
     NODES_ARTIFACT = _PIPE_OUT / "v4_nodes.json"
 else:
     NODES_ARTIFACT = _PIPE_OUT / "v3_nodes.json"
-# the v4.3 links with their Generator rationales (other arms: no rationale)
+# v4 link file with the rationales for the Generator (none for other graphs)
 LINKS_ARTIFACT = _PIPE_OUT / "causal_edges.json" if _GRAPH == "v4" else None
 
 # German names: the uncitable causal hint of the plain prompt
@@ -80,8 +41,7 @@ DIRECTION_DE = {
     "effects": "Folgen / Wirkungen",
     "none": "keine kausale Frage",
 }
-# the Generator context: each relation type's name, meaning and direction
-# (the link judges' definitions, visualization/concept_pipeline/causal_edges.py)
+# name, meaning and direction of each relation type for the Generator
 REL_EN = {
     "CAUSES": "causes",
     "PRECONDITION_OF": "is a precondition for",
@@ -118,17 +78,16 @@ _PROPS_LOCK = threading.Lock()
 
 @dataclass
 class ReasoningContext:
-    # system-prompt block: the relation types present, then the links
+    # system prompt block: relation types and links
     relations: str
-    # user-prompt block: the sub-questions with their grouped, labelled chunks
+    # user prompt block: sub-questions with their grouped chunks
     text: str
-    # display order: position n-1 holds the index of chunk [n] in the input
+    # display order: position n-1 holds the index of chunk [n]
     order: list[int] = field(default_factory=list)
-    # one per chunk in display order: {todo_index, file, child, parent,
-    # label, number}
+    # one entry per chunk in display order
     anchors: list[dict] = field(default_factory=list)
-    # system-prompt block (2026-11-09): how to answer sub-questions that
-    # need another sub-question's answer first; "" when none does
+    # system prompt block about TODOs that
+    # need another answer first ("" if none)
     dependencies: str = ""
 
 
@@ -145,9 +104,8 @@ def decade_note(link: dict) -> str:
 
 
 def node_properties() -> dict[str, dict]:
-    """German definition + topics/events per concept, from the ontology
-    build artifact (cached; {} when it is missing — the snapshot's own
-    fields are used then)."""
+    """German definition and topics per concept from
+    the ontology build files (cached, {} if missing)."""
     global _PROPS
     with _PROPS_LOCK:
         if _PROPS is None:
@@ -160,8 +118,8 @@ def node_properties() -> dict[str, dict]:
 
 
 def link_rationales() -> dict[tuple[str, str, str], str]:
-    """(source, relation, target) → the link's one-sentence rationale for
-    the Generator (cached; {} without the artifact or outside v4)."""
+    """(source, relation, target) -> one-sentence
+    rationale of the link (cached, {} if missing)."""
     global _RATIONALES
     with _PROPS_LOCK:
         if _RATIONALES is None:
@@ -216,9 +174,7 @@ def concept_properties(snap, cid: str) -> str:
 
 
 def anchor_file(fp: str, snap, masses: dict[str, float] | None = None) -> dict:
-    """The themes a file sits on: its sub-theme (at most one) and that
-    sub-theme's parent; a file on parent themes only → the one the walk
-    weighted most (else the first by id); no theme → both None."""
+    """Find the sub-theme and theme of a file (None if it has none)."""
     members = snap.file_to_nodes.get(fp, [])
     kids = sorted(c for c in members if _is_child(snap, c))
     if kids:
@@ -230,8 +186,7 @@ def anchor_file(fp: str, snap, masses: dict[str, float] | None = None) -> dict:
 
 
 def chunk_label(snap, anchor: dict) -> str:
-    """«meta-theme» › «concept» of a chunk (the meta-theme alone for a file
-    directly on it)."""
+    """Return the "meta-theme > concept" label of a chunk."""
     if not anchor.get("parent"):
         return "(no meta-theme)"
     label = f"«{_label(snap, anchor['parent'])}»"
@@ -244,17 +199,7 @@ def build_reasoning_context(
     todo_results: list[dict], chunks: list[dict], snap, *, excerpt,
     file_card=None,
 ) -> ReasoningContext:
-    """Render the evidence chunks, grouped and labelled, and the relations
-    among their meta-themes.
-
-    ``chunks`` are the evidence set in round-robin order, each tagged with
-    ``todo_index``; a sub-question's chunks appear in it best first, which
-    is the rank order kept inside each group. ``todo_results`` give each
-    sub-question's text and graph payload (the walk masses only decide the
-    meta-theme of a file on several parents). ``excerpt(chunk)`` returns
-    the chunk text the prompt shows; ``file_card(filepath)`` a work's
-    header (default: ``GraphRetrieverAgent.file_card``).
-    """
+    """Build the grouped chunk text and the links between their meta-themes."""
     if file_card is None:
         from agents.graph_retriever_agent import GraphRetrieverAgent
 
@@ -262,7 +207,7 @@ def build_reasoning_context(
     graphs = [(tr.get("graph") or {}) for tr in todo_results]
     masses = [((g.get("walk") or {}).get("node_mass") or {}) for g in graphs]
 
-    # ---- trace every chunk: chunk → work → concept → meta-theme ---- #
+    # ---- trace every chunk: chunk -> work -> concept -> meta-theme ----
     traced: list[dict] = []
     for c in chunks:
         ti = c.get("todo_index", 0)
@@ -300,7 +245,7 @@ def build_reasoning_context(
                           _label(snap, a["parent"]) if a["parent"] else None),
             })
 
-    # ---- per sub-question: meta-theme → concept → work → chunks ---- #
+    # ---- per sub-question: meta-theme -> concept -> work -> chunks ----
     n_sub = max([len(todo_results)] + [a["todo_index"] + 1 for a in traced])
     has_deps = False
     for ti in range(n_sub):
@@ -313,7 +258,7 @@ def build_reasoning_context(
                          f"identifies{bridge or ' the subject of this one'}; "
                          f"answer sub-question {dep['needs']} first.")
         has_deps = has_deps or bool(deps)
-        tree: dict = {}   # meta-theme → concept → work → chunk indices
+        tree: dict = {}   # meta-theme -> concept -> work -> chunk indices
         for i, a in enumerate(traced):
             if a["todo_index"] == ti:
                 tree.setdefault(a["parent"], {}).setdefault(a["child"], {}) \
@@ -321,7 +266,7 @@ def build_reasoning_context(
         if not tree:
             lines += ["No evidence chunks were found for this sub-question.", ""]
             continue
-        # first appearance = best rank; no meta-theme / no concept last
+        # first seen = best rank; chunks without a theme go last
         for p in sorted(tree, key=lambda p: p is None):
             if p is None:
                 lines.append("Without a meta-theme:")
@@ -349,7 +294,7 @@ def build_reasoning_context(
                     work_block(fp, idx, "    ")
         lines.append("")
 
-    # ---- the parent links between meta-themes that BOTH hold chunks ---- #
+    # ---- links between meta-themes that both hold chunks ----
     held: dict[str, list[int]] = {}
     for a in anchors:
         if a["parent"]:
@@ -359,7 +304,7 @@ def build_reasoning_context(
         for tgt, rel, _w, e in snap.causal_out.get(src, []):
             if tgt in held and tgt != src:
                 links.append((rel, src, tgt, e or {}))
-        # RELATES_TO: once per pair, in its stored direction (earlier → later)
+        # RELATES_TO: once per pair, in its stored direction
         for tgt, _w, e in getattr(snap, "related", {}).get(src, []):
             if tgt in held and tgt != src and (e or {}).get("source") == src:
                 links.append(("RELATES_TO", src, tgt, e or {}))

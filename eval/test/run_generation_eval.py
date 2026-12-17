@@ -1,21 +1,7 @@
-"""Answer/citation evaluation for the GraphRAG eval dataset (GraphRAG-Bench style).
+"""Answer and citation evaluation (GraphRAG-Bench style), per question type.
 
-Per question_type, mirroring GraphRAG-Bench's leaderboard dimensions, for
-all six v6 types:
-  Faktentreue / Komplexes Schließen -> ROUGE-L, citation hit-rate
-  Boolesche Logik                   -> Boolean accuracy, ROUGE-L
-  Kontextuelle Zusammenfassung      -> coverage (best ROUGE-L vs evidence), ROUGE-L
-  Zeitlicher Vergleich              -> ROUGE-L, years cited, citation hit-rate
-  Unbeantwortbar                    -> abstention (the answer declines)
-  answerable types                  -> false abstention (reported, not averaged in)
-
-Reads a results JSON ({id, answer, cited_files} per row, or run_eval's
-results/v6/<model>.jsonl) and scores the answers against the v6 gold
-(eval/test/v6_data.py). The LLM-judge metrics live in run_eval.py.
-
-Usage:
-    python eval/test/run_generation_eval.py --results eval/test/results/v6/gpt-oss-120b.jsonl \
-        [--set all] [--out eval/test/results/v6/generation_results.json]
+Uses ROUGE-L, citation hit rate, Boolean accuracy and
+the other measures that fit each of the six v6 types.
 """
 
 from __future__ import annotations

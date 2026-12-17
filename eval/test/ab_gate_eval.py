@@ -1,17 +1,6 @@
-"""A/B gate evaluation (Round 2 levers, gpt-oss-120b, 15-row stratified subset).
+"""A/B gate evaluation of the round 2 levers (gpt-oss-120b, 15-row subset).
 
-OFF arm: eval/test/results/archive_pre_v6/gpt-oss-120b_pre_levers.jsonl
-ON  arm: eval/test/results/gpt-oss-120b.jsonl (levers ON, judge ON)
-
-Gates (locked with user, see eval/IMPLEMENTATION_TRACE.md Round 2):
-  G1  per-metric family <=0.02 abs drop (all metric families)
-  G2  no question_type regression (per-type means, <=0.02 drop)
-  G3  Komplexes Schließen: files_f1 + answer_correctness/faithfulness
-      (Fix 1 sentinels) must not drop
-  G4  Easy rows (Fix 2): children metrics untouched (<=0.02 drop)
-  G5  seeds_recall must not decrease (Fix 3)
-  G6  boolean rows all scored (Fix 4: boolean_accuracy non-null on every
-      Boolesche-Logik row)
+Compares the OFF arm (before the levers) with the ON arm on the gates G1-G6.
 """
 from __future__ import annotations
 
@@ -71,7 +60,7 @@ def main() -> int:
 
     fails: list[str] = []
 
-    # G1 — per-metric families
+    # G1: per-metric families
     print("G1  per-metric means (OFF -> ON, delta):")
     for m in METRIC_FAMILIES:
         o, no = mean_metric(off, m)
@@ -84,7 +73,7 @@ def main() -> int:
         if d < -0.02:
             fails.append(f"G1: {m} dropped {d:+.3f}")
 
-    # G2 — per-question_type
+    # G2: per question type
     types = {r["question_type"] for r in on.values()}
     print("\nG2  per-question_type (key metrics):")
     for t in sorted(types):
@@ -101,7 +90,7 @@ def main() -> int:
             if d < -0.02:
                 fails.append(f"G2: {t}/{m} dropped {d:+.3f}")
 
-    # G3 — Komplexes sentinels
+    # G3: Komplexes sentinels
     print("\nG3  Komplexes sentinels (Fix 1):")
     KX = {"Komplexes Schließen"}
     for m in ["files_f1", "answer_correctness", "faithfulness"]:
@@ -113,7 +102,7 @@ def main() -> int:
         if d < 0:
             fails.append(f"G3: Komplexes/{m} dropped {d:+.3f}")
 
-    # G4 — Easy rows untouched (Fix 2 sentinel: children)
+    # G4: Easy rows untouched (children)
     print("\nG4  Easy children (Fix 2 sentinel):")
     EZ = {r["id"]: r for r in on.values() if r.get("difficulty") == "Easy"}
     EZ_OFF = {r["id"]: r for r in off.values() if r.get("difficulty") == "Easy"}
@@ -132,7 +121,7 @@ def main() -> int:
         if d < -0.02:
             fails.append(f"G4: Easy/{m} dropped {d:+.3f}")
 
-    # G5 — seeds_recall must not decrease
+    # G5: seeds_recall must not decrease
     o, _ = mean_metric(off, "seeds_recall")
     n, _ = mean_metric(on, "seeds_recall")
     d = n - o
@@ -141,7 +130,7 @@ def main() -> int:
     if d < 0:
         fails.append(f"G5: seeds_recall decreased {d:+.3f}")
 
-    # G6 — boolean rows all scored
+    # G6: all boolean rows scored
     print("\nG6  boolean rows (Fix 4):")
     bad = [i for i, r in on.items()
            if r["question_type"] == "Boolesche Logik"

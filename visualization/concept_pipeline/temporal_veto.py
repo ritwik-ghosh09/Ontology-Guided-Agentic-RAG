@@ -1,23 +1,7 @@
-"""Stage 12: temporal-precedence veto (``temporal_veto.py``).
+"""Stage 12: temporal veto.
 
-Using the structured ``year_min``/``year_max`` from Stage 9, veto an asserted
-edge A -> B when ``year_min(B) < year_min(A)`` — the effect theme is attested
-earlier than the cause theme. Missing years on either side give
-``temporal_check = "na"`` (no veto). Vetoed edges are dropped before load; the
-outcome is stored on every surviving edge.
-
-Phase A amendment (2026-08-30): edges recovered by the Stage 11b
-direction-dispute re-arbitration (``out/rearbitration.json``) are merged into
-the edge set before the veto. The veto rule itself is UNCHANGED — strict
-``year_min`` precedence, margin 0 (user decision 2026-08-30: the median-decade
-outlier analysis of the 18 vetoed edges is recorded in Enhanced-Ontology.md
-only, not acted on). Stage 11b pre-filters its recoveries with exactly this
-rule, so every recovered edge passes by construction; the re-check here is a
-belt-and-braces guard that also records the outcome on the edge.
-
-Input:  ``out/arbitration_raw.json`` (Stage 11 edges), ``out/rearbitration.json``
-        (optional, Stage 11b), ``out/meta_theme_nodes.json``
-Output: ``out/temporal_veto.json``
+Drops a link A -> B when theme B appears earlier in the corpus
+than theme A (year_min). Links with missing years are kept.
 """
 
 from __future__ import annotations
@@ -35,8 +19,7 @@ PIPELINE_VERSION = "2.0"
 
 
 def _load_rearbitrated() -> list[dict]:
-    """Stage 11b recovered edges (empty list when the artifact is absent —
-    the stage stays optional so the chain works pre-Phase A)."""
+    """Stage 11b recovered links ([] if the file is missing)."""
     p = OUT_DIR / "rearbitration.json"
     if not p.exists():
         return []
@@ -47,8 +30,8 @@ def _load_rearbitrated() -> list[dict]:
 
 
 def temporal_check(y_src, y_tgt) -> str:
-    """Strict precedence rule (margin 0): veto when the effect theme is
-    attested before the cause theme; missing years are not vetoed."""
+    """Veto when the effect theme appears before
+    the cause theme; missing years are not vetoed."""
     if y_src is None or y_tgt is None:
         return "na"
     return "vetoed" if y_tgt < y_src else "passed"
@@ -60,7 +43,7 @@ def run() -> dict:
     nodes = {n["concept_id"]: n for n in read_json("meta_theme_nodes.json")["nodes"]}
     edges = list(arb.get("edges", []))
 
-    # -- Stage 11b merge (Phase A, 2026-08-30) -------------------------------- #
+    # -- merge the Stage 11b links --
     existing = {(e["source"], e["target"]) for e in edges}
     rearb = [r for r in _load_rearbitrated()
              if (r["source"], r["target"]) not in existing]

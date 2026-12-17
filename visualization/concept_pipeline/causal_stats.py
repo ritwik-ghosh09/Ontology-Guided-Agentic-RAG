@@ -1,21 +1,8 @@
-"""Stage 13: Granger corroboration on theme-prevalence time series
-(``causal_stats.py``).
+"""Stage 13: Granger test on the theme time series.
 
-1. Per-node theme-prevalence series: member counts per decade from the
-   structured Stage 9 years (``decades``/``decade_counts``), zero-filled on the
-   common corpus decade grid, smoothed with a 2-decade moving average.
-2. Granger causality (OLS, ``statsmodels``, lags 1–2 decades) for each
-   surviving edge where both series have >= 3 active decades; ``granger_p`` is
-   the minimum p over lags in the asserted direction.
-3. Policy (documented): corroboration flag, **not** a hard veto — historical
-   series are sparse and noisy. ``corroborated = granger_p < 0.05``. An edge
-   is dropped only when it fails **both** the LLM agreement gate and Granger
-   (p >= 0.10); every edge reaching this stage has already passed the
-   agreement gate, so Granger alone never drops an edge here. Pairs with
-   insufficient series get ``granger_p = null``.
-
-Input:  ``out/temporal_veto.json`` (Stage 12), ``out/meta_theme_nodes.json``
-Output: ``out/granger_report.json``
+Each theme gets a series of member counts per decade. A link is
+marked as corroborated if the cause series Granger-causes the effect
+series (p < 0.05). It only adds notes and never drops a link.
 """
 
 from __future__ import annotations
@@ -57,7 +44,7 @@ def _build_series(nodes: list[dict]) -> tuple[dict[str, np.ndarray], list[int],
             if d in pos:
                 raw[pos[d]] = c
         active[n["concept_id"]] = int((raw > 0).sum())
-        # 2-decade moving average: mean of current and previous decade.
+        # 2-decade moving average: mean of the current and the previous decade
         smoothed = raw.copy()
         smoothed[1:] = (raw[1:] + raw[:-1]) / 2.0
         series[n["concept_id"]] = smoothed
@@ -65,8 +52,8 @@ def _build_series(nodes: list[dict]) -> tuple[dict[str, np.ndarray], list[int],
 
 
 def _granger_p(cause: np.ndarray, effect: np.ndarray) -> float | None:
-    """Min p over lags 1..MAXLAG that the cause series Granger-causes the
-    effect series; None when the fit is degenerate (sparse/constant series)."""
+    """Min p over lags 1..MAXLAG that cause
+    Granger-causes effect; None if the fit is degenerate."""
     from statsmodels.tsa.stattools import grangercausalitytests
 
     if len(effect) <= MAXLAG + 2:

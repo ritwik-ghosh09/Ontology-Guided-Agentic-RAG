@@ -1,6 +1,5 @@
-"""Paper version of the 'Ontology-Guided Retrieval v4.3' workflow artifact:
-white background, steps 5 (walk) + 6 (post-walk gates) merged, later steps
-renumbered, inline presentation attributes (no CSS / web fonts)."""
+"""Paper version of the retrieval workflow SVG: white background, steps
+5 and 6 merged and the later steps renumbered, no CSS or web fonts."""
 from xml.sax.saxutils import escape
 
 OUT = str(__import__("pathlib").Path(__file__).resolve().parent / "ontology_retrieval_workflow_v4.3.svg")

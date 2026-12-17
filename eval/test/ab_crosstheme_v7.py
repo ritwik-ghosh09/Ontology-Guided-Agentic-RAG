@@ -1,33 +1,6 @@
-"""Cross-theme analysis of eval_v7 (user directives 2026-10-31 / 11-01): do
-the arms of the v2 / v4.3 / vector-only ablation (``ab_walk_gold_v2.py``,
-Enhanced-Ontology.md §14.9) retrieve and connect the evidence of questions
-whose gold documents belong to two of the 66 themes?
-
-The split is by the Ontology v4.3 themes, not by the four DTA categories
-(user, 2026-11-01: they steer neither the ontology nor retrieval). The themes
-partition the 2,972 clustered documents (each in exactly one theme), so a
-question is cross-theme when its gold documents lie in >= 2 themes: the 12
-cross-link items (RELATES_TO and causal-link paths); the 12 same-family items
-are within-theme.
-
-Reads the per-question arm results in ``results/ab_walk_gold_v2.json`` (no
-new retrieval, no LLM call).
-
-Per item and arm, on the final selection (k = 10, the scorer's own values):
-document P/R/F1, chunk R/F1, the number of selected documents, and two
-theme-coverage measures computed here:
-  all_theme_docs    1 if a gold document of every gold theme is selected
-  all_theme_chunks  1 if a gold chunk of every gold theme is selected
-                    (the evidence of every theme reaches the Generator)
-  chunk_theme_cov   share of the gold themes with a selected gold chunk
-
-Paired contrasts on the cross-theme items: mean difference, bootstrap 95%
-CI, wins / losses, Wilcoxon signed-rank p (no multiple-testing correction:
-n = 12, descriptive).
-
-Usage:  .venv/bin/python eval/test/ab_crosstheme_v7.py
-Output: eval/test/results/ab_crosstheme_v7.json
-"""
+"""Cross-theme analysis of eval_v7: do the arms of the
+v2, v4.3 and vector-only ablation (ab_walk_gold_v2.py)
+find and connect gold documents from different themes?"""
 
 from __future__ import annotations
 
@@ -58,7 +31,7 @@ def _split(v) -> list[str]:
 
 
 def _theme_of() -> dict[str, str]:
-    """document path -> its v4.3 theme (themes partition the documents)."""
+    """Map each document path to its v4.3 theme."""
     nodes = json.load(NODES.open())["nodes"]
     return {f: n["concept_id"] for n in nodes if "__" not in n["concept_id"]
             for f in n["member_filepaths"]}

@@ -1,38 +1,8 @@
-"""Build the v7 evaluation set (Evaluation.md, Part V7): graph traversal of
-ontology v4.3 instead of a separate diagnostic set.
+"""Build the v7 evaluation set: graph traversal questions over ontology v4.3.
 
-Two traversal modes over ``visualization/concept_pipeline/out/v4_3/``
-(66 parents, 191 children, 39 parent links: 33 RELATES_TO, 3 INFLUENCES,
-3 ENABLES):
-
-* **Single-hop** — one parent P with several children: a sibling pair
-  (c₁, c₂) whose definitions point at a common ground and whose node
-  properties share it — ``representative_topics`` / ``topics_normalized``
-  (synonyms by jina-v3 text-matching cosine), ``persons`` (IDF-weighted:
-  Cicero and Luther sit in half the graph), ``decades``. Gold path
-  ``P -HAS_SUBTHEME-> c₁``, ``P -HAS_SUBTHEME-> c₂``.
-* **Multi-hop** — two parents A, B joined by a RELATES_TO / causal link
-  that share topics, persons or a timeline; across the two families the most
-  similar child pair (cA, cB). Gold path ``A -HAS_SUBTHEME-> cA``,
-  ``A -REL-> B``, ``B -HAS_SUBTHEME-> cB``.
-
-Each chosen pair is grounded in raw chunks: member documents of each child
-that carry the shared anchor (person / topic terms in the chunk text, the
-anchor query's jina-v3 neighbours in Qdrant ``chunks``). Claude reads the
-node definitions, the shared properties and the chunk packets, and writes
-the question, the elaborate gold answer and the MuSiQue / 2WikiMultiHopQA
-decomposition by itself (no other model drafts or reviews). Every chosen
-chunk must be quoted as evidence, so the question needs all of them.
-
-The emitted rows keep the v6 layout (``generate_dataset_v6.FIELDS``) and
-pass the same deterministic checks (``check_draft``: type form, verbatim
-quotes, decomposition, the S0 / S0b hard filters replayed on v4.3).
-
-Usage (repo root):
-  .venv/bin/python eval/generate_dataset_v7.py --mine     # candidate child pairs → eval/_v7_review/candidates.md
-  .venv/bin/python eval/generate_dataset_v7.py --ground   # chunks for the slots in eval/_v7_slots.json → packets
-  .venv/bin/python eval/generate_dataset_v7.py --check    # validate eval/_v7_items.json
-  .venv/bin/python eval/generate_dataset_v7.py --emit     # eval/eval_v7.csv + .jsonl + report
+Single-hop: two sibling children of one parent that share topics,
+persons or decades. Multi-hop: the most similar child pair across two
+parents joined by a link. Stages: --mine, --ground, --check, --emit.
 """
 
 from __future__ import annotations
@@ -73,7 +43,7 @@ ITEMS_JSON = Path(os.environ.get("V7_ITEMS") or EVAL_DIR / "_v7_items.json")  # 
 OUT_CSV, OUT_JSONL = EVAL_DIR / "eval_v7.csv", EVAL_DIR / "eval_v7.jsonl"
 REPORT_JSON = EVAL_DIR / "_v7_build_report.json"
 
-SYN_COS = 0.86          # jina-v3 text-matching cosine: two topics are synonyms
+SYN_COS = 0.86          # topics with this cosine are synonyms
 PERSON_DF_MAX = 0.25    # persons in > 25 % of the children carry no signal
 CHUNK_MIN_CHARS = 300
 CTX_CHARS = 1800        # chunk window shown in the packets / stored as context
@@ -83,8 +53,7 @@ CTX_CHARS = 1800        # chunk window shown in the packets / stored as context
 # Ontology v4.3
 # --------------------------------------------------------------------------- #
 class Onto4(v6.Onto):
-    """``generate_dataset_v6.Onto`` on the v4.3 snapshot: the same file →
-    parent / child maps, links and gate view, so the v6 checks run on v4.3."""
+    """The v6 Onto class on the v4.3 snapshot, so the v6 checks run on v4.3."""
 
     def __init__(self) -> None:  # noqa: D401 — replaces the v3.3 loader
         d = json.loads(NODES_JSON.read_text(encoding="utf-8"))
@@ -115,9 +84,8 @@ def _topic_norm(t: str) -> str:
 
 
 def _topics(n: dict) -> list[str]:
-    """The node's topics: ``topics_normalized`` plus the comma-split
-    ``representative_topics`` (the latter carry the member documents' own
-    wording)."""
+    """Topics of a node: topics_normalized plus
+    the comma-split representative_topics."""
     out = []
     for t in (n.get("topics_normalized") or []):
         out.append(_topic_norm(t))
@@ -130,7 +98,7 @@ def _topics(n: dict) -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 1 — candidate child pairs (--mine)
+# Stage 1: candidate child pairs (--mine)
 # --------------------------------------------------------------------------- #
 def _embedder():
     from retrieval.embeddings import DenseEmbedder
@@ -138,8 +106,8 @@ def _embedder():
 
 
 def _topic_vectors(onto: Onto4) -> tuple[dict[str, int], "object", "object"]:
-    """jina-v3 ``text-matching`` vectors of every child topic and child
-    definition (cached in ``eval/_v7_topic_vectors.npz``)."""
+    """jina-v3 text-matching vectors of every
+    child topic and definition (cached)."""
     import numpy as np
 
     topics = sorted({t for c in onto.children.values() for t in _topics(c)})
@@ -173,8 +141,8 @@ def _person_idf(onto: Onto4) -> dict[str, float]:
 
 
 def _shared(onto: Onto4, a: str, b: str, tix, tv, dv, didx, idf) -> dict:
-    """Shared ground of two children: synonym-matched topics, persons both
-    member sets mention (IDF-weighted), common decades, definition cosine."""
+    """What two children share: synonym topics,
+    persons, decades and the definition cosine."""
     import numpy as np
 
     na, nb = onto.children[a], onto.children[b]
@@ -271,7 +239,7 @@ def _candidates_md(onto: Onto4, single: list, multi: list) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 2 — grounding in raw chunks (--ground)
+# Stage 2: grounding in raw chunks (--ground)
 # --------------------------------------------------------------------------- #
 _DOCS: dict[str, object] = {}
 
@@ -299,7 +267,7 @@ def _term_rx(terms: list[str]) -> re.Pattern:
         t = t.strip()
         if not t:
             continue
-        # historical spellings: ſ, ue/ü, inflected endings
+        # historical spellings: long s, ue for umlauts, inflected endings
         p = re.escape(t).replace("ü", "(?:ü|ue|u)").replace("ö", "(?:ö|oe|o)") \
             .replace("ä", "(?:ä|ae|a)").replace("s", "[sſ]")
         alts.append(p)
@@ -325,12 +293,8 @@ def _window(text: str, rx: re.Pattern) -> str:
 
 
 def ground() -> None:
-    """For every slot in ``eval/_v7_slots.json`` list the member documents of
-    each child whose chunks carry the slot's anchor terms (lexical, with
-    historical spellings), best chunks first, and write one packet per slot
-    with the full chunk windows. Claude then picks the evidence chunks
-    (``chunks`` per child in the slot file) and ``--ground`` stores them as
-    the slot's contexts."""
+    """For every slot, find the member documents whose chunks
+    carry the anchor terms and write one packet per slot."""
     onto = Onto4()
     slots = _read_json(SLOTS_JSON, [])
     store = _read_json(CONTEXTS_JSON, {})
@@ -382,15 +346,14 @@ def ground() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 3 — checks and emission (--check / --emit)
+# Stage 3: checks and emission (--check / --emit)
 # --------------------------------------------------------------------------- #
 REASONING = {F: "compositional", B: "comparison", K: "inference",
              Z: "fan-in", T: "comparison"}
 
 
 def _slot_view(s: dict, ctxs: list[dict], item: dict) -> dict:
-    """The slot shape ``check_draft`` expects (set ≠ main: gold concepts
-    are the slot's path)."""
+    """The slot shape that check_draft expects."""
     return {"slot_id": s["slot_id"], "set": "v7",
             "question_type": s["question_type"],
             "shapes": [{"compositional": "bruecke", "comparison": "vergleich",
@@ -513,7 +476,7 @@ def _row(onto: Onto4, s: dict, ctxs: list[dict], item: dict) -> dict:
         "ontology_path_kind": kind, "person_names": "|".join(names),
         "author_filter_survives": "" if auth_surv is None else str(auth_surv).lower(),
         "decade_filter_survives": "" if dec_surv is None else str(dec_surv).lower(),
-        # no author / draft-lane fields: the dataset carries no authoring model
+        # no author fields: the dataset does not name an authoring model
         "verification": (f"checks=deterministic;"
                          f"traversal={s['mode']};ontology=v4_3"),
         "_slot_id": s["slot_id"], "_decomposition": decomp, "_contexts": ctxs,

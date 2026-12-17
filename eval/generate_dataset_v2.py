@@ -1,59 +1,8 @@
-"""Generate eval_dataset — 60 fresh ground-truth samples authored by
-an LLM (v5 default glm-5.3:free on UNOROUTER, glm-5.3-thinking:free as
-the streaming fallback lane; v4 used gpt-5.6-sol:free),
-following the EXACT dataset-generation methodology of Evaluation.md v3 (the
-same layout + process that produced the former hand-authored v1 dataset):
+"""Generate the v2 evaluation set: 60 samples drafted by an LLM.
 
-  60 samples — difficulty: Easy 21 / Medium 22 / Hard 17 (§3.0)
-  type × difficulty matrix (§4):
-      Faktentreue              E4  M10 H7   = 21
-      Boolesche Logik           E2  M2  H5   =  9   (5 Ja / 4 Nein, §3.4)
-      Komplexes Schließen      E11  M5  H1   = 17
-      Kontextuelle Zusammenf.   E4  M5  H4   = 13
-  + 10 author-centric slots inside those counts (§3.5: 5 Easy + 5 Medium).
-
-  Easy   — 2 seeds = causal-edge endpoints (§3.0), no children, gold files =
-            jina-v3-aligned (≥ 0.40) members of either endpoint's children;
-            synonym-rephrased (anti-cheating: no concept labels in question).
-  Medium — 1 seed, ≥2 intra-dependent children of ONE parent; relations =
-            the HAS_SUBTHEME hops.
-  Hard   — 2 causally-connected seeds, ≥2 children across both families;
-            relations = the full 3-hop chain (HAS_SUBTHEME + causal +
-            HAS_SUBTHEME).
-  Author-centric (§3.5) — questions name authors/poets/writers verbatim
-            (person names are allowed surface form — they are not concept
-            labels); the gold family provably survives the `top_authors`
-            filter (same semantics as graph_retriever_agent
-            _family_author_match; Medium gold children checked too).
-
-Freshness vs the hand-authored v1 dataset (fingerprints in
-eval/_v1_fingerprints.json): no question text reused, no (difficulty,
-seeds, children) signature duplicated, gold files prefer files NOT used
-by v1 (edge/family reuse is allowed — the ontology has only 23 causal
-edges and 66 families; v1 itself reuses edges across samples).
-
-Type-form alignment (§3.3) enforced by prompt + deterministic post-checks
-with LLM redraft-repair:
-  Boolesche: verb-first yes/no question, answer starts 'Ja.'/'Nein.'
-  Faktentreue: fact-shaped interrogative — never open 'Wie…'
-  Komplexes Schließen: open how/why — never boolean-shaped
-  Kontextuelle Zusammenfassung: open breadth question
-
-Validation is the v1 `build_dataset.py` `validate()` logic, folded in below
-(same schema, same quotas F21/B9/K17/Z13 × E21/M22/H17, same alignment and
-anti-cheating rules), before emitting:
-
-  eval/samples_v2.py    — generated source of truth (v1 layout)
-  eval/eval_dataset.csv  — 60 rows, schema-identical to the v1 CSV
-  eval/eval_dataset.jsonl — JSONL twin
-
-Usage:
-  python eval/generate_dataset_v2.py --plan              # slot plan (offline)
-  python eval/generate_dataset_v2.py --probe             # model health probe
-  python eval/generate_dataset_v2.py --draft --limit 2   # smoke (2 samples)
-  python eval/generate_dataset_v2.py --draft             # all 60 (resumable)
-  python eval/generate_dataset_v2.py --emit              # validate + emit
-  python eval/generate_dataset_v2.py --emit --repair 3   # + redraft failures
+Slots are planned from the ontology (Easy: a causal link, Medium: two
+children of one parent, Hard: child -> link -> child). The LLM drafts
+each sample, and rule checks plus a repair loop fix the drafts.
 """
 
 from __future__ import annotations
@@ -74,8 +23,8 @@ NODES_JSON = REPO_ROOT / "visualization/concept_pipeline/out/v3_nodes.json"
 CAUSAL_JSON = REPO_ROOT / "visualization/concept_pipeline/out/causal_edges.json"
 ALIGN_CACHE = Path(__file__).resolve().parent / "_align_cache.json"
 
-# v5 (G.4): lazily-loaded raw view of the alignment cache for L2-mirroring
-# chunk selection (keyed "def|cid" / "de|cid" / "desc|filepath").
+# raw view of the alignment cache for the chunk
+# selection (keys "def|cid", "de|cid", "desc|filepath")
 _ALIGN_CACHE_RAW: dict | None = None
 
 
@@ -90,7 +39,7 @@ MODEL = "glm-5.3:free"
 MODEL_FALLBACK = "glm-5.3-thinking:free"   # streams over SSE; slower lane
 PROVIDER = "unorouter"
 
-# §4 matrix — (type, difficulty) -> count
+# matrix: (type, difficulty) -> count
 MATRIX = {
     ("Faktentreue", "Easy"): 4, ("Faktentreue", "Medium"): 10, ("Faktentreue", "Hard"): 7,
     ("Boolesche Logik", "Easy"): 2, ("Boolesche Logik", "Medium"): 2, ("Boolesche Logik", "Hard"): 5,
@@ -98,14 +47,14 @@ MATRIX = {
     ("Kontextuelle Zusammenfassung", "Easy"): 4, ("Kontextuelle Zusammenfassung", "Medium"): 5, ("Kontextuelle Zusammenfassung", "Hard"): 4,
 }
 DIFF_QUOTA = {"Easy": 21, "Medium": 22, "Hard": 17}
-AUTHOR_SLOTS = {"Easy": 5, "Medium": 5}   # §3.5: 10 author-centric samples
-# §3.4: 4 negative Boolean detail-traps (v1 spread: 1 Easy + 1 Medium + 2 Hard)
+AUTHOR_SLOTS = {"Easy": 5, "Medium": 5}   # 10 author-centric samples
+# 4 negative Boolean traps: 1 Easy, 1 Medium, 2 Hard
 BOOLEAN_NEGATIVE_PLAN = {"Easy": 1, "Medium": 1, "Hard": 2}
 ALIGN_THRESHOLD = 0.40
 
 
 # --------------------------------------------------------------------------- #
-# Graph model + alignment (same semantics as build_dataset.py / deep_dump.py)
+# Graph model and alignment
 # --------------------------------------------------------------------------- #
 def _load():
     import numpy as np
@@ -129,7 +78,7 @@ def _load():
                 best = max(best, float(np.dot(v, w) / (np.linalg.norm(v) * np.linalg.norm(w))))
         return best
 
-    # per-child aligned members sorted best-first (same rule as build_dataset)
+    # aligned members of each child, best first
     child_files: dict[str, list[tuple[str, float]]] = {}
     for cid, c in children.items():
         rows = [(fp, a) for fp in c.get("member_filepaths", [])
@@ -158,10 +107,8 @@ def _read_meta(fp: str) -> dict:
 
 
 def _l2_chunks(txt: str, max_chars: int = 1400) -> list[dict]:
-    """v5 (G.4): inherit the L2 raw-chunk methodology — extract the `###`
-    section bodies (the exact text the Qdrant `chunks` collection stores at
-    ingestion and the pipeline retrieves at S6), normalized like the
-    semantic chunker (whitespace-joined), capped for prompt budget."""
+    """Split a corpus file into its ### section
+    bodies, like the L2 chunks of the pipeline."""
     import re
     out = []
     parts = re.split(r"^### (.*)$", txt, flags=re.M)
@@ -176,10 +123,8 @@ def _l2_chunks(txt: str, max_chars: int = 1400) -> list[dict]:
 
 
 def _select_l2_chunks(slot: dict, by_id, align) -> list[dict]:
-    """v5 (G.4): L2-mirroring chunk selection — per gold file, rank its raw
-    chunks by jina-v3 cosine against the slot's seed/child definitions (the
-    same `def`/`de` cache signals the pipeline's dense lane uses) and keep
-    the best 1–2 per file (top 6 overall), like the L2 hybrid's top-k."""
+    """Pick the best 1-2 raw chunks per gold file by
+    cosine against the slot's concept definitions."""
     import numpy as np
 
     def _cos(a, b):
@@ -199,16 +144,15 @@ def _select_l2_chunks(slot: dict, by_id, align) -> list[dict]:
         meta = _read_meta(fp)
         for ch in meta["chunks"]:
             dv = cache.get(f"desc|{fp}")
-            # chunk-level scoring: header+body vs the definition vectors via
-            # the file-description proxy when the chunk itself isn't cached;
-            # fall back to lexical-overlap scoring with the concept labels.
+            # score the chunk against the definition vectors;
+            # fall back to word overlap with the concept labels
             best = 0.0
             if query_vecs and dv is not None:
                 for qv in query_vecs:
                     best = max(best, _cos(dv, qv))
             if best == 0.0:
-                # lexical fallback: overlap of chunk tokens with the
-                # concepts' EN/DE labels + definitions
+                # word-overlap fallback with the
+                # concepts' EN/DE labels and definitions
                 import re
                 ct = set(re.findall(r"[a-zäöüß]{5,}", (ch["header"] + " " + ch["text"]).lower()))
                 for cid in list(slot["seeds"]) + list(slot.get("children", [])):
@@ -236,9 +180,8 @@ def _norm(s: str) -> str:
 
 
 def _dominant_group(node: dict) -> str:
-    """Coarse corpus-domain group of a parent (first path component of its
-    dominant source category — Zeitung / Wissenschaft / Belletristik /
-    Gebrauchsliteratur) for the §3.1 diversity matrix."""
+    """Coarse corpus group of a parent (Zeitung,
+    Wissenschaft, Belletristik or Gebrauchsliteratur)."""
     cats = node.get("category_counts")
     if isinstance(cats, dict) and cats:
         top = max(cats.items(), key=lambda kv: kv[1])[0]
@@ -258,9 +201,8 @@ def _dominant_group(node: dict) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Author-filter survival (§3.5) — same semantics as
-# graph_retriever_agent._family_author_match / _author_matches:
-# prefix-tolerant surname-core token match, recall-safe on empty metadata.
+# Author filter check, same rules as in graph_retriever_agent
+# (prefix match, empty metadata passes)
 # --------------------------------------------------------------------------- #
 _AUTHOR_PREFIXES = {
     "von", "v", "de", "der", "den", "dem", "und", "freiherr", "freiherrn",
@@ -300,7 +242,7 @@ def _author_matches(top_authors, names: list[str]) -> bool:
     if not cores:
         return True
     if not top_authors:
-        return True   # sparse metadata → recall-safe (same as the pipeline)
+        return True   # no author data -> keep (same as the pipeline)
     for a in top_authors:
         for t in _author_tokens(a):
             if len(t) >= 4 and any(t.startswith(c) or c.startswith(t) for c in cores):
@@ -324,9 +266,8 @@ def child_author_survives(by_id: dict, child_cid: str, names: list[str]) -> bool
 
 
 # --------------------------------------------------------------------------- #
-# v1 fingerprints (freshness baseline) — static data extracted from the
-# original hand-authored v1 dataset (eval/samples.py, removed 2026-09-06 in
-# favor of this generator); kept as JSON so the v2 builder is self-contained.
+# v1 fingerprints: data from the old
+# hand-made v1 set, so new samples stay fresh
 # --------------------------------------------------------------------------- #
 V1_FINGERPRINTS = Path(__file__).resolve().parent / "_v1_fingerprints.json"
 
@@ -341,10 +282,8 @@ def _v1_signatures() -> tuple[set, set, dict]:
 
 
 def _person_surface(name: str) -> str:
-    """The question-facing form of a personal author name: strip
-    institutional tails ('Schreiber und Berichterstatter', '... Prediger'),
-    genitive 's', punctuation and honorific prefixes — e.g.
-    'F. C. Laukhards' -> 'F. C. Laukhard'."""
+    """Question form of an author name: strip job
+    titles, genitive s, punctuation and prefixes."""
     import re
     n = (name or "").strip()
     # cut institutional tails after the surname
@@ -352,16 +291,15 @@ def _person_surface(name: str) -> str:
                    " Prediger", " Herausgeber", " Redakteur"):
         if marker.lower() in n.lower():
             n = n.split(marker)[0].rstrip(" ,;").strip()
-    # genitive 's attached with apostrophe or directly: "Laukhards" stays
-    # (could be plural) — but "Gryphii" (Latin genitive) -> strip trailing 'i'
+    # genitive s: "Laukhards" stays (could be plural),
+    # but the Latin "Gryphii" loses the trailing i
     n = re.sub(r"[\.,;]+$", "", n).strip()
     return n
 
 
 def _strong_author(name: str) -> bool:
-    """A name usable as §3.5 question surface: a PERSONAL name (named
-    authors, poets, writers, renowned artists) — not an anonymous,
-    institutional or periodical marker."""
+    """True if the name is a real personal name (not
+    anonymous, an institution or a periodical)."""
     import re
     if not name:
         return False
@@ -384,16 +322,13 @@ def _strong_author(name: str) -> bool:
     articles = {"der", "die", "das", "den", "dem", "des", "ein", "eine"}
     if toks[0] in articles:
         return False
-    # honorific initials only ('Pr.', 'M.', 'J. H.') are fine, but a lone
-    # mononym + honorific like 'Pr. Abrahamas' is a homily pseudonym —
-    # require at least one token of length >= 6 that is NOT a known prefix
+    # initials are fine, but a single short name plus an
+    # initial is a pseudonym: need one token of 6+ chars
     longs = [t for t in toks if len(t) >= 6 and t not in _AUTHOR_PREFIXES]
     if not longs:
         return False
-    # reject genitive/Latin pseudonym artifacts on the surname
-    # ('Laukhards' — author wrote 'Laukhard', 'Gryphii' — 'Gryphius'):
-    # surname ending in a bare 's'/'ii' attached to the personal core is
-    # a possessive filing form, not a question surface
+    # reject genitive or Latin forms of the
+    # surname (e.g. 'Laukhards', 'Gryphii')
     core = _name_core(name)
     if core.endswith("ii"):
         return False
@@ -403,7 +338,7 @@ def _strong_author(name: str) -> bool:
 
 
 # --------------------------------------------------------------------------- #
-# Slot planning — deterministic, domain-balanced, anti-overlap vs v1
+# Slot planning: deterministic, balanced over domains, no overlap with v1
 # --------------------------------------------------------------------------- #
 def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
     v1_sigs, _v1_q, _v1_files = _v1_signatures()
@@ -412,20 +347,16 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
         return (diff, tuple(sorted(seeds)), tuple(sorted(kids)))
 
     def fresh_files(cands: list[tuple[str, float]], want: int) -> list[str]:
-        """v5 (G.2): PURE best-fit ranking — the v1-freshness preference is
-        eliminated. Gold files must be the most representative/most
-        retrievable members (highest jina-v3 cosine), not artificially
-        fresh tail files. `want` <= 0 means: take the FULL aligned set."""
+        """Best-fit ranking: take the most representative
+        members (highest cosine); want <= 0 takes all."""
         rows = sorted(cands, key=lambda x: -x[1])
         if want and want > 0:
             rows = rows[:want]
         return [fp for fp, _a in rows]
 
     def decade_unsafe(seed_cids: list[str], files: list[str]) -> bool:
-        """v5 (G.4.1): True iff ANY gold file's year-bucket is NOT
-        survivable by EVERY gold seed — such a slot's question must not
-        mention years (prompt-banned), else the S0 decade gate could
-        exclude a gold seed from the parent catalog."""
+        """True if a gold file's decade is not covered by every
+        gold seed (then the question must not name years)."""
         for fp in files:
             y = _read_meta(fp)["year"]
             digits = "".join(ch for ch in (y or "") if ch.isdigit())
@@ -436,9 +367,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
         return False
 
     def decade_survives(seed_cids: list[str], decades_expected: list[int]) -> bool:
-        """v5 (G.4.1): every gold seed must survive the S0 decade gate —
-        either sparse metadata (no decades property → recall-safe) or at
-        least one expected bucket present."""
+        """True if every gold seed passes the
+        decade gate (no decades data also passes)."""
         if not decades_expected:
             return True
         for cid in seed_cids:
@@ -448,8 +378,7 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
         return True
 
     def _year_buckets(files: list[str]) -> set[int]:
-        """Decade buckets of the gold files' own Years — the decades a
-        question grounded in these files can legitimately pin."""
+        """Decade buckets of the gold files' own years."""
         out = set()
         for fp in files:
             y = _read_meta(fp)["year"]
@@ -469,12 +398,9 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
     kids_of = lambda pid: [cid for cid in children
                            if children[cid].get("parent_concept") == pid]
 
-    # ---------------- Easy candidates: causal-edge questions ---------------- #
-    # Easy semantics (§3.0): 2 seeds = edge endpoints, gold files = aligned
-    # members of either endpoint's children. The 23-edge DAG is finite and
-    # v1 used 16 edge pairs — an edge already used at Easy in v1 may be
-    # reused here (fresh question + fresh gold files keep the sample new;
-    # v1 itself reuses edges across Easy/Hard samples).
+    # ---------------- Easy candidates: causal link questions ----------------
+    # Easy: 2 seeds = the ends of a link, gold
+    # files = aligned members of their children
     easy_cands: list[dict] = []
     for e in sorted(causal, key=lambda e: (-e["agreement_score"], e["source"])):
         a, b, rel = e["source"], e["target"], e["relation"]
@@ -482,8 +408,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
         fb = [r for cid in kids_of(b) if child_files[cid] for r in child_files[cid]]
         if not fa or not fb:
             continue
-        # v5 G.2: full aligned set per endpoint (best-fit ordered), cap 4;
-        # G.4.1: decade-compatible files only
+        # full aligned set per end (best first),
+        # max 4, only decade-compatible files
         files = dedupe_cap(fresh_files(fa, 0) + fresh_files(fb, 0), 4)
         easy_cands.append({
             "difficulty": "Easy", "seeds": [a, b], "children": [],
@@ -493,8 +419,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
             "domain": _dominant_group(parents.get(a) or by_id[a]),
         })
 
-    # author-centric Easy candidates (§3.5): any edge, each side contributing
-    # a strongly-authored aligned file; both families survive the filter
+    # author-centric Easy candidates: each
+    # side gives a file with a strong author
     easy_auth_pool: list[dict] = []
     for e in sorted(causal, key=lambda e: (-e["agreement_score"], e["source"])):
         a, b, rel = e["source"], e["target"], e["relation"]
@@ -537,7 +463,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
             "domain": _dominant_group(parents.get(a) or by_id[a]),
         })
 
-    # ---------------- Medium candidates: per family, fresh child pair ------- #
+    # ---------------- Medium candidates: per
+    # family, a fresh child pair ----------------
     med_cands: list[dict] = []
     fams = [(pid, [cid for cid in kids_of(pid) if child_files[cid]])
             for pid in parents]
@@ -558,8 +485,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
         if not pair:
             continue
         c1, c2 = pair
-        # v5 G.2: full aligned set per chosen child (siblings are gold,
-        # not distractors), cap 4; G.4.1: decade-compatible files only
+        # full aligned set per chosen child,
+        # max 4, only decade-compatible files
         files = dedupe_cap(
             fresh_files(child_files[c1], 0) + fresh_files(child_files[c2], 0), 4)
         med_cands.append({
@@ -572,8 +499,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
             "domain": _dominant_group(parents.get(pid) or by_id[pid]),
         })
 
-    # author-centric Medium candidates (§3.5): family where 2 gold children
-    # each carry a strong author file; family AND children survive the gate
+    # author-centric Medium candidates: 2 gold
+    # children with a strong author file each
     med_auth_pool: list[dict] = []
     for pid, good in fams:
         best = None
@@ -627,7 +554,8 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
                 "domain": _dominant_group(parents.get(pid) or by_id[pid]),
             })
 
-    # ---------------- Hard candidates: per edge, fresh child pair ---------- #
+    # ---------------- Hard candidates: per
+    # link, a fresh child pair ----------------
     hard_cands: list[dict] = []
     for e in sorted(causal, key=lambda e: (-e["agreement_score"], e["source"])):
         a, b, rel = e["source"], e["target"], e["relation"]
@@ -646,8 +574,7 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
         if not pair:
             continue
         x, y = pair
-        # v5 G.2: full aligned set per cross-side child, cap 4;
-        # G.4.1: decade-compatible files only
+        # full aligned set per child, max 4, only decade-compatible files
         files = dedupe_cap(
             fresh_files(child_files[x], 0) + fresh_files(child_files[y], 0), 4)
         hard_cands.append({
@@ -660,15 +587,14 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
             "domain": _dominant_group(parents.get(a) or by_id[a]),
         })
 
-    # ---------------- domain-balanced selection ------------------------------ #
+    # ---------------- domain-balanced selection ----------------
     domain_used: collections.Counter = collections.Counter()
 
     def pick(pool: list[dict], want: int) -> list[dict]:
         out: list[dict] = []
         remaining = list(pool)
         while len(out) < want and remaining:
-            # least-used domain first, then larger gold sets (v5 G.2:
-            # full aligned-set draw favors coverage), then stable order
+            # least used domain first, then bigger gold sets, then stable order
             remaining.sort(key=lambda s: (domain_used[s["domain"]],
                                           -len(s["files"]),
                                           s["seeds"][0]))
@@ -677,7 +603,7 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
             domain_used[nxt["domain"]] += 1
         return out
 
-    # author slots first (scarcest): 5 Easy + 5 Medium, distinct families
+    # author slots first (they are rare): 5 Easy + 5 Medium, different families
     auth_out: list[dict] = []
     used_fams: set[str] = set()
     for cand in sorted(easy_auth_pool,
@@ -724,7 +650,7 @@ def plan_slots(by_id, parents, children, causal, child_files) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# Type assignment — hit the §4 matrix exactly; author slots are F/K/Z only
+# Type assignment: match the matrix exactly; author slots only get F/K/Z
 # --------------------------------------------------------------------------- #
 def assign_types(slots: list[dict]) -> list[dict]:
     needs = dict(MATRIX)
@@ -754,7 +680,7 @@ def assign_types(slots: list[dict]) -> list[dict]:
         take("Medium", "Boolesche Logik", no_bool)
     for _ in range(5):
         take("Hard", "Boolesche Logik", no_bool)
-    # Komplexes Schließen: Easy 11 / Medium 5 / Hard 1
+    # Komplexes Schliessen: Easy 11, Medium 5, Hard 1
     for _ in range(11):
         take("Easy", "Komplexes Schließen")
     for _ in range(5):
@@ -780,7 +706,7 @@ def assign_types(slots: list[dict]) -> list[dict]:
 
 
 def plan_boolean_polarity(typed: list[dict]) -> None:
-    """§3.4: 4 Nein detail-traps — 1 Easy + 1 Medium + 2 Hard (v1 spread)."""
+    """4 Nein traps: 1 Easy, 1 Medium, 2 Hard."""
     for diff, n_neg in BOOLEAN_NEGATIVE_PLAN.items():
         booles = [s for s in typed
                   if s["question_type"] == "Boolesche Logik"
@@ -790,7 +716,7 @@ def plan_boolean_polarity(typed: list[dict]) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# LLM drafting — model via UNOROUTER (failover-capable FauLlmApi), resumable
+# LLM drafting through UNOROUTER (with failover), resumable
 # --------------------------------------------------------------------------- #
 def _load_draft_cache() -> dict:
     if DRAFT_CACHE.exists():
@@ -903,9 +829,8 @@ def _slot_user_prompt(slot: dict, by_id, feedback: str = "") -> str:
             + "; ".join(slot["authors"])
         )
     if slot.get("decade_unsafe"):
-        # v5 (G.4.1): a gold file's year-bucket is not survivable by every
-        # gold seed — the question must NOT mention any year/decade/period,
-        # else the S0 decade gate could exclude a gold seed pre-LLM.
+        # the question must not name a year if a
+        # gold file's decade could drop a gold seed
         lines.append(
             "ZEIT-VERBOT: Die Frage darf KEINE Jahre, Jahrzehnte, Epochen "
             "oder Zeitangaben enthalten (keine 'im 17. Jahrhundert', keine "
@@ -1000,10 +925,7 @@ def _extract_json(text: str) -> dict | None:
 
 def _call_llm(api, slot: dict, by_id, feedback: str = "",
               model: str = MODEL, temperature: float = 0.4) -> dict:
-    """Draft one slot. v5: primary lane glm-5.3:free; on failure (busy
-    free-tier / empty completion) retry once on the fallback lane
-    glm-5.3-thinking:free (SSE-streaming reasoning model) — the failover
-    client itself also rotates providers on 429/503."""
+    """Draft one slot with the main model, retry once on the fallback model."""
     try:
         out = api.chat_completions_api(
             model=model,
@@ -1065,7 +987,7 @@ def draft_all(typed: list[dict], by_id, limit: int | None = None,
 
 
 # --------------------------------------------------------------------------- #
-# Type-form + surface checks (§3.3) — deterministic, drive the repair loop
+# Form and surface checks (drive the repair loop)
 # --------------------------------------------------------------------------- #
 _Q_WORDS = {"wer", "wie", "was", "welche", "welcher", "welches", "wann",
             "wo", "warum", "wodurch", "womit", "woran", "worauf", "wozu",
@@ -1117,9 +1039,7 @@ def _surface_errors(sample: dict, by_id) -> list[str]:
             ln = _norm(label)
             if len(ln) >= 4 and ln in qn:
                 errs.append(f"Label-Leak: '{label}' (Konzept {cid}) in Frage")
-    # v5 (G.4.1): decade-unsafe slots must not pin a year — a year in the
-    # question could activate a decade bucket that excludes a gold seed
-    # from the S0-gated parent catalog.
+    # no year in the question if the slot is decade-unsafe
     years = re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sample["question"])
     if years and sample.get("decade_filter_expected", "") == "" and \
             sample.get("_decade_unsafe"):
@@ -1188,11 +1108,8 @@ def build_v2_samples(typed: list[dict]) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# Validation — the v1 build_dataset.py `validate()` logic, folded in verbatim
-# (same rules: concept existence, per-difficulty semantics, gold-file
-# membership + jina-v3 alignment ≥ 0.40, anti-cheating label leakage,
-# evidence_relations against the causal DAG / HAS_SUBTHEME lineage, decade
-# determinism, type/difficulty quotas).
+# Validation: concepts exist, difficulty rules, gold files are
+# aligned members, no label leaks, valid evidence relations
 # --------------------------------------------------------------------------- #
 def _validator_data():
     d = json.loads(NODES_JSON.read_text(encoding="utf-8"))
@@ -1251,7 +1168,7 @@ def validate_v2(samples: list[dict]) -> list[str]:
         seeds = s["gold_seed_concepts"]
         kids = s["gold_child_concepts"]
 
-        # --- concepts exist ---------------------------------------------------
+        # --- concepts exist ---
         for cid in seeds:
             if cid not in parents:
                 errors.append(f"{sid}: seed '{cid}' is not a parent concept")
@@ -1259,7 +1176,7 @@ def validate_v2(samples: list[dict]) -> list[str]:
             if cid not in children:
                 errors.append(f"{sid}: child '{cid}' is not a child concept")
 
-        # --- per-difficulty semantics -----------------------------------------
+        # --- difficulty rules ---
         if diff not in ("Easy", "Medium", "Hard"):
             errors.append(f"{sid}: difficulty must be Easy/Medium/Hard, got {diff!r}")
         if diff == "Easy":
@@ -1297,8 +1214,8 @@ def validate_v2(samples: list[dict]) -> list[str]:
         if kids and not (1 <= len(kids) <= 10):
             errors.append(f"{sid}: children must be 1..10, got {len(kids)}")
 
-        # --- gold files: on disk, member of gold child (Easy: of any child of
-        #     the seed parents, or the parents themselves); aligned to child ---
+        # --- gold files: on disk, members of a
+        # gold child, aligned to the child ---
         allowed: dict[str, dict] = {}  # fp -> owning child (for alignment)
         for cid in kids:
             for fp in children[cid].get("member_filepaths", []):
@@ -1326,7 +1243,7 @@ def validate_v2(samples: list[dict]) -> list[str]:
                 elif a < ALIGN_THRESHOLD:
                     errors.append(f"{sid}: gold file alignment {a:.2f} < {ALIGN_THRESHOLD}: {fp}")
 
-        # --- anti-cheating: no exact concept labels in the question -----------
+        # --- no exact concept labels in the question ---
         qn = _norm(s["question"])
         for cid in set(seeds) | set(kids):
             n = by_id.get(cid)
@@ -1337,7 +1254,7 @@ def validate_v2(samples: list[dict]) -> list[str]:
                 if len(ln) >= 4 and ln in qn:
                     errors.append(f"{sid}: label leakage — '{label}' (concept {cid}) appears in question")
 
-        # --- evidence_relations: required, valid -------------------------------
+        # --- evidence_relations: required and valid ---
         rels = s["evidence_relations"]
         if not rels:
             errors.append(f"{sid}: evidence_relations must be tracked for every sample")
@@ -1370,15 +1287,14 @@ def validate_v2(samples: list[dict]) -> list[str]:
                     and any("HAS_SUBTHEME" not in r for r in rels)):
                 errors.append(f"{sid}: Hard must record full chain (HAS_SUBTHEME + causal)")
 
-        # --- decade filter ------------------------------------------------------
+        # --- decade filter ---
         exp = s["decade_filter_expected"]
         got = extract_decades(s["question"])
         if exp:
             got_dec = ",".join(str(d) for d in got["decades"]) if got else ""
             if got_dec != exp:
                 errors.append(f"{sid}: decade_filter_expected={exp!r} but extract_decades -> {got_dec!r}")
-            # v5 (G.4.1): decade SURVIVAL — every gold seed must survive the
-            # S0 decade gate (sparse metadata → recall-safe)
+            # every gold seed must pass the decade gate
             exp_buckets = {int(x) for x in exp.split(",") if x.strip()}
             for cid in seeds:
                 nd = {int(d) for d in by_id.get(cid, {}).get("decades", [])}
@@ -1390,7 +1306,7 @@ def validate_v2(samples: list[dict]) -> list[str]:
         elif got is not None:
             errors.append(f"{sid}: decade_filter_expected empty but extract_decades -> {got['decades']}")
 
-        # --- basics ---------------------------------------------------------------
+        # --- basics ---
         if not s["evidence"]:
             errors.append(f"{sid}: empty evidence")
         for f in ("question", "answer", "question_type", "source", "authoring_rationale"):
@@ -1530,7 +1446,7 @@ def emit(samples: list[dict]) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Repair loop — redraft samples that fail form/surface/validator checks
+# Repair loop: redraft samples that fail the checks
 # --------------------------------------------------------------------------- #
 def repair(samples: list[dict], typed: list[dict], by_id, rounds: int,
            model: str = MODEL) -> list[dict]:
@@ -1649,13 +1565,8 @@ def main():
             slot["draft"] = cache[_cache_key(slot)]
         samples = build_v2_samples(typed)
 
-        # v1-freshness assertions: question text must be unique vs v1 for
-        # every sample; Medium/Hard (difficulty, seeds, children) signatures
-        # must be fresh (the planner enforces this). Easy edge pairs MAY
-        # repeat — the causal DAG has only 23 edges and v1 used 16 of them
-        # (v1 itself reuses edges across Easy/Hard samples); freshness comes
-        # from the new question (file freshness preference was REMOVED in
-        # v5 G.2 — pure best-fit ranking).
+        # freshness: every question must be new compared to v1;
+        # Medium/Hard signatures must be new too (Easy links may repeat)
         v1_sigs, v1_questions, _ = _v1_signatures()
         for s in samples:
             sig = (s["difficulty"],

@@ -1,18 +1,4 @@
-"""
-Shared LLM access for the agentic pipeline — thin wrapper over fau-llm-api.py.
-
-Model roster (Agentic_Pipeline.md):
-- Orchestrator / Graph_Retriever / Generator: strong MoE (deepseek-v4-flash
-  via the multi-provider failover of FauLlmApi — FAU gateway first, NVIDIA /
-  OpenRouter / TokenRouter / Zenmux dissipation on 429s)
-- Reflector: high-reasoning default (user-override via RELECTOR_MODEL env;
-  default deepseek-v4-flash — "qwen3.8 flash or deepseek-v4-flash" per the
-  spec's final Q&A, with gpt-oss-120b avoided per the NOTE)
-
-Every call uses a Pydantic response_model (structured output); a parse
-failure is treated as unavailability by the callers and triggers their
-deterministic fallbacks (B.6/B.7 design invariants).
-"""
+"""Shared LLM access for the agents, a thin wrapper around fau-llm-api.py."""
 
 from __future__ import annotations
 
@@ -41,21 +27,17 @@ _api_instance = None
 
 
 class LlmCancelled(BaseException):
-    """The user stopped the run (UI Stop): raised by every LLM call
-    in flight or started after the stop. A BaseException so the agents'
-    broad ``except Exception`` fallbacks let it unwind the pipeline."""
+    """Raised when the user stops the run.
+
+    It is a BaseException so the agents' "except
+    Exception" fallbacks do not catch it.
+    """
 
 
 class LlmClient:
-    """Process-wide FauLlmApi singleton with timing + fail-safe semantics.
+    """One shared FauLlmApi client with timing and safe fallbacks.
 
-    Model roles (startup default per user directive 2026-09-02: FAU's
-    ``deepseek-ai/DeepSeek-V4-Flash-0731`` drives the WHOLE pipeline unless
-    the user picks another model in the UI — that selection is persisted in
-    ``.pipeline_model.json`` and wins from the next start on):
-
-    - ``fast`` / ``strong`` / ``reasoning`` → deepseek-ai/DeepSeek-V4-Flash-0731
-      (all pipeline agents; UI-selectable per session, saved by default)
+    All agent roles use the same model, which the user can change in the UI.
     """
 
     def __init__(self):
@@ -68,24 +50,23 @@ class LlmClient:
         self._mod = mod
         import os
 
-        # startup default: FAU deepseek-v4-flash-0731 (env may override; a UI
-        # selection persisted in .pipeline_model.json wins over both)
+        # default model; the env var can change
+        # it and a saved UI choice wins over both
         default = os.getenv("STRONG_MODEL", "deepseek-ai/DeepSeek-V4-Flash-0731")
         self.fast = default
         self.strong = default
         self.reasoning = os.getenv("REFLECTOR_MODEL", default)
-        # kept available for callers that opt into the fast lane explicitly
+        # kept for callers that want the fast lane
         self.mistral_small = "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-FP8"
         self.deepseekv4 = "deepseek-ai/DeepSeek-V4-Flash-0731"
         self.gptoss = "gpt-oss-120b"
         self.mistral = "mistralai/Mistral-Medium-3.5-128B"
-        # provider the selected model is pinned to (UI selection) or None
+        # provider of the selected model (UI), or None
         self.selected_provider: str | None = None
-        # error sink (API run): called with {model, provider, error} for
-        # every LLM call that ends in failure — the chat streams it
+        # called with {model, provider, error} when
+        # an LLM call fails (shown in the chat)
         self.error_callback = None
-        # cancellation generation: UI Stop bumps it; every call started
-        # under an older generation is abandoned and sends nothing more
+        # bumped on Stop; calls from an older generation are dropped
         self._gen = 0
         # user model selection (UI): persisted selection wins over env
         saved = _load_model_selection()
@@ -97,12 +78,8 @@ class LlmClient:
                 self.selected_provider = provider
 
     # ------------------------------------------------------------------ #
-    # User model selection (UI) — one model drives the WHOLE end-to-end
-    # pipeline (Orchestrator decomposition, Graph_Retriever nomination,
-    # Reflector arbitration/reflection/C-RAG, Stage-5 file analysis,
-    # Generator). The logical id must be served by a healthy provider;
-    # register_user_model() wires it at runtime when needed (NVIDIA NIM
-    # free models are not in the static roster).
+    # Model selection from the UI: one model runs the whole pipeline.
+    # Models that are not in the static list are registered at runtime.
     # ------------------------------------------------------------------ #
     _SEL_LOCK = threading.Lock()
 
@@ -112,24 +89,20 @@ class LlmClient:
 
     def apply_model(self, model_id: str, provider: str | None = None,
                     persist: bool = True, pin: bool = False) -> bool:
-        """Point every pipeline LLM role at ``model_id``.
+        """Use model_id for every LLM role.
 
-        Fails (returns False, roles untouched) when no provider serves the
-        id — after attempting runtime registration on the UI providers
-        (``provider`` names the one the user picked it from; default tries
-        both fau/nvidia). ``pin`` (UI selection) routes every call through
-        ``provider`` under exactly ``model_id`` — no failover to other
-        providers or fallback ids; any other call unpins.
+        Returns False and changes nothing if no provider serves the
+        model. With pin, every call goes to that provider only.
         """
         with self._SEL_LOCK:
             old_pins = dict(self._api.pins)
             self._api.unpin_all()
             if pin and provider:
-                # pin first: the UI-only providers (groq / academiccloud)
-                # serve a model only while it is pinned to them
+                # pin first: Groq and AcademicCloud
+                # only serve a model while it is pinned
                 self._api.pin_model(model_id, provider)
             if provider:
-                # named provider only — validated against its live catalog
+                # only the named provider, checked against its live model list
                 self._api.register_model(model_id, provider)
             elif not any(p.serves(model_id) for p in self._api.providers):
                 # unknown provider: try each UI provider (validated)
@@ -158,15 +131,14 @@ class LlmClient:
         return self.strong
 
     def pin_selection(self) -> None:
-        """Pin the current model to its selected provider (API runs: the
-        persisted UI selection is restored unpinned at startup)."""
+        """Pin the current model to its selected provider."""
         if self.selected_provider and self.strong not in self._api.pins:
             self._api.unpin_all()
             self._api.pin_model(self.strong, self.selected_provider)
 
     def enable_ui_lanes(self) -> list[str]:
-        """Add the UI-only Groq / AcademicCloud providers (API process
-        only) and restore a persisted selection that points at one."""
+        """Add the Groq and AcademicCloud providers
+        and restore a saved selection that uses them."""
         from agents.ui_lanes import install
 
         names = install(self)
@@ -177,11 +149,8 @@ class LlmClient:
         return names
 
     # ------------------------------------------------------------------ #
-    # Cancellation (UI Stop) — every call runs in a worker thread that the
-    # caller waits on; a stop abandons the wait at once (LlmCancelled),
-    # closes the HTTP clients so in-flight requests fail, and the worker's
-    # abort predicate keeps the failover loop / lane router from sending
-    # anything more.
+    # Cancel (UI Stop): stop waiting at once,
+    # close the HTTP clients and send nothing more
     # ------------------------------------------------------------------ #
     def cancel_all(self) -> None:
         self._gen += 1
@@ -228,8 +197,7 @@ class LlmClient:
             pass
 
     # ------------------------------------------------------------------ #
-    # Context windows (2026-10-18) — the Tier-2 Reflector sizes its raw-
-    # chunk batches by the serving model's input limit.
+    # Context windows, used by Tier 2 to size its chunk batches
     # ------------------------------------------------------------------ #
     CONTEXT_FALLBACK = 32768
     _CTX_FIELDS = ("max_input_tokens", "context_length", "max_model_len",
@@ -238,9 +206,8 @@ class LlmClient:
     _ctx_catalogs: dict[str, dict[str, int]] = {}
 
     def _provider_contexts(self, provider) -> dict[str, int]:
-        """{model id: input-token limit} from one provider's live
-        /v1/models (the fields LiteLLM / OpenRouter / vLLM report);
-        fetched once per process, {} when the catalog states none."""
+        """Return {model id: input token limit}
+        from a provider's /v1/models (cached)."""
         with self._ctx_lock:
             if provider.name in self._ctx_catalogs:
                 return self._ctx_catalogs[provider.name]
@@ -262,9 +229,8 @@ class LlmClient:
         return out
 
     def context_window(self, model: str) -> int:
-        """Input-token limit for ``model``: the SMALLEST limit any serving
-        provider states (a call may fail over to any of them);
-        ``CONTEXT_FALLBACK`` when none states one."""
+        """Return the smallest input limit any provider
+        states for the model, else CONTEXT_FALLBACK."""
         limits = []
         for p in self._api.providers:
             try:
@@ -289,15 +255,10 @@ class LlmClient:
         retries: int = 2,
         wall_budget: float = 220.0,
     ) -> Optional[T]:
-        """Structured call; returns None on total failure (never raises).
+        """Structured LLM call. Returns None
+        if everything fails (never raises).
 
-        ``wall_budget`` bounds the TOTAL time (all providers + retries +
-        cooldown waits) so a single agent decision can never stall the
-        pipeline — callers fall back to their deterministic paths. Two
-        retries so a dead FAU backend (500 → permanently disabled → instant
-        failover to NIM/OpenRouter) still completes within the budget;
-        timeout 90 s fits the big-MoE default (deepseek-v4-flash measured
-        60–180 s under FAU load).
+        wall_budget limits the total time, so callers can fall back in time.
         """
         import time as _time
 
@@ -338,10 +299,8 @@ class LlmClient:
                 from pydantic import ValidationError
 
                 if isinstance(exc, ValidationError):
-                    # every serving provider answered but even the tolerant
-                    # parser found nothing usable: the same prompt would get
-                    # the same reply, so ask ONCE more with the parse error
-                    # spelled out (2026-10-20); then the caller's fallback
+                    # the reply could not be parsed: ask once
+                    # more with the parse error, then give up
                     if corrected:
                         break
                     corrected = True
@@ -396,13 +355,10 @@ class LlmClient:
         wall_budget: float = 240.0,
         on_token=None,
     ):
-        """Streaming text call — yields token chunks as they arrive.
+        """Streaming text call that yields tokens as they arrive.
 
-        True SSE streaming against the first healthy provider (all
-        endpoints are OpenAI-compatible); failover falls back to the
-        buffered call, whose full text is re-chunked so the caller's
-        token pipeline is identical either way. Returns the full text
-        as a final convenience value via ``on_token`` accumulation.
+        If streaming fails, it falls back to the
+        normal call and splits its text into pieces.
         """
         import time as _time
 
@@ -419,8 +375,7 @@ class LlmClient:
             for provider in api._pick_order(cands, model):
                 _stopped()
                 if getattr(provider, "routers", None) is not None:
-                    # buffered lane providers (groq / academiccloud) take
-                    # the abortable buffered path below
+                    # Groq and AcademicCloud use the buffered path below
                     continue
                 if provider.cooldown_remaining() > 0:
                     continue
@@ -432,10 +387,8 @@ class LlmClient:
                 try:
                     provider.rate_gate_acquire(
                         provider_model,
-                        # per-model RPM gates (cerebras walls, unorouter
-                        # 1/min free tiers): non-blocking — a full window
-                        # skips the provider instantly (no queue); the
-                        # stream lane falls to the next provider.
+                        # per-model rate limits: if the
+                        # window is full, skip this provider
                         non_blocking=provider_model in provider.model_rate_gates,
                     )
                     kwargs = self._mod._provider_kwargs(
@@ -490,8 +443,7 @@ class LlmClient:
             self._report_error(model, exc)
         _stopped()
 
-        # Buffered fallback (failover semantics preserved; re-chunked so
-        # the caller's streaming pipeline is unaffected)
+        # buffered fallback, split into pieces so streaming still works
         text = self.text(
             model, system_prompt, user_prompt,
             temperature=temperature, timeout=timeout,
@@ -506,17 +458,11 @@ class LlmClient:
 
 
 import os as _os
-# default provider set: cerebras first (burn the $5 free credit before
-# anything else — user directive 2026-09-13), then fau + nvidia (the
-# UI-facing pair), openrouter as a healthy extra failover lane
-# (self-disables for 6 h on 402 if credits run out).
-# tokenrouter/zenmux/unorouter stay out — their auth failures would burn
-# the failover budget on every call.
+# default providers if LLM_PROVIDERS is not set
 if not _os.environ.get("LLM_PROVIDERS"):
     _os.environ["LLM_PROVIDERS"] = "cerebras,fau,nvidia,openrouter,orcarouter"
 
-# persisted user model selection (UI "saved by default for later use");
-# CHAT_STATE_DIR relocates it (agents/state_dir.py)
+# saved model selection from the UI (CHAT_STATE_DIR can move it)
 from agents.state_dir import state_path as _state_path  # noqa: E402
 
 _MODEL_SELECTION_FILE = _state_path(REPO_ROOT / ".pipeline_model.json")
@@ -565,10 +511,8 @@ def get_llm() -> LlmClient:
 
 
 # --------------------------------------------------------------------------- #
-# Shared embedder singletons — one jina-v3 + one BM42 model per PROCESS.
-# The agentic pipeline fans out per-TODO nodes concurrently; without sharing,
-# each DenseEmbedder() would load its own ~1.2 GB jina-v3 copy and OOM the
-# box next to the chunk-ingest workers. All agents MUST use these.
+# Shared embedders: one jina-v3 and one BM42 model per
+# process. All agents must use these to save memory.
 # --------------------------------------------------------------------------- #
 _embed_lock = threading.Lock()
 _dense_embedder = None
@@ -576,7 +520,7 @@ _sparse_embedder = None
 
 
 def get_dense_embedder():
-    """Process-wide shared jina-v3 DenseEmbedder (thread-safe encode)."""
+    """Return the shared jina-v3 dense embedder (thread safe)."""
     global _dense_embedder
     with _embed_lock:
         if _dense_embedder is None:
@@ -597,9 +541,8 @@ def get_sparse_embedder():
         return _sparse_embedder
 
 
-# Layer-2 raw-chunk lanes (2026-10-18): Qwen3-Embedding-4B (FAU endpoint,
-# no local model) + German BM25 — shared so the per-query embedding cache
-# serves both the chunk probe and Layer 2 of the same TODO.
+# Layer-2 embedders: Qwen3-Embedding-4B (FAU API) and
+# German BM25, shared by the chunk probe and Layer 2
 _raw_dense_embedder = None
 _raw_sparse_embedder = None
 

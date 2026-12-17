@@ -1,28 +1,5 @@
-"""Tier 2 with two judges on the v4.3 graph lane (Enhanced-Ontology.md
-§14.12): does a second Reflector improve chunk recall and precision over
-gpt-oss-120b?
-
-The v4.3 graph lane's 42 sub-questions × their 20 Layer-2 chunks (the
-``ab_walk_gold_v2.py`` replay of the live prior) are split by the live
-batch plan — 5 calls of 4 distinct chunks per sub-question, no chunk in two
-calls — and every call carries exactly the live Tier-2 prompt
-(``ReflectorAgent._TIER2_SYSTEM`` + ``tier2_user_message``: the
-sub-question, the numbered raw chunk texts at TIER2_CHUNK_MAX_CHARS, the
-rubric; no title, id, rank or score). Judges:
-  gpt-oss-120b   the live model (FAU), one call per batch (cached)
-  second judge   scores entered per batch (``show`` / ``record``)
-Each judge's scores go through the live triage (>= 3 + rescue: the graph
-probe or BM25 rank <= 10) and the stricter ">= 4, floor 2 at >= 3"
-(§14.11), then the orchestrator's selection (``_best_chunks``, 20).
-Scored with the v7 scorer's functions; paired Wilcoxon (Holm).
-
-Commands:
-  build              batches → BATCHES (texts for display; not a result)
-  llm                gpt-oss-120b over every batch (cached)
-  show N             print batch N exactly as the judge reads it
-  record N s1..sk    store the second judge's scores for batch N
-  eval               tables → eval/test/results/ab_tier2_judges_v7.json
-"""
+"""Tier 2 with two judges on the v4.3 graph lane: does a second
+Reflector improve chunk recall and precision over gpt-oss-120b?"""
 from __future__ import annotations
 
 import csv
@@ -175,7 +152,7 @@ def evaluate() -> None:
              "within_1": round(sum(abs(x - y) <= 1 for x, y in zip(a, b)) / len(a), 3),
              "qwk": round(tt.qwk(a, b), 3)}
 
-    # selection-level metrics per judge × triage policy
+    # selection metrics per judge and triage policy
     plan = res["plan"]
     pols = {"live: >=3 + rescue": (3, True, None),
             ">=4, floor 2 at >=3": (4, False, 2)}

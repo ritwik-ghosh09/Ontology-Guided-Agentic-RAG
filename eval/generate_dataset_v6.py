@@ -1,59 +1,14 @@
-"""Build the v6 evaluation sets (Evaluation.md, Part V6).
+"""Build the v6 evaluation sets.
 
-Two sets, both grounded in the latest ontology (v3.3 nodes + the v3.4
-``persons`` vocabulary: 66 parents + 177 children, 18 causal links —
-``visualization/concept_pipeline/out/``):
+Main set (50): multi-hop questions over documents of different decades
+that name the same person, work or event and share a topic. Diagnostic
+set (10): questions along the ontology paths (Easy, Medium, Hard).
 
-* **Main set (50)** — built from the corpus outward. Each item links
-  documents of different decades and categories that name the same
-  **person**, **work** or **event** (gazetteer ``eval/gazetteer_v6.py``)
-  AND treat one concrete **common topic**, verified by the topic stage
-  (``eval/topics_v6.py``: embedding + word-overlap shortlist, Qwen topic
-  check, topic-driven expansion to up to three relevant chunks per file).
-  Every question needs multi-step reasoning — MuSiQue composition through a
-  hidden bridge, 2WikiMultiHopQA comparison / inference, fan-in synthesis
-  over three documents, contrastive unanswerable chains — and carries its
-  gold decomposition (sub-question, sub-answer, document, quoted chunks per
-  step). Six types: Faktentreue 10, Boolesche Logik 8 (4 Ja / 4 Nein),
-  Komplexes Schließen 9, Kontextuelle Zusammenfassung 8, Zeitlicher
-  Vergleich 9, Unbeantwortbar 6. The ontology labels each item afterwards.
-* **Diagnostic set (10)** — built from the ontology inward: Easy = one v3.3
-  causal link between two parents, Medium = two children of one parent,
-  Hard = child → causal link → child; the file pair must pass the same topic
-  check. Scored for traversal fidelity.
+Qwen writes the drafts, rule checks filter them,
+and a reviewing model solves and grades them.
 
-In both sets the gold outputs (answer, decomposition, evidence quotes, chunk
-ids, files, concepts) come from exactly the contexts the LLM saw when it
-wrote the question — never from a wider member set. Gold answers are
-elaborate (3–6 sentences with each document's details).
-
-Every draft must also pass the retrieval pipeline's own hard filters
-(``filter_problems``): when the question names a period, each evidence
-document's decade lies inside the S0 decade gate, and when it names
-persons, every gold concept passes the S0b author gate — Evaluation.md
-§V6.14.
-
-Roles: Qwen WRITES (``eval/llm_lanes_v6.py``: QwenCloud ``qwen3.8-flash``
-while its one-time quota lasts, Groq ``qwen/qwen3.8-27b`` on every key,
-AcademicCloud ``qwen3.8-27b`` only when both are exhausted, ≤ 750 requests
-ever). The reviewing model (Claude) SOLVES and GRADES: drafts that pass the
-deterministic checks wait in ``pending``; ``--review-export`` writes the
-review packets (questions only → closed book; questions + contexts → with
-contexts and per document; gold + decomposition → grading, per-step checks
-and the topic / multi-step / reasonable judgments) and ``--review-import``
-applies the verdicts. ``--verifier llm`` restores the earlier Qwen solver +
-grader.
-
-Usage (repo root):
-  .venv/bin/python eval/generate_dataset_v6.py --index      # corpus entity index (offline)
-  .venv/bin/python eval/generate_dataset_v6.py --topics     # topic stage (re-run = next round)
-  .venv/bin/python eval/generate_dataset_v6.py --plan       # slot plan (main + diagnostic)
-  .venv/bin/python eval/generate_dataset_v6.py --build      # Qwen drafts + deterministic checks (resumable)
-  .venv/bin/python eval/generate_dataset_v6.py --review-export [--review-all]
-  .venv/bin/python eval/generate_dataset_v6.py --review-import eval/_v6_review/verdicts_round1.json
-  .venv/bin/python eval/generate_dataset_v6.py --recheck    # re-run all checks on accepted items
-  .venv/bin/python eval/generate_dataset_v6.py --extend F=2 U=2   # more reserves
-  .venv/bin/python eval/generate_dataset_v6.py --emit       # write the CSV/JSONL sets + report
+Steps: --index, --topics, --plan, --build, --review-export, --review-import,
+--recheck, --extend, --emit (run from the repo root with .venv/bin/python).
 """
 
 from __future__ import annotations
@@ -90,7 +45,7 @@ logger = logging.getLogger("generate_dataset_v6")
 
 ONTO_DIR = REPO_ROOT / "visualization/concept_pipeline/out"
 NODES_JSON = ONTO_DIR / "v3_nodes.json"
-CAUSAL_JSON = ONTO_DIR / "v3_4/causal_edges.json"      # v3.3 (18 links; out/causal_edges.json holds v4 since 2026-10-18)
+CAUSAL_JSON = ONTO_DIR / "v3_4/causal_edges.json"      # v3.3 links (18)
 MEMBER_ALIGN = REPO_ROOT / "agents/_member_align_cache.json"
 CORPUS_DIR = REPO_ROOT / "dta_corpus"
 
@@ -112,7 +67,7 @@ F, B, K, Z, T, U = ("Faktentreue", "Boolesche Logik", "Komplexes Schließen",
                     "Unbeantwortbar")
 TYPE_CODE = {F: "F", B: "B", K: "K", Z: "Z", T: "T", U: "U"}
 
-# type -> (n, {kind: n}) — persons carry the emphasis, then dated works/events
+# type -> (n, {kind: n}); persons first, then dated works and events
 MAIN_PLAN: list[tuple[str, int, dict[str, int]]] = [
     (U, 6, {"person": 4, "work": 1, "event": 1}),
     (T, 9, {"person": 3, "work": 3, "event": 3}),
@@ -136,9 +91,8 @@ DIAG_RESERVES = 1                                  # per difficulty
 ALIGN_MIN = 0.40
 
 MIN_YEAR_GAP = 20            # linked documents lie in different decades
-# broad surveys and lexicons (Heeren 1809, Treitschke, Brümmer) mention
-# everyone, so "each document once" caps the main set near 30 items: a
-# document may serve up to three items, always with different chunks
+# surveys and lexicons mention everyone, so a document
+# may serve up to 3 items, always with different chunks
 DOC_MAX = 3
 SERIES_MAX = 4               # a series (newspaper, multi-volume work) per set
 ENTITY_MAX_RESERVE = 2       # reserves may reuse an entity (another link)
@@ -206,7 +160,7 @@ def _write_json(p: Path, obj) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Ontology (latest: v3.3)
+# Ontology (v3.3)
 # --------------------------------------------------------------------------- #
 class Onto:
     def __init__(self) -> None:
@@ -300,11 +254,11 @@ class Onto:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 1 — corpus entity index
+# Stage 1: corpus entity index
 # --------------------------------------------------------------------------- #
 def _author_surnames(files: list[str]) -> tuple[dict[str, tuple[str, str]], set[str]]:
-    """(surface form -> (entity key, display), given names) from the vetted
-    corpus authors."""
+    """(surface form -> (entity key, display),
+    given names) from the checked corpus authors."""
     from generate_dataset_v2 import _person_surface, _strong_author
 
     curated_keys = {_fold(k).replace("-", "") for k, *_ in FAMOUS_PERSONS}
@@ -332,7 +286,7 @@ def _author_surnames(files: list[str]) -> tuple[dict[str, tuple[str, str]], set[
         for v in list(variants):
             for suf in ("", "s", "ens", "'s"):
                 forms.setdefault(v + suf, (key, sur))
-    # a surname that is also somebody's given name is not distinctive
+    # a surname that is also a given name is not distinctive
     forms = {k: v for k, v in forms.items() if v[1] not in given}
     return forms, given
 
@@ -489,10 +443,10 @@ def build_index(workers: int = 14) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 2 — slot plan
+# Stage 2: slot plan
 # --------------------------------------------------------------------------- #
-# poets, writers and scholars first (the curated persons; corpus-author
-# surnames found by the scanner get no bonus — they are noisier)
+# poets, writers and scholars first; author surnames
+# found by the scanner get no bonus (they are noisier)
 _ROLE_BONUS = ("Dichter", "Schriftsteller", "Philosoph", "Gelehrter",
                "Reformator", "Humanist", "Naturforscher", "Historiker",
                "Theologe", "Pädagoge", "Kritiker", "Übersetzer")
@@ -536,9 +490,8 @@ def _context(docs: dict, fp: str, row: list, cid: str) -> dict:
 
 
 def _entity_ok(e: dict) -> bool:
-    """Corpus-author surnames must read as names: rarely after an article
-    or a preposition (nouns, places), often after a given name, an initial
-    or a title."""
+    """Author surnames must look like names: rarely after an article
+    or preposition, often after a given name, initial or title."""
     if e["kind"] == "person" and e["role"] == "Korpusautor":
         if e.get("article_ratio", 1) > 0.05 or e.get("prep_ratio", 1) > 0.10:
             return False
@@ -563,8 +516,8 @@ def _valid_year(y) -> bool:
 
 
 def _entity_min_year(e: dict) -> int | None:
-    """Earliest year a document can mention the entity: a work's or event's
-    first year, a person's birth + 15; None for antiquity / unknown."""
+    """Earliest year a document can mention the entity
+    (work or event start, birth + 15), or None."""
     dates = e.get("dates") or ""
     if "v. Chr" in dates or "Jh. v" in dates:
         return None
@@ -609,8 +562,8 @@ def _pair_score(onto: Onto, docs: dict, e: dict, a: str, b: str,
 
 
 def _candidates(onto: Onto, docs: dict, entities: dict) -> dict:
-    """Per entity: ranked doc pairs (gap >= MIN_YEAR_GAP), ranked pairs for
-    Zeitlicher Vergleich (gap >= MIN_YEAR_GAP_T) and ranked triples."""
+    """Per entity: ranked document pairs and
+    triples with enough years between them."""
     out = {}
     for key, e in entities.items():
         if not _entity_ok(e):
@@ -670,9 +623,7 @@ def _kind_sequence(kinds: dict[str, int]) -> list[str]:
     return seq
 
 
-# reasoning shape per question type (Evaluation.md §V6.3.4): MuSiQue
-# composition for fact questions, 2WikiMultiHopQA comparison / inference,
-# MuSiQue fan-in for summaries, MuSiQue-style contrastive unanswerable chains
+# reasoning shape per question type (MuSiQue and 2WikiMultiHopQA styles)
 REASONING = {F: "compositional", B: "comparison", K: "inference",
              Z: "fan-in", T: "comparison", U: "contrastive"}
 # the topic check's shape that a reasoning type needs
@@ -681,8 +632,8 @@ SHAPE = {"compositional": "bruecke", "comparison": "vergleich",
 
 
 def _reasoning(qt: str, shapes: list[str]) -> str:
-    """Boolean and Komplexes Schließen fall back to a bridge chain when the
-    topic check found a bridge but no comparable aspect / inference."""
+    """Boolean and Komplexes Schliessen fall back to
+    a bridge chain if no comparable aspect was found."""
     r = REASONING[qt]
     if qt in (B, K) and SHAPE[r] not in shapes and "bruecke" in shapes:
         return "compositional"
@@ -708,7 +659,8 @@ def _link_pool() -> dict[str, list[dict]]:
         v = ln.get("verdict") or {}
         if not (ln.get("contexts") and v.get("coherent") and v.get("same_entity")):
             continue
-        # tables of contents, registers, subscriber lists: no usable statements
+        # tables of contents, registers and
+        # subscriber lists have no usable statements
         ctxs = [c for c in ln["contexts"]
                 if not listlike(c.get("chunk_summary", ""), c.get("text", ""))]
         if {c["doc"] for c in ctxs} != {c["doc"] for c in ln["contexts"]}:
@@ -718,9 +670,8 @@ def _link_pool() -> dict[str, list[dict]]:
 
 
 class _Picker:
-    """Greedy choice of topic links for slots: every entity, document and
-    series at most once in the set; repeated top categories, sub-categories
-    and centuries are penalized."""
+    """Greedy choice of topic links for the slots: every entity, document and
+    series at most once; repeated categories and centuries are penalized."""
 
     def __init__(self, docs: dict, entities: dict, used_slots=(),
                  series_max: int = SERIES_MAX) -> None:
@@ -815,7 +766,7 @@ def plan_main(onto: Onto, index: dict) -> list[dict]:
     logger.info("main: coherent topic links %s",
                 {k: len(v) for k, v in pool.items()})
     picker = _Picker(docs, entities)
-    # demands: primaries round-robin over the types, then the reserves
+    # primaries round robin over the types, then the reserves
     seqs = {qt: _kind_sequence(k) for qt, n, k in MAIN_PLAN}
     demands = []
     for i in range(max(len(v) for v in seqs.values())):
@@ -830,8 +781,8 @@ def plan_main(onto: Onto, index: dict) -> list[dict]:
                 demands.append((qt, res_seq[qt][i], True))
     slots: list[dict] = []
     for qtype, kind, reserve in demands:
-        # distinct entities first; a reserve (or a primary nothing else can
-        # fill) may take a second link of an entity already in the set
+        # distinct entities first; a reserve may take a
+        # second link of an entity already in the set
         ln = None
         for emax in ((1, ENTITY_MAX_RESERVE) if reserve else (1, ENTITY_MAX_RESERVE)):
             ln = picker.best(qtype, kind, pool, entity_max=emax) or \
@@ -847,8 +798,8 @@ def plan_main(onto: Onto, index: dict) -> list[dict]:
         picker.take(ln["entity"], ln["files"])
         picker.used_chunks.update(c["chunk_id"] for c in ln["contexts"])
         slots.append(_main_slot(qtype, reserve, ln, entities))
-    # Boolean polarity: alternate Ja/Nein over primaries; reserves inherit
-    # the polarity of the primary they replace at build time
+    # Boolean polarity: alternate Ja/Nein over the primaries;
+    # reserves take the polarity of the primary they replace
     b_prim = [s for s in slots if s["question_type"] == B and not s["reserve"]]
     for i, s in enumerate(b_prim):
         s["boolean_negative"] = (i % 2 == 1)
@@ -904,17 +855,12 @@ def _best_chunk(client, fp: str, qvec, prefer: set[int] | None = None,
 def plan_diagnostic(onto: Onto, index: dict, llm_call, existing=(),
                     want: dict[str, int] | None = None,
                     parent_cap: int = 1, stop=None) -> list[dict]:
-    """Ontology-first slots (Easy: one causal link, Medium: two children of
-    a parent, Hard: child → link → child). For each path end the aligned
-    member files are paired; the topic check keeps the first file pair whose
-    passages share a concrete topic, and the topic pulls up to three chunks
-    per file (``topics_v6.expand``).
+    """Plan the diagnostic slots from the ontology (Easy: one causal link,
+    Medium: two children of a parent, Hard: child -> link -> child).
 
-    Extension (``existing`` = the planned diagnostic slots, ``want`` = new
-    slots per difficulty): files of existing slots stay unused, a parent may
-    serve ``parent_cap`` slots, links not used yet come first, and the new
-    slots continue each difficulty's type cycle as primaries. ``stop()``
-    true ends the search early and keeps the slots found so far."""
+    For each path the member files are paired and the
+    first pair that passes the topic check is kept.
+    """
     from topics_v6 import ChunkStore, _link_block, _ws as _tws, expand, topic_check
 
     docs, entities = index["docs"], index["entities"]
@@ -971,8 +917,8 @@ def plan_diagnostic(onto: Onto, index: dict, llm_call, existing=(),
         return f"{fp}#{idx}", off
 
     def choose(header: str, cands: list[tuple]) -> tuple | None:
-        """cands: [(files pair row, (concept_a, concept_b))]; one topic-check
-        call over all of them; the first coherent pair wins."""
+        """One topic check call over all candidate
+        pairs; the first coherent pair wins."""
         blocks, info = {}, {}
         for (_, fa, fb, ent), (cona, conb) in cands:
             (ca, oa), (cb, ob) = anchor(fa, cona, ent), anchor(fb, conb, ent)
@@ -1088,7 +1034,7 @@ def plan_diagnostic(onto: Onto, index: dict, llm_call, existing=(),
         add("Hard", e, [a, b], [ca, cb],
             [f"{a}-HAS_SUBTHEME->{ca}", f"{a}-{e['relation']}->{b}",
              f"{b}-HAS_SUBTHEME->{cb}"], got)
-    # Medium: two children of one parent (families not used above first)
+    # Medium: two children of one parent (unused families first)
     n_med = (want or {}).get("Medium", len(DIAG_PLAN["Medium"]) + DIAG_RESERVES)
     fams = []
     for pid, p in onto.parents.items():
@@ -1145,10 +1091,8 @@ def plan_diagnostic(onto: Onto, index: dict, llm_call, existing=(),
 
 def extend_diagnostic(want: dict[str, int], parent_cap: int = 2,
                       ac_stop: int | None = None) -> None:
-    """Append new primary slots to the diagnostic plan (existing slot ids
-    untouched): ``want`` = new slots per difficulty (missing = 0). With
-    ``ac_stop`` the search ends once AcademicCloud's request total reaches
-    it, and the slots found so far are still written."""
+    """Add new primary slots to the diagnostic
+    plan (existing slots stay as they are)."""
     onto = Onto()
     index = _read_json(INDEX_JSON, None)
     plan_d = _read_json(PLAN_JSON, None)
@@ -1167,32 +1111,29 @@ def extend_diagnostic(want: dict[str, int], parent_cap: int = 2,
 
 
 def extend_main(extra: dict[str, int], series_max: int = SERIES_MAX) -> None:
-    """Append reserve slots to the main plan without touching existing
-    slots (their ids key the build state), drawn from the coherent topic
-    links not used yet."""
+    """Add reserve slots to the main plan from topic
+    links not used yet (existing slots stay as they are)."""
     index = _read_json(INDEX_JSON, None)
     plan_d = _read_json(PLAN_JSON, None)
     docs, entities = index["docs"], index["entities"]
     state = _read_json(STATE_JSON, {"accepted": {}, "attempts": {}})
     manual = state.get("manual_reject", {})
-    # failed for good: attempted, not accepted, not waiting for an audit
-    # redraft; a DROPped slot stays blocked (its link was wrong)
+    # failed for good: tried, not accepted and not waiting for a redraft
     failed = {s["slot_id"] for s in plan_d["main"]
               if s["slot_id"] in state["attempts"]
               and s["slot_id"] not in state["accepted"]
               and s["slot_id"] not in manual}
-    # a DROPped slot is out for good too: its link stays blocked (``tried``)
-    # but its entity, documents and chunks may serve another link
+    # a dropped slot is out too: its link stays blocked, but
+    # its entity, documents and chunks can serve another link
     dropped = {sid for sid, why in manual.items() if str(why).startswith("DROP")}
     live = [s for s in plan_d["main"]
             if s["slot_id"] not in failed and s["slot_id"] not in dropped]
-    # a failed slot's documents may serve a new link; its exact
-    # (type, entity, file set) never comes back
+    # the documents of a failed slot may serve a new link,
+    # but its exact (type, entity, files) never comes back
     tried = {(s["question_type"], s["entity"]["key"],
               tuple(sorted({c["file"] for c in s["contexts"]})))
              for s in plan_d["main"]}
-    # a dropped link (wrong topic, shortcut, false premise) is wrong for
-    # every question type
+    # a dropped link is wrong for every question type
     tried |= {(qt, s["entity"]["key"],
                tuple(sorted({c["file"] for c in s["contexts"]})))
               for s in plan_d["main"] if s["slot_id"] in dropped
@@ -1245,7 +1186,7 @@ def plan() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 3 — LLM drafting
+# Stage 3: LLM drafting
 # --------------------------------------------------------------------------- #
 SYS_DRAFT = """\
 Du erstellst EIN Element eines deutschsprachigen Evaluationsdatensatzes mit \
@@ -1471,8 +1412,8 @@ def _docs_of(ctxs: list[dict]) -> dict[str, list[dict]]:
 
 
 def _ctx_persons(cs: list[dict]) -> list[str]:
-    """Persons the S0b gate knows for one document: its author and the
-    indexed persons whose names occur in its chunks."""
+    """Persons the author filter knows for one document:
+    its author and the indexed persons named in its chunks."""
     from filter_replay_v6 import question_persons
 
     out = []
@@ -1581,9 +1522,8 @@ def _diag_lines(slot: dict, onto: Onto) -> list[str]:
 
 
 def _extract_json(text: str) -> dict | None:
-    """The LAST complete JSON object in ``text``: a model that writes its
-    reasoning into the answer (glm-5.3-flash, 2026-10-15) may quote schema
-    fragments before the real object."""
+    """Return the last complete JSON object in the
+    text (some models quote schema parts first)."""
     if not text:
         return None
     t = text.strip()
@@ -1626,7 +1566,7 @@ def _extract_json(text: str) -> dict | None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 3b — deterministic checks
+# Stage 3b: rule checks
 # --------------------------------------------------------------------------- #
 _META_REF = re.compile(
     r"\b(im|in dem|laut|gemäß|nach dem|aus dem) (Text|Textauszug|Auszug|"
@@ -1670,9 +1610,8 @@ _KONTEXT_BAD = re.compile(
 
 
 def _meta_ref(text: str) -> bool:
-    """True when the text points at the prompt material rather than at the
-    sources' content ("in den Kontexten", "im Kontext", "K1", "im Text");
-    content phrases like "im zeitlichen Kontext der …" stay allowed."""
+    """True if the text refers to the prompt
+    material instead of the sources' content."""
     return bool(_META_REF.search(text) or _TEXT_ORDINAL.search(text)
                 or _KONTEXT_BAD.search(text))
 
@@ -1718,13 +1657,8 @@ def _corpus_has(term: str) -> bool:
 
 
 def normalize_draft(d: dict) -> dict:
-    """Top-level ``evidence`` = the union of the steps' evidence, in step
-    order (the drafter writes evidence per step only). Bridge chains: a
-    step 2 that spells the bridge out gets the MuSiQue placeholder '#1'
-    instead; a final question that names the bridge is replaced by the
-    composition — step 2 with '#1' replaced by ``bridge_description`` —
-    when that composition hides the bridge (the original is kept in
-    ``question_drafted``)."""
+    """Clean up a draft: build the top-level evidence from
+    the steps and use the '#1' placeholder in bridge chains."""
     steps = d.get("steps")
     if not isinstance(steps, list):
         return d
@@ -1772,8 +1706,8 @@ _BRIDGE_IGNORE = {"der", "die", "das", "den", "dem", "des", "ein", "eine",
 
 
 def _bridge_named(bridge: str, q: str) -> bool:
-    """True when the final question names the bridge (MuSiQue's shortcut:
-    then step 1 is not needed)."""
+    """True if the final question names the
+    bridge (then step 1 is not needed)."""
     qf = _fold(q)
     bf = " ".join(_fold(bridge).strip(" .,;:„“\"'").split())
     if len(bf) >= 4 and bf in " ".join(qf.split()):
@@ -1791,10 +1725,8 @@ def _bridge_named(bridge: str, q: str) -> bool:
 
 
 def _step_problems(slot: dict, d: dict, ctx: dict) -> list[str]:
-    """The decomposition (MuSiQue ``question_decomposition``): every
-    evidence step reads one document and quotes only it; bridge chains pass
-    the step-1 answer on as '#1' and keep it out of the final question;
-    comparison / inference / synthesis end in an aggregation step."""
+    """Check the decomposition: each step reads one document and quotes
+    only it, and bridge chains pass the step-1 answer on as '#1'."""
     rt = _slot_reasoning(slot)
     steps = [s for s in d.get("steps") or [] if isinstance(s, dict)]
     docs = {c["doc"] for c in slot["contexts"]}
@@ -1937,15 +1869,14 @@ def check_draft(slot: dict, d: dict, onto: Onto) -> list[str]:
         if ctx[cid]["doc"] not in used_docs:
             used_docs.append(ctx[cid]["doc"])
     errs += _step_problems(slot, d, ctx)
-    # a multi-step item draws evidence from >= 2 documents (Synthese: all)
+    # a multi-step item uses evidence from at least 2 documents (Synthese: all)
     n_docs = len({c["doc"] for c in slot["contexts"]})
     need = n_docs if rt == "fan-in" else 2
     if len(used_docs) < need:
         errs.append(f"Evidenz muss aus mindestens {need} verschiedenen Dokumenten "
                     f"stammen (gefunden: {used_docs or 'keine'}).")
-    # same_entity is a soft signal (2026-10-15): the topic check already
-    # asked it, the reviewer judges it, and the writer flagged false on links
-    # whose texts plainly treat the same event (it read it per chunk)
+    # same_entity is only a soft signal; the
+    # topic check and the reviewer judge it
     if d.get("topic_coherent") is False:
         errs.append("topic_coherent=false: die zitierten Abschnitte behandeln "
                     "das gemeinsame Thema nicht — wähle Abschnitte und Schritte, "
@@ -1976,9 +1907,7 @@ def gold_concepts(slot: dict, d: dict, onto: Onto) -> tuple[list, list, list]:
 
 
 def _named_ctx_authors(q: str, ctxs: list[dict]) -> list[str]:
-    """Context authors the question names by surname ("Reinking" for
-    "Theodori Reinkings"): the gazetteer proxy does not know every corpus
-    author, the gate does (``persons`` holds every member author)."""
+    """Context authors that the question names by surname."""
     from agents.graph_retriever_agent import _name_core
 
     qtok = set(re.findall(r"[a-z]+", _fold(q).replace("-", " ")))
@@ -1995,11 +1924,11 @@ def _named_ctx_authors(q: str, ctxs: list[dict]) -> list[str]:
 
 def filter_problems(slot: dict, d: dict, onto: Onto,
                     names: list[str] | None = None) -> list[str]:
-    """The pipeline's hard filters on this draft (Evaluation.md §V6.14):
-    S0 — when the question names a period, every evidence document's decade
-    must lie inside ``extract_decades(question)``; S0b — the persons the
-    question names (``names``, default: the gazetteer/corpus-author proxy of
-    eval/filter_replay_v6.py) must keep every gold concept alive."""
+    """The pipeline's hard filters on a draft.
+
+    S0: a period in the question must cover the decade of every evidence
+    document. S0b: every named person must pass the author gate.
+    """
     from agents.graph_retriever_agent import (
         _family_author_match, _node_author_match, extract_decades)
     from filter_replay_v6 import question_persons
@@ -2055,7 +1984,7 @@ def filter_problems(slot: dict, d: dict, onto: Onto,
 
 
 # --------------------------------------------------------------------------- #
-# Stage 3c — LLM verification (solver + grader)
+# Stage 3c: LLM verification (solver + grader)
 # --------------------------------------------------------------------------- #
 SYS_SOLVE = ("Du beantwortest Fragen zu historischen deutschen Texten in 1–3 "
              "deutschen Sätzen, nur mit dem, was die gegebenen Texte sagen. "
@@ -2118,17 +2047,15 @@ class Cache:
 
 
 def _cacheable(purpose: str, text: str) -> bool:
-    """A JSON reply that does not parse (cut off mid-object, 2026-10-15:
-    glm-5.3-flash reasoning ate the output budget) must not be replayed."""
+    """A JSON reply that does not parse must not be replayed from the cache."""
     if purpose == "topic" or purpose.startswith("draft"):
         return _extract_json(text) is not None
     return True
 
 
 def cached_llm():
-    """``call(purpose, system, user, max_tokens, temperature) -> (text, lane)``
-    over the dataset lanes, cached by prompt hash in ``_v6_llm_cache.json``
-    (the same key scheme as ``Builder._llm``)."""
+    """Cached LLM call over the dataset lanes: call(purpose,
+    system, user, max_tokens, temperature) -> (text, lane)."""
     from llm_lanes_v6 import DatasetLLM
 
     llm, cache = DatasetLLM(), Cache(CACHE_JSON)
@@ -2182,7 +2109,7 @@ class Builder:
         with self.lock:
             _write_json(STATE_JSON, self.state)
 
-    # ---------------------------------------------------------------- verify
+    # ---------------- verify ----------------
     def verify(self, slot: dict, d: dict) -> tuple[bool, dict, str]:
         qt = slot["question_type"]
         q, gold = d["question"], d["answer"]
@@ -2253,16 +2180,15 @@ class Builder:
             logger.exception("slot %s failed", slot["slot_id"])
             return None
 
-    # ---------------------------------------------------------------- slot
+    # ---------------- slot ----------------
     def build_slot(self, slot: dict) -> dict | str | None:
         sid = slot["slot_id"]
         if sid in self.state["accepted"]:
             return self.state["accepted"][sid]
         if sid in self.state["pending"]:
             return PENDING
-        # an audit / review rejection (``--reject``, ``--review-import``)
-        # seeds the first redraft, which revises the rejected draft;
-        # "DROP: …" retires the slot (its reserve takes over)
+        # an audit or review rejection seeds the first redraft;
+        # "DROP: ..." retires the slot (its reserve takes over)
         manual = self.state.get("manual_reject", {}).get(sid)
         if manual and manual.startswith("DROP"):
             return None
@@ -2325,8 +2251,7 @@ class Builder:
         if not plan_d:
             raise SystemExit("run --plan first")
         if only:
-            # targeted rebuild (e.g. the filter-alignment rewrites): exactly
-            # these slots, no reserve hand-off, every other slot untouched
+            # targeted rebuild: exactly these slots, no reserve hand-off
             todo = []
             for s in plan_d["main"] + plan_d["diagnostic"]:
                 if s["slot_id"] not in only:
@@ -2354,7 +2279,7 @@ class Builder:
             groups[("diagnostic", s["difficulty"])].append(s)
 
         def run_group(g):
-            """Primaries first; each failed primary hands its question type
+            """Primaries first; a failed primary hands its type
             and Boolean polarity to the next reserve of the group."""
             prim = [s for s in groups[g] if not s["reserve"]]
             res = [s for s in groups[g] if s["reserve"]]
@@ -2393,7 +2318,7 @@ class Builder:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 4 — emit
+# Stage 4: emit
 # --------------------------------------------------------------------------- #
 FIELDS = ["id", "set", "source", "difficulty", "question_type",
           "gold_evidence_relations", "question", "gold_answer",
@@ -2409,8 +2334,8 @@ FIELDS = ["id", "set", "source", "difficulty", "question_type",
 
 
 def _decomposition(slot: dict, d: dict) -> list[dict]:
-    """MuSiQue-style ``question_decomposition``: per step the sub-question,
-    its answer, the document and the chunks its evidence quotes."""
+    """MuSiQue-style question_decomposition: per step the
+    sub-question, answer, document and quoted chunks."""
     ctx = {c["cid"]: c for c in slot["contexts"]}
     files = {c["doc"]: c["file"] for c in slot["contexts"]}
     out = []
@@ -2456,8 +2381,8 @@ def _row(slot: dict, item: dict, onto: Onto) -> dict:
         source = "ontology:" + "+".join(seeds)
         link_ent = slot.get("bridge_display") or ""
         link_kind = "ontology-path"
-    # the persons the question names: the reviewer's reading (stand-in for
-    # the Orchestrator's LLM), else the gazetteer proxy
+    # persons the question names: the reviewer's
+    # reading, else the gazetteer proxy
     names = (item.get("person_names") if "person_names" in item
              else question_persons(d["question"]))
     dec = extract_decades(d["question"])
@@ -2502,8 +2427,8 @@ def _row(slot: dict, item: dict, onto: Onto) -> dict:
         "common_topic": (d.get("common_topic") or slot.get("topic") or "").strip(),
         "bridge": bridge,
         "decomposition": json.dumps(decomp, ensure_ascii=False),
-        # every chunk of the gold documents the writer saw (the topic
-        # chunks): graded relevance 1; the quoted chunks are grade 2
+        # all chunks of the gold documents the writer
+        # saw get grade 1; the quoted chunks get grade 2
         "context_chunk_ids": "|".join(c["chunk_id"] for c in slot["contexts"]
                                       if c["file"] in files),
         "linking_entity": link_ent, "linking_entity_kind": link_kind,
@@ -2539,8 +2464,7 @@ def emit() -> None:
     for set_name, csv_p, jsonl_p in (("main", MAIN_CSV, MAIN_JSONL),
                                      ("diagnostic", DIAG_CSV, DIAG_JSONL)):
         rows = []
-        # cap each group at its quota, primaries first (a reserve and a
-        # re-accepted primary must not both enter the set)
+        # cap each group at its quota, primaries first
         quota: collections.Counter = collections.Counter()
         for s in plan_d[set_name]:
             if not s["reserve"]:
@@ -2594,8 +2518,8 @@ def emit() -> None:
 
 
 def recheck() -> None:
-    """Re-run the deterministic checks on every accepted item (after a rule
-    change); failures leave ``accepted`` with the complaint as feedback."""
+    """Run the rule checks again on every
+    accepted item (after a rule change)."""
     onto = Onto()
     plan_d = _read_json(PLAN_JSON, None)
     state = _read_json(STATE_JSON, {"accepted": {}, "attempts": {}})
@@ -2617,8 +2541,8 @@ def recheck() -> None:
 
 
 def reject(pairs: list[str]) -> None:
-    """Audit rejections: ``--reject SLOT_ID=reason`` (German feedback for a
-    redraft) or ``SLOT_ID=DROP: reason`` (retire the slot)."""
+    """Audit rejections: --reject SLOT_ID=reason (feedback
+    for a redraft) or SLOT_ID=DROP: reason (retire the slot)."""
     state = _read_json(STATE_JSON, {"accepted": {}, "attempts": {}})
     for pr in pairs:
         sid, _, reason = pr.partition("=")
@@ -2631,7 +2555,7 @@ def reject(pairs: list[str]) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Stage 3d — review by the solving/grading model (Claude)
+# Stage 3d: review by the solving and grading model
 # --------------------------------------------------------------------------- #
 def _evidence_docs(slot: dict, d: dict) -> list[str]:
     docs = {c["cid"]: c.get("doc") or c["cid"] for c in slot["contexts"]}
@@ -2644,11 +2568,8 @@ def _evidence_docs(slot: dict, d: dict) -> list[str]:
 
 
 def _review_runs(slot: dict, d: dict) -> list[str]:
-    """The answer runs a review needs: closed book (not for Boolean /
-    Unbeantwortbar), with all contexts, one run per evidence DOCUMENT (all
-    its chunks; all types except Unbeantwortbar), and one check per
-    evidence step (MuSiQue single-hop answerability: is the sub-answer
-    supported by that step's document?)."""
+    """The answer runs a review needs: closed book, with all
+    contexts, one run per evidence document and one check per step."""
     qt = slot["question_type"]
     used = _evidence_docs(slot, d)
     runs = []
@@ -2675,10 +2596,8 @@ JUDGMENTS = {
 
 def review_decision(qt: str, verdicts: dict, judgments: dict | None = None,
                     rt: str = "") -> tuple[bool, str]:
-    """Accept rule: with contexts korrekt (Unbeantwortbar: verweigert);
-    closed book and every single document NOT korrekt; every step korrekt
-    from its own document (the unanswerable step 2: verweigert); topic
-    coherent, truly multi-step, reasonable."""
+    """Accept rule: correct with contexts, not correct closed book or from
+    any single document, and every step correct from its own document."""
     main_v = verdicts.get("mit_Kontexten")
     probs = []
     if qt == U:
@@ -2704,12 +2623,8 @@ def review_decision(qt: str, verdicts: dict, judgments: dict | None = None,
 
 
 def review_export(include_accepted: bool = False, skip: set[str] | None = None) -> None:
-    """Write the review packets for every pending item (and, with
-    ``include_accepted``, every accepted one): A = questions only (closed
-    book), B = questions + contexts (with all contexts / per document),
-    C = gold answer, decomposition and evidence (grading + step checks +
-    judgments), plus a verdict template. Read them in that order so no
-    answer is seen before solving."""
+    """Write the review packets for the pending items (A: questions
+    only, B: questions + contexts, C: gold answer and decomposition)."""
     plan_d = _read_json(PLAN_JSON, None)
     state = _read_json(STATE_JSON, {"accepted": {}, "pending": {}})
     slots = {s["slot_id"]: s for s in plan_d["main"] + plan_d["diagnostic"]}
@@ -2771,11 +2686,8 @@ def review_export(include_accepted: bool = False, skip: set[str] | None = None) 
 
 
 def review_import(path: str) -> None:
-    """Apply review verdicts: ``{slot_id: {names, runs, verdicts, judgments,
-    decision, feedback}}``. ``decision`` accept | reject | drop (empty =
-    derived by ``review_decision``). ``names`` = the persons the question
-    names, read the way the Orchestrator's LLM reads them; they are
-    re-checked against the filters and kept for the emitted row."""
+    """Apply the review verdicts {slot_id: {names,
+    runs, verdicts, judgments, decision, feedback}}."""
     onto = Onto()
     plan_d = _read_json(PLAN_JSON, None)
     slots = {s["slot_id"]: s for s in plan_d["main"] + plan_d["diagnostic"]}

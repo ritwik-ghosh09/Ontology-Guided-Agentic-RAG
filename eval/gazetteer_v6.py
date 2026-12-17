@@ -1,30 +1,11 @@
-"""Gazetteer for the v6 main set (Evaluation.md §V6.2): the entities that
-link chunks of different documents across decades and categories.
-
-Three kinds, in the order of emphasis the user asked for:
-
-1. **persons** — poets, writers, scholars, artists and rulers. The corpus
-   authors themselves (from ``## Author_Name``, vetted in the generator) plus
-   the curated list ``FAMOUS_PERSONS`` of figures the 1600–1910 texts keep
-   mentioning. A person is matched on the surname (or a fixed name form),
-   including the genitive (Goethes, Schillers).
-2. **works** — famous works with a publication date; matched on a title
-   pattern, some only when the author's name is near (``near``), because the
-   bare title is also an ordinary word (Räuber, Messias, Faust).
-3. **events** — dated historical events; matched on a name pattern. The
-   generator prefers mentions that carry a year near the name.
-
-Each entry: (key, display, role, year, patterns, near). Patterns are regexes
-matched case-sensitively on the chunk text; ``near`` (optional) must also
-match within ±250 characters.
-"""
+"""Gazetteer for the v6 main set: persons, works
+and events that link chunks of different documents."""
 
 from __future__ import annotations
 
 # --------------------------------------------------------------------------- #
-# Persons beyond (or in addition to) the corpus authors. Patterns cover
-# historical spellings; the genitive -s/-ens is added by the scanner for
-# single-word name forms.
+# Persons beyond the corpus authors; the patterns cover
+# old spellings (the scanner adds the genitive -s)
 # --------------------------------------------------------------------------- #
 FAMOUS_PERSONS: list[tuple] = [
     # key, display, role, life dates, patterns[, near]
@@ -332,16 +313,16 @@ EVENTS: list[tuple[str, str, str, list[str], str | None]] = [
      [r"Entdeckung (?:von )?Amerika"], None),
 ]
 
-# Given names and titles: a corpus-author surname counts as a person mention
-# when one of these (or an initial "J.") stands right before it.
+# given names and titles: a surname counts as a person mention
+# if one of these (or an initial) comes right before it
 TITLES = {"Herr", "Herrn", "Hr", "Hrn", "Dr", "D", "Prof", "Professor",
           "Professors", "Hofrath", "Hofrat", "Magister", "M", "Pastor",
           "Pfarrer", "Superintendent", "General", "Generals", "Freiherr",
           "Freiherrn", "Baron", "Kapellmeister", "Rath", "Rat", "Geheimrath",
           "Dichter", "Dichters", "Doctor", "Doktor", "Mag", "Senator"}
 
-# Words that look like surnames of corpus authors but are ordinary nouns,
-# adjectives or first names in (capitalized) historical German.
+# words that look like author surnames but are
+# normal words or first names in old German
 COMMON_WORD_SURNAMES = {
     "mueller", "müller", "fischer", "weber", "schmidt", "schmid", "becker",
     "wagner", "schneider", "meyer", "meier", "koch", "bauer", "richter",

@@ -1,28 +1,8 @@
-"""Phase B (v3): granular child-theme layer under the 66 v2 concept nodes.
+"""Phase B: the sub-theme (child) layer under the 66 parent concepts.
 
-Implements Ontology_v3.md. For every :MetaTheme node in the v2 refined
-ontology (``out/meta_theme_nodes.json``, 66 nodes / 2972 members), the member
-markdown files' **cached v2 embeddings** (Stage 1, template-stripped
-description+topics fusion — the semantic meaning of the Descriptions) are
-re-clustered *inside the mesh* with the UMAP-10D cosine + leaf-HDBSCAN recipe
-(``cluster_concepts.py`` fallback functions),
-yielding granular child themes under their respective parent nodes.
-
-Stages (each ``--stage`` writes its own artifact; NO v2 artifact is ever
-mutated — the §13.4 resume-cascade trap):
-
-  mesh            C1  intra-mesh HDBSCAN               -> out/child_meshes.json
-  child-label     C2  k=3 self-consistent LLM labels   -> out/child_themes.json
-  child-translate C3  German equivalents (Stage 6b)     -> enriches in place
-  child-nli       C4  mDeBERTa entailment gate (St. 7) -> enriches in place
-  child-merge     C5  same-parent sibling dedup (St.8) -> enriches in place
-  child-aggregate C6  build out/v3_nodes.json          -> out/v3_nodes.json
-  verify          C7  machine-checked invariants       -> out/child_report.json
-
-Hard constraints honored: leaf threshold n<12 (user decision 2026-08-30);
-whitened-space geometry only (common.apply_whitening, §13.5.1); seeds 42;
-single :MetaTheme label; no hierarchy edges (parent_concept/granularity
-properties); Aura-legal primitives/arrays only; dependency boundary intact.
+For each parent, its member files are clustered (UMAP + HDBSCAN). Each
+cluster gets an English and a German label from the LLM and an NLI check,
+similar siblings are merged, and the result is checked and colored by family.
 """
 
 from __future__ import annotations
@@ -55,15 +35,15 @@ from .common import (
 
 logger = logging.getLogger("refine_children")
 
-# --- Stage C1: intra-mesh HDBSCAN ------------------------------------------- #
-LEAF_MAX_MEMBERS = 11          # n < 12 -> leaf (user decision 2026-08-30)
+# --- Stage C1: HDBSCAN inside each parent ---
+LEAF_MAX_MEMBERS = 11          # fewer than 12 members -> leaf
 MESH_MCS_GRID = (3, 4, 6, 8, 12)
 MESH_MS_GRID = (2, 3, 5)
-NOISE_CEILING = 0.40           # same as v2 (Stage 4)
+NOISE_CEILING = 0.40           # same as Stage 4
 LARGEST_CHILD_SHARE = 0.60     # child > 60% of mesh -> trivial split
-STABILITY_ARI_MIN = 0.85       # v2 gate; used as tie-break signal only
+STABILITY_ARI_MIN = 0.85       # only used as a tie-break
 
-# --- Stage C2: labeling (Stage 6 recipe + parent/sibling context) ------------ #
+# --- Stage C2: labeling ---
 K_SAMPLES = 3
 LABEL_TEMPERATURE = 0.5
 MAX_VALIDATION_RETRIES = 2
@@ -72,17 +52,16 @@ KEYPHRASE_CANDIDATES = 3
 REP_K = 8
 SNIPPET_CHARS = 600
 
-# --- Stage C3: translation (Stage 6b recipe) ---------------------------------- #
+# --- Stage C3: translation ---
 TRANSLATE_TEMPERATURE = 0.2
 
-# --- Stage C5: sibling merge (Stage 8 recipe, same-parent only) --------------- #
+# --- Stage C5: sibling merge (same parent only) ---
 MERGE_TEMPERATURE = 0.1
 MERGE_DELTA_MULTIPLIER = 1.4
 JACCARD_THRESHOLD = 0.3
 MAX_MERGE_ROUNDS = 3
 
-TRANSPORT_ATTEMPTS = 4         # §9.1 (budget estimation, v2 Stage 6
-                               # convention: logical x (1+retries) x transport)
+TRANSPORT_ATTEMPTS = 4         # logical x (1 + retries) x transport
 
 
 def _utcnow() -> str:
@@ -90,7 +69,7 @@ def _utcnow() -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Shared state loaders (v2 inputs are read-only)
+# Shared loaders (the inputs are read only)
 # --------------------------------------------------------------------------- #
 def _load_state():
     nodes_payload = read_json("meta_theme_nodes.json")
@@ -111,7 +90,7 @@ def _coherence(vecs: np.ndarray) -> tuple[float, float, np.ndarray]:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C1 — intra-mesh HDBSCAN (UMAP-10D + leaf-HDBSCAN, child-scale grid)
+# Stage C1: HDBSCAN inside each parent (UMAP 10D + leaf HDBSCAN)
 # --------------------------------------------------------------------------- #
 def _mesh_config_sane(n_clusters: int, noise_fraction: float,
                       largest_share: float) -> bool:
@@ -121,11 +100,9 @@ def _mesh_config_sane(n_clusters: int, noise_fraction: float,
 
 
 def _cluster_one_mesh(vecs: np.ndarray) -> dict:
-    """UMAP + leaf-HDBSCAN grid sweep on one whitened member matrix.
+    """UMAP + leaf-HDBSCAN grid search on the member vectors of one parent.
 
-    Returns the full grid (diagnostics), the sane/eligible configs, and the
-    best unsane fallback (for the single_theme reason field). Raises on
-    reduction failure — caught by the caller.
+    Returns the full grid, the usable configs and the best fallback.
     """
     from .cluster_concepts import _umap_reduce, cluster_hdbscan
 
@@ -229,11 +206,8 @@ def run_mesh() -> dict:
                     sub, g["mcs"], g["ms"])[0]), 4)
         best = max(eligible, key=lambda g: (g["stable_ari"], g["validity"]))
         labels = best["labels"].copy()
-        # Dedup unification (v2 principle: duplicates inherit one cluster):
-        # a duplicate group split across children is re-assigned to the
-        # majority child of the group (ties -> the representative's child
-        # if assigned, else the lowest child id). Groups fully in noise stay
-        # noise. Ensures the C7 dedup-no-straddle invariant.
+        # duplicate files must end up in one child:
+        # move a split group to its majority child
         pos_of = {p: i for i, p in enumerate(pids)}
         n_unified = 0
         for g in dedup["groups"]:
@@ -348,7 +322,7 @@ def run_mesh() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C2 — child labeling (Stage 6 recipe + parent/sibling context)
+# Stage C2: child labeling (with parent and sibling context)
 # --------------------------------------------------------------------------- #
 _LABEL_SYSTEM = (
     "You are a domain ontologist working with a historical German text corpus "
@@ -375,13 +349,8 @@ def _child_label_model():
 def _cached_llm_call(model: str, system_prompt: str, user_prompt: str,
                      temperature: float, response_model=None,
                      salt: str = "", timeout: float = 120.0):
-    """LlmCallResult-shaped wrapper over common.cached_llm_call.
-
-    Identical requests are served from the persistent on-disk cache
-    (user directive 2026-08-30); only cache misses go to the providers.
-    The §9 pool's transport retry semantics are preserved by the pool
-    wrapper around the live call.
-    """
+    """LLM call through the on-disk response
+    cache; only cache misses go to the providers."""
     import time as _time
 
     pool = llm_pool()
@@ -394,8 +363,7 @@ def _cached_llm_call(model: str, system_prompt: str, user_prompt: str,
                                 timeout=timeout)
         return common.LlmCallResult(ok=True, value=value, attempts=1)
     except Exception as exc:  # noqa: BLE001 — transient-retry via the pool
-        # cache miss + provider failure: go through the §9 pool (gate,
-        # backoff, adaptive throttling), then persist on success
+        # cache miss: call through the pool, then save the reply
         call = pool.llm_call(model=model, system_prompt=system_prompt,
                              user_prompt=user_prompt,
                              temperature=temperature,
@@ -412,11 +380,9 @@ def _cached_llm_call(model: str, system_prompt: str, user_prompt: str,
 
 def _label_task(pool, model: str, user_prompt: str, sample_index: int,
                 parent_concept: str, sibling_labels: list[str]) -> dict:
-    """One label sample slot: LLM call + validation, <=2 retries.
+    """One label sample: LLM call and validation (up to 2 retries).
 
-    Stage 6 validation + Phase B rules: the concept must differ from the
-    parent concept and from the already-accepted sibling labels
-    (case-insensitive).
+    The label must differ from the parent and from the sibling labels.
     """
     from .label_concepts import _language_check
 
@@ -496,9 +462,8 @@ def _select_child_label(child_ref: str, samples: list[dict],
 
     centroid = centroid_w / max(float(np.linalg.norm(centroid_w)), 1e-9)
     if not entries:
-        # zero-LLM fallback: prefer an English-passing keyphrase (keeps the
-        # English-only invariant; a raw German surface word like 'olmütz'
-        # must not become a concept), else the child reference id
+        # fallback without LLM: an English
+        # keyphrase, else the child reference id
         kp_ok = [kp for kp in keyphrases if _language_check(kp)[0]]
         kp = kp_ok[0] if kp_ok else (keyphrases[0] if keyphrases
                                      else child_ref)
@@ -577,15 +542,14 @@ def run_child_label(workers: int = 50) -> dict:
     n_children = len(flat)
     planned = (n_children * K_SAMPLES * (1 + MAX_VALIDATION_RETRIES)
                * TRANSPORT_ATTEMPTS)
-    # Phase B C2 is a larger legitimate stage than v2's (202 children vs 70
-    # clusters); worst-case estimate 202*3*(1+2 retries)*4 transport = 7272.
-    # Explicit per-stage budget override (Ontology_v3.md §4), guard retained.
+    # this stage needs a bigger call budget
+    # (202 children, worst case 7272 calls)
     pool.check_budget(planned, budget=8000)
     logger.info("C2: labeling %d children (k=%d, temp=%.1f, workers=%d, "
                 "planned <= %d)", n_children, K_SAMPLES, LABEL_TEMPERATURE,
                 workers, planned)
 
-    # c-TF-IDF across ALL children at once (child-level vocabulary)
+    # c-TF-IDF over all children at once
     docs = {}
     for i, ch in enumerate(flat):
         texts = [_stripped_description(cache.rows[pid_to_idx[p]])
@@ -597,7 +561,7 @@ def run_child_label(workers: int = 50) -> dict:
 
     flat_pos = {ch["child_ref"]: i for i, ch in enumerate(flat)}
 
-    # ---- checkpointing (Stage 11 pattern): resume completed sample slots -- #
+    # ---- checkpoints: resume finished sample slots ----
     from pathlib import Path
 
     ckpt_path = common.OUT_DIR / ".child_label_ckpt.json"
@@ -630,8 +594,8 @@ def run_child_label(workers: int = 50) -> dict:
                 ckpt_dirty["n"] = 0
         return res
 
-    # two sibling passes: odd local_id children first, then even — each child
-    # in pass 2 sees the accepted labels of pass 1 siblings
+    # two sibling passes: odd ids first, then
+    # even; pass 2 sees the labels of pass 1
     passes: list[list[dict]] = [[], []]
     for ch in flat:
         passes[ch["local_id"] % 2].append(ch)
@@ -733,7 +697,7 @@ def run_child_label(workers: int = 50) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C3 — child translation (Stage 6b recipe)
+# Stage C3: child translation
 # --------------------------------------------------------------------------- #
 _TRANSLATE_SYSTEM = (
     "You are a domain ontologist and professional translator working with a "
@@ -803,7 +767,7 @@ def run_child_translate(workers: int = 50) -> dict:
     pool = llm_pool()
     model = llm_api().deepseekv4
 
-    # German keyphrases per child (c-TF-IDF, recomputed — cheap, CPU)
+    # German keyphrases per child (c-TF-IDF)
     from .label_concepts import _c_tfidf_keyphrases, _stripped_description
 
     docs = {}
@@ -871,12 +835,11 @@ def run_child_translate(workers: int = 50) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C4 — child NLI (Stage 7 recipe)
+# Stage C4: child NLI check
 # --------------------------------------------------------------------------- #
 def _cached_relabel_task(model: str, cand: dict,
                          counter_examples: list[str]) -> dict:
-    """C4 relabel via the persistent response cache (same prompt as Stage 7's
-    ``_relabel_task``; identical input -> saved response, never re-burned)."""
+    """C4 relabel call through the response cache (same prompt as Stage 7)."""
     from .nli_verify import (COUNTER_EXAMPLE_CHARS, MAX_VALIDATION_RETRIES,
                              RELABEL_TEMPERATURE, _relabel_model,
                              _RELABEL_SYSTEM)
@@ -957,9 +920,7 @@ def run_child_nli(workers: int = 50) -> dict:
     logger.info("C4: NLI pass 1 over %d children", len(themes))
 
     theme_by_ref = {t["child_ref"]: t for t in themes}
-    # relabel-adoption guard inputs: labels a relabel may NOT adopt (the
-    # parent's own label + accepted sibling children of the same parent;
-    # Phase B invariant: a child label must differ from both)
+    # labels a relabel may not take: the parent's label and the sibling labels
     parent_labels: dict[str, str] = {}   # child_ref -> parent concept
     for t in themes:
         p = next((n for n in nodes_payload["nodes"]
@@ -1053,9 +1014,8 @@ def run_child_nli(workers: int = 50) -> dict:
                 "nli_entailment_rate_before": rec["nli_entailment_rate"],
             }
             if rate2 >= ACCEPT_RATE:
-                # Phase B guard: a relabel may not adopt a label identical to
-                # the parent's concept or an accepted sibling's label (the
-                # relabel prompt lacks sibling context; C7 checks this)
+                # a relabel may not take the parent's
+                # label or a sibling's label
                 sibling_taken = {
                     r["concept"].strip().lower()
                     for r in report
@@ -1146,7 +1106,7 @@ def run_child_nli(workers: int = 50) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C5 — sibling duplicate merge (Stage 8 recipe, same-parent only)
+# Stage C5: merge duplicate siblings (same parent only)
 # --------------------------------------------------------------------------- #
 _MERGE_SYSTEM = (
     "You are an expert ontology engineer curating thematic sub-clusters of a "
@@ -1184,23 +1144,10 @@ class _UF:
 
 
 def run_repair_labels(workers: int = 50) -> dict:
-    """C4b (verification repair, 2026-08-31): fix child labels that violate
-    the Phase B invariants, without re-burning LLM calls.
+    """C4b: fix child labels that break the rules.
 
-    Triggered by C7's ``child-label-differs-from-parent`` /
-    ``child-labels-english`` failures. Two repair paths:
-
-    1. **Re-selection from the persisted candidate pool** (zero LLM): a
-       child whose label equals its parent's concept or is not
-       English-dominant gets the best *eligible* candidate that differs
-       from the parent label and all sibling labels and passes the language
-       check. The full candidate pool with cosines is already persisted in
-       ``label_candidates`` (C2 audit).
-    2. **Fresh labeling round** (k=3, cached) only when no eligible
-       candidate exists (e.g. a pure keyphrase-fallback child).
-
-    After label repair the child's NLI is re-tested (deterministic CPU);
-    statuses/`nli_entailment_rate` are recomputed exactly as C4 does.
+    First pick another candidate from the saved pool (no LLM), then try a
+    fresh labeling round, and as a last resort use "<parent> Sub-theme N".
     """
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
     t0 = time.time()
@@ -1217,7 +1164,7 @@ def run_repair_labels(workers: int = 50) -> dict:
     model = llm_api().deepseekv4
     pool = llm_pool()
 
-    # sibling labels grouped per parent (for the differentiation rule)
+    # sibling labels per parent
     sib_by_parent: dict[str, set[str]] = {}
     for t in themes:
         sib_by_parent.setdefault(t["parent_concept_id"], set()).add(
@@ -1247,7 +1194,7 @@ def run_repair_labels(workers: int = 50) -> dict:
             repairs.append({"child_ref": ref, "violation": cur,
                             "fixed_by": "pool-reselect", "new": chosen})
         else:
-            # Path 2: fresh labeling round (persisted responses may cover it)
+            # path 2: fresh labeling round (saved replies may cover it)
             flat_keyphrases = [c["phrase"] for c in
                                label.get("label_candidates", [])
                                if c.get("origin") == "keyphrase"][:12] or \
@@ -1279,10 +1226,8 @@ def run_repair_labels(workers: int = 50) -> dict:
                 repairs.append({"child_ref": ref, "violation": cur,
                                 "fixed_by": "fresh-sample", "new": chosen})
             else:
-                # Last resort (deterministic, zero LLM): a neutral English
-                # label derived from the parent concept + ordinal — never
-                # collides, always passes the language check. Honest,
-                # auditable, and lets the child keep its membership.
+                # last resort without LLM: "<parent> Sub-theme N",
+                # never collides and passes the language check
                 chosen = f"{parent} Sub-theme {t['local_id'] + 1}"
                 t["label"] = {**label, "concept": chosen, "definition": "",
                               "label_source": "repair_deterministic"}
@@ -1293,11 +1238,10 @@ def run_repair_labels(workers: int = 50) -> dict:
             if "sample_alternative" not in str(repairs[-1]["fixed_by"]) \
                     and repairs[-1]["fixed_by"] == "pool-reselect":
                 label["label_source"] = "repair_pool_reselect"
-            # drop the new label from the sibling set so the NEXT child
-            # differentiates from it too
+            # add the new label to the sibling set
+            # so the next child differs from it too
             sib_by_parent[t["parent_concept_id"]].add(chosen.lower())
-            # re-test NLI with the repaired label (English fallback for DE —
-            # concept_de unchanged; C3 can be re-run later to refresh DE)
+            # check NLI again with the repaired label
             term = (t.get("label_de") or {}).get("concept_de", "").strip() \
                 or chosen
             hyp = HYPOTHESIS_TEMPLATE.format(term)
@@ -1352,10 +1296,8 @@ def run_child_merge(workers: int = 50) -> dict:
     logger.info("C5: sibling merge (cos >= %.4f or Jaccard >= %.2f)",
                 threshold, JACCARD_THRESHOLD)
 
-    # Ground-truth reset: membership ALWAYS starts from the C1 mesh (the
-    # verified partition). child_themes.json may carry memberships merged
-    # by a PREVIOUS C5 run (idempotent re-runs after C4b label repairs must
-    # not union already-merged sets on top of merged sets -> overlaps).
+    # membership always starts from the C1
+    # clusters, so re-runs do not merge twice
     meshes = read_json("child_meshes.json")
     mesh_members: dict[str, list[str]] = {}
     for m in meshes["meshes"]:
@@ -1526,7 +1468,7 @@ def run_child_merge(workers: int = 50) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C6 — v3 aggregation
+# Stage C6: v3 aggregation
 # --------------------------------------------------------------------------- #
 def _slug(text: str) -> str:
     import re
@@ -1542,10 +1484,8 @@ def child_member_fields(pids: list[str], cache, pid_to_idx: dict,
                         emb_w: np.ndarray, excluded_point_ids: list[str],
                         top_keyphrases: list[str],
                         merged_child_ids: list[str]) -> dict:
-    """Stage C6 membership part of a child node, in node key order: member
-    lists, histograms, series, temporal and textual fields, the REP_K
-    members nearest the whitened centroid as representatives (v4.2 builds
-    its children with the same function)."""
+    """Membership fields of a child node: member lists,
+    histograms, time and text fields, and representatives."""
     from .aggregate_metadata import (_entropy, _parallel, _title_terms,
                                      _topics_normalized, _year)
 
@@ -1724,7 +1664,7 @@ def run_child_aggregate() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C7 — offline verification
+# Stage C7: offline checks
 # --------------------------------------------------------------------------- #
 def run_verify() -> dict:
     """Stage C7: machine-checked invariants -> out/child_report.json."""
@@ -1748,7 +1688,7 @@ def run_verify() -> dict:
                                               "PASS" if ok else "FAIL",
                                               name, detail)
 
-    # 1. partition: children disjoint + subset of parent membership
+    # 1. partition: children are disjoint and inside the parent's members
     viol = 0
     by_parent_sets: dict[str, list[set]] = {}
     for c in v3_children:
@@ -1831,8 +1771,8 @@ def run_verify() -> dict:
           f"declared-only={len(declared - actual)} "
           f"actual-only={len(actual - declared)}")
 
-    # 9. C9 color groups (when present): same-parent children must share
-    # the parent's color; colors unique per family; hex format valid
+    # 9. color groups: children share the parent's
+    # color, one color per family, valid hex
     cg = v3.get("color_groups")
     if cg:
         fam_color: dict[str, str] = {}
@@ -1860,10 +1800,7 @@ def run_verify() -> dict:
               f"families={len(fam_color)} colors="
               f"{len(set(fam_color.values()))}")
 
-    # 10. real hierarchy edges (2026-08-31 user decision: HAS_SUBTHEME is a
-    # real, traversable relationship): every declared child link must have
-    # consistent family color on both endpoints; the loader derives exactly
-    # these rows from child_theme_ids
+    # 10. every child link needs the same family color on both ends
     hier_pairs = {(p["concept_id"], cid)
                   for p in v3_parents
                   for cid in p.get("child_theme_ids", [])}
@@ -1905,23 +1842,15 @@ def run_verify() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# Stage C9 — family color groups (Aura Graph Analytics GDS + deterministic
-# palette; user request 2026-08-31: color-code children of the same parent
-# concept node with the same color, visible on the Aura instance)
+# Stage C9: family colors (one color per parent and its children)
 # --------------------------------------------------------------------------- #
-_PALETTE_HUE_STEPS = 66        # one unique golden-ratio hue per family —
-                               # 66 parents => no two families share a color
+_PALETTE_HUE_STEPS = 66        # one hue per family, 66 parents = 66 colors
 GDS_MEMORY = "2GB"            # AGA session size (enum: 2GB..512GB)
 GDS_GRAPH_NAME = "v3_families"
 
 
 def _oklch_palette(n_hues: int, chroma: float = 0.15, lightness: float = 0.62):
-    """Deterministic golden-ratio hue wheel -> sRGB hex list.
-
-    n_hues = number of families: each family gets its own hue (66 parents ->
-    66 unique colors, no cross-family sharing); golden-ratio steps keep
-    consecutive indices perceptually distant.
-    """
+    """Golden-ratio hue wheel -> list of sRGB hex colors, one per family."""
     import colorsys
 
     palette = []
@@ -1937,29 +1866,10 @@ _PALETTE = _oklch_palette(_PALETTE_HUE_STEPS)
 
 
 def run_color_groups() -> dict:
-    """Stage C9: assign family colors to all 243 :MetaTheme nodes.
+    """Stage C9: give all 243 nodes their family color.
 
-    GDS path (Aura Graph Analytics session Cypher API — the AGA endpoints
-    verified live on this instance 2026-08-31; the embedded-plugin path of
-    the gds skill does not apply to AuraDB serverless):
-
-    1. **Cypher projection** of the property-only hierarchy (virtual
-       parent-child edges from ``parent_concept``; NOTHING is persisted):
-       243 nodes / 361 virtual edges.
-    2. **WCC** (``gds.wcc.stream``): each parent + its children form one
-       connected family — 66 components expected (leaf/single-theme parents
-       are singleton components with their virtual self-loop).
-    3. **Deterministic palette**: ``theme_color = PALETTE[component % 18]``
-       + human-readable ``theme_color_group`` (the parent's concept). Same
-       family -> same color, on every run, independent of node id order.
-    4. **Write-back**: (a) persisted to ``out/v3_nodes.json`` (so future
-       ``--wipe`` reloads restore colors via the load whitelist), and
-       (b) stamped live on Aura with one MERGE-batch Cypher (fast path; the
-       GDS graph is dropped after the stream — no session residue).
-
-    Visualization: in Neo4j Aura's Explorer/Bloom, set node color rule =
-    ``theme_color`` (or caption ``theme_color_group``) — children of the
-    same parent render in that parent's family color.
+    The families are checked with GDS (WCC) on Aura, the colors come from a
+    fixed palette, and the result is saved to the v3 file and written to Aura.
     """
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
     t0 = time.time()
@@ -1969,7 +1879,7 @@ def run_color_groups() -> dict:
 
     from .common import load_neo4j_config
 
-    # --- 1+2: AGA-session GDS: project hierarchy virtually, stream WCC --- #
+    # --- 1+2: GDS session: project the hierarchy, stream WCC ---
     cfg = load_neo4j_config()
     driver = GraphDatabase.driver(cfg.uri, auth=(cfg.user, cfg.password))
     graph_name = f"{GDS_GRAPH_NAME}_{uuid.uuid4().hex[:8]}"
@@ -1999,11 +1909,8 @@ def run_color_groups() -> dict:
         except Exception:  # noqa: BLE001 — best-effort cleanup
             pass
 
-    # --- 3: deterministic palette assignment --- #
-    # WCC validates family structure (66 components, parent+children
-    # together), but componentId numbering is NOT stable across runs — the
-    # deterministic color key is the parent concept_id's alphabetical rank
-    # among the 66 parents (stable across rebuilds, snapshots, reloads).
+    # --- 3: fixed palette, keyed by the parent's
+    # alphabetical rank (WCC ids are not stable) ---
     v3 = read_json("v3_nodes.json")
     all_parents = sorted(n["concept_id"] for n in v3["nodes"]
                          if n.get("granularity") != "child")
@@ -2039,12 +1946,11 @@ def run_color_groups() -> dict:
         assign[node["concept_id"]] = {"comp": comp, "color": color,
                                       "group": name}
 
-    # every family must have exactly one color; no two families share one
-    # (palette size == number of parents; rank mapping is injective)
+    # each family has exactly one color and no two families share one
     used = sorted({a["color"] for a in assign.values()})
     n_families = len({a["group"] for a in assign.values()})
 
-    # --- 4a: persist to the v3 artifact (survives --wipe reloads) --- #
+    # --- 4a: save to the v3 file ---
     v3["color_groups"] = {
         "stage": "C9-color-groups",
         "method": "AGA-session GDS Cypher projection (virtual hierarchy "
@@ -2061,7 +1967,7 @@ def run_color_groups() -> dict:
     }
     write_json("v3_nodes.json", v3)
 
-    # --- 4b: stamp live on Aura (single batched MERGE, no GDS residue) --- #
+    # --- 4b: write to Aura (one batched MERGE) ---
     payload_rows = [{"cid": node["concept_id"], "comp": node["family_component_id"],
                      "color": node["theme_color"], "grp": node["theme_color_group"]}
                     for node in v3["nodes"] if node["concept_id"] in assign]

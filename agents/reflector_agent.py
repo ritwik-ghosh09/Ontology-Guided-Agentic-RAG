@@ -1,38 +1,7 @@
-"""
-Reflector agent — Agentic_Pipeline.md "Reflector agent" + Ingestion-and-Retrieval.md §B.4/B.5.
+"""Reflector agent.
 
-Three duties (all structured, all with deterministic fallbacks):
-
-1. **Parent-seed arbitration** (upstream): from the top-10 nominations of the
-   Graph_Retriever's LLM catalog read, the (optional) jina-v3 vector ranking
-   and the chunk probe, chooses the most relevant and faithful parent seeds —
-   strictly fewer than 4 (schema-enforced). Every candidate is shown with its
-   definition. Fallback: the nominators' union, consensus-first, capped
-   at 4.
-2. **Child reflection** (granular oversight): after the single PPR walk, picks
-   the faithful and most relevant child sub-themes — fewer than 10 — which
-   receive the analytic γ boost on their walk mass. Children are shown with
-   their definitions and parent labels, listed by concept_id, and since
-   2026-10-18 (user directive) with their walk mass and chunk-probe hits.
-   Then, per kept child, **file selection** (Stage 5, 2026-10-10): ONE call
-   over the child's shortlisted member files (Descriptions, and since
-   2026-10-18 each file's walk score and probe hits) picks at most 6 (2
-   until 2026-10-18) by relevance and facet coverage — never one call per
-   file. Seed arbitration shows each candidate's concept-vector score and
-   probe hits as well (2026-10-18).
-3. **Corrective-RAG scoring** (downstream, Tier 2): integer 1-5 relevance
-   score per top-k chunk from the Vector_Retriever (2026-10-09: each chunk
-   scored on its own against the sub-question; 2026-10-11: by relevance and
-   facet coverage, top 20 chunks). 2026-10-18 (user directive): judged by
-   its RAW text — no longer its ``chunk_summary``, which omits incidental
-   mentions (traced on v6: both gold chunks of a row scored 1/5 on their
-   summaries). The chunks go out in batches sized for no more than 6
-   concurrent calls (process-wide), each batch kept within half of the
-   serving model's context window. The Orchestrator keeps chunks scored
-   >= 3 and rescues at most 3 lower ones by the chunk probe or the BM25
-   lane — no retrieval is ever re-triggered. The Tier-1 file scoring was
-   removed (2026-10-12): its scores were never read, so it could not
-   change the chunks.
+It picks the seed themes, sub-themes and files for each TODO and grades the
+retrieved chunks (Tier 2). Every step has a fallback if the LLM call fails.
 """
 
 from __future__ import annotations
@@ -52,52 +21,36 @@ from agents.llm import get_llm
 
 logger = logging.getLogger(__name__)
 
-MAX_SEEDS = 3       # "< 4" — hard cap, schema-enforced
+MAX_SEEDS = 3       # at most 3 seeds
 LOW_CONF_MAX_SEEDS = 4  # low-confidence trim: up to 4 cross-nominator themes
 FALLBACK_MAX_SEEDS = 4  # failed arbitration call: up to 4 consensus-first themes
-MAX_CHILDREN = 9    # "< 10" — hard cap, schema-enforced
-# Stage 5 (2026-10-10): at most this many member files picked per kept child
-# (2 until 2026-10-18; raised to 6 by user directive)
+MAX_CHILDREN = 9    # at most 9 children
+# Stage 5: max files picked per kept child
 FILE_SELECT_MAX = int(os.getenv("FILE_SELECT_MAX", "6"))
 FILE_SELECT_DESC_CHARS = 1000  # corpus Descriptions: median 513, max 960 chars
-TIER2_MAX_CHUNKS = 20   # the top 20 Layer-2 chunks are scored (2026-10-11)
-# Tier-2 batching over RAW chunks (2026-10-18): batch size = ceil(n / 6) so
-# at most 6 calls run at once — process-wide, across concurrent TODOs — and
-# a batch that would exceed TIER2_CTX_FRACTION of the serving model's
-# context window (minus the reply reserve) is split further. Since
-# 2026-11-10 the number of calls depends on the model (TIER2_CALLS_BY_MODEL).
+TIER2_MAX_CHUNKS = 20   # number of top Layer-2 chunks to grade
+# Tier 2: at most this many calls run at once. A batch
+# that is too big for the model's context is split.
 TIER2_MAX_CONCURRENT = int(os.getenv("TIER2_MAX_CONCURRENT", "6"))
-# Calls per sub-question by serving model (2026-11-10, user: batch size by
-# model; eval/test/ab_tier2_calls.py). gpt-oss-120b scores the top 20 in 2
-# calls of 10: chunk P 0.358 → 0.375, R 0.531 → 0.548 (CIs span 0), gold AUC
-# 0.847 → 0.869, no null reply, ~22 s a call. Every other model keeps
-# ceil(n / ceil(n / 6)) = 5 calls of 4: DeepSeek-V4-Flash's 10-chunk calls
-# overran the 90 s call timeout on FAU (median 131 s, 13 % null replies vs
-# 8.5 %), Phi-4-mini's 16k window splits the batches further either way.
-# TIER2_CALLS overrides the table for every model (0 = per model).
+# Tier-2 calls per sub-question for some
+# models; other models use 5 calls of 4 chunks
 TIER2_CALLS_BY_MODEL = {"gpt-oss-120b": 2}
 TIER2_CALLS = int(os.getenv("TIER2_CALLS", "0") or 0)
 TIER2_CTX_FRACTION = 0.5
 TIER2_REPLY_TOKENS = 4096        # reasoning + one verdict per chunk
 TIER2_CHARS_PER_TOKEN = 3.0      # conservative for German (measured ~3.8)
-# a book-sized chunk (p99 10.9k chars, max 3.4 M) is shown by its windows
-# that share the most terms with the sub-question
+# long chunks are cut to the windows that
+# share the most words with the sub-question
 TIER2_CHUNK_MAX_CHARS = int(os.getenv("TIER2_CHUNK_MAX_CHARS", "12000"))
-# The grade runs recorded before 2026-11-11 gave a chunk the model returned
-# no verdict for (or a chunk without text): the optimistic 4, which passed
-# the triage. Record replays (eval/test/ab_*.py) still use it. Since
-# 2026-11-11 (user directive) live grading leaves such a chunk UNSCORED
-# (quality None, ``unscored``): it is kept only when the retriever ranks it
-# high (``AgenticPipeline._triage_gated``) — no re-ask, no extra LLM call.
-# Phi-4-mini-instruct returned fewer verdicts than chunks in 241 of 896
-# calls; ~40 % of its kept non-gold chunks had never been graded.
+# score that old recorded runs used when the model gave
+# no verdict; live grading leaves such chunks unscored
 TIER2_FALLBACK_SCORE = 4
 _TIER2_SLOTS = threading.BoundedSemaphore(TIER2_MAX_CONCURRENT)
 
 
 def _concept_line(cid: str, concepts: Optional[dict], suffix: str = "") -> str:
-    """One candidate concept rendered for the Reflector: label, German
-    label and definition — never the bare concept_id alone."""
+    """Format one concept for the prompt:
+    label, German label and definition."""
     node = (concepts or {}).get(cid) or {}
     head = (
         f"- {cid} | {node.get('concept') or '?'} | "
@@ -159,8 +112,7 @@ class FilePick(BaseModel):
     )
 
 
-# a short prose reply that declines every document ("No documents were
-# selected.", "Keine relevanten Dokumente.") — the empty selection
+# a short reply that declines every document means an empty selection
 _NO_PICK_RE = re.compile(
     r"^\W*(none|nothing|no\b[^{]*\b(documents?|selected|relevant)"
     r"|keine?[nrs]?\b[^{]*\b(dokument\w*|ausgewählt|relevant\w*))", re.I)
@@ -176,9 +128,7 @@ class ChildFileSelection(BaseModel):
 
     @classmethod
     def model_validate_json(cls, json_data, **kw):
-        """A prose "nothing selected" reply instead of JSON is the empty
-        selection (2026-10-19: qwen3.8-27b answered "No documents were
-        selected." and the child fell back to walk-score picks)."""
+        """Treat a prose "nothing selected" reply as an empty selection."""
         try:
             return super().model_validate_json(json_data, **kw)
         except ValidationError:
@@ -216,7 +166,7 @@ class ReflectionOutcome:
 
 
 class ReflectorAgent:
-    """High-reasoning arbiter — one shared instance across the pipeline."""
+    """LLM judge that picks seeds, children and files, and grades chunks."""
 
     def __init__(self, model: str | None = None, temperature: float = 0.1):
         self.llm = get_llm()
@@ -225,8 +175,8 @@ class ReflectorAgent:
         self.temperature = temperature
 
     def _current_model(self) -> str:
-        """Live role lookup — a UI model change mid-session applies to the
-        next Reflector call without re-instantiating the pipeline."""
+        """Look up the model at call time, so a
+        model change in the UI applies at once."""
         return self._model_override or self.llm.reasoning
 
     # ------------------------------------------------------------------ #
@@ -242,35 +192,10 @@ class ReflectorAgent:
         concepts: Optional[dict] = None,
         candidate_scores: Optional[dict] = None,
     ) -> Optional[list[str]]:
-        """Return < 4 faithful parent concept_ids, or None on failure.
+        """Pick up to 3 parent seeds from the nominations, or None on failure.
 
-        ``candidate_scores`` (2026-10-18, user directive): per parent its
-        ``vector_score`` (concept-vector similarity to the TODO) and
-        ``probe_hits`` (chunk-probe chunks in its member works), shown next
-        to every candidate. There is no walk mass yet — the seeds start
-        the walk.
-
-        ``concepts`` (concept_id -> node properties) supplies each
-        candidate's label, German label and definition: the Reflector
-        judges facet coverage and causal faithfulness on the definitions,
-        never on bare concept_id strings.
-
-        Third nominator (2026-09-11): `probe_nominations` — parents
-        frequency-ranked from a deterministic chunks-collection probe.
-        Entity-heavy TODOs (fact questions naming persons/places/honors)
-        carry signal that lives only in raw chunk text, invisible to both
-        the catalog-LLM and the concept-vector ranking; the probe list is
-        the one grounded in the actual entity-bearing documents. The
-        arbiter weighs it accordingly.
-
-        Fix 3 (2026-09-12, revised 2026-10-04): the LLM returns a
-        `confidence` verdict. On LOW confidence the deterministic post-trim
-        keeps ONLY themes common to the nominators' lists (appearing in
-        >= 2 of the three), up to 4 — the probe's top suggestion gets no
-        special entry. Measured on the v5 eval: low-confidence rows seeded
-        from scattered single-nominator picks had ZERO gold hits; consensus
-        themes are the grounded ones. HIGH/MEDIUM confidence keeps the
-        full <= 3 picks (multi-facet questions unaffected).
+        Each candidate is shown with its definition,
+        its vector score and its probe hits.
         """
         # deterministic degenerate cases first
         llm_ids = [n["concept_id"] for n in (llm_nominations or [])]
@@ -282,8 +207,8 @@ class ReflectorAgent:
             logger.warning("seed arbitration without concept definitions")
 
         llm = self.llm
-        # one entry per candidate with its definition and which nominators
-        # ranked it where (consensus candidates listed first)
+        # one line per candidate: its definition and its
+        # rank in each nominator list (agreed ones first)
         ranks: dict[str, list[str]] = {}
         for name, ids in (("LLM", llm_ids), ("probe", probe_ids),
                           ("vector", vec_ids)):
@@ -362,20 +287,19 @@ class ReflectorAgent:
                     if trimmed:
                         picks = trimmed
                 return picks
-        # fallback (call failed / unparseable / no valid pick): the union of
-        # the three lists, consensus-first, capped — never the whole union
+        # fallback: union of the three lists, agreed ones first, capped
         order = self._consensus_order(llm_ids, vec_ids, probe_ids)
         return order[:FALLBACK_MAX_SEEDS] or None
 
     # ------------------------------------------------------------------ #
-    # Fix 3 helpers — cross-nominator consensus
+    # Consensus helpers
     # ------------------------------------------------------------------ #
     @staticmethod
     def _consensus_order(
         llm_ids: list[str], vec_ids: list[str], probe_ids: list[str]
     ) -> list[str]:
-        """Union-dedup, consensus-first (seeds in >= 2 lists before
-        single-list seeds), preserving first-seen order within tiers."""
+        """Merge the lists: seeds found in 2 or
+        more lists first, then the rest, in order."""
         lists = [llm_ids, vec_ids, probe_ids]
         counts: dict[str, int] = {}
         for lst in lists:
@@ -402,11 +326,11 @@ class ReflectorAgent:
         vec_ids: list[str],
         probe_ids: list[str],
     ) -> list[str]:
-        """Low-confidence trim: ONLY themes common to >= 2 nominator lists,
-        up to LOW_CONF_MAX_SEEDS. The Reflector's own consensus picks come
-        first, then the remaining consensus themes in nomination order; the
-        probe's top suggestion gets no special entry. No consensus at all
-        → the Reflector's top-2 picks (a walk needs seeds)."""
+        """Low-confidence trim: keep only
+        themes that 2 or more nominators found.
+
+        If there are none, keep the Reflector's top 2 picks.
+        """
         lists = [llm_ids, vec_ids, probe_ids]
         consensus = [
             cid for cid in cls._consensus_order(llm_ids, vec_ids, probe_ids)
@@ -426,13 +350,10 @@ class ReflectorAgent:
         self, sub_query: str, pool: list[dict],
         concepts: Optional[dict] = None,
     ) -> Optional[list[str]]:
-        """Pick < 10 faithful child concept_ids from the reflection pool.
+        """Pick up to 9 children from the reflection pool.
 
-        Each child is shown with its definition and its parent's label
-        (resolved through ``concepts``), never as a bare concept_id, listed
-        by concept_id; ``pool`` stays in mass order for the fallback.
-        2026-10-18 (user directive; hidden since 2026-10-10): every child
-        also shows its walk mass and its chunk-probe hits.
+        Each child is shown with its definition,
+        parent, walk mass and probe hits.
         """
         if not pool:
             return None
@@ -524,14 +445,10 @@ class ReflectorAgent:
         self, sub_query: str, child: dict, files: list[dict],
         max_pick: int = FILE_SELECT_MAX,
     ) -> Optional[list[dict]]:
-        """Stage 5: ONE call for one kept child over its shortlisted files.
+        """Stage 5: one call that picks the files of one kept child.
 
-        ``child`` is the concept node (label, German label, definition);
-        ``files`` are file cards (``filepath``/``title``/``author``/``year``/
-        ``description``, and ``walk_score``/``probe_hits`` shown since
-        2026-10-18). Returns ``[{filepath, reason, rank}]`` best first
-        (``[]`` = the Reflector found no Description that fits), or None
-        when the call failed (the caller falls back).
+        Returns [{filepath, reason, rank}] best first,
+        [] if nothing fits, or None if the call failed.
         """
         if not files:
             return []
@@ -614,8 +531,8 @@ class ReflectorAgent:
 
     @staticmethod
     def tier2_user_message(todo: str, texts: list[str]) -> str:
-        """The Tier-2 user message: the sub-question and the numbered raw
-        chunk texts — nothing else (no title, rank or score; 2026-10-27)."""
+        """Build the Tier-2 user message: the
+        sub-question and the numbered chunk texts."""
         items = "\n\n".join(f"[{n+1}]\n{t.strip()}"
                              for n, t in enumerate(texts))
         return (f"Sub-question: {todo}\n\n"
@@ -624,12 +541,10 @@ class ReflectorAgent:
     def _score_tier2_batch(
         self, todo: str, batch: list[dict], texts: list[str]
     ) -> list[int | None]:
-        """One call for one batch, each chunk judged on its own by its raw
-        text (``texts``: the chunk text, windowed when over
-        TIER2_CHUNK_MAX_CHARS). A chunk without text, or without a verdict
-        in the reply (a failed call included), stays unscored (None) —
-        since 2026-11-11; it was the optimistic fallback 4 before. No
-        re-ask: the triage decides by the retriever's ranks."""
+        """Grade one batch of chunks in one call.
+
+        A chunk with no text or no verdict stays unscored (None).
+        """
         judged = [i for i, t in enumerate(texts) if t.strip()]
         scores: list[int | None] = [None] * len(batch)
         if len(judged) < len(batch):
@@ -655,26 +570,24 @@ class ReflectorAgent:
         return scores
 
     def _tier2_budget_chars(self) -> int:
-        """Per-call chunk-text budget (chars) for the current model: half
-        its context window minus the system prompt and the reply reserve."""
+        """Chunk text budget per call: half the
+        context window minus prompt and reply."""
         ctx = self.llm.context_window(self._current_model())
         tokens = (ctx * TIER2_CTX_FRACTION - TIER2_REPLY_TOKENS
                   - len(self._TIER2_SYSTEM) / TIER2_CHARS_PER_TOKEN)
         return max(2000, int(tokens * TIER2_CHARS_PER_TOKEN))
 
     def _tier2_calls(self, n: int) -> int:
-        """Calls for ``n`` chunks before the context-window split:
-        TIER2_CALLS, else the serving model's TIER2_CALLS_BY_MODEL entry,
-        else ceil(n / ceil(n / TIER2_MAX_CONCURRENT)) (5 for the top 20)."""
+        """Number of Tier-2 calls for n chunks: TIER2_CALLS,
+        else the model table, else at most TIER2_MAX_CONCURRENT."""
         calls = TIER2_CALLS or TIER2_CALLS_BY_MODEL.get(self._current_model())
         return calls or math.ceil(n / math.ceil(n / TIER2_MAX_CONCURRENT))
 
     @staticmethod
     def _tier2_batches(lengths: list[int], budget: int,
                        n_calls: int) -> list[list[int]]:
-        """Partition chunk indices into ``n_calls`` (or more) batches of
-        near-equal text length (longest-first greedy), each within
-        ``budget`` chars; indices stay in rank order inside a batch."""
+        """Split the chunks into batches of similar
+        text length, each within the budget."""
         n = len(lengths)
         k = max(1, min(n_calls, n))
         while True:
@@ -691,22 +604,10 @@ class ReflectorAgent:
     def score_tier2_chunks(
         self, todo: str, chunks: list[dict]
     ) -> list[dict]:
-        """Score each retrieved chunk 1-5 (faithfulness + context relevance).
+        """Grade the top chunks 1-5 by their raw text.
 
-        The top TIER2_MAX_CHUNKS chunks are judged by their RAW text alone
-        (2026-10-18; since 2026-10-27 without the work's title — only the
-        sub-question, the chunk text and the rubric). The chunks go out in
-        ``_tier2_calls`` calls — 2 of 10 for gpt-oss-120b, else 5 of 4
-        (2026-11-10) — at most TIER2_MAX_CONCURRENT at once (a process-wide
-        semaphore also caps concurrent TODOs), and a batch over half of the
-        model's context window is split further. Within a batch every chunk is
-        judged on its own against the sub-question (absolute rubric, no
-        comparison) by relevance and facet coverage.
-
-        chunks: [{id, title, text_chunk, ...}] — returns the same dicts
-        (input order) with 'quality' and 'pass' (= quality >= 3). A chunk
-        without a verdict (2026-11-11) gets quality None, pass None and
-        ``unscored`` True.
+        The chunks are sent in a few parallel calls.
+        Chunks without a verdict stay unscored.
         """
         from retrieval.text_windows import best_windows
 

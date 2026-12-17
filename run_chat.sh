@@ -29,8 +29,7 @@ cd "$(dirname "$0")"
 IMAGE="${CHAT_IMAGE:-ghcr.io/ritwik-ghosh09/ontology-guided-rag-chat:1.0}"
 export CHAT_IMAGE="$IMAGE"
 PROJECT="${COMPOSE_PROJECT_NAME:-ontology-guided-rag}"
-# Neo4j and Qdrant Cloud are optional: the ontology graph and Layer 1 ship
-# with the repository; the FAU gateway serves the LLMs and query embeddings
+# only the FAU key is required; the graph and Layer 1 ship with the repo
 REQUIRED_KEYS=(OPENAI_API_KEY)
 WAIT_S=${WAIT_S:-1200}
 
@@ -97,7 +96,7 @@ check_env() {
   local value
   for key in "${REQUIRED_KEYS[@]}"; do
     value=$(env_value "$key")
-    # empty, or still the <placeholder> of .env.example
+    # empty, or still the <placeholder> from .env.example
     [[ -n "$value" && "$value" != *"<"* ]] || missing+=("$key")
   done
   ((${#missing[@]} == 0)) || die "missing in .env: ${missing[*]} (see README.md, \"Required access\")"
@@ -150,9 +149,8 @@ open_browser() {
 }
 
 seed_state() {
-  # first Docker start: carry over the local chat's model selection, its
-  # model-probe results and the LLM usage ledger (its AcademicCloud request
-  # cap counts across both)
+  # first Docker start: copy the local model
+  # selection, probe results and ledger
   mkdir -p .chat-state
   [[ -f .chat-state/.pipeline_model.json || ! -f .pipeline_model.json ]] \
     || cp .pipeline_model.json .chat-state/
@@ -163,11 +161,10 @@ seed_state() {
 }
 
 # --------------------------------------------------------------------------- #
-# Layer 2: which Qdrant serves the index, and whether this project builds it
-#   compose  the qdrant-l2 service; l2-index builds what is missing
-#   remote   L2_QDRANT_URL of .env; l2-index builds what is missing there
-#   reuse    a Qdrant already serving chunks_raw on this machine, managed
-#            outside this project: used as it is, never written to
+# Layer 2: which Qdrant serves the index
+# compose: the qdrant-l2 service, l2-index builds what is missing
+# remote: L2_QDRANT_URL from .env, l2-index builds what is missing there
+# reuse: an existing Qdrant with chunks_raw, used as is, never written to
 # --------------------------------------------------------------------------- #
 L2_MODE=compose
 
@@ -185,8 +182,7 @@ choose_layer2() {
     return
   fi
   if curl -fsS --max-time 3 "http://127.0.0.1:${L2_PORT:-6343}/collections/chunks_raw" > /dev/null 2>&1; then
-    # a Qdrant started outside this project serves the index already; never
-    # open its storage a second time, never build into it
+    # an outside Qdrant already serves the index: do not open or build into it
     L2_MODE=reuse
     if [[ "$(uname -s)" == Linux ]]; then
       say "Layer 2: the Qdrant already running on 127.0.0.1:${L2_PORT:-6343} (host network)"
@@ -205,9 +201,7 @@ choose_layer2() {
 }
 
 choose_layer1_reuse() {
-  # reuse mode: Layer 1 from the same Qdrant when it holds both collections,
-  # else from QDRANT_URL of .env. This script never writes into a reused
-  # Qdrant; `./run_chat.sh layer1` loads Layer 1 there on request.
+  # reuse: Layer 1 from this Qdrant if it has both collections, else QDRANT_URL
   local base="http://127.0.0.1:${L2_PORT:-6343}" c missing=0 url
   for c in descriptions metatheme_concepts; do
     curl -fsS --max-time 3 "$base/collections/$c" > /dev/null 2>&1 || missing=1
@@ -229,9 +223,7 @@ choose_layer1_reuse() {
 }
 
 run_indexer() {
-  # l2-index fills what is missing (Layer 1 from data/layer1/, Layer 2 from
-  # the release snapshots, a build from the corpus only if that fails); its
-  # progress lines are shown here, and the chat starts only after it succeeded
+  # l2-index fills what is missing (progress shown here), then the chat starts
   say "Layer 1 + Layer 2: checking (first start: ~7.4 GB download, then minutes; resumable)"
   compose up -d --no-deps --no-build l2-index
   local cid code follower
@@ -253,8 +245,7 @@ run_indexer() {
 # commands
 # --------------------------------------------------------------------------- #
 ensure_image() {
-  # the published image when it is not here yet; a build from this checkout
-  # only if the pull fails (or with ./run_chat.sh build)
+  # pull the published image if missing, build it only if the pull fails
   "${DOCKER[@]}" image inspect "$IMAGE" > /dev/null 2>&1 && return
   say "pulling the image $IMAGE (first time: ~2.3 GB download)"
   "${DOCKER[@]}" pull "$IMAGE" && return
@@ -265,8 +256,7 @@ ensure_image() {
 build_image() {
   local args=(build -t "$IMAGE" .)
   say "building the image from this checkout (first time: ~10 min, ~7.5 GB; later only changed layers)"
-  # BuildKit (the buildx plugin) is recommended; without it the legacy
-  # builder takes over, deprecated but producing the same image
+  # BuildKit (buildx) is recommended; the legacy builder makes the same image
   if "${DOCKER[@]}" buildx version > /dev/null 2>&1; then
     DOCKER_BUILDKIT=1 "${DOCKER[@]}" "${args[@]}"
   else
@@ -354,8 +344,7 @@ cmd_logs() {
 }
 
 cmd_layer1() {
-  # load data/layer1/ into the Qdrant on 127.0.0.1:$L2_PORT (the one reuse
-  # mode reads), with the loader of the image
+  # load data/layer1/ into the Qdrant on 127.0.0.1:$L2_PORT
   ensure_docker
   ensure_image
   if [[ "$(uname -s)" == Linux ]]; then

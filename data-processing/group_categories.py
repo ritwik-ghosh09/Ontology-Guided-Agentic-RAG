@@ -1,32 +1,11 @@
 #!/usr/bin/env python3
-"""
-Group similar category subdirectories into semantically meaningful super-groups
-using an Ollama LLM.
+"""Group similar category folders into bigger groups with an Ollama LLM.
 
-This script scans a target directory containing category subdirectories (each
-holding .txt files), asks the LLM to cluster similar categories into broader
-groups with suitable names, presents the proposed grouping for user confirmation,
-and upon approval moves the category folders into their respective group folders.
+The LLM proposes the groups, you confirm them, and the category
+folders are moved into group folders (group/category/file.txt).
 
-The result is a nested structure: group_name/category_name/file.txt
-
-Usage:
-    # Basic usage — groups categories in the given directory:
-    python group_categories.py --dir /path/to/segregated_directory
-
-    # Specify a different Ollama model:
-    python group_categories.py --dir dta_corpus/Wissenschaft_segregated --model llama3:8b
-
-    # Dry-run mode — shows proposed grouping without moving anything:
-    python group_categories.py --dir dta_corpus/Wissenschaft_segregated --dry-run
-
-    # Custom Ollama server URL:
-    python group_categories.py --dir dta_corpus/Wissenschaft_segregated --ollama-url http://myserver:11434
-
-Examples:
-    python group_categories.py --dir dta_corpus/Wissenschaft_segregated
-    python group_categories.py --dir dta_corpus/Belletristik_segregated --dry-run
-    python group_categories.py --dir dta_corpus/Gebrauchsliteratur_segregated --model qwen2.5:7b
+Usage: python group_categories.py --dir
+<folder> [--model qwen2.5:7b] [--dry-run]
 """
 
 import argparse
@@ -105,7 +84,7 @@ def call_ollama(prompt: str, base_url: str, model: str,
 # Text helpers
 # ---------------------------------------------------------------------------
 def strip_think_tags(text: str) -> str:
-    """Remove <think>…</think> reasoning blocks emitted by some models."""
+    """Remove the <think> reasoning blocks some models write."""
     return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
 
 
@@ -113,11 +92,8 @@ def strip_think_tags(text: str) -> str:
 # Phase A: Discovery
 # ---------------------------------------------------------------------------
 def scan_directory(target_dir: str) -> dict[str, int]:
-    """Scan target directory for subdirectories containing .txt files.
-
-    Returns a dict mapping category_name → file_count.
-    Skips empty subdirectories and non-directory entries.
-    """
+    """Return {category: number of .txt files} for the
+    subfolders of target_dir (empty ones are skipped)."""
     categories: dict[str, int] = {}
 
     for entry in sorted(os.listdir(target_dir)):
@@ -217,11 +193,10 @@ def extract_json_object(raw: str) -> dict | None:
 
 
 def parse_grouping_response(raw: str, categories: dict[str, int]) -> dict[str, list[str]] | None:
-    """Parse and validate the LLM grouping response.
+    """Parse and check the LLM grouping.
 
-    Returns the grouping dict if valid, None if parsing/validation fails.
-    Automatically fixes duplicates by keeping the first occurrence and
-    removes unknown categories. Only fails if categories are missing after cleanup.
+    Duplicates and unknown categories are cleaned up.
+    Returns None if too many categories are missing.
     """
     grouping = extract_json_object(raw)
     if grouping is None or not isinstance(grouping, dict):
@@ -252,7 +227,7 @@ def parse_grouping_response(raw: str, categories: dict[str, int]) -> dict[str, l
     if not missing:
         return cleaned
 
-    # Return partial result with missing info for the caller to handle
+    # return the partial result, the caller handles the missing ones
     return None if len(missing) > len(categories) * 0.5 else cleaned
 
 
@@ -326,10 +301,9 @@ def generate_grouping(
     feedback: str = "",
     max_attempts: int = 5,
 ) -> dict[str, list[str]]:
-    """Ask the LLM to group categories, with retry on parse/validation failure.
+    """Ask the LLM to group the categories, with retries.
 
-    Uses a two-pass approach: first attempts to get all categories grouped,
-    then fills in any missing ones with a targeted follow-up prompt.
+    A second call fills in categories that are missing from the first answer.
     """
 
     prompt = build_grouping_prompt(categories, feedback)
@@ -347,7 +321,7 @@ def generate_grouping(
             if covered == len(categories):
                 return grouping
 
-            # Partial result — try to fill missing with a second LLM call
+            # partial result: fill the missing ones with a second LLM call
             missing_count = len(categories) - covered
             print(f"  [partial] Got {covered}/{len(categories)} categories, "
                   f"filling {missing_count} missing...")
@@ -360,7 +334,7 @@ def generate_grouping(
                 best_coverage = covered
                 best_partial = grouping
 
-        # Try to extract partial from raw response even if parse returned None
+        # try to get a partial result from the raw reply
         fallback = extract_json_object(raw)
         if fallback and isinstance(fallback, dict):
             expected = set(categories.keys())
@@ -386,7 +360,8 @@ def generate_grouping(
                 f"{json.dumps(sorted(categories.keys()), ensure_ascii=False)}"
             )
 
-    # Last resort: use best partial and fill missing via second call
+    # last resort: use the best partial result
+    # and fill the rest with a second call
     if best_partial and best_coverage > len(categories) * 0.5:
         print(f"[grouping] Using best partial ({best_coverage}/{len(categories)}) "
               f"and filling remaining...")

@@ -1,15 +1,7 @@
-"""
-Semantic chunker for DTA corpus text files.
+"""Semantic chunker for the corpus text files.
 
-Algorithm:
-1. Split text into sentences using spaCy de_core_news_sm
-2. Group sentences into blocks of BLOCK_SIZE (default: 5)
-3. Embed each block using jina-embeddings-v2-base-de via Ollama
-4. Compute cosine similarity between consecutive block embeddings
-5. If similarity >= threshold → merge adjacent blocks
-   If similarity < threshold → keep as separate chunks
-6. Post-process: merge any chunk < MIN_CHUNK_CHARS with its neighbor
-7. Result: variable-length semantic chunks, each ≥ MIN_CHUNK_CHARS
+Sentences are grouped into blocks, each block is embedded,
+and neighbor blocks with a high cosine are merged.
 """
 
 import logging
@@ -129,18 +121,9 @@ def chunk_text(
     min_chunk_chars: int = MIN_CHUNK_CHARS,
     embedding_model: str = EMBEDDING_MODEL,
 ) -> list[Chunk]:
-    """
-    Semantically chunk a text document.
+    """Split a text into semantic chunks.
 
-    Args:
-        text: Full document text
-        block_size: Number of sentences per initial block
-        similarity_threshold: Cosine similarity threshold for merging
-        min_chunk_chars: Minimum characters per chunk (post-merge)
-        embedding_model: Ollama model name for embeddings
-
-    Returns:
-        List of Chunk objects with text and metadata
+    Returns a list of Chunk objects with text and metadata.
     """
     # Step 1: Split into sentences
     sentences = _split_sentences(text)

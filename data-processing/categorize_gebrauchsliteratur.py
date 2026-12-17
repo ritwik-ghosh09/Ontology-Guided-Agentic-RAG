@@ -1,24 +1,13 @@
 #!/usr/bin/env python3
-"""
-Categorize & rename DTA *Gebrauchsliteratur* text files using the FAU inference
-API (fau-llm-api.py) with a German-Wikipedia genre lookup for extra context.
+"""Categorize and rename the DTA Gebrauchsliteratur
+.txt files with the FAU LLM API.
 
-For every author sub-folder under the target directory:
-  1. Group files by their ``author_title`` key (ignoring trailing part numbers
-     and the year) and call the LLM once per unique work.
-  2. Extract the full author name, year and title context from the first 500
-     characters (structured LLM call), look up the author's literary genre on
-     German Wikipedia, then ask a "German historic expert" LLM for a single
-     lowercase German category word.
-  3. Keep a globally consistent category set — near-duplicate categories are
-     merged to the more generic term (existing files updated retroactively).
-  4. Prepend ``<category>_`` to every file name and rename each author folder to
-     ``<folder_category>_<author>`` (most frequent category wins).
+The LLM gets metadata from the text and a German
+Wikipedia genre lookup, proposes a category per work,
+and the files and folders are renamed by category.
 
-Usage:
-    python categorize_gebrauchsliteratur.py --dir dta_corpus/Gebrauchsliteratur
-    python categorize_gebrauchsliteratur.py --phase classify --dry-run --limit 5
-    python categorize_gebrauchsliteratur.py --phase rename
+Usage: python categorize_gebrauchsliteratur.py
+--dir dta_corpus/Gebrauchsliteratur
 """
 
 from __future__ import annotations
@@ -42,7 +31,7 @@ from pydantic import BaseModel
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-#: Single knob to change the LLM used for every call in this script.
+# LLM model used for every call in this script
 MODEL = "mistralai/Mistral-Medium-3.5-128B"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +65,7 @@ logger = logging.getLogger("categorize_gebrauch")
 
 
 # ---------------------------------------------------------------------------
-# FAU API loader (module filename has dashes -> load explicitly)
+# load the FAU API module (its file name has dashes)
 # ---------------------------------------------------------------------------
 def load_fau_api():
     """Import FauLlmApi from the dash-named fau-llm-api.py module."""
@@ -152,11 +141,8 @@ def extract_single_word(text: str) -> str:
 # Filename grouping heuristic
 # ---------------------------------------------------------------------------
 def extract_author_content_key(filename: str) -> str:
-    """Extract the 'author_title' group key from a DTA filename.
-
-    'campe_theophron01_1783.txt' -> 'campe_theophron'
-    'beer_nero_1685.txt'         -> 'beer_nero'
-    """
+    """Get the 'author_title' group key from a DTA file
+    name, e.g. 'beer_nero_1685.txt' -> 'beer_nero'."""
     stem = filename.rsplit(".", 1)[0]
     stem = re.sub(r"_\d{4}$", "", stem)   # trailing _YYYY
     stem = re.sub(r"\d+$", "", stem)       # trailing part numbers
@@ -183,7 +169,7 @@ def enumerate_txt_files(folder: Path) -> list[Path]:
 
 
 # ---------------------------------------------------------------------------
-# LLM call 1 — metadata extraction
+# LLM call 1: metadata extraction
 # ---------------------------------------------------------------------------
 def extract_metadata(api, excerpt: str) -> Optional[WorkMetadata]:
     system_prompt = (
@@ -221,10 +207,8 @@ def _wiki_request(params: dict) -> Optional[dict]:
 
 
 def lookup_genre(author_name: str, year: str) -> str:
-    """Return a short German-Wikipedia genre/Gattung summary for *author_name*.
-
-    Returns an empty string when nothing useful is found (graceful degradation).
-    """
+    """Return a short genre summary for the author
+    from German Wikipedia ("" if nothing is found)."""
     if not author_name.strip():
         return ""
 
@@ -267,7 +251,7 @@ def lookup_genre(author_name: str, year: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# LLM call 2 — category generation + similarity merge
+# LLM call 2: category generation and similarity merge
 # ---------------------------------------------------------------------------
 GERMAN_EXPERT_SYSTEM = (
     "You are a leading expert in historical German literature and the genres of "
@@ -326,9 +310,10 @@ def generate_category(api, excerpt: str, meta: Optional[WorkMetadata],
 
 
 def resolve_against_existing(api, candidate: str, existing: list[str]) -> str:
-    """Merge *candidate* with an existing category if they are near-duplicates.
+    """Merge a candidate category with an
+    existing one if they are near duplicates.
 
-    Returns the chosen (possibly more generic) category name.
+    Returns the chosen (maybe more generic) category name.
     """
     if not existing or candidate in existing:
         return candidate
@@ -361,7 +346,7 @@ def resolve_against_existing(api, candidate: str, existing: list[str]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Phase 1 — classify
+# Phase 1: classify
 # ---------------------------------------------------------------------------
 def classify(api, target_dir: Path, chars: int, resume: bool,
              limit: Optional[int]) -> dict[str, str]:
@@ -466,7 +451,7 @@ def write_summary(mapping: dict[str, str], target_dir: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Phase 2 — rename files + folders
+# Phase 2: rename files and folders
 # ---------------------------------------------------------------------------
 def rename_files(mapping: dict[str, str], target_dir: Path,
                  dry_run: bool) -> dict[str, str]:
@@ -505,13 +490,14 @@ def rename_files(mapping: dict[str, str], target_dir: Path,
 
 def folder_category(api, folder: Path, mapping: dict[str, str],
                     target_dir: Path) -> Optional[str]:
-    """Pick the folder's category: most frequent; tie -> LLM picks more generic."""
+    """Pick the category of a folder: the most frequent
+    one; on a tie the LLM picks the more generic one."""
     cats = [
         mapping[str(f.relative_to(target_dir))]
         for f in enumerate_txt_files(folder)
         if str(f.relative_to(target_dir)) in mapping
     ]
-    # Files may already be renamed -> fall back to matching by basename suffix.
+    # files may already be renamed, so match by the end of the file name
     if not cats:
         for rel, category in mapping.items():
             if Path(rel).parent.name == folder.name:

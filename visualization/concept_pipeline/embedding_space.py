@@ -1,23 +1,7 @@
-"""Stage 2: isotropy correction (all-but-the-top whitening) + baseline statistics.
+"""Stage 2: whitening of the embedding space plus baseline statistics.
 
-The raw jina-v3 space is strongly anisotropic (random unrelated description
-pairs average cosine 0.722 — ``raw_space`` in ``out/space_baseline.json``), so
-absolute coherence/subsumption thresholds would be vacuous. This stage:
-
-1. Fits all-but-the-top whitening on the v2 corpus matrix: subtract the mean,
-   project out the top-k principal components (k at the explained-variance
-   elbow), re-normalize rows to unit length.
-2. Persists ``out/whitening_params.npy`` (stacked ``[mu, W]``) and
-   ``out/whitening_params.json`` (k, explained variance, fit corpus hash).
-3. Samples 10k random-pair cosines in the whitened space and persists
-   ``out/space_baseline.json`` ``{mean, p5, p50, p95}``. All downstream
-   thresholds are baseline-relative — never absolute constants.
-
-Consistency rule: ``common.embed_phrases()`` applies the *identical* transform
-to concept phrases, so corpus/phrase vectors remain comparable.
-
-Run:
-    python -m visualization.concept_pipeline.embedding_space
+The raw jina-v3 space is anisotropic (random pairs have a cosine
+of about 0.72), so the top principal components are removed.
 """
 
 from __future__ import annotations
@@ -40,10 +24,8 @@ ELBOW_MAX_COMPONENTS = 64
 # Whitening fit / transform
 # --------------------------------------------------------------------------- #
 def _elbow_k(explained_var: np.ndarray, max_k: int) -> int:
-    """Pick k at the explained-variance elbow (kneedle on the cumulative curve).
-
-    Returns the number of leading principal components to remove.
-    """
+    """Pick k at the elbow of the explained
+    variance (number of top components to remove)."""
     ev = explained_var[:max_k]
     cum = np.cumsum(ev)
     x = np.arange(len(cum), dtype=np.float64)
@@ -58,11 +40,8 @@ def _elbow_k(explained_var: np.ndarray, max_k: int) -> int:
 
 
 def fit_whitening(emb: np.ndarray, max_k: int = ELBOW_MAX_COMPONENTS) -> dict:
-    """Fit all-but-the-top whitening: ``x -> normalize((x - mu) @ W)``.
-
-    ``W = I - V_k V_k^T`` projects out the top-k principal components of the
-    mean-centered corpus matrix.
-    """
+    """Fit the all-but-the-top whitening: x ->
+    normalize((x - mu) @ W), with W = I - V_k V_k^T."""
     mu = emb.mean(axis=0)
     centered = emb - mu
     _, s, vt = np.linalg.svd(centered, full_matrices=False)
@@ -108,7 +87,7 @@ def save_params(fit: dict, source: str, corpus_hash: str, n_points: int) -> None
 # Baseline statistics
 # --------------------------------------------------------------------------- #
 def random_pair_cosines(emb: np.ndarray, n_pairs: int, seed: int = RANDOM_SEED) -> np.ndarray:
-    """Cosines of ``n_pairs`` uniformly sampled distinct row pairs (emb is L2-normalized)."""
+    """Cosines of n_pairs random distinct row pairs."""
     rng = np.random.default_rng(seed)
     n = emb.shape[0]
     i = rng.integers(0, n, size=n_pairs)

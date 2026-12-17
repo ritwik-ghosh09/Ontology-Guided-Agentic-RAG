@@ -1,54 +1,7 @@
-"""Chapter 4 figures and tables of the ontology ablations, as native TikZ.
+"""Chapter 4 figures and tables of the ontology ablations, as TikZ.
 
-Reads the ablation results on the extended evaluation set
-(eval/test/results/ab_ontology_v7ext/, written by eval/test/ab_ontology_v7ext.py
-and rewritten under the gated Tier-2 triage by eval/test/gated_triage_replay.py)
-and the recorded full run (gpt-oss-120b-eval_v7_ext.csv), and writes, into
-thesis-templates-master/figures/:
-
-  tab-abl-scores.tex        the ten retrieval means (documents and chunks, P,
-                            R, F1, Hit@10, MRR) of the five setups: the full
-                            setup, the flat ontology, the vector route, and
-                            the full and flat setups without Tier 2
-  fig-abl-contrasts.tex     paired differences with 90% CIs, full setup minus
-                            the flat ontology and minus the vector route, for
-                            the five measures of the fixed test sequence
-  fig-abl-tier2.tex         the same for Tier 2: with minus without, in the
-                            full and the flat setup
-  fig-abl-grades.tex        the Tier-2 grades of the chunks each setup sends
-                            to grading (share per grade) and the gold chunks
-                            among them
-  fig-abl-prior.tex         the gold documents in the document prior, step by
-                            step: the flat and the hierarchical walk cut to
-                            the full setup's prior size, the full setup's
-                            prior with the Reflector's document selection and
-                            the chunk-probe pins, and the larger priors of
-                            the uncut walks and the vector route
-  tab-abl-contrasts.tex     appendix: all ten measures of the two ablation
-                            contrasts (difference of the means, questions
-                            higher / equal / lower, an asterisk where the
-                            fixed-sequence test confirms it), and the chunk
-                            recall against the vector route by kind of path
-                            between the two gold documents
-  tab-abl-tier2.tex         appendix: the same for the two Tier-2 contrasts
-  (user 2026-11-13: the grade table and the CI / p / test columns left the
-  appendix; the CIs stay in fig-abl-contrasts and fig-abl-tier2)
-
-Setup names (user 2026-11-14): the complete pipeline is "Ontology-guided
-(hierarchical)", never "full"; a difference reads "Ontology-guided
-(hierarchical) minus flat ontology", as in the Tier-2 table.
-
-The contrasts come from stats.json (the harness's pre-specified tests:
-one-sided sign-flip permutation test on the mean, 90% paired bootstrap CI,
-fixed sequence doc P -> doc F1 -> chunk F1 -> chunk P -> chunk R at alpha
-0.05). The grade comparison is computed here with the same procedure and
-written to ab_ontology_v7ext/grades_stats.json. Every mean of the score table
-is recomputed from the question rows and checked against the CSV's AVERAGE
-row. Drawn at 1:1 for the 16.2 cm text width (thesis-skill
-figures-tables.md section 1.1): fonts \\small, no scaling. Rerun after any
-change of the results.
-
-    .venv/bin/python visualization/make_ablation_figures.py
+Reads the ablation results from eval/test/results/ab_ontology_v7ext/
+and writes the tables and figures for the thesis.
 """
 from __future__ import annotations
 
@@ -84,8 +37,7 @@ def name(key: str) -> str:
 
 
 def csv_means(path: Path) -> tuple[dict, dict]:
-    """Per-question rows and means of a result CSV, checked against its
-    AVERAGE row."""
+    """Rows and means of a result CSV, checked against its AVERAGE row."""
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     items = {r["id"]: r for r in rows if r["id"] not in ("AVERAGE", "MEDIAN")}
@@ -125,7 +77,7 @@ def fmt_p(p: float) -> str:
     return "$<$\\,0.0001" if p < 1e-4 else f"{p:.4f}"
 
 
-# ---------------------------------------------------------------- data --- #
+# ---- data ----
 def load():
     full_rows, full = csv_means(RES / "gpt-oss-120b-eval_v7_ext.csv")
     _, flat = csv_means(AB / "flat_v2.csv")
@@ -159,11 +111,9 @@ PATHS = [("same-family", "Within one theme"),
 
 
 def path_rows(a_rows: dict, b_rows: dict, key: str = "chunks_recall") -> list:
-    """Chunk recall, Ontology-guided (hierarchical) minus the vector route,
-    by kind of path between a question's two gold documents: (label with
-    the number of questions, difference of the means, higher, equal,
-    lower). Replaces the appendix table of chunk recall per path (user
-    2026-11-14: the appendix keeps only what the prose needs)."""
+    """Chunk recall of the hierarchical ontology minus the vector route,
+    grouped by the kind of path between the two gold documents of a question.
+    """
     out = []
     for kind, label in PATHS:
         ids = [i for i, r in a_rows.items() if r["ontology_path_kind"] == kind]
@@ -178,9 +128,8 @@ def path_rows(a_rows: dict, b_rows: dict, key: str = "chunks_recall") -> list:
 
 
 def grade_lists():
-    """Per question: the sub-questions' graded chunks (grades) and the gold
-    chunks among them, for the full setup, the flat ontology (both from the
-    --trace rebuild) and the vector route (its logged Tier-2 lists)."""
+    """Per question: the graded chunks of the sub-questions
+    and the gold chunks among them, for each setup."""
     from v6_data import load_v6
 
     gold = {r["id"]: set(r["_gold_chunks"])
@@ -257,12 +206,11 @@ def grade_stats(lists, gold, n_flip=200_000, n_boot=10_000):
     return res
 
 
-# --------------------------------------------------------------- tables --- #
+# ---- tables ----
 def tab_scores(setups) -> str:
     keys = [f"{lv}_{m}" for lv, m in MEASURES]
     best = {k: max(round(v[k], 3) for _, v in setups) for k in keys}
-    # Hit@10 needs the wider column at \\small; the label column wraps
-    # "Ontology-guided (hierarchical)" onto two lines
+    # Hit@10 needs a wider column; the label column wraps onto two lines
     cols = " ".join("C{1.2cm}" if m == "hit_at_10" else "C{1.0cm}"
                     for _, m in MEASURES)
     lines = [HEADER, "{\\setlength{\\tabcolsep}{2pt}%",
@@ -287,9 +235,8 @@ EXTENDED = PRIMARY + [k for k in (f"{lv}_{m}" for lv, m in MEASURES)
 
 
 def extended_significance(res, alpha=0.05) -> dict:
-    """The fixed sequence continued over all ten measures (user 2026-11-14,
-    for the two ablation comparisons only): a measure is confirmed while it
-    and every measure before it in EXTENDED has p <= alpha."""
+    """Fixed-sequence test over all ten measures: a measure is
+    confirmed while it and all measures before it have p <= alpha."""
     out, ok = {}, True
     for k in EXTENDED:
         ok = ok and res[k]["p_one_sided"] <= alpha
@@ -298,12 +245,8 @@ def extended_significance(res, alpha=0.05) -> dict:
 
 
 def tab_contrasts(blocks, extend: bool = False, extra=()) -> str:
-    """blocks: [(title, {measure: result})]; all ten measures each. Plain
-    form for the appendix (user 2026-11-13): the difference of the means
-    (asterisk = confirmed by the fixed-sequence test) and the questions on
-    which the first setup scores higher, equal or lower. extra: untested
-    breakdowns of the last block, [(title, [(label, delta, higher, equal,
-    lower)])], set as its indented sub-blocks."""
+    """Contrast table: the difference of the means (asterisk = confirmed)
+    and on how many questions the first setup is higher, equal or lower."""
     lines = [HEADER, "\\begin{tabular}{l r c}", "\\toprule",
              "Measure & Difference & Questions higher / equal / lower\\\\",
              "\\midrule"]
@@ -356,7 +299,7 @@ def tab_grades(gs) -> str:
     return "\n".join(lines) + "\n"
 
 
-# -------------------------------------------------------------- figures --- #
+# ---- figures ----
 def marker(shape: str, color: str, x: float, y: float) -> str:
     if shape == "circle":
         return f"\\fill[{color}] ({x:.3f},{y:.3f}) circle (2.4pt);"
@@ -368,8 +311,7 @@ def marker(shape: str, color: str, x: float, y: float) -> str:
 
 
 def forest(series, xmin, xmax, step, axis_title) -> str:
-    """series: [(legend, colour, shape, {measure: result})], drawn for the
-    five measures of the test sequence, top to bottom."""
+    """Forest plot of the five measures of the test sequence, top to bottom."""
     x0, x1 = 2.9, 14.6                      # plot area in cm
     sx = (x1 - x0) / (xmax - xmin)
     row, off = 0.95, 0.19
@@ -406,9 +348,7 @@ def forest(series, xmin, xmax, step, axis_title) -> str:
             lines.append(f"\\node[anchor=west, text={col}, inner sep=1pt] at "
                          f"({X(hi) + 0.06:.3f},{yy:.3f}) "
                          f"{{{fmt(r['delta'], True)}}};")
-    # legend above the plot, one entry per line (user 2026-11-14: the
-    # entries name the difference in full, "Ontology-guided (hierarchical)
-    # minus flat ontology", too long for one row)
+    # legend above the plot, one entry per line (the names are long)
     for j, (leg, col, shape, _res) in enumerate(series):
         ly = top + 0.35 + 0.45 * (k - 1 - j)
         lines.append(marker(shape, col, x0 + 0.1, ly))
@@ -423,10 +363,8 @@ def fig_grades(gs) -> str:
              ("vector", "Vector retrieval"), ("flat_v2", "Flat ontology")]
     shade = {1: "roleLLM!8", 2: "roleLLM!22", 3: "roleLLM!42",
              4: "roleLLM!68", 5: "roleLLM"}
-    # label column for "Ontology-guided (hierarchical)" (5.1 cm at \small);
-    # the narrow grade-5 share stands right of the bar, so every share the
-    # prose reads is printed (user 2026-11-14: the figure carries the grade
-    # shares, no appendix table)
+    # label column for the setup names; the small
+    # grade-5 share is printed right of the bar
     x0, w, h, row = 5.45, 7.8, 0.55, 0.85
     xg = x0 + w + 0.95                      # gold column
     lines = [HEADER, "\\begin{tikzpicture}[font=\\small]"]
@@ -485,12 +423,8 @@ def _raw(path: Path) -> dict:
 
 
 def prior_levels() -> dict:
-    """Gold documents in the document prior per question (union over its
-    sub-questions), counted by the evaluation's own fuzzy document match:
-    the walks' rankings cut to the full setup's prior size or to 30, the
-    full setup's selected prior split by where each gold document came
-    from (the Reflector's document selection, a chunk-probe pin, or both),
-    and the vector route's 40 documents."""
+    """Gold documents in the document prior per question,
+    counted with the evaluation's fuzzy document match."""
     from matching import _file_key
     from v6_data import load_v6
 
@@ -547,9 +481,8 @@ def prior_levels() -> dict:
 
 def fig_prior(pl) -> str:
     """Horizontal bars: gold documents in the prior (of 100)."""
-    # setup names as in the tables (user 2026-11-14); the labels of
-    # "Ontology-guided (hierarchical)" take 7.7 cm at \small, so the bars
-    # are 5.4 cm long and the value column is headed "Gold (size)"
+    # setup names as in the tables; the labels
+    # are long, so the bars are 5.4 cm long
     rows = [("Same number of documents as the ontology-guided (hierarchical) "
              "setup selects", None),
             ("Flat ontology: walk ranking", "flat_cut"),
@@ -600,9 +533,8 @@ def fig_prior(pl) -> str:
                      f"{{{pl['hits'][key]} "
                      f"\\textcolor{{black!60}}{{({pl['mean_size'][key]:.1f})}}}};")
         y -= row
-    # legend of the stacked bar, below the plot: each swatch follows the
-    # previous label's measured end (user 2026-11-14: labels overlapped the
-    # swatches when the spacing was estimated from the character count)
+    # legend of the stacked bar below the plot; each swatch
+    # follows the measured end of the previous label
     ly = y - 0.15
     prev = None
     for i, (_part, col, leg) in enumerate(seg):

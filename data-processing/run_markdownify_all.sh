@@ -1,18 +1,9 @@
 #!/usr/bin/env bash
-#
-# Run the DTA markdownify pipeline over the three remaining corpus categories
-# (Belletristik, Wissenschaft, Zeitung) sequentially.
-#
-# The per-file expert persona is resolved automatically from each file's
-# top-level category inside markdownify_gebrauchsliteratur.py, so no extra
-# flags are needed here.
-#
-# Each category keeps its own markdownify_checkpoint.json, so the run is
-# resumable: re-launching this script skips files that were already written.
-#
-# Launch detached + sleep-inhibited (see the printed hint at the bottom or the
-# accompanying nohup command) so the job survives terminal close and does not
-# get frozen by an idle system suspend.
+# Run the markdownify pipeline over the other corpus categories
+# (Belletristik, Wissenschaft, Zeitung), one after another.
+# Each category has its own checkpoint, so the run can be
+# resumed. Start it detached (see the hint at the bottom)
+# so it keeps running after the terminal is closed.
 
 set -u
 
@@ -23,7 +14,7 @@ CORPUS="$PROJECT_ROOT/dta_corpus"
 LOG_DIR="$PROJECT_ROOT/logs"
 mkdir -p "$LOG_DIR"
 
-# Activate the project virtualenv if present.
+# activate the project venv if there is one
 if [[ -f "$PROJECT_ROOT/.venv/bin/activate" ]]; then
     # shellcheck disable=SC1091
     source "$PROJECT_ROOT/.venv/bin/activate"

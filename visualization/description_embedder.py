@@ -1,18 +1,7 @@
-"""
-Stage 1 of the ontology pipeline (Enhanced-Ontology.md): the ``description_v2``
-embedding cache. Parses the six structured headers of every Markdown file under
-``dta_corpus``, derives ``series_id``, strips templated opener phrases, and
-embeds the fused text ``"<stripped description> | Themen: <topics>"`` with
-jina-embeddings-v3 (``jinaai/jina-embeddings-v3``, native Matryoshka
-Representation Learning, ``OUTPUT_DIM`` dimensions) into
-``cache/description_v2_{embeddings.npy,meta.json}``. The ontology pipeline and
-the Dash app (``cluster_app.py``) read this cache, so neither re-embeds.
+"""Stage 1 of the ontology pipeline: the description_v2 embedding cache.
 
-Scope: reads ONLY from ``dta_corpus``. Artifact/bookkeeping files are skipped.
-
-Run:
-    python visualization/description_embedder.py
-    python visualization/description_embedder.py --recreate   # force re-embed
+Parses the headers of every corpus markdown file, strips template openers
+from the description, and embeds the description plus topics with jina-v3.
 """
 
 from __future__ import annotations
@@ -41,16 +30,14 @@ CACHE_DIR = Path(__file__).resolve().parent / "cache"
 PARENTS = ["Belletristik", "Gebrauchsliteratur", "Wissenschaft", "Zeitung"]
 
 EMBED_MODEL = "jinaai/jina-embeddings-v3"
-# jina-v3 is Matryoshka-trained: any prefix of the native 1024-dim vector remains
-# meaningful once re-normalized. OUTPUT_DIM selects the retained prefix length
-# (valid values 32..1024).
+# jina-v3 is Matryoshka-trained, so a prefix of the vector still
+# works after normalizing; OUTPUT_DIM sets its length (32..1024)
 OUTPUT_DIM = 1024
 VECTOR_DIM = OUTPUT_DIM
-# jina-v3 task LoRA adapter. "separation" is optimized for clustering / reranking,
-# which matches the downstream UMAP + HDBSCAN visualization use case.
+# jina-v3 task adapter; "separation" is made for clustering
 EMBED_TASK = "separation"
 
-# Non-corpus bookkeeping files that must never be treated as documents.
+# bookkeeping files that are not documents
 ARTIFACT_BASENAMES = {
     "category_mapping.json",
     "category_mapping_partial.json",
@@ -60,18 +47,16 @@ ARTIFACT_BASENAMES = {
     "rollback_segregate.py",
 }
 
-# A heading line: one-to-six ``#`` followed by a space. Body/continuation lines
-# never start like this, so it reliably terminates a metadata block.
+# a heading line: 1-6 # and a space; it ends a metadata block
 _HEADING_RE = re.compile(r"^#{1,6}\s")
 
 # --------------------------------------------------------------------------- #
-# Fused-text recipe (Enhanced-Ontology.md Stage 1)
+# Fused text recipe (Stage 1)
 # --------------------------------------------------------------------------- #
 V2_SOURCE = "description_v2"
 
-# Templated modern-German LLM opener families observed at description start
-# (case-insensitive, anchored at text start). Only the opener phrase itself is
-# stripped; the remainder of the sentence stays.
+# template openers the LLM often wrote at the start
+# of a description; only the opener is removed
 _TEMPLATE_OPENERS = (
     "Dieser Band",
     "Diese Ausgabe",
@@ -84,19 +69,18 @@ _TEMPLATE_OPENERS = (
     "Der Text",
     "Der Roman",
 )
-# Longest-first so "Dieser Band"/"Diese Ausgabe" win over "Der Band"/"Die Ausgabe".
+# longest first, so "Dieser Band" wins over "Der Band"
 _OPENER_RE = re.compile(
     r"^\s*(?:" + "|".join(re.escape(o) for o in sorted(_TEMPLATE_OPENERS, key=len, reverse=True)) + r")\b",
     re.IGNORECASE,
 )
 
-# ``## Year:`` values are 4-digit years in 3121/3337 files; anything else
-# (empty, ranges like ``1893-1895``) falls back to the filename year.
+# ## Year: is a 4-digit year in most files,
+# else the year from the file name is used
 _YEAR_HEADER_RE = re.compile(r"^(\d{4})$")
 _YEAR_FILENAME_RE = re.compile(r"_(\d{4})\.md$")
-# Trailing date/volume/issue tokens stripped for series identity:
-# ``augsburgerallgemeine_094_18400403`` -> ``augsburgerallgemeine``,
-# ``alexis_ruhe04_1852`` -> ``alexis_ruhe``, ``nn_nrhz171ii_1848`` -> ``nn_nrhz``.
+# strip trailing date, volume or issue parts to get
+# the series, e.g. alexis_ruhe04_1852 -> alexis_ruhe
 _SERIES_TAIL_RE = re.compile(r"_?\d+[a-z]*$", re.IGNORECASE)
 
 
@@ -121,24 +105,14 @@ class Record:
 # Parsing
 # --------------------------------------------------------------------------- #
 def _unwrap(lines: list[str]) -> str:
-    """Rejoin hard-wrapped lines.
-
-    The corpus is wrapped at a fixed column, frequently mid-word (e.g.
-    ``Gesellschaftsreform`` / ``en``). Wrap points that fell on a real space keep
-    that space on one side, so joining with the empty string and then collapsing
-    runs of whitespace reconstructs the original text without inserting spurious
-    spaces inside split words.
-    """
+    """Join hard-wrapped lines again (the corpus is wrapped mid-word)."""
     joined = "".join(lines)
     return re.sub(r"\s+", " ", joined).strip()
 
 
 def _extract_block(lines: list[str], start_idx: int) -> str:
-    """Collect the text of a metadata block starting at ``lines[start_idx]``.
-
-    ``lines[start_idx]`` is the ``## Heading: inline text`` line. The block
-    continues over following lines until the next heading or end of file.
-    """
+    """Collect the text of a metadata block from
+    its heading line until the next heading."""
     header = lines[start_idx]
     _, _, inline = header.partition(":")
     block = [inline.rstrip("\n")]
@@ -149,7 +123,7 @@ def _extract_block(lines: list[str], start_idx: int) -> str:
     return _unwrap(block)
 
 
-# Header keys are matched case-insensitively against the stripped line start.
+# header keys are matched ignoring case
 _HEADERS = {
     "# title:": "title",
     "## author_name:": "author",
@@ -161,12 +135,7 @@ _HEADERS = {
 
 
 def parse_headers(path: Path) -> dict[str, str]:
-    """Extract all six structured headers from a markdown file.
-
-    Returns a dict with keys ``title, author, year_raw, category_header,
-    topics, description`` (each ``""`` when absent). Each block runs until the
-    next heading line.
-    """
+    """Read the six header fields of a markdown file ("" if missing)."""
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=False)
     fields = {key: "" for key in _HEADERS.values()}
     for idx, line in enumerate(lines):
@@ -180,13 +149,8 @@ def parse_headers(path: Path) -> dict[str, str]:
 
 
 def parse_year(header_value: str, filepath: str) -> int | None:
-    """Structured year: ``## Year:`` if a clean 4-digit Gregorian value, else
-    the filename year ``_(\\d{4})\\.md$``, else ``None``.
-
-    Header values outside the plausible Gregorian range 1400-1999 (e.g. the
-    Hebrew-calendar years 5582/5583 in ``hundtradowsky_judenschule*``) are
-    treated as unusable and fall back to the filename year.
-    """
+    """Year from ## Year: if it is a clean 4-digit
+    year, else from the file name, else None."""
     m = _YEAR_HEADER_RE.match(header_value.strip())
     if m and 1400 <= int(m.group(1)) <= 1999:
         return int(m.group(1))
@@ -197,12 +161,8 @@ def parse_year(header_value: str, filepath: str) -> int | None:
 
 
 def series_id_from_filename(filepath: str) -> str:
-    """Filename stem with date/volume/issue digits stripped (series identity).
-
-    ``alexis_ruhe04_1852`` -> ``alexis_ruhe``;
-    ``augsburgerallgemeine_094_18400403`` -> ``augsburgerallgemeine``;
-    ``nn_nrhz171ii_1848`` -> ``nn_nrhz``.
-    """
+    """File name without date, volume or issue
+    digits, e.g. alexis_ruhe04_1852 -> alexis_ruhe."""
     stem = Path(filepath).stem
     stem = re.sub(r"_\d{6,8}$", "", stem)  # issue dates (YYYYMMDD / YYMMDD)
     stem = re.sub(r"_\d{4}$", "", stem)    # trailing year
@@ -215,14 +175,13 @@ def series_id_from_filename(filepath: str) -> str:
 
 
 def strip_template_opener(description: str) -> str:
-    """Remove an anchored templated opener phrase (e.g. ``Das Werk``) from the
-    start of a description; the remainder of the sentence is preserved."""
+    """Remove a template opener (e.g. "Das
+    Werk") from the start of a description."""
     return _OPENER_RE.sub("", description, count=1).strip()
 
 
 def fused_text_v2(description: str, topics: str) -> str:
-    """v2 embedding text: template-stripped description fused with the topics
-    keyword list (pure theme signal, dilutes template style)."""
+    """Embedding text: the stripped description plus the topic keywords."""
     stripped = strip_template_opener(description)
     topics = topics.strip()
     if stripped and topics:
@@ -275,17 +234,12 @@ def collect_records() -> list[Record]:
 # Embedding
 # --------------------------------------------------------------------------- #
 def embed_texts(texts: list[str]) -> np.ndarray:
-    """Embed texts with jina-embeddings-v3 via sentence-transformers.
-
-    Uses the model's native Matryoshka support (``truncate_dim=OUTPUT_DIM``) so the
-    returned vectors are already reduced and re-normalized. Returns an
-    ``(N, OUTPUT_DIM)`` float32 array.
-    """
+    """Embed texts with jina-embeddings-v3
+    (Matryoshka truncation to OUTPUT_DIM)."""
     from sentence_transformers import SentenceTransformer
 
     logger.info("Loading jina-embeddings-v3 %s (first run downloads the model)...", EMBED_MODEL)
-    # trust_remote_code is required: jina-v3 ships custom modeling code (task LoRA
-    # adapters + Matryoshka head). truncate_dim applies MRL at the model level.
+    # trust_remote_code is needed for the custom code of jina-v3
     model = SentenceTransformer(
         EMBED_MODEL,
         trust_remote_code=True,
@@ -328,11 +282,7 @@ def cache_is_fresh(source: str, corpus_hash: str) -> bool:
 
 
 def write_cache_v2(subset: list[Record], vectors: np.ndarray, corpus_hash: str) -> None:
-    """The description_v2 cache: fused-text embeddings + enriched meta rows.
-
-    Rows carry the fused v2 ``text`` plus the original description/topics and
-    the parsed structured headers, so downstream stages need no re-parse.
-    """
+    """Write the description_v2 cache: embeddings plus meta rows."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     np.save(CACHE_DIR / f"{V2_SOURCE}_embeddings.npy", vectors)
     meta = {

@@ -1,6 +1,5 @@
-# Everything: the chat UI plus the offline pipelines (ingestion, ontology
-# construction, evaluation, figures). The chat alone needs only
-# requirements-chat.txt.
+# Everything: the chat plus the offline pipelines (ingestion, ontology,
+# evaluation, figures). The chat alone only needs requirements-chat.txt.
 -r requirements-chat.txt
 
 # ingestion (ingestion/, data-processing/)

@@ -1,28 +1,7 @@
-"""GraphRAG-Bench-style LLM-judge metrics, re-implemented synchronously.
+"""GraphRAG-Bench style LLM judge metrics, written as plain synchronous code.
 
-Adopted from https://github.com/GraphRAG-Bench/GraphRAG-Benchmark.git
-(Evaluation/metrics/*.py) — mathematical logic only:
-
-- evidence F1 / recall   (metrics/evidence_recall.py):  LLM classifies each
-  gold evidence sentence as attributed (1) / not (0) to the retrieved
-  context -> evidence_recall = mean(attributed); the F1 counterpart judges
-  the pipeline's OWN retrieved evidence statements against the gold set
-  -> precision, and F1 = 2PR/(P+R).
-- answer correctness      (metrics/answer_accuracy.py): statement extraction
-  from answer + ground truth, TP/FP/FN classification, F-beta (beta=1) —
-  combined 0.75/0.25 with a semantic-similarity term (cosine, scaled to
-  [0,1]).
-- answer coverage        (metrics/coverage.py): reference facts extracted
-  from the gold answer, each checked as covered (1/0) in the response.
-- faithfulness           (metrics/faithfulness.py): answer decomposed into
-  atomic statements, each judged 1/0 as supported by the retrieved context.
-- context relevance      (metrics/context_relevance.py): 0/1/2 rating of the
-  retrieved context's ability to answer the question, averaged over two
-  independent ratings, scaled to [0,1].
-
-All prompts follow the GraphRAG-Bench originals (trimmed to keep token
-costs bounded); all calls go through the pipeline's own multi-provider
-failover client (agents.llm), so any judge model on any provider works.
+Adapted from the GraphRAG-Benchmark repo (only the math): evidence
+F1, answer correctness, coverage, faithfulness and context relevance.
 """
 
 from __future__ import annotations
@@ -64,8 +43,7 @@ def _extract_json(text: str):
                 return json.loads(text[i : j + 1])
             except Exception:  # noqa: BLE001
                 pass
-    # last resort: Markdown bold leaked into the JSON (gpt-oss, 2026-10-19:
-    # `**"reason**": ...`) — strip the markers and parse once more
+    # last resort: Markdown bold got into the JSON, strip it and parse again
     if "**" in text:
         return _extract_json(text.replace("**", ""))
     return None
@@ -80,8 +58,7 @@ class _LlmJudge:
         self.temperature = temperature
 
     def ask(self, prompt: str, timeout: float = 240.0) -> Optional[str]:
-        # wall_budget >= timeout so a slow-but-alive judge lane (NIM
-        # deepseek under load: 7-112 s measured) is never cut off early
+        # wall_budget >= timeout so a slow but alive judge lane is not cut off
         return self.llm.text(
             self.model, "You are a careful evaluator. Follow the output "
             "format requested in the prompt exactly.",
@@ -100,7 +77,7 @@ class _LlmJudge:
 
 
 # --------------------------------------------------------------------------- #
-# Metric 1 — evidence recall + precision + F1 (GraphRAG-Bench evidence_recall.py)
+# Metric 1: evidence recall, precision and F1
 # --------------------------------------------------------------------------- #
 
 EVIDENCE_ATTR_PROMPT = """### Task
@@ -129,14 +106,11 @@ def compute_evidence_recall_precision_f1(
     gold_evidence: list[str],
     retrieved_evidence: list[str],
 ) -> dict:
-    """GraphRAG-Bench evidence metric as F1.
+    """Evidence metric as F1.
 
-    recall    = share of GOLD evidence sentences attributable to the
-                retrieved context (their evidence_recall, unchanged).
-    precision = share of the pipeline's RETRIEVED evidence statements
-                attributable to the GOLD evidence/context of truth
-                (same classification logic, mirrored sides).
-    F1        = harmonic mean.
+    recall = share of gold evidence sentences found in the
+    retrieved context; precision = share of the retrieved
+    evidence statements found in the gold evidence.
     """
     ctx = "\n".join(contexts)[:20000]
     gold = [e for e in gold_evidence if e and e.strip()]
@@ -212,7 +186,7 @@ def _validate_classifications(parsed) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# Metric 2 — answer correctness (answer_accuracy.py)
+# Metric 2: answer correctness
 # --------------------------------------------------------------------------- #
 
 STATEMENT_GENERATOR_PROMPT = """Given a question and an answer, analyze the complexity of each sentence in the answer. Break down each sentence into one or more fully understandable statements. Ensure that no pronouns are used in any statement. Format the outputs as JSON.
@@ -246,10 +220,8 @@ DYNAMIC_CAP_MIN_CHARS = 2500
 
 
 def dynamic_answer_cap(answers: list[str]) -> Optional[int]:
-    """Character limit for the generated answers a judge reads, set per answer
-    list (one capture): the mean length of its non-empty answers, or no limit
-    (None) when even the longest answer is below 2,500 chars. Pass the result
-    as ``max_answer_chars`` / ``max_response_chars`` to the answer metrics."""
+    """Char limit for the answers a judge reads: the mean
+    answer length, or None if all answers are short."""
     lens = [len(a) for a in answers if (a or "").strip()]
     if not lens or max(lens) < DYNAMIC_CAP_MIN_CHARS:
         return None
@@ -280,10 +252,8 @@ _EMB = None
 
 def semantic_similarity(a: str, b: str,
                         max_chars: Optional[int] = 3000) -> Optional[float]:
-    """Cosine of jina-v3 ``text-matching`` embeddings (the pipeline's local
-    model), clipped to [0, 1]: the semantic term of GraphRAG-Bench answer
-    correctness. ``max_chars`` bounds each text (None: no limit). None when
-    the embedder is unavailable."""
+    """Cosine of jina-v3 text-matching embeddings,
+    clipped to [0, 1] (None if the embedder fails)."""
     global _EMB
     if not (a or "").strip() or not (b or "").strip():
         return 0.0
@@ -318,16 +288,10 @@ def compute_answer_correctness(
     stats: Optional[dict] = None,
     max_answer_chars: Optional[int] = 3000,
 ) -> Optional[float]:
-    """GraphRAG-Bench answer correctness: 0.75 * factuality F1 + 0.25 *
-    semantic similarity (jina-v3 text-matching cosine of answer and ground
-    truth). Without an embedder the score is the factuality F1 alone.
+    """Answer correctness = 0.75 * factuality F1 + 0.25 * semantic similarity.
 
-    ``stats`` (optional dict) receives the statement counts ``tp`` / ``fp`` /
-    ``fn`` (None when the classification failed) and ``semantic_sim`` — the
-    2Wiki Joint score builds the answer precision / recall from them.
-
-    ``max_answer_chars`` bounds the generated answer the judge and the
-    embedder read (None: no limit; see ``dynamic_answer_cap``)."""
+    Without an embedder it is the factuality F1 alone.
+    """
     ans_stmts = _generate_statements(judge, question, answer,
                                      max_answer_chars=max_answer_chars)
     gt_stmts = _generate_statements(judge, question, ground_truth)
@@ -366,7 +330,7 @@ def compute_answer_correctness(
 
 
 # --------------------------------------------------------------------------- #
-# Metric 3 — answer coverage (coverage.py)
+# Metric 3: answer coverage
 # --------------------------------------------------------------------------- #
 
 FACT_EXTRACTION_PROMPT = """You are given a question and a reference answer. Break down the reference answer into a list of distinct factual statements (facts) that could be independently verified.
@@ -398,10 +362,7 @@ def compute_coverage(
     judge: _LlmJudge, question: str, reference: str, response: str,
     max_response_chars: Optional[int] = 3000,
 ) -> Optional[float]:
-    """GraphRAG-Bench coverage: share of gold-answer facts covered by the response.
-
-    ``max_response_chars`` bounds the response shown to the judge (None: no
-    limit; see ``dynamic_answer_cap``)."""
+    """Coverage: share of the gold answer facts that the response covers."""
     if not (reference or "").strip():
         return 1.0
     facts_out = judge.ask_json(
@@ -429,7 +390,7 @@ def compute_coverage(
 
 
 # --------------------------------------------------------------------------- #
-# Metric 4 — faithfulness (faithfulness.py)
+# Metric 4: faithfulness
 # --------------------------------------------------------------------------- #
 
 FAITHFULNESS_EVALUATION_PROMPT = """Your task is to judge the faithfulness of a series of statements based on a given context. For each statement you must return verdict as 1 if the statement can be directly inferred based on the context or 0 if the statement can not be directly inferred based on the context.
@@ -447,11 +408,8 @@ def compute_faithfulness(
     max_answer_chars: Optional[int] = 3000, max_context_chars: int = 10000,
     max_statement_chars: int = 5000,
 ) -> Optional[float]:
-    """GraphRAG-Bench faithfulness: share of answer statements supported by context.
-
-    The ``max_*`` limits bound what the judge sees (defaults as before);
-    ``max_answer_chars`` None reads the whole answer (see
-    ``dynamic_answer_cap``)."""
+    """Faithfulness: share of the answer
+    statements that the context supports."""
     statements = _generate_statements(judge, question, answer,
                                       max_answer_chars=max_answer_chars)
     if not statements:
@@ -478,7 +436,7 @@ def compute_faithfulness(
 
 
 # --------------------------------------------------------------------------- #
-# Metric 5 — context relevance (context_relevance.py)
+# Metric 5: context relevance
 # --------------------------------------------------------------------------- #
 
 CONTEXT_RELEVANCE_PROMPT = """### Instructions

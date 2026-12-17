@@ -1,10 +1,7 @@
 """Shared helpers for the concept ontology pipeline.
 
-Centralizes: repo paths, the description_v2 cache loading, the jina-v3
-re-embedding recipe (for scoring concept-phrase subsumption), the FAU LLM API
-loader (the module file name contains a hyphen so it is loaded via importlib),
-the §9 concurrent LLM worker pool (retry + adaptive throttling), and Neo4j
-connection config sourced from ``.env``.
+Paths, the embedding cache, jina-v3 phrase embeddings, the LLM worker
+pool and routers, the LLM response cache and the Neo4j config.
 """
 
 from __future__ import annotations
@@ -36,8 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = REPO_ROOT / "visualization" / "cache"
 OUT_DIR = Path(__file__).resolve().parent / "out"
 
-# jina-v3 embedding recipe (must match description_embedder.py so concept-phrase
-# vectors live in the same space as the cached description vectors).
+# jina-v3 settings, must match description_embedder.py (same vector space)
 EMBED_MODEL = "jinaai/jina-embeddings-v3"
 EMBED_TASK = "separation"
 OUTPUT_DIM = 1024
@@ -48,10 +44,8 @@ OUTPUT_DIM = 1024
 # --------------------------------------------------------------------------- #
 @dataclass
 class Cache:
-    """The ``description_v2`` embedding cache (Stage 1).
-
-    ``emb`` rows align 1:1 with ``rows`` (and with ``point_ids``).
-    """
+    """The description_v2 embedding cache;
+    emb rows match rows and point_ids."""
 
     source: str
     emb: np.ndarray                # (N, 1024) float32, L2-normalized
@@ -92,11 +86,8 @@ def index_by_point_id(cache: Cache) -> dict[str, int]:
 # --------------------------------------------------------------------------- #
 @lru_cache(maxsize=1)
 def load_whitening() -> tuple[np.ndarray, np.ndarray] | None:
-    """Return fitted ``(mu, W)`` from ``out/whitening_params.npy`` if present.
-
-    Layout: ``vstack([mu (1, D), W (D, D)])`` — see ``embedding_space.py``.
-    ``None`` before Stage 2 has run (raw-space behavior is preserved).
-    """
+    """Return the fitted (mu, W) from
+    out/whitening_params.npy, or None before Stage 2."""
     path = OUT_DIR / "whitening_params.npy"
     if not path.exists():
         return None
@@ -105,8 +96,7 @@ def load_whitening() -> tuple[np.ndarray, np.ndarray] | None:
 
 
 def apply_whitening(vectors: np.ndarray) -> np.ndarray:
-    """Apply the corpus-fitted whitening transform (fit on corpus, transform
-    here) and re-normalize rows — the identical transform used on corpus rows."""
+    """Apply the corpus whitening and normalize the rows again."""
     params = load_whitening()
     if params is None:
         return vectors
@@ -117,7 +107,7 @@ def apply_whitening(vectors: np.ndarray) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------- #
-# jina-v3 re-embedding (for subsumption scoring of concept phrases)
+# jina-v3 embedding of concept phrases
 # --------------------------------------------------------------------------- #
 @lru_cache(maxsize=1)
 def _embedder():
@@ -127,11 +117,10 @@ def _embedder():
 
 
 def embed_phrases(texts: list[str]) -> np.ndarray:
-    """Embed short concept phrases into the cached description vector space.
+    """Embed short concept phrases into the description vector space.
 
-    Returns an ``(N, 1024)`` float32 array, L2-normalized (cosine-ready).
-    When Stage 2 whitening params exist, the *identical* transform is applied
-    so phrase vectors stay comparable to whitened corpus vectors.
+    Returns an (N, 1024) float32 array,
+    L2-normalized (and whitened if Stage 2 has run).
     """
     if not texts:
         return np.zeros((0, OUTPUT_DIM), dtype=np.float32)
@@ -169,12 +158,8 @@ def _shared_llm_api():
 
 
 def llm_api():
-    """Return a ``FauLlmApi`` instance usable from the calling thread.
-
-    Normally one shared instance; after the worker pool observes connection-pool
-    exhaustion it switches to per-thread instances via ``threading.local()``
-    (§9.1 fallback), transparently behind this accessor.
-    """
+    """Return a FauLlmApi instance for the calling thread
+    (shared, or one per thread after connection pool errors)."""
     if _use_thread_local_api:
         inst = getattr(_tls_api, "instance", None)
         if inst is None:
@@ -190,21 +175,14 @@ def structured_response_base():
 
 
 # --------------------------------------------------------------------------- #
-# NVIDIA NIM lanes (v3.1, 2026-10-04): NVIDIA's free frontier models on every
-# NVIDIA_API_KEY{,2,3,4} concurrently. One lane per key; dispatch picks the
-# healthy lane with the least usage, then the least busy one (never round
-# robin); each key carries its own 40 requests/min gate. Models are addressed
-# as "nim:<model id>" through ``LlmPool.llm_call``.
-#
-# v3.3 (2026-10-09): the FAU/NHR gateway (hub.nhr.fau.de, key OPENAI_API_KEY)
-# is one more lane of the same router class, addressed as "fau:<model id>"
-# (gpt-oss-120b judges Stage 11 there) — bulk judging stays off FauLlmApi's
-# Cerebras-first gpt-oss failover chain.
+# NVIDIA NIM lanes, one per NVIDIA_API_KEY{,2,3,4}: pick the healthy
+# lane with the least usage, then the least busy one; each key has a
+# 40 requests/min gate. Models are named "nim:<model id>".
 # --------------------------------------------------------------------------- #
 NIM_PREFIX = "nim:"
 EXP_PREFIX = "exp:"           # EXPERIENTIAL_BASE_URL gateway (stand-in judge)
 EXP_LANE_CAPACITY = 8
-FAU_PREFIX = "fau:"           # FAU/NHR LLM gateway (v3.3 consensus judge)
+FAU_PREFIX = "fau:"           # FAU gateway (consensus judge)
 FAU_BASE_URL = "https://hub.nhr.fau.de/api/llmgw/v1"
 FAU_LANE_CAPACITY = 32        # the FAU gateway sustains ~32 concurrent calls
 NIM_BASE_URL = "https://integrate.api.nvidia.com/v1"
@@ -295,10 +273,11 @@ class NimRouter:
     def chat(self, model: str, system_prompt: str, user_prompt: str,
              temperature: float, response_model=None,
              timeout: float | None = None):
-        """One completion on the best lane (streamed where the lane streams);
-        a validated ``response_model`` instance when given, else the text.
-        ``timeout`` overrides the lane's request timeout. Errors are
-        re-raised for the pool's transient-retry logic."""
+        """One completion on the best lane.
+
+        Returns a response_model instance if given, else the
+        text. Errors are raised again for the pool's retry logic.
+        """
         import openai
 
         if response_model is not None:
@@ -358,8 +337,7 @@ _routers_lock = threading.Lock()
 
 
 def nim_router() -> NimRouter:
-    """Process-wide NVIDIA router (lock: concurrent first calls must share
-    one router, or each would get its own rate gates)."""
+    """Shared NVIDIA router (one per process, so the rate gates are shared)."""
     with _routers_lock:
         if "nim" not in _routers:
             _routers["nim"] = NimRouter()
@@ -367,9 +345,7 @@ def nim_router() -> NimRouter:
 
 
 def fau_router() -> NimRouter:
-    """The FAU/NHR gateway as one lane (models "fau:<id>", key
-    OPENAI_API_KEY; unstreamed, endpoint-default max tokens — as in
-    scripts/translate_definitions_de.py)."""
+    """The FAU gateway as one lane (models "fau:<id>", key OPENAI_API_KEY)."""
     with _routers_lock:
         if "fau" not in _routers:
             from dotenv import load_dotenv
@@ -385,8 +361,8 @@ def fau_router() -> NimRouter:
 def route_chat(model: str, system_prompt: str, user_prompt: str,
                temperature: float, response_model=None,
                timeout: float | None = None):
-    """One call straight to the router of a prefixed model ("nim:", "exp:",
-    "fau:") — no pool retries (used for bounded health probes)."""
+    """One call straight to the router of a prefixed
+    model, without pool retries (for health probes)."""
     for prefix, router in ((NIM_PREFIX, nim_router), (EXP_PREFIX, exp_router),
                            (FAU_PREFIX, fau_router)):
         if model.startswith(prefix):
@@ -411,28 +387,17 @@ def exp_router() -> NimRouter:
 
 
 # --------------------------------------------------------------------------- #
-# LLM worker pool (§9: 200–500 concurrent calls, retry, adaptive throttling)
+# LLM worker pool: 200-500 parallel calls, retries and adaptive throttling
 # --------------------------------------------------------------------------- #
 LLM_WORKERS_DEFAULT = 200
 LLM_WORKERS_CAP = 500
-LLM_CALL_BUDGET = 5000          # §9.3 total-call budget guard
+LLM_CALL_BUDGET = 5000          # total call budget guard
 LLM_REQUEST_TIMEOUT = 120.0     # per-request timeout (seconds)
-_BACKOFF_DELAYS = (2.0, 4.0, 8.0, 16.0)  # §9.1 exponential backoff base delays
+_BACKOFF_DELAYS = (2.0, 4.0, 8.0, 16.0)  # exponential backoff delays
 _THROTTLE_WINDOW = 50           # rolling outcome window
 _THROTTLE_RATE = 0.10           # transient-error rate that triggers halving
-_THROTTLE_FLOOR = 24            # concurrency floor (2026-08-31: 4 collapsed
-                                # throughput far below the SUM of provider
-                                # capacities — the multi-provider failover in
-                                # fau-llm-api.py resolves 429s on other
-                                # providers, so 429-driven "transient" rates
-                                # here no longer mean the pool is unhealthy;
-                                # the pool must keep using every provider's
-                                # max allowed concurrency per the user
-                                # directive)
-_RECOVER_EVERY = 20             # clean calls per +50% recovery step (was
-                                # +25% per 100 — recovery was slower than
-                                # throttle-down, trapping the pool at the
-                                # floor for the rest of a stage)
+_THROTTLE_FLOOR = 24            # lowest concurrency when throttled
+_RECOVER_EVERY = 20             # clean calls per +50% recovery step
 
 
 @dataclass
@@ -457,8 +422,8 @@ class LlmTaskFailure:
 
 
 def _is_transient(exc: BaseException) -> bool:
-    """Classify an exception as transient per §9.1 (HTTP 429/5xx, timeouts,
-    connection errors, schema-validation failures)."""
+    """True for transient errors: HTTP 429/5xx,
+    timeouts, connection and schema errors."""
     if isinstance(exc, (TimeoutError, ConnectionError, json.JSONDecodeError)):
         return True
     if isinstance(exc, ValueError) and "empty completion" in str(exc):
@@ -486,7 +451,7 @@ def _is_transient(exc: BaseException) -> bool:
 
 
 class _ConcurrencyGate:
-    """Adjustable bound on in-flight requests (the §9.1 global semaphore)."""
+    """Adjustable limit on the requests in flight."""
 
     def __init__(self, limit: int):
         self._cond = threading.Condition()
@@ -521,12 +486,7 @@ class _ConcurrencyGate:
 
 
 class _TokenBucket:
-    """Lightweight rate limiter in front of the gate; smooths burst submission.
-
-    Capacity tracks the effective concurrency; the refill rate is auto-tuned
-    proportionally (1 token per worker per second, floor 10/s) so the bucket
-    only damps the cold-start burst — the gate remains the steady-state bound.
-    """
+    """Small rate limiter in front of the gate that smooths start-up bursts."""
 
     def __init__(self, capacity: int):
         self._lock = threading.Lock()
@@ -555,14 +515,11 @@ class _TokenBucket:
 
 
 class LlmPool:
-    """Thread-pool executor + shared call wrapper implementing §9.
+    """Thread pool with a shared call wrapper.
 
-    - task unit = one LLM call with full retry semantics (backoff + jitter on
-      transient failures, max 4 attempts; failed tasks never abort the stage);
-    - adaptive throttling: rolling 50-call transient-error rate > 10% halves
-      the effective concurrency (floor 4); +25% recovery per 100 clean calls;
-    - result collection is order-independent (``as_completed``); stages map
-      results by their own keys.
+    Each task is one LLM call with retries. Many transient
+    errors halve the concurrency, clean calls raise it
+    again, and a failed task never stops the stage.
     """
 
     def __init__(self, workers: int):
@@ -582,7 +539,7 @@ class LlmPool:
         }
         self._jitter = np.random.default_rng(42)  # seeded: jitter is timing-only
 
-    # -- call wrapper ------------------------------------------------------- #
+    # -- call wrapper --
     def llm_call(self, model: str, system_prompt: str, user_prompt: str,
                  temperature: float = 0.1, response_model=None,
                  timeout: float = LLM_REQUEST_TIMEOUT,
@@ -641,7 +598,7 @@ class LlmPool:
         return LlmCallResult(ok=False, error=last_error, attempts=attempt,
                              transient=transient)
 
-    # -- adaptive throttling ------------------------------------------------ #
+    # -- adaptive throttling --
     def _record_outcome(self, transient: bool) -> None:
         with self._state_lock:
             self._window.append(transient)
@@ -686,19 +643,17 @@ class LlmPool:
                 return
             cur = cur.__cause__ or cur.__context__
 
-    # -- task orchestration -------------------------------------------------- #
+    # -- task orchestration --
     def check_budget(self, planned_calls: int, budget: int = LLM_CALL_BUDGET) -> None:
-        """§9.3 budget guard: abort before a stage starts if it plans too many calls."""
+        """Abort before a stage starts if it plans too many calls."""
         if planned_calls > budget:
             sys.exit(f"ERROR: planned LLM calls ({planned_calls}) exceed the "
                      f"budget cap ({budget}); aborting before the stage starts")
 
     def run_tasks(self, task_fns: list, desc: str = "llm tasks") -> list:
-        """Submit all task callables; collect order-independently.
+        """Run all tasks and return the results in submission order.
 
-        Returns results in submission order; a task that raised is returned as
-        an ``LlmTaskFailure`` marker instead of aborting the stage. Progress is
-        logged every 50 completions.
+        A task that raised returns an LlmTaskFailure marker instead.
         """
         total = len(task_fns)
         results: list = [None] * total
@@ -739,13 +694,8 @@ _pool_lock = threading.Lock()
 
 
 def configure_llm_pool(workers: int) -> None:
-    """Set the worker count (§9 ``--llm-workers N``) before first pool use.
-
-    When called again at a stage boundary with a different worker count (the
-    Stage 16 orchestrator runs several LLM stages in one process), the existing
-    pool is shut down and recreated — safe because no tasks are in flight
-    between stages.
-    """
+    """Set the number of workers (--llm-workers) before
+    the pool is used; a new count recreates the pool."""
     global _pool
     w = max(1, min(int(workers), LLM_WORKERS_CAP))
     with _pool_lock:
@@ -767,8 +717,8 @@ def llm_pool() -> LlmPool:
 
 
 # --------------------------------------------------------------------------- #
-# Persistent LLM response cache (user directive 2026-08-30: never re-burn a
-# call — every received response is saved and reused on any repeat request)
+# Persistent LLM response cache: every reply
+# is saved and reused for the same request
 # --------------------------------------------------------------------------- #
 RESPONSE_CACHE_FILE = "llm_response_cache.json"
 
@@ -805,12 +755,7 @@ def _cache_key(model: str, system_prompt: str, user_prompt: str,
 def persist_response(model: str, system_prompt: str, user_prompt: str,
                      temperature: float, response_model, salt: str,
                      value: Any) -> None:
-    """Persist one received response under its content-addressed key.
-
-    Split out of ``cached_llm_call`` so wrapper call paths (e.g. the §9
-    pool fallback in refine_children) can save responses too — the user
-    directive is that EVERY received response is saved.
-    """
+    """Save one reply under its content-based key."""
     key = _cache_key(model, system_prompt, user_prompt, temperature,
                      response_model, salt)
     with _resp_cache_lock:
@@ -832,17 +777,11 @@ def cached_llm_call(model: str, system_prompt: str, user_prompt: str,
                     temperature: float, response_model=None,
                     salt: str = "", timeout: float = LLM_REQUEST_TIMEOUT,
                     max_attempts: int = 4, persist: bool = True) -> Any:
-    """Content-addressed LLM call: identical request -> cached response.
+    """LLM call with a content-based cache:
+    the same request returns the saved reply.
 
-    A response received once is NEVER requested again for the same input
-    (user directive 2026-08-30: repeated identical calls are time-expensive
-    and must be served from disk). Cache key = sha256(model, system, user,
-    temperature, response-schema, salt). The salt lets a stage namespace its
-    calls (e.g. "C2-child-label") without colliding with same-prompt calls
-    from other stages.
-
-    Only successful, parsed results are cached; failures/exceptions go
-    through the live path on the next attempt.
+    Cache key = sha256(model, system, user,
+    temperature, response schema, salt).
     """
     key = _cache_key(model, system_prompt, user_prompt, temperature,
                      response_model, salt)
@@ -885,18 +824,10 @@ NEO4J_TARGETS = ("v3", "v4")
 
 
 def load_neo4j_config(target: str = "v3") -> Neo4jConfig:
-    """Read Neo4j AuraDB connection details from the project ``.env``.
+    """Read the Neo4j AuraDB settings from the project .env.
 
-    Accepts either ``NEO4J_USER`` or ``NEO4J_USERNAME``. If ``NEO4J_DATABASE`` is
-    unset, defaults to the instance id parsed from the ``neo4j+s://<id>...`` host
-    (Aura names the database after the instance id, not ``neo4j``).
-
-    ``target="v4"`` (Ontology_v4.md §10, user decision 2026-10-18) reads the
-    separate Aura instance "Ontology_v4" from ``NEO4J_URI2`` /
-    ``NEO4J_USER2`` / ``NEO4J_PASSWORD2`` (database ``NEO4J_DATABASE2`` or the
-    instance id of URI2 — never ``NEO4J_DATABASE``, which names the
-    "DTA-Corpus" database) and refuses to resolve when URI2 is empty or
-    equals ``NEO4J_URI``: v4 must never write to DTA-Corpus.
+    The database defaults to the instance id. target="v4" reads the
+    NEO4J_*2 variables and refuses to use the DTA-Corpus instance.
     """
     from dotenv import load_dotenv
 

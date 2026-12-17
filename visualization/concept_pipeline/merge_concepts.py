@@ -1,48 +1,8 @@
-"""Stage 8: duplicate merging + hierarchy (``merge_concepts.py``).
+"""Stage 8: merge duplicate clusters and build the hierarchy.
 
-Merges near-duplicate clusters among all retained (non-dropped) clusters via
-LLM arbitration, then assigns each final cluster a ``parent_theme`` **string
-property** via agglomerative hierarchy + LLM super-theme naming. **No
-hierarchy edges are created** (spec-compliant: hierarchy is a node property).
-
-Design decisions (documented per §13.4 / §5.8):
-
-* Operates on **all retained clusters**. Under the Stage 7 hybrid no-drop
-  amendment no cluster is dropped, so "accepted clusters" = all 70. The
-  newspaper-paraphrase family Stage 8 exists to eliminate now lives largely
-  among the ``kept_flagged`` genre clusters, so they must participate.
-* Merge-candidate threshold = ``baseline.mean + k·δ_merge`` where
-  ``δ_merge = baseline.p90 − baseline.mean``. The spec *initializes* ``k = 1``
-  (i.e. ``threshold = baseline.p90`` ≈ 0.120, 278 candidates); ``k`` is set to
-  ``1.4`` (threshold ≈ 0.168, ~135 candidates) here. Rationale: this corpus has
-  a large newspaper/periodical duplicate family whose member-pair centroid
-  cosines sit in ≈ 0.17–0.40. An empirical run at ``k = 2.0`` (threshold 0.240)
-  surfaced only the top pairs and merged just 1 pair, leaving that family
-  un-merged; a run at ``k = 1.4`` surfaced the family and the LLM merged a
-  multi-cluster duplicate group. ``k = 1.4`` is therefore the recall/cost
-  balance: it catches the duplicate family while trimming the ~278 candidates
-  of ``k = 1``. The high LLM rejection rate (~98 %) is expected — the threshold
-  only *surfaces* candidates, the LLM arbitration is the decision rule. The FAU
-  gateway rate-limits concurrent bursts (``Retry-After: 60`` on 429), so this
-  stage runs at ``--llm-workers 1`` (sequential avoids the 429 storm and is
-  faster overall than concurrent runs that stall on 60 s retries).
-* Member Jaccard ≥ 0.3 is also a candidate criterion (spec). Under hard
-  clustering member sets are disjoint, so it is dormant initially but kept for
-  correctness once unions create overlap.
-* On merge: union members, recompute centroid / representatives / coherence
-  from the whitened member vectors (identical to the Stage 4–5 method), and
-  keep the full label (concept / concept_de / definition / alternatives /
-  alternatives_de) of the input with the better NLI entailment rate
-  (tie → the input whose centroid is closer to the merged centroid).
-* Iterate to fixpoint, capped at 3 rounds.
-* Hierarchy: average-linkage agglomerative clustering on final centroids, cut
-  at the baseline-relative distance ``1 − (mean + δ_merge/2)`` — coarser than
-  the merge threshold, as required. Multi-cluster groups get an LLM-named
-  super-theme; singleton groups take their own concept as ``parent_theme``.
-
-Inputs:  ``out/nli_report.json``, ``out/labeled_concepts.json``,
-         ``out/space_baseline.json``, ``cache/description_v2``
-Output:  ``out/merged_concepts.json``
+Near-duplicate clusters are merged with LLM arbitration.
+Then every final cluster gets a parent_theme string from an
+agglomerative hierarchy and LLM naming (no hierarchy edges).
 """
 
 from __future__ import annotations
@@ -70,12 +30,12 @@ from .label_concepts import MAX_CONCEPT_WORDS, _language_check
 
 logger = logging.getLogger("merge_concepts")
 
-LLM_WORKERS_DEFAULT = 32        # FAU gateway sustained capacity (§9)
+LLM_WORKERS_DEFAULT = 32        # FAU gateway capacity
 MERGE_TEMPERATURE = 0.1         # spec: merge arbitration at temp 0.1
 HIERARCHY_TEMPERATURE = 0.3
 MAX_MERGE_ROUNDS = 3
 JACCARD_THRESHOLD = 0.3
-MERGE_DELTA_MULTIPLIER = 1.4    # k in threshold = mean + k*δ_merge (see docstring)
+MERGE_DELTA_MULTIPLIER = 1.4    # k in threshold = mean + k * delta_merge
 REP_K = 8
 SNIPPET_CHARS = 300
 MAX_THEME_WORDS = 6
@@ -122,12 +82,10 @@ def _theme_model():
 # Record construction
 # --------------------------------------------------------------------------- #
 def _effective_label(rec: dict, labeled_by_id: dict) -> dict:
-    """Return the effective full label for a Stage 7 record.
+    """Return the label that counts for a Stage 7 record.
 
-    The relabel label is effective for ``accepted_relabel`` clusters and for
-    ``kept_flagged`` clusters whose relabel was adopted; otherwise the original
-    Stage 6 label (from ``labeled_concepts.json``) is used. ``concept`` /
-    ``concept_de`` on the record are already effective.
+    The relabel is used for accepted relabels and
+    adopted flagged ones, else the Stage 6 label.
     """
     rl = rec.get("relabel")
     from_relabel = (
@@ -315,7 +273,8 @@ class _UF:
 
 def _merge_component(comp: list, W: np.ndarray, p2i: dict, rows: list) -> dict:
     """Merge a list of records (a connected merge component) into one record."""
-    # Label keeper: best NLI rate; tie -> centroid closest to merged centroid.
+    # label keeper: best NLI rate, ties go to
+    # the centroid closest to the merged one
     members: list[str] = []
     seen: set = set()
     excluded: list[str] = []
@@ -395,7 +354,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
     model = llm_api().deepseekv4
     merge_log: list = []
 
-    # -- iterative duplicate merging --------------------------------------- #
+    # -- merge duplicates in rounds --
     for rnd in range(1, MAX_MERGE_ROUNDS + 1):
         pairs = _candidate_pairs(records, threshold)
         if not pairs:
@@ -440,7 +399,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
         if n_merged == 0:
             break
 
-    # -- hierarchy (average linkage, baseline-relative cut) ---------------- #
+    # -- hierarchy (average linkage, cut relative to the baseline) --
     from scipy.cluster.hierarchy import fcluster, linkage
     from scipy.spatial.distance import squareform
 
@@ -458,7 +417,8 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
     logger.info("hierarchy: %d super-theme groups at cut_distance=%.4f",
                 len(groups), cut_distance)
 
-    # LLM-name multi-member groups; singletons keep their own concept.
+    # the LLM names groups with several members,
+    # single clusters keep their concept
     naming_tasks, naming_keys = [], []
     for gid, members in groups.items():
         if len(members) >= 2:
@@ -481,7 +441,7 @@ def run(workers: int = LLM_WORKERS_DEFAULT) -> dict:
         for r in members:
             r["parent_theme"] = theme
 
-    # -- serialize --------------------------------------------------------- #
+    # -- serialize --
     out_records = []
     for r in sorted(records, key=lambda x: x["primary_cluster_id"]):
         out_records.append({

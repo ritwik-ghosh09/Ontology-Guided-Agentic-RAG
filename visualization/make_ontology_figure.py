@@ -1,48 +1,8 @@
-"""Thesis figures F4 and F5: the flat and the hierarchical ontology as radial
-networks on one shared ring of the 66 themes.
+"""Ontology figures of the thesis (F4, F5 and G1).
 
-Both figures place every theme at the same position on the ring, so the
-reader sees what the construction added (THESIS-SKILL/references/
-figure-briefs.md F4, F5; decisions 34, 40, 45, 46, 47):
-
-  flat          visualization/concept_pipeline/out/v2: the 66 themes and their
-                23 links, no sub-themes (F4, the starting point)
-  hierarchical  out/v4_3: the 66 themes, their 191 sub-themes and the 39
-                reviewed links, with the construction callouts 1-5 (F5)
-
-Drawing: a theme is a dot on the ring in its family colour (``theme_color``
-of the v4.3 node artifact, the 66-colour palette of the chat UI and the Neo4j
-views), its label outside the ring (radial, 7 pt; every theme is labelled,
-sub-themes never), its sub-themes as small dots of the same colour on grey
-``HAS_SUBTHEME`` spokes inside the ring. A theme-to-theme link is a bracket
-inside the ring: a radial stub at each theme, an arc on its own track
-between them (nested links on deeper tracks), and an arrowhead pointing out
-to the target theme. Links are coloured and sized by type only, never by
-agreement score: ``RELATES_TO`` near black and ``INFLUENCES`` orange, both
-1.1 pt, ``ENABLES`` / ``PRECONDITION_OF`` dark yellow and thinner; every
-``HAS_SUBTHEME`` spoke has the same minimal width. Arrows point along the
-link: cause -> effect (flat), earlier -> later theme (hierarchical; every
-link is timeline-directed); the captions say so, the legend does not. The theme order minimizes the link spans of both
-ontologies (deterministic annealing); the ring is then turned so that the
-longest labels lie where the page has room. The legend sits in the centre;
-F5's markers 1-5 carry only their labels below the ring (the 3.2.6 prose
-explains each step).
-Drawn at 1:1 for the 160 mm text width.
-
-Outputs (one geometry, three renderers):
-  visualization/ontology_<flat|hierarchical>_ring.svg  inline attributes only
-  thesis-templates-master/figures/fig-ontology-<flat|hierarchical>.tex
-      native TikZ twin; colours from figures/figure-style.tex when loaded
-  --preview DIR   PNGs rendered with matplotlib
-
-G1 uses the same artifact and family/link styles in an unlabelled,
-force-directed layout. --graph-only writes only that Chapter 1 figure;
---graph-bloom writes it in the layout of the user's Neo4j Bloom export
-(visualization/g1_bloom_layout.json -> figures/fig-ontology-bloom.tex).
-
-Run:  .venv/bin/python visualization/make_ontology_figure.py [--preview DIR]
-      .venv/bin/python visualization/make_ontology_figure.py --graph-only
-      .venv/bin/python visualization/make_ontology_figure.py --graph-bloom
+F4 and F5 draw the flat and the hierarchical ontology on one ring of the 66
+themes, with every theme at the same place, so the difference shows what the
+construction adds. G1 draws the full hierarchy as a graph. Writes SVG and TikZ.
 """
 
 from __future__ import annotations
@@ -78,7 +38,7 @@ BLOOM_LAYOUT = REPO / "visualization/g1_bloom_layout.json"
 BLOOM_TEX = REPO / "thesis-templates-master/figures/fig-ontology-bloom.tex"
 BLOOM_SCALE = 0.065                    # pt per Bloom unit: about 10 cm tall
 
-# ---- print geometry: 1 unit = 1 pt -----------------------------------------
+# ---- print geometry: 1 unit = 1 pt ----
 PT_PER_MM = 72 / 25.4
 W = 160.0 * PT_PER_MM                  # 453.54 pt, the figure width
 MAX_H_MM = 196.0                       # leaves room for the caption
@@ -98,9 +58,8 @@ END_DX = 2.4                           # lateral spread of link ends
 MARK_R, MARK_PT = 4.6, 6.5             # callout markers
 BAND_GAP, CELL_GAP, ROW_GAP = 8.0, 10.0, 6.0
 
-# link style by type (decisions 46, 48): colour and width show the type,
-# never the agreement score; colours = figure-style.tex (orange and dark
-# yellow keep >= 3:1 contrast with white)
+# link style for each link type (color and
+# width show the type, not the agreement score)
 LINK_STYLE = {      # relation: (colour, width pt, TikZ colour, draw order)
     "RELATES_TO": ("#2B2B2B", 1.1, "linkRelates", 0),
     "INFLUENCES": ("#E66100", 1.1, "linkInfluences", 1),
@@ -114,13 +73,12 @@ def arrow_size(w: float) -> tuple[float, float]:
     return 3.2 + 1.6 * w, 1.2 + 0.7 * w      # length, half width
 
 
-# F5's construction steps: only their labels in the figure; the 3.2.6 prose
-# explains each one (user, 2026-11-02; figure-briefs.md F5)
+# F5 construction steps (only their labels are in the figure)
 CALLOUTS = ["Sub-themes", "Verification", "Link review", "Graded agreement",
             "Dissipation"]
 
 
-# ---- model -----------------------------------------------------------------
+# ---- model ----
 @dataclass
 class Theme:
     cid: str
@@ -202,12 +160,11 @@ def load() -> tuple[dict[str, dict], dict[str, list[Link]]]:
     return themes, links
 
 
-# ---- ring order --------------------------------------------------------------
+# ---- ring order ----
 def ring_order(ids: list[str], links: dict[str, list[Link]],
                seed: int = 7) -> list[str]:
-    """Simulated annealing over the ring order: minimize the summed ring
-    distance of the hierarchical links (weight 1) and the flat ones
-    (weight 0.6), deterministic for a fixed seed."""
+    """Simulated annealing over the ring order
+    that keeps linked themes close (fixed seed)."""
     n = len(ids)
     idx = {c: i for i, c in enumerate(ids)}
     adj: list[list[tuple[int, float]]] = [[] for _ in ids]
@@ -249,8 +206,7 @@ def _phi(k: int, n: int, turn: float) -> float:
     return -90.0 + 360.0 * k / n + turn
 
 
-# Latin Modern Sans (the thesis font) sets these labels at 0.96-1.06 x the
-# Liberation Sans width that text_w measures (TeX check, 2026-11-02)
+# the thesis font is 0.96-1.06 x the Liberation Sans width that text_w measures
 TEX_WIDTH = 1.07
 
 
@@ -264,9 +220,8 @@ def label_reach(L: float, R: float) -> float:
 
 def fit_ring(order: list[str], themes: dict[str, Theme]
              ) -> tuple[list[str], float, float]:
-    """Choose the ring's turn (one of 2 x 66 positions, also mirrored) that
-    allows the largest radius for the 160 mm width; returns (order, turn,
-    R)."""
+    """Pick the ring rotation (also mirrored) that allows
+    the largest radius in 160 mm; returns (order, turn, R)."""
     n = len(order)
     half = W / 2 - MARGIN
     best = None
@@ -289,7 +244,7 @@ def fit_ring(order: list[str], themes: dict[str, Theme]
     return seq, turn, math.floor(R * 10) / 10
 
 
-# ---- geometry ----------------------------------------------------------------
+# ---- geometry ----
 def _u(phi: float) -> tuple[float, float]:
     r = math.radians(phi)
     return math.cos(r), math.sin(r)
@@ -301,8 +256,8 @@ def _at(cx, cy, phi, radius, lateral=0.0):
 
 
 def dot_offsets(k: int) -> list[tuple[float, float]]:
-    """(distance inside the ring, lateral offset) of a theme's sub-themes:
-    rows of two, centred."""
+    """(distance inside the ring, side offset) of
+    each sub-theme dot: rows of two, centered."""
     out = []
     for i in range(k):
         row, col = divmod(i, 2)
@@ -312,8 +267,8 @@ def dot_offsets(k: int) -> list[tuple[float, float]]:
 
 
 def arc_segs(cx, cy, r, a0, a1) -> list[tuple]:
-    """Cubic Bezier segments ("C", c1, c2, end) of the arc of radius r from
-    screen angle a0 to a1 (degrees, either direction)."""
+    """Cubic Bezier segments of the arc of
+    radius r from angle a0 to a1 (degrees)."""
     n = max(1, math.ceil(abs(a1 - a0) / 45.0))
     out = []
     for i in range(n):
@@ -337,10 +292,11 @@ def _overlap(a: tuple[float, float], b: tuple[float, float],
 
 
 def route_links(fig: Figure, cx: float, cy: float) -> None:
-    """Stub -> arc on a track -> stub with arrowhead, for every link. A
-    link's arc runs the shorter way round; shorter links take the outer
-    tracks, and a link nests one track deeper than every link it overlaps.
-    At a theme, the stubs are ordered so that nested links do not cross."""
+    """Route every link as stub -> arc on a track -> stub with arrowhead.
+
+    Arcs take the shorter way round, shorter links
+    use the outer tracks, and overlapping links nest.
+    """
     themes, R = fig.themes, fig.R
     r_in = R - LINK_IN[fig.kind]
     for e in fig.links:
@@ -355,8 +311,8 @@ def route_links(fig: Figure, cx: float, cy: float) -> None:
         e.track = 1 + max((t for jv, t in placed if _overlap(iv, jv)),
                           default=-1)
         placed.append((iv, e.track))
-    # stub order at each theme: links leaving toward smaller angles first,
-    # shortest outermost; then those toward larger angles, shortest last
+    # stub order at each theme: links to smaller
+    # angles first, then those to larger angles
     ends: dict[str, list[tuple[tuple, Link, str]]] = collections.defaultdict(list)
     for e in fig.links:
         for c, side, travel in ((e.source, "s", e.span), (e.target, "t",
@@ -420,7 +376,7 @@ def build(kind: str, themes: dict[str, Theme], links: list[Link],
     fig = Figure(kind, themes, links, R=R)
     n = len(order)
     cx = W / 2
-    # vertical extent of the ring block from the labels at the top/bottom
+    # vertical size of the ring block from the labels at the top and bottom
     up = down = R + NODE_R
     for k, c in enumerate(order):
         t = themes[c]
@@ -478,10 +434,8 @@ def build(kind: str, themes: dict[str, Theme], links: list[Link],
 
 
 def place_marks(fig: Figure, order: list[str], cx: float, cy: float) -> None:
-    """Markers 1-5 of the construction steps: 1 and 2 at the inner tips of
-    two large sub-theme fans (the sub-themes and their verification), 3-5
-    just inside three link arcs (4 on a strongly supported link), each clear
-    of the other drawing."""
+    """Place the markers 1-5 of the construction
+    steps, clear of the rest of the drawing."""
     themes, R = fig.themes, fig.R
     pts = [(e, samples(e)) for e in fig.links]
     taken: list[tuple[float, float]] = []
@@ -500,9 +454,8 @@ def place_marks(fig: Figure, order: list[str], cx: float, cy: float) -> None:
             math.hypot(p[0] - q[0], p[1] - q[1]) >= 3 * MARK_R for q in taken)
 
     marks: list[tuple[int, tuple[float, float]]] = []
-    # 1 and 2: the inner tips of two large sub-theme fans (sub-themes and
-    # their NLI verification, the two steps that act on the sub-themes),
-    # each with no link end nearby and far from the other marker
+    # 1 and 2: the inner tips of two large sub-theme
+    # fans, far from link ends and from each other
     linked = {e.source for e in fig.links} | {e.target for e in fig.links}
     n = len(order)
     for num in (1, 2):
@@ -519,7 +472,7 @@ def place_marks(fig: Figure, order: list[str], cx: float, cy: float) -> None:
                 marks.append((num, p))
                 taken.append(p)
                 break
-    # 3-5: just inside a link's arc; 4 on a strongly supported link
+    # 3-5: just inside the arc of a link; 4 on a strong link
     want = {3: lambda e: e.strength != "strong" and e.relation == "RELATES_TO",
             4: lambda e: e.strength == "strong",
             5: lambda e: e.relation != "RELATES_TO"}
@@ -613,8 +566,8 @@ def legend_centre(fig: Figure, cx: float, cy: float) -> None:
 
 
 def band(fig: Figure, y0: float) -> float:
-    """The labels of F5's markers 1-5 in one row below the ring; returns the
-    bottom y."""
+    """Labels of the F5 markers 1-5 in one
+    row below the ring; returns the bottom y."""
     items = fig.items
     cell = (W - 2 * MARGIN) / len(CALLOUTS)
     indent = 2 * MARK_R + 3.0
@@ -628,7 +581,7 @@ def band(fig: Figure, y0: float) -> float:
     return base + 2.0
 
 
-# ---- renderers -----------------------------------------------------------------
+# ---- renderers ----
 def _f(v: float) -> str:
     return f"{v:.2f}".rstrip("0").rstrip(".")
 
@@ -864,7 +817,7 @@ def preview(fig: Figure, path: Path, dpi: int = 300) -> None:
     plt.close(f)
 
 
-# ---- checks ------------------------------------------------------------------
+# ---- checks ----
 def check(fig: Figure, svg: str, tikz: str) -> list[str]:
     themes, R, n = fig.themes, fig.R, len(fig.themes)
     pitch = 2 * math.pi * (R + NODE_R + LABEL_GAP) / n
@@ -913,12 +866,9 @@ def check(fig: Figure, svg: str, tikz: str) -> list[str]:
 
 
 def write_graph() -> None:
-    """G1: the complete hierarchy, with geometric node/edge clearance checks.
+    """G1: the full hierarchy, with checks for node and edge clearance.
 
-    Layout is illustrative, never an embedding or a measure of link strength.
-    The fixed seed and sorted records make the output reproducible. Routing
-    uses straight visibility segments, with a grid detour where needed, so
-    even a long link cannot pass through an unrelated node.
+    The layout is only illustrative; a fixed seed makes it reproducible.
     """
     import heapq
 
@@ -947,8 +897,8 @@ def write_graph() -> None:
     xy = xy / xy.max(axis=0) * np.array([width-2*margin, height-2*margin]) + margin
     radius = np.array([1.5 if n.get("granularity") == "child" else 3.3
                        for n in nodes])
-    # Anisotropic page fitting can bring circles too close. Resolve overlaps
-    # without changing family membership or using graph scores as distances.
+    # fitting to the page can push circles too close:
+    # fix overlaps without changing the families
     required = radius[:, None] + radius[None, :] + 4.5
     np.fill_diagonal(required, 0)
     for _ in range(1500):
@@ -1017,7 +967,7 @@ def write_graph() -> None:
                 assert following is not None, (source, target, "routing clearance")
                 path.append(raw[following])
                 cur = following
-        # Trim to the circle boundaries before drawing the small arrowhead.
+        # cut the path at the circle edge before drawing the small arrowhead
         path[0] = a+(path[1]-a)/np.linalg.norm(path[1]-a)*(radius[si]+0.4)
         path[-1] = b+(path[-2]-b)/np.linalg.norm(path[-2]-b)*(radius[ti]+0.5)
         assert all(visible(p, q, skip) for p, q in zip(path, path[1:]))
@@ -1039,7 +989,7 @@ def write_graph() -> None:
     output += [r"\begin{tikzpicture}[x=1pt,y=-1pt,line join=round,",
                r"  >={Stealth[length=3.4pt,width=2.6pt]}]",
                f"\\path[use as bounding box] (0,0) rectangle ({width:.3f},{height+20:.3f});"]
-    # Hierarchy edges precede the stronger inter-theme links and all nodes.
+    # draw the hierarchy edges first, then the links and all nodes
     for n in children:
         path = route(n["parent_concept"], n["concept_id"])
         output.append(r"\draw[edgeHierarchy,line width=.4pt,rounded corners=.6pt] "
@@ -1069,15 +1019,10 @@ def write_graph() -> None:
 
 
 def write_graph_bloom() -> None:
-    """G1 in the Neo4j Bloom layout (user, 2026-11-19).
+    """G1 in the Neo4j Bloom layout.
 
-    Node positions come from the user's Bloom export (BLOOM_LAYOUT), mapped to
-    the v4.3 artifact by Neo4j element id and checked against Bloom's
-    captions. Everything else is G1's style: family colours and outlines as
-    in write_graph(), HAS_SUBTHEME edges grey without arrowheads, links by
-    type, no node labels, the link-type legend below. Bloom's straight edges
-    are kept; a link that would touch an unrelated node is bent just enough
-    to clear it.
+    Node positions come from the Bloom export
+    (BLOOM_LAYOUT); everything else uses the G1 style.
     """
     import numpy as np
 
@@ -1123,9 +1068,11 @@ def write_graph_bloom() -> None:
         return best
 
     def path(source, target, line_w):
-        """Straight edge, or a quadratic bend that clears unrelated nodes;
-        both ends trimmed to the circle boundaries (target end touches the
-        arrow tip). Returns TikZ path syntax and the clearance in pt."""
+        """Straight edge, or a quadratic bend around
+        other nodes; both ends are cut at the circles.
+
+        Returns the TikZ path and the clearance in pt.
+        """
         si, ti = ix[source], ix[target]
         a, b = xy[si], xy[ti]
         need = line_w / 2 + 1.0
@@ -1183,8 +1130,7 @@ def write_graph_bloom() -> None:
                      else n["concept_id"]]
         output.append(f"\\filldraw[fill=gof{fam},draw=goo{fam},line width=.4pt] "
                       f"{point(xy[i])} circle[radius={radius[i]:g}pt];")
-    # legend: the three link types, centred under the graph (\footnotesize
-    # \texttt at 12 pt base: 10 pt, 0.525 em per character)
+    # legend: the three link types, centered under the graph
     cells = [(rel, 21 + 2 + 5.25 * len(rel))
              for rel in ("RELATES_TO", "INFLUENCES", "ENABLES")]
     x = (width - sum(w for _, w in cells) - 2 * 14) / 2

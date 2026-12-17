@@ -104,8 +104,8 @@ if __name__=='__main__':unittest.main()
 
 
 class ManifestSegmentTests(unittest.TestCase):
-    """--new-segment (2026-11-09): an unfinished run continues under a
-    changed pipeline; the prior manifest is kept as a frozen segment."""
+    """--new-segment: an unfinished run continues under a changed
+    pipeline; the old manifest stays as a frozen segment."""
     def test_segments(self):
         from eval.test.run_v7_ext_retrieval import merge_manifest, segment_of
         old={'sources':{'a':'1'},'model':'m'};new={'sources':{'a':'2'},'model':'m'}
@@ -115,6 +115,6 @@ class ManifestSegmentTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):merge_manifest(old,new,recs)
         segs=merge_manifest(old,new,recs,new_segment=True)
         self.assertEqual(segs,[dict(old,ids=['q1','q2']),new])
-        # resuming the continued run keeps its segments; failed q3 reruns in segment 1
+        # resuming keeps the segments; the failed q3 runs again in segment 1
         self.assertEqual(merge_manifest({'segments':segs},new,recs),segs)
         self.assertEqual([segment_of(segs,i) for i in ('q1','q2','q3')],[0,0,1])

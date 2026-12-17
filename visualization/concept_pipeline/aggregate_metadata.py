@@ -1,22 +1,7 @@
-"""Stage 9: metadata aggregation (``aggregate_metadata.py`` rewrite).
+"""Stage 9: collect the metadata of each
+cluster's members into its :MetaTheme node.
 
-Joins the v2 description meta by ``point_id`` and folds every cluster's member
-evidence into a single :MetaTheme node property bag. **Every value is an
-Aura-legal primitive or array of primitives — no maps survive** (histograms are
-stored as parallel ``*_counts`` arrays, not dicts).
-
-Design points:
-  * parent/category histograms are parallel arrays (``source_parents`` +
-    ``parent_counts``), not maps (Aura-legal);
-  * years come from the **structured** ``year`` field (header-parsed at
-    ingestion), not a prose regex;
-  * ``representative_titles`` are the **real** ``title`` values of the k
-    representative members;
-  * adds German labels, ``parent_theme``, Stage 7 NLI quality scores, author and
-    series rollups, decade histograms, and a PROV-style provenance block.
-
-Input:  ``out/merged_concepts.json`` (Stage 8), ``cache/description_v2``
-Output: ``out/meta_theme_nodes.json``
+Every value is a primitive or an array of primitives, so Aura can store it.
 """
 
 from __future__ import annotations
@@ -32,7 +17,7 @@ from .common import EMBED_MODEL, index_by_point_id, load_cache, read_json, write
 
 logger = logging.getLogger("aggregate_metadata")
 
-STORE_CENTROID = False          # 1024 floats/node — off by default (Aura Free)
+STORE_CENTROID = False          # 1024 floats per node, off for Aura Free
 REP_K = 8
 TITLE_TERMS_K = 20
 TOPICS_NORMALIZED_K = 40

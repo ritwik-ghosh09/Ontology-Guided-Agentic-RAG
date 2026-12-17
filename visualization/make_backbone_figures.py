@@ -1,27 +1,7 @@
-"""Chapter 4 figures of the LLM-backbone comparison, as native TikZ.
+"""Chapter 4 figures of the LLM backbone comparison, as TikZ.
 
-Reads the five backbone runs on the extended evaluation set (the result CSVs
-of eval/test/results, one row per question plus the AVERAGE / MEDIAN rows)
-and writes, into thesis-templates-master/figures/:
-
-  fig-backbone-f1.tex       mean F1 at the four steps of the pipeline
-                            (seed themes, sub-themes, documents, chunks),
-                            one line per LLM
-  fig-backbone-mrr.tex      the same for the mean reciprocal rank
-  fig-backbone-heatmap.tex  all twenty means (five measures at four steps)
-                            per LLM, in two blocks of two steps each, so the
-                            cells keep the text size at the 16.2 cm width
-  (the appendix table tab-backbone-scores.tex was dropped on 2026-11-14,
-  user: a duplicate of the heatmap; table_body() stays for checks)
-
-Every mean is recomputed from the question rows and checked against the
-CSV's AVERAGE row before anything is written. Drawn at 1:1 for the text
-width (thesis-skill figures-tables.md §1.1): fonts \\small, no scaling.
-Series colours and markers follow the chart page (GPT-6.1-Sol pink, user
-2026-11-13); every line also carries its marker and a direct label, so
-identity never rests on colour alone. Rerun after the experiment freeze.
-
-    .venv/bin/python visualization/make_backbone_figures.py
+Reads the result CSVs of the five backbone runs and
+writes the figure and table files for the thesis.
 """
 from __future__ import annotations
 
@@ -35,7 +15,7 @@ RES = ROOT / "eval/test/results"
 OUT = ROOT / "thesis-templates-master/figures"
 csv.field_size_limit(sys.maxsize)
 
-# reader name, result label, colour name (figure-style.tex), marker
+# reader name, result label, color name, marker
 MODELS = [
     ("Qwen3.8-27B", "qwen3-8-27b", "modelQwen", "circle"),
     ("gpt-oss-120b", "gpt-oss-120b", "modelOss", "square"),
@@ -96,8 +76,8 @@ def marker(shape: str, x: float, y: float, col: str, r: float = 0.1) -> str:
 
 
 def dodge(items: list[list[float]], gap: float, lo: float, hi: float) -> None:
-    """Spread label heights (item[1]) at least ``gap`` apart, near their
-    points, inside [lo, hi]."""
+    """Spread the label heights at least gap
+    apart, near their points, inside [lo, hi]."""
     items.sort(key=lambda it: it[1])
     for _ in range(200):
         moved = False
@@ -138,7 +118,8 @@ def line_chart(means, measure: str, ytitle: str) -> str:
         out.append(f"\\node[anchor=north] at ({xs[i]:.3f},-0.12) {{{lab}}};")
     out.append(f"\\draw[black!45] ({x0:.3f},0) -- ({x0 + w:.3f},0);")
     out.append(f"\\node[rotate=90, anchor=south] at (0.0,{h / 2:.3f}) {{{ytitle}}};")
-    # series: line, then markers; equal values stay visible by a sideways shift
+    # series: line, then markers; equal values
+    # are shifted sideways so they stay visible
     shift = 0.11
     ends = []
     for i, (name, _, col, shape) in enumerate(MODELS):
@@ -214,8 +195,7 @@ def heatmap(means) -> str:
 
 
 def table_body(means) -> str:
-    """The whole tabular (a \\multicolumn cannot follow an \\input inside
-    a tabular): LLMs as columns, the twenty measures as rows."""
+    """The whole tabular: LLMs as columns, the twenty measures as rows."""
     heads = {"DeepSeek-V4.1-Flash": "DeepSeek-\\newline V4.1-Flash",
              "Phi-4-mini-instruct": "Phi-4-mini-\\newline instruct"}
     out = [HEADER.rstrip("\n"),

@@ -1,36 +1,6 @@
-"""Tier 2 under the batch: how reliably does the Reflector score each raw
-chunk inside a batch call, and would a stricter Orchestrator triage cut the
-chunks that cost chunk precision? (Enhanced-Ontology.md §14.11)
-
-Part A — Tier-2 reliability, on the vector-only lane of
-``ab_walk_gold_v2.py`` (42 sub-questions × their 20 Layer-2 chunks, all
-scored there). The live batch plan is rebuilt exactly (``best_windows`` text
-at TIER2_CHUNK_MAX_CHARS, ``_tier2_batches`` over the model's budget, 5
-calls of ~4 chunks), and every chunk is scored again
-  batched   the same batches, a second sample (test-retest)
-  single    alone, one chunk per call (no batch neighbours)
-with the system prompt, schema and temperature live on 2026-10-27 before
-the Tier-2 prompt dropped the work's title (this script keeps the title
-line, so its cached scores stay reproducible; ab_tier2_judges_v7.py uses
-the current prompt). A missing verdict is
-recorded (live: the optimistic fallback score 4). Reported: gold-vs-other
-AUC per mode, pass rates, agreement between modes (exact, ±1, quadratic
-weighted kappa), the score by position in the batch, windowed chunks.
-
-Part B — stricter triage, simulated exactly (no LLM) on
-  - the live v4.3 run (its kept chunks + rescue flags; the selection is
-    rebuilt with ``_best_chunks`` and reproduces the CSV 24/24), and
-  - the vector-only lane (all 20 scores per sub-question; batched sample 1,
-    and the single-call scores of Part A).
-Policies: keep >= 3 + rescue (live), >= 3 no rescue, >= 4 + rescue,
->= 4 no rescue, >= 5, and >= 4 with a recall floor (a sub-question keeps
-its >= 3 chunks when fewer than 2 reach 4). Rescue = the live rule (<= 3
-low chunks the graph probe found or the BM25 lane ranked <= 10).
-Scored with the v7 scorer's functions; paired Wilcoxon (Holm) vs live.
-
-Run:  .venv/bin/python eval/test/ab_tier2_triage_v7.py   (after ab_walk_gold_v2)
-Out:  eval/test/results/ab_tier2_triage_v7.json
-"""
+"""Tier 2 in batches: how reliably does the Reflector score
+each raw chunk inside a batch call, and would a stricter
+triage remove the chunks that hurt chunk precision?"""
 from __future__ import annotations
 
 import csv
@@ -67,8 +37,8 @@ def _h(*parts) -> str:
 
 
 class Judge:
-    """The live Tier-2 call (prompt, schema, temperature), cached; returns a
-    score per chunk or None where the reply had no verdict."""
+    """The live Tier-2 call (cached); returns a score
+    per chunk, or None where the reply has no verdict."""
 
     def __init__(self, refl):
         from agents.reflector_agent import ChunkScores
@@ -273,10 +243,8 @@ def st_mean(xs):
 # Part B
 # --------------------------------------------------------------------- #
 def triage(chunks, probe, threshold, rescue, floor):
-    """Keep quality >= threshold; optionally rescue <= 3 lower chunks the
-    probe found or BM25 ranked <= 10 (best rank first, probe wins ties);
-    with ``floor``, a sub-question that keeps fewer than ``floor`` chunks
-    keeps its >= 3 chunks instead."""
+    """Keep chunks with quality >= threshold; optionally rescue up to 3 lower
+    chunks found by the probe or ranked high by BM25, and top up to floor."""
     def key(c):
         return f'{c["id"]}#{c.get("chunk_index")}'
 

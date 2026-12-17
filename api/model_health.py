@@ -1,34 +1,11 @@
-"""Model health for the chat UI's model menu (2026-11-12, user: test every
-offered model of every provider and remove the erroneous or unresponsive
-ones).
+"""Health probes for the models in the chat menu.
 
-Each (provider, model) gets two probes, sent to the provider directly (no
-pins, no failover — what the pinned chat would send):
+Each model gets two test calls sent straight to its provider:
+the Orchestrator's decomposition call and a streamed
+Generator call. Results are saved in .model_health.json, and
+the menu only lists models whose last probe passed.
 
-1. ``structured``: the Orchestrator's real decomposition call (the first
-   call of every chat run, recorded for the same question, sent with the
-   schema instruction the pipeline adds); it passes when the reply parses
-   into ``SourceBridgeDecomposition`` with at least one TODO. (A tiny
-   "answer in JSON" prompt was tried first and failed Phi-4-mini, which
-   parses in 98 % of its recorded pipeline calls.)
-2. ``generation``: the chat's real Generator prompt (reasoning context +
-   the chat's citation reminder) over a recorded evidence set
-   (``probe_evidence.json``: v7x-K-bf587940, 6 chunks of 4 works), with
-   the excerpts sized to the model's context window exactly as the
-   pipeline sizes them, streamed as the chat streams; it passes with an
-   answer of at least ``MIN_ANSWER_CHARS`` within the chat's wall budget.
-   The citation behaviour is recorded (markers, out-of-range numbers,
-   paragraphs left uncited) — the UI backfills uncited paragraphs, so it
-   does not decide the verdict.
-
-Results persist in ``.model_health.json`` (repo root, git-ignored). The menu
-lists a model only while its last probe passed; unprobed or week-old models
-are probed in the background, and a chat run that hits a permanent model
-error (404 / 410 / unknown model) marks the model failed at once.
-
-CLI (probes every model the menu could offer, then prints a table):
-
-    .venv/bin/python -m api.model_health [--providers fau,nvidia,...] [--model ID]
+CLI: python -m api.model_health [--providers fau,nvidia,...] [--model ID]
 """
 
 from __future__ import annotations
@@ -56,7 +33,7 @@ QUICK_WALL_S = 90.0                # the pipeline's structured-call timeout
 GEN_WALL_S = 240.0                 # the chat's text_stream wall budget
 MIN_ANSWER_CHARS = 150
 CONTEXT_FALLBACK = 32768
-# concurrent probes per provider (AcademicCloud: its lane capacity)
+# parallel probes per provider
 PROVIDER_SLOTS = {"fau": 4, "nvidia": 2, "academiccloud": 2, "groq": 3}
 PERMANENT_ERROR = re.compile(
     r"\b(404|410)\b|not[ _]found|does not exist|no longer (available|supported)|"
@@ -67,8 +44,8 @@ logger = logging.getLogger("api.model_health")
 
 
 def structured_probe() -> tuple[type[BaseModel], str, str]:
-    """(schema class, system, user) of the recorded decomposition call, the
-    system prompt extended exactly as ``chat_completions_api`` extends it."""
+    """Return (schema class, system, user)
+    of the recorded decomposition call."""
     import agents.orchestrator as orch
 
     rec = json.loads(FIXTURE.read_text())["decomposition"]
@@ -88,8 +65,7 @@ def key(provider: str, model: str) -> str:
 # persisted results
 # --------------------------------------------------------------------------- #
 class HealthStore:
-    """The probe results, re-read whenever another process (the CLI) has
-    rewritten the file."""
+    """The probe results, read again when another process changed the file."""
 
     def __init__(self, path: Path = HEALTH_FILE):
         self.path = path
@@ -154,8 +130,8 @@ class HealthStore:
 # the chat's Generator prompt for one context window
 # --------------------------------------------------------------------------- #
 class PromptBuilder:
-    """The chat's Generator prompt over the probe fixture, per context
-    window (built once per distinct window)."""
+    """Builds the chat's Generator prompt for
+    the probe, once per context window size."""
 
     def __init__(self, store):
         self.store = store
@@ -210,8 +186,8 @@ def context_window(llm, provider, model: str) -> int:
 
 def _send(llm, provider, model: str, system: str, user: str, *, stream: bool,
           timeout: float, deadline: float) -> tuple[str, float | None]:
-    """One request as the pinned chat would send it: (content, seconds to
-    the first streamed token)."""
+    """Send one request like the pinned chat would;
+    returns (content, seconds to first token)."""
     mod = llm._mod
     messages = [{"role": "system", "content": system},
                 {"role": "user", "content": user}]
@@ -245,8 +221,7 @@ def _send(llm, provider, model: str, system: str, user: str, *, stream: bool,
 
 
 def _with_wall(llm, fn, wall: float):
-    """Run ``fn(deadline)`` in a worker thread; give up after ``wall``
-    seconds (the worker's abort predicate stops lane retries)."""
+    """Run fn(deadline) in a worker thread and give up after wall seconds."""
     box, done = {}, threading.Event()
     deadline = time.monotonic() + wall
     abort = llm._mod._ABORT

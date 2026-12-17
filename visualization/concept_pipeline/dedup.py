@@ -1,25 +1,8 @@
-"""Stage 3: serial deduplication before clustering.
+"""Stage 3: group near-duplicate issues of the same series before clustering.
 
-Consecutive issues of the same serial (56% of the corpus is newspaper; 62% of
-files belong to series with >2 issues) carry near-identical summaries and would
-otherwise dominate clusters. This stage:
-
-1. Calibrates ``tau_dup`` from the cosine distribution of known same-series
-   pairs (via ``series_id``) vs random pairs in the whitened space — threshold
-   at the separation valley between the two modes. If no valley exists (the
-   near-duplicate signal of this corpus lives largely inside the top-PC
-   template subspace that whitening removes), falls back precision-first to
-   ``max(same-series p90, random p99.9)``.
-2. Greedy complete-link duplicate grouping at cosine >= ``tau_dup``, seeding
-   in descending series-size order so serials collapse first (a point joins a
-   group only if similar to *every* member — star grouping would chain
-   unrelated documents through the seed). Per group the centroid-nearest
-   member becomes the representative; ``weight`` = group size.
-3. Writes ``out/dedup_manifest.json``. Stage 4 clusters representatives only;
-   duplicate members later inherit their representative's cluster.
-
-Run:
-    python -m visualization.concept_pipeline.dedup
+Newspaper issues of one series have almost the same summaries
+and would take over the clusters. This stage calibrates a
+cosine threshold and groups the near duplicates.
 """
 
 from __future__ import annotations
@@ -69,16 +52,8 @@ def _hist(values: np.ndarray, grid: np.ndarray, bin_width: float) -> np.ndarray:
 
 
 def calibrate_tau(same: np.ndarray, random: np.ndarray) -> tuple[float, dict]:
-    """Set tau at the separation valley between the random-pair mode and the
-    same-series near-duplicate mode.
-
-    The     same-series distribution is typically bimodal (distinct-content issues
-    vs near-duplicate issues), so the duplicate mode is anchored at the densest
-    same-series region *above* the random-pair p95; the valley is the minimum
-    of the combined density between the two modes, searched on a data-adaptive
-    grid. Degenerate overlap falls back precision-first to max(same-series p90,
-    random p99.9).
-    """
+    """Set tau in the valley between random
+    pairs and same-series near duplicates."""
     lo = float(min(np.percentile(same, 1), np.percentile(random, 1)))
     hi = float(max(np.percentile(same, 99), np.percentile(random, 99)))
     grid = np.arange(lo, hi, HIST_BIN_WIDTH)
@@ -106,12 +81,8 @@ def calibrate_tau(same: np.ndarray, random: np.ndarray) -> tuple[float, dict]:
         tau = float(grid[mask][valley_idx])
         method = "valley"
     else:
-        # Precision-first fallback: keep only the top decile of known
-        # same-series similarity (the true near-duplicate tail in whitened theme
-        # space), floored at the random-pair p99.9 so random pairs almost
-        # never qualify. False merges poison downstream membership; missed
-        # merges are absorbed by Stage 4+ (distinct-content issues are not
-        # duplicates and legitimately stay separate).
+        # fallback: top 10% of same-series similarity, but
+        # at least the random-pair p99.9 (precision first)
         tau = float(max(np.percentile(same, 90), np.percentile(random, 99.9)))
         method = "fallback(max(same-series p90, random p99.9))"
         logger.warning("No separation valley (same-series mode %.3f vs random p95 %.3f); "
@@ -135,12 +106,9 @@ def calibrate_tau(same: np.ndarray, random: np.ndarray) -> tuple[float, dict]:
 # Greedy duplicate grouping
 # --------------------------------------------------------------------------- #
 def group_duplicates(emb_w: np.ndarray, series: list[str], tau: float) -> list[dict]:
-    """Greedy complete-link grouping at cosine >= tau, seeded in descending
-    series-size order.
+    """Greedy complete-link grouping at cosine >= tau, biggest series first.
 
-    A point joins a group only if its cosine to *every* current member is
-    >= tau (star grouping chains unrelated members through the seed — with
-    membership inheritance downstream, such false merges poison clusters).
+    A point joins a group only if it is close to every member.
     """
     n = emb_w.shape[0]
     sim = emb_w @ emb_w.T                        # whitened rows are L2-normalized

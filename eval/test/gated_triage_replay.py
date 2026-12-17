@@ -1,36 +1,9 @@
-"""Rewrite finished v7_ext results under the gated Tier-2 triage (no LLM call).
+"""Rewrite the finished v7_ext results under
+the gated Tier-2 triage (no LLM call).
 
-2026-11-11 (user directive): the five model runs and the Chapter 4 ablation
-arms were recorded under the strict triage (``TIER2_TRIAGE=strict``: keep
-every chunk graded >= 4, an unjudged chunk counted as 4). The gated triage
-(``AgenticPipeline._triage_gated``, the default since that day) keeps the
-5s, and a 4 or an unjudged chunk only when a Layer-2 lane ranks it within
-``TIER2_GATE_RANK``. Triage is a deterministic step after grading, so it is
-replayed on the recorded runs instead of re-running them:
-
-1. Each sub-question's recorded triaged list (raw.jsonl ``todo_results``)
-   holds every chunk the strict triage kept — all chunks graded >= 4, plus
-   the score-3 floor — with its grade and lane ranks. That is every chunk
-   the gated triage can keep, so the replay is exact.
-2. A chunk counts as unjudged when no answered ChunkScores call of that
-   question and sub-question carries a verdict for it (llm.jsonl).
-3. The pipeline's own code does the rest: ``_triage_chunks(strict="gated")``
-   then ``prepare_evidence`` (fair select, 2 chunks per document, top 20,
-   reasoning-context display order and graph anchors, excerpt budgets), and
-   the runner's own ``capture`` + ``score``.
-4. Validation first: the same assembly on the recorded triaged lists must
-   reproduce every recorded evidence set (chunks, order, excerpt sizes,
-   graph anchors) of the run's current pipeline segment, and the recorded
-   scores; ``--write`` refuses otherwise.
-
-``--write`` backs the originals up to ``results/pre_gated_triage/`` (once),
-rewrites the evidence fields and the files/chunks scores in the CSV (stats
-rows re-appended), the records and the summary means, and writes
-``<run>.triage_replay.json``. raw.jsonl, llm.jsonl and the manifest stay as
-recorded (the replay's source). Seeds and sub-themes do not change.
-
-Usage: gated_triage_replay.py --run <name> [--write]   (ONTOLOGY_GRAPH must
-match the run: v2 for flat_v2; the script sets it)
+The runs were recorded under the strict triage. The triage is a
+deterministic step after grading, so it is replayed on the recorded
+grades with the pipeline's own code instead of running everything again.
 """
 from __future__ import annotations
 
@@ -109,8 +82,7 @@ def verdicted_blocks(bases: list[Path]) -> dict[tuple[str, str], list[list[str]]
 
 
 def mark_unscored(todo_results: list[dict], qid: str, verdicts) -> int:
-    """quality None + unscored on every chunk without a verdict (it carried
-    the old fallback 4)."""
+    """Mark every chunk without a verdict as unscored (quality None)."""
     n = 0
     for t in todo_results:
         vs = verdicts.get((qid, t.get("todo")), [])
@@ -124,8 +96,8 @@ def mark_unscored(todo_results: list[dict], qid: str, verdicts) -> int:
 
 
 def excerpt_budget(records: list[dict]) -> int | None:
-    """The run's Generator chunk budget, from its recorded excerpt sizes:
-    the total of every evidence set whose texts exceed it."""
+    """The run's Generator chunk budget,
+    read from its recorded excerpt sizes."""
     totals = []
     for r in records:
         cs = r.get("selected_chunk_texts") or []
@@ -156,7 +128,8 @@ def main() -> None:
         sys.exit(f"graph {gw.ONTOLOGY_GRAPH} loaded, the run used {graph}")
 
     rows = {r["id"]: r for r in rx.load_v6(path=rx.DATA)}
-    # recorded results: the CSV's rows, the records and raw captures behind them
+    # recorded results: the CSV rows, and the
+    # records and raw captures behind them
     with open(base.with_suffix(".csv"), newline="") as f:
         reader = csv.DictReader(f)
         fields = reader.fieldnames
@@ -206,7 +179,7 @@ def main() -> None:
             raise SystemExit(f"{args.run} {r['id']}: no raw capture matches")
         return cand[-1]
 
-    # ---- the current pipeline segment's rows (older segments ran older code)
+    # ---- rows of the current pipeline segment (older segments ran older code)
     man = json.loads(base.with_suffix(".manifest.json").read_text())
     segs = man.get("segments") or [man]
     old_ids = {i for s in segs[:-1] for i in s.get("ids", [])}
@@ -218,7 +191,7 @@ def main() -> None:
         res = source_of(r)
         older = r["id"] in old_ids and res["_src"] == base
         trs = res["todo_results"]
-        # validation: strict on the recorded lists reproduces the record
+        # check: strict triage on the recorded lists gives the recorded result
         strict = [{**t, "chunks": AP._triage_chunks(t.get("chunks") or [], {},
                                                     strict=True)[0]}
                   for t in json.loads(json.dumps(trs))]
@@ -298,7 +271,8 @@ def main() -> None:
             rec[k] = sc.get(k)
         return rec
 
-    # CSV: the same rows and columns, evidence + files/chunks scores replaced
+    # CSV: same rows and columns, with the
+    # evidence, file and chunk scores replaced
     out_rows = [put(dict(r), *new_rows[r["id"]], True) for r in csv_rows]
     tmp = base.with_suffix(".csv.tmp")
     with tmp.open("w", newline="") as f:
@@ -335,7 +309,7 @@ def main() -> None:
         tmp.write_text("".join(json.dumps(x, ensure_ascii=False, default=str)
                                + "\n" for x in recs))
         tmp.replace(b.with_suffix(".records.jsonl"))
-        # summary means, the runner's own grouping, over the record set
+        # summary means over the record set, grouped like the runner does
         sp = b.with_suffix(".summary.json")
         if sp.exists():
             summ = json.loads(sp.read_text())

@@ -1,21 +1,9 @@
-"""
-Interactive 3D clustering visualization for the dta_corpus ``description_v2``
-embeddings (fused Description + Topics text, jina-embeddings-v3,
-Matryoshka-reduced — the ontology pipeline's Stage 1 cache).
+"""Interactive 3D cluster view of the description_v2 embeddings (Plotly Dash).
 
-Reads the on-disk cache produced by ``description_embedder.py``, reduces the
-embeddings to 3D with UMAP, clusters with HDBSCAN, and renders a Plotly Dash app:
+Reads the cache from description_embedder.py, reduces it to 3D with
+UMAP, clusters it with HDBSCAN and colors the points by category.
 
-  * rotatable / draggable 3D scatter (orbit drag, zoom)
-  * points colored by category (folder); same category => same color
-  * translucent convex-hull "morph" meshes per HDBSCAN cluster
-  * sidebar legend of categories; hovering a category greys out all others
-  * per-point hover shows the member's fused Description + Topics text
-  * live UMAP / HDBSCAN sliders
-
-Run:
-    python visualization/cluster_app.py
-then open http://127.0.0.1:8050
+Run: python visualization/cluster_app.py, then open http://127.0.0.1:8050
 """
 
 from __future__ import annotations
@@ -36,7 +24,7 @@ SOURCES = ["description_v2"]
 SOURCE_LABELS = {"description_v2": "Description + Topics"}
 NOISE_LABEL = -1
 
-# In-memory caches so slider/source changes never re-embed and avoid recompute.
+# in-memory caches, so slider or source changes do not recompute
 _DATA_CACHE: dict[str, dict] = {}      # source -> {emb, meta, categories}
 _REDUCE_CACHE: dict[tuple, dict] = {}  # (source, umap/hdbscan params) -> result
 
@@ -73,16 +61,10 @@ def available_sources() -> list[str]:
 # Colors
 # --------------------------------------------------------------------------- #
 def build_color_map(categories: list[str]) -> dict[str, str]:
-    """Deterministic, maximally-distinct color per category.
-
-    Hues are spaced by the golden-ratio conjugate to avoid adjacent-category
-    clashes, while saturation and value are cycled through several levels so
-    that categories landing on nearby hues are still separated by brightness
-    and vividness. This yields a much more diverse palette than a fixed S/V.
-    """
+    """Give each category a distinct, stable color (golden-ratio hues)."""
     cmap: dict[str, str] = {}
     golden = 0.61803398875
-    # Cycle S/V pairs so consecutive categories differ in brightness/vividness.
+    # cycle saturation and value so neighbor categories differ in brightness
     sv_levels = [
         (0.85, 0.95),
         (0.55, 0.85),
@@ -162,10 +144,8 @@ def build_figure(source: str, coords: np.ndarray, labels: np.ndarray,
 
     fig = go.Figure()
 
-    # Translucent convex-hull "morph" per HDBSCAN cluster (drawn first, behind points).
-    # NOTE: translucent Mesh3d surfaces occlude scatter points during WebGL 3D
-    # hover picking, which makes per-point hover slow/inconsistent. They are
-    # therefore optional and disabled via the sidebar toggle for clean hovering.
+    # optional see-through hull per HDBSCAN cluster
+    # (off by default, it slows down hover)
     if show_hulls:
         try:
             from scipy.spatial import ConvexHull
@@ -193,7 +173,7 @@ def build_figure(source: str, coords: np.ndarray, labels: np.ndarray,
         except ImportError:
             logger.warning("scipy not available; skipping cluster hull meshes.")
 
-    # One scatter trace per category so each has a single stable color / meta tag.
+    # one scatter trace per category, so each keeps one color
     coords_by_cat: dict[str, list] = {c: [] for c in categories}
     for i, row in enumerate(rows):
         coords_by_cat[row["category"]].append(i)
@@ -372,13 +352,8 @@ def _render(_n_clicks, source, show_hulls, nn, md, mcs, ms):
     return fig, legend, status
 
 
-# Attach hover + click handlers to sidebar legend items.
-#   * hover  -> temporary preview: highlight that category, dim the rest
-#   * click  -> persistent isolate: add the category to the isolation set
-#              (multiple categories stay highlighted together); click a
-#              category again to remove just that one from the set.
-# Uses ONE delegated listener bound to the document (survives figure/legend
-# re-renders, which replace the .legend-item nodes each time).
+# legend items: hover previews a category,
+# click isolates it (several can be selected)
 app.clientside_callback(
     """
     function(fig, legendChildren) {

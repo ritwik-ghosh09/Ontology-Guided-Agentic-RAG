@@ -1,45 +1,8 @@
-"""Score v6 captures (eval/test/capture_v6.py output) with the default v6
-metric — Evaluation.md V6.10 "Default_Evaluation_Metric" / "How we report".
+"""Score the v6 captures (from
+eval/test/capture_v6.py) with the default v6 metric.
 
-Per item, against the v6 gold (Ontology v3.3):
-
-- chunks   : ``selected_chunks`` vs ``gold_chunk_ids`` — recall, precision,
-             F1, hit@10, MRR (exact full-string ids ``<path>#<index>``)
-- files    : ``selected_files`` vs ``gold_files`` — same metrics, fuzzy match
-- seeds    : ``retrieved_seeds`` vs ``gold_seed_concepts`` — recall,
-             precision, F1, hit, MRR (pipeline order)            [graph lane]
-- children : ``retrieved_children`` vs ``gold_child_concepts`` — same; null
-             when the item has no gold children                  [graph lane]
-- evidence : 2Wiki evidence on ``gold_evidence_relations`` — each relation is
-             a (source, REL, target) triple; walked triples rebuilt from
-             ``todos`` (T.3, v3.3 links); EM + set P/R/F1; null when the
-             gold relations are empty                            [graph lane]
-- answer   : GraphRAG-Bench answer correctness vs ``gold_answer`` (judge;
-             not on Unbeantwortbar items)
-- joint    : 2Wiki Joint EM/F1 = answer (statement TP/FP/FN) × evidence
-                                                                  [graph lane]
-
-The graph-lane metrics are skipped for a Layer-1-only capture
-(``graph_lane`` = False). Judge: gpt-oss-120b on FAU (one judge per run);
-judge results are cached in ``<capture>.judge.jsonl`` so reruns resume.
-
-    .venv/bin/python eval/test/score_v6_captures.py \\
-        eval/test/results/gpt-oss-120b_v6_upgraded.csv \\
-        eval/test/results/gpt-oss-120b_v6_upgraded_layer1_only.csv [--no-judge]
-
-Other sets in the v6 schema: ``--dataset eval/eval_v7.csv --ontology v4
---out-dir eval/test/results/v7`` scores against that file's golds on the
-v4.3 graph (causal + RELATES_TO links, as run_v7.py).
-
-Generated answers are read by the judge up to a per-capture limit
-(``bench_metrics.dynamic_answer_cap``): the mean answer length, no limit
-when the longest answer is below 2,500 chars.
-
-Outputs (eval/test/results/v6/): ``<capture>.scores.csv`` (one row per
-item), ``<capture>.summary.json`` (means per question type / set / total),
-and ``paired_<a>__<b>.json`` when two captures are given (per-item
-differences on the shared metrics: 95 % bootstrap interval, paired
-sign-flip p-value).
+Per item: chunk, file, seed and child scores against the
+v6 gold, answer metrics from the judge, and joint scores.
 """
 
 from __future__ import annotations
@@ -74,16 +37,12 @@ GRAPH = [f"{p}_{m}" for p in ("seeds", "children")
          for m in ("recall", "precision", "f1", "hit", "mrr")] + [
     "evidence_em", "evidence_precision", "evidence_recall", "evidence_f1",
     "joint_em", "joint_precision", "joint_recall", "joint_f1"]
-# --answer-metric coverage (one-off test run, 2026-10-19): GraphRAG-Bench
-# coverage vs the gold answer, faithfulness to the generator's excerpts as
-# the padding guard; Joint R = coverage × evidence recall, Joint P =
-# faithfulness × evidence precision. The generator's excerpts are read up to
-# 64,000 chars (fixed cap: max 31,800 measured; shared budget since
-# 2026-11-08: 60,000 + headers); answers up to the capture's dynamic cap
-# (the v6 coverage run of 2026-10-19 used a fixed 10,000).
+# --answer-metric coverage: coverage vs the gold answer, with
+# faithfulness as a guard; Joint R = coverage * evidence
+# recall, Joint P = faithfulness * evidence precision
 COVERAGE_ANSWER = ["coverage", "faithfulness"]
 COVERAGE_JOINT = ["joint_precision", "joint_recall", "joint_f1"]
-GENERATOR_CHUNK_CHARS = 1800      # agents/orchestrator.py, per-excerpt budget before 2026-11-08
+GENERATOR_CHUNK_CHARS = 1800      # old per-excerpt budget
 JUDGE_CONTEXT_CHARS = 64_000
 JUDGE_STATEMENT_CHARS = 20_000
 ANSWER_DETAIL = ["answer_em", "answer_precision", "answer_recall",
@@ -96,9 +55,8 @@ ANSWER_DETAIL = ["answer_em", "answer_precision", "answer_recall",
 # --------------------------------------------------------------------------- #
 
 def _load_onto(version: str = "v3"):
-    """(parent_of, links) of the graph the golds refer to: v3 = Ontology
-    v3.3 files (v6 golds); v4 = the live v4.3 graph with its causal and
-    RELATES_TO links (v7 golds, as run_v7.py scores them)."""
+    """(parent_of, links) of the graph the golds
+    refer to: v3 (v6 golds) or v4 (v7 golds)."""
     if version == "v4":
         from agents.graph_walk import GraphStore
 
@@ -178,7 +136,7 @@ def _answer_side(stats: dict) -> dict:
 
 
 def _joint(row: dict) -> dict:
-    """2Wiki Joint: P = P_ans × P_ev, R = R_ans × R_ev, EM = EM_ans × EM_ev."""
+    """2Wiki joint: P = P_ans * P_ev, R = R_ans * R_ev, EM = EM_ans * EM_ev."""
     need = ("answer_precision", "answer_recall", "answer_em",
             "evidence_precision", "evidence_recall", "evidence_em")
     if any(row.get(k) is None for k in need):
@@ -191,8 +149,8 @@ def _joint(row: dict) -> dict:
 
 
 def _joint_coverage(row: dict) -> dict:
-    """Joint R = coverage × evidence recall, P = faithfulness × evidence
-    precision, F1 = 2PR / (P + R) (no EM in this mode)."""
+    """Joint R = coverage * evidence recall, P =
+    faithfulness * evidence precision, F1 = 2PR / (P + R)."""
     need = ("coverage", "faithfulness", "evidence_recall", "evidence_precision")
     if any(row.get(k) is None for k in need):
         return {}
@@ -203,11 +161,7 @@ def _joint_coverage(row: dict) -> dict:
 
 
 def generator_excerpts(cap: dict) -> list[str]:
-    """The excerpts the Generator was shown (agents/orchestrator.py
-    ``_excerpts``): per chunk its question-matching windows within its
-    budget, numbered as in the prompt. Since 2026-11-08 the citations carry
-    each chunk's share of the evidence budget (``excerpt_chars``); older
-    captures had a fixed 1,800 chars per selected chunk."""
+    """The excerpts the Generator saw, numbered as in its prompt."""
     from retrieval.text_windows import best_windows
 
     cits = cap.get("citations")
@@ -253,7 +207,7 @@ def score_item(cap: dict, gold: dict, graph: bool, parent_of, dag) -> dict:
         out.update(_evidence(_jl(cap.get("todos")),
                              gold.get("gold_evidence_relations", ""),
                              not gold["_children"], parent_of, dag))
-    # an error row has empty selections, so it scores 0 (never dropped)
+    # an error row has empty selections, so it scores 0 (it is never dropped)
     return out
 
 
@@ -279,10 +233,11 @@ def make_judge():
 def judge_answers(judge, items: list[tuple[dict, dict]], cache_path: Path,
                   workers: int, mode: str = "correctness",
                   answer_cap: int | None = None) -> dict:
-    """Judge results per id, merged from ``cache_path`` (one JSON record per
-    line; records of both modes share the file). Only missing fields are
-    judged; a failed judgement (None) is not cached, so a rerun retries it.
-    ``answer_cap`` bounds the generated answer the judge reads (None: whole)."""
+    """Judge results per id, merged with the cache file.
+
+    Only missing fields are judged; a failed
+    judgment is not cached, so a re-run retries it.
+    """
     from bench_metrics import (
         compute_answer_correctness, compute_coverage, compute_faithfulness,
     )
@@ -371,7 +326,7 @@ def summarize(rows: list[dict], metrics: list[str]) -> dict:
 
 def paired(a: list[dict], b: list[dict], metrics: list[str],
            n_boot: int = 10000, seed: int = 13) -> dict:
-    """a − b per item: mean, 95 % bootstrap interval, sign-flip p-value."""
+    """a - b per item: mean, 95% bootstrap interval and sign-flip p-value."""
     rb = {r["id"]: r for r in b}
     rng = random.Random(seed)
     out = {}

@@ -1,31 +1,7 @@
-"""Multi-key lanes for the v7_ext DeepSeek re-run and the GLM run
-(user, 2026-11-11), plugged into the pipeline's failover client as one
-pseudo-provider (same pattern as ``lanes_v7.py``).
+"""Multi-key lanes for the v7_ext DeepSeek and GLM runs.
 
-Lane sets:
-    deepseek — tier 1: TokenHarbor ``TOKENHARBOR_API_KEY`` ..
-               ``TOKENHARBOR_API_KEY4`` on ``deepseek-v4.1-flash:free`` as
-               peers (least usage, then least busy; no round robin);
-               tier 2: QwenCloud ``deepseek-v4.1-flash`` (a one-time
-               1M-token quota, metered in ``USAGE_FILE``, stopped at
-               ``QWENCLOUD_TOKEN_CAP``); tier 3 (rescue): NVIDIA
-               ``NVIDIA_API_KEY`` .. ``NVIDIA_API_KEY4`` on
-               ``deepseek-ai/deepseek-v4.1-flash`` (40 requests / min each)
-    glm      — ZenMux ``ZENMUX_API_KEY`` and ``ZENMUX_API_KEY2`` on
-               ``z-ai/glm-4.7-flash-free`` as peers (keys limited to the free
-               model)
-
-A lower tier serves a call only while every lane above it is cooling down,
-spent or disabled — never merely because they are busy, and not while a
-faster lane is back within ``SHORT_COOL_S``. A capped lane is spent for a
-call that would take it past its cap. A server error or
-timeout cools a lane for a while (longer with every failure in a row); it
-never disables a lane for good, which is how the FAU outage of 2026-11-10
-silently turned the DeepSeek run into the no-LLM fallback. Only an auth,
-credit or unknown-model reply disables a lane for the process. A call that
-no lane can serve within ``CALL_DEADLINE_S`` raises ``LanesUnavailable`` (a
-plain ``RuntimeError`` without an HTTP status, so the pseudo-provider is
-never breaker-disabled); the runner counts such calls and repeats the item.
+The lanes plug into the pipeline's failover
+client as one pseudo-provider (like lanes_v7.py).
 """
 
 from __future__ import annotations
@@ -49,17 +25,14 @@ logger = logging.getLogger("lanes_ext")
 REPO_ROOT = Path(__file__).resolve().parents[2]
 USAGE_FILE = REPO_ROOT / "eval" / "_llm_usage_ext.json"
 
-# QwenCloud: 1M free tokens in total for the model (user); the lane stops
-# before the quota so a miscount can never reach paid usage
+# QwenCloud: 1M free tokens in total; the lane stops
+# before the quota so it never reaches paid usage
 QWENCLOUD_TOKEN_TOTAL = 1_000_000
 QWENCLOUD_TOKEN_CAP = 960_000
 NVIDIA_RPM = 40
 CALL_DEADLINE_S = 900.0     # wait at most this long for a lane per call
 REQUEST_TIMEOUT_S = 240.0   # one HTTP request (free tiers queue under load)
-# output budget incl. reasoning: DeepSeek-V4.1-Flash occasionally reasons
-# without end (TokenHarbor then returns a notice instead of the reply) — at
-# 6000 and at 16384 alike (2026-11-11, ~2 % of calls); such a call fails
-# either way, so the cap only sets how much allowance it burns: 8192
+# output budget including reasoning (DeepSeek sometimes reasons without end)
 MAX_TOKENS = {"deepseek": 8192, "glm": 16384}
 MIN_CALL_TOKENS = min(MAX_TOKENS.values())  # smallest call a capped lane must fit
 SHORT_COOL_S = 60.0         # wait this long for a faster tier before a slower one
@@ -117,8 +90,8 @@ class Lane:
 
 
 class Ledger:
-    """Per-lane usage persisted in ``USAGE_FILE`` (requests, tokens, per UTC
-    day), shared by every process through a lock file rewrite."""
+    """Usage per lane (requests, tokens, per UTC day),
+    saved in USAGE_FILE and shared between processes."""
 
     def __init__(self, path: Path = USAGE_FILE):
         self.path = path
@@ -169,11 +142,10 @@ class ExtRouter:
         self._cv = threading.Condition()
         self._clients: dict[str, httpx.Client] = {}
 
-    # -- selection ---------------------------------------------------------- #
+    # -- selection --
     def _spent(self, lane: Lane, est: int = MIN_CALL_TOKENS) -> bool:
-        """The lane's token cap leaves no room for a call of ``est`` tokens.
-        Only finished calls count here; tokens reserved by calls in flight
-        make a lane busy, not spent."""
+        """True if the lane's token cap has no room for a
+        call of est tokens (only finished calls count)."""
         return bool(lane.token_cap) and (self.ledger.tokens(lane.name) + est
                                          > lane.token_cap)
 
@@ -188,15 +160,11 @@ class ExtRouter:
         return self.ledger.day_tokens(lane.name) + lane.reserved
 
     def _pick(self, est: int, exclude: set[str]) -> tuple[Lane | None, float]:
-        """(lane, 0) to send on now, or (None, seconds to wait).
+        """Return (lane, 0) to send now, or (None, seconds to wait).
 
-        A capped lane that cannot fit this call counts as spent, so the call
-        falls through to the next tier (2026-11-11: QwenCloud at 953k of
-        960k stayed the active tier and starved the NVIDIA rescue). A faster
-        tier that is back within ``SHORT_COOL_S`` — also one this call has
-        already tried — is waited for instead of handing the call to a
-        slower tier (an NVIDIA call queues ~300 s and mostly ends in 504).
-        Clears such lanes from ``exclude`` so the call retries them."""
+        A capped lane that cannot fit the call counts as
+        spent, so the call moves on to the next tier.
+        """
         now = time.monotonic()
         cand = [l for l in self.lanes
                 if not l.disabled and not self._spent(l, est)]
@@ -239,7 +207,7 @@ class ExtRouter:
                      and l.cooldown_until > now]
             return min(waits) if waits else float("inf")
 
-    # -- failure policy ------------------------------------------------------ #
+    # -- failure policy --
     def _cool(self, lane: Lane, seconds: float, reason: str) -> None:
         lane.cooldown_until = max(lane.cooldown_until,
                                   time.monotonic() + seconds)
@@ -248,9 +216,8 @@ class ExtRouter:
                        reason)
 
     def _free_tier_reset(self, lane: Lane) -> float | None:
-        """TokenHarbor: seconds until the 7-day free allowance resets when
-        it is used up (free allowance endpoint, not rate limited), else
-        None."""
+        """TokenHarbor: seconds until the 7-day free
+        allowance resets when it is used up, else None."""
         if lane.provider != "tokenharbor":
             return None
         try:
@@ -272,8 +239,8 @@ class ExtRouter:
               retry_after: float | None) -> None:
         msg = body.lower()
         if "email_verification_required" in msg:
-            # the account behind the key is not verified yet: look again
-            # every 30 min (the user may verify it during the run)
+            # the account of the key is not verified
+            # yet: check again every 30 min
             self._cool(lane, 1800.0, "account email not verified")
             return
         if status in (429, 403) and lane.provider == "tokenharbor":
@@ -306,7 +273,7 @@ class ExtRouter:
                    f"{'HTTP %s' % status if status else 'no reply'} "
                    f"(streak {lane.streak}): {body[:120]}")
 
-    # -- transport ----------------------------------------------------------- #
+    # -- transport --
     def _client(self, lane: Lane) -> httpx.Client:
         c = self._clients.get(lane.name)
         if c is None:
@@ -454,8 +421,8 @@ def build_router(kind: str) -> ExtRouter:
     lanes: list[Lane] = []
     if kind == "deepseek":
         th = _base("TOKENHARBOR_BASE_URL", "https://tokenharbor.ai/v1")
-        # keys 3 and 4 added by the user on 2026-11-11 after 1 and 2 used up
-        # their 7-day free allowance
+        # keys 3 and 4 were added after keys 1
+        # and 2 used up their free allowance
         for i, var in enumerate(("TOKENHARBOR_API_KEY", "TOKENHARBOR_API_KEY2",
                                  "TOKENHARBOR_API_KEY3", "TOKENHARBOR_API_KEY4"),
                                 1):
@@ -475,11 +442,10 @@ def build_router(kind: str) -> ExtRouter:
                                   "https://integrate.api.nvidia.com/v1",
                                   _env(var), "deepseek-ai/deepseek-v4.1-flash",
                                   capacity=6, rpm=NVIDIA_RPM, stream=True,
-                                  # queues ~300 s before the first byte
-                                  # (504 or reply at 302 s, 2026-11-11)
+                                  # queues about 300 s before the first byte
                                   timeout=360.0))
     elif kind == "glm":
-        # two keys limited to the free model (user, 2026-11-11), as peers
+        # two keys limited to the free model, as peers
         for i, var in enumerate(("ZENMUX_API_KEY", "ZENMUX_API_KEY2"), 1):
             if _env(var):
                 lanes.append(Lane(f"zenmux{i}", "zenmux", 1,
@@ -498,8 +464,8 @@ _DECODER = json.JSONDecoder()
 
 
 def last_json_object(text: str) -> str:
-    """The longest JSON object in ``text`` (reasoning models may write prose
-    with braces before the JSON); the text unchanged when none parses."""
+    """Return the longest JSON object in the text
+    (reasoning models may write prose first)."""
     best = None
     for m in re.finditer(r"\{", text):
         try:
@@ -541,8 +507,8 @@ class _Completions:
 
 
 def make_provider(mod, logical_model: str, kind: str | None = None):
-    """A ``_Provider`` (class of the loaded fau-llm-api module ``mod``)
-    serving ``logical_model`` through the lane router."""
+    """A _Provider of the loaded fau-llm-api module
+    that serves logical_model through the lane router."""
     kind = kind or LANE_SETS[logical_model]
     catalog = SimpleNamespace(data=[SimpleNamespace(
         id=logical_model, context_length=CONTEXT[logical_model])])
@@ -566,8 +532,8 @@ def make_provider(mod, logical_model: str, kind: str | None = None):
 
 
 def wait_for_item(router: ExtRouter) -> None:
-    """Start no item while every lane is cooling or spent: sleep until the
-    first lane is usable again; stop the run when every lane is disabled."""
+    """Wait while every lane is cooling or spent;
+    stop the run when every lane is disabled."""
     while True:
         wait = router.next_usable_in()
         if wait <= 0:

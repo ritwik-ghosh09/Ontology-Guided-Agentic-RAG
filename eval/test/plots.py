@@ -1,22 +1,7 @@
 """Comparison plots for the multi-model retrieval evaluation.
 
-Reads eval/test/results/v6/<model>.jsonl (run_eval.py on the v6 sets),
-aggregates the metrics, and writes bar charts (grouped, one metric-group per
-figure — models side by side) plus per-type / per-reasoning / per-set
-heatmaps into eval/plots/plots_inference/. Null scores (children on
-parent-only rows, answer correctness on Unbeantwortbar rows, …) are skipped
-in aggregation.
-
-Usage:
-    python eval/test/plots.py                  # every <model>.jsonl present
-    python eval/test/plots.py gpt-oss-120b qwen-3.8-27b
-    # archived (pre-v6) runs -> separate figures
-    python eval/test/plots.py --results-dir eval/test/results/archive_pre_v6 \
-        --out-dir eval/plots/archive_pre_v6 deepseek-v4-flash glm-5.3-free gpt-oss-120b
-
-A model with fewer rows than the v6 sets is labeled "(n/N)" in every
-figure and in summary_table.txt, so partial runs are never mistaken for
-complete ones.
+Reads eval/test/results/v6/<model>.jsonl and writes
+grouped bar charts, heatmaps and a summary table.
 """
 
 from __future__ import annotations
@@ -36,7 +21,7 @@ PLOTS = REPO_ROOT / "eval" / "plots" / "plots_inference"
 sys.path.insert(0, str(REPO_ROOT / "eval" / "test"))
 from run_eval import MODEL_DISPLAY  # noqa: E402
 
-# metric groups: (figure title, filename, [(metric key, axis label)])
+# metric groups: (figure title, file name, [(metric key, axis label)])
 GROUPS = [
     (
         "Retrieval pair F1 — seeds / children / evidence relations / files",
@@ -123,8 +108,8 @@ BREAKDOWN_METRICS = ["seeds_f1", "relations_f1", "files_f1", "chunks_recall",
 
 def load_results(models: list[str],
                  results_dir: Path = RESULTS) -> dict[str, list[dict]]:
-    """{model: scored records} from <results_dir>/<model>.jsonl. With no
-    models given, every *.jsonl in results_dir is loaded (sorted)."""
+    """Load {model: scored records} from
+    <results_dir>/<model>.jsonl (all files if no models are given)."""
     if not models:
         models = sorted(p.stem for p in results_dir.glob("*.jsonl"))
     out = {}
@@ -193,7 +178,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     colors = plt.cm.tab10(np.linspace(0, 0.65, len(models)))
 
-    # ---------------- grouped bar charts per metric group ------------- #
+    # ---------------- grouped bar charts per metric group ----------------
     for title, fname, metrics in GROUPS:
         fig, ax = plt.subplots(figsize=(max(7, 1.1 * len(metrics) + 3), 5))
         x = np.arange(len(metrics))
@@ -225,7 +210,7 @@ def main():
         plt.close(fig)
         print(f"wrote {out}")
 
-    # ---------------- difficulty & type breakdown (heatmap) ------------ #
+    # ---------------- difficulty and type breakdown (heatmap) ----------------
     for field, fname in (("difficulty", "by_difficulty"),
                           ("question_type", "by_question_type"),
                           ("reasoning_type", "by_reasoning_type"),
@@ -235,7 +220,7 @@ def main():
             mk: group_by(recs, field) for mk, recs in results.items()
         }
         all_keys = sorted({k for b in buckets.values() for k in b})
-        if all_keys == ["?"]:          # field absent (pre-v6 runs)
+        if all_keys == ["?"]:          # field missing in old runs
             continue
         fig, axes = plt.subplots(
             1, len(metrics),
@@ -274,7 +259,7 @@ def main():
         plt.close(fig)
         print(f"wrote {out}")
 
-    # ---------------- summary table (text) ------------------------------ #
+    # ---------------- summary table (text) ----------------
     lines = ["metric\t" + "\t".join(labels)]
     for _t, _f, metrics in GROUPS:
         for k, lbl in metrics:

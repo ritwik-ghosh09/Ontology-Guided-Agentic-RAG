@@ -1,23 +1,11 @@
 """Stage-wise retrieval scoring of the live pipeline on the v6 sets.
 
-Stages scored (Evaluation.md §1 and §V6.10), per question type and set:
-  S0  decade filter     — extract_decades(q) == decade_filter_expected
-                          (offline determinism) and the live buckets
-  S1  parent seeds      — gold_seed_concepts at k=4
-  S3  child reflection  — gold_child_concepts at k=10 (parent-only rows: null)
-  S4  graph file ranking— ranked_files vs gold_files
-  S5  fused L1 files    — prior_files vs gold_files
-  S6  Layer-2 chunks    — the TODOs' chunks: file recall@20, chunk recall@20
-                          vs gold_chunk_ids, and per-step support of the gold
-                          decomposition (hop recall, chain complete)
+Scores the decade filter (S0), parent seeds (S1), child reflection
+(S3), graph files (S4), fused L1 files (S5) and Layer-2 chunks
+(S6) per question type, with the pipeline in deterministic mode.
 
-Runs the pipeline in deterministic mode (``use_llm_orchestration=False``);
-``run_eval.py`` scores the full agentic pipeline and the answers.
-
-Usage:
-    python eval/test/run_retrieval_eval.py --offline            # S0 parser check
-    python eval/test/run_retrieval_eval.py [--set main] [--k 10] [--limit N]
-        [--dataset PATH] [--out eval/test/results/v6/retrieval_results.json]
+Usage: python eval/test/run_retrieval_eval.py
+[--offline] [--set main] [--k 10] [--limit N]
 """
 
 from __future__ import annotations

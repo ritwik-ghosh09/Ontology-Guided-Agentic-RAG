@@ -1,7 +1,6 @@
-# Build context = only what the image copies (allowlist): the runtime code,
-# the corpus Markdown and the index-build scripts. Keeps the Qdrant storages,
-# .env, the venv, the corpus' conversion files and the eval results out of
-# the context and the image.
+# Build context = only what the image copies (allowlist):
+# code, corpus Markdown and index scripts. Keeps storage,
+# .env, the venv and eval results out of the image.
 *
 !requirements-chat.txt
 !docker/prefetch_models.py
@@ -25,9 +24,8 @@
 !visualization/concept_pipeline/out/causal_edges.json
 !visualization/concept_pipeline/out/v4_3/aura_export.json
 
-# the corpus: its Markdown documents only (the classic builder cannot
-# re-include files below an excluded folder, so the folder is included and
-# the conversion's other files are excluded)
+# the corpus: only its Markdown documents (the
+# folder is included, its other files are excluded)
 !dta_corpus/
 dta_corpus/**/*.txt
 dta_corpus/**/*.json
@@ -37,8 +35,7 @@ dta_corpus/**/*.py
 **/__pycache__
 **/*.pyc
 api/api.pid
-# never in the image (also outside the allowlist): thesis sources, the
-# Layer-2 storage (built at first start), secrets
+# never in the image: thesis sources, the Layer-2 storage and secrets
 thesis-templates-master/
 qdrant_l2_storage/
 .env

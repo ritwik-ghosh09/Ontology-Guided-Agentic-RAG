@@ -1,9 +1,5 @@
-# Override used by run_chat.sh when a Layer-2 Qdrant already listens on this
-# machine's loopback (e.g. one started earlier with `docker run`). The chat
-# container then shares the host network, reaches it at 127.0.0.1, and serves
-# on 127.0.0.1:$CHAT_PORT itself. Layer 1 comes from the same Qdrant when it
-# holds the collections, else from LAYER1_QDRANT_URL (run_chat.sh decides).
-# Linux only.
+# Override for run_chat.sh when a Layer-2 Qdrant already runs on this machine.
+# The chat uses the host network and reaches it at 127.0.0.1 (Linux only).
 services:
   chat:
     network_mode: host

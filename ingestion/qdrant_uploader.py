@@ -1,38 +1,7 @@
-"""
-Qdrant Cloud storage: provisioning + upload for the two-layer RAG design.
+"""Create the Qdrant Cloud collections and upload points.
 
-Implements Part A of Ingestion-and-Retrieval.md:
-
-- Collection ``descriptions`` (Layer 1, ~3337 pts): dense-only jina-v3 (1024-d,
-  cosine). One point per corpus document (its ``## Description``).
-- Collection ``chunks`` (Layer 2, ~1M+ pts): named dense jina-v3 (1024-d, cosine)
-  + named sparse ``bm42`` (IDF-weighted). One point per chunk (embeds the
-  ``chunk_summary``; stores the raw ``Text_Chunk`` in payload).
-- Collection ``metatheme_concepts`` (graph entry, 243 pts): two named jina-v3
-  vectors per Neo4j ``:MetaTheme`` -- ``dense`` (heterogeneous: concept +
-  definition + aliases + concept_de/alternatives_de) and ``dense_de``
-  (homogeneous German: concept_de + definition_de + alternatives_de).
-
-Design invariants (cross-checked against Enhanced-Ontology.md):
-- ``payload.ID`` == the ontology cache ``filepath`` string, repo-root-relative,
-  e.g. ``dta_corpus/Wissenschaft/medizin/<stem>.md`` (no leading slash). It is the
-  graph<->vector join key and is never vectorized.
-- Point IDs are ``uuid5(NAMESPACE_URL, <id-string>)`` for idempotent re-ingests and
-  alignment with the ontology's UUID5 ``member_point_ids``.
-- Dense vectors are jina-embeddings-v3, 1024-d, cosine. Documents use task
-  ``retrieval.passage``; queries use ``retrieval.query`` (handled at query time, not
-  here). This is a DIFFERENT task adapter than the ontology build's ``separation``
-  space -- the stored ``centroid`` must not be compared against retrieval vectors.
-
-Connection + collection names are read from ``.env``:
-    QDRANT_URL, QDRANT_API_KEY,
-    QDRANT_DESCRIPTIONS_COLLECTION (default "descriptions"),
-    QDRANT_CHUNKS_COLLECTION      (default "chunks"),
-    QDRANT_METATHEME_COLLECTION   (default "metatheme_concepts").
-
-Run (provision the collections):
-    python ingestion/qdrant_uploader.py --recreate   # drop + recreate
-    python ingestion/qdrant_uploader.py              # create if missing, then verify
+descriptions (Layer 1, one point per file), chunks (Layer 2,
+dense + BM42) and metatheme_concepts (ontology concepts).
 """
 
 from __future__ import annotations
@@ -63,18 +32,17 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------------------------------- #
 # Constants
 # --------------------------------------------------------------------------- #
-DENSE_DIM = 1024                     # jina-embeddings-v3 (Matryoshka prefix)
+DENSE_DIM = 1024                     # jina-embeddings-v3 size
 DENSE_VECTOR_NAME = "dense"          # named dense vector (both layers)
 DENSE_DE_VECTOR_NAME = "dense_de"    # metatheme_concepts: homogeneous German text
 SPARSE_VECTOR_NAME = "bm42"          # named sparse vector (Layer 2 only)
 
-# UUID5 namespace so Qdrant point IDs are deterministic and match the ontology
-# cache (which builds member_point_ids as uuid5 over the same id-strings).
+# UUID5 namespace so point ids are stable and match the ontology cache
 POINT_ID_NAMESPACE = uuid.NAMESPACE_URL
 
 
 def point_id_for(id_string: str) -> str:
-    """Deterministic UUID5 point id from a stable id-string (e.g. the filepath)."""
+    """Stable UUID5 point id from an id string (e.g. the filepath)."""
     return str(uuid.uuid5(POINT_ID_NAMESPACE, id_string))
 
 
@@ -85,7 +53,7 @@ def _load_env() -> None:
 
 
 def _dense_params(on_disk: bool, quantize: bool) -> VectorParams:
-    """Dense vector config; quantization is used only for the large chunk layer."""
+    """Dense vector config; only the big chunk layer is quantized."""
     quant = None
     if quantize:
         quant = ScalarQuantization(
@@ -154,7 +122,7 @@ class QdrantUploader:
 
     def create_collections(self, recreate: bool = False) -> None:
         """Create the three collections with the planned schema."""
-        # Layer 1 -- descriptions: dense-only, no quantization (tiny collection).
+        # Layer 1, descriptions: dense only, no quantization (small collection)
         if self._maybe_drop(self.descriptions, recreate):
             self.client.create_collection(
                 collection_name=self.descriptions,
@@ -167,7 +135,7 @@ class QdrantUploader:
                 "Created collection: %s (Layer 1, dense-only)", self.descriptions
             )
 
-        # Layer 2 -- chunks: dense (on-disk + INT8 quantized) + sparse BM42 (IDF).
+        # Layer 2, chunks: dense (on disk, INT8) + sparse BM42
         if self._maybe_drop(self.chunks, recreate):
             self.client.create_collection(
                 collection_name=self.chunks,
@@ -181,9 +149,8 @@ class QdrantUploader:
             self._create_indexes(self.chunks)
             logger.info("Created collection: %s (Layer 2, dense+bm42)", self.chunks)
 
-        # Graph entry -- metatheme_concepts: tiny; two named dense vectors:
-        # ``dense`` (heterogeneous EN+DE concept text) and ``dense_de``
-        # (homogeneous German: concept_de + definition_de + alternatives_de).
+        # ontology concepts: two dense vectors, dense
+        # (English + German text) and dense_de (German only)
         if self._maybe_drop(self.metatheme, recreate):
             self.client.create_collection(
                 collection_name=self.metatheme,
@@ -220,7 +187,7 @@ class QdrantUploader:
             except Exception as exc:  # index may already exist
                 logger.debug("Index %s on %s skipped: %s", field, collection, exc)
 
-    # ---------------------- upload helpers ---------------------- #
+    # -------- upload helpers --------
     def upsert_descriptions(
         self, points: list[PointStruct], batch_size: int = 128
     ) -> None:
@@ -252,7 +219,8 @@ class QdrantUploader:
         category: str,
         topics: list[str],
     ) -> PointStruct:
-        """Layer-1 point. ``file_id`` is the repo-root-relative filepath (payload.ID)."""
+        """Layer-1 point; file_id is the
+        file path relative to the repo root."""
         payload = {
             "ID": file_id,
             "Title": title,

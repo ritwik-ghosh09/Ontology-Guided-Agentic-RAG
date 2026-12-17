@@ -19,35 +19,23 @@ MODELS = {'session': ('gpt-6-1-sol', 'gpt-6-1-sol'),
           'qwen': ('qwen3-8-27b', 'qwen3.8-27b'),
           'deepseek-ext': ('deepseek-v4-1-flash', 'deepseek-v4.1-flash'),
           'glm': ('glm-4-7-flash', 'z-ai/glm-4.7-flash-free')}   # label without dots: file names use with_suffix
-# models served by the eval lanes, not by FAU: (lane module, lane set,
-# provider label). qwen = Groq keys (qwen/qwen3.8-27b) and AcademicCloud
-# (qwen3.8-27b) as peers, least usage then least busy, AcademicCloud's
-# request cap kept (eval/test/lanes_v7.py). deepseek-ext (2026-11-11, user:
-# the DeepSeek re-run after the FAU outage) = TokenHarbor keys on
-# deepseek-v4.1-flash:free, then QwenCloud deepseek-v4.1-flash (1M-token
-# quota), then NVIDIA keys as rescue; glm = ZenMux z-ai/glm-4.7-flash-free
-# (eval/test/lanes_ext.py)
+# models served by the eval lanes, not by FAU:
+# (lane module, lane set, provider label)
 LANE_SETS = {'qwen': ('lanes_v7', 'qwen-peer', 'groq+academiccloud'),
              'deepseek-ext': ('lanes_ext', 'deepseek', 'tokenharbor+qwencloud+nvidia'),
              'glm': ('lanes_ext', 'glm', 'zenmux')}
-# failed LLM calls (2026-11-11, after the DeepSeek run of 2026-11-10 ran 48
-# of 50 items on the deterministic fallback yet recorded them as
-# successful): every structured call that ends without a reply is counted
-# per item (llm_calls / llm_null / llm_unavailable). A call no provider
-# answered (outage, rate limit, timeout) makes the attempt fail; after
-# ITEM_ATTEMPTS the item is recorded with an error, so a resume repeats it,
-# and the run stops instead of going on without a model. A reply that did
-# not parse is the model's own answer quality and stays in llm_null only.
+# failed LLM calls are counted per item; if no provider
+# answered, the attempt fails, and after ITEM_ATTEMPTS
+# the item is saved with an error and the run stops
 ITEM_ATTEMPTS = 3
-# retrieval switches of 2026-11-09 (agents/*, retrieval/layer2_retriever.py):
-# their effective values are recorded in the manifest, so a run is never
-# resumed under other switches; --tag keeps an arm's files apart
+# the retrieval switches are saved in the manifest,
+# so a run is never resumed with other switches
 def effective_switches(pipe):
     import agents.graph_retriever_agent as g
     import agents.reflector_agent as r
     l2=pipe.vector_agent.layer2
-    # 2026-11-11: TIER2_TRIAGE=gated (default) adds its gate rank; strict /
-    # rescue keep the 2026-11-09 fingerprint, so their manifests still match
+    # gated triage (default) adds its gate rank;
+    # strict and rescue keep their old fingerprint
     gate={'TIER2_GATE_RANK':pipe.TIER2_GATE_RANK} if pipe.tier2_triage=='gated' else {}
     return {'TIER2_TRIAGE':pipe.tier2_triage,**gate,'L2_FILE_CHUNK_CAP':pipe.l2_file_cap,
             'PROBE_PIN_TOP':g.PROBE_PIN_TOP,'AUTHOR_FILTER_POSITIVE':g.AUTHOR_FILTER_POSITIVE,
@@ -137,11 +125,8 @@ def write_results(base, rows, records, provenance):
     atomic(base.with_suffix('.summary.json'),{'provenance':provenance,'expected':len(rows),'captured':len(ordered),'successful':sum(not r['error'] for r in ordered),'failures':sum(bool(r['error']) for r in ordered),'complete':len(ordered)==len(rows) and all(not r['error'] for r in ordered),'means':summary})
 
 def merge_manifest(prior, provenance, records, new_segment=False):
-    """The run's pipeline segments: [provenance] for a new run; the prior
-    segments when the pipeline is unchanged; with new_segment, the prior
-    ones with the last frozen to its finished record ids plus provenance.
-    A legacy flat manifest is segment 0. Raises on a changed pipeline
-    without new_segment."""
+    """Return the pipeline segments of the run (with
+    new_segment, a new segment starts for a changed pipeline)."""
     segments=(prior['segments'] if prior and 'segments' in prior else [prior] if prior else [])
     if not segments:return [provenance]
     last={k:v for k,v in segments[-1].items() if k!='ids'}
@@ -180,10 +165,8 @@ def run(which, limit=None, tag='', new_segment=False):
     sw=provenance['switches']
     if (l2m.SUMMARY_LANE and not sw['L2_SUMMARY_LANE']) or (l2m.CONTEXT_BM25 and not sw['L2_CONTEXT_BM25']) or (l2m.CONTEXT_DENSE and not sw['L2_CONTEXT_DENSE']) or (l2m.MAXSIM_NORM and not sw['L2_MAXSIM_SIGMA']):
         raise RuntimeError('Layer-2 fixes not ready (chunks_ctx phases, maxsim_sigma); finish ingestion/ingest_context_chunks.py and the calibration, or switch them off')
-    # manifest: a list of pipeline segments (a legacy flat manifest is
-    # segment 0). --new-segment continues a run under a changed pipeline:
-    # the finished records stay with their segment, every record carries
-    # its pipeline_segment, nothing of the prior manifest is overwritten
+    # manifest: a list of pipeline segments; --new-segment
+    # continues a run with a changed pipeline
     manifest=base.with_suffix('.manifest.json')
     prior=json.loads(manifest.read_text()) if manifest.exists() else None
     segments=merge_manifest(prior,provenance,records,new_segment)

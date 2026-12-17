@@ -1,45 +1,8 @@
-"""Stage 15: load the v2 meta-theme LPG into Neo4j AuraDB Free
-(``load_neo4j.py``).
+"""Stage 15: load the ontology graph into Neo4j AuraDB.
 
-Unchanged architecture: ``.env`` config (``neo4j+s://``) via
-``load_neo4j_config``, uniqueness constraint ``CREATE CONSTRAINT … IF NOT
-EXISTS``, optional ``--wipe`` (``DETACH DELETE`` of ``:MetaTheme``), batched
-``UNWIND … MERGE`` node upserts, **static per-type ``MERGE``** for the four
-relation types (no APOC dependency), explicit transactions, final count
-queries logged. **No alternative storage targets, no local graph fallback.**
-
-v2 changes:
-  * ``_SCALAR_KEYS`` / ``_LIST_KEYS`` cover all Stage 9 / Stage 11–13
-    properties. Every whitelisted value is a primitive or primitive array —
-    **nothing is dropped at load** (histograms are parallel ``*_counts``
-    arrays, never maps).
-  * The artifact-level PROV provenance block is folded into every node as
-    scalar properties (PROV-style provenance on every node, §3 item 15).
-  * Relationship ``SET`` carries the v2 edge property set (Stage 14):
-    agreement_score, direction_stability, n_samples, confidence, rationale,
-    asserted_by, confirmed_by, temporal_check, granger_p, corroborated,
-    plus the Phase A (2026-08-30) additions edge_strength (tier label) and
-    arbitration (dispute provenance flag on Stage 11b recoveries).
-
-Version snapshots (2026-08-30, Enhanced-Ontology.md §13.5.6):
-  * ``--from out/vN`` loads a snapshot directory instead of the live
-    ``out/`` artifacts — full graph reconstruction for any versioned state
-    (v2: 66 nodes / 23 edges with weights + full provenance). An edge
-    property a snapshot lacks is simply absent on its relationships.
-  * ``--snapshot vN`` persists the current live out/ state as
-    ``out/vN/`` — load inputs + full stage lineage + a content-hashed
-    ``manifest.json`` (SHA-256 per artifact, graph summary, reconstruction
-    command). The snapshot IS that version's source of truth.
-
-v4 (2026-10-18, Ontology_v4.md):
-  * ``RELATES_TO`` joins the four causal types (Claude-judged, parent-only,
-    stored once per unordered pair with ``symmetric: true``); the
-    relationship ``SET`` is generated from ``_EDGE_KEYS`` and carries the v4
-    review and HDBSCAN-evidence properties.
-  * ``--target v4`` loads into the separate Aura instance "Ontology_v4"
-    (``NEO4J_URI2``); ``common.load_neo4j_config`` refuses to resolve it to
-    the DTA-Corpus instance. ``--replace-causal`` swaps causal and
-    ``RELATES_TO`` links together.
+Nodes are upserted in batches (UNWIND ... MERGE) and links with one
+static MERGE per relation type (no APOC). --wipe deletes the :MetaTheme
+nodes first. Also writes and reads version snapshots in out/<version>/.
 """
 
 from __future__ import annotations
@@ -54,19 +17,14 @@ from .common import load_neo4j_config, read_json
 
 logger = logging.getLogger("load_neo4j")
 
-# Static per-type relationship MERGE (Aura-portable; no APOC dependency).
+# static MERGE per relation type (works on Aura, no APOC)
 _CAUSAL_RELS = ("CAUSES", "ENABLES", "PRECONDITION_OF", "INFLUENCES")
-# v4 (2026-10-18): the parent-only association, stored once per unordered
+# parent-only association, stored once per
 # pair (source < target) with symmetric = true
 RELATED_REL = "RELATES_TO"
 _LINK_RELS = _CAUSAL_RELS + (RELATED_REL,)
 
-# v3 hierarchy edge (2026-08-31, user decision): children are REAL nodes
-# (always were) and the parent->child hierarchy is now a REAL
-# :HAS_SUBTHEME relationship — traversable during retrieval, connectable
-# with further relationship types, and rendered by Explore/Bloom directly
-# (no virtual-edge query tricks). The property form (parent_concept /
-# child_theme_ids) is kept in parallel as the lineage/audit source of truth.
+# HAS_SUBTHEME is a real relationship from parent to child
 _HIERARCHY_REL_CYPHER = """
     UNWIND $rows AS row
     MATCH (parent:MetaTheme {concept_id: row.source})
@@ -85,17 +43,15 @@ _NODE_CYPHER = """
     SET m += row.props
 """
 
-# Node property keys stored on :MetaTheme (everything except the merge key).
-# All values are Aura-legal primitives or arrays of primitives — no maps.
+# node properties stored on :MetaTheme (all primitives or arrays of primitives)
 _SCALAR_KEYS = (
     # identity / lineage
     "cluster_id", "concept", "definition", "concept_de", "parent_theme",
     "status",
-    # v3 child-layer hierarchy properties (Ontology_v3.md — property-only,
-    # no hierarchy edges)
+    # child layer properties
     "granularity", "parent_concept", "n_child_themes", "parent_cluster_id",
     "child_local_id", "child_mesh_status",
-    # v3 Stage C9 family color groups (same-parent children same color)
+    # family color groups
     "theme_color", "theme_color_group", "family_component_id",
     # cluster quality (baseline-relative space + NLI)
     "coherence", "coherence_min", "subsumption_mean", "subsumption_min",
@@ -106,13 +62,12 @@ _SCALAR_KEYS = (
     "distinct_authors", "n_series", "dominant_series", "dominant_series_share",
     # temporal
     "year_min", "year_max", "year_coverage",
-    # PROV-style provenance (folded in from the artifact-level block)
+    # provenance
     "corpus_hash", "embedding_variant", "embed_model", "cluster_method",
     "label_model", "nli_model", "pipeline_version", "generated_at",
-    # German definitions (scripts/translate_definitions_de.py; until v4.2
-    # they reached DTA-Corpus only by a live SET, never through a load)
+    # German definitions
     "definition_de", "definition_de_source",
-    # v4.2 children of the formerly childless parents (complete_children)
+    # children added in v4.2
     "split_basis", "review_rationale", "hdbscan_coassociation",
     "hdbscan_separation", "silhouette",
 )
@@ -122,48 +77,43 @@ _LIST_KEYS = (
     "source_parents", "parent_counts",
     "source_categories", "category_counts",
     "top_authors", "top_author_counts",
-    # v3.4 Stage C10 (filter_vocab): author-gate vocabulary
+    # author filter vocabulary
     "persons", "person_counts",
     "decades", "decade_counts",
     "top_keyphrases", "title_terms", "topics_normalized",
     "representative_titles", "representative_topics", "representative_snippets",
     "merged_cluster_ids",
     "centroid",  # only present when STORE_CENTROID is enabled upstream
-    # v3 child-layer list properties
+    # child layer lists
     "child_theme_ids", "merged_child_ids",
 )
 
-# Edge row keys (all primitives or primitive arrays; a null value clears
-# the property, e.g. granger_p on a link without a Granger test).
+# edge properties (primitives or arrays; null clears the property)
 _EDGE_KEYS = (
     "agreement_score", "direction_stability", "n_samples", "confidence",
     "rationale", "asserted_by", "confirmed_by", "temporal_check",
     "granger_p", "corroborated",
-    # Phase A (2026-08-30): tier label + dispute provenance
+    # strength tier and dispute info
     "arbitration", "edge_strength",
-    # v3.1 (2026-10-04): direction support per presentation order
+    # direction support per presentation order
     "support_ab", "support_ba",
-    # v3.2 (2026-10-04): two-judge consensus — per-judge score and type,
-    # aligned with `judges`
+    # two-judge consensus: score and type per judge
     "judges", "judge_agreements", "judge_relations",
-    # decade timeline of the two themes (shared decades, profile overlap,
-    # peak decades and their lag)
+    # decade timeline of the two themes
     "shared_decades", "decade_overlap", "co_peak_decades", "source_peak_decade",
     "target_peak_decade", "peak_lag_years",
-    # v4 (2026-10-18): Claude's review + HDBSCAN evidence + shared parent-
-    # node properties (Ontology_v4.md §7); v3.3 score kept for audit
+    # v4 review, HDBSCAN evidence and shared node properties
     "pair_id", "judged_by", "review_verdict", "basis", "symmetric",
     "hdbscan_runs", "hdbscan_co_members", "hdbscan_co_frac",
     "bridge_children", "bridge_files", "bridge_year_source",
     "bridge_year_target", "bridge_lag_years", "shared_series",
     "shared_authors", "shared_persons", "shared_topics", "shared_categories",
     "llm_agreement_score",
-    # v4.1 (2026-10-18): timeline direction + strict node-property gates
+    # timeline direction and strict gates
     "timeline_directed", "timeline_source_year", "timeline_target_year",
     "timeline_lag_years", "category_overlap", "shared_specific_topics",
     "strict_verdict", "strict_rationale",
-    # v4.3 (2026-10-18): agreement_score graded by the evidence inside the
-    # tier's band (parent_links.graded_strength)
+    # graded agreement_score
     "strength_evidence", "strength_evidence_basis", "evidence_geometry",
     "evidence_categories", "evidence_topics", "agreement_tier_top",
 )
@@ -181,12 +131,7 @@ _REL_CYPHER = {
 
 
 def _node_row(node: dict, provenance: dict) -> dict:
-    """Split a node dict into merge key + a Neo4j-safe property map.
-
-    Every whitelisted value is a primitive or primitive array, so nothing is
-    dropped at load (histograms are stored as parallel arrays). The
-    artifact-level provenance block is merged in as scalar node properties.
-    """
+    """Split a node into its merge key and a Neo4j-safe property map."""
     props: dict = {}
     for k in _SCALAR_KEYS:
         if k in node and node[k] is not None:
@@ -207,13 +152,7 @@ def _edge_row(edge: dict) -> dict:
 
 
 def _hierarchy_rows(nodes: list[dict]) -> list[dict]:
-    """Real :HAS_SUBTHEME edge rows for the v3 hierarchy.
-
-    Derived from the nodes payload itself (the lineage source of truth):
-    every parent's ``child_theme_ids`` entry -> one row, enriched with the
-    family color group and child metadata so the edges render themed in
-    Explore/Bloom without any styling work.
-    """
+    """Build the HAS_SUBTHEME rows from the child_theme_ids of each parent."""
     child_by_id = {n["concept_id"]: n for n in nodes
                    if n.get("granularity") == "child"}
     rows = []
@@ -238,33 +177,25 @@ def _hierarchy_rows(nodes: list[dict]) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- #
-# Version snapshots (graph reconstruction — Enhanced-Ontology.md §13.5.6)
+# Version snapshots (to rebuild the graph)
 # --------------------------------------------------------------------------- #
 def snapshot_dir(version: str):
     from pathlib import Path
 
     from .common import OUT_DIR
 
-    # Accept both "v2" and "out/v2" (the manifest's documented command form).
+    # accept both "v2" and "out/v2"
     rel = version.split("out/", 1)[-1] if version.startswith("out/") else version
     return Path(OUT_DIR) / rel
 
 
 def _read_snapshot(version: str) -> tuple[dict, list[dict]]:
-    """Load node/edge artifacts from ``out/<version>/`` (v2, v3, ...).
-
-    Snapshot layout: ``meta_theme_nodes.json`` + ``causal_edges.json`` are the
-    load inputs; every other file (manifest.json, lineage artifacts) is
-    audit/provenance only. An edge key a snapshot lacks loads as an absent
-    property.
-    """
+    """Load the node and edge files of out/<version>/."""
     d = snapshot_dir(version)
     if not d.is_dir():
         sys.exit(f"ERROR: snapshot directory not found: {d}")
-    # v3+ snapshots carry their own nodes artifact (v3_nodes.json = parents
-    # + granular children); the v2 snapshot keeps meta_theme_nodes.json. The
-    # manifest names it (v4.0/v4.1 snapshots reuse v3_nodes.json, v4.2+ name
-    # v4_nodes.json).
+    # v3+ snapshots name their own nodes file in the manifest
+    # (v3_nodes.json or v4_nodes.json); v2 uses meta_theme_nodes.json
     manifest = d / "manifest.json"
     nodes_name = (json.loads(manifest.read_text(encoding="utf-8"))
                   .get("node_artifact") if manifest.exists() else None)
@@ -285,21 +216,15 @@ def _write_snapshot(version: str, files: tuple[str, ...] = (
         "arbitration_raw.json", "rearbitration.json", "temporal_veto.json",
         "granger_report.json", "concepts.json", "labeled_concepts.json",
         "merged_concepts.json", "nli_report.json",
-        # Phase B (v3) lineage — present after refine_children stages
+        # v3 lineage files from refine_children
         "v3_nodes.json", "child_meshes.json", "child_themes.json",
         "child_report.json",
-        # v4 (parent_links.py) evidence, review and report
+        # v4 evidence, review and report
         "parent_link_evidence.json", "parent_links_report.json",
-        # v4.2 (complete_children.py) nodes artifact
+        # v4.2 nodes file
         "v4_nodes.json"),
         nodes_name: str | None = None) -> None:
-    """Persist the current live out/ state as a content-hashed snapshot.
-
-    The snapshot convention: load inputs + full stage lineage +
-    manifest.json (SHA-256 per artifact, reconstruction command, graph
-    summary). The live artifacts are copied verbatim — the snapshot IS the
-    reconstruction source of truth for that version.
-    """
+    """Save the current out/ files as a snapshot with a SHA-256 manifest."""
     import hashlib
     import shutil
     from datetime import datetime, timezone
@@ -310,9 +235,8 @@ def _write_snapshot(version: str, files: tuple[str, ...] = (
     d = snapshot_dir(version)
     d.mkdir(parents=True, exist_ok=True)
 
-    # Copy artifacts FIRST (the v3 nodes artifact may just have been
-    # produced by refine_children), then read the snapshot's own nodes
-    # artifact for the manifest summary.
+    # copy the files first, then read the
+    # snapshot's own nodes file for the summary
     def sha256(p: Path) -> str:
         h = hashlib.sha256()
         with open(p, "rb") as f:
@@ -320,8 +244,7 @@ def _write_snapshot(version: str, files: tuple[str, ...] = (
                 h.update(chunk)
         return h.hexdigest()
 
-    # v3.2: each consensus judge's own Stage 11 run (out/judges/<tag>/);
-    # v3.3: plus the per-slot judge choice (out/judges/selection.json)
+    # each judge's own Stage 11 run and the judge choice per slot
     files = tuple(files) + tuple(
         str(p.relative_to(OUT_DIR))
         for p in sorted(Path(OUT_DIR).glob("judges/*/arbitration_raw.json"))
@@ -329,8 +252,7 @@ def _write_snapshot(version: str, files: tuple[str, ...] = (
         str(p.relative_to(OUT_DIR))
         for p in sorted(Path(OUT_DIR).glob("judges/selection.json"))
     ) + tuple(
-        # v4: Claude's review packets, nominations and judgments; v4.2: the
-        # child evidence, dossier, partitions and report
+        # v4 review files and v4.2 child evidence
         str(p.relative_to(OUT_DIR))
         for d_ in ("v4_review", "v4_children")
         for p in sorted(Path(OUT_DIR).glob(f"{d_}/**/*")) if p.is_file())
@@ -344,8 +266,8 @@ def _write_snapshot(version: str, files: tuple[str, ...] = (
         else:
             logger.warning("snapshot %s: %s missing on disk — skipped", version, name)
 
-    # the version's node artifact: named by --nodes (v4.2+: v4_nodes.json),
-    # else v3_nodes.json when present (v3 .. v4.1), else the v2 artifact
+    # nodes file of the version: --nodes, else
+    # v3_nodes.json if present, else the v2 file
     nodes_name = nodes_name or ("v3_nodes.json"
                                 if (d / "v3_nodes.json").exists()
                                 else "meta_theme_nodes.json")
@@ -367,9 +289,8 @@ def _write_snapshot(version: str, files: tuple[str, ...] = (
         "edge_artifact": "causal_edges.json",
         "n_nodes": len(nodes_artifact["nodes"]),
         "n_edges": len(edges),
-        # v3: real hierarchy edges derived from the nodes payload at load
-        # (child_theme_ids -> HAS_SUBTHEME), so they are not part of
-        # causal_edges.json — record the expected count for verification
+        # HAS_SUBTHEME edges are built from the nodes
+        # at load time, so store the expected count
         "n_hierarchy_edges": len(_hierarchy_rows(nodes_artifact["nodes"]))
                              if any(n.get("granularity") == "child"
                                     for n in nodes_artifact["nodes"]) else 0,
@@ -430,8 +351,7 @@ def run(wipe: bool = False, version: str | None = None,
     edges_by_rel: dict[str, list[dict]] = {rel: [] for rel in _REL_CYPHER}
     for e in edges:
         edges_by_rel.setdefault(e["relation"], []).append(_edge_row(e))
-    # v3 real hierarchy edges (HAS_SUBTHEME) — derived from the nodes
-    # payload; only children exist in it (the v2 payload -> 0 rows, skipped)
+    # HAS_SUBTHEME edges from the nodes (none for v2)
     hier_rows = ([_hierarchy_rows(nodes)]
                  if any(n.get("granularity") == "child" for n in nodes)
                  else [])
@@ -471,14 +391,9 @@ def run(wipe: bool = False, version: str | None = None,
 
 
 def replace_causal(version: str | None = None, target: str = "v3") -> None:
-    """Swap ONLY the causal relationships for the current causal_edges.json.
+    """Replace only the causal links with the current causal_edges.json.
 
-    v3.1 (2026-10-04): the causal-edge rebuild changes no node and no
-    hierarchy edge, so instead of a ``--wipe`` reload every existing causal
-    relationship between :MetaTheme nodes is deleted and the new set is
-    MERGEd — nodes, their properties and the :HAS_SUBTHEME edges stay
-    untouched. A plain (non-wipe) load would MERGE the new edges next to the
-    stale ones. v4: RELATES_TO is swapped together with the causal types.
+    Nodes and HAS_SUBTHEME edges stay as they are.
     """
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
     from neo4j import GraphDatabase

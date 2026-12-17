@@ -1,34 +1,8 @@
-"""
-Vector_Retriever agent — Ingestion-and-Retrieval.md Parts A/C/D + Agentic_Pipeline.md.
+"""Vector Retriever agent.
 
-Flow (2026-10-18, user directive): the Graph_Retriever's final file picks
-are each TODO's Layer-2 prior; Layer 1 is only their ALTERNATE (the
-Orchestrator calls it when the graph lane is off or picked no file for a
-TODO), and the Part-C fusion is no longer a pipeline stage — ``fuse`` stays
-as a library function for the recorded A/Bs (eval/test/ab_llm_redundancy.py).
-
-1. **Layer 1** (alternate to the graph phase): jina-v3 dense ranking of the
-   document Descriptions → ranked files. 2026-10-18: scored EXACTLY over all
-   3,337 Description vectors (the per-process matrix the graph walk already
-   holds) and, when the TODO states a period, restricted to the files whose
-   ``Year`` falls in its S0 decade buckets — the same gate the graph lane
-   applies to its nodes (no file in the window → ungated, recall-safe).
-2. **Fusion** (Part C, app-side; not in the pipeline since 2026-10-18):
-   fuse Layer-1 ranking with the Graph_Retriever's file ranking over the
-   candidate UNION with the magnitude-aware prior:
-       score(d) = z(cos(d)) + λ · z( log( PPR(d) + ε ) )
-   ε distribution-aware (α·min positive PPR), recomputed per query; λ/α read
-   from ``fusion_defaults.json`` when present (fallback λ=0.3, α=0.1);
-   manual override always wins. 2026-10-18: cos(d) is the TRUE cosine of
-   every union file (a graph file outside the Layer-1 top-50 used to get an
-   imputed 0 and rank last — 37/37 such files dropped on the v6 run), and
-   z(cos) standardizes against the cosines of all files for the query, so a
-   file's cosine term no longer depends on which other files share the union.
-3. **Layer 2**: hybrid raw-text dense (Qwen3, MaxSim over windows) + BM25 →
-   RRF → (optional) cross-encoder, restricted to the prior set (payload
-   filter over payload.ID ∈ prior files — the spec's Level-2 filter),
-   with the doc-prior injected as a soft FormulaQuery-style boost
-   (prior weight blended into the final chunk score, never a hard gate).
+Layer 1 ranks the files by the cosine between the query and their
+descriptions. It is only used when the graph lane is off or finds
+no file. Layer 2 searches the chunks inside the prior files.
 """
 
 from __future__ import annotations
@@ -54,16 +28,7 @@ FUSION_DEFAULTS = REPO_ROOT / "fusion_defaults.json"
 DEFAULT_LAMBDA = 0.3
 DEFAULT_ALPHA = 0.1
 WINSOR_PCT = 1.0
-# 2026-10-18: rank fusion by default. The z-scored log-PPR term depends on
-# how many graph files share the union (most union files sit at the ε
-# floor, so a graph file's z is ~sqrt((N - g) / g): ~7 for one graph pick,
-# ~4.9 for two, ~2 for ten) — on the traced v6 row a Stage-5 pick fell to
-# rank 51/51 as soon as a second pick joined it. RRF over the two lanes'
-# ranks keeps every lane's top files whatever the score distributions:
-# replayed on the 108 captured TODOs it matched the exact-cosine z-fusion
-# on gold files (R@40 0.744, R@10 0.558, 36/60 items complete) and kept
-# 82/82 graph picks (z-fusion: 80/82). FUSION_METHOD=z restores the
-# magnitude-aware equation (with exact cosines).
+# fusion method, rrf by default (fuse is only used as a library function)
 FUSION_METHOD = os.getenv("FUSION_METHOD", "rrf").strip().lower()
 FUSION_RRF_K = 60
 
@@ -88,8 +53,8 @@ _DESC_PAYLOAD_LOCK = __import__("threading").Lock()
 
 
 def description_payloads(client, collection: str) -> dict[str, dict]:
-    """ID -> {Title, Author_Name, Year, Category} of every Description
-    point (scrolled once per process)."""
+    """Return ID -> {Title, Author_Name, Year,
+    Category} for every description (cached)."""
     global _DESC_PAYLOADS
     with _DESC_PAYLOAD_LOCK:
         if _DESC_PAYLOADS is None:
@@ -161,7 +126,7 @@ class VectorRetrieverAgent:
     ):
         import qdrant_client
 
-        # shared process-wide embedders (never private copies — OOM guard)
+        # shared embedders (one copy per process)
         from agents.llm import (
             get_dense_embedder,
             get_raw_dense_embedder,
@@ -186,14 +151,15 @@ class VectorRetrieverAgent:
         )
 
     # ------------------------------------------------------------------ #
-    # Layer 1 — dense file ranking (parallel with the graph retriever)
+    # Layer 1: dense file ranking
     # ------------------------------------------------------------------ #
     def layer1(self, sub_query: str, query_vec=None, top_k: int | None = None,
                decades: list[int] | None = None):
-        """Top-k files by exact cos(query, Description) over every file,
-        restricted to the S0 decade buckets when given (no file in the
-        window → ungated). Falls back to the Qdrant query when the
-        Description matrix is unavailable."""
+        """Top-k files by cos(query, description),
+        limited to the decade buckets if given.
+
+        Falls back to a Qdrant query if the description matrix is missing.
+        """
         if query_vec is None:
             query_vec = self.dense.embed_query(sub_query)
         k = top_k or self.layer1_k
@@ -254,7 +220,7 @@ class VectorRetrieverAgent:
         ]
 
     # ------------------------------------------------------------------ #
-    # Part C — magnitude-aware prior fusion over the candidate union
+    # Fusion of the Layer-1 hits and the graph files
     # ------------------------------------------------------------------ #
     def fuse(
         self,
@@ -264,11 +230,7 @@ class VectorRetrieverAgent:
         alpha: float | None = None,
         query_vec=None,
     ) -> tuple[dict[str, float], FusionInfo]:
-        """Part-C fusion over the union of the Layer-1 hits and the graph
-        files. With ``query_vec`` (the Layer-1 query vector) every union
-        file gets its true cosine and z(cos) is taken against the cosines
-        of ALL files for this query; without it, the legacy union z-score
-        with a 0 cosine for files outside the Layer-1 hits."""
+        """Fuse the Layer-1 hits and the graph files into one ranking."""
         lam = self.lambda_ if lambda_ is None else lambda_
         a = self.alpha if alpha is None else alpha
         if FUSION_METHOD == "rrf":
@@ -278,7 +240,7 @@ class VectorRetrieverAgent:
         ppr = {fp: s for fp, s in graph_file_scores.items() if s > 0}
         union = set(cos) | set(ppr)
 
-        # distribution-aware ε: one decade below smallest positive PPR
+        # epsilon = alpha * the smallest positive PPR score
         if ppr:
             eps = a * min(ppr.values())
         else:
@@ -303,10 +265,8 @@ class VectorRetrieverAgent:
         self, graph_file_scores: dict[str, float], layer1_hits: list[dict],
         lam: float, a: float,
     ) -> tuple[dict[str, float], FusionInfo]:
-        """Reciprocal-rank fusion of the Layer-1 ranking (exact, S0-gated)
-        and the graph lane's ranking (its Stage-5 picks by walk score —
-        every pick counts, whatever its walk mass): score(d) =
-        Σ_lane 1 / (k + rank_lane(d)), k = 60, equal lane weights."""
+        """Reciprocal rank fusion of the
+        Layer-1 and graph rankings (k = 60)."""
         l1 = [h["filepath"] for h in layer1_hits if h.get("filepath")]
         graph = [fp for fp, _ in sorted(graph_file_scores.items(),
                                         key=lambda kv: (-kv[1], kv[0]))]
@@ -320,9 +280,8 @@ class VectorRetrieverAgent:
 
     @staticmethod
     def _corpus_cos_z(union: set[str], query_vec) -> dict[str, float] | None:
-        """z(cos) of the union files against the cosine distribution of all
-        files (None when the query vector or the matrix is unavailable; a
-        file missing from the matrix gets the corpus mean, z = 0)."""
+        """z-score of each file's cosine against
+        all files (None if vectors are missing)."""
         if query_vec is None:
             return None
         try:
@@ -342,7 +301,7 @@ class VectorRetrieverAgent:
                 for fp in union}
 
     # ------------------------------------------------------------------ #
-    # Layer 2 — hybrid chunks restricted to the fused prior set
+    # Layer 2: hybrid chunk search inside the prior files
     # ------------------------------------------------------------------ #
     def layer2_chunks(
         self,
@@ -354,15 +313,10 @@ class VectorRetrieverAgent:
         metadata_filter: Filter | None = None,
         soft_boost: float = 0.35,
     ) -> list[ChunkHit]:
-        """Hybrid RRF (+ rerank) restricted to the doc-prior, plus a soft boost.
+        """Hybrid chunk search (RRF, optional rerank) inside the prior files.
 
-        The prior set is applied as a hard payload-ID filter (Level-2 spec:
-        only the prior files' chunks are searched — selecting those files is
-        the whole point of Layer 1), and the fused score re-enters as a soft
-        additive boost within that set. 2026-10-10: no recall fallback — a
-        filtered search that returns fewer than top_k hits returns just
-        those hits; the filter is never relaxed to the whole collection.
-        An empty prior (both lanes returned nothing) searches unfiltered.
+        Only chunks of the prior files are searched,
+        and the prior score adds a small boost.
         """
         if not prior_files:
             hits = self.layer2.retrieve(

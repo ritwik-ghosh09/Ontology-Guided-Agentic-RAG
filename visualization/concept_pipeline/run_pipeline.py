@@ -1,22 +1,8 @@
-"""Stage 16: staged orchestration with resume (``run_pipeline.py`` rewrite).
+"""Stage 16: run the pipeline stages in order, with resume.
 
-Runs the v2 pipeline stages in order, each caching its artifact under ``out/``
-and **resumable** (a stage is skipped when its artifact exists and is newer
-than all of its inputs):
-
-    embed-v2 → whiten → dedup → cluster(→gate) → label → translate
-    → nli-verify → merge → aggregate → candidates → arbitrate → consensus
-    → rearbitrate → temporal-veto → granger → dag → load
-
-Flags:
-  --skip-load        build all artifacts without touching Neo4j
-  --wipe             clear existing :MetaTheme nodes before loading
-  --llm-workers N    §9 concurrency (default 32 — FAU gateway capacity; the
-                     multi-provider fallback in fau-llm-api.py dissipates the
-                     load across OpenRouter/Zenmux/TokenRouter/NVIDIA when FAU
-                     errors under concurrency)
-  --stage NAME       run exactly one stage (inputs assumed present)
-  --force            ignore resume freshness and re-run every selected stage
+A stage is skipped when its outputs are newer than its inputs. Flags:
+--stage NAME runs one stage, --force re-runs, --skip-load skips Neo4j,
+--wipe clears the graph first, --llm-workers N sets the concurrency.
 """
 
 from __future__ import annotations
@@ -83,11 +69,8 @@ def _corpus_mtime() -> float:
 
 
 def _fresh(outputs: list[Path], input_mtimes: list[float]) -> bool:
-    """Resume rule: every output exists and is newer than every input.
-
-    Stages without file outputs (the Neo4j ``load`` stage) are never fresh —
-    they are idempotent side effects and must always run.
-    """
+    """True if every output exists and is newer than every
+    input (stages without file outputs are never fresh)."""
     if not outputs:
         return False
     out_times = []
@@ -100,9 +83,7 @@ def _fresh(outputs: list[Path], input_mtimes: list[float]) -> bool:
     return min(out_times) >= max(input_mtimes)
 
 
-# Top-level artifact keys that record the write event, not the content.
-# Excluded from content hashing so a deterministic re-run that only changes
-# the timestamp still counts as byte-stable (content-addressed resume).
+# keys that only record the write time, ignored in the content hash
 _VOLATILE_KEYS = {"generated_at", "rescored_at"}
 
 
@@ -122,15 +103,16 @@ def _content_hash(path: Path) -> str:
 
 
 def _embed_v2() -> None:
-    """Stage 1 as a subprocess (heavy model load stays out of this process;
-    the script has its own corpus-hash freshness check)."""
+    """Run Stage 1 as a subprocess (keeps
+    the heavy model out of this process)."""
     cmd = [sys.executable, str(REPO_ROOT / "visualization" / "description_embedder.py")]
     logger.info("$ %s", " ".join(cmd))
     subprocess.run(cmd, cwd=REPO_ROOT, check=True)
 
 
 def _translate_skip() -> bool:
-    """translate enriches labeled_concepts.json in place — resume by content."""
+    """translate updates labeled_concepts.json
+    in place, so resume by content."""
     import json
 
     if not _LABELED.exists():
@@ -188,9 +170,7 @@ def build_stages(args) -> list[Stage]:
               [_MERGED] + _V2_CACHE, [_NODES]),
         Stage("candidates", causal_edges.run_candidates,
               [_NODES] + _V2_CACHE, [_CANDIDATES]),
-        # v3.2: every consensus judge runs Stage 11 on its own (each
-        # resumes from its own checkpoint), then Stage 11c intersects them;
-        # v3.3: each slot's judge is chosen by health + throughput first
+        # each judge runs Stage 11 on its own, then Stage 11c intersects them
         Stage("arbitrate",
               lambda: [causal_edges.run_arbitration(
                            workers=args.llm_workers,
@@ -255,11 +235,8 @@ def main() -> None:
             logger.info("[%d/%d] %-14s skipped (artifact fresh)",
                         i, len(selected), stage.name)
             continue
-        # Snapshot outputs before the run: deterministic stages whose outputs
-        # are content-identical after a re-run (ignoring write-event fields
-        # like generated_at) keep their freshness without invalidating
-        # downstream artifacts. Their mtime is set to the newest input's
-        # ("as of" its inputs) so the whole chain stabilizes.
+        # hash the outputs before the run: if a stage
+        # writes the same content again, it stays fresh
         pre = {o: (o.stat().st_mtime, _content_hash(o))
                for o in stage.outputs if o.exists()}
         logger.info("[%d/%d] %-14s running", i, len(selected), stage.name)

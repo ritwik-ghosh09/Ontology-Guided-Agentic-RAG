@@ -1,33 +1,8 @@
-"""Stage C10 (v3.4, 2026-10-15): author-gate vocabulary (``filter_vocab.py``).
+"""Stage C10: vocabulary for the author filter.
 
-The Graph_Retriever's S0b author gate reads ``top_authors`` (the top-10
-authors of a node's member documents). A question naming a person therefore
-only reaches families with documents BY that person, never documents ABOUT
-him: a sermon of 1650 and a newspaper of 1850 that both discuss Luther are
-cut off by a "Luther" query, and so is any member document whose author is
-not among the node's ten most frequent ones (Evaluation.md §V6.14 — 27 of 45
-person-named v6 main questions lost a gold seed at this gate).
-
-This stage adds ``persons`` / ``person_counts`` to every node (parents and
-children), computed without any LLM from the corpus entity index of the v6
-dataset builder (``eval/_v6_corpus_index.json``; persons from
-``eval/gazetteer_v6.py`` plus the vetted corpus-author surnames): every author
-of a member document (the full list, not the top 10) plus every indexed person
-mentioned in a member document (a mention only counts in a document written
-after the person's 15th year), ordered by member-document count.
-
-The gate matches ``top_authors`` first and ``persons`` second
-(``_node_author_match`` in agents/graph_retriever_agent.py), so the alignment
-only widens it: every node that passed before still passes.
-
-The decade gate is left as is: it takes the union of every period a query
-names, so documents any number of years apart all pass when the question
-names their years (Evaluation.md §V6.14).
-
-    python -m visualization.concept_pipeline.filter_vocab [--dry-run]
-
-Input:  ``out/v3_nodes.json``, ``eval/_v6_corpus_index.json``
-Output: ``out/v3_nodes.json`` (properties added in place)
+Adds persons / person_counts to every node: the authors of its
+documents and the persons they mention, so a question about a
+person also finds documents about that person. No LLM is used.
 """
 
 from __future__ import annotations

@@ -6,10 +6,7 @@ def folderize_by_author(directory_path):
     # Set the target directory
     target_dir = Path(directory_path)
     
-    # Regex to match "author_title_year.txt"
-    # Group 1: Author (everything before the first underscore)
-    # Group 2: Title (everything between the underscores)
-    # Group 3: Year (4 digits before .txt)
+    # match "author_title_year.txt": author, title and 4-digit year
     pattern = re.compile(r"^([^_]+)_(.+)_(\d{4})\.txt$")
 
     # Iterate through all text files in the folder

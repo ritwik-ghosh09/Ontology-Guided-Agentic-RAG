@@ -1,38 +1,8 @@
-"""Stages 4-5: stratified clustering + baseline-relative coherence gate.
+"""Stages 4-5: clustering and the coherence gate.
 
-Stage 4 (clustering, on deduplicated representatives in whitened space):
-
-* **Primary:** kNN graph (k=30, cosine) -> shared-neighbor Jaccard (SNN) edge
-  weights -> Leiden (``RBConfigurationVertexPartition``) with a resolution
-  sweep 0.4-2.0 (8 steps), **extended geometrically (x1.6, cap 64) while
-  partitions are degenerate** (giant cluster >30% or <20 clusters) — the base
-  range alone yields 6 coarse clusters on this dense SNN graph.
-  Low-connectivity points (few/weak SNN edges) are excluded as noise.
-* **Secondary/fallback:** leaf-HDBSCAN on a 10-D UMAP reduction (the
-  UMAP-10D + leaf-HDBSCAN recipe), used automatically when Leiden degenerates
-  at every resolution of the extended sweep.
-* **Model selection by stability:** 5 bootstrap subsamples (80% of points,
-  fixed seeds) per candidate config; partitions are compared to the full-data
-  reference on the fixed SNN graph (adjusted Rand). The 0.85 gate is retained
-  but **falsified on this corpus (observed ceiling ~0.71)** — when no config
-  reaches it, the most stable *sane* config (>=2 clusters, noise <=0.40,
-  largest cluster <=30%) is selected instead. Noise ceiling 0.40. All
-  diagnostics are logged into the artifact.
-* **Stratification repair:** per-parent coverage report; **any** parent with
-  clustered coverage <65% gets its still-unassigned points re-clustered
-  separately (same procedure, smaller min sizes) and the resulting clusters
-  join the candidate pool. (The v2-plan dominance precondition never fired
-  for under-covered parents and was dropped; dominance stays as a diagnostic.)
-
-Stage 5 (coherence gate, same module): coherence = mean member cosine to the
-L2-normalized centroid in whitened space, computed with all dedup-expanded
-members. Bands are data-adaptive percentiles of the cluster coherence
-distribution: ``coh >= P40`` accept; ``P15 <= coh < P40`` recursive
-sub-clustering (max depth 2) then re-gate children; ``coh < P15`` drop to
-noise. Accepted clusters keep k=8 representatives with description snippets.
-
-Output: ``out/concepts.json`` (v2). Reads the v2 cache + dedup manifest +
-space baseline. No network, no LLM.
+Stage 4 clusters the deduplicated files in whitened space (kNN/SNN
+graph + Leiden, HDBSCAN as fallback). Stage 5 accepts, splits or
+drops clusters by their coherence compared to a baseline.
 """
 
 from __future__ import annotations
@@ -47,13 +17,13 @@ from .common import apply_whitening, load_cache, read_json, write_json
 
 logger = logging.getLogger("cluster_concepts")
 
-# --- kNN / SNN graph ------------------------------------------------------- #
+# --- kNN / SNN graph ---
 KNN_K = 30
 KNN_K_SMALL = 15           # repair / sub-cluster passes
 SNN_MIN_WEIGHT = 0.05      # edge weight counted toward connectivity degree
 MIN_SNN_DEGREE = 5         # fewer qualifying SNN edges -> noise
 
-# --- Leiden ---------------------------------------------------------------- #
+# --- Leiden ---
 RESOLUTIONS = [round(r, 3) for r in np.linspace(0.4, 2.0, 8)]
 RESOLUTION_EXTEND_FACTOR = 1.6
 RESOLUTION_MAX = 64.0
@@ -62,10 +32,10 @@ GIANT_CLUSTER_SHARE = 0.30
 LEIDEN_SEED = 42
 MIN_CLUSTER_SIZE = 5       # communities smaller than this -> unassigned
 MIN_CLUSTER_SIZE_SMALL = 3
-# Subset passes (splits/repairs): wider relative range, smaller connectivity.
+# subset passes for splits and repairs: wider range, less connectivity
 SUBSET_RESOLUTIONS = [0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
 
-# --- HDBSCAN fallback (UMAP-10D + leaf-HDBSCAN recipe) --------------------- #
+# --- HDBSCAN fallback (UMAP 10D + leaf HDBSCAN) ---
 UMAP_N_COMPONENTS = 10
 UMAP_N_NEIGHBORS = 30
 UMAP_MIN_DIST = 0.0
@@ -74,19 +44,19 @@ RANDOM_STATE = 42
 MIN_CLUSTER_SIZES = (15, 20, 25, 30)
 MIN_SAMPLES = (5, 10, 15)
 
-# --- model selection -------------------------------------------------------- #
+# --- model selection ---
 N_BOOTSTRAPS = 5
 BOOTSTRAP_FRACTION = 0.80
 STABILITY_ARI_MIN = 0.85
 NOISE_CEILING = 0.40
 
-# --- coherence gate (Stage 5) ----------------------------------------------- #
+# --- coherence gate (Stage 5) ---
 REPRESENTATIVES_K = 8
 GATE_ACCEPT_PCT = 40
 GATE_SPLIT_PCT = 15
 MAX_SPLIT_DEPTH = 2
 
-# --- stratification repair --------------------------------------------------- #
+# --- stratification repair ---
 PARENT_DOMINANCE = 0.60
 PARENT_COVERAGE_MIN = 0.65
 MAX_REPAIR_ROUNDS = 2
@@ -105,11 +75,7 @@ def _knn_neighbors(x: np.ndarray, k: int) -> np.ndarray:
 
 
 def _snn_graph(x: np.ndarray, k: int):
-    """Shared-neighbor Jaccard graph. Returns (src, dst, weights, degree).
-
-    Neighbor sets include the point itself, so every kNN edge carries at
-    least one shared neighbor. Degree counts edges with weight >= SNN_MIN_WEIGHT.
-    """
+    """Shared-neighbor Jaccard graph; returns (src, dst, weights, degree)."""
     n = len(x)
     nbrs = _knn_neighbors(x, k)
     sets = [set(row.tolist()) | {i} for i, row in enumerate(nbrs)]
@@ -233,12 +199,7 @@ def cluster_hdbscan(reduced: np.ndarray, mcs: int, ms: int) -> tuple[np.ndarray,
 # --------------------------------------------------------------------------- #
 def _ref_bootstrap_ari(g_full, labels_full: np.ndarray, resolution: float,
                        seed: int = RANDOM_STATE) -> float:
-    """Mean ARI of 5 bootstrap subsample partitions vs the full-data reference.
-
-    The SNN graph is fitted once on the full data (like whitening); each
-    bootstrap partitions the induced subgraph of an 80% point sample and is
-    compared to the reference partition restricted to the same sample.
-    """
+    """Mean ARI of 5 bootstrap samples against the full-data partition."""
     from sklearn.metrics import adjusted_rand_score
 
     n = g_full.vcount()
@@ -302,14 +263,10 @@ def _sane(diag: dict) -> bool:
 
 
 def select_clustering(x: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Adaptive Leiden sweep with stability selection; HDBSCAN fallback.
+    """Leiden sweep with stability selection, HDBSCAN as fallback.
 
-    Amendments (data-driven, see Enhanced-Ontology.md Stage 4):
-    - the base 0.4-2.0 sweep is extended geometrically while partitions are
-      degenerate (giant cluster > 30% or fewer than 20 clusters);
-    - stability is reference-vs-subsample ARI on the fixed SNN graph; the
-      0.85 gate is retained, but when no config reaches it (observed ceiling
-      on this corpus ~0.71), the *most stable sane* config is selected.
+    The sweep is extended while the partitions are
+    degenerate (a giant cluster or too few clusters).
     """
     import igraph as ig
 
@@ -366,11 +323,8 @@ def select_clustering(x: np.ndarray) -> tuple[np.ndarray, dict]:
 
 
 def _hdbscan_fallback(x: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Leaf-HDBSCAN sweep on a single UMAP reduction.
-
-    Bootstraps subsample the *reduced* matrix (UMAP fitted once) — documented
-    approximation so the fallback stays CPU-affordable.
-    """
+    """Leaf-HDBSCAN sweep on one UMAP reduction
+    (bootstraps use the reduced matrix)."""
     reduced = _umap_reduce(x)
     grid = []
     for mcs in MIN_CLUSTER_SIZES:
@@ -424,7 +378,7 @@ def _coherence_stats(vecs: np.ndarray) -> dict:
 
 
 def _subset_leiden(x: np.ndarray, res_scale: float = 1.0) -> np.ndarray:
-    """Small-subset Leiden pass for splits/repairs (no bootstrap; smaller k/min)."""
+    """Small Leiden pass for splits and repairs (no bootstrap)."""
     best_labels, best_q = None, None
     for res in SUBSET_RESOLUTIONS:
         labels, diag = cluster_leiden(x, res * res_scale, k=KNN_K_SMALL,
@@ -442,7 +396,8 @@ def _subset_leiden(x: np.ndarray, res_scale: float = 1.0) -> np.ndarray:
 
 def _gate(clusters: list[dict], emb_all: np.ndarray, rows: list[dict],
           bands: tuple[float, float], depth: int = 0) -> list[dict]:
-    """Apply accept / split / drop bands; recurse on splits up to MAX_SPLIT_DEPTH."""
+    """Apply the accept / split / drop bands; split
+    clusters are checked again up to MAX_SPLIT_DEPTH."""
     accepted: list[dict] = []
     for cl in clusters:
         idx = np.asarray(cl["member_indices"])
@@ -535,7 +490,7 @@ def run(variant: str = "description_v2") -> list[dict]:
     logger.info("Selected %s config: %s", selection["method"],
                 {k: v for k, v in selection["selected"].items() if k != "grid"})
 
-    # Expand membership: duplicate members inherit their representative's cluster.
+    # duplicates join the cluster of their representative
     clusters: dict[int, list[int]] = {}
     for ri, lab in enumerate(rep_labels):
         if lab < 0:
@@ -545,7 +500,7 @@ def run(variant: str = "description_v2") -> list[dict]:
     cluster_list = [{"member_indices": v} for _, v in sorted(clusters.items())]
     logger.info("Dedup-expanded clusters: %d (before coherence gate)", len(cluster_list))
 
-    # Coherence bands from the cluster coherence distribution (Stage 5).
+    # coherence bands from the cluster coherence distribution (Stage 5)
     cohs = []
     for cl in cluster_list:
         vecs = emb_all[np.asarray(cl["member_indices"])]
@@ -580,11 +535,8 @@ def run(variant: str = "description_v2") -> list[dict]:
         for p, cov in coverage.items():
             if cov >= PARENT_COVERAGE_MIN:
                 continue
-            # Amended trigger: low coverage alone suffices. The original
-            # dominance precondition (>60% cluster share) never fired for
-            # parents whose points simply never formed dominant clusters —
-            # which are exactly the parents needing repair. Dominance is
-            # still recorded as a diagnostic below.
+            # low coverage alone triggers the
+            # repair (dominance is only recorded)
             dominant_swallow = any(c["dominant_parent"] == p
                                    and c["dominant_parent_share"] > PARENT_DOMINANCE
                                    for c in finalized_tmp)

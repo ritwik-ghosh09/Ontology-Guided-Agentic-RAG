@@ -1,29 +1,8 @@
 """Question-aligned ontology gold for the v6 sets (Ontology v3.3).
 
-The v6 builder took ``gold_seed_concepts`` / ``gold_child_concepts`` from the
-gold files' own cluster membership (main: ``Onto.ontology_gold``;
-diagnostic: the slot's ontology path, drawn from the same membership).
-Every corpus file sits in exactly one v3.3 parent (and at most one child),
-a whole-document label. Where that label does not describe what a hop asks
-about (e.g. Treitschke's *Deutsche Geschichte* under comparative-biology,
-the Gartenlaube under horticulture), the gold concept is replaced by the
-v3.3 concept a reader of the question would look in. Rule per evidence hop:
-
-- keep the file's own parent (and child) when it fits the hop's topic;
-- else take the v3.3 parent / child whose definition matches the hop;
-- a child the hop does not clearly fit is left out (parent only);
-  diagnostic Easy items stay parent-only, as built.
-
-Claude-judged (claude-opus-5-5, 2026-10-19). The file-membership gold is
-kept in ``gold_*_concepts_membership`` (what the hard Layer-2 prior filter
-can reach); ``gold_files_outside_seeds`` lists gold files no gold seed
-contains. Derived fields are recomputed against v3.3 exactly as the builder
-computes them: ``gold_evidence_relations`` (HAS_SUBTHEME + v3.3 links
-between seeds), ``ontology_path_kind``, ``decade_filter_survives``,
-``author_filter_survives``. ``gold_files`` / ``gold_chunk_ids`` are checked
-against the per-hop decomposition.
-
-    .venv/bin/python eval/align_main_v6_concepts.py
+The builder took the gold concepts from the gold
+files' cluster membership. This script replaces them,
+item by item, with the concepts that fit the question.
 """
 
 from __future__ import annotations
@@ -45,8 +24,8 @@ NODES_JSON = ONTO_DIR / "v3_nodes.json"              # v3.3, as generate_dataset
 CAUSAL_JSON = ONTO_DIR / "v3_4/causal_edges.json"    # v3.3 links (18)
 SETS = ("main", "diagnostic")
 
-# id -> (seeds, children), one entry per hop in decomposition order;
-# items not listed keep their built gold (it fits the question).
+# id -> (seeds, children), one entry per hop;
+# items not listed keep their built gold
 ALIGNED: dict[str, tuple[list[str], list[str]]] = {
     # ---------------------------------------------------------------- main
     # hop 2 (1743 critique of Hans Sachs' verse) is German poetics
@@ -154,8 +133,8 @@ ALIGNED: dict[str, tuple[list[str], list[str]]] = {
         ["political-newspaper", "life-narrative"],
         ["political-newspaper__1_democratic-political-newspaper",
          "life-narrative__1_experiential-autobiography"]),
-    # Herbart on students, Fichte, Wartburgfest: university affairs;
-    # Treitschke on Prussian measures: German Confederation politics
+    # Herbart, Fichte, Wartburgfest: university affairs;
+    # Treitschke: German Confederation politics
     "main-U-21320e18": (
         ["education-and-governance", "state-affairs-compilation"],
         ["education-and-governance__0_university-governance-and-pedagogy",
@@ -197,8 +176,8 @@ def _load_onto():
 
 
 def _relations(seeds, children, by_id, links):
-    """HAS_SUBTHEME per gold child, then the links between gold seeds — the
-    builder's order (main: per file; diagnostic: the slot path)."""
+    """HAS_SUBTHEME per gold child, then the links
+    between the gold seeds (in the builder's order)."""
     rels = []
     for c in children:
         p = by_id[c]["parent_concept"]
@@ -290,7 +269,7 @@ def align(set_: str, onto) -> list[str]:
         new["decade_filter_survives"], new["author_filter_survives"] = \
             _survives(snap, r, seeds, children)
         if r["id"] not in ALIGNED:
-            # built gold kept: the recomputation must reproduce the builder
+            # kept gold must match what the builder computes
             drift = {k: (r[k], v) for k, v in new.items()
                      if k != "gold_evidence_relations" and r[k] != v}
             if set(r["gold_evidence_relations"].split("|")) != set(

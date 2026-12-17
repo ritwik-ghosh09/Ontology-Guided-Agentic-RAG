@@ -1,39 +1,8 @@
-"""
-Full ingestion pipeline: parse markdown → jina-v3 dense + BM42 sparse → Qdrant.
+"""Ingestion pipeline: parse the markdown files, embed them with
+jina-v3 (dense) and BM42 (sparse), and upload them to Qdrant.
 
-Implements Ingestion-and-Retrieval.md §A.3 for the three Cloud collections:
-
-1. ``descriptions``      — one point per file: jina-v3 (retrieval.passage)
-                            embedding of the ``## Description`` text.
-2. ``chunks``            — one point per chunk: jina-v3 embedding of the
-                            ``chunk_summary`` (the raw ``Text_Chunk`` rides in
-                            the payload, never embedded) + BM42 sparse vector
-                            of the chunk_summary.
-3. ``metatheme_concepts`` — one point per :MetaTheme node (243: 66 parents +
-                            177 children): jina-v3 embedding of
-                            concept+definition+alternatives+concept_de+
-                            alternatives_de. Payload: concept_id, granularity,
-                            parent_concept, theme_color, theme_color_group.
-
-Design invariants (Part E):
-- ``payload.ID`` = repo-root-relative filepath == the ontology cache
-  ``filepath`` == Neo4j ``member_filepaths`` entries (byte-identical join key).
-- Point ids are uuid5 over stable id-strings (idempotent re-ingests, aligned
-  with the ontology's ``member_point_ids``).
-- Dense vectors computed LOCALLY (jinaai/jina-embeddings-v3 via
-  SentenceTransformer, task-split passage/query) — same model + dim as the
-  ontology cache; BM42 sparse computed locally via FastEmbed. Set
-  ``JINA_EMBED_USE_API=1`` to switch dense to the hosted Jina API.
-
-Throughput: N_DATA_WORKERS parallel embed+upsert workers (each owns its own
-model instances and Qdrant client); resumable via a JSON checkpoint.
-
-Usage:
-    python ingestion/run_ingestion.py --stage all      # descriptions+concepts+chunks
-    python ingestion/run_ingestion.py --stage descriptions
-    python ingestion/run_ingestion.py --stage concepts
-    python ingestion/run_ingestion.py --stage chunks [--workers 8]
-    python ingestion/run_ingestion.py --stage verify
+Collections: descriptions (one point per file), chunks (one point
+per chunk summary) and metatheme_concepts (ontology concepts).
 """
 
 from __future__ import annotations
@@ -59,24 +28,24 @@ load_dotenv(REPO_ROOT / ".env")
 logger = logging.getLogger("ingestion")
 
 CORPUS_DIR = REPO_ROOT / "dta_corpus"
-# resume state + caches; INGEST_CHECKPOINT_DIR moves them out of the source
-# tree (the Docker l2-index service keeps them on its state volume)
+# resume state and caches; INGEST_CHECKPOINT_DIR
+# moves them out of the source tree
 CHECKPOINT_DIR = Path(os.getenv("INGEST_CHECKPOINT_DIR")
                       or REPO_ROOT / "ingestion" / "checkpoints")
 V3_NODES_JSON = REPO_ROOT / "visualization" / "concept_pipeline" / "out" / "v3_nodes.json"
 
-WORKER_TORCH_THREADS = 2   # per-worker CPU budget (8 workers × 2 = 16 cores)
+WORKER_TORCH_THREADS = 2   # CPU threads per worker (8 workers x 2 = 16 cores)
 CHUNK_TARGET_PER_BATCH = 1200   # pack docs until ~this many chunks per batch
 
 _HDR_RE = re.compile(r"^##\s+([A-Za-z_]+):\s*(.*)$")
 _TITLE_RE = re.compile(r"^#\s+Title:\s*(.*)$")
-# "### #12 Summary": the chunk index that
-# data-processing/number_chunk_headings.py prepends; not part of the summary
+# chunk number prefix "#12 " added by
+# number_chunk_headings.py, not part of the summary
 CHUNK_NO_RE = re.compile(r"^#\d+\s+")
 
 
 # --------------------------------------------------------------------------- #
-# Markdown parsing (header metadata + Description + chunk pairs)
+# Markdown parsing: header, description and chunks
 # --------------------------------------------------------------------------- #
 @dataclass
 class Chunk:
@@ -212,7 +181,7 @@ def _get_uploader():
 
 
 def ingest_descriptions(batch_size: int = 256, limit: int | None = None) -> int:
-    """Stage 1: embed each Description → upsert to ``descriptions``."""
+    """Stage 1: embed each description and upload it to descriptions."""
     from ingestion.qdrant_uploader import QdrantUploader
     from retrieval.embeddings import DenseEmbedder
 
@@ -249,7 +218,8 @@ def ingest_descriptions(batch_size: int = 256, limit: int | None = None) -> int:
 
 
 def ingest_concepts() -> int:
-    """Stage 3: embed concept texts → upsert to ``metatheme_concepts``."""
+    """Stage 3: embed the concept texts
+    and upload them to metatheme_concepts."""
     from ingestion.qdrant_uploader import QdrantUploader, point_id_for
     from qdrant_client.models import PointStruct
     from retrieval.embeddings import DenseEmbedder
@@ -298,12 +268,9 @@ def ingest_concepts() -> int:
 
 
 def _chunk_worker_main(queue, result_queue, worker_id: int):
-    """Chunk-stage worker process: embed summaries (dense+BM42), upsert batches.
+    """Worker process for the chunk stage: embed summaries and upload batches.
 
-    Thread-budgeted: each worker pins torch/OMP to ``WORKER_TORCH_THREADS``
-    (2 by default) so 8 workers × 2 threads = 16 threads on 16 cores — no
-    oversubscription thrash (unbounded workers each spawn num_cores torch
-    threads otherwise).
+    Each worker limits torch to WORKER_TORCH_THREADS threads.
     """
     os.environ.setdefault("OMP_NUM_THREADS", str(WORKER_TORCH_THREADS))
     os.environ.setdefault("MKL_NUM_THREADS", str(WORKER_TORCH_THREADS))
@@ -361,12 +328,9 @@ def ingest_chunks(
     batch_docs: int = 24,
     limit: int | None = None,
 ) -> None:
-    """Stage 2: embed chunk summaries (dense+BM42) → upsert to ``chunks``.
+    """Stage 2: embed the chunk summaries and upload them to chunks.
 
-    Multiprocess: N workers each own a local jina-v3 + BM42 + Qdrant client,
-    each thread-budgeted to WORKER_TORCH_THREADS. Batches are packed by
-    chunk count (~CHUNK_TARGET_PER_BATCH) so every worker round-trip is
-    ~2-3 min of embedding. Progress is checkpointed every 100 batches.
+    Runs several worker processes and saves a checkpoint every 100 batches.
     """
     import multiprocessing as mp
 
@@ -396,7 +360,7 @@ def ingest_chunks(
         tmp.write_text(json.dumps(sorted(done)))
         tmp.replace(ckpt_file)
 
-    # Pre-count chunks per file to pack batches by chunk count (cache on disk).
+    # count the chunks per file first to pack the batches (cached on disk)
     import re as _re
 
     counts_file = CHECKPOINT_DIR / "chunk_counts.json"

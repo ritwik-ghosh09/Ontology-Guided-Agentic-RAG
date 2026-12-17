@@ -1,39 +1,9 @@
 #!/usr/bin/env python3
-"""
-Categorize DTA corpus markdown files using the FAU inference API
-(fau-llm-api.py), extract topic keywords, and segregate the files into
-category-named sub-directories.
+"""Sort the corpus markdown files into categories with the FAU LLM API.
 
-The corpus (Belletristik, Gebrauchsliteratur, Wissenschaft or Zeitung) is
-inferred from the ``--dir`` path, so each run automatically uses
-domain-appropriate classification prompts (see ``CORPUS_PROMPTS`` /
-``resolve_corpus``).
-
-For every ``.md`` file under the chosen ``dta_corpus/<Corpus>/`` directory:
-  1. Read the ``# Title:``, ``## Year:`` and ``## Description:`` fields and, in a
-     single structured LLM call, assign the most suitable German genre category
-     (within the corpus's domain, based on the core theme of the title and
-     description) AND extract topic-based keywords that give a deeper insight
-     into the sub-topics the work covers.
-  2. Insert a ``## Category: <category>`` line followed by a
-     ``## Topics: kw1, kw2, …`` line (comma-delimited) immediately after the
-     ``## Year:`` line of the markdown file (``## Category`` directly precedes
-     ``## Topics``).
-  3. De-duplicate the collected category names (near-duplicates merged to the
-     more generic term) and MOVE every file into
-     ``dta_corpus/<Corpus>/<category>/`` (the paired source ``.txt`` travels
-     with its markdown).
-
-The per-file classification calls are issued concurrently (default 250 in
-flight), so a whole corpus is classified in a single parallel wave. A
-``--probe-concurrency N`` mode fires N simultaneous trivial calls against the
-FAU API to verify a given concurrency level before a full run.
-
-Usage:
-    python categorize_corpus.py --probe-concurrency 250
-    python categorize_corpus.py --dir dta_corpus/Belletristik --dry-run
-    python categorize_corpus.py --dir dta_corpus/Wissenschaft --limit 3
-    python categorize_corpus.py --dir dta_corpus/Zeitung --resume
+Each file gets a category and topic keywords, written into its header, and is
+then moved into a folder named after its category. The corpus (Belletristik,
+Gebrauchsliteratur, Wissenschaft or Zeitung) is taken from the --dir path.
 """
 
 from __future__ import annotations
@@ -55,18 +25,16 @@ from pydantic import BaseModel
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-#: Primary LLM used for every inference call in this script.
+# main LLM model for every call
 MODEL = "gpt-oss-120b"
-#: Ordered fallback models, tried in this order whenever the primary model
-#: returns no response (times out) or errors. See ``call_llm_with_fallback``.
+# fallback models, tried in order if the main model times out or fails
 FALLBACK_MODELS = [
     "RedHatAI/gemma-4-31B-it-FP8-block",
     "GaleneAI/Magistral-Small-2509-FP8-Dynamic",
 ]
-#: Per-request timeout (seconds). A model that produces no response within this
-#: window is treated as failed so the next model in the chain is tried.
+# timeout per request (s); after it the next model is tried
 REQUEST_TIMEOUT = 100.0
-#: Number of per-file classification calls issued concurrently.
+# number of parallel classification calls
 DEFAULT_CONCURRENCY = 250
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -97,7 +65,7 @@ logger = logging.getLogger("categorize_corpus")
 
 
 # ---------------------------------------------------------------------------
-# FAU API loader (module filename has dashes -> load explicitly)
+# load the FAU API module (its file name has dashes)
 # ---------------------------------------------------------------------------
 def load_fau_api():
     """Import FauLlmApi from the dash-named fau-llm-api.py module."""
@@ -138,7 +106,7 @@ def setup_logging(verbose: bool) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Structured response model for the combined classification call
+# response model for the classification call
 # ---------------------------------------------------------------------------
 class Classification(BaseModel):
     """One structured classification result for a single markdown file."""
@@ -150,11 +118,8 @@ class Classification(BaseModel):
 # LLM call with automatic model fallback
 # ---------------------------------------------------------------------------
 def model_chain() -> list[str]:
-    """Return the effective model chain: primary :data:`MODEL` then fallbacks.
-
-    Duplicates are removed while preserving order, so overriding ``--model``
-    with a name already present in :data:`FALLBACK_MODELS` does not try it twice.
-    """
+    """Return the model chain: MODEL first,
+    then the fallbacks (no duplicates)."""
     chain: list[str] = []
     for name in (MODEL, *FALLBACK_MODELS):
         if name and name not in chain:
@@ -164,11 +129,10 @@ def model_chain() -> list[str]:
 
 def call_llm_with_fallback(api, *, system_prompt: str, user_prompt: str,
                            temperature: float = 0.1, response_model=None):
-    """Call the FAU API, trying each model in :func:`model_chain` in order.
+    """Call the FAU API with each model of model_chain() in order.
 
-    The first model to return a response within :data:`REQUEST_TIMEOUT` wins.
-    A model that times out or raises is logged and the next model is tried.
-    Re-raises the final exception only if every model in the chain fails.
+    The first model that answers in time wins.
+    Raises the last error if all of them fail.
     """
     last_exc: Exception | None = None
     for model in model_chain():
@@ -194,14 +158,14 @@ def call_llm_with_fallback(api, *, system_prompt: str, user_prompt: str,
 # Text / markdown helpers
 # ---------------------------------------------------------------------------
 def strip_think_tags(text: str) -> str:
-    """Remove <think>…</think> reasoning blocks some models emit."""
+    """Remove the <think> reasoning blocks some models write."""
     return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
 
 
 def extract_single_word(text: str) -> str:
     """Return the first contiguous German word from *text*, lowercased."""
     text = strip_think_tags(text)
-    # Take only the last line (the actual answer after any stray reasoning)
+    # take only the last line (the answer after any reasoning)
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     if lines:
         text = lines[-1]
@@ -221,17 +185,8 @@ def _field_after_prefix(lines: list[str], prefix: str) -> str:
 
 
 def parse_markdown_fields(md_text: str) -> tuple[str, str, str]:
-    """Extract ``(title, year, description)`` from a corpus markdown file.
-
-    The corpus markdown header looks like::
-
-        # Title: …
-        ## Author_Name: …
-        ## Year: …
-        ## Description: …
-
-    Any missing field yields an empty string.
-    """
+    """Get (title, year, description) from a
+    corpus markdown file ("" for missing fields)."""
     lines = md_text.split("\n")
     title = _field_after_prefix(lines, "# Title:")
     year = _field_after_prefix(lines, "## Year:")
@@ -249,7 +204,7 @@ def read_text(path: Path) -> str:
 
 
 def _atomic_write(path: Path, content: str) -> None:
-    """Write *content* to *path* atomically (write to a temp file, then rename)."""
+    """Write the file atomically (temp file, then rename)."""
     tmp = path.parent / (path.name + ".tmp")
     tmp.write_text(content, encoding="utf-8")
     tmp.replace(path)
@@ -259,12 +214,7 @@ def _atomic_write(path: Path, content: str) -> None:
 # File enumeration / checkpoint persistence
 # ---------------------------------------------------------------------------
 def enumerate_md_files(target_dir: Path) -> list[Path]:
-    """Return sorted ``.md`` paths under *target_dir* (searched recursively).
-
-    The recursive walk also finds files already moved into category
-    sub-directories by a previous run, which keeps ``--resume`` and repeated
-    invocations idempotent.
-    """
+    """Return the sorted .md paths under target_dir (recursive)."""
     return sorted(
         p for p in target_dir.rglob("*.md")
         if p.name not in ARTIFACT_BASENAMES
@@ -285,12 +235,9 @@ def _save_partial(records: dict, target_dir: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Phase 1 — per-file classification (one structured FAU call per file)
+# Phase 1: classify each file (one structured call per file)
 # ---------------------------------------------------------------------------
-# Per-corpus classification prompts. The active bundle is chosen from the --dir
-# path (see resolve_corpus / apply_corpus), so a run over dta_corpus/<Corpus>/
-# automatically uses domain-appropriate wording for both the system persona and
-# the per-file user prompt.
+# classification prompts per corpus, picked from the --dir path
 CORPUS_PROMPTS: dict[str, dict[str, str]] = {
     "Belletristik": {
         "system": (
@@ -371,26 +318,19 @@ CORPUS_PROMPTS: dict[str, dict[str, str]] = {
     },
 }
 
-#: Fallback corpus used when --dir does not match any known corpus name.
+# fallback corpus if --dir matches no known corpus
 DEFAULT_CORPUS = "Gebrauchsliteratur"
 
-#: Active corpus. Set by apply_corpus() from the --dir path before any
-#: classification call is issued; defaults to DEFAULT_CORPUS.
+# active corpus, set by apply_corpus()
 ACTIVE_CORPUS = DEFAULT_CORPUS
 
-#: Active system persona. Reassigned by apply_corpus(); referenced by name at
-#: call time in classify_markdown / resolve_against_existing /
-#: consolidate_categories, so updating this global switches all three.
+# active system prompt, set by apply_corpus()
 GERMAN_EXPERT_SYSTEM = CORPUS_PROMPTS[DEFAULT_CORPUS]["system"]
 
 
 def resolve_corpus(target_dir: Path) -> str:
-    """Return the corpus name for *target_dir* by matching a path component.
-
-    Matches case-insensitively against the known corpus names anywhere in the
-    resolved path (so ``dta_corpus/Belletristik/roman`` still resolves to
-    ``Belletristik``). Falls back to :data:`DEFAULT_CORPUS` when nothing matches.
-    """
+    """Return the corpus name for target_dir from
+    its path (DEFAULT_CORPUS if none matches)."""
     parts_lower = {part.lower() for part in target_dir.parts}
     for name in CORPUS_PROMPTS:
         if name.lower() in parts_lower:
@@ -438,10 +378,9 @@ def build_classification_prompt(title: str, year: str, description: str,
 
 def classify_markdown(api, title: str, year: str, description: str,
                       existing_categories: list[str]) -> Classification:
-    """Return a :class:`Classification` for one work via a single FAU call.
+    """Classify one work with one FAU call.
 
-    Retries up to three times on transport or parse failure before falling back
-    to an ``unkategorisiert`` result with no topics.
+    Retries 3 times, then falls back to "unkategorisiert" with no topics.
     """
     prompt = build_classification_prompt(title, year, description, existing_categories)
     for attempt in range(3):
@@ -468,12 +407,10 @@ def classify_markdown(api, title: str, year: str, description: str,
 def classify_all(api, md_files: list[Path], target_dir: Path,
                  existing_snapshot: list[str], concurrency: int,
                  resume_records: dict) -> dict:
-    """Classify every file in *md_files* concurrently.
+    """Classify all files in parallel.
 
-    Returns ``{basename: {"category": str, "topics": list[str]}}``. Files already
-    present in *resume_records* are not re-classified. *existing_snapshot* is a
-    static, read-only hint of categories seen on a previous run; it does not grow
-    during the parallel wave (de-duplication happens afterwards).
+    Returns {basename: {"category": str, "topics":
+    list[str]}}. Files in resume_records are skipped.
     """
     records: dict = dict(resume_records)
     pending = [p for p in md_files if p.name not in records]
@@ -519,15 +456,14 @@ def classify_all(api, md_files: list[Path], target_dir: Path,
 
 
 # ---------------------------------------------------------------------------
-# Phase 1b — post-hoc category de-duplication (runs after the parallel wave)
+# Phase 1b: merge near-duplicate categories (after the parallel wave)
 # ---------------------------------------------------------------------------
 def resolve_against_existing(api, candidate: str, existing: list[str]) -> str:
-    """Merge *candidate* with an existing category if they are near-duplicates.
+    """Merge a candidate category with an
+    existing one if they are near duplicates.
 
-    If the candidate is already in the existing set it is returned immediately.
-    Otherwise, the LLM judges semantic similarity: if the candidate is too close
-    to an existing category, the more generic name is returned. Only truly
-    distinct candidates are accepted as new categories.
+    The LLM decides; only clearly different
+    names are accepted as new categories.
     """
     if not existing or candidate in existing:
         return candidate
@@ -563,12 +499,7 @@ def resolve_against_existing(api, candidate: str, existing: list[str]) -> str:
 
 
 def dedup_categories(api, records: dict, existing_snapshot: list[str]) -> None:
-    """Canonicalise near-duplicate proposed categories in place.
-
-    Applies :func:`resolve_against_existing` once per UNIQUE proposed category
-    (not per file), accumulating the accepted categories exactly as the original
-    inline logic did — only now after the parallel classification wave.
-    """
+    """Merge near-duplicate categories in place, once per unique category."""
     existing = sorted(set(existing_snapshot))
     remap: dict[str, str] = {}
     for cat in sorted({r["category"] for r in records.values()}):
@@ -637,22 +568,20 @@ def consolidate_categories(api, records: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Phase 2 — write ## Category and ## Topics into each markdown
+# Phase 2: write ## Category and ## Topics into each markdown file
 # ---------------------------------------------------------------------------
 def write_header_fields_for_file(path: Path, category: str, topics: list[str],
                                  dry_run: bool) -> str:
-    """Insert ``## Category:`` and ``## Topics:`` after ``## Year:``.
+    """Insert ## Category: and ## Topics:
+    after ## Year: (skipped if they exist).
 
-    ``## Category:`` is placed immediately before ``## Topics:``. Idempotent: a
-    field already present in the file is not inserted again. Returns one of
-    ``"inserted"``, ``"skipped"``, ``"empty"``, ``"dry-run"`` or ``"error"``.
+    Returns "inserted", "skipped", "empty", "dry-run" or "error".
     """
     md_text = read_text(path)
     if not md_text:
         return "error"
 
-    # ``split("\n")`` is the exact inverse of ``"\n".join(...)`` for these files,
-    # so the rewrite preserves every byte except the inserted lines.
+    # split("\n") keeps every byte except the inserted lines
     lines = md_text.split("\n")
     has_category = any(line.startswith("## Category:") for line in lines)
     has_topics = any(line.startswith("## Topics:") for line in lines)
@@ -665,8 +594,7 @@ def write_header_fields_for_file(path: Path, category: str, topics: list[str],
         logger.warning("[skip] no '## Year:' header: %s", path.name)
         return "error"
 
-    # Only add the fields that are missing, keeping ## Category directly before
-    # ## Topics.
+    # only add the missing fields, with ## Category right before ## Topics
     new_lines: list[str] = []
     if not has_category and category:
         new_lines.append(f"## Category: {category}")
@@ -680,9 +608,7 @@ def write_header_fields_for_file(path: Path, category: str, topics: list[str],
             logger.info("[dry-run] %s  +%s", path.name, line)
         return "dry-run"
 
-    # Anchor the insertion so the order is always ## Year / ## Category /
-    # ## Topics: before an existing ## Topics line when present, else after an
-    # existing ## Category line, else immediately after ## Year.
+    # insert before ## Topics, else after ## Category, else after ## Year
     topics_idx = next((i for i, line in enumerate(lines)
                        if line.startswith("## Topics:")), None)
     category_idx = next((i for i, line in enumerate(lines)
@@ -699,7 +625,8 @@ def write_header_fields_for_file(path: Path, category: str, topics: list[str],
 
 
 def write_header_fields(records: dict, current_paths: dict, dry_run: bool) -> None:
-    """Write ``## Category:`` and ``## Topics:`` into every classified markdown."""
+    """Write ## Category: and ## Topics:
+    into every classified markdown file."""
     counts: dict[str, int] = {}
     for basename in sorted(records):
         path = current_paths.get(basename)
@@ -713,14 +640,13 @@ def write_header_fields(records: dict, current_paths: dict, dry_run: bool) -> No
 
 
 # ---------------------------------------------------------------------------
-# Phase 3 — segregate (move) files into category sub-directories
+# Phase 3: move the files into category folders
 # ---------------------------------------------------------------------------
 def segregate_files(records: dict, current_paths: dict, base_dir: Path,
                     dry_run: bool) -> dict[str, str]:
-    """Move each markdown (and its paired ``.txt``) into ``base_dir/<category>/``.
+    """Move each markdown file (and its .txt) into base_dir/<category>/.
 
-    Returns a move log (``{new_relpath: old_relpath}``) for rollback. Files that
-    are already in the right place, missing, or would collide are skipped.
+    Returns a move log {new_relpath: old_relpath} for rollback.
     """
     move_log: dict[str, str] = {}
     moved = 0
@@ -736,7 +662,7 @@ def segregate_files(records: dict, current_paths: dict, base_dir: Path,
         if cur_md.resolve() == new_md.resolve():
             continue  # already in place
 
-        # The markdown always moves; its paired source .txt travels with it.
+        # the markdown file moves together with its .txt source
         pairs = [cur_md]
         txt = cur_md.with_suffix(".txt")
         if txt.is_file():
@@ -951,7 +877,7 @@ def main():
     if not target_dir.is_dir():
         sys.exit(f"ERROR: {target_dir} is not a directory.")
 
-    # Pick domain-appropriate classification prompts from the corpus in --dir.
+    # pick the classification prompts for the corpus in --dir
     corpus = resolve_corpus(target_dir)
     apply_corpus(corpus)
     logger.info("Corpus '%s' detected from --dir; using %s-specific "
@@ -968,7 +894,7 @@ def main():
     resume_records = load_partial(target_dir) if args.resume else {}
     existing_snapshot = sorted({r["category"] for r in resume_records.values()})
 
-    # Phase 1: parallel classification (one structured call per file).
+    # Phase 1: classify in parallel (one call per file)
     logger.info("=" * 60)
     logger.info("PHASE 1 — Classification (category + topics)")
     logger.info("=" * 60)
@@ -977,7 +903,7 @@ def main():
     # Keep only the files in scope for this run (respect --limit).
     records = {name: records[name] for name in current_paths if name in records}
 
-    # Phase 1b: post-hoc de-duplication (logic unchanged, run after the wave).
+    # Phase 1b: merge near-duplicate categories
     logger.info("=" * 60)
     logger.info("PHASE 1b — Category De-duplication")
     logger.info("=" * 60)
@@ -998,14 +924,13 @@ def main():
             logger.info("Aborted before file modifications. Partial mapping saved.")
             return
 
-    # Phase 2: write ## Category and ## Topics into each markdown (at its
-    # current location).
+    # Phase 2: write ## Category and ## Topics into each markdown file
     logger.info("=" * 60)
     logger.info("PHASE 2 — Writing ## Category and ## Topics")
     logger.info("=" * 60)
     write_header_fields(records, current_paths, args.dry_run)
 
-    # Phase 3: segregate (move) files into <category>/ sub-directories.
+    # Phase 3: move the files into <category>/ folders
     logger.info("=" * 60)
     logger.info("PHASE 3 — Segregating files into category sub-directories")
     logger.info("=" * 60)

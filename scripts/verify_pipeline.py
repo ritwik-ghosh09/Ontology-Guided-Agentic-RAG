@@ -1,17 +1,7 @@
-"""Part F verification — Ingestion-and-Retrieval.md manual checks, scripted.
+"""Checks for the retrieval pipeline: Qdrant collections, the
+Neo4j graph, the graph walk, the filters, Tier 2 and more.
 
-Run:  python scripts/verify_pipeline.py
-Checks Qdrant collections/counts/indexes, Neo4j v3 graph shape, the join-key
-convention (payload.ID == cache filepath == member_filepaths), and a
-deterministic PPR smoke walk (both weighting regimes per B.5/F.2), plus the
-v3.3 (2026-10-09) query-driven weights, the local reranker and the batched
-Tier-2 scoring, and (2026-10-10) the per-child Stage-5 file selection and
-the hard Layer-2 prior filter. v4 (2026-10-18): the default verifies the
-Ontology_v4 instance (v4.3: Claude-judged links + RELATES_TO), the graph
-retrieval reads; ``ONTOLOGY_GRAPH=v3`` verifies DTA-Corpus against the
-frozen v3.3 link set. ``ONTOLOGY_GRAPH=v2`` (2026-10-25, Enhanced-Ontology.md
-§14) verifies the flat ablation arm: the local out/v2 snapshot through the
-live walk and agent code, with no Neo4j checks.
+Run: python scripts/verify_pipeline.py
 """
 
 from __future__ import annotations
@@ -37,17 +27,14 @@ def check(name: str, ok: bool, detail: str = ""):
     print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f" — {detail}" if detail else ""))
 
 
-# v4 (2026-10-18, Ontology_v4.md §11): by default the separate Aura instance
-# "Ontology_v4" (NEO4J_URI2) is verified, the graph retrieval reads;
-# ONTOLOGY_GRAPH=v3 verifies DTA-Corpus (NEO4J_URI), whose links are the v3.3
-# set frozen in out/v3_4/.
+# v4 (default) checks the Ontology_v4 Neo4j instance
+# (NEO4J_URI2); v3 checks DTA-Corpus (NEO4J_URI)
 ONTOLOGY_GRAPH = os.getenv("ONTOLOGY_GRAPH", "v4").lower()
 PIPE_OUT = REPO_ROOT / "visualization/concept_pipeline/out"
 LINKS_ARTIFACT = {"v4": PIPE_OUT / "causal_edges.json",
                   "v2": PIPE_OUT / "v2/causal_edges.json"}.get(
                       ONTOLOGY_GRAPH, PIPE_OUT / "v3_4/causal_edges.json")
-# v4.2: the Ontology_v4 nodes = v3.4 nodes + the children of the 7 formerly
-# childless parents (complete_children.py)
+# v4 nodes = v3.4 nodes + the children of the 7 parents that had none
 V4_NODES_ARTIFACT = PIPE_OUT / "v4_nodes.json"
 
 
@@ -108,9 +95,8 @@ def verify_qdrant():
         "qdrant:chunks INT8 quantized",
         ch.config.quantization_config is not None,
     )
-    # metatheme_concepts: heterogeneous ``dense`` + homogeneous German
-    # ``dense_de`` on every point, ``definition_de`` on every node that has
-    # an English definition (242/243)
+    # metatheme_concepts: dense and dense_de on every point,
+    # definition_de on every node with an English definition
     mt = c.get_collection("metatheme_concepts")
     check(
         "qdrant:metatheme_concepts dense+dense_de",
@@ -180,10 +166,8 @@ def verify_neo4j():
             == len(causal_art),
             str(rel_map),
         )
-        # v3.3 (2026-10-09): no presentation-order rule any more (the score
-        # is the judges' alone; support_ab/support_ba stay as audit fields).
-        # Two-judge consensus: every link was gated by BOTH chosen judges,
-        # each at agreement >= the gate
+        # every link was accepted by both judges
+        # (agreement >= gate); no order rule
         from visualization.concept_pipeline import causal_edges as ce
         gate = ce.AGREEMENT_GATE
         judges = [ce.judge_tag(m) for m in ce.consensus_judges()]
@@ -197,7 +181,7 @@ def verify_neo4j():
         check(f"neo4j:every causal edge gated by both judges "
               f"({' + '.join(judges)}, each ≥ {gate})",
               not_consensus == 0, f"{not_consensus} not agreed")
-        # 2026-10-04: decade-timeline properties on every causal link
+        # decade timeline properties on every causal link
         no_timeline = s.run(
             "MATCH ()-[r]->() WHERE r.agreement_score IS NOT NULL "
             "AND NOT (r.shared_decades IS NOT NULL "
@@ -225,7 +209,7 @@ def verify_neo4j():
             "RETURN count(r) AS n"
         ).single()["n"]
         check("neo4j:no vetoed edges loaded", vetoed == 0)
-        # child membership ⊆ parent
+        # child members must be a subset of the parent's
         bad_subset = s.run(
             "MATCH (p:MetaTheme)-[:HAS_SUBTHEME]->(c:MetaTheme) "
             "WHERE NOT ALL(f IN c.member_filepaths WHERE f IN p.member_filepaths) "
@@ -242,9 +226,8 @@ def verify_neo4j():
 
 
 def _verify_neo4j_v4(drv, db):
-    """Ontology_v4 instance (Ontology_v4.md §11): nodes = out/v4_nodes.json
-    (v3.4 nodes + the v4.2 children), links = out/causal_edges.json
-    (Claude-judged causal + parent-only RELATES_TO)."""
+    """Check the Ontology_v4 instance against
+    out/v4_nodes.json and out/causal_edges.json."""
     from visualization.concept_pipeline import complete_children as cc
     from visualization.concept_pipeline import parent_links as pl
 
@@ -280,9 +263,8 @@ def _verify_neo4j_v4(drv, db):
         check("v4:RELATES_TO joins parents only",
               one("MATCH (a)-[:RELATES_TO]-(b) WHERE a.granularity = 'child' "
                   "OR b.granularity = 'child' RETURN count(*)") == 0)
-        # v4.1: every link points from the earlier to the later parent
-        # (timeline median of the decade histogram), RELATES_TO included,
-        # one link per pair, and the kept RELATES_TO pass the strict gates
+        # every link points from the earlier to
+        # the later parent, one link per pair
         nodes = {n["concept_id"]: n for n in art
                  if n.get("granularity") != "child"}
         graph_links = s.run(
@@ -313,8 +295,7 @@ def _verify_neo4j_v4(drv, db):
                   "r.judged_by IS NULL OR r.rationale IS NULL OR "
                   "r.review_verdict IS NULL OR r.basis IS NULL OR "
                   "r.hdbscan_runs IS NULL) RETURN count(r)") == 0)
-        # v4.3: agreement_score graded by the evidence inside the band of
-        # Claude's tier: band low + (high − low) · strength_evidence
+        # agreement_score = band low + (high - low) * strength_evidence
         scored = s.run(
             "MATCH ()-[r]->() WHERE type(r) <> 'HAS_SUBTHEME' RETURN "
             "r.agreement_score AS a, r.edge_strength AS tier, "
@@ -364,7 +345,7 @@ def _verify_neo4j_v4(drv, db):
         check("v4:definition_de on every node with a definition",
               one("MATCH (m:MetaTheme) WHERE m.definition <> '' AND "
                   "m.definition_de IS NULL RETURN count(m)") == 0)
-        # v4.2 (Ontology_v4.md §17): no parent without a sub-theme
+        # every parent has at least one sub-theme
         check("v4.2:every parent has a HAS_SUBTHEME child",
               one("MATCH (p:MetaTheme) WHERE p.granularity IS NULL AND NOT "
                   "(p)-[:HAS_SUBTHEME]->() RETURN count(p)") == 0)
@@ -392,8 +373,7 @@ def _verify_neo4j_v4(drv, db):
                   for x in new),
               f"{len(new)} new, statuses "
               f"{dict(Counter(x['status'] for x in new))}")
-    # v4.1: all links are timeline-directed, so the whole link graph (causal
-    # and RELATES_TO) must be acyclic; a v4.0 artifact checks causal only
+    # all links point forward in time, so the link graph must have no cycles
     timeline = all(e.get("timeline_directed") for e in links)
     adj: dict[str, set[str]] = {}
     for e in links:
@@ -458,8 +438,8 @@ def verify_join_key():
 
 
 def verify_ppr():
-    """Local PPR walk (B.5): both weighting regimes, and the hierarchy
-    weights must actually change the result."""
+    """Local PPR walk: both weighting modes, and
+    the hierarchy weights must change the result."""
     from agents.graph_walk import GraphStore, GraphWalker
 
     store = GraphStore()
@@ -474,9 +454,8 @@ def verify_ppr():
         f"method={w1.method}, {len(w1.node_mass)} nodes, "
         f"files={len(w1.file_scores)}",
     )
-    # regime 2: cosine hierarchy weights + analytic reflection boost —
-    # a parent with BOTH causal out-edges and >= 2 children, so the
-    # sibling split and the causal/children balance are both exercised
+    # mode 2: cosine child weights + reflection boost, on
+    # a parent with causal links and at least 2 children
     parent = next(
         p for p in snap.parents
         if len(snap.children_of.get(p, [])) >= 2 and snap.causal_out.get(p)
@@ -491,13 +470,11 @@ def verify_ppr():
         w2.node_mass.get(c, 0) > 0 for c in list(child_cos)[:2]
     )
     check("ppr:non-degenerate (cosine weights + γ boost)", boosted_ok)
-    # the walk must actually USE the hierarchy weights: same seed, with vs
-    # without child cosines → different child masses, ordered by cosine
+    # the walk must use the child weights: with vs
+    # without child cosines gives different child masses
     from agents.graph_walk import DAMPING, HIERARCHY_WEIGHT_MODE
 
-    # the v3.3 formulas below hold for causal + hierarchy edges; v4
-    # RELATES_TO (2-cycles) is switched off here and checked in
-    # verify_relates_to
+    # RELATES_TO is turned off here (checked in verify_relates_to)
     off = {"related_mode": "off"}
     with_w = walker.ppr([parent], child_cos, **off)
     without_w = walker.ppr([parent], {}, **off)
@@ -525,8 +502,7 @@ def verify_ppr():
 
     causal = snap.causal_out[parent]
     n = len(kids)
-    # pre-v3.3 walk (share + sibling_relative) = the GDS PageRank formula:
-    # d·(1−d)·w_c / Σ out-weights, the children keeping their neutral total
+    # old walk (share + sibling_relative) = the GDS PageRank formula
     old_w = walker.ppr([parent], child_cos, causal_mode="share",
                        hierarchy_mode="sibling_relative", **off)
     old_wo = walker.ppr([parent], {}, causal_mode="share",
@@ -545,9 +521,8 @@ def verify_ppr():
         abs(old_w.get(kids[0], 0) - expect) < 1e-12,
         f"got={old_w.get(kids[0], 0):.6g} expected={expect:.6g}",
     )
-    # v3.3 default: raw child weights + agreement-scaled damping. One hop:
-    # child = d·(1−d)·w_c / W ; causal target = d·(1−d)·agreement·unit / W,
-    # W = Σ child weights + Σ causal units
+    # default walk, one hop: child = d(1-d)w_c / W and
+    # causal target = d(1-d) * agreement * unit / W
     if HIERARCHY_WEIGHT_MODE == "raw" and CAUSAL_WEIGHT_MODE == "damping":
         W = sum(child_cos.values()) + CAUSAL_EDGE_UNIT * len(causal)
         exp_child = DAMPING * (1 - DAMPING) * child_cos[kids[0]] / W
@@ -576,7 +551,7 @@ def verify_ppr():
             or agree >= 1.0,
             f"agreement {agree}",
         )
-    # the walk is local — nothing may be written to the stored graph
+    # the walk is local, nothing may be written to the stored graph
     drv, _db = _neo4j_session_args()
     with drv.session(database=_db) as s:
         residue = s.run(
@@ -588,12 +563,7 @@ def verify_ppr():
 
 
 def verify_stage5():
-    """Stage-5 Reflector file selection (B.5, 2026-10-10): reader, the
-    per-child shortlist, one call per kept child over that shortlist (each
-    file with its walk score + probe hits since 2026-10-18), at most 6
-    picks (2 until 2026-10-18) that become the lane's files, per-child
-    fallback —
-    offline (stub Reflector / LLM)."""
+    """Stage 5 file selection, offline with a stub Reflector."""
     import threading
     from types import SimpleNamespace
 
@@ -602,7 +572,7 @@ def verify_stage5():
     )
     from agents.reflector_agent import FILE_SELECT_MAX, ReflectorAgent
 
-    # 1) the Description reader extracts the corpus Definition section
+    # 1) the description reader
     sample = next(
         (REPO_ROOT / "dta_corpus").rglob("*.md")
     )
@@ -614,7 +584,7 @@ def verify_stage5():
         f"{rel}: {desc[:60]}…",
     )
 
-    # 2) shortlist: top 5 by walk score + top 5 OTHER files by probe hits
+    # 2) shortlist: top 5 by walk score + top 5 other files by probe hits
     fps = [f"_v/f{k}.md" for k in range(14)]
     fs = {fp: 0.01 * (14 - k) for k, fp in enumerate(fps)}   # f0 best
     hits = {"_v/f1.md": 9, "_v/f13.md": 1, "_v/f12.md": 2, "_v/f11.md": 3,
@@ -631,9 +601,8 @@ def verify_stage5():
           == fps[:3],
           str(short))
 
-    # 3) one Reflector call per kept child over its shortlist, path order,
-    #    with walk score + probe hits; picks kept (≤ 6), the rest dropped,
-    #    failed child → its 6 best-walk-score shortlisted files
+    # 3) one Reflector call per kept child; picks are kept (at
+    # most 6), a failed child falls back to its 6 best files
     calls, lock = [], threading.Lock()
 
     class _Ref:
@@ -641,7 +610,7 @@ def verify_stage5():
             with lock:
                 calls.append((child["concept"], files))
             if child["concept"] == "C3":
-                return None                      # failed call → fallback
+                return None                      # failed call -> fallback
             return [{"filepath": files[-1]["filepath"], "reason": "r",
                      "rank": 1},
                     {"filepath": files[0]["filepath"], "reason": "r",
@@ -695,8 +664,8 @@ def verify_stage5():
               {k: sel[k] for k in fs2} | {"_v/b.md": sel["_v/b.md"]}, fs2)
           == ["_v/c.md", "_v/a.md", "_v/d.md"])
 
-    # 4) the Reflector call: numbered list, picks mapped by number,
-    #    out-of-range / duplicate numbers ignored, capped at 2
+    # 4) the Reflector call: picks mapped by number,
+    # bad or duplicate numbers ignored, capped at 2
     seen = []
 
     class _Stub:
@@ -726,8 +695,8 @@ def verify_stage5():
           and seen[0][1].count("Walk score:") == 4,
           seen[0][1][:200])
 
-    # 5) probe pins (PROBE_PIN_TOP, 2026-11-09): the probe's top chunks'
-    #    gated sub-themes in probe-rank order, and their files
+    # 5) probe pins: the sub-themes of the probe's top
+    # chunks, in probe rank order, and their files
     psnap = SimpleNamespace(file_to_nodes={
         "_v/p1.md": ["k1", "parent"], "_v/p2.md": ["k2"],
         "_v/p3.md": ["k9"], "_v/p4.md": ["k4"]})
@@ -738,8 +707,8 @@ def verify_stage5():
     check("stage5:probe pins = gated sub-themes + files of the top-3 chunks",
           pins == ["k2", "k1"] and pin_files == {"_v/p1.md", "_v/p2.md"},
           f"{pins} {sorted(pin_files)}")
-    # a pinned member file joins the shortlist and is picked after the
-    # Reflector's picks, also when the Reflector picks nothing
+    # a pinned file joins the shortlist and
+    # is picked after the Reflector's picks
     calls.clear()
 
     class _RefNone:
@@ -762,9 +731,8 @@ def verify_stage5():
 
 
 def verify_prior_filter():
-    """Layer 2 searches only the prior files (2026-10-10): no relaxation
-    when the filtered search returns < top_k hits; the C-RAG retry keeps
-    the prior — stub Layer2Retriever, no network."""
+    """Layer 2 only searches the prior files,
+    with no relaxation (stub, no network)."""
     import inspect
 
     from agents.orchestrator import AgenticPipeline
@@ -799,13 +767,13 @@ def verify_prior_filter():
 
 
 def verify_decade_filter():
-    """Step-0 deterministic decade filter (B.4): extraction, intersect
-    semantics, mass zeroing — fully offline (regex only, no LLM)."""
+    """Decade filter: extraction, intersection
+    and mass zeroing (offline, no LLM)."""
     from agents.graph_retriever_agent import (
         GraphRetrieverAgent, _decades_intersect, extract_decades,
     )
 
-    # 1) explicit year → decade bucket; "um ±5" widens into neighbors
+    # 1) a year gives its decade; "um" widens it by +/- 5 years
     r = extract_decades("Zensur für die politische Presse um 1848")
     check(
         "decades:explicit year → bucket 1840 (+neighbors for 'um')",
@@ -813,10 +781,10 @@ def verify_decade_filter():
         and r["source"] == "explicit_years",
         str(r),
     )
-    # 2) no explicit period → no filter (recall-safe)
+    # 2) no period -> no filter
     r_none = extract_decades("Welche Rolle spielte die Zensur für die Presse?")
     check("decades:no period → None (no filtering)", r_none is None)
-    # 3) named period (Vormärz) → decade range
+    # 3) named period (Vormaerz) -> decade range
     r_per = extract_decades("Zensur im Vormärz")
     check(
         "decades:period word → decade range",
@@ -831,8 +799,7 @@ def verify_decade_filter():
         r_dec is not None and r_dec["decades"] == [1840]
         and r_dec["source"] == "decade_suffix",
     )
-    # 4b) ranges, open ranges, centuries, unions (2026-10-11): the whole
-    #     period is read, never just the decade of one year
+    # 4b) ranges, open ranges, centuries and unions: the whole period is read
     from agents.graph_retriever_agent import (
         AFTER_YEAR_WINDOW, CORPUS_FIRST_YEAR,
     )
@@ -918,16 +885,14 @@ def verify_decade_filter():
 
 
 def verify_author_filter():
-    """Author filter (additional Tier-1 filter, 2026-09-05): matching
-    semantics, recall-safety, mass zeroing — fully offline (no LLM; the
-    NAME EXTRACTION itself is the orchestrator's sole authority and is
-    exercised only in live mode)."""
+    """Author filter: matching, recall safety
+    and mass zeroing (offline, no LLM)."""
     from agents.graph_retriever_agent import (
         GraphRetrieverAgent, _author_matches, _name_core,
     )
 
-    # 1) last-name core extraction (umlauts fold; first names fall back
-    #    to the longest token; short cores are unusable)
+    # 1) last-name core (umlauts folded, short
+    # names fall back to the longest token)
     check(
         "authors:name core = longest token, umlaut-folded",
         _name_core("Heinrich Heine") == "heine"
@@ -941,9 +906,8 @@ def verify_author_filter():
             ("Heinrich Heine", "Seume", "Hölderlin", "Friedrich Schiller", "Tom")
         ),
     )
-    # 2) matching semantics: prefix-tolerant token matching absorbs
-    #    prefixes, historic orthography and spelling variants; empty
-    #    top_authors stays recall-safe
+    # 2) prefix matching handles prefixes, old spellings
+    # and variants; empty top_authors still match
     check(
         "authors:top_authors token match (prefix/orthography-safe)",
         _author_matches(
@@ -958,16 +922,14 @@ def verify_author_filter():
         and not _author_matches(["Theodor Körner"], ["Heine"])
         and not _author_matches(["Goethe"], ["Herder"]),
     )
-    # 3) recall safety: no names → everything matches; no authorship →
-    #    everything matches (sparse metadata must not drop nodes)
+    # 3) no names or no author data -> everything matches
     check(
         "authors:recall-safe on empty filter and empty top_authors",
         _author_matches(["Anyone"], [])
         and _author_matches(None, ["Heine"])
         and _author_matches([], ["Heine"]),
     )
-    # 4) post-walk mass zeroing mirrors the decade gate (children match at
-    #    node level; parents family-aware through their children)
+    # 4) mass zeroing after the walk, like the decade filter
     class _Snap:
         nodes = {
             "a": {"top_authors": ["Heinrich Heine", "Goethe"]},
@@ -978,7 +940,7 @@ def verify_author_filter():
             "p": {"granularity": "parent", "top_authors": ["Sonstwer"]},
             "b2": {"granularity": "child", "parent_concept": "p",
                    "top_authors": ["Heinrich Heine"]},
-            # a PARENT family without the author → zeroed
+            # a parent family without the author gets zeroed
             "q": {"granularity": "parent", "top_authors": ["Friedrich Schiller"]},
         }
 
@@ -992,9 +954,7 @@ def verify_author_filter():
         and zeroed == 2,
         str(masses),
     )
-    # 4b) ontology v3.4 `persons` (Stage C10): a node also matches on the
-    #     authors and mentioned persons of its member documents; it only
-    #     widens the gate (top_authors still decides first)
+    # 4b) persons: a node also matches on the persons of its documents
     from agents.graph_retriever_agent import _node_author_match
 
     check(
@@ -1027,8 +987,7 @@ def verify_author_filter():
         masses == {"a": 0.5, "b": 0.0} and zeroed == 1,
         str(masses),
     )
-    # 4c) 2026-11-09: only names some node matches POSITIVELY filter — an
-    #     unknown name would pass only the author-less families
+    # 4c) only names that some node matches are used as filters
     from agents.graph_retriever_agent import _positive_author_names
 
     class _SnapPos:
@@ -1047,9 +1006,8 @@ def verify_author_filter():
         and _positive_author_names(_SnapPos, ["Ranke", "Tom"]) == ["Ranke"]
         and _author_matches([], ["Guieysse"]),   # the wildcard it guards
     )
-    # 5) orchestrator pass-through: QueryDecomposition carries person_names
-    #    and the deterministic fallback NEVER extracts names (LLM-only
-    #    extraction, user directive 2026-09-05)
+    # 5) QueryDecomposition carries person_names,
+    # the fallback never extracts names
     from agents.orchestrator import AgenticPipeline, QueryDecomposition
 
     pipe = AgenticPipeline(use_llm_orchestration=False)
@@ -1064,9 +1022,8 @@ def verify_author_filter():
 
 
 def verify_source_todos():
-    """Per-source TODOs (ORCH_SOURCE_TODOS, 2026-11-09): the switch adds the
-    works / accounts rule and the per-source schema; off, the prompt keeps
-    its former wording — offline (stub LLM)."""
+    """Per-source TODOs switch: the prompt rule and
+    schema change only when it is on (stub LLM)."""
     from agents.orchestrator import (
         AgenticPipeline, QueryDecomposition, SourceDecomposition,
     )
@@ -1102,10 +1059,8 @@ def verify_source_todos():
 
 
 def verify_todo_dependencies():
-    """TODO dependencies (ORCH_TODO_DEPENDENCIES, 2026-11-09): the
-    decomposition records which TODO needs another TODO's answer first;
-    the reasoning context marks the dependent sub-question and the system
-    prompt says to answer the needed one first — offline (stub LLM)."""
+    """TODO dependencies are recorded and
+    shown in the reasoning context (stub LLM)."""
     from types import SimpleNamespace
 
     from agents.orchestrator import (
@@ -1181,8 +1136,8 @@ def verify_todo_dependencies():
 
 
 def verify_l2_root_fixes():
-    """Layer-2 root fixes (2026-11-09): summary lane, contextual index and
-    the MaxSim length correction — offline (stub Qdrant client)."""
+    """Layer-2 fixes: summary lane, contextual index
+    and MaxSim length correction (stub Qdrant)."""
     from types import SimpleNamespace as NS
 
     import retrieval.layer2_retriever as l2
@@ -1247,16 +1202,15 @@ def verify_l2_root_fixes():
 
 
 def verify_lever_fixes():
-    """Deterministic checks for the 2026-09-12 retrieval levers (Fix 1-3):
-    fair L2 selection, probe children injection, low-confidence seed trim.
-    All offline (no LLM, no Qdrant) — pure logic checks."""
+    """Offline checks for fair L2 selection, probe
+    children and the low-confidence seed trim."""
     # ---------- Fix 1: round-robin _best_chunks ---------- #
     from agents.orchestrator import AgenticPipeline
 
     def chunk(fid, ci, q, s):
         return {"id": fid, "chunk_index": ci, "quality": q, "score": s}
 
-    # single-TODO query: fair select == legacy behavior (sorted, cut 20)
+    # one TODO: fair select gives the same result as before
     tr1 = {"chunks": [chunk("a", i, 5 - i, 1.0 - i * 0.01) for i in range(3)]}
     legacy = AgenticPipeline._best_chunks([tr1], fair_select=False)
     fair = AgenticPipeline._best_chunks([tr1], fair_select=True)
@@ -1281,7 +1235,7 @@ def verify_lever_fixes():
         len(legacy2) == 14 and len({c["id"] for c in legacy2}) == 2,
         f"legacy n={len(legacy2)}",
     )
-    # flood case: 20+20 chunks, fair keeps both; small TODO's chunks present
+    # flood case: 20 + 20 chunks, both TODOs keep chunks
     b1 = {"chunks": [chunk("f1", i, 5, 0.9) for i in range(20)]}
     b2 = {"chunks": [chunk("f2", i, 4, 0.8) for i in range(20)]}
     fair3 = AgenticPipeline._best_chunks([b1, b2], fair_select=True)
@@ -1302,7 +1256,7 @@ def verify_lever_fixes():
         f"n={len(faird)}",
     )
 
-    # ---------- Fix 3: consensus trim / consensus order ---------- #
+    # ---------- consensus trim / consensus order ----------
     from agents.reflector_agent import ReflectorAgent
 
     order = ReflectorAgent._consensus_order(
@@ -1346,8 +1300,7 @@ def verify_lever_fixes():
         f"trimmed2={trimmed2}",
     )
 
-    # ---------- reflection pool: 8 by mass + 5 by probe (5 + 3 until ------ #
-    # ---------- 2026-11-04), up to 13 > the child-reflection cap of 9 ---- #
+    # ---------- reflection pool: 8 by mass + 5 by probe ----------
     from types import SimpleNamespace as _NS
 
     from agents.graph_retriever_agent import GraphRetrieverAgent as _GRA
@@ -1376,8 +1329,7 @@ def verify_lever_fixes():
         all(abs(c["mass"] - 0.65) < 1e-9 for c in pool[8:]),
         str([round(c["mass"], 3) for c in pool]),
     )
-    # 2026-10-18 (user directive): every entry carries its TRUE walk mass
-    # and its probe hits — a walked child its hits too — for the prompt
+    # every entry has its real walk mass and its probe hits
     check(
         "pool: every child carries its true walk mass and its probe hits",
         [c["walk_mass"] for c in pool] == [masses.get(c["concept_id"], 0.0)
@@ -1398,7 +1350,7 @@ def verify_lever_fixes():
         str(ss),
     )
 
-    # ---------- Reflector prompts carry definitions, not bare ids ---------- #
+    # ---------- Reflector prompts show definitions, not bare ids ----------
     from types import SimpleNamespace
 
     captured: list[str] = []
@@ -1448,8 +1400,7 @@ def verify_lever_fixes():
         and "DEF-C1" in captured[1] and "Press Censorship" in captured[1],
         captured[1][:200] if len(captured) > 1 else "no prompt",
     )
-    # 2026-10-18 (user directive): walk mass + probe hits shown for every
-    # child; still listed by concept_id
+    # walk mass and probe hits are shown for every child
     seen_cr: list[tuple[str, str]] = []
     refl.llm = SimpleNamespace(
         structured=lambda m, system, user, schema, **kw:
@@ -1529,8 +1480,8 @@ def verify_lever_fixes():
 
 
 def verify_causal_steering():
-    """Intent-directed walk, causal-intent cues and the Generator's
-    uncitable link hint (2026-10-04)."""
+    """Causal walk direction, causal cue
+    words and the Generator's link hint."""
     from agents.graph_walk import GraphStore, GraphWalker
     from agents.orchestrator import AgenticPipeline, causal_direction
 
@@ -1558,13 +1509,12 @@ def verify_causal_steering():
             incoming.setdefault(tgt, []).append((src, rel))
 
     def reached(seed, direction):
-        # causal steering alone: v4 RELATES_TO switched off (it is walked
-        # under none / effects and checked in verify_relates_to)
+        # causal steering only: RELATES_TO off (checked in verify_relates_to)
         m = walker.ppr([seed], direction=direction, related_mode="off")
         return {p for p in m if p in parents and p != seed}
 
-    # a theme with incoming links: forwards it cannot reach its causes,
-    # backwards it reaches every one of them
+    # a theme with incoming links: forward it cannot
+    # reach its causes, backward it reaches all of them
     x = max(incoming, key=lambda t: len(incoming[t]))
     causes = {s for s, _ in incoming[x]}
     fwd, back = reached(x, "none"), reached(x, "causes")
@@ -1585,7 +1535,7 @@ def verify_causal_steering():
           walker.ppr(seeds) == walker.ppr(seeds, direction="none")
           == walker.ppr(seeds, direction="effects"))
 
-    # trajectory records only links the walk crossed, in the asked way
+    # the trajectory only has the links the walk crossed
     traj = walker._trajectory(snap, [x], walker.ppr([x], direction="causes"),
                               direction="causes")
     crossed = [e for e in traj if e["rel"] != "HAS_SUBTHEME"]
@@ -1623,10 +1573,10 @@ def verify_causal_steering():
 
 
 def verify_agreement_dissipation():
-    """v4.3: a parental link passes d × agreement_score of its share of the
-    source's out-weight and dissipates the rest — the mass reaching the
-    target over that link scales exactly with the score (one RELATES_TO and
-    one causal link, each the target's only way in from the seed)."""
+    """A link passes d * agreement_score of its share and loses the rest.
+
+    The mass that reaches the target scales with the score.
+    """
     from dataclasses import replace
 
     from agents import graph_walk as gw
@@ -1679,9 +1629,8 @@ def verify_agreement_dissipation():
               "(target mass ∝ agreement_score)",
               m1 > 0 and abs(m / m1 - w) < 1e-9,
               f"{p} -> {r}: {m:.4g} / {m1:.4g} = {m / m1:.4f} vs a = {w:.4f}")
-    # v4.3 §18.6: dissipate is the default; redistribute hands the unused
-    # (1 − agreement) share to the sending seed's own children (in proportion
-    # to their weights) and leaves every link's transmission unchanged
+    # dissipate is the default; redistribute gives
+    # the unused share to the seed's children
     check("dissipation:LINK_LOSS_MODE default is dissipate",
           gw.LINK_LOSS_MODE == "dissipate", gw.LINK_LOSS_MODE)
     w0 = walker_for(snap)
@@ -1708,10 +1657,9 @@ def verify_agreement_dissipation():
 
 
 def verify_relates_to():
-    """v4 RELATES_TO in the walk (Ontology_v4.md §9, §16): walked under
-    none / effects only, along its direction (earlier -> later parent,
-    v4.1), weighted by the target's query relevance, recorded in the
-    trajectory, not part of the causal hint."""
+    """RELATES_TO in the walk: only for none/effects, along
+    its direction, weighted by the target's relevance, in
+    the trajectory but not in the causal hint."""
     from agents import graph_walk as gw
     from agents.orchestrator import AgenticPipeline
     from agents.reasoning_context import REL_DE
@@ -1723,7 +1671,7 @@ def verify_relates_to():
               ONTOLOGY_GRAPH != "v4")
         return
     walker = gw.GraphWalker(store)
-    # a parent whose related neighbour is not causally linked to it
+    # a parent whose related neighbor has no causal link to it
     causal_nb = {p: {t for t, *_ in snap.causal_out.get(p, [])}
                  | {s for s, outs in snap.causal_out.items()
                     for t, *_ in outs if t == p} for p in snap.parents}
@@ -1754,7 +1702,7 @@ def verify_relates_to():
     check("relates_to:propagation converges (finite masses, Σ ≤ 1 per seed)",
           all(v == v and v < float("inf") for v in m_none.values())
           and total <= 1.0 + 1e-9, f"Σ={total:.4f}")
-    # query mode: the link's weight is the target parent's relevance
+    # query mode: the link weight is the target parent's relevance
     ends = set(snap.related) | {t for links in snap.related.values()
                                 for t, *_ in links}
     rel = {q: 0.1 + 0.01 * i for i, q in enumerate(sorted(ends))}
@@ -1771,8 +1719,7 @@ def verify_relates_to():
     fw = {fp: 0.3 for fp in snap.node_to_files.get(r, [])}
     check("relates_to:parent relevance = mean of top-3 member-file cosines",
           abs(gw.parent_file_relevance(snap, fw).get(r, 0) - 0.3) < 1e-12)
-    # 2026-10-18: the batched graph phase (the chat pipeline's path) weighs
-    # RELATES_TO by the target's query relevance as well, not by the unit
+    # the batched graph phase also weights RELATES_TO by the target's relevance
     from types import SimpleNamespace
 
     from agents.graph_retriever_agent import GraphRetrieverAgent
@@ -1809,9 +1756,11 @@ def verify_relates_to():
 
 
 def verify_query_weights():
-    """v3.3 (2026-10-09): child relevance = mean of the top-3 member-file
-    query cosines; file score = (mass rule) × cos(q, f). Offline: synthetic
-    deterministic cosines over the live snapshot — no Qdrant needed."""
+    """Child relevance = mean of the top-3 file
+    cosines; file score = mass * cos(q, f).
+
+    Offline with fake cosines.
+    """
     import hashlib
 
     from agents.graph_walk import (CHILD_RELEVANCE_TOPK, GraphStore,
@@ -1847,8 +1796,8 @@ def verify_query_weights():
 
 
 def verify_reranker():
-    """Local jina-reranker-v2 (2026-10-09): active without JINA_API_KEY and
-    puts the relevant passage first."""
+    """The local reranker works without JINA_API_KEY
+    and ranks the relevant passage first."""
     from retrieval.reranker import JinaReranker
 
     r = JinaReranker()
@@ -1865,12 +1814,8 @@ def verify_reranker():
 
 
 def verify_tier2():
-    """Tier-2 C-RAG: every chunk scored on its own, input order kept, a
-    missing verdict falls back per chunk. 2026-10-18: the Reflector sees
-    the RAW chunk text (not the summary); batch size ceil(n / 6) → at most
-    6 calls, each within half of the model's context window; an oversized
-    chunk is shown by its query-anchored windows. 2026-11-10: gpt-oss-120b
-    takes 2 calls of 10 (TIER2_CALLS_BY_MODEL) — stub LLM, no network."""
+    """Tier 2: each chunk is scored on its own from its
+    raw text, in batches that fit the context window."""
     import re as _re
     import threading
 
@@ -1922,8 +1867,7 @@ def verify_tier2():
     for _, pairs, _ in calls:
         for n, t in pairs:
             exp[int(t.split("-")[1])] = None if n == 2 else 1 + n % 5
-    # 2026-11-11: a missing verdict leaves the chunk unscored (was the
-    # fallback grade TIER2_FALLBACK_SCORE)
+    # a missing verdict leaves the chunk unscored
     check("tier2:scores tied to chunk numbers; missing verdict → unscored",
           [c["quality"] for c in out] == [exp[i] for i in range(20)]
           and all(c.get("unscored") and c["pass"] is None
@@ -1943,7 +1887,7 @@ def verify_tier2():
           and all(f"RAWTEXT-{i}" in prompts for i in range(20)),
           prompts[:120])
 
-    # a chunk without text is not sent and stays unscored (2026-11-11)
+    # a chunk without text is not sent and stays unscored
     calls.clear()
     out = ref.score_tier2_chunks("Sub-question?", [
         {"id": "a.md", "title": "T", "text_chunk": "RAW-A"},
@@ -1956,7 +1900,7 @@ def verify_tier2():
           and out[1].get("unscored"),
           f"{[c['quality'] for c in out]} {sent}")
 
-    # a small context window splits the batches further (each call fits)
+    # a small context window splits the batches further
     calls.clear()
     ref.llm = _Stub(ctx=16384)
     budget = ref._tier2_budget_chars()
@@ -1968,7 +1912,7 @@ def verify_tier2():
           len(calls) > 2 and biggest <= budget + 2000,
           f"calls={len(calls)} biggest={biggest} budget={budget}")
 
-    # a book-sized chunk is shown by its windows sharing the query terms
+    # a very long chunk is shown by its windows that share the query words
     calls.clear()
     ref.llm = _Stub()
     huge = ("Füllwort " * 6000) + "Wielands Oberon wird hier zitiert. " \
@@ -1980,7 +1924,7 @@ def verify_tier2():
           "Oberon" in u and len(u) < len(huge) and "[…]" not in u[:40],
           f"len={len(u)}")
 
-    # calls by model (2026-11-10): gpt-oss-120b 2 calls of 10, others 5 of 4
+    # calls by model: gpt-oss-120b 2 calls of 10, others 5 of 4
     calls.clear()
     ref._model_override = "gpt-oss-120b"
     out = ref.score_tier2_chunks("Sub-question?", chunks)
@@ -1997,9 +1941,8 @@ def verify_tier2():
 
 
 def verify_chunk_summaries():
-    """Chunk summaries (2026-10-10): the local corpus gives every stored
-    chunk its '### ' summary under the same (ID, chunk_index) numbering —
-    full-corpus count vs Qdrant + a live sample of stored chunks."""
+    """Every stored chunk has its ### summary in
+    the local corpus, with the same numbering."""
     import random
 
     from ingestion.qdrant_uploader import point_id_for
@@ -2038,17 +1981,14 @@ def verify_chunk_summaries():
 
 
 def verify_crag_triage():
-    """Tier-2 triage (2026-10-11): no re-trigger; chunks scored >= 3 are
-    kept, at most 3 lower ones the chunk probe also found are rescued (best
-    probe rank first), the rest dropped; no chunk left → the Generator
-    answers without an LLM call — offline."""
+    """Tier-2 triage rules (rescue, strict and gated modes), offline."""
     from agents.orchestrator import AgenticPipeline
 
     def c(i, q):
         return {"id": f"f{i}.md", "chunk_index": i, "quality": q,
                 "pass": q >= 3}
 
-    # minority low: 2 low, one probe-hit → rescued
+    # a few low chunks: the one hit by the probe is rescued
     kept, info = AgenticPipeline._triage_chunks(
         [c(0, 4), c(1, 2), c(2, 3), c(3, 1)], {"f3.md#3": 7, "f9.md#9": 1})
     check("triage:minority low → passing kept, probe-hit low rescued",
@@ -2058,7 +1998,7 @@ def verify_crag_triage():
                        "n_rescued": 1, "n_rescued_lexical": 0,
                        "n_dropped": 1},
           str(info))
-    # majority low: 6 low, 4 probe-hit → the 3 best probe ranks
+    # most chunks low: only the 3 best probe ranks are rescued
     chunks = [c(0, 5)] + [c(i, 2) for i in range(1, 7)]
     probe = {"f1.md#1": 9, "f2.md#2": 2, "f4.md#4": 5, "f6.md#6": 1}
     kept, info = AgenticPipeline._triage_chunks(chunks, probe)
@@ -2070,8 +2010,8 @@ def verify_crag_triage():
         [c(0, 2), c(1, 1)], {"f7.md#7": 1})
     check("triage:no probe hit among low chunks → all dropped",
           kept == [] and info["n_dropped"] == 2, str(info))
-    # 2026-10-18: a low chunk ranked in the BM25 lane's top 10 is
-    # rescue-eligible too; shared cap 3, best rank first, probe wins ties
+    # a low chunk in the BM25 top 10 can also
+    # be rescued; cap 3, the probe wins ties
     lx = [c(0, 2), c(1, 1), c(2, 2), c(3, 1), c(4, 2)]
     for k, r in zip(lx, (12, 3, None, 1, 4)):
         k["lexical_rank"] = r
@@ -2083,8 +2023,7 @@ def verify_crag_triage():
           and info["n_rescued"] == 3 and info["n_rescued_lexical"] == 2,
           f"{[k['chunk_index'] for k in kept]} {info}")
 
-    # 2026-11-09: strict triage keeps >= 4, tops up to 2 with score-3
-    # chunks in Layer-2 order, rescues none (probe / BM25 ranks ignored)
+    # strict: keep >= 4, top up to 2 with 3s, no rescue
     st = [c(0, 3), c(1, 5), c(2, 3), c(3, 2), c(4, 3)]
     st[3]["lexical_rank"] = 1
     kept, info = AgenticPipeline._triage_chunks(
@@ -2099,8 +2038,7 @@ def verify_crag_triage():
     check("triage:strict with >= 2 strong chunks adds no score-3 chunk",
           [k["chunk_index"] for k in kept] == [0, 2]
           and info["n_floor"] == 0, str(info))
-    # 2026-11-11: an unscored chunk reads as the old fallback 4 in the
-    # strict and rescue modes (their recorded runs stay reproducible)
+    # unscored chunks count as the old fallback 4 in strict and rescue mode
     un = {"id": "u.md", "chunk_index": 9, "quality": None, "pass": None,
           "unscored": True}
     kept, _ = AgenticPipeline._triage_chunks([c(0, 2), dict(un)], {},
@@ -2111,9 +2049,8 @@ def verify_crag_triage():
           and [(k["chunk_index"], k["quality"]) for k in kept_r] == [(9, 4)],
           f"{kept} {kept_r}")
 
-    # 2026-11-11: gated triage keeps 5s; 4s and unscored chunks only when a
-    # Layer-2 lane ranks them within TIER2_GATE_RANK; floor 2 from the rest
-    # (4, unscored, 3) in Layer-2 order; rescues none; no LLM call
+    # gated: keep 5s; 4s and unscored only if a
+    # lane ranks them high; floor 2; no LLM call
     g = AgenticPipeline.TIER2_GATE_RANK
 
     def r(i, q, dense=None, lexical=None):
@@ -2182,11 +2119,8 @@ def verify_crag_triage():
 
 
 def verify_layer1_and_prior():
-    """Layer 1 + the Layer-2 prior (2026-10-18, user directive: no fusion).
-    Layer 1 is exact and S0-gated (no file in the window → ungated); the
-    prior is the graph phase's final file picks, and Layer 1 runs only as
-    their alternate — graph lane off, or no graph picks for the TODO —
-    offline, stub matrix and stub agents."""
+    """Layer 1 and the Layer-2 prior: the prior is the graph
+    picks, Layer 1 only runs as the fallback (offline)."""
     from types import SimpleNamespace
 
     import numpy as np
@@ -2258,9 +2192,8 @@ def verify_layer1_and_prior():
 
 
 def verify_probe_gates():
-    """Chunk probe (2026-10-18): raw-text lanes, S0-gated by the chunk Year
-    and node decades, S0b author-gated (recall-safe); the walk's decade
-    filter is skipped when it would zero every positive mass — offline."""
+    """Chunk probe filters: decade and author gates; the walk's
+    decade filter is skipped if it would remove all mass."""
     import types
 
     import retrieval.layer2_retriever as l2m
@@ -2325,9 +2258,8 @@ def verify_probe_gates():
 
 
 def verify_raw_index():
-    """Layer-2 raw-chunk index (2026-10-18): local ``chunks_raw`` = one point
-    per corpus chunk, dense multivector (MaxSim) + BM25 (IDF), the stored
-    raw text equal to the local chunk; config written by the ingest."""
+    """chunks_raw: one point per corpus chunk with dense MaxSim
+    and BM25, and the stored text matches the local chunk."""
     import random
 
     from ingestion.qdrant_uploader import point_id_for
@@ -2371,10 +2303,8 @@ def verify_raw_index():
 
 
 def verify_ctx_index():
-    """Contextual Layer-2 index (2026-11-09): ``chunks_ctx`` holds a point
-    under every ``chunks_raw`` id with the phases the switched-on lanes
-    need — summary vector + context-header BM25 (light), the contextual
-    MaxSim windows (dense; one per raw window, ``n_windows``)."""
+    """chunks_ctx: a point for every chunks_raw
+    id with the phases the enabled lanes need."""
     import random
 
     from ingestion.ingest_context_chunks import doc_headers, summary_names
@@ -2426,14 +2356,8 @@ def verify_ctx_index():
 
 
 def verify_reasoning_context():
-    """Generator reasoning context (2026-10-11; layout 2026-11-04): per
-    sub-question the chunks grouped meta-theme → concept (sub-theme
-    definition + properties) → work → chunks, each labelled «meta-theme» ›
-    «concept», numbered in that order; only themes holding chunks, no
-    meta-theme definition or pooled property, no walk mass; the parent
-    links between chunk-holding meta-themes with meaning, direction and
-    rationale in the system prompt, with the question and the
-    conversation. Offline, synthetic graph."""
+    """Generator reasoning context: grouping,
+    labels, numbering and the theme links."""
     from types import SimpleNamespace
 
     from agents import reasoning_context as rc
@@ -2487,8 +2411,8 @@ def verify_reasoning_context():
                 "score": 1.0 - i / 10, "text_chunk": f"T-{f}#{ci}",
                 "chunk_summary": f"Sum-{f}", "topics": [f"Thema-{f}"]}
 
-    # round-robin order a, c, b, d, e (T1) with T2's a#1 second; the
-    # display regroups T1 by meta-theme and concept
+    # round-robin order a, c, b, d, e (T1) with a#1
+    # of T2 second; the display groups T1 by theme
     todo_results = [
         {"todo": "Wie kam es zu X?", "graph": graph,
          "chunks": [chunk(f, i) for i, f in enumerate(
@@ -2592,11 +2516,8 @@ def verify_reasoning_context():
 
 
 def verify_v2_snapshot():
-    """v2 (Enhanced-Ontology.md §14): the flat ablation arm reads the frozen
-    snapshot out/v2 locally — 66 parents, no children, its 23 causal links
-    (22 INFLUENCES + 1 PRECONDITION_OF), no RELATES_TO; the files match the
-    manifest hashes; every member file has a Description point; the
-    Generator's reasoning context reads the v2 nodes."""
+    """v2 flat arm: the local snapshot has 66 parents, no children
+    and 23 causal links, and its files match the manifest."""
     import hashlib
 
     from qdrant_client import QdrantClient
@@ -2638,12 +2559,8 @@ def verify_v2_snapshot():
 
 
 def verify_v2_flat_lane():
-    """v2 through the live walk and agent code: a link passes d ×
-    agreement_score of its share and dissipates the rest; redistribute
-    equals dissipate (no children); the agent has no sub-theme to reflect
-    on, so Stage 5 is skipped and the graph lane's files are the walk's
-    top-k, which become the Layer-2 prior with no Layer-1 call. Offline:
-    synthetic file cosines, stub agents."""
+    """v2 through the walk and agent code: no children, so Stage
+    5 is skipped and the top files of the walk become the prior."""
     import hashlib
     from types import SimpleNamespace
 
@@ -2725,8 +2642,8 @@ def main():
         verify_raw_index, verify_ctx_index,
     )
     if ONTOLOGY_GRAPH == "v2":
-        # the flat v2 snapshot is local and childless: no Neo4j checks, and
-        # the two checks that walk the real sub-themes give way to the v2 ones
+        # v2 is local and has no children: skip the Neo4j
+        # checks and the checks that walk real sub-themes
         skip = {verify_neo4j, verify_join_key, verify_ppr, verify_query_weights}
         suite = tuple(fn for fn in suite if fn not in skip) + (
             verify_v2_snapshot, verify_v2_flat_lane)

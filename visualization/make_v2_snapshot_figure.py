@@ -1,27 +1,7 @@
-"""Paper figure: the Ontology v2 snapshot — 66 parent concepts, 23 causal links.
+"""Figure of the flat v2 ontology: 66 parent concepts and 23 causal links.
 
-v2 is the flat (childless) ontology kept as the ablation arm against v4.3
-(Enhanced-Ontology.md §14). The figure is drawn at 1:1 for an A4 paper: 160 mm
-wide (the text width; a two-column figure* fits as well), node labels 7 pt,
-link scores 6.5 pt — included at width=160mm every label keeps its size.
-
-Every parent has its own colour: its ``theme_color`` from the v4.3 node
-artifact (the project's 66-colour family palette, as in the chat UI and the
-Neo4j views; the parents are the same nodes). A fill below 4.5:1 contrast
-with the label ink is lightened just enough and keeps its original colour as
-the outline. A link shows its agreement_score — the walk passes d × score of
-the link's share of the source's out-flow and dissipates the rest;
-INFLUENCES solid, PRECONDITION_OF dashed, arrows from cause to effect.
-
-Outputs (one geometry, three renderers):
-  visualization/ontology_v2_snapshot.svg  inline attributes only, no CSS, no
-      markers (arrowheads are polygons), so svg2tikz / Inkscape convert it
-  visualization/ontology_v2_snapshot.tex  native TikZ twin: \\input it inside
-      a figure (needs tikz + \\usetikzlibrary{arrows.meta})
-  --preview PATH                          PNG rendered with matplotlib
-
-Run:  .venv/bin/python visualization/make_v2_snapshot_figure.py
-          [--preview /tmp/v2_snapshot.png]
+v2 is the ablation arm without children. The figure
+is 160 mm wide and is written as SVG and TikZ.
 """
 
 from __future__ import annotations
@@ -40,7 +20,7 @@ SNAPSHOT = REPO / "visualization/concept_pipeline/out/v2"
 PALETTE = REPO / "visualization/concept_pipeline/out/v4_3/v4_nodes.json"
 OUT_STEM = Path(__file__).resolve().parent / "ontology_v2_snapshot"
 
-# ---- print geometry: 1 SVG user unit = 1 pt --------------------------------
+# ---- print geometry: 1 SVG unit = 1 pt ----
 PT_PER_MM = 72 / 25.4
 PAGE_W_MM, MAX_H_MM = 160.0, 230.0
 W = PAGE_W_MM * PT_PER_MM            # 453.54 pt
@@ -67,7 +47,7 @@ CAP = 0.358                           # cap-height / 2 (Helvetica-like), em
 SCORE_T = (0.5, 0.62, 0.38, 0.72, 0.28, 0.8, 0.2, 0.86, 0.14)
 
 
-# ---- text metrics (Liberation Sans = Helvetica/Arial metrics) -------------
+# ---- text metrics (Liberation Sans = Helvetica/Arial metrics) ----
 _FP = None
 
 
@@ -82,8 +62,7 @@ def text_w(s: str, size: float) -> float:
 
 
 def _tokens(label: str, hyphens: bool) -> list[str]:
-    """Break points: spaces, and with ``hyphens`` also after a hyphen (a
-    token ending in "-" joins the next one without a space)."""
+    """Break points: spaces, and with hyphens also after a hyphen."""
     out = []
     for word in label.split():
         parts = word.split("-") if hyphens else [word]
@@ -97,9 +76,8 @@ def _join(tokens: list[str]) -> str:
 
 def wrap(label: str, size: float = LABEL_PT, max_w: float | None = None
          ) -> list[str]:
-    """Fewest lines (<= MAX_LINES) whose widest line fits ``max_w``; the
-    most balanced split among those. Breaks at spaces; after a hyphen only
-    when no space break fits."""
+    """Wrap a label into the fewest lines (<=
+    MAX_LINES) that fit max_w, as balanced as possible."""
     max_w = TEXT_MAX if max_w is None else max_w
     for hyphens in (False, True):
         words = _tokens(label, hyphens)
@@ -116,7 +94,7 @@ def wrap(label: str, size: float = LABEL_PT, max_w: float | None = None
     raise ValueError(f"label does not fit {MAX_LINES} lines: {label!r}")
 
 
-# ---- colour ----------------------------------------------------------------
+# ---- color ----
 def _rgb(h: str) -> tuple[float, float, float]:
     return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
@@ -142,9 +120,8 @@ def mix(a: str, b: str, t: float) -> str:
 
 
 def node_colours(colour: str) -> tuple[str, str, bool]:
-    """(fill, outline, lightened): the parent's colour as fill with a darker
-    outline; a fill under MIN_CONTRAST is lightened toward white just enough
-    and keeps the original colour as its outline."""
+    """(fill, outline, lightened): the parent's color as fill
+    with a darker outline; fills that are too dark are lightened."""
     if contrast(colour, INK) >= MIN_CONTRAST:
         return colour, mix(colour, "#000000", 0.25), False
     lo, hi = 0.0, 1.0
@@ -157,7 +134,7 @@ def node_colours(colour: str) -> tuple[str, str, bool]:
     return mix(colour, "#FFFFFF", hi), colour, True
 
 
-# ---- model -----------------------------------------------------------------
+# ---- model ----
 @dataclass
 class Node:
     cid: str
@@ -218,7 +195,7 @@ def load() -> tuple[dict[str, Node], list[Edge]]:
     return nodes, edges
 
 
-# ---- layout ----------------------------------------------------------------
+# ---- layout ----
 def node_h(nodes: dict[str, Node]) -> float:
     return max(len(n.lines) for n in nodes.values()) * LEADING + 2 * PAD_Y
 
@@ -273,10 +250,8 @@ def layout_component(comp: Component, edges: list[Edge],
         return sum(_crossings(lays[i], lays[i + 1], pairs)
                    for i in range(depth - 1))
 
-    # start from the best DFS order: a DFS along a caterpillar (a path with
-    # leaves — the shape of the largest v2 component) that visits the leaves
-    # first yields a crossing-free two-layer order, which the per-layer
-    # exhaustive search below can only refine
+    # start from the best DFS order (leaves first),
+    # which gives a crossing-free two-layer order
     adj: dict[str, list[str]] = {c: [] for c in comp.nodes}
     for u, v in pairs:
         adj[u].append(v)
@@ -322,8 +297,8 @@ def layout_component(comp: Component, edges: list[Edge],
                   for i in range(depth - 1))
     comp.gap = GAP_WIDE if between >= 6 else GAP_NARROW
 
-    # vertical: the largest layer on slots, the others at their neighbours'
-    # mean height (then spaced), so a hub sits level with its links
+    # vertical: the largest layer on slots, the
+    # others at the mean height of their neighbors
     pitch = nh + VGAP
     ys: dict[str, float] = {}
     big = max(range(depth), key=lambda i: (len(layers[i]), -i))
@@ -410,8 +385,7 @@ def place(nodes: dict[str, Node], edges: list[Edge]) -> Figure:
             sy += comp.h + gap
     y = a_top + lead.h + ROW_GAP
 
-    # rows B: the remaining components left to right (a new row when one
-    # does not fit), then the legend beside the last row or below it
+    # row B: the other components left to right, then the legend
     bx, b_bottom = MARGIN, y
     for comp in rest:
         if bx > MARGIN and bx + comp.w > W - MARGIN:
@@ -445,8 +419,8 @@ def place(nodes: dict[str, Node], edges: list[Edge]) -> Figure:
 
 def build_legend(fig: Figure, x: float, y: float, width: float,
                  rel_counts: dict[str, int]) -> float:
-    """Line styles, the score sample and the dissipation note; returns the
-    bottom y."""
+    """Draw the legend (line styles, score sample,
+    dissipation note); returns the bottom y."""
     items = fig.legend
     sample = 16.0
     yy = y + LEGEND_PT
@@ -530,8 +504,8 @@ def _seg_hits_box(p, q, b) -> bool:
 
 
 def route_edges(fig: Figure) -> None:
-    """Ports spread along the box sides (ordered by the other end's height),
-    straight links, score labels slid along the link to a free spot."""
+    """Spread the ports along the box sides, draw
+    straight links and place the score labels."""
     nodes, nh = fig.nodes, fig.nh
 
     def cy(c):
@@ -583,7 +557,7 @@ def route_edges(fig: Figure) -> None:
         placed.append(e.label_box)
 
 
-# ---- display list → SVG / preview -----------------------------------------
+# ---- display list -> SVG / preview ----
 def display_list(fig: Figure) -> list[tuple]:
     out: list[tuple] = []
     nh = fig.nh
@@ -702,7 +676,7 @@ def preview(fig: Figure, items: list[tuple], path: Path, dpi: int = 300):
     plt.close(f)
 
 
-# ---- TikZ twin ---------------------------------------------------------------
+# ---- TikZ version ----
 def _tex(s: str) -> str:
     rep = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
@@ -796,7 +770,7 @@ def to_tikz(fig: Figure) -> str:
     return "\n".join(o) + "\n"
 
 
-# ---- checks ------------------------------------------------------------------
+# ---- checks ----
 def check(fig: Figure, items: list[tuple], svg: str, tikz: str) -> list[str]:
     nh, report = fig.nh, []
     boxes = {c: box(n, nh) for c, n in fig.nodes.items()}
