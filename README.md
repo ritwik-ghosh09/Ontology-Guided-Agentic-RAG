@@ -11,8 +11,12 @@ read before it searches for passages. A chat UI shows the sub-questions, the
 cited answer and the route each sub-question took through the ontology.
 
 <p align="center">
-  <img src="docs/figures/ontology-overview.png" width="620"
-       alt="The hierarchical ontology at a glance: 66 themes, 191 sub-themes and the links between themes">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+            srcset="docs/figures/ontology-overview-dark.png">
+    <img src="docs/figures/ontology-overview.png" width="620"
+         alt="The hierarchical ontology at a glance: 66 themes, 191 sub-themes and the links between themes">
+  </picture>
 </p>
 
 The Deutsches Textarchiv supplies no thematic scheme that links its
