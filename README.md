@@ -10,6 +10,25 @@ from the corpus. A team of LLM agents uses it to decide which documents to
 read before it searches for passages. A chat UI shows the sub-questions, the
 cited answer and the route each sub-question took through the ontology.
 
+<p align="center">
+  <img src="docs/figures/ontology-overview.png" width="620"
+       alt="The hierarchical ontology at a glance: 66 themes, 191 sub-themes and the links between themes">
+</p>
+
+The Deutsches Textarchiv supplies no thematic scheme that links its
+historical subjects, so the ontology is induced from the documents
+themselves. Each larger circle is a **theme**, a broad historical subject
+that defines one thematic domain; each smaller circle is a **sub-theme**, a
+narrower group of documents within a theme. A theme and its sub-themes form
+a family: they share one colour and are joined by thin grey edges. The 39
+**links** connect themes whose subjects share a topic, an author or an
+event, or follow each other in time; arrows point from the earlier to the
+later theme, and the legend gives the link types. Along these links, a
+question can move across thematic domains on multi-hop paths, which is what
+*cross-domain* means here, while the sub-themes narrow the search to the few
+documents worth reading before the passage search starts. Positions in the
+figure are illustrative.
+
 ## How it works
 
 ![Overview of the method](docs/figures/method-overview.png)
